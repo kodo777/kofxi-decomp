@@ -15,3 +15,4 @@ fun_0014b8a0	mipsdiff	2026-12-19	48d917a9ca99	FUN_0014b8a0: 19997 runs, 14/14 (1
 fun_001549b0	mipsdiff	2026-12-19	48d917a9ca99	FUN_001549b0: 498 runs, 0/0 (100%), models Deci2Call+FUN_0011c188+FUN_0011c3a8+FUN_0011c658+FlushCache+opaque FUN_0011c188+opaque FUN_0011c3a8+opaque FUN_0011c658
 fun_0020ed00	mipsdiff	2026-12-19	48d917a9ca99	FUN_0020ed00: 501 runs, 0/0 (100%)
 host:FUN_00225fd8	mipsdiff-host	2026-12-19	48d917a9ca99	FUN_00225fd8: 3001 runs, 6/6 (100%)
+fun_00311a40	mipsdiff	2026-12-19	48d917a9ca99	FUN_00311a40: 498 runs, 0/0 (100%), models Deci2Call+FUN_0011c188+FUN_0011c3a8+FUN_0011c658+FlushCache+opaque FUN_0011c188+opaque FUN_0011c3a8+opaque FUN_0011c658
