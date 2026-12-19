@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 97.0% (was 96.0%): replace all end=start+4 and end=start+2 with compound end=start; end+=4 / end+=2 to stop constant folding; all4 96.89, all2 96.10, both 97.04. sizes target 7844 ours 7876; remaining range/case schedule and register diffs. */
+/* NON-MATCHING best attempt: best 97.2% (was 97.0%): rewrite rand-loop bit test from bit=(mask&(1<<k))!=0; if(!bit) continue to nested if (mask & (1<<k)) { switch(k){...} break; } (negated-continue same); 97.18/7884B. Remaining schedule/size diffs. */
 /* called here with the full code / three arguments: hide the narrower funcs.h prototypes */
 #define snd_checkSeSlotFree snd_checkSeSlotFree_proto
 #define snd_playBgmFromMemory snd_playBgmFromMemory_proto
@@ -259,25 +259,23 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
     if (mask) {
         f = 0.0f;
         for (k = 0; k < 4; k++) {
-            bit = (mask & (1 << k)) != 0;
-            if (!bit) {
-                continue;
+            if (mask & (1 << k)) {
+                switch (k) {
+                case 0:
+                    f = f + 2.0f * rand_gameUnitFloat();
+                    break;
+                case 1:
+                    f = f + 4.0f * rand_gameUnitFloat();
+                    break;
+                case 2:
+                    f = f + 8.0f * rand_gameUnitFloat();
+                    break;
+                case 3:
+                    f = f + 16.0f * rand_gameUnitFloat();
+                    break;
+                }
+                break;
             }
-            switch (k) {
-            case 0:
-                f = f + 2.0f * rand_gameUnitFloat();
-                break;
-            case 1:
-                f = f + 4.0f * rand_gameUnitFloat();
-                break;
-            case 2:
-                f = f + 8.0f * rand_gameUnitFloat();
-                break;
-            case 3:
-                f = f + 16.0f * rand_gameUnitFloat();
-                break;
-            }
-            break;
         }
         if ((short)f != 0) {
             return -1;

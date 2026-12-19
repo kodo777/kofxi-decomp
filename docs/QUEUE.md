@@ -961,7 +961,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 949 | 0x14cc60 | slots_resetGlobals | 80 | scene-d1 | calls2 | 001ba088 001bb010 | matched | src/fun_0014cc60.c |
 | 950 | 0x301fd0 | file_invalidateLoadCache | 80 | scene-d1 | - |  | matched | src/fun_00301fd0.c |
 | 951 | 0x301ae0 | FUN_00301ae0 | 1264 | scene-d1 | calls6,rodata16 | 00127120 001297c8 stage_loadMenuBg file_loadDataFile gfx_loa | matched | src/fun_00301ae0.c |
-| 952 | 0x14e3f0 | FUN_0014e3f0 | 7856 | scene-d1 | calls23,fpu,rodata6 | 001284a8 0014aa00 0014aaf0 0014ab80 slots_clearEntry snd_pla | failed | best 97.0% (was 96.0%): replace all end=start+4 and end=start+2 with compound end=start; end+=4 / end+=2 to stop constant folding; all4 96.89, all2 96.10, both 97.04. sizes target 7844 ours 7876; remaining range/case schedule and register diffs. |
+| 952 | 0x14e3f0 | FUN_0014e3f0 | 7856 | scene-d1 | calls23,fpu,rodata6 | 001284a8 0014aa00 0014aaf0 0014ab80 slots_clearEntry snd_pla | failed | best 97.2% (was 97.0%): rewrite rand-loop bit test from bit=(mask&(1<<k))!=0; if(!bit) continue to nested if (mask & (1<<k)) { switch(k){...} break; } (negated-continue same); 97.18/7884B. Remaining schedule/size diffs. |
 | 953 | 0x342e60 | net_getMatchRule | 48 | scene-d1 | - |  | matched | src/fun_00342e60.c |
 | 954 | 0x130800 | menu_resetSelectTimers | 64 | scene-d1 | - |  | matched | src/fun_00130800.c |
 | 955 | 0x1347f0 | menu_shouldSkipLeaderSelect | 96 | scene-d1 | - |  | matched | src/scene_attractleadersel.c |
