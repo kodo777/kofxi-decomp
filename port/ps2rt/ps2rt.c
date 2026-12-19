@@ -292,3 +292,8 @@ char *port_va_slots(va_list v)
     for (int i = 0; i < 16; i++) s[i] = va_arg(v, int);
     return (char *)s;
 }
+
+/* recompiled library code (scripts/recomp.py, recomp_rt.h) */
+unsigned int port_ee_sp = 0x02000000u;
+void port_recomp_break(unsigned int pc) { port_log("TRAP: MIPS break in recompiled code at 0x%X", pc); port_report(); exit(3); }
+void port_recomp_overflow(void) { port_log("TRAP: recompiled code's EE stack (64 KB) overflowed"); port_report(); exit(3); }

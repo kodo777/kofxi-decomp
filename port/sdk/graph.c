@@ -3,11 +3,12 @@
    (GS CSR, SetGsCrt, the vsync interrupt handler) becomes platform calls. Unconfirmed values are marked CONFIRM: the boot-state
    comparison against PCSX2 decides them (docs/PORT.md). */
 #include "ps2rt.h"
+#include <stdlib.h>
 
 typedef unsigned long long u64;
 typedef struct { short inter, omode, ffmode, rev; int (*vsync_cb)(int); int intc_id; } GParam;   /* 0x358410 */
 #define GPARAM ((GParam *)0x358410)
-#define GS_REV 0x1B   /* CONFIRM: GS CSR revision byte as PCSX2 reports it (read back from the capture's 0x358416) */
+#define GS_REV 0x1B   /* GS CSR revision byte: 0x358416 in the PCSX2 main-menu snapshot (build/mipsdiff/base.bin, 2026-12-19) */
 
 GParam *FUN_001003c0(void) { return GPARAM; }   /* sceGsGetGParam */
 
@@ -35,7 +36,7 @@ static short fb_pages(short psm, short w, short h)
     u64 key = *(u64 *)g & 0xFFFF0000FFFFull;
     return key == 1 ? (short)n : (short)(n << 1);
 }
-short FUN_00100920(short psm, short w, short h) { return fb_pages(psm, w, h); }
+int FUN_00100920(short psm, short w, short h) { return fb_pages(psm, w, h); }   /* int: recompiled callers read the whole register */
 
 /* sceGsSetDefDrawEnv(env, psm, w, h, ztest, zpsm) (0x1020A0): FRAME_2, ZBUF_2, XYOFFSET_2, SCISSOR_2, PRMODECONT, COLCLAMP, DTHE,
    TEST_2 as address/data pairs; three data words keep their other bits. Returns 8 (qwords). */
@@ -61,7 +62,7 @@ int FUN_001020a0(u64 *env, short psm, short w, short h, short ztest, short zpsm)
 /* sceGsSyncVCallback(f) (0x102000): installs f as the VBLANK-start interrupt handler (GParam +8, the handler id at +12; 0
    removes it); returns the old one. The game passes host functions: the stored word is a host code pointer, which the
    boot-state comparison translates back to its MIPS address (docs/PORT.md). */
-#define INTC_ID 1   /* CONFIRM: the AddIntcHandler id PCSX2's kernel hands out (the capture's 0x35841C) */
+#define INTC_ID 6   /* the AddIntcHandler id PCSX2's kernel handed out: 0x35841C in the main-menu snapshot (2026-12-19) */
 void *FUN_00102000(int (*f)(int))
 {
     GParam *g = GPARAM; void *old = (void *)g->vsync_cb;
@@ -79,3 +80,20 @@ int FUN_001010b8(int mode)
     return GPARAM->inter == 1 ? (int)(port_frames & 1) : 0;
 }
 void port_vsync_callback(void) { GParam *g = GPARAM; if (g->vsync_cb) g->vsync_cb(2); }
+
+/* sceGsSyncPath(mode, timeout) (0x101150): waits for DMA channels 1/2 and the GIF to go idle; on a timeout prints the channel
+   registers and returns -1. The port's paths are always idle: 0. */
+int FUN_00101150(int mode, int timeout) { (void)mode; (void)timeout; return 0; }
+
+/* (0x102BE8): sets FBRST bit 1 (VU0 reset; libdev's sceDevVu0Reset, CONFIRM the name). No VU0 in the port. */
+void FUN_00102be8(void) {}
+
+/* (0x100438, sceGsSetDefDispEnv for the DTV modes): reads the ROM version file (string at 0x3D9980) and returns whether the
+   ROM date is after 2001-06-08. Only progressive/DTV output reaches it: not supported before the progressive mode is (M1). */
+int FUN_00100438(void) { port_log("TRAP: the ROM version check (DTV/progressive output) is not ported yet"); port_report(); exit(3); }
+/* (0x1004D8): kernel syscall 128 (the GS H-sync parameters the DTV modes need); same path as 0x100438. */
+int FUN_001004d8(void) { port_log("TRAP: syscall 128 (DTV/progressive output) is not ported yet"); port_report(); exit(3); }
+
+/* sceGsPutDispEnv(disp) (0x100860): writes PMODE, SMODE2, DISPFB/DISPLAY and BGCOLOR (GS privileged registers) from the
+   display environment; game memory is unchanged. Headless M0 has no display (M1 takes the values here). */
+void FUN_00100860(void *disp) { (void)disp; }

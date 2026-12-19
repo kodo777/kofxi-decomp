@@ -65,6 +65,6 @@ void *FUN_001265f8(unsigned int n)
     static unsigned int brk = 0x01DFBF80;
     unsigned int p = brk + 8;
     brk = (p + n + 7) & ~7u;
-    if (brk > 0x01FFF000) { port_log("malloc(%u): the EE heap is full", n); exit(3); }
+    if (brk > 0x01FF0000) { port_log("malloc(%u): the EE heap is full", n); exit(3); }   /* above: recompiled code's EE frames (recomp_rt.h) */
     return (void *)p;
 }

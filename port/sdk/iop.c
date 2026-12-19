@@ -32,3 +32,20 @@ int FUN_00115fe8(const char *path, int arglen, const char *args)
     port_log("IOP module %s%s%.*s: loaded", path, arglen ? " " : "", arglen, args ? args : "");
     return next_id++;
 }
+
+/* (0x1A7F60, called by sys_initIop until it returns >= 0): binds the SIF RPC client at 0x1BF3240 to IOP server 0x80001101 once
+   (0x1A7EB8: sceSifBindRpc, retried until the server answers; flag 0x36E14C), then clears the 784-byte buffer at 0x1BF3280.
+   The client block gets the bound values of the PCSX2 main-menu snapshot (build/mipsdiff/base.bin): buff 0xB7960 and server
+   0xB8960 are IOP addresses (masked in the boot-state comparison), sema -1. */
+int FUN_001a7f60(void)
+{
+    volatile unsigned int *cd = (volatile unsigned int *)0x1BF3240;
+    volatile unsigned char *buf = (volatile unsigned char *)0x1BF3280;
+    int i;
+    if (!*(volatile int *)0x36E14C) {
+        cd[2] = 0xFFFFFFFFu; cd[5] = 0xB7960; cd[9] = 0xB8960;
+        *(volatile int *)0x36E14C = 1;
+    }
+    for (i = 0; i < 784; i++) buf[i] = 0;
+    return 0;
+}

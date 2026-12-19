@@ -102,3 +102,7 @@ Adxt *FUN_001b87b8(int maxch, unsigned int work, int worksize)   /* ADXT_Create 
 void FUN_001b9d68(Adxt *h, int ch, int pan) { (void)h; (void)ch; (void)pan; }   /* ADXT_SetOutPan */
 void FUN_001ba638(Adxt *h, int nsct) { (void)h; (void)nsct; }                   /* ADXT_SetReloadSct */
 void FUN_001ba088(Adxt *h, int vol) { (void)h; (void)vol; }                     /* ADXT_SetOutVol */
+
+/* ADXT_SetOutputMono(flag) (0x1BBB70; CONFIRM the name, the code walks every ADXT handle through adxt_Get/SetOutPan and
+   adxt_Get/SetOutBalance): mono or stereo output from the sound options. The port's players are silent. */
+void FUN_001bbb70(int mono) { (void)mono; }

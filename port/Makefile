@@ -8,10 +8,14 @@ CC     := gcc
 PY     := python3 -I
 # game: gnu99 as written; SSE floats with the EE's layout and rounding rules; implicit declarations are errors (port_protos.h),
 # so are a missing return value (return-mismatch, return-type: docs/PORT.md 'Rules'); other warnings go to the object's .warn file
-GAMEFLAGS := -std=gnu99 -m32 -fno-pie -fno-pic -O2 -g -msse2 -mfpmath=sse -malign-double -fno-strict-aliasing -fwrapv \
+# `long` is 64-bit under CodeWarrior's EE ABI (sizeof 8) and 32-bit here: game C is preprocessed, every plain `long` (not
+# already `long long`) becomes `long long` in the preprocessed text, then compiled (-malign-double gives it the EE's 8-byte
+# struct alignment). Game units include no system header but the compiler's <stdarg.h>. docs/PORT.md 'Rules'.
+GAMECC    := -std=gnu99 -m32 -fno-pie -fno-pic -O2 -g -msse2 -mfpmath=sse -malign-double -fno-strict-aliasing -fwrapv \
              -frounding-math -ffp-contract=off -fno-builtin -fcommon -Werror=return-type -Wno-error=int-conversion \
-             -Wno-error=incompatible-pointer-types \
-             -include $(R)/port/include/port_prelude.h -include $(R)/port/include/port_protos.h -I$(R)/src -I$(R)/include -MMD -MP
+             -Wno-error=incompatible-pointer-types
+GAMECPP   := -std=gnu99 -m32 -include $(R)/port/include/port_prelude.h -include $(R)/port/include/port_protos.h -I$(R)/src -I$(R)/include -MMD -MP
+LONGFIX   := perl -pi -e 'next if /^\#/; s/\blong(\s+long)?\b/long long/g'
 HOSTFLAGS := -std=gnu11 -m32 -D_FILE_OFFSET_BITS=64 -D_TIME_BITS=64 -fno-pie -O2 -g -msse2 -mfpmath=sse -Wall -Wno-unused-function -I$(R)/port/ps2rt -I$(R)/include \
              -DPORT_ROOT='"$(R)"' -MMD -MP
 LDFLAGS   := -m32 -no-pie -rdynamic -Wl,-Ttext-segment=0x40000000
@@ -19,8 +23,10 @@ LDLIBS    := -lm
 
 UNITS  := $(shell cd $(R) && $(PY) scripts/portgen.py units)
 GOBJS  := $(patsubst %.c,$(B)/gobj/%.o,$(UNITS))
-PSRC   := $(wildcard ps2rt/*.c platform/*.c sdk/*.c cri/*.c net/*.c)
+PSRC   := $(wildcard ps2rt/*.c platform/*.c sdk/*.c sdk/pure/*.c cri/*.c net/*.c)
 POBJS  := $(patsubst %.c,$(B)/obj/port/%.o,$(PSRC))
+RECOMP := $(B)/obj/port/gen_recomp.o
+POBJS  += $(RECOMP)
 GEN    := $(B)/gen
 GENC   := $(GEN)/stubs.c $(GEN)/relocs.c $(GEN)/names.c $(GEN)/attempts.c
 
@@ -28,7 +34,16 @@ all: $(B)/kofxi
 
 $(B)/gobj/%.o: $(R)/%.c
 	@mkdir -p $(dir $@)
-	@$(CC) $(GAMEFLAGS) -DPORT_UNIT_$(basename $(notdir $<)) -c $< -o $@ 2>$@.warn || { grep -A3 'error' $@.warn; exit 1; }
+	@$(CC) $(GAMECPP) -MT $@ -MF $(@:.o=.d) -DPORT_UNIT_$(basename $(notdir $<)) -E $< -o $@.i 2>$@.warn && $(LONGFIX) $@.i && \
+	  $(CC) $(GAMECC) -x cpp-output -c $@.i -o $@ 2>>$@.warn || { grep -A3 'error' $@.warn; exit 1; }
+
+# recompiled library functions (scripts/recomp.py; config/port_recomp.tsv): generated C, never committed
+$(GEN)/recomp.c: $(R)/config/port_recomp.tsv $(R)/scripts/recomp.py $(PSRC)
+	@mkdir -p $(GEN)
+	cd $(R) && $(PY) scripts/recomp.py --out $@
+$(RECOMP): $(GEN)/recomp.c
+	@mkdir -p $(dir $@)
+	$(CC) $(HOSTFLAGS) -w -c $< -o $@
 
 $(B)/obj/port/%.o: %.c
 	@mkdir -p $(dir $@)

@@ -19,3 +19,18 @@ int FUN_0011d818(int port, int slot, int term, int offs)
     return 0;
 }
 int FUN_0011d950(int port, int slot, int mode, int lock) { (void)port; (void)slot; (void)mode; (void)lock; return 1; }   /* scePadSetMainMode */
+
+/* scePadRead(port, slot, data) (0x11D378): 0 for a port that was never opened; otherwise copies the IOP's last controller frame
+   (0x11D1C8 reads the 128-byte DMA frame) into data, as many bytes as the frame's length word says, and returns that length.
+   M0 values from the PCSX2 main-menu snapshot (build/mipsdiff/base.bin, 2026-12-19): port 0 (analog DualShock 2, nothing held)
+   gives 32 bytes 00 73 FF FF 7F 7F 7F 7F, zeros, and 0x5A in the last byte (the pad protocol's response byte); sticks rest at
+   0x7F. Port 1 (empty) returns 0 and leaves data alone. */
+int FUN_0011d378(int port, int slot, unsigned char *data)
+{
+    static const unsigned char frame[32] = { 0x00, 0x73, 0xFF, 0xFF, 0x7F, 0x7F, 0x7F, 0x7F, [31] = 0x5A };
+    int i;
+    (void)slot;
+    if (!connected(port)) return 0;
+    for (i = 0; i < 32; i++) data[i] = frame[i];
+    return 32;
+}
