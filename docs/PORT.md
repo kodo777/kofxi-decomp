@@ -43,16 +43,24 @@ Steps (status 2026-12-19):
 3. Done: link (2,866 objects; PS2-address data symbols by defsym; code pointers rewritten at load).
 4. Done: ps2rt start (arena mapped non-executable at the PS2 addresses, ELF loaded, sha1 checks, MXCSR RZ+FTZ+DAZ, sys_main).
 5. In progress: iterate on traps until the frame loop:
-   - done: libc, SIF/IOP (reboot, module loads; network adapter and HDD absent), libgraph GParam/ResetGraph/SetDefDrawEnv,
-     DMA reset/GetChan/PutDrawEnv, libpad (port 0 DualShock 2 analog, port 1 empty);
-   - next: CRI file system (cvFs over the ISO), snd_init (ADX/sound driver accepted silently), libcdvd (init, mmode, ready,
-     clock), the remaining libgraph draw-env and display functions, sceGsSyncV counting frames for `--frames`, memory card
-     "no card".
+   - done: libc, SIF/IOP (reboot, module loads; network adapter and HDD absent), libgraph GParam/ResetGraph/SetDefDrawEnv/
+     SyncV/SyncVCallback, DMA reset/GetChan/PutDrawEnv, libpad (port 0 DualShock 2 analog, port 1 empty), libcdvd (sector
+     reads by LSN through the game's own disc table; ReadClock, pinned with `PORT_CLOCK=YYYY-MM-DDTHH:MM:SS`), libsdr
+     (accepted silently), CRI ADX (ADXF partitions over KOFXIBGM.AFS, the only AFS; silent ADXT players), malloc;
+   - 2026-12-19, exploration mode (`PORT_STUBS=log PORT_ATTEMPTS=explore`): 1200 frames without a trap; the frame loop
+     (scene_dispatch) runs from frame 153. Reached on the way: 27 stubs and 14 unverified non-matching attempts (the report
+     at the end of a `--frames` run lists both). Without the exploration switches the first trap is the attempt
+     fun_001a3130 (pad_pollAll, frame 31);
+   - next: the boot stubs (libgraph SyncPath/draw env/load image, the vsync timer behind sys_getTimeMicros, memory card
+     "no card", the "no adapter" network path), then the attempts on the boot path (each needs its fnstat MATCH, decision 4).
 6. Trap report and the boot-state comparison.
 
 Gates on every step:
 - `scripts/passthrough_census.py --check`, `make check-nonmatching`, and `make verify` MATCH whenever a matched file is touched.
 - The stub count in the link report only goes down.
+- Comparison rules: words in the arena that hold host code pointers (callbacks the game stores, e.g. GParam+8, task
+  entries) are translated to their MIPS addresses by name (the binary is linked -rdynamic) before comparing; library work
+  areas the port does not emulate (CRI ADXT work buffers and partition buffer, IOP-side state) are masked and listed.
 - Boot state: the arena at the first `sceGsSyncV` is compared with a PCSX2 RAM capture at the same point (fnstat compare, with
   its noise masks). M0 closes only when the game globals match, apart from listed IOP/clock-dependent bytes.
 - Reimplemented functions with game-visible results (rand/srand at least) get an fnstat MATCH before M0 closes.
