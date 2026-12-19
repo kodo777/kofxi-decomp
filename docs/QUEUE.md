@@ -774,7 +774,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 762 | 0x204050 | FUN_00204050 | 208 | leaf | - |  | matched | src/fun_00204050.c |
 | 763 | 0x309ca0 | FUN_00309ca0 | 208 | leaf | - |  | skip | VU0 macro-mode asm only (lqc2/qmtc2/vmadd/vdiv/cfc2); not expressible as plain C |
 | 764 | 0x321b50 | obj_paramLoadVelAccelMode16 | 208 | leaf | - |  | matched | src/fun_00321b50.c |
-| 765 | 0x3300b0 | FUN_003300b0 | 208 | leaf | - |  | failed | best 99.8%: only addu operand order differs (addu v1,v1,a1 vs ours addu v1,a1,v1) in the add arm; tried h2+step, step+h2, += , local temp, -= in else arm |
+| 765 | 0x3300b0 | FUN_003300b0 | 208 | leaf | - |  | matched | src/fun_003300b0.c |
 | 766 | 0x33ab40 | practice_applyGuardOption | 208 | leaf | - |  | matched | src/fun_0033ab40.c |
 | 767 | 0x12ee10 | gfx_cyclePalettes | 224 | leaf | - |  | matched | src/fun_0012ee10.c |
 | 768 | 0x141b90 | FUN_00141b90 | 224 | leaf | - |  | parked | parked tier 20261216-180849: 94.3% -> 94.4% (gain) / batch note: best 94.4%: loop through a separate 'short *s = (short *)b; s[i + 18] = 0' fixed the remainder addu operand order (94.3 -> 94.4). Left: b (p+0x3F0) is a code-generator temp n39 created after the loop induction var @27, so b=a1/ptr=a2 vs target b=a2/ptr=a1 (colorsolve: only that one constraint left), plus move a3,zero scheduled before the sb. No change from: b assigned first, s before b, i*2+b+0x24 form, register b, p += 0x3F0 reused as b, s = b+0x24 with s[i], decl order s first. Worse: opt_propagation off, opt_common_subs off, static inline helper (fully folds to a0 offsets), i=0 in the for. Next: permuter on this form; find a way to make p+0x3F0 a CSE temp (@NN) created before the induction var |
