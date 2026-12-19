@@ -9,6 +9,7 @@
 #define pad_getScene06RequestStub FUN_0019f6c0_shared_h
 #define pad_getCoinEventStub FUN_0019f710_shared_h
 #include "symbols.h"
+#include "port.h"
 #undef snd_playSe13eFullVolume
 #undef result_commitRecordStub
 #undef hud_drawEntryPrompts
@@ -50,6 +51,12 @@ void FUN_00174750(void)
     int i;
     short *d, *sp;
     unsigned char m = g_gameMode;
+
+    /* c and b are never written: FUN_0019f6f0/FUN_0019f700 are empty arcade I/O stubs, so the original copies stack leftovers
+       into g_9b9e10. The PS2's bytes, read back from g_9b9e10 in both PCSX2 snapshots (main menu, Practice; identical):
+       config/port_uninit.tsv */
+    PORT_UNINIT_MEM(for (i = 0; i < 32; i++) c[i] = 0; for (i = 0; i < 48; i++) b[i] = 0;
+                    c[0] = 0x08; c[1] = 0x57; c[2] = 0x40; c[16] = 0xD0; b[16] = 0x04; b[17] = 0x57; b[18] = 0x40; b[32] = 1;)
 
     if (m != 1 && m != 3 && m != 5 && m != 8 && m != 7 && m != 10 && g_9e9478 == 0) {
     if (m == 6)

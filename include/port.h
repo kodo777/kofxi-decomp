@@ -13,6 +13,9 @@
      PORT_UNINIT(x)  the initializer of a local the original reads uninitialized on some path (`int v PORT_UNINIT(0);`):
                      x is what the PS2 has in that register there, or 0 for a path that cannot run. The census
                      (scripts/passthrough_census.py, kind uninit-local) fails --check on such a read without one.
+     PORT_UNINIT_MEM(...)  statements giving stack memory (a local array or struct) the bytes the PS2 leaves there, for one
+                     the original reads before anything wrote it (scripts/mipsdiff finds these: config/port_uninit.tsv, census
+                     kind uninit-stack). The comment says where the values come from.
      PORT_VA_PTR(last)  the EE varargs pointer of a variadic function: under CodeWarrior the save-area expression the matched
                      code was written with; natively a pointer to the variable arguments copied into 8-byte slots like the EE's
                      save area (callees read it that way: FUN_0012e610's format walker, the FUN_0015c870 handler tables). The
@@ -27,6 +30,7 @@
 #define PORT_ONLY(x)
 #define PORT_TYPE(t) void
 #define PORT_UNINIT(x)
+#define PORT_UNINIT_MEM(...)
 #define PORT_VA_PTR(last) ((char *)__builtin_next_arg(last) - (__builtin_args_info(2) >= 8 ? 0 : (8 - __builtin_args_info(2)) * 8))
 #else
 #define PORT_RETURN(x) return (x);
@@ -34,6 +38,7 @@
 #define PORT_ONLY(x) x
 #define PORT_TYPE(t) t
 #define PORT_UNINIT(x) = (x)
+#define PORT_UNINIT_MEM(...) __VA_ARGS__
 #include <stdarg.h>
 char *port_va_slots(va_list v);   /* port/ps2rt: copies the arguments into the next of a ring of 8-byte-slot buffers */
 #define PORT_VA_PTR(last) ({ va_list v_; va_start(v_, last); char *p_ = port_va_slots(v_); va_end(v_); p_; })

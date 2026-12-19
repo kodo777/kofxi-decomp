@@ -15,6 +15,11 @@ counted recursively; no control flow, so these are candidates to read, not proof
              impossible path): with one in the function the finding becomes uninit-marked (not gated by --check)
   void-used  a function uses v0 or f0 after calling a function whose C definition is void (or returns it)
   type-used  ... uses v0 after a callee whose C returns float, or f0 after one returning a non-float
+  uninit-stack  a stack byte read before anything wrote it, seen by scripts/mipsdiff and listed in config/port_uninit.tsv
+             (function, pc, decision): in the function's own code it needs a PORT_UNINIT mark in that function (PORT_UNINIT or
+             PORT_UNINIT_MEM, include/port.h) carrying the decided value, which makes it uninit-stack-marked; inside a library
+             callee (memcpy of a buffer the library half filled) the table's decision is enough (uninit-stack-lib). Either is
+             gated by --check while the table's decision is '?'
   decl-mismatch  a unit's own declaration of a function defined elsewhere disagrees with the definition in the registers
              it implies: integer or float parameter counts, or a float vs integer return; textual, so either may be wrong.
              Not gated by --check (matched code calls many stubs with extra arguments); for sweeping saved attempts
@@ -236,6 +241,7 @@ def main(argv):
             rk = 'int' if '*' in ret else rkind(ret)
             if {rk, rkind(dret)} == {'int', 'float'}: why.append('returns %s, the definition %s' % (rk, rkind(dret)))
             if why: found.append((d, f, c, 'decl-mismatch', 'declares %s: %s' % (c, '; '.join(why))))
+    found += uninit_stack(only)
     lines = ['%s/%s\t%s\t%s\t%s' % x for x in sorted(found)]
     if '--check' not in argv:
         for l in lines: print(l)
@@ -245,13 +251,15 @@ def main(argv):
             fh.write('unit\tfunction\tkind\tdetail\n' + ''.join(l + '\n' for l in lines))
     if '--check' in argv:
         def subject(k, txt):
+            if k.startswith('uninit-stack'): return txt.split()[2]
             return txt.split()[0] if k in ('reads', 'uninit-local') else re.search(r'(?:calls|result of|after calling|declares) (\w+)', txt).group(1)
         known = {}
         kp = os.path.join(ROOT, 'config', 'passthrough_known.tsv')
         for l in open(kp) if os.path.exists(kp) else []:
             c = l.rstrip('\n').split('\t')
             if len(c) >= 5 and not l.startswith('#'): known[tuple(c[:4])] = c[4]
-        keys = {('%s/%s' % (d, f), n, k, subject(k, txt)) for d, f, n, k, txt in found if k not in ('decl-mismatch', 'uninit-marked')}
+        keys = {('%s/%s' % (d, f), n, k, subject(k, txt)) for d, f, n, k, txt in found
+                if k not in ('decl-mismatch', 'uninit-marked', 'uninit-stack-marked') and not (k == 'uninit-stack-lib' and 'decided' in txt)}
         new = sorted(keys - set(known)); gone = sorted(set(known) - keys)
         for x in new: print('NEW\t' + '\t'.join(x))
         for x in gone: print('GONE\t' + '\t'.join(x) + '\t(no longer found: remove it from config/passthrough_known.tsv)')
@@ -261,6 +269,51 @@ def main(argv):
     for d, _, _, k, _ in found: kinds[(d, k)] = kinds.get((d, k), 0) + 1
     print('# ' + ', '.join('%s %s: %d' % (d, k, v) for (d, k), v in sorted(kinds.items())) if found else '# no findings')
     return 0
+
+def uninit_stack(only):
+    """findings from config/port_uninit.tsv (scripts/mipsdiff --record): (dir, file, function, kind, detail)"""
+    p = os.path.join(ROOT, 'config', 'port_uninit.tsv')
+    if not os.path.exists(p): return []
+    syms = {}; starts = []
+    for l in open(os.path.join(ROOT, 'config', 'symbol_addrs.txt')):
+        m = re.match(r'\s*(\w+)\s*=\s*0x([0-9A-Fa-f]+);', l)
+        if m:
+            syms[m.group(1)] = int(m.group(2), 16)
+            if 'type:func' in l: starts.append(int(m.group(2), 16))
+    starts.sort()
+    import bisect
+    def fend(a): i = bisect.bisect_right(starts, a); return starts[i] if i < len(starts) else a + 4
+    def body_of(t, i):                                     # the brace-matched body from the '{' at t[i - 1]
+        depth = 1; j = i
+        while j < len(t) and depth: depth += {'{': 1, '}': -1}.get(t[j], 0); j += 1
+        return t[i:j]
+    out = {}
+    for l in open(p):
+        if l.startswith('#') or not l.strip(): continue
+        fn, pc, side, ev, dec, why = (l.rstrip('\n').split('\t') + [''] * 6)[:6]
+        path = next((os.path.join(d, 'fun_%08x.c' % syms[fn]) for d in ('src', 'nonmatching') if fn in syms
+                     and os.path.exists(os.path.join(ROOT, d, 'fun_%08x.c' % syms[fn]))), None)
+        if path is None:                                   # a merged unit: the file whose text defines it
+            for d in ('src', 'nonmatching'):
+                for f in sorted(os.listdir(os.path.join(ROOT, d))):
+                    if f.endswith('.c') and re.search(r'\b%s\s*\([^;]*\)\s*\{' % fn, open(os.path.join(ROOT, d, f)).read()):
+                        path = os.path.join(d, f); break
+                if path: break
+        if path is None or (only and path.split('/')[0] != only): continue
+        a = int(pc, 16); start = syms.get(fn, 0)
+        own = (side == 'attempt' and a >= 0x2000000) or (start and start <= a < fend(start))
+        undecided = dec in ('', '?')
+        d, f = path.split('/')
+        if own:
+            body = next((b for n, b in [(m.group(2), body_of(open(os.path.join(ROOT, path)).read(), m.end()))
+                         for m in DEF.finditer(open(os.path.join(ROOT, path)).read())] if n == fn), '')
+            k = 'uninit-stack-marked' if 'PORT_UNINIT' in body and not undecided else 'uninit-stack'
+            txt = 'stack read %s (%s, own code): %s; %s' % (pc, side, 'decided ' + dec if not undecided else 'undecided', ev)
+        else:
+            k = 'uninit-stack-lib'
+            txt = 'stack read %s (%s, inside a library callee): %s; %s' % (pc, side, 'decided ' + dec if not undecided else 'undecided', ev)
+        out.setdefault((d, f, fn, k), txt)
+    return [(d, f, fn, k, t) for (d, f, fn, k), t in out.items()]
 
 if __name__ == '__main__':
     sys.exit(main(sys.argv))

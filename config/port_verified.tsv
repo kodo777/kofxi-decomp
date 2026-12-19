@@ -15,3 +15,4 @@ fun_001549b0	mipsdiff+opaque-hw	2026-12-19	48d917a9ca99	FUN_001549b0: 498 runs, 
 host:FUN_00102280	mipsdiff-host	2026-12-19	48d917a9ca99	FUN_00102280: 1001 runs, 2/2 (100%)
 host:FUN_001a7740	mipsdiff-host	2026-12-19	48d917a9ca99	FUN_001a7740: 1001 runs, 2/2 (100%)
 host:FUN_00225fd8	mipsdiff-host	2026-12-19	48d917a9ca99	FUN_00225fd8: 3001 runs, 6/6 (100%)
+fun_00174750	mipsdiff	2026-12-19	48d917a9ca99	FUN_00174750: 20001 runs, 45/45 (100%), 15 justified unreachable; 6 uninitialised stack read sites (config/port_uninit.tsv)

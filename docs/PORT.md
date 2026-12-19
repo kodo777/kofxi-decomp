@@ -70,8 +70,10 @@ by CodeWarrior, both run in one R5900 interpreter (scripts/mipsdiff/ee.py), so F
   and counted (uninit-stack), with the first one shown; such runs still count for coverage. Every such read site goes to
   config/port_uninit.tsv with its evidence: the original is rerun with the stack prefilled 0x00 and 0xFF; when the results are
   identical the value never reaches a result and the site is decided `unused (auto)`. Any other site (fill-sensitive, or
-  read only by the attempt) needs a PORT_UNINIT decision by hand: what the PS2 leaves there (from an fnstat capture), as
-  zero / value V / unused, with the reason. portcensus lists the undecided ones.
+  read only by the attempt) needs a PORT_UNINIT decision by hand: what the PS2 leaves there (an fnstat capture, or a
+  snapshot where the bytes end up in a global), as zero / value V / unused, with the reason. scripts/passthrough_census.py
+  reads the table (kind uninit-stack): a read in the function's own code also needs the value in the source
+  (PORT_UNINIT_MEM / PORT_UNINIT, include/port.h), a read inside a library callee only the decision; --check fails otherwise.
 - Rows whose run made hardware-touching library calls opaque get method `+opaque-hw` and a note "fnstat pending": the
   function's own code is verified, the hardware behind the opaque call is not; they stay flagged for an fnstat check.
   `+opaque-listed` marks config/port_opaque.tsv use. `--record` replaces the unit's earlier row.

@@ -714,7 +714,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         for pc, t in justified: print('  0x%X %s: not covered, justified unreachable: %s' % (pc, ('not taken', 'taken')[t], just[(pc, t)]))
         print('  %d runs in %.0f s (%s; a run where the original faults is not an input: not compared), %d differences; branch directions covered %d/%d (%.1f%%)%s'
               % (sum(outcomes.values()), time.time() - t0, ', '.join('%s %d' % kv for kv in sorted(outcomes.items())), len(diffs), covered, need, pct,
-                 '; uncovered: ' + ', '.join(missing[:12]) + (' ...' if len(missing) > 12 else '') if missing else ''))
+                 '; uncovered: ' + ', '.join(missing[:40]) + (' ...' if len(missing) > 40 else '') if missing else ''))
         usites = []
         for (side, upc), (n_, sa, ins) in sorted(uninit_sites.items()):
             sens = '-'
