@@ -72,3 +72,7 @@
 0x11d378	scePadRead	libpad	32-byte DMA frame copy per port/slot, returns length
 0x1bbb70	ADXT_SetOutputMono	cri	CONFIRM name: one flag in the ADXT handle
 0x1017f0	sceGsExecLoadImage	libgraph	GIF channel 2 normal-mode sends: the 6-qword packet, then NLOOP qwords of image; -1 on a CHCR busy timeout
+0x225ef8	gssSetDgLevel	net	'[SetDgLevel][%d->%d]' with the 'gssSetDgLevel' tag string
+0x220150	netIFSetParam	net	prints 'EEnetParameters' with eenet_tpl/eenet_pri/eestacksz
+0x224798	gssInit	net	'gssInit', '[gss is already init.]'
+0x2eb928	gssMatchInit	net	'gssMatchInit', 'user_num invalid[%d]'
