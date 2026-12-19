@@ -21,6 +21,9 @@ docs/PORT-STATCHECK.md. This file is the working guide: how to build and run, an
 - Matched C is shared with the matching build. Any change for the port is behind a `PORT_*` mark in include/port.h (the
   original expression under `__MWERKS__`) and keeps `make verify` MATCH for every matched file touched.
 - Asm-only units get hand C in port/game/fix/ (README there).
+- `long` is 64-bit under CodeWarrior's EE ABI and 32-bit on i686: the port build preprocesses each game unit and rewrites every
+  plain `long` to `long long` in the preprocessed text before compiling (port/Makefile LONGFIX; -malign-double gives it the
+  EE's 8-byte alignment). The sources are untouched. Host code never uses plain `long` at an interface with game C.
 - Undefined behaviour the PS2 resolves one particular way (a `return;` in an int function, an uninitialised local) is marked
   where it occurs with the include/port.h marks: `PORT_RETURN(x)` / `PORT_UNINIT(x)` give the value the EE leaves in v0 or the
   register (argued from the MIPS and the callers), `PORT_FIX` marks a correction whose original behaviour is in the comment.
@@ -53,12 +56,37 @@ by CodeWarrior, both run in one R5900 interpreter (scripts/mipsdiff/ee.py), so F
   unmodelled syscall on an unmutated input makes check exit 3. Modelled without running them (listed in the record):
   SyncDCache (0x10D4B0), syscalls EndOfHeap, FlushCache, Deci2Call (absent on retail), Create/Delete/Signal/WaitSema, and
   PollSema whose success is part of the input.
+- Opaque library calls: a library function (outside every game unit) that does hardware I/O itself (a syscall, COP0, or a
+  hardware register page it builds) becomes opaque on both sides when a run reaches it: each call is recorded with its
+  argument registers (stack addresses normalised: the frames differ) and returns a value that is part of the input. The call
+  sequences must be equal too. A callee that reads a clock (timer registers, COP0 Count) is never opaque: decision A.
+- config/port_opaque.tsv makes a library function opaque from the start for one function under test, with a reason: for
+  branches that depend on library state the snapshot cannot reach (a finished file read on the main menu). The library code
+  is the same on both sides, so this only widens the inputs.
+- Runs that read a stack byte nothing wrote (garbage that differs between the two frames) are excluded and counted.
+- Branch directions no valid input reaches are listed with their reason in config/port_unreachable.tsv; they are reported as
+  justified and not required.
+- A word holding a code address of the function on each side (a saved return address a library copied into data) counts as
+  equal; the count is reported.
 - `mipsdiff.py validate [--captures] [--matched N]`: the interpreter's checks, run after any change to ee.py. Every real PCSX2
   fnstat capture (title KOF XI; the selftest's are skipped) must write what PCSX2 wrote and return what it returned, and N
   matched units linked from their own CodeWarrior objects must agree with the original on every run (2026-12-19: 13 of 13
   captures, 40 of 40 units).
 - `mipsdiff.py snapshot OUT`: the base image, read from a paused PCSX2 over PINE (fnstat's layout: RAM 0x100000-0x2000000, then
   the scratchpad), twice, refused if the reads differ.
+
+## Host versions of library functions
+Three kinds, tried in this order:
+- Recompiled (scripts/recomp.py, config/port_recomp.tsv): pure library code (no syscall, no COP0, no hardware register page used
+  as a base address) translated mechanically from the MIPS into C over an EE register context, generated into
+  build/port/gen/recomp.c at build time (never committed: it is derived from the original code). The listed functions get a
+  wrapper with the game's prototype; their library callees are recompiled too unless they have a host version or are game
+  code. EE frames use a 64 KB stack at 0x01FF0000-0x02000000 (the host malloc stops below it). Checked with
+  `mipsdiff.py check recomp --src build/port/gen/recomp.c --record` (the call tree of recompiled callees counts for coverage).
+- Pure hand C (port/sdk/pure/*.c): the same check (`--src port/sdk/pure/X.c --record`, recorded as host:NAME).
+- Hand host versions (port/sdk, port/cri): hardware, IOP, files, the clock. Values the PS2 leaves in memory come from the PCSX2
+  main-menu snapshot (build/mipsdiff/base.bin) where the code cannot decide them (handler ids, the pad frame, the IOP RPC
+  client block); each is cited at its use.
 
 ## M0: links and starts (headless to the frame loop)
 Done when the game runs N frames headless without a trap, the boot state matches a PCSX2 capture, and a trap report lists

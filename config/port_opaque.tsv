@@ -1,0 +1,2 @@
+# function	library address	reason (docs/PORT.md "Verifying attempts")
+fun_0014b8a0	0x1B1328	ADXF_GetStat: snd_pollAfsRead branches on a finished AFS read (stat 3); the main-menu snapshot has no read in flight

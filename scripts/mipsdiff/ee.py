@@ -96,6 +96,9 @@ class EE:
         self.syscalls = {}                              # number -> (name, fn(ee)): kernel calls modelled
         self.code_ranges = [(0x100000, 0x358400), (EXT_BASE, EXT_BASE + EXT_SIZE)]   # where a jump may land
         self.sema_next = 1; self.poll_fail = 0; self.poll_n = 0
+        self.libmap = None; self.lib_entry = 0           # bytearray per code word: 1 = library code
+        self.stack_win = None; self.stack_written = set(); self.uninit = 0   # uninitialised stack reads (see mipsdiff)
+        self.cmplog = None; self.prov = {}                # comparison log (see _cmplog_step)
 
     # memory
     def _where(self, a, n):
@@ -108,8 +111,8 @@ class EE:
             return self.ram, a
         if EXT_BASE <= a and a + n <= EXT_BASE + EXT_SIZE: return self.ext, a - EXT_BASE
         if SPR_BASE <= a and a + n <= SPR_BASE + SPR_SIZE: return self.spr, a - SPR_BASE
-        if 0x10000000 <= a < 0x10010000 or 0x11000000 <= a < 0x11010000 or 0x12000000 <= a < 0x12002000 or 0x1F800000 <= a < 0x1FA00000:
-            raise Hardware('hardware register 0x%08X' % a)     # EE registers, VU memory, GS privileged, IOP-side/SBUS
+        if 0x10000000 <= a < 0x10010000 or 0x11000000 <= a < 0x11010000 or 0x12000000 <= a < 0x12002000:
+            raise Hardware('hardware register 0x%08X' % a)     # EE registers, VU memory, GS privileged
         raise Fault('bad address 0x%08X' % a)
 
     def rd(self, a, n):
@@ -117,6 +120,10 @@ class EE:
         m, o = self._where(a, n)
         if self.reads is not None:
             base = (a & M32); self.reads.update(range(base, base + n))
+        if self.stack_win is not None:
+            b0 = a & M32
+            if self.stack_win[0] <= b0 < self.stack_win[1] and not all(x in self.stack_written for x in range(b0, b0 + n)):
+                self.uninit = self.uninit or b0
         if self.fn_reads is not None and self.fn_range[0] <= self.cur_pc < self.fn_range[1]:
             base = (a & M32); self.fn_reads.update(range(base, base + n))
         return int.from_bytes(m[o:o + n], 'little')
@@ -125,6 +132,7 @@ class EE:
         if a & (n - 1) and n > 1: raise Fault('unaligned %d-byte write at 0x%08X' % (n, a & M32))
         m, o = self._where(a, n)
         if self.undo is not None: self.undo.append((m, o, bytes(m[o:o + n]), a & M32))
+        if self.stack_win is not None: self.stack_written.update(range(a & M32, (a & M32) + n))
         m[o:o + n] = (v & ((1 << (8 * n)) - 1)).to_bytes(n, 'little')
 
     # registers
@@ -144,13 +152,18 @@ class EE:
         while pc != RETURN:
             if pc in models:
                 name, fm = models[pc]; self.models_used.add(name); fm(self)
-                pc = self.gpr[31] & M32; continue
+                pc = self.gpr[31] & M32
+                if self.libmap is not None and not (0x100000 <= pc < 0x358400 and self.libmap[(pc - 0x100000) >> 2]): self.lib_entry = 0
+                continue
             f = cache.get(pc)
             if f is None:
                 if pc & 3 or not any(lo <= pc < hi for lo, hi in self.code_ranges): raise Fault('jump to 0x%X (not code)' % pc)
                 f = cache[pc] = dec(pc)
             self.cur_pc = pc
-            t = f()
+            if self.cmplog is not None and self.cover is not None and self.cover[0] <= pc < self.cover[1]:
+                t = self._cmplog_step(pc, f)
+            else:
+                t = f()
             self.steps += 1
             if t is None: pc += 4; continue
             if self.steps > self.max_steps: raise Timeout('more than %d instructions' % self.max_steps)
@@ -163,9 +176,41 @@ class EE:
             d = cache.get(pc + 4)
             if d is None: d = cache[pc + 4] = dec(pc + 4)
             self.cur_pc = pc + 4
-            if d() is not None: raise Unsupported('branch in a delay slot at 0x%X' % (pc + 4))
+            if (self._cmplog_step(pc + 4, d) if self.cmplog is not None and self.cover[0] <= pc + 4 < self.cover[1] else d()) is not None: raise Unsupported('branch in a delay slot at 0x%X' % (pc + 4))
             self.steps += 1
+            if self.libmap is not None and kind == 'j':  # the library entry point the run is under (opaque calls, mipsdiff)
+                t2 = tgt & M32
+                new_lib = 0x100000 <= t2 < 0x358400 and self.libmap[(t2 - 0x100000) >> 2]
+                if not new_lib: self.lib_entry = 0
+                elif not self.lib_entry: self.lib_entry = t2
             pc = tgt & M32
+
+    LOADW = {32: 1, 33: 2, 35: 4, 36: 1, 37: 2, 39: 4, 55: 8}
+    def _cmplog_step(self, pc, f):
+        """runs one instruction of the function under test, remembering which address each register was loaded from and, at a
+        conditional branch on such a register, logging (pc, address, width, wanted value) in self.cmplog"""
+        m, o = self._where(pc, 4); w = int.from_bytes(m[o:o + 4], 'little')
+        op = w >> 26; rs = (w >> 21) & 31; rt = (w >> 16) & 31
+        if op in self.LOADW:
+            addr = (self.gpr[rs] + sx16(w & 0xFFFF)) & M32
+            t = f()
+            if rt: self.prov[rt] = (addr, self.LOADW[op], self.gpr[rt])
+            return t
+        g = self.gpr; prov = self.prov
+        def valid(r): p = prov.get(r); return p if p and p[2] == g[r] else None
+        if op in (10, 11):                              # slti/sltiu on a loaded value: the flag carries (address, threshold)
+            p = valid(rs); imm = sx16(w & 0xFFFF)
+            t = f()
+            if p and rt: prov[rt] = (p[0], p[1], g[rt], imm & M64)
+            return t
+        if op in (4, 5, 20, 21):
+            for a_, b_ in ((rs, rt), (rt, rs)):
+                p = valid(a_)
+                if p: self.cmplog.append((pc, p[0], p[1], p[3] if len(p) > 3 else g[b_] & M64))
+        elif op in (6, 7, 22, 23) or (op == 1 and rt in (0, 1, 2, 3)):
+            p = valid(rs)
+            if p: self.cmplog.append((pc, p[0], p[1], 0))
+        return f()
 
     # decoding: each instruction becomes a closure; branches return (kind, target or None); kind 'b' ordinary, 'l' likely, 'j' jump
     def decode(self, pc):
@@ -240,7 +285,9 @@ class EE:
                     name, f = self.syscalls[n]; self.models_used.add(name); f(self); return None
                 raise Hardware('syscall %d at 0x%X' % (n, pc))
             return syscall
-        if fn == 13: raise Unsupported('break at 0x%X' % pc)
+        if fn == 13:                                    # break: a trap (division-by-zero checks): the run faults
+            def brk(): raise Fault('break at 0x%X' % pc)
+            return brk
         if fn == 15: return lambda: None
         if fn == 16: return lambda: S(rd, self.hi)
         if fn == 17:

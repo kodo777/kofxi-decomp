@@ -7,7 +7,7 @@ hardware registers, COP0 or syscalls stay on fnstat.
       the interpreter's own checks: every real PCSX2 capture in build/fnstat (the interpreter's run of the original from before.bin
       must write what PCSX2 wrote and return what it returned), and N matched units linked from their CodeWarrior objects
       (identical code: every run must agree trivially, which exercises the linker and the harness)
-  mipsdiff.py check UNIT [--runs N] [--base IMAGE] [--seed S] [--record] [-v] [--src FILE (another source, e.g. a planted bug)]
+  mipsdiff.py check UNIT [--runs BUDGET (default 200000; stops early once every direction is covered after 20000)] [--base IMAGE] [--seed S] [--record] [-v] [--src FILE (another source, e.g. a planted bug)]
       the attempt nonmatching/UNIT.c compiled with CodeWarrior and linked at 0x02000000, against the original at its address, on the
       base image (a PCSX2 RAM snapshot: RAM 0x100000-0x2000000 then the scratchpad, fnstat's layout; default
       build/mipsdiff/base.bin) with randomised arguments and randomised bytes among those the original reads; runs are kept when
@@ -260,31 +260,122 @@ SYSCALLS = {                            # kernel calls with no clock or hardware
     69: ('PollSema', _poll),                # success or failure is part of the input (both get covered)
 }
 
+def opaque_model(addr, name):
+    """an opaque library function: records (address, argument registers) in m.trace, stack addresses as 'stack' (the two frames
+    differ), and returns the next value of the input's 'rets' list (0 when it runs out)"""
+    def f(m):
+        args = []
+        for r in arity(addr, m):
+            v = m.gpr[r] & M32
+            args.append('stack' if STACK_SP - STACK_WINDOW <= v < STACK_SP + 0x400 else v)
+        m.trace.append((addr, tuple(args)))
+        m.gpr[2] = ee.s32(m.rets[m.nret]) if m.nret < len(m.rets) else 0; m.nret += 1
+    return (name, f)
+
+_arity = {}
+def arity(f, m):
+    """the argument registers (a0-t3) the function reads before writing them, in program order over its whole body (a syscall
+    reads a0-a3); registers it never reads are not arguments (the caller leaves anything there)"""
+    if f not in _arity:
+        read, written = [], set()
+        for pc in range(f, func_end(f), 4):
+            w = int.from_bytes(m.ram[pc:pc + 4], 'little'); op = w >> 26; rs = (w >> 21) & 31; rt = (w >> 16) & 31; rd = (w >> 11) & 31
+            srcs = []; dst = None
+            if op == 0:
+                if (w & 63) == 12: srcs = [4, 5, 6, 7]
+                else: srcs = [rs, rt]; dst = rd
+            elif op in (8, 9, 10, 11, 12, 13, 14, 24, 25) or 32 <= op <= 39 or op in (55, 30): srcs = [rs]; dst = rt
+            elif op in (40, 41, 42, 43, 46, 63, 31, 44, 45): srcs = [rs, rt]
+            elif op in (4, 5, 20, 21): srcs = [rs, rt]
+            elif op in (1, 6, 7, 22, 23): srcs = [rs]
+            elif op == 28: srcs = [rs, rt]; dst = rd
+            elif op == 17 and rs == 4: srcs = [rt]                  # mtc1
+            for r in srcs:
+                if 4 <= r <= 11 and r not in written and r not in read: read.append(r)
+            if dst is not None: written.add(dst)
+        _arity[f] = sorted(read)
+    return _arity[f]
+
+def is_clock(detail):
+    """a hardware access that reads a clock: Timer 0-3 registers or COP0 Count (decision A: such functions stay on fnstat)"""
+    m = re.search(r'hardware register 0x([0-9A-F]+)', detail)
+    if m and 0x10000000 <= int(m.group(1), 16) < 0x10002000: return True
+    m = re.search(r'COP0 instruction 0x([0-9A-F]+)', detail)
+    return bool(m and (int(m.group(1), 16) >> 11) & 31 == 9)
+
+def genuine_hw(ram, pc, detail, inp=None):
+    """the hardware access is the library function's own I/O, not a wild pointer: a syscall or COP0 instruction, a function
+    that builds a hardware register page (lui 0x1000-0x12FF) itself, or a word-aligned EE register reached on an input
+    without memory mutations (a channel address from a library table, e.g. sceDmaGetChan's)"""
+    if 'syscall' in detail or 'COP0' in detail: return True
+    mm = re.search(r'hardware register 0x([0-9A-F]+)', detail)
+    if mm and not int(mm.group(1), 16) & 3 and inp is not None and not any(isinstance(x, int) for x in inp['mem']): return True
+    f0 = func_start(pc)
+    for q in range(f0, func_end(f0), 4):
+        w = int.from_bytes(ram[q:q + 4], 'little')
+        if w >> 26 == 15 and 0x1000 <= (w & 0xFFFF) < 0x1300: return True
+    return False
+
+def library_map(tree):
+    """1 for each code word that is library code: outside every game unit and outside the function under test's call tree"""
+    mp = bytearray(b'\1') * ((CODE_HI - CODE_LO) >> 2)
+    in_game(0)
+    for lo_, hi_ in _game + [(t, func_end(t)) for t in tree]:
+        a0, a1 = max(lo_, CODE_LO), min(hi_, CODE_HI)
+        if a0 < a1: mp[(a0 - CODE_LO) >> 2:(a1 - CODE_LO) >> 2] = bytes((a1 - a0) >> 2)
+    return mp
+
+_game = None
+def in_game(a):
+    """inside a game unit (matched C or an attempt): such code is never made opaque"""
+    global _game
+    if _game is None:
+        _game = []
+        for l in open(os.path.join(R, 'config/cfiles.tsv')):
+            p = l.rstrip('\n').split('\t')
+            if len(p) >= 3 and p[1].startswith('0x'): _game.append((int(p[1], 16), int(p[2], 16)))
+        for f in os.listdir(os.path.join(R, 'nonmatching')):
+            mm = re.match(r'fun_00([0-9a-f]{6})\.c$', f)
+            if mm: a0 = int(mm.group(1), 16); _game.append((a0, func_end(a0)))
+    return any(lo <= a < hi for lo, hi in _game)
+
+def func_start(a):
+    func_end(a)
+    import bisect
+    i = bisect.bisect_right(_labels, a) - 1
+    return _labels[i]
+
 # ---- one call ---------------------------------------------------------------------------------------------------------------
 class Result:
-    def __init__(self, status, detail='', mem=None, regs=None, steps=0, models=()):
+    def __init__(self, status, detail='', mem=None, regs=None, steps=0, models=(), trace=(), hwpc=None):
         self.status, self.detail, self.mem, self.regs, self.steps, self.models = status, detail, mem, regs, steps, set(models)
+        self.trace, self.hwpc = list(trace), hwpc
 
 class Machine:
     """one base image shared by every run: a run journals its writes (and the input mutation's) and undoes them afterwards"""
     def __init__(self, ram, spr, ext):
         self.ram, self.spr, self.ext = ram, spr, ext
         self.m = EE(ram, spr, ext); self.m.models = MODELS; self.m.syscalls = SYSCALLS
+        self.opaque = {}                                 # pc -> (name, model): library functions made opaque (opaque_model)
+        self.libmap = None                               # set by check: library code words (1), game code and the function under test (0)
 
-    def run(self, pc, args, fargs, mem=None, cover=None, fn_range=None, fn_reads=None, reads=None, max_steps=2_000_000):
+    def run(self, pc, args, fargs, mem=None, cover=None, fn_range=None, fn_reads=None, reads=None, max_steps=2_000_000, cmplog=None):
         m = self.m
+        m.cmplog = cmplog; m.prov = {}
         for regs in (m.gpr, m.gprh, m.fpr): regs[:] = [0] * 32      # in place: decoded instructions hold these lists
         m.lo = m.hi = m.lo1 = m.hi1 = m.acc = m.fcc = m.sa = 0
-        m.status = 0x70030C13; m.sema_next = 1; m.poll_n = 0; m.poll_fail = (mem or {}).get('poll', 0); m.steps = 0; m.max_steps = max_steps; m.models_used = set()
+        m.status = 0x70030C13; m.sema_next = 1; m.poll_n = 0; m.poll_fail = (mem or {}).get('poll', 0); m.models = {**MODELS, **self.opaque}; m.steps = 0; m.max_steps = max_steps; m.models_used = set()
         m.cover = cover; m.fn_range = fn_range; m.fn_reads = fn_reads; m.reads = reads
         m.undo = []
         for a, v in (mem or {}).items():
-            if a != 'poll': m.wr(a, 1, v)          # the input's byte changes, journaled like any write
+            if isinstance(a, int): m.wr(a, 1, v)          # the input's byte changes, journaled like any write
         nin = len(m.undo)
-        status, detail = 'ok', ''
+        status, detail = 'ok', ''; hwpc = None; hwentry = 0; m.lib_entry = 0; m.libmap = self.libmap
+        m.trace = []; m.rets = (mem or {}).get('rets', ()); m.nret = 0
+        m.stack_win = (STACK_SP - STACK_WINDOW, STACK_SP); m.stack_written = set(); m.uninit = 0
         try:
             m.call(pc, args, fargs, sp=STACK_SP)
-        except ee.Hardware as e: status, detail = 'hardware', str(e)
+        except ee.Hardware as e: status, detail = 'hardware', str(e); hwpc = m.cur_pc; hwentry = m.lib_entry
         except ee.Unsupported as e: status, detail = 'unsupported', str(e)
         except ee.Fault as e: status, detail = 'fault', re.sub(r' at 0x[0-9A-F]+$', '', str(e)) if 'unaligned' in str(e) else str(e)
         except ee.Timeout as e: status, detail = 'timeout', str(e)
@@ -302,23 +393,43 @@ class Machine:
             regs = {'v0': m.gpr[2], 'v1': m.gpr[3], 'f0': m.fpr[0]}
             regs.update({'s%d' % i: (m.gpr[16 + i], m.gprh[16 + i]) for i in range(8)}); regs['fp'] = (m.gpr[30], m.gprh[30]); regs['sp'] = m.gpr[29]
             regs.update({'f%d' % i: m.fpr[i] for i in range(20, 32)})
-        return Result(status, detail, written, regs, m.steps, m.models_used)
+        r = Result(status, detail, written, regs, m.steps, m.models_used, m.trace, hwpc); r.uninit = m.uninit; r.hwentry = hwentry
+        return r
 
     def byte(self, a, mem):
         if a in (mem or {}): return mem[a]
         bm, bo = self.m._where(a, 1); return bm[bo]
 
-def differences(mach, a, b, rtype, mem):
-    """a, b: Results of the original and the attempt on the same input. What differs (empty: equal)."""
+def differences(mach, a, b, rtype, mem, code=None, stats=None):
+    """a, b: Results of the original and the attempt on the same input. What differs (empty: equal). `code`: ((lo, hi) of the
+    original function, (lo, hi) of the attempt's code): an aligned word holding an address inside the original function on one
+    side and inside the attempt on the other is a code address (a saved return address copied into data) and counts as equal;
+    stats['codewords'] counts them."""
     if a.status != b.status: return ['outcome: original %s %s / attempt %s %s' % (a.status, a.detail, b.status, b.detail)]
     if a.status in ('hardware', 'unsupported', 'timeout'): return []
     out = []
+    if a.trace != b.trace:
+        k = next((i for i, (x, y) in enumerate(zip(a.trace, b.trace)) if x != y), min(len(a.trace), len(b.trace)))
+        out.append('opaque library calls differ at call %d: original %s / attempt %s' % (k, a.trace[k:k + 1], b.trace[k:k + 1]))
     d = []
     for addr in sorted(set(a.mem) | set(b.mem)):
         x = a.mem.get(addr); y = b.mem.get(addr)
         if x is None: x = mach.byte(addr, mem)
         if y is None: y = mach.byte(addr, mem)
         if x != y: d.append((addr, x, y))
+    if d and code:
+        (olo, ohi), (alo, ahi) = code
+        def word(res, w): return int.from_bytes(bytes(res.mem[w + k] if w + k in res.mem else mach.byte(w + k, mem) for k in range(4)), 'little')
+        keep = []; skip = set()
+        for addr, x, y in d:
+            w = addr & ~3
+            if w in skip: continue
+            if olo <= word(a, w) < ohi and alo <= word(b, w) < ahi:
+                skip.add(w)
+                if stats is not None: stats['codewords'] = stats.get('codewords', 0) + 1
+                continue
+            keep.append((addr, x, y))
+        d = keep
     if d: out.append('memory: %d bytes differ, first at 0x%X (original %02X, attempt %02X)' % (len(d), *d[0]))
     if a.status == 'ok':
         if rtype == 'i' and a.regs['v0'] & M32 != b.regs['v0'] & M32: out.append('v0: 0x%X / 0x%X' % (a.regs['v0'], b.regs['v0']))
@@ -354,8 +465,51 @@ def constants(ram, lo, hi):
             for d in (-1, 0, 1): out.add((v + d) & M32)
     return sorted(out)
 
+_unreach = None
+def unreachable():
+    """config/port_unreachable.tsv: branch directions of the original that no valid input reaches, each with its reason"""
+    global _unreach
+    if _unreach is None:
+        _unreach = {}
+        p = os.path.join(R, 'config/port_unreachable.tsv')
+        if os.path.exists(p):
+            for l in open(p):
+                c = l.rstrip('\n').split('\t')
+                if len(c) >= 3 and not c[0].startswith('#'): _unreach[(int(c[0], 16), 1 if c[1] == 'taken' else 0)] = c[2]
+    return _unreach
+
+def opaque_listed(fname):
+    """config/port_opaque.tsv: library functions made opaque from the start for one function under test (FUNCTION, LIBADDR,
+    reason): the library code is the same on both sides, so its result becomes an input and its call arguments are compared;
+    used when a branch depends on library state the snapshot cannot reach (e.g. a finished file read)"""
+    out = {}
+    p = os.path.join(R, 'config/port_opaque.tsv')
+    if os.path.exists(p):
+        for l in open(p):
+            c = l.rstrip('\n').split('\t')
+            if len(c) >= 3 and not c[0].startswith('#') and c[0].lower() in (fname.lower(), '*'): out[int(c[1], 16)] = c[2]
+    return out
+
+def recomp_tree(src, root, ram):
+    """for a file generated by scripts/recomp.py: root and the recompiled functions reachable from it in the original code"""
+    head = open(src).read(600)
+    m = re.search(r'Functions: ([0-9xA-Fa-f, ]+)', head)
+    if 'scripts/recomp.py' not in head or not m: return [root]
+    rec = {int(x, 16) for x in m.group(1).replace(',', ' ').split()}
+    seen = set(); todo = [root]
+    while todo:
+        f = todo.pop()
+        if f in seen: continue
+        seen.add(f)
+        for pc in range(f, func_end(f), 4):
+            w = int.from_bytes(ram[pc:pc + 4], 'little')
+            if w >> 26 == 3:
+                t = (w & 0x3FFFFFF) << 2
+                if t in rec: todo.append(t)
+    return sorted(seen)
+
 # ---- check -----------------------------------------------------------------------------------------------------------------
-def check(unit, runs, base, seed, record, verbose, src=None):
+def check(unit, runs, base, seed, record, verbose, src=None, min_runs=20000):
     src = src or os.path.join(R, 'nonmatching', unit + '.c')
     if not os.path.exists(src): die('no attempt %s' % src)
     obj = os.path.join(OUT, 'obj', unit + '.o'); compile_cw(src, obj)
@@ -376,11 +530,23 @@ def check(unit, runs, base, seed, record, verbose, src=None):
         if opc is None or not (CODE_LO <= opc < CODE_HI): continue
         rtype, params = signature(src, fname) or ('i', ['i'] * 4)
         lo, hi = opc, func_end(opc)
-        brs = branches(ram0, lo, hi); dic = constants(ram0, lo, hi)
+        tree = recomp_tree(src, opc, ram0)               # a recompiled function: its recompiled callees count too
+        brs = {}; dic = set()
+        for t in tree:
+            brs.update(branches(ram0, t, func_end(t))); dic |= set(constants(ram0, t, func_end(t)))
+        dic = sorted(dic)
+        if len(tree) > 1:
+            lo, hi = min(tree), max(func_end(t) for t in tree)
+            print('  recompiled call tree: %s' % ' '.join('0x%X' % t for t in sorted(tree)))
         cand = callsite_args(ram0, opc, len(params))
+        mach.libmap = library_map(tree)
+        mach.opaque = {}
+        for f0, why in opaque_listed(fname).items():
+            nm = next((n for n, v in symbols().items() if v == f0), 'FUN_%08x' % f0)
+            mach.opaque[f0] = opaque_model(f0, nm); print('  opaque library function: %s (0x%X; listed: %s)' % (nm, f0, why))
         print('%s (0x%X, %d bytes; attempt at 0x%X): %d conditional branches, %d parameters %s, returns %s; %d call sites seen'
               % (fname, opc, hi - lo, apc, len(brs), len(params), ''.join(params) or '-', rtype, max([len(c) for c in cand] or [0])))
-        cover = {}; corpus = []; diffs = []; outcomes = {}; used = set()
+        cover = {}; corpus = []; diffs = []; outcomes = {}; used = set(); stats = {}; hints = []; hinted = set(); just0 = unreachable()
         fn_reads = set()                                   # bytes the function's own instructions read (all runs)
         all_reads = set()                                  # bytes read anywhere in the call, callees included
         ints = [i for i, p in enumerate(params) if p != 'f']; flts = [i for i, p in enumerate(params) if p == 'f']
@@ -391,11 +557,16 @@ def check(unit, runs, base, seed, record, verbose, src=None):
             if c and r < .6: return rnd.choice(c)
             if r < .8: return rnd.choice(dic or INTERESTING) & M32
             return rnd.choice(INTERESTING) & M32 if p == 'i' else 0
-        def fresh(): return {'args': [val(p, i) for i, p in enumerate(params)], 'mem': {} if rnd.random() < .7 else {'poll': rnd.getrandbits(32)}}
+        def rets(): return tuple(rnd.choice((0, 0, 1, -1, 2, 3, 0x7FFFFFFF)) for _ in range(rnd.randrange(1, 9)))
+        def fresh():
+            m_ = {} if rnd.random() < .7 else {'poll': rnd.getrandbits(32)}
+            if mach.opaque: m_['rets'] = rets()
+            return {'args': [val(p, i) for i, p in enumerate(params)], 'mem': m_}
         def mutate(inp):
             n = {'args': list(inp['args']), 'mem': dict(inp['mem'])}
             fr = sorted(x for x in fn_reads if not (CODE_LO <= x < CODE_HI) and not (STACK_SP - STACK_WINDOW <= x < STACK_SP + 0x400) and not any(l <= x < h for l, h in shadow)); ar = sorted(x for x in all_reads if not any(l <= x < h for l, h in shadow))
             if rnd.random() < .05: n['mem']['poll'] = rnd.getrandbits(32)
+            if mach.opaque and rnd.random() < .15: n['mem']['rets'] = rets()
             for _ in range(rnd.choice((1, 1, 2, 3))):
                 if params and (not (fr or ar) or rnd.random() < .3):
                     i = rnd.randrange(len(params)); n['args'][i] = val(params[i], i)
@@ -410,26 +581,39 @@ def check(unit, runs, base, seed, record, verbose, src=None):
             return n
         t0 = time.time()
         for k in range(runs):
-            inp = fresh() if not corpus or rnd.random() < .1 else mutate(rnd.choice(corpus))
+            inp = hints.pop() if hints and rnd.random() < .5 else fresh() if not corpus or rnd.random() < .1 else mutate(rnd.choice(corpus))
             iargs = [inp['args'][i] for i in ints][:8]; fargs = [inp['args'][i] for i in flts][:8]
-            cov = {}; rd = set() if k < 50 or k % 25 == 0 else None
+            cov = {}; rd = set() if k < 50 or k % 25 == 0 else None; clog = []
             try:
-                a = mach.run(opc, iargs, fargs, inp['mem'], cover=(lo, hi, cov), fn_range=(lo, hi), fn_reads=fn_reads, reads=rd)
+                a = mach.run(opc, iargs, fargs, inp['mem'], cover=(lo, hi, cov), fn_range=(lo, hi), fn_reads=fn_reads, reads=rd, cmplog=clog)
                 b = mach.run(apc, iargs, fargs, inp['mem'])
             except ee.Fault:                                # the input's own byte changes hit a bad address: not an input
                 continue
+            hw = next((r for r in (a, b) if r.status == 'hardware' and r.hwpc is not None and not (lo <= r.hwpc < hi)
+                       and not (EXT_BASE <= r.hwpc < EXT_BASE + EXT_SIZE) and not in_game(r.hwpc) and not is_clock(r.detail)), None)
+            if hw is not None and genuine_hw(ram0, hw.hwpc, hw.detail, inp):
+                                                            # a library callee does hardware I/O: opaque on both sides, run again
+                f0 = hw.hwentry or func_start(hw.hwpc)       # where game code entered the library (the API boundary)
+                if f0 not in mach.opaque:
+                    nm = next((n for n, v in symbols().items() if v == f0), 'FUN_%08x' % f0)
+                    mach.opaque[f0] = opaque_model(f0, nm)
+                    print('  opaque library function: %s (0x%X; %s)' % (nm, f0, hw.detail))
+                    continue
             stop = [(r, who) for r, who in ((a, 'original'), (b, 'attempt')) if r.status in ('hardware', 'unsupported')]
             if stop and any(isinstance(x, int) for x in inp['mem']):
                 outcomes['wild'] = outcomes.get('wild', 0) + 1  # reached only through mutated memory (a wild pointer): not an input
                 continue
             for r, who in stop:
                 print('  not verifiable here (%s): %s (%s)' % (who, r.status, r.detail)); return 3
+            if a.status == 'ok' and (a.uninit or b.uninit):  # reads a stack byte nothing wrote: depends on garbage (the frames differ)
+                outcomes['uninit-stack'] = outcomes.get('uninit-stack', 0) + 1
+                continue
             outcomes[a.status] = outcomes.get(a.status, 0) + 1
             if a.status in ('fault', 'timeout'):            # the original crashes or loops on this input (a wild pointer or a cycle
                 continue                                    # from the mutation, a null): not an input the game gives it; not compared
             if rd: all_reads |= {x for x in rd if not (CODE_LO <= x < CODE_HI) and not (STACK_SP - STACK_WINDOW <= x < STACK_SP + 0x400)}
             used |= a.models | b.models
-            d = differences(mach, a, b, rtype, inp['mem'])
+            d = differences(mach, a, b, rtype, inp['mem'], ((lo, hi), (min(funcs.values()), EXT_BASE + EXT_SIZE)), stats)
             if d:
                 diffs.append((inp, d))
                 if len(diffs) <= 50:
@@ -444,27 +628,57 @@ def check(unit, runs, base, seed, record, verbose, src=None):
                     if c[t] and not e[t]: new = True
                     e[t] += c[t]
             if new and a.status == 'ok': corpus.append(inp)
+            if (new and k >= min_runs or k == min_runs) and all(cover.get(pc, [0, 0])[t] or (pc, t) in just0 for pc in brs for t in (0, 1)): break
+            if a.status == 'ok':                            # comparison hints toward directions still uncovered
+                for pc, addr, width, want in clog:
+                    c = cover.get(pc, [0, 0])
+                    if c[0] and c[1] or (CODE_LO <= addr < CODE_HI) or (STACK_SP - STACK_WINDOW <= addr < STACK_SP + 0x400) or any(l <= addr < h for l, h in shadow): continue
+                    key = (pc, addr, want)
+                    if key in hinted: continue
+                    hinted.add(key)
+                    for v in ((want, want + 1, want - 1) if want else (0, 1, -1, 0x80, -0x80)):
+                        n = {'args': list(inp['args']), 'mem': dict(inp['mem'])}
+                        for q in range(width): n['mem'][addr + q] = (v >> (8 * q)) & 255
+                        hints.append(n)
+                del hints[:-2000]
             if verbose and k % 500 == 0: print('  run %d: %d/%d directions, corpus %d, %d bytes read, %.0fs' % (k, sum((cover.get(pc, [0, 0])[0] > 0) + (cover.get(pc, [0, 0])[1] > 0) for pc in brs), 2 * len(brs), len(corpus), len(fn_reads), time.time() - t0))
-        covered = sum((cover.get(pc, [0, 0])[0] > 0) + (cover.get(pc, [0, 0])[1] > 0) for pc in brs)
-        need = 2 * len(brs)
+        just = unreachable()
+        dirs = [(pc, t) for pc in sorted(brs) for t in (0, 1)]
+        justified = [(pc, t) for pc, t in dirs if not cover.get(pc, [0, 0])[t] and (pc, t) in just]
+        covered = sum(1 for pc, t in dirs if cover.get(pc, [0, 0])[t])
+        need = len(dirs) - len(justified)
         pct = 100.0 * covered / need if need else 100.0
-        missing = ['0x%X %s' % (pc, ('not taken', 'taken')[t]) for pc in sorted(brs) for t in (0, 1) if not cover.get(pc, [0, 0])[t]]
+        missing = ['0x%X %s' % (pc, ('not taken', 'taken')[t]) for pc, t in dirs if not cover.get(pc, [0, 0])[t] and (pc, t) not in just]
+        for pc, t in justified: print('  0x%X %s: not covered, justified unreachable: %s' % (pc, ('not taken', 'taken')[t], just[(pc, t)]))
         print('  %d runs in %.0f s (%s; a run where the original faults is not an input: not compared), %d differences; branch directions covered %d/%d (%.1f%%)%s'
               % (sum(outcomes.values()), time.time() - t0, ', '.join('%s %d' % kv for kv in sorted(outcomes.items())), len(diffs), covered, need, pct,
                  '; uncovered: ' + ', '.join(missing[:12]) + (' ...' if len(missing) > 12 else '') if missing else ''))
+        used |= {'opaque ' + v[0] for v in mach.opaque.values()}
         if used: print('  modelled library functions: ' + ', '.join(sorted(used)))
+        if stats.get('codewords'): print('  %d words held a code address of the function on each side (a saved return address copied into data): equal' % stats['codewords'])
         ok = not diffs and covered == need and outcomes.get('ok', 0) > 0
         total_ok &= ok
-        summary.append((fname, sum(outcomes.values()), covered, need, len(diffs), sorted(used)))
+        summary.append((fname, sum(outcomes.values()), covered, need, len(diffs), sorted(used), len(justified), ok))
     if not summary: die('%s defines no function with a known original address' % unit, 3)
-    if total_ok and record:
+    is_recomp = 'scripts/recomp.py' in open(src).read(600)
+    is_pure = os.path.abspath(src).startswith(os.path.join(R, 'port/sdk/pure') + os.sep)
+    if record and (total_ok or is_recomp or is_pure) and any(it[7] for it in summary):
         sha = hashlib.sha1(open(base, 'rb').read()).hexdigest()[:12] if base else 'elf'
         vp = os.path.join(R, 'config/port_verified.tsv')
         new = not os.path.exists(vp)
         with open(vp, 'a') as f:
             if new: f.write('# unit\tmethod\tdate\tbase image\tfunction: runs, branch directions covered, modelled library functions (docs/PORT.md "Verifying attempts")\n')
-            f.write('%s\tmipsdiff\t%s\t%s\t%s\n' % (unit, time.strftime('%Y-%m-%d'), sha,
-                    '; '.join('%s: %d runs, %d/%d (%.0f%%)%s' % (n, r, c, t, 100.0 * c / t if t else 100, ', models ' + '+'.join(u) if u else '') for n, r, c, t, d, u in summary)))
+            def row(name, method, items):
+                f.write('%s\t%s\t%s\t%s\t%s\n' % (name, method, time.strftime('%Y-%m-%d'), sha, '; '.join(
+                    '%s: %d runs, %d/%d (%.0f%%)%s%s' % (n, r, c, t, 100.0 * c / t if t else 100, ', %d justified unreachable' % j if j else '',
+                    ', models ' + '+'.join(u) if u else '') for n, r, c, t, d, u, j, o in items)))
+            if is_recomp:
+                for it in summary:
+                    if it[7]: row('recomp:' + it[0], 'mipsdiff-recomp', [it])
+            elif is_pure:
+                for it in summary:
+                    if it[7]: row('host:' + it[0], 'mipsdiff-host', [it])
+            else: row(unit, 'mipsdiff', summary)
         print('recorded in config/port_verified.tsv')
     print('VERIFIED' if total_ok else 'NOT VERIFIED')
     return 0 if total_ok else 1
@@ -569,9 +783,10 @@ def main():
         bad = (validate_captures() if caps else 0) + (validate_matched(n, seed) if n else 0)
         sys.exit(1 if bad else 0)
     if cmd == 'check':
-        runs = int(opt('--runs', '2000')); base = opt('--base'); seed = int(opt('--seed', '1'))
+        runs = int(opt('--runs', '200000')); base = opt('--base'); seed = int(opt('--seed', '1'))
         rec = flag('--record'); v = flag('-v'); alt = opt('--src')
-        if alt and rec: die('--record verifies nonmatching/UNIT.c only')
+        if alt and rec and 'scripts/recomp.py' not in open(alt).read(600) and not os.path.abspath(alt).startswith(os.path.join(R, 'port/sdk/pure') + os.sep):
+            die('--record: nonmatching/UNIT.c, port/sdk/pure/*.c or a file generated by scripts/recomp.py')
         if base is None and os.path.exists(os.path.join(OUT, 'base.bin')): base = os.path.join(OUT, 'base.bin')
         if len(a) != 1: die(__doc__)
         sys.exit(check(a[0], runs, base, seed, rec, v, alt))

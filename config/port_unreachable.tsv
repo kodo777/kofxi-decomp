@@ -1,0 +1,12 @@
+# Branch directions of the original that no valid input reaches, so scripts/mipsdiff does not require them covered: address,
+# direction (taken / not taken), reason. Each reason names why the port cannot get there (docs/PORT.md 'Verifying attempts').
+0x10054C	not taken	sceGsSetDefDispEnv DTV/progressive output (omode not 2/3): reads the ROM version over IOP file calls; the port traps there (0x100438, 0x1004D8 host versions)
+0x10055C	not taken	sceGsSetDefDispEnv DTV path (as 0x10054C)
+0x10055C	taken	sceGsSetDefDispEnv DTV path (as 0x10054C)
+0x10069C	taken	sceGsSetDefDispEnv omode other than NTSC (2) and PAL (3): DTV path (as 0x10054C)
+0x1007AC	not taken	sceGsSetDefDispEnv DTV path (as 0x10054C)
+0x1007AC	taken	sceGsSetDefDispEnv DTV path (as 0x10054C)
+0x100608	taken	sceGsSetDefDispEnv division by width 0: the EE `break` trap (the original crashes; the recompiled code traps the same way)
+0x10066C	taken	sceGsSetDefDispEnv division by width 0 (as 0x100608)
+0x1006BC	taken	sceGsSetDefDispEnv division by width 0 (as 0x100608)
+0x100740	taken	sceGsSetDefDispEnv division by width 0 (as 0x100608)
