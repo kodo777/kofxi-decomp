@@ -26,12 +26,12 @@ def parse_obj(path, func):
         n, t, fl, ad, off, sz, lk, inf, al, es = struct.unpack_from('<IIIIIIIIII', d, shoff + i * shentsize)
         sh.append(dict(n=n, t=t, off=off, sz=sz, lk=lk, inf=inf, es=es))
     def name(tab, o): s = d[tab['off'] + o:]; return s[:s.index(b'\0')].decode()
-    text = next(i for i, s in enumerate(sh) if name(sh[shstrndx], s['n']) == '.text')
+    texts = {i for i, s in enumerate(sh) if name(sh[shstrndx], s['n']) == '.text'}   # one .text section per function in a multi-function unit
     sym = next(s for s in sh if s['t'] == 2); st = sh[sym['lk']]
-    start = size = None
+    start = size = text = None
     for i in range(sym['sz'] // 16):
         n, val, sz, info, oth, shn = struct.unpack_from('<IIIBBH', d, sym['off'] + i * 16)
-        if shn == text and name(st, n) == func: start, size = val, sz
+        if shn in texts and name(st, n) == func: start, size, text = val, sz, shn
     if start is None: raise KeyError('no symbol ' + func)
     return d, sh, text, start, size
 

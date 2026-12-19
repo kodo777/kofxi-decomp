@@ -2896,7 +2896,7 @@ segments:
       - [0x25DC80, .data, fun_00137710]
       - [0x25DC98, data, data5]
       - [0x25DD58, .data, fun_0013a500]
-      - [0x25DD84, data, data6]
+      - [0x25DD90, data, data6]
       - [0x25E4C0, .data, fun_0014d2f0]
       - [0x25E538, data, data7]
       - [0x262040, .data, fun_00164b90]

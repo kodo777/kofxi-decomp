@@ -489,6 +489,61 @@ simplify scan).
   `zext @72, i, 8`), a declaration to move, or a use count to change. explain_all.py puts the summary in config/parked_diag.tsv
   (6th column) and fn.py brief prints it.
 
+## Similar matched functions (scripts/similar.py; 2026-12-17)
+The idea comes from the Snowboard Kids 2 decomp ("The Long Tail of LLM-Assisted Decompilation"): late in a project, the C of the
+*matched* functions most similar to an unmatched one is the best reference an agent can get (the same compiler wrote both).
+`python3 -I scripts/similar.py ADDR [-n N] [--c K] [--max-chars C]` (agents: `fn.py similar ADDR ...`) turns each function's target
+words into normalised opcodes (mnemonic only: primary opcode plus the funct/fmt/sub-op fields; registers, immediates, offsets and
+call targets dropped) and ranks the `matched` queue rows whose C is in src/ by Levenshtein distance normalised to 0..1 (score = 1 -
+distance / longer length, as ethteck/coddog), bit-parallel (Myers/Hyyro) on Python ints. Prefilter: length ratio >= 0.5, call counts
+within half (at least 2 apart), same fpu flag (dropped if it leaves fewer than N). One query takes ~0.2 s; `--open` writes the top N
+of every open row to build/similar_open.tsv in under a second.
+- Check on 20 random matched functions: a top score >= 0.45 was the same family every time (scene_Id307_* screens, MainMenu_A/B/F,
+  challenge_judge*, actor partner checks, KeyConfig/settings pages, net_draw* lists, heap_alloc*); below 0.4 the hits are generic
+  look-alikes. 2026-12-17: 51 of 163 open rows have a hit >= 0.45 (26 >= 0.6).
+- Wired in: `fn.py info` lists the top 3 (`(weak)` below 0.45); `fn.py brief` (the parked-tier prompt) appends the C of the top 2
+  scoring >= 0.45 (`similar.py --prompt`, 4000 chars each at most); the match-function skill says to read them first.
+
+
+## Pick order, claim checks and the colouring tier (scripts/claimcheck.py, scripts/colortier.py; 2026-12-18)
+- **Pick order** (`fn.py peek --tier parked`): rows in config/parked_order.txt first; then rows whose newest note names a concrete untried
+  change or an unverified claim (`next_step()` in fn.py: "next step", "CODE MATCHES", "should be a full match", "unverified", or a `Next:` /
+  `Untried:` clause that names a source change, not only "permuter" or "find a way"); then structural rows with a matched function of similar
+  target code (scripts/similar.py score >= 0.45, build/similar_open.tsv, refreshed by `similar.py --open` in every pre-flight); then the rest;
+  by best % within each. Register-only rows at >= 99% get no Opus attempt at all (the colouring tier and the permuter take them).
+- **Claims are unverified** until `fn.py check` prints MATCH (0x13A500, 2026-12-18: a "CODE MATCHES" note hid a wrong data table and three
+  rotated registers). `fn.py brief` prints an `UNVERIFIED CLAIM` line for such a note. `scripts/claimcheck.py ADDR... | --all | --list`
+  builds the saved attempt of a row whose note (or the attempt's header comment) claims a match: a match is done and committed (`match: ...
+  verified by claimcheck`, exit 10); otherwise the note gets `[claimcheck DATE: the saved attempt builds to N%, not a match; the claim is
+  unverified]`, queue_pct is raised only if higher, and that is committed (`queue: claimcheck ...`). Once per version of an attempt
+  (build/claimcheck.tsv). batch.sh runs it on the parked row after each parked-tier attempt and with `--all` in pre-flight (CLAIMCHECK
+  replaces the command; exit 3 = tree not restored stops the batch).
+- **Colouring tier** (CPU only, no Claude): `scripts/colortier.py [ADDR...] [--min-pct P] [--max-min M] [--rounds N] [--list]`. For each open
+  register-only row (docs/PARKED.tsv), colorsolve.py --json on every function of the unit, then variants: a declaration moved before or after
+  the other of a "colour X before Y" pair of declared variables (and all such moves together); for a pair with no variable of its own, the
+  statements that mention the source names its value is made from (colorsolve `ysrc`/`xsrc`, through the nodes' definitions) moved up (Y) or
+  down (X) by one and two statements in their block. Each variant compiles standalone (build/ct/) and is compared word by word; the best that
+  differs in fewer words is the next round's base (3 rounds). A variant equal to the target goes through scripts/trysrc.py (fn.py start,
+  check, make verify) and is committed `match: ... via colortier`. Not applied, reported: spill-cost changes (a use count has no mechanical
+  source form), parameter pairs (the parameter list fixes their numbers). Reports build/colortier/<unit>.txt, tries build/colortier.tsv
+  (once per version of an attempt). Runs in batch.sh pre-flight and in scripts/permute_only.sh before the workers start, COLOR_TIER_MIN
+  minutes at most (default 20, 0 skips; test-batch exports 0).
+- scripts/trysrc.py: the shared try-a-source helper of both (write nonmatching, fn.py start, check; on a match fn.py done and a commit, else
+  rollback like permport).
+- Pilot (2026-12-18, the 18 register-only rows at >= 99%): no match; see docs/LOG.md.
+- test-batch (group parked): register-only >= 99% row skipped although listed first, a planted `Next:` note picked first, the brief's claim
+  warning, claimcheck on a planted claim (annotated, committed, a second run does nothing), the pre-flight and parked-outcome hooks with a stub
+  (exit 10 counted as a match, exit 3 stops), colortier.py on one row; group permute: permute_only.sh runs the colouring tier, then the worker.
+- **opt_unpromotetypes in the diagnostic native** (not done): sources with `#pragma opt_unpromotetypes on` (0x13A500 and one more in src/;
+  nonmatching 0x33BB40, 0x347AA0) stop with `not implemented: IRO_UnpromoteTypesLinear (0x0056D3E0)`, so explain/colorsolve/colortier
+  cannot see them. It needs the b198 functions IRO_UnpromoteTypesLinear (0x2E0 bytes), IRO_MarkUnpromotableTypesLinear (0x161),
+  IRO_MarkWalker (0x56D860, 0x460), IRO_CPTypeChecker (0x56DCC0, 0x764), IRO_SignedType (0x56EF90, 0x110), IRO_UnsignedType (0x56F0A0),
+  the helper at 0x56F1B0 and probably IRO_is_CPtypeequal (0x56EE20, 0x130), about 4.9 KB of x86, decompiled into ~/re/mwcc-diag (the other
+  callees are there already: CInt64.c, IroUtil.c, CParser.c). UnpromoteTypesLinear itself is decoded: optional mark pass; for every linear
+  node `rtype = unk18`; a typecast (Op1Arg, nodetype 0x32) whose unk18 equals its child's (or IRO_TypesEqual), not flag 0x80, cut out with
+  IRO_LocateFather_Cut_And_Paste_Without_Nopping becomes a Nop (expr NULL, IROLF_Reffed cleared); an int constant gets
+  `u.node->rtype = unk18`. The mark pass and the CP type checker are the bulk.
+
 ## Register pass-through census (scripts/passthrough_census.py, config/passthrough_known.tsv; 2026-12-13)
 Finds C that matches only because a MIPS register carries a value the C does not name: a function reading an argument
 register its C does not declare (`reads`), a caller using the v0 of a function whose C is void (`void-used`), a call with

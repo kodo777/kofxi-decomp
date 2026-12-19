@@ -12,7 +12,7 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R)
 GROUPS = ['stray', 'restart', 'alias', 'permok', 'parked', 'merge', 'auth', 'overnight', 'permute', 'guards', 'naming', 'members', 'doccommit']
 BATCH = [g for g in GROUPS if g != 'permute']   # every group that runs batch.sh (guards: its stale batch.lock check)
 MAP = {
-    'scripts/batch.sh': BATCH, 'scripts/fn.py': BATCH,
+    'scripts/batch.sh': BATCH, 'scripts/fn.py': BATCH, 'scripts/similar.py': BATCH,   # similar.py: fn.py info / brief (the parked-tier prompt)
     'scripts/overnight.sh': ['overnight'],
     'scripts/permute_only.sh': ['permute', 'overnight'], 'scripts/permute_all.sh': ['permute'], 'scripts/parked_perm.py': ['permute'],
     'scripts/nightly.sh': ['permute'],
@@ -21,13 +21,14 @@ MAP = {
     'scripts/structguard.py': ['alias'],
     'scripts/naming.py': ['naming'], 'scripts/membername.py': ['members'],
     'scripts/progress.py': ['parked'], 'scripts/diffkind.py': ['restart', 'parked', 'permute'],
+    'scripts/claimcheck.py': ['parked'], 'scripts/colortier.py': ['parked', 'permute'], 'scripts/trysrc.py': ['parked'],   # pre-flight hooks tested in parked
     'scripts/permport.py': ['stray'],          # runs in every pre-flight; the stray group is the cheapest full pre-flight
     'scripts/ignoreguard.sh': ['guards'],     # batch.sh pre-flight and the pre-commit hook
     'scripts/hooks/pre-commit': ['guards'],
     'scripts/renamelog.py': ['stray', 'naming', 'members'],   # permport (pre-flight), fn.py rename (naming), membername.py (members)
     'scripts/test-permport-rename.sh': [],     # its own worktree test, no batch scenario
     'scripts/tb_groups.py': ['guards'],
-    'scripts/permstats.py': [], 'scripts/permstatus.py': [], 'scripts/dumpscripts.py': [], 'scripts/parked_rescore.py': [], 'scripts/parked_survey.py': [], 'scripts/optsweep.py': [], 'scripts/fpu_census.py': [], 'scripts/fnstat/fnstat.py': [], 'scripts/fnstat/pine.py': [], 'scripts/fnstat/batch.py': [], 'scripts/fnstat/targets.tsv': [], 'scripts/fnstat/rt/ps2lib.c': [], 'scripts/fnstat/rt/rt.c': [], 'scripts/fnstat/rt/prelude.h': [], 'scripts/fpu_roundcheck.py': [], 'scripts/passthrough_census.py': [], 'scripts/explain.py': [], 'scripts/explain_all.py': [], 'scripts/colorsolve.py': [], 'scripts/slotcorpus.py': [], 'scripts/nativecheck.py': [], 'scripts/ubprobe.py': [],  # run by test-batch.sh itself on every pass, no scenario
+    'scripts/permstats.py': [], 'scripts/permstatus.py': [], 'scripts/dumpscripts.py': [], 'scripts/parked_rescore.py': [], 'scripts/parked_survey.py': [], 'scripts/optsweep.py': [], 'scripts/fpu_census.py': [], 'scripts/fnstat/fnstat.py': [], 'scripts/fnstat/pine.py': [], 'scripts/fnstat/batch.py': [], 'scripts/fnstat/targets.tsv': [], 'scripts/fnstat/rt/ps2lib.c': [], 'scripts/fnstat/rt/rt.c': [], 'scripts/fnstat/rt/prelude.h': [], 'scripts/fpu_roundcheck.py': [], 'scripts/passthrough_census.py': [], 'scripts/explain.py': [], 'scripts/calibrate.py': [], 'scripts/explain_all.py': [], 'scripts/colorsolve.py': ['parked'], 'scripts/slotcorpus.py': [], 'scripts/nativecheck.py': [], 'scripts/ubprobe.py': [],  # run by test-batch.sh itself on every pass, no scenario
 }
 def git(*a): return subprocess.run(['git', *a], capture_output=True, text=True)
 def say(*a): print(*a, file=sys.stderr)

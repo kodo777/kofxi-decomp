@@ -25,6 +25,7 @@
                             `retry ADDR` sends it to the retry tier; `deferred` lists them
   peek [--tier retry|todo|parked]  next address a batch would take; parked tier: rows listed in config/parked_order.txt first (file order; with an `only` line, listed rows only), then parked rows by best % (closest first, then smaller), skipping rows
                             already attempted in the current phase (config/parked_phase.txt, attempts in config/parked_attempts.tsv)
+  similar ADDR [-n N] [--c K]  matched functions whose target code is most similar (scripts/similar.py), --c K: with the C of the top K
   brief ADDR                the parked tier's prompt context: group cause and techniques (docs/PARKED-GROUPS.md, group from docs/PARKED.tsv /
                             config/parked_groups.tsv) and the row's own notes
   colorsolve ADDR [--src FILE]  register swaps: which value must be created first, or whose use count must change, so the colouring
@@ -94,9 +95,22 @@ def info(addr):
         w = struct.unpack_from('<I', elf, p - OFF)[0]
         if w >> 26 in (2, 3) and (w & 0x3FFFFFF) << 2 == addr: callers.append(p)
     A = starts(); print('callers:', ', '.join('%s+0x%x' % (uname(max(a for a in A if a <= p)), p - max(a for a in A if a <= p)) for p in callers) or 'none (maybe via function pointer / scene table)')
+    r = sh([PY, '-I', 'scripts/similar.py', '--brief', hex(addr), '-n', '3'])   # matched functions with the most similar target code
+    if r.returncode == 0 and r.stdout.strip():
+        print('similar matched functions (scripts/similar.py: opcode-sequence similarity, >= 0.45 is usually the same helper family; their C in src/ is byte-identical, '
+              'a reference for types, idioms and declaration order; `fn.py similar %s --c 2` prints it):\n' % hex(addr) + r.stdout.rstrip())
     d = sh([PY, '-I', 'scripts/draft.py', hex(addr)])
     print('--- m2c draft (a starting point only; it does not match CodeWarrior output as is) ---\n' + (d.stdout or d.stderr).strip() + '\n---')
     print('stub: src/%s.c  #include "symbols.h"   (shared externs live in src/symbols.h; addresses of new names go to calib/symbols.tsv)' % uname(addr).lower())
+NEXT_CLAIM = re.compile(r"next step|should be a (?:full|complete) match|CODE MATCHES|code matches|\bunverified\b|\[claimcheck |attempt limit hit", re.I)
+def next_step(note):   # the newest part of a queue note names a concrete, untried source change (or an unverified claim): the parked tier takes it first
+    n = re.sub(r'^\[explain[^\]]*\]\s*', '', note)[:700]
+    if NEXT_CLAIM.search(n): return True
+    for m in re.finditer(r'\b(?:Next|Untried)\s*(?:\([^)]*\))?:\s*([^.;]{0,160})', n, re.I):
+        t = re.sub(r'^(?:the )?permuter\b[^,]*(?:,|\bor\b)?\s*', '', m.group(1).strip(), flags=re.I)
+        if len(t) > 10 and not re.match(r'(?:find|look|see|anything)\b', t, re.I) and re.search(r"['`=*()]|\b(?:as|declare|declared|try|swap|pragma|int|unsigned|short|char|local|order|cast|volatile|before|after)\b", t):
+            return True
+    return False
 def read_pct():
     return {int(l.split('\t')[0], 0): float(l.split('\t')[1]) for l in open('config/queue_pct.tsv').read().split('\n') if l.strip()} if os.path.exists('config/queue_pct.tsv') else {}
 def write_pct(P): open('config/queue_pct.tsv', 'w').write(''.join('0x%x\t%s\n' % (a, P[a]) for a in sorted(P)))
@@ -145,13 +159,28 @@ elif cmd == 'peek':
             for p in glob.glob('/proc/[0-9]*/cmdline'):
                 try: inperm.update(x.upper() for x in re.findall(r'build/permuter/(FUN_[0-9a-fA-F]{8})\b', open(p, 'rb').read().decode('latin-1').replace('\0', ' ')))
                 except OSError: pass
+            # register-only rows at >= 99% get no Opus attempt at all (the colouring tier, scripts/colortier.py, and the permuter take them)
             cand = [c for _, c in R if c[8] == 'parked' and int(c[2], 16) not in done and not (kind.get(int(c[2], 16)) == 'register' and int(c[2], 16) not in ptried)
+                    and not (kind.get(int(c[2], 16)) == 'register' and P.get(int(c[2], 16), 0) >= 99)
                     and ('FUN_%08X' % int(c[2], 16)) not in inperm]
             # config/parked_order.txt (optional): listed rows first, in file order (e.g. phase 2: pragma-sweep rows by % after the pragma, then revived rows)
             order = {int(a, 16): i for i, a in enumerate(l.split()[0] for l in open('config/parked_order.txt') if l.startswith('0x'))} if os.path.exists('config/parked_order.txt') else {}   # rank among listed rows (not line number)
             if os.path.exists('config/parked_order.txt') and any(l.strip() == 'only' for l in open('config/parked_order.txt')):
                 cand = [c for c in cand if int(c[2], 16) in order]   # `only` line: unlisted rows wait for a later phase (scripts/parked_rescore.py --order)
-            cand.sort(key=lambda c: (order.get(int(c[2], 16), len(order)), -P.get(int(c[2], 16), -1), int(c[4]) if c[4].isdigit() else 0, int(c[2], 16)))
+            # after the listed rows: 0 = the newest note holds a concrete untried next step or an unverified claim (next_step()),
+            # 1 = structural rows with a matched function of similar target code (scripts/similar.py score >= 0.45, build/similar_open.tsv),
+            # 2 = the rest; by best % within each
+            sim = {}
+            if os.path.exists('build/similar_open.tsv'):
+                for l in open('build/similar_open.tsv'):
+                    p_ = l.rstrip('\n').split('\t')
+                    if len(p_) > 2 and p_[0].startswith('0x') and p_[1] == '1': sim[int(p_[0], 16)] = float(p_[2])
+            def tier(c):
+                a_ = int(c[2], 16)
+                if next_step(c[9]): return 0
+                if kind.get(a_) != 'register' and sim.get(a_, 0) >= 0.45: return 1
+                return 2
+            cand.sort(key=lambda c: (order.get(int(c[2], 16), len(order)), tier(c), -P.get(int(c[2], 16), -1), int(c[4]) if c[4].isdigit() else 0, int(c[2], 16)))
             c = cand[0] if cand else None
         else: c = next((c for _, c in R if c[8] == ('todo' if t == 'todo' else t)), None)
     else: c = next((c for _, c in R if c[8] == 'todo'), None) or next((c for _, c in R if c[8] == 'retry'), None)   # retry rows come last
@@ -308,8 +337,9 @@ elif cmd == 'asm':
 elif cmd == 'park':     # park ADDR "note" [--keep-note] : stop-loss after the batch/Opus/permuter stages; revisit after the struct and naming passes
     a = int(sys.argv[2], 0); c = next((c for _, c in rows()[1] if int(c[2], 16) == a), None)
     if c is None or c[8] == 'matched': sys.exit('0x%X is not in the queue or already matched' % a)
-    old = c[9] if c[8] != 'parked' else ''
-    setrow(a, 'parked', (sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] != '--keep-note' else 'stop-loss') + (' | batch note: ' + old if '--keep-note' in sys.argv and old else ''))
+    old = c[9]   # --keep-note keeps the old note on every row, an already parked one too (it was dropped there before 2026-12-18)
+    sep = ' / ' if c[8] == 'parked' else ' | batch note: '   # setrow writes every '|' as '/' (the cell separator)
+    setrow(a, 'parked', (sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] != '--keep-note' else 'stop-loss') + (sep + old if '--keep-note' in sys.argv and old else ''))
 elif cmd == 'block':    # block ADDR "reason" : blocked by tooling/data layout, not by source shape; never picked, shown separately in make status
     a = int(sys.argv[2], 0); c = next((c for _, c in rows()[1] if int(c[2], 16) == a), None)
     if c is None or c[8] == 'matched': sys.exit('0x%X is not in the queue or already matched' % a)
@@ -382,6 +412,10 @@ elif cmd == 'brief':    # brief ADDR : parked-tier prompt context (group notes +
           % (a, P.get(a, '?'), g or 'unknown', uname(a).lower()))
     if prior: print('Parked-tier attempts so far: ' + '; '.join('phase %s %s %s->%s' % (x[1], x[5], x[3], x[4]) for x in prior))
     print('Queue note: ' + c[9])
+    m_ = re.search(r'CODE MATCHES|code matches|should be a (?:full|complete) match|should (?:now )?match|\bunverified\b', c[9])
+    if m_: print('UNVERIFIED CLAIM: the note says "%s". Treat it as unverified until `fn.py check` prints MATCH: build the saved attempt first '
+                 '(fn.py start seeds it), compare word by word, and do not trust a claim that only reloc names differ (0x13A500 2026-12-18: '
+                 'its "CODE MATCHES" hid a wrong data table and three rotated registers).' % m_.group(0))
     if os.path.exists('config/parked_order.txt'):   # this phase's reason for picking the row (scripts/parked_rescore.py --order)
         o = next((l.rstrip('\n').split('\t') for l in open('config/parked_order.txt') if l.startswith('0x') and int(l.split()[0], 16) == a), None)
         if o and len(o) > 3: print('Why this row now: ' + o[3])
@@ -397,6 +431,11 @@ elif cmd == 'brief':    # brief ADDR : parked-tier prompt context (group notes +
                 print('Colouring solver (scripts/colorsolve.py replays the compiler\'s simplify exactly; `python3 -I scripts/fn.py colorsolve 0x%x` '
                       'for the details on your copy): %s. Values are numbered user variables first (declaration order), then compiler '
                       'temporaries (@NN); among values that leave simplify together the later-numbered is coloured first.' % (a, d[5]))
+    r = sh([PY, '-I', 'scripts/similar.py', '--prompt', hex(a), '--c', '2', '--max-chars', '4000'])   # the C of the most similar matched functions
+    if r.returncode == 0 and r.stdout.strip(): print(r.stdout.rstrip())
+elif cmd == 'similar':   # similar ADDR [similar.py options] : matched functions with the most similar target code (scripts/similar.py)
+    int(sys.argv[2], 0)   # a missing / non-numeric ADDR is a usage error (exit 2)
+    sys.exit(subprocess.run([PY, '-I', 'scripts/similar.py'] + sys.argv[2:]).returncode)
 elif cmd == 'parked-attempt':   # parked-attempt ADDR BEFORE AFTER RESULT : record one parked-tier attempt in the current phase
     a = int(sys.argv[2], 0); new = not os.path.exists('config/parked_attempts.tsv')
     with open('config/parked_attempts.tsv', 'a') as f:
