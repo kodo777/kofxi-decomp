@@ -1012,7 +1012,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1000 | 0x19f230 | rand_gameUnitFloat | 64 | scene-d2 | calls2 | rand_unitFloat rand_nextTableFloat | matched | src/fun_0019f120.c |
 | 1001 | 0x14cef0 | snd_checkSeSlotFree | 64 | scene-d2 | - |  | matched | src/fun_0014cef0.c |
 | 1002 | 0x14cb20 | snd_playBgmFromMemory | 96 | scene-d2 | calls4 | snd_setBgmTrackVolume 001b4a30 001bb010 001bc0e0 | matched | src/fun_0014cb20.c |
-| 1003 | 0x14aaf0 | FUN_0014aaf0 | 144 | scene-d2 | fpu |  | failed | best 95.7% (was 95.1%): table value loaded into float t first (t=(float)*p; f=f*s-t) moved mul result to target closer; all 6 declaration positions for t identical 95.66. Remaining: top constant lui order 999/250/255, div/mul FP register assignment (product still fv0 vs target ft0/f2), missing nop, 140 vs 136 bytes. |
+| 1003 | 0x14aaf0 | FUN_0014aaf0 | 144 | scene-d2 | fpu |  | failed | no new gain: z placement does not change FP regs/nop; reordering m/s/d drops to 81-85%; pragma variants (none, fold/dead/optimization4) stay 95.66 or worse; target constant lui order 999/250/255 and missing nop remain. |
 | 1004 | 0x14ab80 | FUN_0014ab80 | 192 | scene-d2 | fpu |  | matched | src/fun_0014ab80.c |
 | 1005 | 0x14ce20 | snd_findSeSlot | 208 | scene-d2 | - |  | matched | src/fun_0014ce20.c |
 | 1006 | 0x14cb80 | snd_playBgm | 224 | scene-d2 | calls4 | snd_setBgmTrackVolume 001b4a30 001bb010 001bbe20 | matched | src/fun_0014cb80.c |
