@@ -777,7 +777,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 765 | 0x3300b0 | FUN_003300b0 | 208 | leaf | - |  | matched | src/fun_003300b0.c |
 | 766 | 0x33ab40 | practice_applyGuardOption | 208 | leaf | - |  | matched | src/fun_0033ab40.c |
 | 767 | 0x12ee10 | gfx_cyclePalettes | 224 | leaf | - |  | matched | src/fun_0012ee10.c |
-| 768 | 0x141b90 | FUN_00141b90 | 224 | leaf | - |  | parked | parked tier 20261216-180849: 94.3% -> 94.4% (gain) / batch note: best 94.4%: loop through a separate 'short *s = (short *)b; s[i + 18] = 0' fixed the remainder addu operand order (94.3 -> 94.4). Left: b (p+0x3F0) is a code-generator temp n39 created after the loop induction var @27, so b=a1/ptr=a2 vs target b=a2/ptr=a1 (colorsolve: only that one constraint left), plus move a3,zero scheduled before the sb. No change from: b assigned first, s before b, i*2+b+0x24 form, register b, p += 0x3F0 reused as b, s = b+0x24 with s[i], decl order s first. Worse: opt_propagation off, opt_common_subs off, static inline helper (fully folds to a0 offsets), i=0 in the for. Next: permuter on this form; find a way to make p+0x3F0 a CSE temp (@NN) created before the induction var |
+| 768 | 0x141b90 | FUN_00141b90 | 224 | leaf | - |  | failed | no new gain: single short*/char* pointer forms, direct p+0x3F0 CSE, and moving b/i=0 assignment all keep the a1/a2 pointer swap and prologue schedule (92.6-94.4%). |
 | 769 | 0x14d580 | snd_getStageSurfaceType | 224 | leaf | rodata1 |  | matched | done before the queue existed |
 | 770 | 0x1654d0 | actor_getChildContactFlags | 224 | leaf | - |  | matched | src/fun_001654d0.c |
 | 771 | 0x181f40 | actor_branchCondLinkAtCamEdge | 224 | leaf | - |  | matched | src/fun_00181f40.c |

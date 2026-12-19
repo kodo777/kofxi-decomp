@@ -1,3 +1,4 @@
+/* NON-MATCHING best attempt: no new gain: single short* /char* pointer forms, direct p+0x3F0 CSE, and moving b/i=0 assignment all keep the a1/a2 pointer swap and prologue schedule (92.6-94.4%). */
 /* NON-MATCHING best attempt: best 94.4%: loop through a separate 'short *s = (short *)b; s[i + 18] = 0' fixed the remainder addu operand order (94.3 -> 94.4). Left: b (p+0x3F0) is a code-generator temp n39 created after the loop induction var @27, so b=a1/ptr=a2 vs target b=a2/ptr=a1 (colorsolve: only that one constraint left), plus move a3,zero scheduled before the sb. No change from: b assigned first, s before b, i*2+b+0x24 form, register b, p += 0x3F0 reused as b, s = b+0x24 with s[i], decl order s first. Worse: opt_propagation off, opt_common_subs off, static inline helper (fully folds to a0 offsets), i=0 in the for. Next: permuter on this form; find a way to make p+0x3F0 a CSE temp (@NN) created before the induction var */
 #include "symbols.h"
 
@@ -9,6 +10,8 @@ void FUN_00141b90(char *p)
     short *s;
     int i;
 
+    b = p + 0x3F0;
+    s = (short *)b;
     i = 0;
     *(unsigned short *)(p + 0xF2) = c;
     *(char *)(p + 0x438) = 3;
@@ -19,8 +22,6 @@ void FUN_00141b90(char *p)
     *(short *)(p + 0x432) = 0;
     *(short *)(p + 0x434) = 0;
     *(short *)(p + 0x436) = 0;
-    b = p + 0x3F0;
-    s = (short *)b;
     for (; i < 13; i++) {
         s[i + 18] = 0;
     }
