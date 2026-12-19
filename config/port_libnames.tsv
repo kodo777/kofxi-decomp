@@ -76,3 +76,6 @@
 0x220150	netIFSetParam	net	prints 'EEnetParameters' with eenet_tpl/eenet_pri/eestacksz
 0x224798	gssInit	net	'gssInit', '[gss is already init.]'
 0x2eb928	gssMatchInit	net	'gssMatchInit', 'user_num invalid[%d]'
+0x225fd8	gss_bufInit	net	CONFIRM name: {buf, buf, size} descriptor + memset, called by 0x20ED00 (net_initState)
+0x225f58	gss_dprintf	net	CONFIRM name: '[%s:%d]' prefix then scePrintf
+0x11e200	sceMcInit	libmc	binds the mcserv RPC (sceSifBindRpc loop), returns < 0 on failure

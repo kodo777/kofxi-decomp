@@ -10,3 +10,4 @@ int FUN_00220150(int a, int b, int c, int d, int e, int f)                      
 int FUN_00224798(void) { return 0; }                                              /* gssInit */
 int FUN_002eb928(int a, int b, void *work, int size)                              /* gssMatchInit(users, ?, work, 0xA000) */
 { (void)a; (void)b; (void)work; (void)size; return 0; }
+void FUN_00225f58(void) { }   /* gss debug print '[%s:%d]' + message (scePrintf): debug console only */
