@@ -6,9 +6,10 @@ R      := $(abspath ..)
 B      := $(R)/build/port
 CC     := gcc
 PY     := python3 -I
-# game: gnu99 as written; SSE floats with the EE's layout and rounding rules; implicit declarations are errors (port_protos.h)
+# game: gnu99 as written; SSE floats with the EE's layout and rounding rules; implicit declarations are errors (port_protos.h),
+# so are a missing return value (return-mismatch, return-type: docs/PORT.md 'Rules'); other warnings go to the object's .warn file
 GAMEFLAGS := -std=gnu99 -m32 -fno-pie -fno-pic -O2 -g -msse2 -mfpmath=sse -malign-double -fno-strict-aliasing -fwrapv \
-             -frounding-math -ffp-contract=off -fno-builtin -fcommon -w -Wno-error=int-conversion \
+             -frounding-math -ffp-contract=off -fno-builtin -fcommon -Werror=return-type -Wno-error=int-conversion \
              -Wno-error=incompatible-pointer-types \
              -include $(R)/port/include/port_prelude.h -include $(R)/port/include/port_protos.h -I$(R)/src -I$(R)/include -MMD -MP
 HOSTFLAGS := -std=gnu11 -m32 -D_FILE_OFFSET_BITS=64 -D_TIME_BITS=64 -fno-pie -O2 -g -msse2 -mfpmath=sse -Wall -Wno-unused-function -I$(R)/port/ps2rt -I$(R)/include \
@@ -27,7 +28,7 @@ all: $(B)/kofxi
 
 $(B)/gobj/%.o: $(R)/%.c
 	@mkdir -p $(dir $@)
-	@$(CC) $(GAMEFLAGS) -DPORT_UNIT_$(basename $(notdir $<)) -c $< -o $@
+	@$(CC) $(GAMEFLAGS) -DPORT_UNIT_$(basename $(notdir $<)) -c $< -o $@ 2>$@.warn || { grep -A3 'error' $@.warn; exit 1; }
 
 $(B)/obj/port/%.o: %.c
 	@mkdir -p $(dir $@)

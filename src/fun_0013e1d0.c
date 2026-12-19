@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "port.h"
 extern unsigned char tbl_3dc870[];
 extern unsigned char g_3dc970[];
 extern char *g_415ca8;
@@ -176,6 +177,8 @@ int com_getOpponentMoveId(char *a)
         }
         return r & 0xff;
     }
+    /* port: o == 0 falls off with v0 = o = 0 (beqzl s0 to the epilogue, 0x13E604) */
+    PORT_RETURN(0)
 }
 /* com_getMoveRangeLimit 0x13E6A0, 32 bytes */
 /* desc: Returns the range-band limit table entry for a move id. */

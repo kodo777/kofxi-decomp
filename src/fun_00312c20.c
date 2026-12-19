@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "port.h"
 
 #pragma pack(1)
 typedef struct { char pad; int v; } Unal;
@@ -15,5 +16,6 @@ int gfx_texSizeLog2(int a)
     if (a == 32) return 5;
     if (a == 16) return 4;
     if (a == 8) return 2;
-    ((Unal *)0)->v = 1;
+    ((Unal *)0)->v = 1;   /* the PS2 takes an address error here and never returns */
+    PORT_FIX(__builtin_trap();)
 }

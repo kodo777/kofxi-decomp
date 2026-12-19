@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "port.h"
 
 /* pool_allocSlot9eb900 0x1A49D0, 64 bytes */
 int *pool_allocSlot9eb900(void)
@@ -10,5 +11,6 @@ int *pool_allocSlot9eb900(void)
         if (p[3] == 0)
             return p;
     }
-    *(int *)1 = 1;
+    *(int *)1 = 1;   /* the PS2 takes an address error here and never returns */
+    PORT_FIX(__builtin_trap();)
 }

@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "port.h"
 #include "scene.h"
 extern int snd_pollStageBankStub(int);
 
@@ -53,4 +54,6 @@ int snd_stepMatchBankLoad(void)
         g_415d28 = 0;
         return 1;
     }
+    /* port: states 0, 1 and 9..0xFD return the caller's v0; the only caller, snd_updateFrame, discards the result */
+    PORT_RETURN(0)
 }

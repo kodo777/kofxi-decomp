@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "port.h"
 
 #pragma pack(1)
 typedef struct { char pad; int v; } Unal;
@@ -70,5 +71,6 @@ unsigned heap_arenaResize(int *id, unsigned addr, unsigned sz)
         }
         b = b->next;
     }
-    ((Unal *)0)->v = 1;
+    ((Unal *)0)->v = 1;   /* the PS2 takes an address error here and never returns */
+    PORT_FIX(__builtin_trap();)
 }

@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "port.h"
 #include "slot.h"
 
 extern void FUN_001b9d68(int, int, int);
@@ -23,4 +24,6 @@ float FUN_0014d700(unsigned char idx, float f)
             g_slots[idx].f4150 = v;
         }
     }
+    /* port: no value on the PS2 (f0 as left); the only caller, FUN_0014c760, discards it */
+    PORT_RETURN(0.0f)
 }

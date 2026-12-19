@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "port.h"
 #include "challenge.h"
 
 
@@ -37,5 +38,6 @@ Obj49C *challenge_judgeWinActorFlag80(void)
     default:
         break;
     }
-    challenge_checkMatchResult();
+    /* port: falls off with v0 from challenge_checkMatchResult, which the judge dispatcher reads as a byte (as in 0x3579C0) */
+    PORT_ONLY(return (Obj49C *)) challenge_checkMatchResult();
 }

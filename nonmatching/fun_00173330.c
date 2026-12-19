@@ -2,6 +2,7 @@
 #define g_padSlots g_padSlots_symbols_h
 #define FUN_00173330 FUN_00173330_funcs_h
 #include "symbols.h"
+#include "port.h"
 #undef g_padSlots
 #undef FUN_00173330
 
@@ -93,4 +94,6 @@ int FUN_00173330(int i, unsigned short a, int b)
         if (p->cnt >= 8) p->cnt = 7;
     }
     p->f22c = 1;
+    /* port: no value on the PS2 (v0 as left); the only caller, 0x16A050, discards it */
+    PORT_RETURN(0)
 }

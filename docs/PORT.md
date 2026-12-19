@@ -27,9 +27,11 @@ docs/PORT-STATCHECK.md. This file is the working guide: how to build and run, an
   - `return;` in a non-void function is an error in the port build (-Wreturn-mismatch). The four such units are marked
     (2026-12-19): 0x12EC30/0x12ED00 return -1 there, 0x3579C0 returns 0x01E00000 (read as byte 0, not finished) and passes
     challenge_checkMatchResult's value through on its other paths, and 0x141510 returns the signed X distance.
-  - Open: 13 functions fall off the end of a non-void function (gcc -Wreturn-type), whose callers may read v0: fun_0013e1d0,
-    fun_001427d0, fun_001429e0, fun_0014be50, fun_0014d700, fun_0019f750, fun_001a49d0, fun_001a54f0, fun_00312c20,
-    fun_00341640, fun_003416c0, fun_00356e10, and the attempt nonmatching/fun_00173330. Same audit; then -Werror=return-type. A result that depends on an unmarked case is not trusted.
+  - The 13 that fall off the end of a non-void function (2026-12-19): PORT_RETURN with the PS2's value where it is known
+    (0x13E5E0 returns 0 on its null path, 0x1429E0 returns x for x > 320, 0x356E10 passes challenge_checkMatchResult through)
+    or the result is discarded by every caller (0x14BE50, 0x14D700, 0x19F750, attempt 0x173330); PORT_FIX(__builtin_trap();)
+    where the end is unreachable (0x1427D0, the gallery pair 0x341640/0x3416C0) or follows the deliberate crash store
+    (0x1A49D0, 0x1A54F0, 0x312C20). The port build now fails on -Wreturn-type (other warnings: build/port/gobj/**.warn). A result that depends on an unmarked case is not trusted.
 
 ## M0: links and starts (headless to the frame loop)
 Done when the game runs N frames headless without a trap, the boot state matches a PCSX2 capture, and a trap report lists
