@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.4% (was 98.5%): split the high-byte assignments into cast-first then store (c=(unsigned char)(w>>16); s->w=c; d=(unsigned char)(w>>24); s->h=d) instead of chained c=s->w=w>>16 / d=s->h=w>>24; improves 98.5->99.4% (2244 target vs 2252 ours). Remaining: alpha block delay-slot lw hoisting and shifted branch offsets/register t0 vs a4. */
+/* NON-MATCHING best attempt: best 99.4% (was 99.4%, now target size 2244): with split c/d assignments revert/reverse the alpha branch to 'if (s->ramp.b5 == 255) alpha=s->ramp.val; else alpha=s->ramp.b5;' so code size matches target 2244 bytes and most nops/moves align. Remaining: branch opcode polarity (target beq vs ours bne), missing duplicated 'lw v0,0x30(a0)' in the branch delay slot, and daddu/addiu on loop i. */
 /* NON-MATCHING best attempt: best 98.5%: (was 97.4%) declare 's' before px/py (colorsolve hint: x->s1, s->s3, 97.7), 'short py, px' order (px s1/py s2, 97.9), wrap the loop in 'if (!(o->f270 & 4)) {...}' instead of early return (bnez to shared epilogue, 98.5), 'int res' declared before pal (fixes 0x100/0x110 slots). unsigned short i gave daddiu but adds andi masks (97.8, reverted). Remaining: w in a1 (target a2) with c/d split order (target: srl a1,w,16; andi v0,a1,0xff; sb a1; sq v0,0xc0; srl v0,w,24; andi s7 - try c=(u8)(w>>16) separate from s->w, or s->w = c after); alpha block delay slots (target lw v0,0x30(a0) of g_menuCtx->f30 hoisted into both arms of the b5!=255 if; we have nops); i++ is daddiu in target (int gives addiu; ushort adds masks: try long/u8 w/o masks); continue-target nop before daddiu; 8 bytes long overall */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define actor_selectColorEffect FUN_0012eef0_shared_h
@@ -213,10 +213,10 @@ void FUN_00206df0(MenuObj *o)
                 FUN_00127120(g_menuCtx->f6E, &D_9BF240[D_3998A0[g_menuCtx->f0]][g_menuCtx->f20 * 256 + s->pal * 16], 32);
             }
             pal = g_menuCtx->f6E;
-            if (s->ramp.b5 != 255) {
-                alpha = s->ramp.b5;
-            } else {
+            if (s->ramp.b5 == 255) {
                 alpha = s->ramp.val;
+            } else {
+                alpha = s->ramp.b5;
             }
             if (g_menuCtx->f30) {
                 alpha = 255;
