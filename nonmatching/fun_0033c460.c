@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 83.5%: parked 2026-12-14: int locals mask=arg&0xffff,id=arg&0xff (75.8%) fix both odd nops (loop-1 nop gone, loop-2 nop after p++ present) and the andi register pair a2/a1, but both andi schedule before the g_1dde891 store (target: after it, interleaved with lui 892) whether assigned in declarations or after the g_1dde891=0 statement -> source position is ignored: rule 2/3 (andi uncovers/has height via loop uses) beats statement order before colouring, so the andi must lose height or be created later (e.g. computed inside a block/after li i). Loop-2 lui order still p before table (rule: tie keeps statement order; table addr is created by the for-loop, after p). Next: int locals + explicit table pointer t assigned before p; pragma opt_propagation off / opt_common_subs off with the int-locals form */
+/* NON-MATCHING best attempt: best 84.2% (was 83.5%): use g_3d33d2 table symbol directly and loop i=0..7 storing g_1dde890=i+1 (instead of g_3d33d0[i] for i=1..8); gets the g_3d33d2 reloc and closer loop schedule at 84.18%, 176 target vs 184 ours; remaining extra addiu i+1/nop and register swaps a3/a1 in second loop. */
 #include "symbols.h"
 
 /* FUN_0033c460 0x33C460, 176 bytes
@@ -11,7 +11,7 @@
  * The 83.5% form is the same without mask/id: (unsigned char)arg == g_3d33d0[i] and
  * (unsigned short)arg & g_3d33b8[i] (as saved in commit cab6938e7).
  */
-extern unsigned short g_3d33d0[];
+
 
 void FUN_0033c460(int arg)
 {
@@ -28,9 +28,9 @@ void FUN_0033c460(int arg)
     g_1dde893 = 0;
     g_1dde894 = 0;
     g_1dde895 = 0;
-    for (i = 1; i < 9; i++) {
-        if (id == g_3d33d0[i]) {
-            g_1dde890 = i;
+    for (i = 0; i < 8; i++) {
+        if (id == g_3d33d2[i]) {
+            g_1dde890 = i + 1;
         }
     }
     p = &g_1dde891;
