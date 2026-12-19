@@ -406,7 +406,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 394 | 0x324230 | director_setQuadAlpha | 48 | leaf | - |  | matched | src/fun_00324230.c |
 | 395 | 0x328300 | director_ctrlOpWait | 48 | leaf | - |  | matched | src/fun_00328300.c |
 | 396 | 0x328410 | director_spriteOpWait | 48 | leaf | - |  | matched | src/fun_00328410.c |
-| 397 | 0x328760 | FUN_00328760 | 48 | leaf | - |  | failed | best 98.0%: only addu operand order differs (target b+a with a->x loaded first; ours a+b). Tried b->x+a->x (95.8%, b loaded first), temps short/int, += , casts, struct copy (21.9%). |
+| 397 | 0x328760 | FUN_00328760 | 48 | leaf | - |  | matched | src/fun_00328760.c |
 | 398 | 0x328860 | director_spriteOpSetFlip | 48 | leaf | - |  | matched | src/fun_00328860.c |
 | 399 | 0x32a850 | obj_scriptRequest | 48 | leaf | - |  | matched | src/fun_0032a850.c |
 | 400 | 0x32b4b0 | obj_scriptOpAddVar | 48 | leaf | - |  | matched | src/fun_0032b4b0.c |
