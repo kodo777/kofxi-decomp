@@ -2709,7 +2709,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2697 | 0x1449b0 | bullet_cmdJumpIfOffsetInRange | 512 | rest | calls3,fpu | actor_requestScriptJump math_compareOp 003046e0 | matched | src/fun_001449b0.c |
 | 2698 | 0x157460 | fx_opRecenterFighters | 512 | rest | calls1,fpu | math_fabsf | matched | src/fun_00157460.c |
 | 2699 | 0x15cbe0 | gfx_stepQuadSideColor | 512 | rest | calls1 | gfx_selectQuadSide | matched | src/fun_0015cbe0.c |
-| 2700 | 0x167020 | FUN_00167020 | 512 | rest | calls2 | pad_toDirBitInput file_getGamePlayPack5Entry5 | parked | parked tier 20261215-222501: 99.8% (register 1/125) -> permuter / batch note: best 99.8%: int a1 param, compare 'p[0] <= (unsigned char)a1' but index 'p[(a1 & 0xff) + 1]' (two zext spellings: no shared CSE temp, so the lhu p[0] is created before the zext and the c/n colouring flips to target; 95.5 -> 99.8, whole schedule fixed). Left: one word, addu v0,v1,v0 vs target addu v0,v0,v1 for the p[t+1] address (p + t*2); (p+1)[t] and p[t+1] give the same. Next: *(p + t + 1), ((u16*)((char*)p + t*2))[1], t*2 in a temp, or swap operands t+1/1+t; also tried opt_propagation off (worse), 'n = p[0]' local (no effect, harmless). |
+| 2700 | 0x167020 | FUN_00167020 | 512 | rest | calls2 | pad_toDirBitInput file_getGamePlayPack5Entry5 | matched | src/fun_00167020.c |
 | 2701 | 0x167800 | actor_checkCmdGaugeCost | 512 | rest | calls2 | 00167e00 side_getGaugeValue | matched | src/fun_00167800.c |
 | 2702 | 0x16b500 | actor_beginStateEntry | 512 | rest | calls1,rodata1 | actor_turnAround | matched | src/fun_0016b500.c |
 | 2703 | 0x171d40 | pad_getSlotHistoryInput | 512 | rest | calls1,rodata1 | pad_slotAccessStub | matched | src/fun_00171d40.c |
