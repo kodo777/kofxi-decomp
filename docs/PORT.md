@@ -33,6 +33,33 @@ docs/PORT-STATCHECK.md. This file is the working guide: how to build and run, an
     where the end is unreachable (0x1427D0, the gallery pair 0x341640/0x3416C0) or follows the deliberate crash store
     (0x1A49D0, 0x1A54F0, 0x312C20). The port build now fails on -Wreturn-type (other warnings: build/port/gobj/**.warn). A result that depends on an unmarked case is not trusted.
 
+## Verifying attempts (scripts/mipsdiff, decision B of 2026-12-19)
+An unmatched attempt runs in the port only once it is verified (config/port_verified.tsv; portgen links the rest as traps,
+PORT_ATTEMPTS=explore runs them anyway for exploration only). Verification compares the original MIPS with the attempt compiled
+by CodeWarrior, both run in one R5900 interpreter (scripts/mipsdiff/ee.py), so FPU modelling cannot create or hide a difference.
+- `python3 -I scripts/mipsdiff/mipsdiff.py check UNIT [--runs N] [--base IMAGE] [--record] [-v]`: the attempt is linked at
+  0x02000000 (symbols by name from config/symbol_addrs.txt; an anonymous data section found in the original image without
+  relocations is bound to the original's memory; a relocated one, a jump table, stays private and its original range is never
+  mutated). Inputs: the base image (a PCSX2 RAM snapshot, default build/mipsdiff/base.bin; without one the ELF's load image),
+  arguments from the original's call sites and the function's own constants, and mutated bytes among those read during the
+  call (callees included; never code, .rodata 0x3D4700-0x405700 or the stack window). A run is kept when it reaches a new branch
+  direction of the original. Compared after each run: every byte written outside the stack window, v0 or f0 by the prototype,
+  callee-saved registers. A run where the original faults or loops (a wild pointer from the mutation) is not an input and is
+  not compared; an attempt that faults where the original returns is a difference. Differences go to build/mipsdiff/diffs/.
+- Verified = no difference and every branch direction of the original covered; --record appends the unit with its runs,
+  coverage and modelled library functions to config/port_verified.tsv. An uncovered direction leaves it unverified (it needs a
+  better base image, or a justification that it is unreachable recorded with the row).
+- Hardware stays on fnstat (decision A): an EE register, COP0 other than the Status/DI/EI interrupt guard, the clock or an
+  unmodelled syscall on an unmutated input makes check exit 3. Modelled without running them (listed in the record):
+  SyncDCache (0x10D4B0), syscalls EndOfHeap, FlushCache, Deci2Call (absent on retail), Create/Delete/Signal/WaitSema, and
+  PollSema whose success is part of the input.
+- `mipsdiff.py validate [--captures] [--matched N]`: the interpreter's checks, run after any change to ee.py. Every real PCSX2
+  fnstat capture (title KOF XI; the selftest's are skipped) must write what PCSX2 wrote and return what it returned, and N
+  matched units linked from their own CodeWarrior objects must agree with the original on every run (2026-12-19: 13 of 13
+  captures, 40 of 40 units).
+- `mipsdiff.py snapshot OUT`: the base image, read from a paused PCSX2 over PINE (fnstat's layout: RAM 0x100000-0x2000000, then
+  the scratchpad), twice, refused if the reads differ.
+
 ## M0: links and starts (headless to the frame loop)
 Done when the game runs N frames headless without a trap, the boot state matches a PCSX2 capture, and a trap report lists
 the library functions M1 needs next.

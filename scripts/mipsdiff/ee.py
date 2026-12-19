@@ -1,0 +1,586 @@
+"""R5900 (EE) interpreter for scripts/mipsdiff (docs/PORT.md 'Verifying attempts'): runs one function call on a RAM image.
+
+The original MIPS and a non-matching attempt compiled with CodeWarrior run in this same interpreter, so a modelling error in it
+affects both alike; it is validated against PCSX2 captures (mipsdiff.py validate). Scope: what game code uses. Anything outside it
+raises Unsupported (the function is then not verifiable here); a hardware register, COP0 or syscall raises Hardware (the function
+stays on fnstat, decision of 2026-12-19).
+
+Memory: EE RAM 0x00000000-0x01FFFFFF (KSEG0/1 and the 0x20/0x30 uncached mirrors fold onto it), the scratchpad 0x70000000 (16 KB),
+and an extra region at 0x02000000 where mipsdiff links the attempt. Floats: IEEE single with round toward zero, denormal operands
+read as zero, tiny results flushed to zero, overflow saturated to +-FLT_MAX (PCSX2's "chop" mode with clamping, the EE's documented
+behaviour); an operand with exponent 255 (no such value on the EE: PCSX2 clamps it) raises Unsupported.
+"""
+from fractions import Fraction
+import math, struct
+
+M64 = (1 << 64) - 1
+M32 = 0xFFFFFFFF
+RAM_SIZE = 0x02000000
+EXT_BASE, EXT_SIZE = 0x02000000, 0x00100000
+SPR_BASE, SPR_SIZE = 0x70000000, 0x4000
+RETURN = 0x7FFFFFF0          # ra of the call: reaching it ends the run
+FLT_MAX = 0x7F7FFFFF
+
+
+class Unsupported(Exception): pass
+class Hardware(Exception): pass
+class Fault(Exception): pass
+class Timeout(Exception): pass
+
+
+def s32(x):
+    x &= M32
+    return x | 0xFFFFFFFF00000000 if x & 0x80000000 else x
+def i32(x):
+    x &= M32
+    return x - (1 << 32) if x & 0x80000000 else x
+def i64(x):
+    x &= M64
+    return x - (1 << 64) if x & (1 << 63) else x
+def sx16(x): return x - 0x10000 if x & 0x8000 else x
+
+
+# ---- floats ---------------------------------------------------------------------------------------------------------------
+def f2q(b):
+    """float32 bits -> exact Fraction (denormals as zero)"""
+    e = (b >> 23) & 0xFF
+    if e == 0: return Fraction(0)
+    if e == 255: raise Unsupported('fpu: operand with exponent 255 (0x%08X)' % b)
+    m = (b & 0x7FFFFF) | 0x800000; e -= 150
+    q = Fraction(m << e) if e >= 0 else Fraction(m, 1 << -e)
+    return -q if b >> 31 else q
+
+def q2f(q, neg_zero=False):
+    """exact value -> float32 bits, rounded toward zero, flushed to zero below FLT_MIN, saturated at FLT_MAX"""
+    if q == 0: return 0x80000000 if neg_zero else 0
+    sign = 0x80000000 if q < 0 else 0
+    v = -q if q < 0 else q
+    n, d = v.numerator, v.denominator
+    e = n.bit_length() - d.bit_length()
+    if (n << -e if e < 0 else n) < (d << e if e > 0 else d): e -= 1     # now 2^e <= v < 2^(e+1)
+    if e > 127: return sign | FLT_MAX
+    if e < -126: return sign
+    sh = 23 - e
+    m = (n << sh) // d if sh >= 0 else n // (d << -sh)
+    return sign | ((e + 127) << 23) | (m & 0x7FFFFF)
+
+def fsqrt(b):
+    q = abs(f2q(b))                     # the EE takes the square root of |x|
+    if q == 0: return 0
+    n, d = q.numerator, q.denominator
+    s = 60
+    r = math.isqrt((n << (2 * s)) // d)
+    return q2f(Fraction(r, 1 << s))
+
+
+# ---- the machine ----------------------------------------------------------------------------------------------------------
+class EE:
+    def __init__(self, ram, spr=None, ext=None):
+        self.ram = ram                                  # bytearray(RAM_SIZE)
+        self.spr = spr if spr is not None else bytearray(SPR_SIZE)
+        self.ext = ext if ext is not None else bytearray(EXT_SIZE)
+        self.gpr = [0] * 32; self.gprh = [0] * 32       # low and high 64 bits of the 128-bit registers
+        self.lo = self.hi = self.lo1 = self.hi1 = 0
+        self.sa = 0
+        self.status = 0x70030C13      # COP0 Status as user code sees it: EIE (bit 16) and IE set
+        self.fpr = [0] * 32; self.acc = 0; self.fcc = 0
+        self.cache = {}
+        self.cover = None                               # (lo, hi, dict) : conditional branches in [lo, hi) -> {taken: count}
+        self.reads = None                               # set of byte addresses read (inputs), when recording
+        self.steps = 0; self.max_steps = 5_000_000
+        self.models = {}                                # pc -> (name, fn(ee)): library functions modelled, not run
+        self.undo = None                                # list of (buffer, offset, old bytes, address) when journaling writes
+        self.fn_range = None; self.fn_reads = None      # bytes read by instructions in [lo, hi) (the function itself)
+        self.cur_pc = 0
+        self.models_used = set()
+        self.syscalls = {}                              # number -> (name, fn(ee)): kernel calls modelled
+        self.code_ranges = [(0x100000, 0x358400), (EXT_BASE, EXT_BASE + EXT_SIZE)]   # where a jump may land
+        self.sema_next = 1; self.poll_fail = 0; self.poll_n = 0
+
+    # memory
+    def _where(self, a, n):
+        a &= M32
+        t = a >> 28
+        if t in (2, 3): a &= 0x0FFFFFFF
+        elif t >= 8: a &= 0x1FFFFFFF
+        if a + n <= RAM_SIZE:
+            if a < 0x80000: raise Fault('kernel memory 0x%X' % a)
+            return self.ram, a
+        if EXT_BASE <= a and a + n <= EXT_BASE + EXT_SIZE: return self.ext, a - EXT_BASE
+        if SPR_BASE <= a and a + n <= SPR_BASE + SPR_SIZE: return self.spr, a - SPR_BASE
+        if 0x10000000 <= a < 0x10010000 or 0x11000000 <= a < 0x11010000 or 0x12000000 <= a < 0x12002000 or 0x1F800000 <= a < 0x1FA00000:
+            raise Hardware('hardware register 0x%08X' % a)     # EE registers, VU memory, GS privileged, IOP-side/SBUS
+        raise Fault('bad address 0x%08X' % a)
+
+    def rd(self, a, n):
+        if a & (n - 1) and n > 1: raise Fault('unaligned %d-byte read at 0x%08X' % (n, a & M32))
+        m, o = self._where(a, n)
+        if self.reads is not None:
+            base = (a & M32); self.reads.update(range(base, base + n))
+        if self.fn_reads is not None and self.fn_range[0] <= self.cur_pc < self.fn_range[1]:
+            base = (a & M32); self.fn_reads.update(range(base, base + n))
+        return int.from_bytes(m[o:o + n], 'little')
+
+    def wr(self, a, n, v):
+        if a & (n - 1) and n > 1: raise Fault('unaligned %d-byte write at 0x%08X' % (n, a & M32))
+        m, o = self._where(a, n)
+        if self.undo is not None: self.undo.append((m, o, bytes(m[o:o + n]), a & M32))
+        m[o:o + n] = (v & ((1 << (8 * n)) - 1)).to_bytes(n, 'little')
+
+    # registers
+    def g(self, r): return self.gpr[r]
+    def s(self, r, v):
+        if r: self.gpr[r] = v & M64
+
+    def call(self, pc, args=(), fargs=(), sp=0x01FF0000):
+        self.gpr[29] = sp; self.gpr[31] = RETURN
+        for r, v in zip((4, 5, 6, 7, 8, 9, 10, 11), args): self.gpr[r] = v & M64
+        for r, v in zip((12, 13, 14, 15, 16, 17, 18, 19), fargs): self.fpr[r] = v & M32
+        self.run(pc)
+
+    def run(self, pc):
+        cache = self.cache; dec = self.decode
+        models = self.models
+        while pc != RETURN:
+            if pc in models:
+                name, fm = models[pc]; self.models_used.add(name); fm(self)
+                pc = self.gpr[31] & M32; continue
+            f = cache.get(pc)
+            if f is None:
+                if pc & 3 or not any(lo <= pc < hi for lo, hi in self.code_ranges): raise Fault('jump to 0x%X (not code)' % pc)
+                f = cache[pc] = dec(pc)
+            self.cur_pc = pc
+            t = f()
+            self.steps += 1
+            if t is None: pc += 4; continue
+            if self.steps > self.max_steps: raise Timeout('more than %d instructions' % self.max_steps)
+            kind, tgt = t
+            if self.cover is not None and kind != 'j' and self.cover[0] <= pc < self.cover[1]:
+                c = self.cover[2].setdefault(pc, [0, 0]); c[1 if tgt is not None else 0] += 1
+            if tgt is None:                              # branch not taken
+                pc += 8 if kind == 'l' else 4            # likely: the delay slot is skipped; otherwise it runs next
+                continue
+            d = cache.get(pc + 4)
+            if d is None: d = cache[pc + 4] = dec(pc + 4)
+            self.cur_pc = pc + 4
+            if d() is not None: raise Unsupported('branch in a delay slot at 0x%X' % (pc + 4))
+            self.steps += 1
+            pc = tgt & M32
+
+    # decoding: each instruction becomes a closure; branches return (kind, target or None); kind 'b' ordinary, 'l' likely, 'j' jump
+    def decode(self, pc):
+        w = self.rd_code(pc)
+        op = w >> 26; rs = (w >> 21) & 31; rt = (w >> 16) & 31; rd = (w >> 11) & 31; sa = (w >> 6) & 31; fn = w & 63
+        imm = w & 0xFFFF; simm = sx16(imm)
+        G = self.gpr; S = self.s
+        try:
+            if op == 0: return self.special(pc, w, rs, rt, rd, sa, fn)
+            if op == 1: return self.regimm(pc, rs, rt, simm)
+            if op in (2, 3):
+                tgt = (pc + 4) & 0xF0000000 | (w & 0x3FFFFFF) << 2
+                if op == 2: return lambda: ('j', tgt)
+                def jal():
+                    G[31] = pc + 8; return ('j', tgt)
+                return jal
+            if 4 <= op <= 7 or 20 <= op <= 23:
+                kind = 'l' if op >= 20 else 'b'; o = op & 3; tgt = pc + 4 + (simm << 2)
+                if o == 0: return lambda: (kind, tgt if G[rs] == G[rt] else None)
+                if o == 1: return lambda: (kind, tgt if G[rs] != G[rt] else None)
+                if o == 2: return lambda: (kind, tgt if i64(G[rs]) <= 0 else None)
+                return lambda: (kind, tgt if i64(G[rs]) > 0 else None)
+            if op == 8 or op == 9:
+                def addiu(): S(rt, s32(G[rs] + simm))
+                return addiu                             # addi's overflow trap: never taken by game code (CW emits addiu)
+            if op == 10: return lambda: S(rt, 1 if i64(G[rs]) < simm else 0)
+            if op == 11: return lambda: S(rt, 1 if G[rs] < (simm & M64) else 0)
+            if op == 12: return lambda: S(rt, G[rs] & imm)
+            if op == 13: return lambda: S(rt, G[rs] | imm)
+            if op == 14: return lambda: S(rt, G[rs] ^ imm)
+            if op == 15: return lambda: S(rt, s32(imm << 16))
+            if op == 16: return self.cop0(pc, w, rs, rt, rd, fn)
+            if op == 17: return self.cop1(pc, w, rs, rt, rd, sa, fn, simm)
+            if op == 18: return self.cop2(pc, w)
+            if op == 24 or op == 25: return lambda: S(rt, G[rs] + simm)
+            if op == 28: return self.mmi(pc, w, rs, rt, rd, sa, fn)
+            return self.loadstore(pc, w, op, rs, rt, simm)
+        except (Unsupported, Hardware) as e:
+            err = e
+            def bad(): raise err
+            return bad
+
+    def rd_code(self, pc):
+        m, o = self._where(pc, 4)
+        return int.from_bytes(m[o:o + 4], 'little')
+
+    def special(self, pc, w, rs, rt, rd, sa, fn):
+        G = self.gpr; S = self.s
+        if fn == 0: return lambda: S(rd, s32(G[rt] << sa))
+        if fn == 2: return lambda: S(rd, s32((G[rt] & M32) >> sa))
+        if fn == 3: return lambda: S(rd, s32(i32(G[rt]) >> sa))
+        if fn == 4: return lambda: S(rd, s32(G[rt] << (G[rs] & 31)))
+        if fn == 6: return lambda: S(rd, s32((G[rt] & M32) >> (G[rs] & 31)))
+        if fn == 7: return lambda: S(rd, s32(i32(G[rt]) >> (G[rs] & 31)))
+        if fn == 8: return lambda: ('j', G[rs])
+        if fn == 9:
+            def jalr():
+                t = G[rs]; S(rd, pc + 8); return ('j', t)
+            return jalr
+        if fn == 10:
+            def movz():
+                if G[rt] == 0: S(rd, G[rs])
+            return movz
+        if fn == 11:
+            def movn():
+                if G[rt] != 0: S(rd, G[rs])
+            return movn
+        if fn == 12:
+            def syscall():
+                n = self.gpr[3] & M32
+                if n in self.syscalls:
+                    name, f = self.syscalls[n]; self.models_used.add(name); f(self); return None
+                raise Hardware('syscall %d at 0x%X' % (n, pc))
+            return syscall
+        if fn == 13: raise Unsupported('break at 0x%X' % pc)
+        if fn == 15: return lambda: None
+        if fn == 16: return lambda: S(rd, self.hi)
+        if fn == 17:
+            def mthi(): self.hi = G[rs]
+            return mthi
+        if fn == 18: return lambda: S(rd, self.lo)
+        if fn == 19:
+            def mtlo(): self.lo = G[rs]
+            return mtlo
+        if fn == 20: return lambda: S(rd, G[rt] << (G[rs] & 63))
+        if fn == 22: return lambda: S(rd, G[rt] >> (G[rs] & 63))
+        if fn == 23: return lambda: S(rd, i64(G[rt]) >> (G[rs] & 63))
+        if fn in (24, 25):
+            sign = fn == 24
+            def mult():
+                a, b = (i32(G[rs]), i32(G[rt])) if sign else (G[rs] & M32, G[rt] & M32)
+                p = a * b; self.lo = s32(p); self.hi = s32(p >> 32); S(rd, self.lo)
+            return mult
+        if fn in (26, 27):
+            sign = fn == 26
+            def div():
+                self.lo, self.hi = divide(G[rs], G[rt], sign)
+            return div
+        if fn in (32, 33): return lambda: S(rd, s32(G[rs] + G[rt]))
+        if fn in (34, 35): return lambda: S(rd, s32(G[rs] - G[rt]))
+        if fn == 36: return lambda: S(rd, G[rs] & G[rt])
+        if fn == 37: return lambda: S(rd, G[rs] | G[rt])
+        if fn == 38: return lambda: S(rd, G[rs] ^ G[rt])
+        if fn == 39: return lambda: S(rd, ~(G[rs] | G[rt]))
+        if fn == 40: return lambda: S(rd, self.sa)
+        if fn == 41:
+            def mtsa(): self.sa = G[rs] & 0xF
+            return mtsa
+        if fn == 42: return lambda: S(rd, 1 if i64(G[rs]) < i64(G[rt]) else 0)
+        if fn == 43: return lambda: S(rd, 1 if G[rs] < G[rt] else 0)
+        if fn in (44, 45): return lambda: S(rd, G[rs] + G[rt])
+        if fn in (46, 47): return lambda: S(rd, G[rs] - G[rt])
+        if fn == 56: return lambda: S(rd, G[rt] << sa)
+        if fn == 58: return lambda: S(rd, G[rt] >> sa)
+        if fn == 59: return lambda: S(rd, i64(G[rt]) >> sa)
+        if fn == 60: return lambda: S(rd, G[rt] << (sa + 32))
+        if fn == 62: return lambda: S(rd, G[rt] >> (sa + 32))
+        if fn == 63: return lambda: S(rd, i64(G[rt]) >> (sa + 32))
+        raise Unsupported('SPECIAL function %d (0x%08X) at 0x%X' % (fn, w, pc))
+
+    def regimm(self, pc, rs, rt, simm):
+        G = self.gpr; tgt = pc + 4 + (simm << 2)
+        kind = 'l' if rt in (2, 3, 18, 19) else 'b'
+        if rt in (0, 2): return lambda: (kind, tgt if i64(G[rs]) < 0 else None)
+        if rt in (1, 3): return lambda: (kind, tgt if i64(G[rs]) >= 0 else None)
+        if rt in (16, 17, 18, 19):
+            lt = rt in (16, 18)
+            def bal():
+                c = i64(G[rs]) < 0 if lt else i64(G[rs]) >= 0
+                G[31] = pc + 8
+                return (kind, tgt if c else None)
+            return bal
+        raise Unsupported('REGIMM %d at 0x%X' % (rt, pc))
+
+    def loadstore(self, pc, w, op, rs, rt, simm):
+        G = self.gpr; S = self.s; R = self.rd; W = self.wr; F = self.fpr
+        def ea(): return (G[rs] + simm) & M32
+        if op == 32: return lambda: S(rt, (lambda v: v - 0x100 if v & 0x80 else v)(R(ea(), 1)))
+        if op == 33: return lambda: S(rt, (lambda v: v - 0x10000 if v & 0x8000 else v)(R(ea(), 2)))
+        if op == 35: return lambda: S(rt, s32(R(ea(), 4)))
+        if op == 36: return lambda: S(rt, R(ea(), 1))
+        if op == 37: return lambda: S(rt, R(ea(), 2))
+        if op == 39: return lambda: S(rt, R(ea(), 4))
+        if op == 55: return lambda: S(rt, R(ea(), 8))
+        if op == 40: return lambda: W(ea(), 1, G[rt])
+        if op == 41: return lambda: W(ea(), 2, G[rt])
+        if op == 43: return lambda: W(ea(), 4, G[rt])
+        if op == 63: return lambda: W(ea(), 8, G[rt])
+        if op == 30:
+            def lq():
+                a = ea() & ~15; v = R(a, 16)
+                if rt: G[rt] = v & M64; self.gprh[rt] = v >> 64
+            return lq
+        if op == 31:
+            def sq():
+                a = ea() & ~15; W(a, 16, G[rt] | self.gprh[rt] << 64)
+            return sq
+        if op == 49:
+            def lwc1(): F[rt] = R(ea(), 4)
+            return lwc1
+        if op == 57: return lambda: W(ea(), 4, F[rt])
+        if op in (47, 51): return lambda: None         # cache, pref
+        if op in (34, 38, 42, 46, 26, 27, 44, 45):     # unaligned pieces: lwl lwr swl swr ldl ldr sdl sdr
+            return self.unaligned(op, rt, ea)
+        if op in (54, 62): raise Unsupported('lqc2/sqc2 (VU0) at 0x%X' % pc)
+        raise Unsupported('opcode %d (0x%08X) at 0x%X' % (op, w, pc))
+
+    def unaligned(self, op, rt, ea):
+        G = self.gpr; S = self.s
+        n = 8 if op in (26, 27, 44, 45) else 4
+        left = op in (34, 42, 26, 44)
+        def f():
+            a = ea(); base = a & ~(n - 1); k = a & (n - 1)
+            mem = self.rd(base, n); r = G[rt] & ((1 << (8 * n)) - 1)
+            mask = (1 << (8 * n)) - 1
+            if op in (34, 26):                           # lwl/ldl: high bytes of the register from memory up to a
+                sh = 8 * (n - 1 - k); v = (r & ((1 << sh) - 1)) | ((mem << sh) & mask)
+            elif op in (38, 27):                         # lwr/ldr: low bytes from memory from a
+                sh = 8 * k; v = (r & ~(mask >> sh) & mask) | (mem >> sh)
+            elif op in (42, 44):                         # swl/sdl
+                sh = 8 * (n - 1 - k); v = (mem & ~(mask >> sh) & mask) | (r >> sh)
+                self.wr(base, n, v); return
+            else:                                        # swr/sdr
+                sh = 8 * k; v = (mem & ((1 << sh) - 1)) | ((r << sh) & mask)
+                self.wr(base, n, v); return
+            if n == 4:
+                if op == 38 and k != 0: S(rt, (G[rt] & ~M32) | (v & M32))   # lwr with k > 0 keeps the upper word
+                else: S(rt, s32(v))
+            else: S(rt, v)
+        return f
+
+    def mmi(self, pc, w, rs, rt, rd, sa, fn):
+        G = self.gpr; H = self.gprh; S = self.s
+        def q(r): return G[r] | H[r] << 64
+        def setq(r, v):
+            if r: G[r] = v & M64; H[r] = (v >> 64) & M64
+        def lanes(v, bits): m = (1 << bits) - 1; return [(v >> (i * bits)) & m for i in range(128 // bits)]
+        def pack(ls, bits): m = (1 << bits) - 1; return sum((x & m) << (i * bits) for i, x in enumerate(ls))
+        if fn in (0, 1, 32, 33):                        # madd maddu madd1 maddu1
+            sign = fn in (0, 32); p1 = fn >= 32
+            def madd():
+                a, b = (i32(G[rs]), i32(G[rt])) if sign else (G[rs] & M32, G[rt] & M32)
+                lo, hi = (self.lo1, self.hi1) if p1 else (self.lo, self.hi)
+                acc = ((hi & M32) << 32 | (lo & M32)) + a * b
+                lo, hi = s32(acc), s32(acc >> 32)
+                if p1: self.lo1, self.hi1 = lo, hi
+                else: self.lo, self.hi = lo, hi
+                S(rd, lo)
+            return madd
+        if fn == 16: return lambda: S(rd, self.hi1)
+        if fn == 18: return lambda: S(rd, self.lo1)
+        if fn == 17:
+            def mthi1(): self.hi1 = G[rs]
+            return mthi1
+        if fn == 19:
+            def mtlo1(): self.lo1 = G[rs]
+            return mtlo1
+        if fn in (24, 25):
+            sign = fn == 24
+            def mult1():
+                a, b = (i32(G[rs]), i32(G[rt])) if sign else (G[rs] & M32, G[rt] & M32)
+                p = a * b; self.lo1 = s32(p); self.hi1 = s32(p >> 32); S(rd, self.lo1)
+            return mult1
+        if fn in (26, 27):
+            sign = fn == 26
+            def div1(): self.lo1, self.hi1 = divide(G[rs], G[rt], sign)
+            return div1
+        if fn == 4:
+            def plzcw():
+                r = []
+                for x in (G[rs] & M32, G[rs] >> 32):
+                    b = x >> 31; n = 0
+                    for i in range(30, -1, -1):
+                        if (x >> i) & 1 != b: break
+                        n += 1
+                    r.append(n)
+                S(rd, r[0] | r[1] << 32)
+            return plzcw
+        if fn in (52, 54, 55, 60, 62, 63):              # psllh psrlh psrah psllw psrlw psraw
+            bits = 16 if fn < 60 else 32; kind = fn & 3
+            def pshift():
+                ls = lanes(q(rt), bits); m = (1 << bits) - 1
+                if kind == 0: ls = [(x << sa) & m for x in ls]
+                elif kind == 2: ls = [x >> sa for x in ls]
+                else: ls = [((x - (1 << bits) if x >> (bits - 1) else x) >> sa) & m for x in ls]
+                setq(rd, pack(ls, bits))
+            return pshift
+        sub = (w >> 6) & 31
+        if fn == 48 and sub in (0, 1, 3):              # pmfhl.lw / .uw / .lh
+            def pmfhl():
+                lo, hi = lanes(self.lo | self.lo1 << 64, 32), lanes(self.hi | self.hi1 << 64, 32)
+                if sub == 0: setq(rd, pack([lo[0], hi[0], lo[2], hi[2]], 32))
+                elif sub == 1: setq(rd, pack([lo[1], hi[1], lo[3], hi[3]], 32))
+                else:
+                    l16, h16 = lanes(self.lo | self.lo1 << 64, 16), lanes(self.hi | self.hi1 << 64, 16)
+                    setq(rd, pack([l16[0], l16[2], h16[0], h16[2], l16[4], l16[6], h16[4], h16[6]], 16))
+            return pmfhl
+        def lanewise(bits, f):
+            def g(): setq(rd, pack([f(a, b) for a, b in zip(lanes(q(rs), bits), lanes(q(rt), bits))], bits))
+            return g
+        if fn == 8:                                     # MMI0
+            if sub == 0: return lanewise(32, lambda a, b: a + b)
+            if sub == 1: return lanewise(32, lambda a, b: a - b)
+            if sub == 4: return lanewise(16, lambda a, b: a + b)
+            if sub == 5: return lanewise(16, lambda a, b: a - b)
+            if sub == 8: return lanewise(8, lambda a, b: a + b)
+            if sub == 9: return lanewise(8, lambda a, b: a - b)
+            if sub == 18:                               # pextlw
+                return lambda: setq(rd, (G[rt] & M32) | (G[rs] & M32) << 32 | (G[rt] >> 32) << 64 | (G[rs] >> 32) << 96)
+            if sub == 19:                               # ppacw
+                return lambda: setq(rd, (G[rt] & M32) | (H[rt] & M32) << 32 | (G[rs] & M32) << 64 | (H[rs] & M32) << 96)
+            if sub == 22:                               # pextlh
+                def pextlh():
+                    a, b = lanes(G[rs], 16)[:4], lanes(G[rt], 16)[:4]
+                    setq(rd, pack([x for p in zip(b, a) for x in p], 16))
+                return pextlh
+            if sub == 26:                               # pextlb
+                def pextlb():
+                    a, b = lanes(G[rs], 8)[:8], lanes(G[rt], 8)[:8]
+                    setq(rd, pack([x for p in zip(b, a) for x in p], 8))
+                return pextlb
+            if sub == 23:                               # ppach
+                return lambda: setq(rd, pack(lanes(q(rt), 16)[0::2] + lanes(q(rs), 16)[0::2], 16))
+            if sub == 27:                               # ppacb
+                return lambda: setq(rd, pack(lanes(q(rt), 8)[0::2] + lanes(q(rs), 8)[0::2], 8))
+        if fn == 40:                                    # MMI1
+            if sub == 18:                               # pextuw
+                return lambda: setq(rd, (H[rt] & M32) | (H[rs] & M32) << 32 | (H[rt] >> 32) << 64 | (H[rs] >> 32) << 96)
+            if sub == 16: return lanewise(32, lambda a, b: min(a + b, M32))
+        if fn == 9:                                     # MMI2
+            if sub == 8: return lambda: setq(rd, self.hi | self.hi1 << 64)
+            if sub == 9: return lambda: setq(rd, self.lo | self.lo1 << 64)
+            if sub == 14: return lambda: setq(rd, G[rt] | G[rs] << 64)      # pcpyld
+            if sub == 18: return lambda: setq(rd, q(rs) & q(rt))
+            if sub == 19: return lambda: setq(rd, q(rs) ^ q(rt))
+            if sub == 30:                               # pexew
+                def pexew():
+                    l = lanes(q(rt), 32); setq(rd, pack([l[2], l[1], l[0], l[3]], 32))
+                return pexew
+        if fn == 41:                                    # MMI3
+            if sub == 8:
+                def pmthi(): self.hi = G[rs]; self.hi1 = H[rs]
+                return pmthi
+            if sub == 9:
+                def pmtlo(): self.lo = G[rs]; self.lo1 = H[rs]
+                return pmtlo
+            if sub == 14: return lambda: setq(rd, H[rs] | H[rt] << 64)      # pcpyud: rd.lo = rs.hi, rd.hi = rt.hi
+            if sub == 18: return lambda: setq(rd, q(rs) | q(rt))
+            if sub == 19: return lambda: setq(rd, ~(q(rs) | q(rt)))
+            if sub == 27:                               # pcpyh
+                def pcpyh():
+                    a, b = G[rt] & 0xFFFF, H[rt] & 0xFFFF
+                    setq(rd, pack([a] * 4 + [b] * 4, 16))
+                return pcpyh
+            if sub == 30:                               # pexcw
+                def pexcw():
+                    l = lanes(q(rt), 32); setq(rd, pack([l[0], l[2], l[1], l[3]], 32))
+                return pexcw
+        raise Unsupported('MMI function %d/%d (0x%08X) at 0x%X' % (fn, sub, w, pc))
+
+    def cop1(self, pc, w, rs, rt, rd, sa, fn, simm):
+        G = self.gpr; S = self.s; F = self.fpr
+        ft, fs, fd = rt, rd, sa
+        if rs == 0: return lambda: S(rt, s32(F[fs]))
+        if rs == 4:
+            def mtc1(): F[fs] = G[rt] & M32
+            return mtc1
+        if rs == 2: return lambda: S(rt, s32(self.fcc << 23) if fs == 31 else (0x2E30 if fs == 0 else 0))
+        if rs == 6:
+            def ctc1():
+                if fs == 31: self.fcc = (G[rt] >> 23) & 1
+            return ctc1
+        if rs == 8:
+            tgt = pc + 4 + (simm << 2); kind = 'l' if rt & 2 else 'b'; want = rt & 1
+            return lambda: (kind, tgt if self.fcc == want else None)
+        if rs == 20 and fn == 32: return self.fop(lambda: q2f(Fraction(i32(F[fs]))), fd)   # cvt.s.w
+        if rs != 16: raise Unsupported('COP1 0x%08X at 0x%X' % (w, pc))
+        Q = lambda r: f2q(F[r])
+        if fn == 0: return self.fop(lambda: q2f(Q(fs) + Q(ft)), fd)
+        if fn == 1: return self.fop(lambda: q2f(Q(fs) - Q(ft)), fd)
+        if fn == 2: return self.fop(lambda: q2f(Q(fs) * Q(ft), (F[fs] ^ F[ft]) >> 31), fd)
+        if fn == 3:
+            def fdiv():
+                a, b = Q(fs), Q(ft); neg = (F[fs] ^ F[ft]) >> 31
+                if b == 0: return (0x80000000 if neg else 0) | FLT_MAX   # x/0 and 0/0: +-FLT_MAX (sign of the xor)
+                return q2f(a / b, neg)
+            return self.fop(fdiv, fd)
+        if fn == 4: return self.fop(lambda: fsqrt(F[ft]), fd)
+        if fn == 5: return self.fop(lambda: F[fs] & 0x7FFFFFFF, fd)
+        if fn == 6: return self.fop(lambda: F[fs], fd)
+        if fn == 7: return self.fop(lambda: F[fs] ^ 0x80000000, fd)
+        if fn == 22:                                    # rsqrt.s fd = fs / sqrt(ft)
+            def rsqrt():
+                r = f2q(fsqrt(F[ft]))
+                if r == 0: return ((F[fs] >> 31) << 31) | FLT_MAX
+                return q2f(Q(fs) / r, F[fs] >> 31)
+            return self.fop(rsqrt, fd)
+        if fn in (24, 25, 26, 28, 29, 30, 31):           # adda suba mula madd msub madda msuba
+            def accop():
+                a, b = Q(fs), Q(ft)
+                if fn == 24: self.acc = q2f(a + b); return None
+                if fn == 25: self.acc = q2f(a - b); return None
+                if fn == 26: self.acc = q2f(a * b, (F[fs] ^ F[ft]) >> 31); return None
+                p = f2q(q2f(a * b, (F[fs] ^ F[ft]) >> 31))
+                r = q2f(f2q(self.acc) + p) if fn in (28, 30) else q2f(f2q(self.acc) - p)
+                if fn in (30, 31): self.acc = r; return None
+                return r
+            def g():
+                r = accop()
+                if r is not None: F[fd] = r
+            return g
+        if fn == 36:                                    # cvt.w.s: truncate, saturate
+            def cvtw():
+                v = Q(fs); n = math.trunc(v)
+                return (0x7FFFFFFF if n > 0x7FFFFFFF else 0x80000000 if n < -0x80000000 else n & M32)
+            return self.fop(cvtw, fd)
+        if fn == 40: return self.fop(lambda: F[fs] if Q(fs) >= Q(ft) else F[ft], fd)
+        if fn == 41: return self.fop(lambda: F[fs] if Q(fs) <= Q(ft) else F[ft], fd)
+        if fn in (48, 50, 52, 54):
+            def cmp():
+                a, b = Q(fs), Q(ft)
+                self.fcc = int(False if fn == 48 else a == b if fn == 50 else a < b if fn == 52 else a <= b)
+            return cmp
+        raise Unsupported('COP1.S function %d (0x%08X) at 0x%X' % (fn, w, pc))
+
+    def fop(self, f, fd):
+        F = self.fpr
+        def g(): F[fd] = f()
+        return g
+
+    def cop0(self, pc, w, rs, rt, rd, fn):
+        """only the interrupt guard is modelled: Status (12) read/write and DI/EI, which change no data in a single-threaded run.
+        Count (9, the clock) and every other COP0 register or operation is hardware."""
+        if rs == 0 and rd == 12: return lambda: self.s(rt, s32(self.status))
+        if rs == 4 and rd == 12:
+            def mtc0():
+                self.status = self.gpr[rt] & M32
+            return mtc0
+        if rs == 16 and fn in (0x38, 0x39):
+            def eidi():
+                self.status = self.status | 0x10000 if fn == 0x38 else self.status & ~0x10000
+            return eidi
+        raise Hardware('COP0 instruction 0x%08X at 0x%X' % (w, pc))
+
+    def cop2(self, pc, w):
+        raise Unsupported('COP2 (VU0 macro) instruction 0x%08X at 0x%X' % (w, pc))
+
+
+def divide(a, b, sign):
+    if sign:
+        x, y = i32(a), i32(b)
+        if y == 0: return (s32(1 if x < 0 else -1), s32(x))
+        if x == -0x80000000 and y == -1: return (s32(x), 0)
+        qt = abs(x) // abs(y) * (1 if (x < 0) == (y < 0) else -1)
+        return (s32(qt), s32(x - qt * y))
+    x, y = a & M32, b & M32
+    if y == 0: return (s32(M32), s32(x))
+    return (s32(x // y), s32(x % y))
