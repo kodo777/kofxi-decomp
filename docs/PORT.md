@@ -142,7 +142,7 @@ Steps (status 2026-12-19):
    per-unit prototypes in port/include/port_protos.h). make verify MATCH.
 3. Done: link (2,866 objects; PS2-address data symbols by defsym; code pointers rewritten at load).
 4. Done: ps2rt start (arena mapped non-executable at the PS2 addresses, ELF loaded, sha1 checks, MXCSR RZ+FTZ+DAZ, sys_main).
-5. In progress: iterate on traps until the frame loop:
+5. Done (2026-12-20): iterate on traps until the frame loop:
    - done: libc, SIF/IOP (reboot, module loads; network adapter and HDD absent), libgraph GParam/ResetGraph/SetDefDrawEnv/
      SyncV/SyncVCallback, DMA reset/GetChan/PutDrawEnv, libpad (port 0 DualShock 2 analog, port 1 empty), libcdvd (sector
      reads by LSN through the game's own disc table; ReadClock, pinned with `PORT_CLOCK=YYYY-MM-DDTHH:MM:SS`), libsdr
@@ -151,9 +151,12 @@ Steps (status 2026-12-19):
      (scene_dispatch) runs from frame 153. Reached on the way: 27 stubs and 14 unverified non-matching attempts (the report
      at the end of a `--frames` run lists both). Without the exploration switches the first trap is the attempt
      fun_001a3130 (pad_pollAll, frame 31);
-   - next: the boot stubs (libgraph SyncPath/draw env/load image, the vsync timer behind sys_getTimeMicros, memory card
-     "no card", the "no adapter" network path), then the attempts on the boot path (each needs a verified row: mipsdiff, or fnstat for clocks; decision 4 as refined 2026-12-20).
-6. Trap report and the boot-state comparison.
+   - 2026-12-20: the boot stubs have host versions (libgraph SyncPath/draw env/load image, the vsync timer, memory card "no
+     card", the "no adapter" network path) and the 11 attempts on the boot path are verified (config/port_verified.tsv:
+     mipsdiff, with +mmio-log for 0x31E820). `--attempts --frames 6000` runs without a trap, 0 stubs reached; exploration
+     mode reaches no unverified attempt either.
+6. Next: trap report and the boot-state comparison. `build/port/kofxi --attempts --dump-at 1 OUT` writes the arena at the first
+   sceGsSyncV call (snapshot layout); the PCSX2 side is a snapshot paused on a breakpoint at sceGsSyncV (0x1010B8), first hit.
 
 Gates on every step:
 - `scripts/passthrough_census.py --check`, `make check-nonmatching`, and `make verify` MATCH whenever a matched file is touched.

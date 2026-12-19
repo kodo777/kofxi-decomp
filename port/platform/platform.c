@@ -105,8 +105,22 @@ void port_gif_send(unsigned int addr, unsigned int qwc) { (void)addr; port_gif_t
 
 /* one vsync (sceGsSyncV): M0 runs as fast as it can; M1 paces to 59.94 Hz here */
 void port_vsync_callback(void);
+/* --dump-at N OUT: the arena at the N-th sceGsSyncV call (on entry, before the vsync callback), in the snapshot layout
+   (mipsdiff.py snapshot / fnstat: RAM 0x100000-0x2000000, then the 16 KB scratchpad), for the boot-state comparison with a
+   PCSX2 capture paused at the same call (docs/PORT.md, M0 step 6). Host code pointers stay host values: the comparison
+   translates them by name. */
+unsigned int port_dump_at; const char *port_dump_out;
+static void dump_arena(void)
+{
+    FILE *f = fopen(port_dump_out, "wb");
+    if (!f || fwrite((void *)0x100000, 1, 0x2000000 - 0x100000, f) != 0x2000000 - 0x100000
+        || fwrite((void *)0x70000000, 1, 0x4000, f) != 0x4000 || fclose(f)) { port_log("dump: cannot write %s", port_dump_out); exit(2); }
+    port_log("dump: arena at sceGsSyncV call %u written to %s", port_frames + 1, port_dump_out);
+}
+
 void port_frame(void)
 {
+    if (port_dump_out && port_frames + 1 == port_dump_at) { dump_arena(); port_report(); exit(0); }
     port_frames++;
     port_vsync_callback();
     if (port_max_frames && port_frames >= port_max_frames) { port_report(); exit(0); }
