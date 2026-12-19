@@ -13,6 +13,7 @@
            A relocation is applied for table and reloc-ref words (to the host function of the same symbol: game C, or the
            library function's port version or trapping stub), and for reviewed ambiguous words marked `yes` in config/port_relocs_review.tsv (columns addr, target,
            decision yes/no/?, reason; the script keeps decisions across runs).
+  uninit   uninitialised stack read sites (config/port_uninit.tsv, from scripts/mipsdiff): decisions, the undecided listed
 Usage: python3 -I scripts/portcensus.py [--summary]   (needs orig/SLPS_256.60, build/labels.json, build/dataref.tsv)"""
 import collections, json, os, re, struct, sys
 
@@ -143,8 +144,21 @@ def main():
     print('code-pointer words in data: %d (%s); relocated: %d; ambiguous: %d (%d reviewed)'
           % (len(rows), ', '.join('%s %d' % kv for kv in sorted(cnt.items())), sum(1 for r in rows if r[5] == 'yes'), len(amb),
              sum(1 for a in amb if a[2] in ('yes', 'no'))))
+    uninit()
     if not summary:
         print('wrote build/port/gen/libcalls.tsv, build/port/gen/codeptrs.tsv, config/port_relocs_review.tsv')
+
+def uninit():
+    """uninitialised stack reads (config/port_uninit.tsv, written by scripts/mipsdiff --record): every site needs a decision
+    (PORT_UNINIT: what the PS2 leaves there: unused / zero / value V); '?' rows are listed"""
+    p = os.path.join(R, 'config/port_uninit.tsv')
+    if not os.path.exists(p): print('uninitialised stack reads: none recorded'); return
+    rows = [l.rstrip('\n').split('\t') for l in open(p) if l.strip() and not l.startswith('#')]
+    dec = collections.Counter('?' if r[4] in ('', '?') else r[4].split()[0] + (' (auto)' if r[4].endswith('(auto)') else '') for r in rows)
+    print('uninitialised stack reads (PORT_UNINIT): %d sites in %d functions (%s)' % (len(rows), len({r[0] for r in rows}),
+          ', '.join('%s %d' % kv for kv in sorted(dec.items()))))
+    for r in rows:
+        if r[4] in ('', '?'): print('  undecided: %s pc %s (%s): %s; %s' % (r[0], r[1], r[2], r[3], r[5]))
 
 if __name__ == '__main__':
     main()

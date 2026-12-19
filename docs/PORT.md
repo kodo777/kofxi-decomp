@@ -67,7 +67,14 @@ by CodeWarrior, both run in one R5900 interpreter (scripts/mipsdiff/ee.py), so F
   branches that depend on library state the snapshot cannot reach (a finished file read on the main menu). The library code
   is the same on both sides, so this only widens the inputs.
 - A difference in a run where a side read a stack byte nothing wrote (garbage: the two frames differ in layout) is set aside
-  and counted (uninit-stack), with the first one shown; such runs still count for coverage.
+  and counted (uninit-stack), with the first one shown; such runs still count for coverage. Every such read site goes to
+  config/port_uninit.tsv with its evidence: the original is rerun with the stack prefilled 0x00 and 0xFF; when the results are
+  identical the value never reaches a result and the site is decided `unused (auto)`. Any other site (fill-sensitive, or
+  read only by the attempt) needs a PORT_UNINIT decision by hand: what the PS2 leaves there (from an fnstat capture), as
+  zero / value V / unused, with the reason. portcensus lists the undecided ones.
+- Rows whose run made hardware-touching library calls opaque get method `+opaque-hw` and a note "fnstat pending": the
+  function's own code is verified, the hardware behind the opaque call is not; they stay flagged for an fnstat check.
+  `+opaque-listed` marks config/port_opaque.tsv use. `--record` replaces the unit's earlier row.
 - Branch directions no valid input reaches are listed with their reason in config/port_unreachable.tsv; they are reported as
   justified and not required.
 - A word holding a code address of the function on each side (a saved return address a library copied into data) counts as
@@ -91,6 +98,22 @@ Three kinds, tried in this order:
 - Hand host versions (port/sdk, port/cri): hardware, IOP, files, the clock. Values the PS2 leaves in memory come from the PCSX2
   main-menu snapshot (build/mipsdiff/base.bin) where the code cannot decide them (handler ids, the pad frame, the IOP RPC
   client block); each is cited at its use.
+
+## Recompiled stopgaps
+Everything scripts/recomp.py generates is a stopgap: a machine translation of original library code, marked RECOMPILED
+STOPGAP in build/port/gen/recomp.c and counted in the port's startup log. Each one is replaced by a clean reimplementation
+(portable C in port/sdk/pure/, checked by `mipsdiff.py check host --src ... --record`) and then dropped from
+config/port_recomp.tsv; the recomp row in config/port_verified.tsv goes with it. Current list (config/port_recomp.tsv plus
+the callees it pulls in):
+- 0x1004E8 sceGsSetDefDispEnv: clean C (DISPFB/DISPLAY fields from width/height/psm and GParam; DTV paths trap).
+- 0x1009E8 sceGsSetDefDrawEnv: clean C (FRAME/ZBUF/XYOFFSET/SCISSOR/TEST GS register words into the env).
+- 0x100BD0 (callee of 0x1009E8 and 0x100DC0, name to confirm): clean C, together with 0x1009E8.
+- 0x100DC0 sceGsSetDefDBuff: clean C over the three above plus sceGsSetDefClear (already host C).
+- 0x101058 sceGsSwapDBuff: clean C (the PutDispEnv/PutDrawEnv choice by buffer id).
+- 0x101468 (callee of 0x1014C8, name to confirm) and 0x1014C8 sceGsSetDefLoadImage: clean C (BITBLTBUF/TRXPOS/TRXREG/TRXDIR
+  packet).
+- 0x1A77F0 and 0x1A7B70 (boot-time GS/VIF setup reached from sys_main, names to confirm): identify first; clean C.
+Order: the replacements follow M0 (they change no behaviour); a new stopgap needs a line here when it is added.
 
 ## M0: links and starts (headless to the frame loop)
 Done when the game runs N frames headless without a trap, the boot state matches a PCSX2 capture, and a trap report lists

@@ -36,6 +36,7 @@ extern const struct { unsigned int addr; const char *name; char game; } port_mip
 extern const unsigned int port_nmips_names;
 extern const struct { const char *name, *unit; char verified; } port_attempts[];
 extern const unsigned int port_nattempts;
+extern const unsigned int port_nrecomp_stopgaps;   /* scripts/recomp.py */
 extern unsigned char port_attempt_ok[];
 extern void sys_main(int argc, char **argv);
 
@@ -271,6 +272,7 @@ int main(int argc, char **argv)
     unsigned int ok = 0;
     for (unsigned int i = 0; i < port_nattempts; i++) if ((port_attempt_ok[i] = attempts && port_attempts[i].verified)) ok++;
     port_log("%u attempt functions gated, %u allowed%s", port_nattempts, ok, attempts ? "" : " (no --attempts)");
+    port_log("%u recompiled stopgap functions linked (build/port/gen/recomp.c; docs/PORT.md 'Recompiled stopgaps')", port_nrecomp_stopgaps);
     port_platform_init(cfg_iso);
     /* the EE FPU's rule (docs/FLOAT-AUDIT.md): round toward zero, flush denormals (FTZ) and treat them as zero (DAZ) */
     unsigned int mx = (0x1F80 & ~0x6000) | 0x6000 | 0x8000 | 0x0040;

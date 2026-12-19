@@ -1,2 +1,2 @@
 # function	library address	reason (docs/PORT.md "Verifying attempts")
-fun_0014b8a0	0x1B1328	ADXF_GetStat: snd_pollAfsRead branches on a finished AFS read (stat 3); the main-menu snapshot has no read in flight
+fun_0014b8a0	0x1B1328	ADXF_GetStat: snd_pollAfsRead branches on a finished AFS read (stat 3). Not reached from either snapshot without this listing: base.bin (main menu) 12/14, base-fight.bin (Practice) 13/14 with 0 differences (2026-12-19); 0x14BA28 not taken needs it

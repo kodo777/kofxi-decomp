@@ -1,18 +1,17 @@
 # unit	method	date	base image	function: runs, branch directions covered, modelled library functions (docs/PORT.md "Verifying attempts")
-fun_001a3130	mipsdiff	2026-12-19	48d917a9ca99	FUN_001a3130: 20001 runs, 0/0 (100%)
-fun_00154700	mipsdiff	2026-12-19	48d917a9ca99	FUN_00154700: 20001 runs, 0/0 (100%)
-fun_00172740	mipsdiff	2026-12-19	48d917a9ca99	FUN_00172740: 119915 runs, 42/42 (100%), models Deci2Call
-fun_001a2570	mipsdiff	2026-12-19	48d917a9ca99	FUN_001a2570: 116752 runs, 34/34 (100%), models SyncDCache
-host:FUN_00102280	mipsdiff-host	2026-12-19	48d917a9ca99	FUN_00102280: 20001 runs, 2/2 (100%)
-host:FUN_001a7740	mipsdiff-host	2026-12-19	48d917a9ca99	FUN_001a7740: 20001 runs, 2/2 (100%)
-recomp:FUN_001009e8	mipsdiff-recomp	2026-12-19	48d917a9ca99	FUN_001009e8: 20001 runs, 6/6 (100%)
-recomp:FUN_00100dc0	mipsdiff-recomp	2026-12-19	48d917a9ca99	FUN_00100dc0: 19999 runs, 39/39 (100%), 5 justified unreachable, models Deci2Call+FUN_00100438+FUN_001004d8+opaque FUN_00100438+opaque FUN_001004d8
-recomp:FUN_00101058	mipsdiff-recomp	2026-12-19	48d917a9ca99	FUN_00101058: 19999 runs, 2/2 (100%), models FUN_00100860+FUN_00100cd8+opaque FUN_00100438+opaque FUN_001004d8+opaque FUN_00100860+opaque FUN_00100cd8
-recomp:FUN_001014c8	mipsdiff-recomp	2026-12-19	48d917a9ca99	FUN_001014c8: 20001 runs, 4/4 (100%), models Deci2Call+opaque FUN_00100438+opaque FUN_001004d8+opaque FUN_00100860+opaque FUN_00100cd8
-recomp:FUN_001a77f0	mipsdiff-recomp	2026-12-19	48d917a9ca99	FUN_001a77f0: 20000 runs, 0/0 (100%), models FUN_00100cd8+FUN_00101150+FlushCache+opaque FUN_00100438+opaque FUN_001004d8+opaque FUN_00100860+opaque FUN_00100cd8+opaque FUN_00101150
-recomp:FUN_001a7b70	mipsdiff-recomp	2026-12-19	48d917a9ca99	FUN_001a7b70: 20001 runs, 4/4 (100%), models opaque FUN_00100438+opaque FUN_001004d8+opaque FUN_00100860+opaque FUN_00100cd8+opaque FUN_00101150
-fun_0014b8a0	mipsdiff	2026-12-19	48d917a9ca99	FUN_0014b8a0: 19997 runs, 14/14 (100%), models Deci2Call+FUN_001b0348+FUN_001b04a0+FUN_001b1328+FlushCache+opaque FUN_00101150+opaque FUN_001017f0+opaque FUN_001b0348+opaque FUN_001b04a0+opaque FUN_001b1328
-fun_001549b0	mipsdiff	2026-12-19	48d917a9ca99	FUN_001549b0: 498 runs, 0/0 (100%), models Deci2Call+FUN_0011c188+FUN_0011c3a8+FUN_0011c658+FlushCache+opaque FUN_0011c188+opaque FUN_0011c3a8+opaque FUN_0011c658
+fun_001a3130	mipsdiff	2026-12-19	48d917a9ca99	FUN_001a3130: 501 runs, 0/0 (100%)
+fun_00154700	mipsdiff	2026-12-19	48d917a9ca99	FUN_00154700: 501 runs, 0/0 (100%)
 fun_0020ed00	mipsdiff	2026-12-19	48d917a9ca99	FUN_0020ed00: 501 runs, 0/0 (100%)
+fun_00172740	mipsdiff	2026-12-19	48d917a9ca99	FUN_00172740: 62230 runs, 42/42 (100%), models Deci2Call
+fun_0014b8a0	mipsdiff+opaque-hw+opaque-listed	2026-12-19	48d917a9ca99	FUN_0014b8a0: 6998 runs, 14/14 (100%), models Deci2Call+FUN_001b0348+FUN_001b04a0+FUN_001b1328+FlushCache+opaque FUN_00101150+opaque FUN_001b0348+opaque FUN_001b04a0+opaque FUN_001b1328; fnstat pending: hardware behind opaque library calls FUN_00101150 (hardware register 0x10009000), FUN_001b0348 (syscall 47 at 0x10CB54), FUN_001b04a0 (syscall 47 at 0x10CB54); opaque by config/port_opaque.tsv: FUN_001b1328
+fun_001a2570	mipsdiff	2026-12-19	48d917a9ca99	FUN_001a2570: 21614 runs, 34/34 (100%), models SyncDCache; 2 uninitialised stack read sites (config/port_uninit.tsv)
+recomp:FUN_001009e8	mipsdiff-recomp	2026-12-19	48d917a9ca99	FUN_001009e8: 3001 runs, 6/6 (100%)
+recomp:FUN_00100dc0	mipsdiff-recomp+opaque-hw	2026-12-19	48d917a9ca99	FUN_00100dc0: 19999 runs, 39/39 (100%), 5 justified unreachable, models Deci2Call+FUN_00100438+FUN_001004d8+opaque FUN_00100438+opaque FUN_001004d8; fnstat pending: hardware behind opaque library calls FUN_00100438 (syscall 119 at 0x10D024), FUN_001004d8 (syscall 128 at 0x1004DC)
+recomp:FUN_00101058	mipsdiff-recomp+opaque-hw	2026-12-19	48d917a9ca99	FUN_00101058: 999 runs, 2/2 (100%), models FUN_00100860+FUN_00100cd8+opaque FUN_00100860+opaque FUN_00100cd8; fnstat pending: hardware behind opaque library calls FUN_00100860 (hardware register 0x12000000), FUN_00100cd8 (hardware register 0x1000A000)
+recomp:FUN_001014c8	mipsdiff-recomp	2026-12-19	48d917a9ca99	FUN_001014c8: 2001 runs, 4/4 (100%), models Deci2Call
+recomp:FUN_001a77f0	mipsdiff-recomp+opaque-hw	2026-12-19	48d917a9ca99	FUN_001a77f0: 499 runs, 0/0 (100%), models FUN_00100cd8+FUN_00101150+FlushCache+opaque FUN_00100cd8+opaque FUN_00101150; fnstat pending: hardware behind opaque library calls FUN_00100cd8 (hardware register 0x1000A000), FUN_00101150 (hardware register 0x10009000)
+recomp:FUN_001a7b70	mipsdiff-recomp	2026-12-19	48d917a9ca99	FUN_001a7b70: 2001 runs, 4/4 (100%)
+fun_001549b0	mipsdiff+opaque-hw	2026-12-19	48d917a9ca99	FUN_001549b0: 498 runs, 0/0 (100%), models Deci2Call+FUN_0011c188+FUN_0011c3a8+FUN_0011c658+FlushCache+opaque FUN_0011c188+opaque FUN_0011c3a8+opaque FUN_0011c658; fnstat pending: hardware behind opaque library calls FUN_0011c188 (syscall 119 at 0x10D024), FUN_0011c3a8 (syscall 119 at 0x10D024), FUN_0011c658 (syscall 119 at 0x10D024); 2 uninitialised stack read sites (config/port_uninit.tsv)
+host:FUN_00102280	mipsdiff-host	2026-12-19	48d917a9ca99	FUN_00102280: 1001 runs, 2/2 (100%)
+host:FUN_001a7740	mipsdiff-host	2026-12-19	48d917a9ca99	FUN_001a7740: 1001 runs, 2/2 (100%)
 host:FUN_00225fd8	mipsdiff-host	2026-12-19	48d917a9ca99	FUN_00225fd8: 3001 runs, 6/6 (100%)
-fun_00311a40	mipsdiff	2026-12-19	48d917a9ca99	FUN_00311a40: 498 runs, 0/0 (100%), models Deci2Call+FUN_0011c188+FUN_0011c3a8+FUN_0011c658+FlushCache+opaque FUN_0011c188+opaque FUN_0011c3a8+opaque FUN_0011c658

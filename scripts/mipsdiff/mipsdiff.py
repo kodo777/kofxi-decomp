@@ -7,7 +7,7 @@ hardware registers, COP0 or syscalls stay on fnstat.
       the interpreter's own checks: every real PCSX2 capture in build/fnstat (the interpreter's run of the original from before.bin
       must write what PCSX2 wrote and return what it returned), and N matched units linked from their CodeWarrior objects
       (identical code: every run must agree trivially, which exercises the linker and the harness)
-  mipsdiff.py check UNIT [--runs BUDGET (default 200000; stops early once every direction is covered after max(500, 1000 x branches), at most 20000)] [--base IMAGE] [--seed S] [--record] [-v] [--src FILE (another source, e.g. a planted bug)]
+  mipsdiff.py check UNIT [--runs BUDGET (default 200000; stops early once every direction is covered after max(500, 1000 x branches), at most 20000)] [--base IMAGE] [--seed S] [--record] [-v] [--src FILE (another source, e.g. a planted bug)] [--no-opaque-list (ignore config/port_opaque.tsv)]
       the attempt nonmatching/UNIT.c compiled with CodeWarrior and linked at 0x02000000, against the original at its address, on the
       base image (a PCSX2 RAM snapshot: RAM 0x100000-0x2000000 then the scratchpad, fnstat's layout; default
       build/mipsdiff/base.bin) with randomised arguments and randomised bytes among those the original reads; runs are kept when
@@ -369,6 +369,10 @@ class Machine:
         m.undo = []
         for a, v in (mem or {}).items():
             if isinstance(a, int): m.wr(a, 1, v)          # the input's byte changes, journaled like any write
+        fill = (mem or {}).get('stackfill')
+        if fill is not None:                                   # the stack window prefilled (uninitialised-read sensitivity), journaled
+            bm, bo = m._where(STACK_SP - STACK_WINDOW, 1)
+            m.undo.append((bm, bo, bytes(bm[bo:bo + STACK_WINDOW]), STACK_SP - STACK_WINDOW)); bm[bo:bo + STACK_WINDOW] = bytes([fill]) * STACK_WINDOW
         nin = len(m.undo)
         status, detail = 'ok', ''; hwpc = None; hwentry = 0; m.lib_entry = 0; m.libmap = self.libmap
         m.trace = []; m.rets = (mem or {}).get('rets', ()); m.nret = 0
@@ -478,6 +482,38 @@ def unreachable():
                 if len(c) >= 3 and not c[0].startswith('#'): _unreach[(int(c[0], 16), 1 if c[1] == 'taken' else 0)] = c[2]
     return _unreach
 
+def record_uninit(unit, uninit_all, sha):
+    """config/port_uninit.tsv: every uninitialised stack read site seen (function, pc, side, evidence, decision, reason).
+    Evidence is refreshed; a decision already made is kept. A site of the original whose value never reaches a result
+    (fill 0x00 and 0xFF give identical results) is decided 'unused' automatically; any other needs a human decision: what the
+    PS2 leaves there (an fnstat capture), recorded as zero / value V / unused, with the reason."""
+    p = os.path.join(R, 'config/port_uninit.tsv')
+    head = '# function\tpc\tside\tevidence (mipsdiff runs, fill-sensitive, differences set aside, base)\tdecision (unused / zero / value V / ?)\treason\n'
+    rows = {}
+    if os.path.exists(p):
+        for l in open(p):
+            if l.startswith('#') or not l.strip(): continue
+            c = l.rstrip('\n').split('\t') + [''] * 6
+            rows[(c[0], c[1], c[2])] = c[:6]
+    for fname, sites in uninit_all:
+        orig_pcs = {u for u, sd, *_ in sites if sd == 'original'}
+        for k in [k for k in rows if k[0] == fname and k[2] == 'attempt' and int(k[1], 16) in orig_pcs]: del rows[k]
+        for upc, side, n_, sens, sa in sites:
+            if side == 'attempt' and upc in orig_pcs: continue   # shared code both sides run: the original's row covers it
+            k = (fname, '0x%X' % upc, side)
+            ev = '%d runs, fill-sensitive %s, %d set aside, %s' % (n_, sens, sa, sha)
+            old = rows.get(k)
+            if old and old[4] not in ('', '?') and not old[4].endswith('(auto)'): rows[k] = [k[0], k[1], k[2], ev, old[4], old[5]]
+            elif side == 'original' and sens == 'no':
+                rows[k] = [k[0], k[1], k[2], ev, 'unused (auto)', 'the 0x00 and 0xFF stack fills give identical results']
+            else:
+                rows[k] = [k[0], k[1], k[2], ev, '?', 'attempt-only read: the C reads a local the original does not' if side == 'attempt'
+                           else 'the value reaches a result: needs what the PS2 leaves there']
+    with open(p, 'w') as f:
+        f.write(head)
+        for k in sorted(rows): f.write('\t'.join(rows[k]) + '\n')
+
+NO_OPAQUE_LIST = False
 def opaque_listed(fname):
     """config/port_opaque.tsv: library functions made opaque from the start for one function under test (FUNCTION, LIBADDR,
     reason): the library code is the same on both sides, so its result becomes an input and its call arguments are compared;
@@ -512,7 +548,7 @@ def recomp_tree(src, root, ram):
 def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
     src = src or os.path.join(R, 'nonmatching', unit + '.c')
     if not os.path.exists(src): die('no attempt %s' % src)
-    obj = os.path.join(OUT, 'obj', unit + '.o'); compile_cw(src, obj)
+    obj = os.path.join(OUT, 'obj', '%s_%s.o' % (unit, os.path.splitext(os.path.basename(src))[0])); compile_cw(src, obj)   # one object per source: parallel checks
     ram0, spr0 = base_image(base)
     ext0 = bytearray(EXT_SIZE)
     funcs, info = link(obj, ext0, image=ram0)
@@ -524,7 +560,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
               ' (statics the original keeps elsewhere: differences there are real or need a name)' if w else ''))
     shadow = info['shadow'] + [RODATA]
     rnd = random.Random(seed)
-    total_ok = True; summary = []
+    total_ok = True; summary = []; uninit_all = []
     ctext = open(src).read()
     asm_only = set(re.findall(r'INCLUDE_ASM\(\s*"[^"]*"\s*,\s*(\w+)\s*\)', ctext))
     cdefs = set(re.findall(r'^[A-Za-z_][\w \t\*]*?\b(\w+)\s*\([^;{]*\)\s*\{', re.sub(r'INCLUDE_ASM\([^)]*\);', '', ctext), re.M))
@@ -546,10 +582,11 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
             print('  recompiled call tree: %s' % ' '.join('0x%X' % t for t in sorted(tree)))
         cand = callsite_args(ram0, opc, len(params))
         mach.libmap = library_map(tree)
-        mach.opaque = {}
-        for f0, why in opaque_listed(fname).items():
+        mach.opaque = {}; mach.opaque_hw = {}; mach.opaque_listed = {}
+        uninit_sites = {}                                # (side, pc) -> [runs, set-aside differences, inputs (up to 10, original side)]
+        for f0, why in ({} if NO_OPAQUE_LIST else opaque_listed(fname)).items():
             nm = next((n for n, v in symbols().items() if v == f0), 'FUN_%08x' % f0)
-            mach.opaque[f0] = opaque_model(f0, nm); print('  opaque library function: %s (0x%X; listed: %s)' % (nm, f0, why))
+            mach.opaque[f0] = opaque_model(f0, nm); mach.opaque_listed[f0] = nm; print('  opaque library function: %s (0x%X; listed: %s)' % (nm, f0, why))
         print('%s (0x%X, %d bytes; attempt at 0x%X): %d conditional branches, %d parameters %s, returns %s; %d call sites seen'
               % (fname, opc, hi - lo, apc, len(brs), len(params), ''.join(params) or '-', rtype, max([len(c) for c in cand] or [0])))
         cover = {}; corpus = []; diffs = []; outcomes = {}; used = set(); stats = {}; hints = []; hinted = set(); just0 = unreachable()
@@ -611,7 +648,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
                 f0 = hw.hwentry or func_start(hw.hwpc)       # where game code entered the library (the API boundary)
                 if f0 not in mach.opaque:
                     nm = next((n for n, v in symbols().items() if v == f0), 'FUN_%08x' % f0)
-                    mach.opaque[f0] = opaque_model(f0, nm)
+                    mach.opaque[f0] = opaque_model(f0, nm); mach.opaque_hw[f0] = '%s (%s)' % (nm, hw.detail)
                     print('  opaque library function: %s (0x%X; %s)' % (nm, f0, hw.detail))
                     continue
             stop = [(r, who) for r, who in ((a, 'original'), (b, 'attempt')) if r.status in ('hardware', 'unsupported')]
@@ -626,6 +663,11 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
             if rd: all_reads |= {x for x in rd if not (CODE_LO <= x < CODE_HI) and not (STACK_SP - STACK_WINDOW <= x < STACK_SP + 0x400)}
             used |= a.models | b.models
             d = differences(mach, a, b, rtype, inp['mem'], ((lo, hi), (min(funcs.values()), EXT_BASE + EXT_SIZE)), stats)
+            for side, r_ in (('original', a), ('attempt', b)):
+                if a.status == 'ok' and r_.uninit:
+                    e_ = uninit_sites.setdefault((side, r_.uninit_pc), [0, 0, []]); e_[0] += 1
+                    if side == 'original' and len(e_[2]) < 10: e_[2].append(inp)
+                    if d: e_[1] += 1
             if d and a.status == 'ok' and (a.uninit or b.uninit):
                 # a side read a stack byte nothing wrote (garbage: the two frames differ in layout): set aside, counted, the first shown
                 outcomes['uninit-stack'] = outcomes.get('uninit-stack', 0) + 1
@@ -673,32 +715,60 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         print('  %d runs in %.0f s (%s; a run where the original faults is not an input: not compared), %d differences; branch directions covered %d/%d (%.1f%%)%s'
               % (sum(outcomes.values()), time.time() - t0, ', '.join('%s %d' % kv for kv in sorted(outcomes.items())), len(diffs), covered, need, pct,
                  '; uncovered: ' + ', '.join(missing[:12]) + (' ...' if len(missing) > 12 else '') if missing else ''))
+        usites = []
+        for (side, upc), (n_, sa, ins) in sorted(uninit_sites.items()):
+            sens = '-'
+            if side == 'original' and ins:
+                sens = 'no'
+                for i_ in ins:                              # the same input with the stack window filled 0x00, then 0xFF
+                    ia = [i_['args'][i] for i in ints][:8]; fa = [i_['args'][i] for i in flts][:8]
+                    r0 = mach.run(opc, ia, fa, dict(i_['mem'], stackfill=0))
+                    r1 = mach.run(opc, ia, fa, dict(i_['mem'], stackfill=0xFF))
+                    if r0.status != r1.status or (r0.status == 'ok' and differences(mach, r0, r1, rtype, i_['mem'], ((lo, hi), (lo, hi)), {})):
+                        sens = 'yes'; break
+            usites.append((upc, side, n_, sens, sa))
+            print('  uninitialised stack read at pc 0x%X (%s): %d runs, fill-sensitive %s, %d differences set aside' % (upc, side, n_, sens, sa))
+        uninit_all.append((fname, usites))
         used |= {'opaque ' + v[0] for v in mach.opaque.values()}
         if used: print('  modelled library functions: ' + ', '.join(sorted(used)))
         if stats.get('codewords'): print('  %d words held a code address of the function on each side (a saved return address copied into data): equal' % stats['codewords'])
         ok = not diffs and covered == need and outcomes.get('ok', 0) > 0
         total_ok &= ok
-        summary.append((fname, sum(outcomes.values()), covered, need, len(diffs), sorted(used), len(justified), ok))
+        summary.append((fname, sum(outcomes.values()), covered, need, len(diffs), sorted(used), len(justified), ok,
+                        sorted(mach.opaque_hw.values()), sorted(mach.opaque_listed.values()), usites))
     if not summary: die('%s defines no function with a known original address' % unit, 3)
     is_recomp = 'scripts/recomp.py' in open(src).read(600)
     is_pure = os.path.abspath(src).startswith(os.path.join(R, 'port/sdk/pure') + os.sep)
     if record and (total_ok or is_recomp or is_pure) and any(it[7] for it in summary):
         sha = hashlib.sha1(open(base, 'rb').read()).hexdigest()[:12] if base else 'elf'
         vp = os.path.join(R, 'config/port_verified.tsv')
-        new = not os.path.exists(vp)
-        with open(vp, 'a') as f:
-            if new: f.write('# unit\tmethod\tdate\tbase image\tfunction: runs, branch directions covered, modelled library functions (docs/PORT.md "Verifying attempts")\n')
-            def row(name, method, items):
-                f.write('%s\t%s\t%s\t%s\t%s\n' % (name, method, time.strftime('%Y-%m-%d'), sha, '; '.join(
-                    '%s: %d runs, %d/%d (%.0f%%)%s%s' % (n, r, c, t, 100.0 * c / t if t else 100, ', %d justified unreachable' % j if j else '',
-                    ', models ' + '+'.join(u) if u else '') for n, r, c, t, d, u, j, o in items)))
-            if is_recomp:
-                for it in summary:
-                    if it[7]: row('recomp:' + it[0], 'mipsdiff-recomp', [it])
-            elif is_pure:
-                for it in summary:
-                    if it[7]: row('host:' + it[0], 'mipsdiff-host', [it])
-            else: row(unit, 'mipsdiff', summary)
+        rows_ = []
+        def row(name, method, items):
+            hw = sorted({h for it in items for h in it[8]}); listed = sorted({h for it in items for h in it[9]})
+            ns = sum(len(it[10]) for it in items)
+            if hw: method += '+opaque-hw'
+            if listed: method += '+opaque-listed'
+            notes = '; '.join('%s: %d runs, %d/%d (%.0f%%)%s%s' % (it[0], it[1], it[2], it[3], 100.0 * it[2] / it[3] if it[3] else 100,
+                    ', %d justified unreachable' % it[6] if it[6] else '', ', models ' + '+'.join(it[5]) if it[5] else '') for it in items)
+            if hw: notes += '; fnstat pending: hardware behind opaque library calls ' + ', '.join(hw)
+            if listed: notes += '; opaque by config/port_opaque.tsv: ' + ', '.join(listed)
+            if ns: notes += '; %d uninitialised stack read sites (config/port_uninit.tsv)' % ns
+            rows_.append((name, '%s\t%s\t%s\t%s\t%s\n' % (name, method, time.strftime('%Y-%m-%d'), sha, notes)))
+        if is_recomp:
+            for it in summary:
+                if it[7]: row('recomp:' + it[0], 'mipsdiff-recomp', [it])
+        elif is_pure:
+            for it in summary:
+                if it[7]: row('host:' + it[0], 'mipsdiff-host', [it])
+        else: row(unit, 'mipsdiff', summary)
+        import fcntl
+        lockf = open(os.path.join(OUT, 'record.lock'), 'w'); fcntl.flock(lockf, fcntl.LOCK_EX)   # parallel checks: one writer at a time
+        names_ = {n for n, _ in rows_}
+        old = open(vp).read().splitlines(True) if os.path.exists(vp) else ['# unit\tmethod\tdate\tbase image\tfunction: runs, branch directions covered, modelled library functions (docs/PORT.md "Verifying attempts")\n']
+        keep = [l for l in old if l.split('\t', 1)[0] not in names_]
+        open(vp, 'w').write(''.join(keep + [r for _, r in rows_]))
+        record_uninit(unit, uninit_all, sha)
+        fcntl.flock(lockf, fcntl.LOCK_UN); lockf.close()
         print('recorded in config/port_verified.tsv')
     print('VERIFIED' if total_ok else 'NOT VERIFIED')
     return 0 if total_ok else 1
@@ -804,7 +874,7 @@ def main():
         sys.exit(1 if bad else 0)
     if cmd == 'check':
         runs = int(opt('--runs', '200000')); base = opt('--base'); seed = int(opt('--seed', '1'))
-        rec = flag('--record'); v = flag('-v'); alt = opt('--src')
+        rec = flag('--record'); v = flag('-v'); alt = opt('--src'); global NO_OPAQUE_LIST; NO_OPAQUE_LIST = flag('--no-opaque-list')
         if alt and rec and 'scripts/recomp.py' not in open(alt).read(600) and not os.path.abspath(alt).startswith(os.path.join(R, 'port/sdk/pure') + os.sep):
             die('--record: nonmatching/UNIT.c, port/sdk/pure/*.c or a file generated by scripts/recomp.py')
         if base is None and os.path.exists(os.path.join(OUT, 'base.bin')): base = os.path.join(OUT, 'base.bin')
