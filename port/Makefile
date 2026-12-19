@@ -8,7 +8,7 @@ CC     := gcc
 PY     := python3 -I
 # game: gnu99 as written; SSE floats with the EE's layout and rounding rules; implicit declarations are errors (port_protos.h)
 GAMEFLAGS := -std=gnu99 -m32 -fno-pie -fno-pic -O2 -g -msse2 -mfpmath=sse -malign-double -fno-strict-aliasing -fwrapv \
-             -frounding-math -ffp-contract=off -fno-builtin -fcommon -w -Wno-error=return-mismatch -Wno-error=int-conversion \
+             -frounding-math -ffp-contract=off -fno-builtin -fcommon -w -Wno-error=int-conversion \
              -Wno-error=incompatible-pointer-types \
              -include $(R)/port/include/port_prelude.h -include $(R)/port/include/port_protos.h -I$(R)/src -I$(R)/include -MMD -MP
 HOSTFLAGS := -std=gnu11 -m32 -D_FILE_OFFSET_BITS=64 -D_TIME_BITS=64 -fno-pie -O2 -g -msse2 -mfpmath=sse -Wall -Wno-unused-function -I$(R)/port/ps2rt -I$(R)/include \

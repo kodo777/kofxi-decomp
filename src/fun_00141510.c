@@ -1,5 +1,6 @@
 #include "symbols.h"
 #include "camera.h"
+#include "port.h"
 
 extern char *side_getPointActor(int p);
 extern char *com_getCharRangeList(int a0, unsigned short a1, unsigned char a2, unsigned char a3);
@@ -42,7 +43,10 @@ int com_checkRangeOpDone(int unused, int mode, char *a)
     }
     s0 = math_fabsf(*(short *)o - *(short *)a);
     if (*(int *)(a + 0x208) - 1 == 0) {
-        return;
+        /* port: v0 here still holds o->x - a->x (the subu before math_fabsf, which only touches f0/f12): the PS2 returns the
+         * signed X distance, nonzero (done) unless the two stand at the same X. Callers: com_startRangeWaitOp and the
+         * script-op table at 0x35DD28, both read it. */
+        return PORT_ONLY(*(short *)o - *(short *)a);
     }
     t = com_getStateMoveDirection(a);
     if (t == 2) {

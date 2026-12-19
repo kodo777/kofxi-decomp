@@ -23,7 +23,13 @@ docs/PORT-STATCHECK.md. This file is the working guide: how to build and run, an
 - Asm-only units get hand C in port/game/fix/ (README there).
 - Undefined behaviour the PS2 resolves one particular way (a `return;` in an int function, an uninitialised local) is marked
   where it occurs with the include/port.h marks: `PORT_RETURN(x)` / `PORT_UNINIT(x)` give the value the EE leaves in v0 or the
-  register (argued from the MIPS and the callers), `PORT_FIX` marks a correction whose original behaviour is in the comment. A result that depends on an unmarked case is not trusted.
+  register (argued from the MIPS and the callers), `PORT_FIX` marks a correction whose original behaviour is in the comment.
+  - `return;` in a non-void function is an error in the port build (-Wreturn-mismatch). The four such units are marked
+    (2026-12-19): 0x12EC30/0x12ED00 return -1 there, 0x3579C0 returns 0x01E00000 (read as byte 0, not finished) and passes
+    challenge_checkMatchResult's value through on its other paths, and 0x141510 returns the signed X distance.
+  - Open: 13 functions fall off the end of a non-void function (gcc -Wreturn-type), whose callers may read v0: fun_0013e1d0,
+    fun_001427d0, fun_001429e0, fun_0014be50, fun_0014d700, fun_0019f750, fun_001a49d0, fun_001a54f0, fun_00312c20,
+    fun_00341640, fun_003416c0, fun_00356e10, and the attempt nonmatching/fun_00173330. Same audit; then -Werror=return-type. A result that depends on an unmarked case is not trusted.
 
 ## M0: links and starts (headless to the frame loop)
 Done when the game runs N frames headless without a trap, the boot state matches a PCSX2 capture, and a trap report lists
