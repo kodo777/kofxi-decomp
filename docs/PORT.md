@@ -64,7 +64,7 @@ by CodeWarrior, both run in one R5900 interpreter (scripts/mipsdiff/ee.py), so F
   belongs to one image, runs alternate, coverage is combined; the row records every image's sha1. A function the main menu
   never drives (the fight scenes of scene_dispatch) is covered from the fight snapshot.
 - Budget: `--runs` (default 200000) is a ceiling; a check stops once every direction is covered after max(500, 1000 per
-  conditional branch, at most 20000) runs. The original's step cap is 2M until 20 runs finish, then 20x the longest finished
+  conditional branch, at most 20000) runs. The original's step cap is 2M until 20 runs finish, then 20x the median finished
   run (at least 50000): a run the original does not finish is not an input.
 - config/port_opaque.tsv makes a library function opaque from the start for one function under test, with a reason: for
   branches that depend on library state the snapshot cannot reach (a finished file read on the main menu). The library code

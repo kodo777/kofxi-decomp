@@ -18,7 +18,7 @@ hardware registers, COP0 or syscalls stay on fnstat.
       paused) into OUT; the PINE connection is fnstat's (--slot/--socket as for fnstat.py capture)
 Exit: 0 verified / validation passed, 1 a difference or uncovered branches, 2 usage, 3 not verifiable here (hardware, unsupported).
 """
-import json, os, random, re, struct, subprocess, sys, hashlib, time
+import collections, json, os, random, re, struct, subprocess, sys, hashlib, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ee
 from ee import EE, M64, M32, RAM_SIZE, EXT_BASE, EXT_SIZE, SPR_BASE, SPR_SIZE
@@ -600,7 +600,8 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
             mach.opaque[f0] = opaque_model(f0, nm); mach.opaque_listed[f0] = nm; print('  opaque library function: %s (0x%X; listed: %s)' % (nm, f0, why))
         print('%s (0x%X, %d bytes; attempt at 0x%X): %d conditional branches, %d parameters %s, returns %s; %d call sites seen'
               % (fname, opc, hi - lo, apc, len(brs), len(params), ''.join(params) or '-', rtype, max([len(c) for c in cand] or [0])))
-        cover = {}; corpus = []; diffs = []; outcomes = {}; used = set(); stats = {}; hints = []; hinted = set(); just0 = unreachable()
+        cover = {}; corpus = []; diffs = []; outcomes = {}; used = set(); stats = {}; hints = collections.deque(); chints = []; hinted = set();   # own-function hints (FIFO, first), callee hints
+        just0 = unreachable()
         fn_reads = set()                                   # bytes the function's own instructions read (all runs)
         all_reads = set()                                  # bytes read anywhere in the call, callees included
         ints = [i for i, p in enumerate(params) if p != 'f']; flts = [i for i, p in enumerate(params) if p == 'f']
@@ -637,8 +638,11 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         # few branches runs one path; the inputs vary only the data through it)
         floor = min_runs if min_runs is not None else min(20000, max(500, 1000 * len(brs)))
         def add_hints(inp, clog):                       # comparison hints toward directions still uncovered
-            for e_ in clog:
+            seen_ = set()                                # one per (pc, address) per run (a loop compares once per iteration);
+            for e_ in sorted(clog, key=lambda e: lo <= e[0] < hi):   # the function's own last: hints are taken newest first
                 pc, addr, width, want = e_[:4]
+                if (pc, addr) in seen_: continue
+                seen_.add((pc, addr))
                 c = cover.get(pc) or ccov.get(pc, [0, 0])
                 if c[0] and c[1] or (CODE_LO <= addr < CODE_HI) or (STACK_SP - STACK_WINDOW <= addr < STACK_SP + 0x400) or any(l <= addr < h for l, h in shadow): continue
                 key = (pc, addr, want)
@@ -648,19 +652,22 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
                 for v in vals:
                     n = {'args': list(inp['args']), 'mem': dict(inp['mem']), 'b': inp.get('b', 0)}
                     for q in range(width): n['mem'][addr + q] = (v >> (8 * q)) & 255
-                    hints.append(n)
-            del hints[:-2000]
+                    (hints if lo <= pc < hi else chints).append(n)
+            while len(hints) > 20000: hints.popleft()
+            del chints[:-2000]
         t0 = time.time(); ok_steps = []; ccov = {}
         for m_ in machs: m_.m.ccover = ccov
         for k in range(runs):
-            inp = hints.pop() if hints and rnd.random() < .5 else fresh() if not corpus or rnd.random() < .1 else mutate(rnd.choice(corpus))
+            r_ = rnd.random()
+            inp = (hints.popleft() if hints and r_ < .5 else chints.pop() if chints and r_ < .65 else
+                   fresh() if not corpus or rnd.random() < .1 else mutate(rnd.choice(corpus)))
             iargs = [inp['args'][i] for i in ints][:8]; fargs = [inp['args'][i] for i in flts][:8]
             mach = machs[inp.get('b', 0)]
             cov = {}; rd = set() if k < 50 or k % 25 == 0 else None; clog = []
             try:
-                # the original's step cap: 2M until 20 runs finished, then 20x the longest finished run (at least 50000): runs where
+                # the original's step cap: 2M until 20 runs finished, then 20x the median finished run (at least 50000): runs where
                 # the original does not finish are not inputs, and opaque library calls can leave a wait loop spinning
-                cap = 2_000_000 if len(ok_steps) < 20 else min(2_000_000, max(50_000, 20 * max(ok_steps)))
+                cap = 2_000_000 if len(ok_steps) < 20 else min(2_000_000, max(50_000, 20 * sorted(ok_steps)[len(ok_steps) // 2]))
                 a = mach.run(opc, iargs, fargs, inp['mem'], cover=(lo, hi, cov), fn_range=(lo, hi), fn_reads=fn_reads, reads=rd, cmplog=clog, max_steps=cap)
                 if a.status == 'timeout': b = a
                 else:

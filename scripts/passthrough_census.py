@@ -17,7 +17,7 @@ counted recursively; no control flow, so these are candidates to read, not proof
   type-used  ... uses v0 after a callee whose C returns float, or f0 after one returning a non-float
   uninit-stack  a stack byte read before anything wrote it, seen by scripts/mipsdiff and listed in config/port_uninit.tsv
              (function, pc, decision): in the function's own code it needs a PORT_UNINIT mark in that function (PORT_UNINIT or
-             PORT_UNINIT_MEM, include/port.h) carrying the decided value, which makes it uninit-stack-marked; inside a library
+             PORT_UNINIT_MEM, include/port.h) carrying the decided value (none for a decision 'unused'), which makes it uninit-stack-marked; inside a library
              callee (memcpy of a buffer the library half filled) the table's decision is enough (uninit-stack-lib). Either is
              gated by --check while the table's decision is '?'
   decl-mismatch  a unit's own declaration of a function defined elsewhere disagrees with the definition in the registers
@@ -307,7 +307,7 @@ def uninit_stack(only):
         if own:
             body = next((b for n, b in [(m.group(2), body_of(open(os.path.join(ROOT, path)).read(), m.end()))
                          for m in DEF.finditer(open(os.path.join(ROOT, path)).read())] if n == fn), '')
-            k = 'uninit-stack-marked' if 'PORT_UNINIT' in body and not undecided else 'uninit-stack'
+            k = 'uninit-stack-marked' if not undecided and ('PORT_UNINIT' in body or dec.startswith('unused')) else 'uninit-stack'   # unused: no value to give
             txt = 'stack read %s (%s, own code): %s; %s' % (pc, side, 'decided ' + dec if not undecided else 'undecided', ev)
         else:
             k = 'uninit-stack-lib'
