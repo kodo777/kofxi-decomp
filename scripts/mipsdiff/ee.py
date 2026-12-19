@@ -196,21 +196,23 @@ class EE:
         return self.libmap is not None and 0x100000 <= pc < 0x358400 and not self.libmap[(pc - 0x100000) >> 2]
 
     def _cmplog_step(self, pc, f):
-        """runs one instruction of the function under test, remembering which address each register was loaded from and, at a
-        conditional branch on such a register, logging (pc, address, width, wanted value) in self.cmplog"""
+        """runs one instruction of the function under test (or a game callee), remembering which address each register was
+        loaded from (prov: address, width, value, threshold, switch-range flag, additive offset) and, at a conditional branch
+        on such a register, logging (pc, address, width, wanted memory value) in self.cmplog, or (pc, address, width, bound,
+        'range', offset) for a switch bound check (every case value below the bound)"""
         m, o = self._where(pc, 4); w = int.from_bytes(m[o:o + 4], 'little')
         op = w >> 26; rs = (w >> 21) & 31; rt = (w >> 16) & 31
         if op in self.LOADW:
             addr = (self.gpr[rs] + sx16(w & 0xFFFF)) & M32
             t = f()
-            if rt: self.prov[rt] = (addr, self.LOADW[op], self.gpr[rt])
+            if rt: self.prov[rt] = (addr, self.LOADW[op], self.gpr[rt], None, False, 0)
             return t
         g = self.gpr; prov = self.prov
         def valid(r): p = prov.get(r); return p if p and p[2] == g[r] else None
         if op in (10, 11):                              # slti/sltiu on a loaded value: the flag carries (address, threshold)
             p = valid(rs); imm = sx16(w & 0xFFFF)
             t = f()
-            if p and rt: prov[rt] = (p[0], p[1], g[rt], imm & M64, op == 11)   # sltiu: a switch bound check (all values below)
+            if p and rt: prov[rt] = (p[0], p[1], g[rt], imm & M64, op == 11, p[5])   # sltiu: a switch bound check
             return t
         if op == 0 and (w & 63) in (37, 33, 45, 42, 43):  # or/addu/daddu with zero (a move); slt/sltu between registers
             fn_ = w & 63; rd = (w >> 11) & 31
@@ -218,23 +220,26 @@ class EE:
             t = f()
             if rd:
                 if fn_ in (42, 43):
-                    if pa: prov[rd] = (pa[0], pa[1], g[rd], vb & M64)
-                    elif pb: prov[rd] = (pb[0], pb[1], g[rd], va & M64)
+                    if pa: prov[rd] = (pa[0], pa[1], g[rd], vb & M64, False, pa[5])
+                    elif pb: prov[rd] = (pb[0], pb[1], g[rd], va & M64, False, pb[5])
                 elif rt == 0 and pa: prov[rd] = (pa[0], pa[1], g[rd]) + tuple(pa[3:])
                 elif rs == 0 and pb: prov[rd] = (pb[0], pb[1], g[rd]) + tuple(pb[3:])
             return t
-        if op in (12, 9, 25):                           # andi (a zero-extension), addiu/daddiu: the value keeps its source
-            p = valid(rs)
+        if op in (12, 9, 25):                           # andi (a zero-extension), addiu/daddiu: the value keeps its source,
+            p = valid(rs); imm = sx16(w & 0xFFFF)       # an add moves the offset (memory value = register value - offset)
             t = f()
-            if p and rt and (op == 12 or sx16(w & 0xFFFF) == 0): prov[rt] = (p[0], p[1], g[rt])
+            if p and rt and p[3] is None: prov[rt] = (p[0], p[1], g[rt], None, False, p[5] + (imm if op != 12 else 0))
             return t
         if op in (4, 5, 20, 21):
             for a_, b_ in ((rs, rt), (rt, rs)):
                 p = valid(a_)
-                if p: self.cmplog.append((pc, p[0], p[1], p[3] if len(p) > 3 else g[b_] & M64) + (('range',) if len(p) > 4 and p[4] else ()))
+                if not p: continue
+                if p[3] is not None and p[4]: self.cmplog.append((pc, p[0], p[1], p[3], 'range', p[5]))
+                elif p[3] is not None: self.cmplog.append((pc, p[0], p[1], (p[3] - p[5]) & M64))
+                else: self.cmplog.append((pc, p[0], p[1], (g[b_] - p[5]) & M64))
         elif op in (6, 7, 22, 23) or (op == 1 and rt in (0, 1, 2, 3)):
             p = valid(rs)
-            if p: self.cmplog.append((pc, p[0], p[1], 0))
+            if p: self.cmplog.append((pc, p[0], p[1], (-p[5]) & M64 if p[3] is None else 0))
         return f()
 
     # decoding: each instruction becomes a closure; branches return (kind, target or None); kind 'b' ordinary, 'l' likely, 'j' jump

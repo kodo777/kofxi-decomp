@@ -648,7 +648,10 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
                 key = (pc, addr, want)
                 if key in hinted: continue
                 hinted.add(key)
-                vals = list(range(want + 1)) if len(e_) > 4 and 0 < want <= 64 else (want, want + 1, want - 1) if want else (0, 1, -1, 0x80, -0x80)
+                if len(e_) > 4: vals = [v - e_[5] for v in range(want + 1)] if 0 < want <= 64 else (want - e_[5],)   # switch cases
+                else:
+                    want = want if want < 1 << 63 else want - (1 << 64)
+                    vals = (want, want + 1, want - 1) if want else (0, 1, -1, 0x80, -0x80)
                 for v in vals:
                     n = {'args': list(inp['args']), 'mem': dict(inp['mem']), 'b': inp.get('b', 0)}
                     for q in range(width): n['mem'][addr + q] = (v >> (8 * q)) & 255
@@ -738,7 +741,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         for pc, t in justified: print('  0x%X %s: not covered, justified unreachable: %s' % (pc, ('not taken', 'taken')[t], just[(pc, t)]))
         print('  %d runs in %.0f s (%s; a run where the original faults is not an input: not compared), %d differences; branch directions covered %d/%d (%.1f%%)%s'
               % (sum(outcomes.values()), time.time() - t0, ', '.join('%s %d' % kv for kv in sorted(outcomes.items())), len(diffs), covered, need, pct,
-                 '; uncovered: ' + ', '.join(missing[:40]) + (' ...' if len(missing) > 40 else '') if missing else ''))
+                 '; uncovered: ' + ', '.join(missing[:200]) + (' ...' if len(missing) > 200 else '') if missing else ''))
         usites = []
         for (side, upc), (n_, sa, ins) in sorted(uninit_sites.items()):
             sens = '-'

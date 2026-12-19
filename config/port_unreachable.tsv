@@ -25,3 +25,40 @@
 0x174924	not taken	FUN_00174750 inside the g_9bdad0 != 0 block (as 0x17490C)
 0x174924	taken	FUN_00174750 inside the g_9bdad0 != 0 block (as 0x17490C)
 0x174AE0	taken	FUN_00174750 scene_requestId06 path: pad_getScene06RequestStub (0x19F6C0) always returns 0
+0x154B00	not taken	scene_dispatch online battle (g_gameMode 14): set only by the network flow (net_rematchAfterBattle 0x350530, 0x350400; not in g_mainMenuModes); the port has no network adapter (skip-network rule), so it never enters it
+0x154B10	not taken	scene_dispatch inside the g_gameMode 14 block (as 0x154B00)
+0x154B10	taken	scene_dispatch inside the g_gameMode 14 block (as 0x154B00)
+0x154B1C	not taken	scene_dispatch inside the g_gameMode 14 block (as 0x154B00)
+0x154B1C	taken	scene_dispatch inside the g_gameMode 14 block (as 0x154B00)
+0x154B30	not taken	scene_dispatch inside the g_gameMode 14 block (as 0x154B00)
+0x154B30	taken	scene_dispatch inside the g_gameMode 14 block (as 0x154B00)
+0x154B44	not taken	scene_dispatch inside the g_gameMode 14 block (as 0x154B00)
+0x154B44	taken	scene_dispatch inside the g_gameMode 14 block (as 0x154B00)
+0x154B58	not taken	scene_dispatch inside the g_gameMode 14 block (as 0x154B00)
+0x154B58	taken	scene_dispatch inside the g_gameMode 14 block (as 0x154B00)
+0x15516C	not taken	scene_dispatch g_gameMode 14 test in the 0x300 case: mode 14 always leaves the loop in the block at 0x154B00 (return or break) before the switch
+0x15518C	not taken	scene_dispatch inside the second mode 14 test (as 0x15516C)
+0x15518C	taken	scene_dispatch inside the second mode 14 test (as 0x15516C)
+0x154BF4	taken	scene_dispatch r & 1 == 0: r = pad_checkPauseRequest (src/fun_001745f0.c) returns 0 (skipped), 1 (mode 14 only, which returns before the switch) or 5, so r is odd here
+0x154C64	taken	scene_dispatch r & 1 == 0: r = pad_checkPauseRequest (src/fun_001745f0.c) returns 0 (skipped), 1 (mode 14 only, which returns before the switch) or 5, so r is odd here
+0x154CD4	taken	scene_dispatch r & 1 == 0: r = pad_checkPauseRequest (src/fun_001745f0.c) returns 0 (skipped), 1 (mode 14 only, which returns before the switch) or 5, so r is odd here
+0x154D74	taken	scene_dispatch r & 1 == 0: r = pad_checkPauseRequest (src/fun_001745f0.c) returns 0 (skipped), 1 (mode 14 only, which returns before the switch) or 5, so r is odd here
+0x154E14	taken	scene_dispatch r & 1 == 0: r = pad_checkPauseRequest (src/fun_001745f0.c) returns 0 (skipped), 1 (mode 14 only, which returns before the switch) or 5, so r is odd here
+0x154EB4	taken	scene_dispatch r & 1 == 0: r = pad_checkPauseRequest (src/fun_001745f0.c) returns 0 (skipped), 1 (mode 14 only, which returns before the switch) or 5, so r is odd here
+0x154F54	taken	scene_dispatch r & 1 == 0: r = pad_checkPauseRequest (src/fun_001745f0.c) returns 0 (skipped), 1 (mode 14 only, which returns before the switch) or 5, so r is odd here
+0x154FEC	taken	scene_dispatch r & 1 == 0: r = pad_checkPauseRequest (src/fun_001745f0.c) returns 0 (skipped), 1 (mode 14 only, which returns before the switch) or 5, so r is odd here
+0x154DDC	not taken	scene_dispatch g_9bd9d0 test inside the r-even path (as 0x154BF4)
+0x154DDC	taken	scene_dispatch g_9bd9d0 test inside the r-even path (as 0x154BF4)
+0x154E78	not taken	scene_dispatch g_9bd9d0 test inside the r-even path (as 0x154BF4)
+0x154E78	taken	scene_dispatch g_9bd9d0 test inside the r-even path (as 0x154BF4)
+0x154F18	not taken	scene_dispatch g_9bd9d0 test inside the r-even path (as 0x154BF4)
+0x154F18	taken	scene_dispatch g_9bd9d0 test inside the r-even path (as 0x154BF4)
+0x154FB0	not taken	scene_dispatch g_9bd9d0 test inside the r-even path (as 0x154BF4)
+0x154FB0	taken	scene_dispatch g_9bd9d0 test inside the r-even path (as 0x154BF4)
+0x1551CC	taken	scene_dispatch r != 5: outside mode 14 pad_checkPauseRequest returns only 0 (skipped) or 5 (as 0x154BF4)
+0x15526C	taken	scene_dispatch r != 5: outside mode 14 pad_checkPauseRequest returns only 0 (skipped) or 5 (as 0x154BF4)
+0x15536C	taken	scene_dispatch r != 5: outside mode 14 pad_checkPauseRequest returns only 0 (skipped) or 5 (as 0x154BF4)
+0x155574	taken	scene_dispatch r != 5: outside mode 14 pad_checkPauseRequest returns only 0 (skipped) or 5 (as 0x154BF4)
+0x155614	taken	scene_dispatch r != 5: outside mode 14 pad_checkPauseRequest returns only 0 (skipped) or 5 (as 0x154BF4)
+0x155664	taken	scene_dispatch r != 5: outside mode 14 pad_checkPauseRequest returns only 0 (skipped) or 5 (as 0x154BF4)
+0x1556BC	taken	scene_dispatch r != 5: outside mode 14 pad_checkPauseRequest returns only 0 (skipped) or 5 (as 0x154BF4)
