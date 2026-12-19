@@ -1,0 +1,56 @@
+# The native port: build, run, and milestone M0
+
+Design and decisions: docs/PORT-DESIGN.md (section 12 holds the answers of 2026-12-19). Function-level checks against PCSX2:
+docs/PORT-STATCHECK.md. This file is the working guide: how to build and run, and the M0 plan with its status.
+
+## Build and run
+- One-time: `cp port/local.cfg.example port/local.cfg` (gitignored) and set `iso =` and `elf =`. The runtime checks both sha1s at
+  startup (ISO 5df730fa..., ELF 5b40279f...; cached in build/port/sha1.cache by path/size/mtime/inode). The ISO is read in
+  place: never copied or extracted into the repo.
+- Build: `make -C port -j16` -> build/port/kofxi (i686 gcc -m32, the fnstat float rules; game C in build/port/gobj, generated
+  files in build/port/gen, written by scripts/portgen.py). The matching build is untouched.
+- Run: `build/port/kofxi [--frames N] [--attempts] [--no-sha1]`.
+  - A library function with no host version is a generated stub that traps (exit 3) naming it and its caller.
+    `PORT_STUBS=log` logs each once and returns 0 instead: exploration only, never for a result anyone relies on.
+  - `--attempts`: nonmatching/ attempts listed in config/port_verified.tsv (each passed fnstat) run in place of the original;
+    any other attempt traps when reached.
+- Generated tables: scripts/portcensus.py (library calls from game code, code-pointer words in data, classified; ambiguous
+  words reviewed in config/port_relocs_review.tsv). Library names with evidence: config/port_libnames.tsv.
+
+## Rules for game C in the port
+- Matched C is shared with the matching build. Any change for the port is behind a `PORT_*` mark in include/port.h (the
+  original expression under `__MWERKS__`) and keeps `make verify` MATCH for every matched file touched.
+- Asm-only units get hand C in port/game/fix/ (README there).
+- Undefined behaviour the PS2 resolves one particular way (a `return;` in an int function, an uninitialised local) is marked
+  where it occurs with the include/port.h marks: `PORT_RETURN(x)` / `PORT_UNINIT(x)` give the value the EE leaves in v0 or the
+  register (argued from the MIPS and the callers), `PORT_FIX` marks a correction whose original behaviour is in the comment. A result that depends on an unmarked case is not trusted.
+
+## M0: links and starts (headless to the frame loop)
+Done when the game runs N frames headless without a trap, the boot state matches a PCSX2 capture, and a trap report lists
+the library functions M1 needs next.
+
+Steps (status 2026-12-19):
+1. Done: portcensus.py and the classified relocations (1,852 code-pointer words: 1,148 tables, 13 game references, 607
+   library-internal, 84 ambiguous, of which 83 decided automatically and 1 by review; 1,161 relocated).
+2. Done: the 73 compile failures (`__int128` as `_BitInt(128)` aligned 16; `PORT_VA_PTR` for EE varargs; lvalue casts;
+   per-unit prototypes in port/include/port_protos.h). make verify MATCH.
+3. Done: link (2,866 objects; PS2-address data symbols by defsym; code pointers rewritten at load).
+4. Done: ps2rt start (arena mapped non-executable at the PS2 addresses, ELF loaded, sha1 checks, MXCSR RZ+FTZ+DAZ, sys_main).
+5. In progress: iterate on traps until the frame loop:
+   - done: libc, SIF/IOP (reboot, module loads; network adapter and HDD absent), libgraph GParam/ResetGraph/SetDefDrawEnv,
+     DMA reset/GetChan/PutDrawEnv, libpad (port 0 DualShock 2 analog, port 1 empty);
+   - next: CRI file system (cvFs over the ISO), snd_init (ADX/sound driver accepted silently), libcdvd (init, mmode, ready,
+     clock), the remaining libgraph draw-env and display functions, sceGsSyncV counting frames for `--frames`, memory card
+     "no card".
+6. Trap report and the boot-state comparison.
+
+Gates on every step:
+- `scripts/passthrough_census.py --check`, `make check-nonmatching`, and `make verify` MATCH whenever a matched file is touched.
+- The stub count in the link report only goes down.
+- Boot state: the arena at the first `sceGsSyncV` is compared with a PCSX2 RAM capture at the same point (fnstat compare, with
+  its noise masks). M0 closes only when the game globals match, apart from listed IOP/clock-dependent bytes.
+- Reimplemented functions with game-visible results (rand/srand at least) get an fnstat MATCH before M0 closes.
+- test-batch `--full` before merging port-m0; make verify MATCH after the merge.
+
+Needed from the user: one PCSX2 capture at the first vsync after boot (the exact steps are given when the port reaches the
+frame loop). Not needed for M0: GS dumps (M1), fight recordings (M3), the real PS2 (FLOAT-AUDIT edge cases, later).
