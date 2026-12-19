@@ -134,7 +134,7 @@ void port_attempt_trap(unsigned int idx, void *caller)
         return;
     }
     port_log("TRAP: %s is a non-matching attempt (nonmatching/%s.c) %s; called from %s", port_attempts[idx].name, port_attempts[idx].unit,
-             port_attempts[idx].verified ? "and runs only with --attempts" : "not verified by fnstat (config/port_verified.tsv)", b);
+             port_attempts[idx].verified ? "and runs only with --attempts" : "not verified (no row in config/port_verified.tsv)", b);
     backtrace_frames();
     exit(3);
 }

@@ -373,8 +373,12 @@ class Machine:
         m.status = 0x70030C13; m.sema_next = 1; m.poll_n = 0; m.poll_fail = (mem or {}).get('poll', 0); m.models = {**MODELS, **self.opaque}; m.steps = 0; m.max_steps = max_steps; m.models_used = set()
         m.cover = cover; m.fn_range = fn_range; m.fn_reads = fn_reads; m.reads = reads
         m.undo = []
+        m.lib_entry = 0
+        m.mmio = {'log': [], 'base': {}, 'seq': (mem or {}).get('io', {}), 'n': {}, 'stack': (STACK_SP - STACK_WINDOW, STACK_SP + 0x400)}
         for a, v in (mem or {}).items():
-            if isinstance(a, int): m.wr(a, 1, v)          # the input's byte changes, journaled like any write
+            if not isinstance(a, int): continue
+            if ee.MMIO_LO <= ee.phys(a) < ee.MMIO_HI: m.mmio['base'][ee.phys(a)] = v   # an EE register's value as read (MMIO log)
+            else: m.wr(a, 1, v)                           # the input's byte changes, journaled like any write
         fill = (mem or {}).get('stackfill')
         if fill is not None:                                   # the stack window prefilled (uninitialised-read sensitivity), journaled
             bm, bo = m._where(STACK_SP - STACK_WINDOW, 1)
@@ -404,10 +408,12 @@ class Machine:
             regs.update({'s%d' % i: (m.gpr[16 + i], m.gprh[16 + i]) for i in range(8)}); regs['fp'] = (m.gpr[30], m.gprh[30]); regs['sp'] = m.gpr[29]
             regs.update({'f%d' % i: m.fpr[i] for i in range(20, 32)})
         r = Result(status, detail, written, regs, m.steps, m.models_used, m.trace, hwpc); r.uninit = m.uninit; r.uninit_pc = m.uninit_pc; r.hwentry = hwentry
+        r.mmio = m.mmio['log']; r.mmio_reads = dict(m.mmio['n']); m.mmio = None
         return r
 
     def byte(self, a, mem):
         if a in (mem or {}): return mem[a]
+        if ee.MMIO_LO <= ee.phys(a) < ee.MMIO_HI: return 0     # an EE register read in MMIO-log mode: 0 unless the input sets it
         bm, bo = self.m._where(a, 1); return bm[bo]
 
 def differences(mach, a, b, rtype, mem, code=None, stats=None):
@@ -421,6 +427,11 @@ def differences(mach, a, b, rtype, mem, code=None, stats=None):
     if a.trace != b.trace:
         k = next((i for i, (x, y) in enumerate(zip(a.trace, b.trace)) if x != y), min(len(a.trace), len(b.trace)))
         out.append('opaque library calls differ at call %d: original %s / attempt %s' % (k, a.trace[k:k + 1], b.trace[k:k + 1]))
+    if a.mmio != b.mmio:                                   # EE register writes (MMIO log): the same writes in the same order
+        k = next((i for i, (x, y) in enumerate(zip(a.mmio, b.mmio)) if x != y), min(len(a.mmio), len(b.mmio)))
+        f_ = lambda e: '0x%X/%d=%s' % (e[0], e[1], e[2] if e[2] == 'stack' else '0x%X' % e[2])
+        out.append('EE register writes differ at write %d of %d/%d: original %s / attempt %s' % (k, len(a.mmio), len(b.mmio),
+                   ' '.join(map(f_, a.mmio[k:k + 1])) or '-', ' '.join(map(f_, b.mmio[k:k + 1])) or '-'))
     d = []
     for addr in sorted(set(a.mem) | set(b.mem)):
         x = a.mem.get(addr); y = b.mem.get(addr)
@@ -622,6 +633,11 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
             fr = sorted(x for x in fn_reads if not (CODE_LO <= x < CODE_HI) and not (STACK_SP - STACK_WINDOW <= x < STACK_SP + 0x400) and not any(l <= x < h for l, h in shadow)); ar = sorted(x for x in all_reads if not any(l <= x < h for l, h in shadow))
             if rnd.random() < .05: n['mem']['poll'] = rnd.getrandbits(32)
             if mach.opaque and rnd.random() < .15: n['mem']['rets'] = rets()
+            if mmio_rd and rnd.random() < .2:                # EE register reads: a sequence of values, then the base (0: idle)
+                io = {a_: list(v_) for a_, v_ in n['mem'].get('io', {}).items()}
+                a_ = rnd.choice(sorted(mmio_rd))
+                io[a_] = [rnd.choice((0, 0x100, 0xFFFFFFFF, rnd.getrandbits(32)) + tuple(dic[:8])) for _ in range(rnd.randrange(1, 6))]
+                n['mem']['io'] = io
             for _ in range(rnd.choice((1, 1, 2, 3))):
                 if params and (not (fr or ar) or rnd.random() < .3):
                     i = rnd.randrange(len(params)); n['args'][i] = val(params[i], i)
@@ -658,7 +674,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
                     (hints if lo <= pc < hi else chints).append(n)
             while len(hints) > 20000: hints.popleft()
             del chints[:-2000]
-        t0 = time.time(); ok_steps = []; ccov = {}
+        t0 = time.time(); ok_steps = []; ccov = {}; mmio_rd = set(); mmio_w = set(); mmio_n = 0
         for m_ in machs: m_.m.ccover = ccov
         for k in range(runs):
             r_ = rnd.random()
@@ -700,6 +716,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
                 continue                                    # from the mutation, a null): not an input the game gives it; not compared
             if rd: all_reads |= {x for x in rd if not (CODE_LO <= x < CODE_HI) and not (STACK_SP - STACK_WINDOW <= x < STACK_SP + 0x400)}
             used |= a.models | b.models
+            mmio_rd |= set(a.mmio_reads); mmio_w |= {e[0] for e in a.mmio}; mmio_n += len(a.mmio)
             d = differences(mach, a, b, rtype, inp['mem'], ((lo, hi), (min(funcs.values()), EXT_BASE + EXT_SIZE)), stats)
             for side, r_ in (('original', a), ('attempt', b)):
                 if a.status == 'ok' and r_.uninit:
@@ -762,8 +779,11 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         if stats.get('codewords'): print('  %d words held a code address of the function on each side (a saved return address copied into data): equal' % stats['codewords'])
         ok = not diffs and covered == need and outcomes.get('ok', 0) > 0
         total_ok &= ok
+        if mmio_w or mmio_rd:
+            print('  EE registers (MMIO log): %d writes compared in order over all runs; written %s; read (inputs) %s'
+                  % (mmio_n, ' '.join('0x%X' % x for x in sorted(mmio_w)) or '-', ' '.join('0x%X' % x for x in sorted(mmio_rd)) or '-'))
         summary.append((fname, sum(outcomes.values()), covered, need, len(diffs), sorted(used), len(justified), ok,
-                        sorted(mach.opaque_hw.values()), sorted(mach.opaque_listed.values()), usites))
+                        sorted(mach.opaque_hw.values()), sorted(mach.opaque_listed.values()), usites, (sorted(mmio_w), sorted(mmio_rd), mmio_n)))
     if not summary: die('%s defines no function with a known original address' % unit, 3)
     is_recomp = 'scripts/recomp.py' in open(src).read(600)
     is_pure = os.path.abspath(src).startswith(os.path.join(R, 'port/sdk/pure') + os.sep)
@@ -774,6 +794,8 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         def row(name, method, items):
             hw = sorted({h for it in items for h in it[8]}); listed = sorted({h for it in items for h in it[9]})
             ns = sum(len(it[10]) for it in items)
+            mw = sorted({x for it in items for x in it[11][0]}); mr = sorted({x for it in items for x in it[11][1]})
+            if mw or mr: method += '+mmio-log'
             if hw: method += '+opaque-hw'
             if listed: method += '+opaque-listed'
             notes = '; '.join('%s: %d runs, %d/%d (%.0f%%)%s%s' % (it[0], it[1], it[2], it[3], 100.0 * it[2] / it[3] if it[3] else 100,
@@ -781,6 +803,8 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
             if hw: notes += '; fnstat pending: hardware behind opaque library calls ' + ', '.join(hw)
             if listed: notes += '; opaque by config/port_opaque.tsv: ' + ', '.join(listed)
             if ns: notes += '; %d uninitialised stack read sites (config/port_uninit.tsv)' % ns
+            if mw or mr: notes += ('; MMIO log: %d register writes compared in order, written %s, read as inputs %s'
+                                   % (sum(it[11][2] for it in items), ' '.join('0x%X' % x for x in mw) or '-', ' '.join('0x%X' % x for x in mr) or '-'))
             rows_.append((name, '%s\t%s\t%s\t%s\t%s\n' % (name, method, time.strftime('%Y-%m-%d'), sha, notes)))
         if is_recomp:
             for it in summary:

@@ -25,6 +25,13 @@ FLT_MAX = 0x7F7FFFFF
 class Unsupported(Exception): pass
 class Hardware(Exception): pass
 class Fault(Exception): pass
+
+MMIO_LO, MMIO_HI = 0x10002000, 0x10020000           # EE registers logged in MMIO-log mode (the timers below 0x10002000 are clocks)
+def phys(a):
+    a &= M32; t = a >> 28
+    if t in (2, 3): return a & 0x0FFFFFFF
+    if t >= 8: return a & 0x1FFFFFFF
+    return a
 class Timeout(Exception): pass
 
 
@@ -100,6 +107,11 @@ class EE:
         self.stack_win = None; self.stack_written = set(); self.uninit = 0; self.uninit_pc = 0   # uninitialised stack reads (see mipsdiff)
         self.ccover = None
         self.cmplog = None; self.prov = {}                # comparison log (see _cmplog_step)
+        # MMIO-log mode (mipsdiff): None, or {'log': [(address, bytes, value)], 'base': {byte address: value}, 'seq': {address:
+        # [values]}, 'n': {address: reads so far}, 'stack': (lo, hi)}. EE register accesses (MMIO_LO..MMIO_HI) made outside library
+        # code are not performed: a write is appended to 'log' (in order), the k-th read of an address returns seq[address][k],
+        # then the 'base' bytes (0 where unset: a DMA channel reads idle). Library code still raises Hardware (made opaque).
+        self.mmio = None
 
     # memory
     def _where(self, a, n):
@@ -116,8 +128,18 @@ class EE:
             raise Hardware('hardware register 0x%08X' % a)     # EE registers, VU memory, GS privileged
         raise Fault('bad address 0x%08X' % a)
 
+    def _is_mmio(self, a):
+        return self.mmio is not None and not self.lib_entry and MMIO_LO <= phys(a) < MMIO_HI
+
     def rd(self, a, n):
         if a & (n - 1) and n > 1: raise Fault('unaligned %d-byte read at 0x%08X' % (n, a & M32))
+        if self._is_mmio(a):
+            p = phys(a); mm = self.mmio; k = mm['n'].get(p, 0); mm['n'][p] = k + 1
+            if self.reads is not None: self.reads.update(range(a & M32, (a & M32) + n))
+            if self.fn_reads is not None and self.fn_range[0] <= self.cur_pc < self.fn_range[1]: self.fn_reads.update(range(a & M32, (a & M32) + n))
+            sq_ = mm['seq'].get(p)
+            if sq_ and k < len(sq_): return sq_[k] & ((1 << (8 * n)) - 1)
+            return sum(mm['base'].get(p + i, 0) << (8 * i) for i in range(n))
         m, o = self._where(a, n)
         if self.reads is not None:
             base = (a & M32); self.reads.update(range(base, base + n))
@@ -131,6 +153,10 @@ class EE:
 
     def wr(self, a, n, v):
         if a & (n - 1) and n > 1: raise Fault('unaligned %d-byte write at 0x%08X' % (n, a & M32))
+        if self._is_mmio(a):
+            v &= (1 << (8 * n)) - 1; lo_, hi_ = self.mmio['stack']
+            # a stack address written to a register (a packet on the stack) is 'stack': the two frames differ in layout
+            self.mmio['log'].append((phys(a), n, 'stack' if n == 4 and lo_ <= v < hi_ else v)); return
         m, o = self._where(a, n)
         if self.undo is not None: self.undo.append((m, o, bytes(m[o:o + n]), a & M32))
         if self.stack_win is not None: self.stack_written.update(range(a & M32, (a & M32) + n))

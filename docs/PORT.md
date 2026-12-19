@@ -12,7 +12,7 @@ docs/PORT-STATCHECK.md. This file is the working guide: how to build and run, an
 - Run: `build/port/kofxi [--frames N] [--attempts] [--no-sha1]`.
   - A library function with no host version is a generated stub that traps (exit 3) naming it and its caller.
     `PORT_STUBS=log` logs each once and returns 0 instead: exploration only, never for a result anyone relies on.
-  - `--attempts`: nonmatching/ attempts listed in config/port_verified.tsv (each passed fnstat) run in place of the original;
+  - `--attempts`: nonmatching/ attempts listed in config/port_verified.tsv (each verified by mipsdiff or fnstat) run in place of the original;
     any other attempt traps when reached.
 - Generated tables: scripts/portcensus.py (library calls from game code, code-pointer words in data, classified; ambiguous
   words reviewed in config/port_relocs_review.tsv). Library names with evidence: config/port_libnames.tsv.
@@ -52,10 +52,20 @@ by CodeWarrior, both run in one R5900 interpreter (scripts/mipsdiff/ee.py), so F
 - Verified = no difference and every branch direction of the original covered; --record appends the unit with its runs,
   coverage and modelled library functions to config/port_verified.tsv. An uncovered direction leaves it unverified (it needs a
   better base image, or a justification that it is unreachable recorded with the row).
-- Hardware stays on fnstat (decision A): an EE register, COP0 other than the Status/DI/EI interrupt guard, the clock or an
-  unmodelled syscall on an unmutated input makes check exit 3. Modelled without running them (listed in the record):
-  SyncDCache (0x10D4B0), syscalls EndOfHeap, FlushCache, Deci2Call (absent on retail), Create/Delete/Signal/WaitSema, and
-  PollSema whose success is part of the input.
+- Two checks, two purposes (decision of 2026-12-20, refining decision A). Attempt-vs-original equivalence needs no real
+  hardware: mipsdiff decides it, hardware-touching functions included (MMIO log, below). fnstat, extended to log MMIO
+  writes, is for validating the platform layer (host versions, the GS/DMA/pad/RPC replacements) against PCSX2 at M1; the
+  "fnstat pending" notes are that later check.
+- MMIO log: EE register accesses (0x10002000-0x1001FFFF) made by the function under test or the game code it calls are not
+  performed. A write is logged as (register, width, value; a stack address as 'stack'); a read is an input: the k-th read of
+  a register returns the k-th value of the input's sequence for it, then the input's base value (0 by default: a DMA channel
+  reads idle), so a CHCR poll gets both outcomes. Verified = identical memory and identical ordered register-write logs, with
+  every reachable branch direction covered; the row gets method `+mmio-log` and notes the registers written and read.
+  Library code that touches registers is still made opaque (below). Still not verifiable here (check exits 3): the timer
+  registers 0x10000000-0x10001FFF and COP0 Count (clocks: decision A, fnstat), the GS privileged registers 0x12000000, VU
+  memory, COP0 other than the Status/DI/EI interrupt guard, and an unmodelled syscall on an unmutated input. Modelled
+  without running them (listed in the record): SyncDCache (0x10D4B0), syscalls EndOfHeap, FlushCache, Deci2Call (absent on
+  retail), Create/Delete/Signal/WaitSema, and PollSema whose success is part of the input.
 - Opaque calls: a callee (library code, or a game function other than the one under test: shared code both sides run) that does hardware I/O itself (a syscall, COP0, or a
   hardware register page it builds) becomes opaque on both sides when a run reaches it: each call is recorded with its
   argument registers (stack addresses normalised: the frames differ) and returns a value that is part of the input. The call
@@ -78,7 +88,8 @@ by CodeWarrior, both run in one R5900 interpreter (scripts/mipsdiff/ee.py), so F
   reads the table (kind uninit-stack): a read in the function's own code also needs the value in the source
   (PORT_UNINIT_MEM / PORT_UNINIT, include/port.h), a read inside a library callee only the decision; --check fails otherwise.
 - Rows whose run made hardware-touching library calls opaque get method `+opaque-hw` and a note "fnstat pending": the
-  function's own code is verified, the hardware behind the opaque call is not; they stay flagged for an fnstat check.
+  function's own code is verified, the hardware behind the opaque call is not; they stay flagged for the M1 fnstat check of
+  the platform layer.
   `+opaque-listed` marks config/port_opaque.tsv use. `--record` replaces the unit's earlier row.
 - Branch directions no valid input reaches are listed with their reason in config/port_unreachable.tsv; they are reported as
   justified and not required.
@@ -141,7 +152,7 @@ Steps (status 2026-12-19):
      at the end of a `--frames` run lists both). Without the exploration switches the first trap is the attempt
      fun_001a3130 (pad_pollAll, frame 31);
    - next: the boot stubs (libgraph SyncPath/draw env/load image, the vsync timer behind sys_getTimeMicros, memory card
-     "no card", the "no adapter" network path), then the attempts on the boot path (each needs its fnstat MATCH, decision 4).
+     "no card", the "no adapter" network path), then the attempts on the boot path (each needs a verified row: mipsdiff, or fnstat for clocks; decision 4 as refined 2026-12-20).
 6. Trap report and the boot-state comparison.
 
 Gates on every step:
