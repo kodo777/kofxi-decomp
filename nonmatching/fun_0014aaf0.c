@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 95.1% (was 84.5%): statement order m=999; d=255; s=250; f=m/d; p=...; f=f*s-*p with uninitialized declarations, order z,f,m,d,s (also 95.1 with m,d,z,f,s) improved constant/schedule; declaration permutations m/f/s/d/z variants 94.5-95.1%. Remaining: target 999/250/255 lui order and FP reg assignment/extra nop, size 140 vs 136. */
+/* NON-MATCHING best attempt: best 95.7% (was 95.1%): table value loaded into float t first (t=(float)*p; f=f*s-t) moved mul result to target closer; all 6 declaration positions for t identical 95.66. Remaining: top constant lui order 999/250/255, div/mul FP register assignment (product still fv0 vs target ft0/f2), missing nop, 140 vs 136 bytes. */
 #include "symbols.h"
 
 #pragma push
@@ -13,13 +13,15 @@ int FUN_0014aaf0(void)
     float m;
     float d;
     float s;
+    float t;
     int *p;
     m = 999.0f;
     d = 255.0f;
     s = 250.0f;
     f = m / d;
     p = &g_35e0e0[*(unsigned char *)&g_9cb26b & 7];
-    f = f * s - *p;
+    t = (float)*p;
+    f = f * s - t;
     z = 0.0f;
     if (f < z) {
         f = z;
