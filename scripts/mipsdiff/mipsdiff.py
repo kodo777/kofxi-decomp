@@ -525,9 +525,15 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
     shadow = info['shadow'] + [RODATA]
     rnd = random.Random(seed)
     total_ok = True; summary = []
+    ctext = open(src).read()
+    asm_only = set(re.findall(r'INCLUDE_ASM\(\s*"[^"]*"\s*,\s*(\w+)\s*\)', ctext))
+    cdefs = set(re.findall(r'^[A-Za-z_][\w \t\*]*?\b(\w+)\s*\([^;{]*\)\s*\{', re.sub(r'INCLUDE_ASM\([^)]*\);', '', ctext), re.M))
     for fname, apc in sorted(funcs.items()):
         opc = sym_addr(fname)
         if opc is None or not (CODE_LO <= opc < CODE_HI): continue
+        if fname in asm_only or (fname not in cdefs and not src.endswith('recomp.c')):
+            # the original's own instructions (INCLUDE_ASM, or a local label inside one): nothing to compare
+            print('%s: %s, the original instructions: not compared' % (fname, 'INCLUDE_ASM' if fname in asm_only else 'a label inside INCLUDE_ASM')); continue
         rtype, params = signature(src, fname) or ('i', ['i'] * 4)
         lo, hi = opc, func_end(opc)
         tree = recomp_tree(src, opc, ram0)               # a recompiled function: its recompiled callees count too
