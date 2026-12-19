@@ -60,10 +60,14 @@ by CodeWarrior, both run in one R5900 interpreter (scripts/mipsdiff/ee.py), so F
   hardware register page it builds) becomes opaque on both sides when a run reaches it: each call is recorded with its
   argument registers (stack addresses normalised: the frames differ) and returns a value that is part of the input. The call
   sequences must be equal too. A callee that reads a clock (timer registers, COP0 Count) is never opaque: decision A.
+- Budget: `--runs` (default 200000) is a ceiling; a check stops once every direction is covered after max(500, 1000 per
+  conditional branch, at most 20000) runs. The original's step cap is 2M until 20 runs finish, then 20x the longest finished
+  run (at least 50000): a run the original does not finish is not an input.
 - config/port_opaque.tsv makes a library function opaque from the start for one function under test, with a reason: for
   branches that depend on library state the snapshot cannot reach (a finished file read on the main menu). The library code
   is the same on both sides, so this only widens the inputs.
-- Runs that read a stack byte nothing wrote (garbage that differs between the two frames) are excluded and counted.
+- A difference in a run where a side read a stack byte nothing wrote (garbage: the two frames differ in layout) is set aside
+  and counted (uninit-stack), with the first one shown; such runs still count for coverage.
 - Branch directions no valid input reaches are listed with their reason in config/port_unreachable.tsv; they are reported as
   justified and not required.
 - A word holding a code address of the function on each side (a saved return address a library copied into data) counts as

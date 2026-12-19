@@ -97,7 +97,7 @@ class EE:
         self.code_ranges = [(0x100000, 0x358400), (EXT_BASE, EXT_BASE + EXT_SIZE)]   # where a jump may land
         self.sema_next = 1; self.poll_fail = 0; self.poll_n = 0
         self.libmap = None; self.lib_entry = 0           # bytearray per code word: 1 = library code
-        self.stack_win = None; self.stack_written = set(); self.uninit = 0   # uninitialised stack reads (see mipsdiff)
+        self.stack_win = None; self.stack_written = set(); self.uninit = 0; self.uninit_pc = 0   # uninitialised stack reads (see mipsdiff)
         self.cmplog = None; self.prov = {}                # comparison log (see _cmplog_step)
 
     # memory
@@ -123,7 +123,7 @@ class EE:
         if self.stack_win is not None:
             b0 = a & M32
             if self.stack_win[0] <= b0 < self.stack_win[1] and not all(x in self.stack_written for x in range(b0, b0 + n)):
-                self.uninit = self.uninit or b0
+                if not self.uninit: self.uninit = b0; self.uninit_pc = self.cur_pc
         if self.fn_reads is not None and self.fn_range[0] <= self.cur_pc < self.fn_range[1]:
             base = (a & M32); self.fn_reads.update(range(base, base + n))
         return int.from_bytes(m[o:o + n], 'little')

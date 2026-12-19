@@ -7,7 +7,7 @@ hardware registers, COP0 or syscalls stay on fnstat.
       the interpreter's own checks: every real PCSX2 capture in build/fnstat (the interpreter's run of the original from before.bin
       must write what PCSX2 wrote and return what it returned), and N matched units linked from their CodeWarrior objects
       (identical code: every run must agree trivially, which exercises the linker and the harness)
-  mipsdiff.py check UNIT [--runs BUDGET (default 200000; stops early once every direction is covered after 20000)] [--base IMAGE] [--seed S] [--record] [-v] [--src FILE (another source, e.g. a planted bug)]
+  mipsdiff.py check UNIT [--runs BUDGET (default 200000; stops early once every direction is covered after max(500, 1000 x branches), at most 20000)] [--base IMAGE] [--seed S] [--record] [-v] [--src FILE (another source, e.g. a planted bug)]
       the attempt nonmatching/UNIT.c compiled with CodeWarrior and linked at 0x02000000, against the original at its address, on the
       base image (a PCSX2 RAM snapshot: RAM 0x100000-0x2000000 then the scratchpad, fnstat's layout; default
       build/mipsdiff/base.bin) with randomised arguments and randomised bytes among those the original reads; runs are kept when
@@ -393,7 +393,7 @@ class Machine:
             regs = {'v0': m.gpr[2], 'v1': m.gpr[3], 'f0': m.fpr[0]}
             regs.update({'s%d' % i: (m.gpr[16 + i], m.gprh[16 + i]) for i in range(8)}); regs['fp'] = (m.gpr[30], m.gprh[30]); regs['sp'] = m.gpr[29]
             regs.update({'f%d' % i: m.fpr[i] for i in range(20, 32)})
-        r = Result(status, detail, written, regs, m.steps, m.models_used, m.trace, hwpc); r.uninit = m.uninit; r.hwentry = hwentry
+        r = Result(status, detail, written, regs, m.steps, m.models_used, m.trace, hwpc); r.uninit = m.uninit; r.uninit_pc = m.uninit_pc; r.hwentry = hwentry
         return r
 
     def byte(self, a, mem):
@@ -509,7 +509,7 @@ def recomp_tree(src, root, ram):
     return sorted(seen)
 
 # ---- check -----------------------------------------------------------------------------------------------------------------
-def check(unit, runs, base, seed, record, verbose, src=None, min_runs=20000):
+def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
     src = src or os.path.join(R, 'nonmatching', unit + '.c')
     if not os.path.exists(src): die('no attempt %s' % src)
     obj = os.path.join(OUT, 'obj', unit + '.o'); compile_cw(src, obj)
@@ -579,14 +579,23 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=20000):
                     a0 = a & ~(width - 1)
                     for k in range(width): n['mem'][a0 + k] = (v >> (8 * k)) & 255
             return n
-        t0 = time.time()
+        # early-stop floor: 1000 runs per conditional branch of the function, at least 500, at most 20000 (a function with
+        # few branches runs one path; the inputs vary only the data through it)
+        floor = min_runs if min_runs is not None else min(20000, max(500, 1000 * len(brs)))
+        t0 = time.time(); ok_steps = []
         for k in range(runs):
             inp = hints.pop() if hints and rnd.random() < .5 else fresh() if not corpus or rnd.random() < .1 else mutate(rnd.choice(corpus))
             iargs = [inp['args'][i] for i in ints][:8]; fargs = [inp['args'][i] for i in flts][:8]
             cov = {}; rd = set() if k < 50 or k % 25 == 0 else None; clog = []
             try:
-                a = mach.run(opc, iargs, fargs, inp['mem'], cover=(lo, hi, cov), fn_range=(lo, hi), fn_reads=fn_reads, reads=rd, cmplog=clog)
-                b = mach.run(apc, iargs, fargs, inp['mem'])
+                # the original's step cap: 2M until 20 runs finished, then 20x the longest finished run (at least 50000): runs where
+                # the original does not finish are not inputs, and opaque library calls can leave a wait loop spinning
+                cap = 2_000_000 if len(ok_steps) < 20 else min(2_000_000, max(50_000, 20 * max(ok_steps)))
+                a = mach.run(opc, iargs, fargs, inp['mem'], cover=(lo, hi, cov), fn_range=(lo, hi), fn_reads=fn_reads, reads=rd, cmplog=clog, max_steps=cap)
+                if a.status == 'timeout': b = a
+                else:
+                    b = mach.run(apc, iargs, fargs, inp['mem'])
+                    if a.status == 'ok' and len(ok_steps) < 1000: ok_steps.append(a.steps)
             except ee.Fault:                                # the input's own byte changes hit a bad address: not an input
                 continue
             hw = next((r for r in (a, b) if r.status == 'hardware' and r.hwpc is not None and not (lo <= r.hwpc < hi)
@@ -605,15 +614,20 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=20000):
                 continue
             for r, who in stop:
                 print('  not verifiable here (%s): %s (%s)' % (who, r.status, r.detail)); return 3
-            if a.status == 'ok' and (a.uninit or b.uninit):  # reads a stack byte nothing wrote: depends on garbage (the frames differ)
-                outcomes['uninit-stack'] = outcomes.get('uninit-stack', 0) + 1
-                continue
             outcomes[a.status] = outcomes.get(a.status, 0) + 1
             if a.status in ('fault', 'timeout'):            # the original crashes or loops on this input (a wild pointer or a cycle
                 continue                                    # from the mutation, a null): not an input the game gives it; not compared
             if rd: all_reads |= {x for x in rd if not (CODE_LO <= x < CODE_HI) and not (STACK_SP - STACK_WINDOW <= x < STACK_SP + 0x400)}
             used |= a.models | b.models
             d = differences(mach, a, b, rtype, inp['mem'], ((lo, hi), (min(funcs.values()), EXT_BASE + EXT_SIZE)), stats)
+            if d and a.status == 'ok' and (a.uninit or b.uninit):
+                # a side read a stack byte nothing wrote (garbage: the two frames differ in layout): set aside, counted, the first shown
+                outcomes['uninit-stack'] = outcomes.get('uninit-stack', 0) + 1
+                if outcomes['uninit-stack'] == 1:
+                    u = a if a.uninit else b
+                    print('  difference after an uninitialised stack read (0x%X at pc 0x%X, %s), set aside: %s'
+                          % (u.uninit, u.uninit_pc, 'original' if u is a else 'attempt', '; '.join(d)[:200]))
+                d = []
             if d:
                 diffs.append((inp, d))
                 if len(diffs) <= 50:
@@ -628,7 +642,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=20000):
                     if c[t] and not e[t]: new = True
                     e[t] += c[t]
             if new and a.status == 'ok': corpus.append(inp)
-            if (new and k >= min_runs or k == min_runs) and all(cover.get(pc, [0, 0])[t] or (pc, t) in just0 for pc in brs for t in (0, 1)): break
+            if (new and k >= floor or k == floor) and all(cover.get(pc, [0, 0])[t] or (pc, t) in just0 for pc in brs for t in (0, 1)): break
             if a.status == 'ok':                            # comparison hints toward directions still uncovered
                 for pc, addr, width, want in clog:
                     c = cover.get(pc, [0, 0])
