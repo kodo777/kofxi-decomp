@@ -108,3 +108,27 @@ int FUN_001017f0(void *li, void *image)
     port_gif_send((unsigned int)image, (unsigned int)(*(u64 *)((char *)li + 80) & 0x7FFF));
     return 0;
 }
+
+/* (0x1A7D60, name to confirm; called by sys_main) GS local-to-local copy of the 640x448 frame: only when the byte at 0x9CB282
+   is set. Builds at 0x1BEFC50 a DMA cnt tag (5 qwords), a GIFtag (NLOOP 4, A+D) and BITBLTBUF (source 0 when a0 != 0, else
+   0x1180, width 640; destination 0x2300, width 640), TRXREG 640x448, TRXPOS 0, TRXDIR 2 (local to local), then an end tag at
+   0x1BEFCB0; FlushCache, sceDmaSend on the channel stored at 0x9BE688, waits for that channel to be idle (the host send is
+   synchronous), FlushCache, then sends the prebuilt packet at 0x1BEFCC0. Byte layout as the MIPS writes it: the packet
+   is game-visible memory. */
+extern void FUN_00102810(unsigned int chan, unsigned int tag);   /* sceDmaSend (dma.c) */
+void FUN_001a7d60(int a0)
+{
+    u64 *p = (u64 *)0x1BEFC50;
+    unsigned int chan;
+    if (*(unsigned char *)0x9CB282 == 0) return;
+    p[0] = 0x10000005ull; p[1] = 0;                                     /* sq zero; sw cnt tag, qwc 5 */
+    p[2] = (1ull << 60) | 4; p[3] = 0x0E;                               /* GIFtag NREG 1, NLOOP 4; A+D */
+    p[4] = (0xA2300ull << 32) | 0xA0000u | (unsigned int)(a0 ? 0 : 0x1180); p[5] = 0x50;   /* BITBLTBUF */
+    p[6] = (448ull << 32) | 640; p[7] = 0x52;                           /* TRXREG */
+    p[8] = 0; p[9] = 0x51;                                              /* TRXPOS */
+    p[10] = 2; p[11] = 0x53;                                            /* TRXDIR: local to local */
+    p[12] = 0x70000000ull; p[13] = 0;                                   /* sq zero; sw end tag */
+    chan = *(unsigned int *)0x9BE688;
+    FUN_00102810(chan, 0x1BEFC50);
+    FUN_00102810(chan, 0x1BEFCC0);
+}

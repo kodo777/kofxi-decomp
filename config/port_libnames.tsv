@@ -79,3 +79,6 @@
 0x225fd8	gss_bufInit	net	CONFIRM name: {buf, buf, size} descriptor + memset, called by 0x20ED00 (net_initState)
 0x225f58	gss_dprintf	net	CONFIRM name: '[%s:%d]' prefix then scePrintf
 0x11e200	sceMcInit	libmc	binds the mcserv RPC (sceSifBindRpc loop), returns < 0 on failure
+0x1a7d60	gs_copyFrame	game-lib	CONFIRM name: GS local-to-local copy 640x448 (BITBLTBUF/TRXPOS/TRXREG/TRXDIR 2) sent by sceDmaSend, gated by the byte at 0x9CB282
+0x11ee38	sceMcGetInfo	libmc	async request: port, slot, type/free/format pointers, result via sceMcSync
+0x11ed18	sceMcSync	libmc	mode, cmd and result pointers; 1 = finished, -1 = nothing pending
