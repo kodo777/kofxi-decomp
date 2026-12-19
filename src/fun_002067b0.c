@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.8%: only the horizontal-flip tail differs: target does sll a2,t1,4 (t4=a2-8) then t1=u1+1, t2=t1<<4; ours shifts in place (a5) and uses a2 for u1+1. Tried decl order, statement order, temp vars; jump table needs --rodata 0x3ef7c0 0x3ef7e0 */
 #pragma divbyzerocheck on
 #include "symbols.h"
 #include "menuctx.h"
@@ -42,9 +41,9 @@ void FUN_002067b0(int x, int y, int w, int h, int a, unsigned char flags)
             x = 64;
         }
         s = t * 16;
-        t = u1 + 1;
+        u1 = u1 + 1;
         u0 = s - 8;
-        u1 = t * 16;
+        u1 = u1 * 16;
     } else {
         u0 = 0;
         u1 = w * 8;

@@ -2894,7 +2894,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2882 | 0x1655b0 | actor_checkCmdStateConditions | 896 | rest | calls2 | actor_hasMoveAttrAllowFlag 00167e00 | matched | src/fun_001655b0.c |
 | 2883 | 0x175160 | FUN_00175160 | 896 | rest | calls4,fpu | pad_getButtons gfx_drawString 0019f6d0 side_setEntryGameOver | matched | src/fun_00175160.c |
 | 2884 | 0x204510 | FUN_00204510 | 896 | rest | calls1,fpu | 00204480 | matched | src/fun_00204510.c |
-| 2885 | 0x2067b0 | FUN_002067b0 | 896 | rest | calls6,rodata1 | 0032e0f0 0032e360 0032e5e0 0032ea10 0032ee30 0032f250 | failed | best 99.8%: only the horizontal-flip tail differs: target does sll a2,t1,4 (t4=a2-8) then t1=u1+1, t2=t1<<4; ours shifts in place (a5) and uses a2 for u1+1. Tried decl order, statement order, temp vars; jump table needs --rodata 0x3ef7c0 0x3ef7e0 |
+| 2885 | 0x2067b0 | FUN_002067b0 | 896 | rest | calls6,rodata1 | 0032e0f0 0032e360 0032e5e0 0032ea10 0032ee30 0032f250 | matched | src/fun_002067b0.c |
 | 2886 | 0x2fd760 | save_readFile | 896 | rest | calls3 | 00127120 002099d0 002fd3a0 | matched | src/fun_002fd760.c |
 | 2887 | 0x331760 | scene_OptionMenu | 896 | rest | calls9 | scene_setCurrentAndNext scene_setCurrent 002fd160 stage_stop | matched | src/fun_00331760.c |
 | 2888 | 0x15f340 | actor_tickAnimScript | 912 | rest | calls8 | 0012fdf0 callQueueB_clear callQueueA_clear actor_decodeAnimF | matched | src/fun_0015f340.c |
