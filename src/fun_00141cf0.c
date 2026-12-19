@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.7%: 98.7->99.7 by (1) int c = *(volatile u16*)(p+0x482) before the FUN_00141ca0 call with *(volatile int*)(p+0xdc) as its 2nd arg (volatile ordering gives target's a2/a1/jal/a0 arg order), (2) in the k<t[0] body: e = (Entry141*)(t+2); e += k; ... = e->b (keeps addiu v1,v0,4 unfolded, lhu 2; also restores the 848-byte size/nop). Only diff left: clamp at 0x141fc8 target daddiu s0,zero,31 vs ours addiu s0,zero,31 (i = 0x1f in the loop's i>=0x20 clamp). Not yet tried for it: i as long/unsigned short/u32, clamp via ternary or separate temp, constant 31L. */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define bullet_stepAndDraw FUN_00144c70_shared_h
 #define actor_checkFlagBranches FUN_00149df0_shared_h
@@ -44,7 +43,7 @@ void FUN_00141cf0(char *a)
     unsigned short op;
     unsigned short n;
     int r;
-    int i;
+    unsigned short i;
     int f;
 
     if (*(unsigned int *)(p + 0xdc) & 0x1803000) {
@@ -128,7 +127,7 @@ void FUN_00141cf0(char *a)
         if (f == 0x10) {
             break;
         }
-        i = (i + 1) & 0xffff;
+        i++;
         if (i >= 0x20) {
             i = 0x1f;
         }

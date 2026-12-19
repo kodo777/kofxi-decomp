@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.9%: 2026-12-15 lead: per-branch user float temp in braces { fw = w1; x = obj->x + fw * obj->scale; } else { fw = w1; x = obj->x - fw*scale; } (same for fh/h1, float fw, fh declared first) FIXES all 8 FPU cvt/lwc1 register diffs (user var numbered before the load), but drops the re-sext of x after the join (dsll32/dsra32 v1 at 0x146798) and puts y in s0 instead of a0 (98.7%); next: keep the braced temps and recover the extra sext (e.g. x as int temp then short, or a short tmp assigned in each branch). Hoisting fw=w1 before the if hoists the cvt (94.4%); (fw = w1) inside the expression is propagated away (99.9%, regs unchanged); w1*scale+obj->x only swaps madd args; short w1/h1 == (short) int (99.9%). Separate GPR diff at the v[] block (t2/t1/t0 vs a6/a5/a4) disappears under explain's residue replay, so it is likely stack residue/layout, not C */
 #include "symbols.h"
 
 extern int actor_getOwnerActor(int);
@@ -21,19 +20,28 @@ int FUN_00146500(unsigned short *p, char *obj)
     short qw;
     short qh;
     short x, y;
+    int xi, yi;
     short dx;
     short dy;
     t =(char *)actor_getOwnerActor((int)obj);
     qw = *(unsigned char *)(t + 0x357) * *(float *)(t + 0x90);
     qh = *(unsigned char *)(t + 0x358) * *(float *)(t + 0x94);
-    if (*(unsigned char *)(obj + 0x8c) & 2)
-        x = *(short *)obj + (fw = w1) * *(float *)(obj + 0x90);
-    else
-        x = *(short *)obj - (fw = w1) * *(float *)(obj + 0x90);
-    if (*(unsigned char *)(obj + 0x8c) & 1)
-        y = *(short *)(obj + 2) + (fh = h1) * *(float *)(obj + 0x94);
-    else
-        y = *(short *)(obj + 2) - (fh = h1) * *(float *)(obj + 0x94);
+    if (*(unsigned char *)(obj + 0x8c) & 2) {
+        fw = w1;
+        xi = (short)(*(short *)obj + fw * *(float *)(obj + 0x90));
+    } else {
+        fw = w1;
+        xi = (short)(*(short *)obj - fw * *(float *)(obj + 0x90));
+    }
+    x = xi;
+    if (*(unsigned char *)(obj + 0x8c) & 1) {
+        fh = h1;
+        yi = (short)(*(short *)(obj + 2) + fh * *(float *)(obj + 0x94));
+    } else {
+        fh = h1;
+        yi = (short)(*(short *)(obj + 2) - fh * *(float *)(obj + 0x94));
+    }
+    y = yi;
     {
         short tx, ty;
         if (*(unsigned char *)(t + 0x8c) & 2)

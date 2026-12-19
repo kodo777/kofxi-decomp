@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.9% (seed, objdiff 99.3%): unchanged. New this round (2026-12-15): goto-to-s0==1 return block makes all registers match (lhu v0) but bnez lands on 0x141420 with nop (that block's own b is already filled with move v0,zero, so first insn is a branch), 98.9%; adding a second goto from the 0x20c early return breaks the prologue (move s1,a2 lost, 96.6%); explicit 'if (s0 != 1) goto rest; ret0: return 0; rest:' same 98.9% (explain still lists the ret0 block with one predecessor: fallthrough not counted); nested if (s0 != 1){...} return 0: 99.1%-ish layout broken; if/else r=1/r=0 again 99.1% (+1 b to next insn); opt_repositioncode on with if/else: 61%. Remaining idea: a separate return-0 block (move v0,zero; b end) with 2 branch preds that becomes dead after the copy, laid out not between the sw block and the epilogue */
 #include "symbols.h"
 
 extern int com_isScriptOpInGroup(int a, int i);
@@ -58,10 +57,9 @@ int com_checkInputOpDone(int a0, int a1, char *p)
             com_prestartNextAction(p);
         }
     }
-    s0 = 0;
     if (*(unsigned short *)(p + 0x226) > 0x64) {
         *(int *)(p + 0x214) = 1;
-        s0 = 1;
+        return 1;
     }
-    return s0;
+    return 0;
 }

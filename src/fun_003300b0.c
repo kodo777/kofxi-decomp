@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.8%: only addu operand order differs (addu v1,v1,a1 vs ours addu v1,a1,v1) in the add arm; tried h2+step, step+h2, += , local temp, -= in else arm */
 #include "symbols.h"
 
 typedef struct S3300b0 {
@@ -19,7 +18,7 @@ typedef struct S3300b0 {
 void FUN_003300b0(S3300b0 *p)
 {
     if (p->dir == 0) {
-        p->h2 = p->step + p->h2;
+        { short t = p->step; t = p->h2 + t; p->h2 = t; }
         if (p->h2 >= p->limit) {
             p->h2 = p->limit;
             p->b1++;

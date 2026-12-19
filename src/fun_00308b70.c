@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 97.6%: only s0/s4 swap left (target s=s0, out=s4; ours out=s0, s=s4). Fixed from 86.8%: out[4] is a GS TEX0-style or-chain x | 0x0000000621310000 | (u64)y<<37 | 0x2000000000000000 (cld term last, base1==0 branch uses 0xe<<32 not low 0xe), shifts as (n<<16)/4/64 (CW keeps srl 2; srl 6). Tried for(s=g;s->r;s++) and index g[j] loops (same swap, and lose the g_nodes2 reloc name), s assigned before out. Next: permuter on regalloc. */
 #include "symbols.h"
 
 #pragma pack(1)
@@ -40,11 +39,11 @@ void FUN_00308b70(void)
     unsigned int n, x, y;
     unsigned int i;
     T308b70 *t;
-    __int128 *out;
+    S308b70 *s;
     unsigned short *a;
     unsigned short *b;
     R308b70 *r;
-    S308b70 *s;
+    __int128 *out;
     unsigned int z[4];
 
     s = g_nodes307c60;
