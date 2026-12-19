@@ -699,7 +699,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 687 | 0x203a70 | FUN_00203a70 | 144 | leaf | - |  | matched | src/fun_00203a70.c |
 | 688 | 0x312c20 | gfx_texSizeLog2 | 144 | leaf | - |  | matched | src/fun_00312c20.c |
 | 689 | 0x321ac0 | obj_paramLoadVelMode16 | 144 | leaf | - |  | matched | src/fun_00321ac0.c |
-| 690 | 0x33c3d0 | FUN_0033c3d0 | 144 | leaf | - |  | deferred | deferred: parked tier 20261120-213008: no gain (96.4% -> 96.4%) on a second opus attempt / was failed: best 96.4%: only diff is first-emitted group compare (0x800) beql v1,v0,end + move v0,zero (target: beq to r=0 block + nop). Retry 3 tried: group break + trailing return 0 (78.0%, block merges into epilogue), if-chain with // (worse), 0x1000/0 merged as one return 0 + default return 1 (worse), default label placed first (96.4%, no change), nested switch (outer 0/0x1000, inner group/default) (96.4%, identical). Compare order = reverse source label order. Not yet tried: short/char m, goto, ternary, permuter |
+| 690 | 0x33c3d0 | FUN_0033c3d0 | 144 | leaf | - |  | failed | no new gain: short/char r, goto, direct returns, ternary, pragma no_branch_likely/repositioncode and switch reorders keep the same 2-word 0x800 branch diff (beql to end + move vs target beq to r=0 block + nop); 70s permuter (base score 400) no score-0. |
 | 691 | 0x342770 | scene_GalleryUnlockOpponentChara | 144 | leaf | - |  | matched | src/fun_00342770.c |
 | 692 | 0x342ee0 | versus_clampedDiff | 144 | leaf | - |  | matched | src/fun_00342ee0.c |
 | 693 | 0x344040 | input_updateEdges | 144 | leaf | - |  | matched | src/fun_00344040.c |
