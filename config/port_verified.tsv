@@ -1,0 +1,14 @@
+# unit	method	date	base image	function: runs, branch directions covered, modelled library functions (docs/PORT.md "Verifying attempts")
+fun_001a3130	mipsdiff	2026-12-19	48d917a9ca99	FUN_001a3130: 20001 runs, 0/0 (100%)
+fun_00154700	mipsdiff	2026-12-19	48d917a9ca99	FUN_00154700: 20001 runs, 0/0 (100%)
+fun_00172740	mipsdiff	2026-12-19	48d917a9ca99	FUN_00172740: 119915 runs, 42/42 (100%), models Deci2Call
+fun_001a2570	mipsdiff	2026-12-19	48d917a9ca99	FUN_001a2570: 116752 runs, 34/34 (100%), models SyncDCache
+host:FUN_00102280	mipsdiff-host	2026-12-19	48d917a9ca99	FUN_00102280: 20001 runs, 2/2 (100%)
+host:FUN_001a7740	mipsdiff-host	2026-12-19	48d917a9ca99	FUN_001a7740: 20001 runs, 2/2 (100%)
+recomp:FUN_001009e8	mipsdiff-recomp	2026-12-19	48d917a9ca99	FUN_001009e8: 20001 runs, 6/6 (100%)
+recomp:FUN_00100dc0	mipsdiff-recomp	2026-12-19	48d917a9ca99	FUN_00100dc0: 19999 runs, 39/39 (100%), 5 justified unreachable, models Deci2Call+FUN_00100438+FUN_001004d8+opaque FUN_00100438+opaque FUN_001004d8
+recomp:FUN_00101058	mipsdiff-recomp	2026-12-19	48d917a9ca99	FUN_00101058: 19999 runs, 2/2 (100%), models FUN_00100860+FUN_00100cd8+opaque FUN_00100438+opaque FUN_001004d8+opaque FUN_00100860+opaque FUN_00100cd8
+recomp:FUN_001014c8	mipsdiff-recomp	2026-12-19	48d917a9ca99	FUN_001014c8: 20001 runs, 4/4 (100%), models Deci2Call+opaque FUN_00100438+opaque FUN_001004d8+opaque FUN_00100860+opaque FUN_00100cd8
+recomp:FUN_001a77f0	mipsdiff-recomp	2026-12-19	48d917a9ca99	FUN_001a77f0: 20000 runs, 0/0 (100%), models FUN_00100cd8+FUN_00101150+FlushCache+opaque FUN_00100438+opaque FUN_001004d8+opaque FUN_00100860+opaque FUN_00100cd8+opaque FUN_00101150
+recomp:FUN_001a7b70	mipsdiff-recomp	2026-12-19	48d917a9ca99	FUN_001a7b70: 20001 runs, 4/4 (100%), models opaque FUN_00100438+opaque FUN_001004d8+opaque FUN_00100860+opaque FUN_00100cd8+opaque FUN_00101150
+fun_0014b8a0	mipsdiff	2026-12-19	48d917a9ca99	FUN_0014b8a0: 19997 runs, 14/14 (100%), models Deci2Call+FUN_001b0348+FUN_001b04a0+FUN_001b1328+FlushCache+opaque FUN_00101150+opaque FUN_001017f0+opaque FUN_001b0348+opaque FUN_001b04a0+opaque FUN_001b1328
