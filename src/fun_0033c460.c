@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 84.2% (was 83.5%): use g_3d33d2 table symbol directly and loop i=0..7 storing g_1dde890=i+1 (instead of g_3d33d0[i] for i=1..8); gets the g_3d33d2 reloc and closer loop schedule at 84.18%, 176 target vs 184 ours; remaining extra addiu i+1/nop and register swaps a3/a1 in second loop. */
 #include "symbols.h"
 
 /* FUN_0033c460 0x33C460, 176 bytes
@@ -16,26 +15,33 @@
 void FUN_0033c460(int arg)
 {
     int i;
+    unsigned short *t;
+    unsigned short *q;
     unsigned char *p;
     int mask;
     int id;
 
     g_1dde890 = 0;
     g_1dde891 = 0;
+    i = 1;
+    t = g_3d33d2;
     mask = arg & 0xffff;
     id = arg & 0xff;
     g_1dde892 = 0;
     g_1dde893 = 0;
     g_1dde894 = 0;
     g_1dde895 = 0;
-    for (i = 0; i < 8; i++) {
-        if (id == g_3d33d2[i]) {
-            g_1dde890 = i + 1;
+    for (; i < 9; i++) {
+        if (id == *t) {
+            g_1dde890 = i;
         }
+        t++;
     }
+    i = 0;
+    q = g_3d33b8;
     p = &g_1dde891;
-    for (i = 0; i < 7; i++) {
-        if (mask & g_3d33b8[i]) {
+    for (; i < 7; i++, q++) {
+        if (mask & *q) {
             *p++ = i;
         }
     }

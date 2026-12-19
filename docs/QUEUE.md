@@ -742,7 +742,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 730 | 0x3081c0 | stage_parseSection5 | 176 | leaf | - |  | matched | src/fun_00307a00.c |
 | 731 | 0x321ec0 | math_getDecimalDigit | 176 | leaf | - |  | matched | src/fun_00321ec0.c |
 | 732 | 0x32b3e0 | obj_scriptOpSetYBelowBottom | 176 | leaf | fpu |  | matched | src/fun_0032b3e0.c |
-| 733 | 0x33c460 | FUN_0033c460 | 176 | leaf | - |  | failed | best 84.2% (was 83.5%): use g_3d33d2 table symbol directly and loop i=0..7 storing g_1dde890=i+1 (instead of g_3d33d0[i] for i=1..8); gets the g_3d33d2 reloc and closer loop schedule at 84.18%, 176 target vs 184 ours; remaining extra addiu i+1/nop and register swaps a3/a1 in second loop. |
+| 733 | 0x33c460 | FUN_0033c460 | 176 | leaf | - |  | matched | src/fun_0033c460.c |
 | 734 | 0x34baa0 | str_nextInt | 176 | leaf | - |  | matched | src/fun_0034baa0.c |
 | 735 | 0x141280 | com_checkJumpOpDone | 192 | leaf | - |  | matched | src/fun_00141280.c |
 | 736 | 0x142af0 | math_wrapDegrees | 192 | leaf | fpu |  | matched | src/fun_00142af0.c |
