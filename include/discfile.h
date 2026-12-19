@@ -6,11 +6,12 @@
 typedef struct FileEnt {
     int name;                  /* 0x00 path string address, compared with FUN_00129e28 (confirmed use; type int as the callers pass it) */
     int unk04;                 /* 0x04 never read */
-    int lsn;                   /* 0x08 first argument of the read call FUN_0011c3a8: start sector (likely) */
+    int lsn;                   /* 0x08 first argument of sceCdRead (FUN_0011c3a8): start sector (checked against the disc) */
     int unk0C;                 /* 0x0C never read */
-    int size;                  /* 0x10 returned by file_findDiscEntry as the second field: byte size (guess) */
+    int size;                  /* 0x10 returned by file_findDiscEntry as the second field: the file's last sector (lsn + nsect - 1;
+                                  all 920 entries checked against the disc's ISO9660 directory, 2026-12-19) */
     int unk14;                 /* 0x14 never read */
-    union {                    /* 0x18 sector count: second argument of FUN_0011c3a8; size in bytes = n << 11 (likely) */
+    union {                    /* 0x18 sector count: second argument of sceCdRead; ceil(file size / 2048) (checked) */
         int w;                 /* read with lw (file_loadDataFile, file_loadCompressedDataSync, file_findDiscEntry) */
         long long d;           /* read with ld (file_loadDataSync, file_getDiscFileSize) */
     } nsect;
