@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.4%: only diff r &= c emits andi a2 before and (target and; andi after). Tried c unsigned int/long long (same), (unsigned short)(r & c) and ((int)r & c) casts (extra andi), int r + ushort casts on chains (worse), return c ? r & c : r (98.8%). Next: permuter, or c copied into a ushort/int local before the test */
 #include "symbols.h"
 
 extern unsigned char g_9bdb10;
@@ -14,7 +13,7 @@ extern unsigned short g_9bea26, g_9bea32;
  * r = (unsigned short)(r & c) and ((int)r & c) (99.4%, extra andi instead);
  * int r with U() casts on the or-chains (worse, chain scheduling and return
  * andi change); return c ? r & c : r (98.8%). */
-unsigned short pad_readButtons(int a, int b, int c)
+unsigned short pad_readButtons(int a, int b, unsigned short c)
 {
     unsigned short r;
 
@@ -76,7 +75,7 @@ unsigned short pad_readButtons(int a, int b, int c)
             r |= E(g_9bea26, a);
         }
     }
-    if (c != 0) {
+    if (c) {
         r &= c;
     }
     return r;
