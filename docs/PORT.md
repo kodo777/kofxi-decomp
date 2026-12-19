@@ -56,10 +56,13 @@ by CodeWarrior, both run in one R5900 interpreter (scripts/mipsdiff/ee.py), so F
   unmodelled syscall on an unmutated input makes check exit 3. Modelled without running them (listed in the record):
   SyncDCache (0x10D4B0), syscalls EndOfHeap, FlushCache, Deci2Call (absent on retail), Create/Delete/Signal/WaitSema, and
   PollSema whose success is part of the input.
-- Opaque library calls: a library function (outside every game unit) that does hardware I/O itself (a syscall, COP0, or a
+- Opaque calls: a callee (library code, or a game function other than the one under test: shared code both sides run) that does hardware I/O itself (a syscall, COP0, or a
   hardware register page it builds) becomes opaque on both sides when a run reaches it: each call is recorded with its
   argument registers (stack addresses normalised: the frames differ) and returns a value that is part of the input. The call
   sequences must be equal too. A callee that reads a clock (timer registers, COP0 Count) is never opaque: decision A.
+- Several snapshots: `--base` may be given more than once (base.bin main menu, base-fight.bin Practice fight): each input
+  belongs to one image, runs alternate, coverage is combined; the row records every image's sha1. A function the main menu
+  never drives (the fight scenes of scene_dispatch) is covered from the fight snapshot.
 - Budget: `--runs` (default 200000) is a ceiling; a check stops once every direction is covered after max(500, 1000 per
   conditional branch, at most 20000) runs. The original's step cap is 2M until 20 runs finish, then 20x the longest finished
   run (at least 50000): a run the original does not finish is not an input.

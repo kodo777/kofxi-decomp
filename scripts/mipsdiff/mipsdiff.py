@@ -7,7 +7,7 @@ hardware registers, COP0 or syscalls stay on fnstat.
       the interpreter's own checks: every real PCSX2 capture in build/fnstat (the interpreter's run of the original from before.bin
       must write what PCSX2 wrote and return what it returned), and N matched units linked from their CodeWarrior objects
       (identical code: every run must agree trivially, which exercises the linker and the harness)
-  mipsdiff.py check UNIT [--runs BUDGET (default 200000; stops early once every direction is covered after max(500, 1000 x branches), at most 20000)] [--base IMAGE] [--seed S] [--record] [-v] [--src FILE (another source, e.g. a planted bug)] [--no-opaque-list (ignore config/port_opaque.tsv)]
+  mipsdiff.py check UNIT [--runs BUDGET (default 200000; stops early once every direction is covered after max(500, 1000 x branches), at most 20000)] [--base IMAGE ...] (repeatable: runs alternate between the images, coverage is combined) [--seed S] [--record] [-v] [--src FILE (another source, e.g. a planted bug)] [--no-opaque-list (ignore config/port_opaque.tsv)]
       the attempt nonmatching/UNIT.c compiled with CodeWarrior and linked at 0x02000000, against the original at its address, on the
       base image (a PCSX2 RAM snapshot: RAM 0x100000-0x2000000 then the scratchpad, fnstat's layout; default
       build/mipsdiff/base.bin) with randomised arguments and randomised bytes among those the original reads; runs are kept when
@@ -309,7 +309,13 @@ def genuine_hw(ram, pc, detail, inp=None):
     without memory mutations (a channel address from a library table, e.g. sceDmaGetChan's)"""
     if 'syscall' in detail or 'COP0' in detail: return True
     mm = re.search(r'hardware register 0x([0-9A-F]+)', detail)
-    if mm and not int(mm.group(1), 16) & 3 and inp is not None and not any(isinstance(x, int) for x in inp['mem']): return True
+    if mm and not int(mm.group(1), 16) & 3 and inp is not None:
+        # a word-aligned EE register: the library's own I/O unless the input planted the address (a mutated word now holding a
+        # hardware address: then a mutated pointer led there, a wild run)
+        def word(a):
+            a &= ~3
+            return sum(((inp["mem"][a + k] if a + k in inp["mem"] else ram[a + k]) << (8 * k)) for k in range(4)) if 0x100000 <= a < len(ram) - 4 else 0
+        if not any(0x10000000 <= word(x) < 0x13000000 for x in inp['mem'] if isinstance(x, int)): return True
     f0 = func_start(pc)
     for q in range(f0, func_end(f0), 4):
         w = int.from_bytes(ram[q:q + 4], 'little')
@@ -549,10 +555,14 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
     src = src or os.path.join(R, 'nonmatching', unit + '.c')
     if not os.path.exists(src): die('no attempt %s' % src)
     obj = os.path.join(OUT, 'obj', '%s_%s.o' % (unit, os.path.splitext(os.path.basename(src))[0])); compile_cw(src, obj)   # one object per source: parallel checks
-    ram0, spr0 = base_image(base)
-    ext0 = bytearray(EXT_SIZE)
-    funcs, info = link(obj, ext0, image=ram0)
-    mach = Machine(ram0, spr0, ext0)
+    bases = base if isinstance(base, list) else [base]
+    machs = []                                           # one machine per base image (--base given more than once): inputs
+    for b_ in bases:                                     # carry their image's index; coverage and the opaque lists are shared
+        ram_b, spr_b = base_image(b_); ext_b = bytearray(EXT_SIZE)
+        funcs, info_b = link(obj, ext_b, image=ram_b)
+        machs.append(Machine(ram_b, spr_b, ext_b))
+        if len(machs) == 1: info = info_b
+    mach = machs[0]; ram0 = mach.m.ram
     for n, a, z in info['bound']: print('  %s: bound to the original at 0x%X (%d bytes)' % (n, a, z))
     for lo_, hi_ in info['shadow']: print('  a relocated table of the original at 0x%X-0x%X: private copy, never mutated' % (lo_, hi_))
     for n, w, z in info['private']:
@@ -581,8 +591,9 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
             lo, hi = min(tree), max(func_end(t) for t in tree)
             print('  recompiled call tree: %s' % ' '.join('0x%X' % t for t in sorted(tree)))
         cand = callsite_args(ram0, opc, len(params))
-        mach.libmap = library_map(tree)
-        mach.opaque = {}; mach.opaque_hw = {}; mach.opaque_listed = {}
+        lm_ = library_map(tree); op_, oh_, ol_ = {}, {}, {}
+        for m_ in machs: m_.libmap = lm_; m_.opaque = op_; m_.opaque_hw = oh_; m_.opaque_listed = ol_
+        mach = machs[0]
         uninit_sites = {}                                # (side, pc) -> [runs, set-aside differences, inputs (up to 10, original side)]
         for f0, why in ({} if NO_OPAQUE_LIST else opaque_listed(fname)).items():
             nm = next((n for n, v in symbols().items() if v == f0), 'FUN_%08x' % f0)
@@ -604,9 +615,9 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         def fresh():
             m_ = {} if rnd.random() < .7 else {'poll': rnd.getrandbits(32)}
             if mach.opaque: m_['rets'] = rets()
-            return {'args': [val(p, i) for i, p in enumerate(params)], 'mem': m_}
+            return {'args': [val(p, i) for i, p in enumerate(params)], 'mem': m_, 'b': rnd.randrange(len(machs))}
         def mutate(inp):
-            n = {'args': list(inp['args']), 'mem': dict(inp['mem'])}
+            n = {'args': list(inp['args']), 'mem': dict(inp['mem']), 'b': inp.get('b', 0) if rnd.random() < .9 else rnd.randrange(len(machs))}
             fr = sorted(x for x in fn_reads if not (CODE_LO <= x < CODE_HI) and not (STACK_SP - STACK_WINDOW <= x < STACK_SP + 0x400) and not any(l <= x < h for l, h in shadow)); ar = sorted(x for x in all_reads if not any(l <= x < h for l, h in shadow))
             if rnd.random() < .05: n['mem']['poll'] = rnd.getrandbits(32)
             if mach.opaque and rnd.random() < .15: n['mem']['rets'] = rets()
@@ -617,7 +628,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
                     a = rnd.choice(fr if fr and (not ar or rnd.random() < .6) else ar); r = rnd.random()
                     if r < .45: v = rnd.choice(dic or INTERESTING); width = rnd.choice((1, 2, 4))
                     elif r < .65: v = rnd.randrange(256); width = 1
-                    elif r < .85: v = mach.byte(a, n['mem']) ^ (1 << rnd.randrange(8)); width = 1
+                    elif r < .85: v = machs[n['b']].byte(a, n['mem']) ^ (1 << rnd.randrange(8)); width = 1
                     else: v = rnd.choice(INTERESTING); width = 4
                     a0 = a & ~(width - 1)
                     for k in range(width): n['mem'][a0 + k] = (v >> (8 * k)) & 255
@@ -625,10 +636,26 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         # early-stop floor: 1000 runs per conditional branch of the function, at least 500, at most 20000 (a function with
         # few branches runs one path; the inputs vary only the data through it)
         floor = min_runs if min_runs is not None else min(20000, max(500, 1000 * len(brs)))
-        t0 = time.time(); ok_steps = []; ccov = {}; mach.m.ccover = ccov
+        def add_hints(inp, clog):                       # comparison hints toward directions still uncovered
+            for e_ in clog:
+                pc, addr, width, want = e_[:4]
+                c = cover.get(pc) or ccov.get(pc, [0, 0])
+                if c[0] and c[1] or (CODE_LO <= addr < CODE_HI) or (STACK_SP - STACK_WINDOW <= addr < STACK_SP + 0x400) or any(l <= addr < h for l, h in shadow): continue
+                key = (pc, addr, want)
+                if key in hinted: continue
+                hinted.add(key)
+                vals = list(range(want + 1)) if len(e_) > 4 and 0 < want <= 64 else (want, want + 1, want - 1) if want else (0, 1, -1, 0x80, -0x80)
+                for v in vals:
+                    n = {'args': list(inp['args']), 'mem': dict(inp['mem']), 'b': inp.get('b', 0)}
+                    for q in range(width): n['mem'][addr + q] = (v >> (8 * q)) & 255
+                    hints.append(n)
+            del hints[:-2000]
+        t0 = time.time(); ok_steps = []; ccov = {}
+        for m_ in machs: m_.m.ccover = ccov
         for k in range(runs):
             inp = hints.pop() if hints and rnd.random() < .5 else fresh() if not corpus or rnd.random() < .1 else mutate(rnd.choice(corpus))
             iargs = [inp['args'][i] for i in ints][:8]; fargs = [inp['args'][i] for i in flts][:8]
+            mach = machs[inp.get('b', 0)]
             cov = {}; rd = set() if k < 50 or k % 25 == 0 else None; clog = []
             try:
                 # the original's step cap: 2M until 20 runs finished, then 20x the longest finished run (at least 50000): runs where
@@ -642,14 +669,14 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
             except ee.Fault:                                # the input's own byte changes hit a bad address: not an input
                 continue
             hw = next((r for r in (a, b) if r.status == 'hardware' and r.hwpc is not None and not (lo <= r.hwpc < hi)
-                       and not (EXT_BASE <= r.hwpc < EXT_BASE + EXT_SIZE) and not in_game(r.hwpc) and not is_clock(r.detail)), None)
-            if hw is not None and genuine_hw(ram0, hw.hwpc, hw.detail, inp):
+                       and not (EXT_BASE <= r.hwpc < EXT_BASE + EXT_SIZE) and not is_clock(r.detail)), None)   # a library or game callee (shared code)
+            if hw is not None and genuine_hw(mach.m.ram, hw.hwpc, hw.detail, inp):
                                                             # a library callee does hardware I/O: opaque on both sides, run again
                 f0 = hw.hwentry or func_start(hw.hwpc)       # where game code entered the library (the API boundary)
                 if f0 not in mach.opaque:
                     nm = next((n for n, v in symbols().items() if v == f0), 'FUN_%08x' % f0)
                     mach.opaque[f0] = opaque_model(f0, nm); mach.opaque_hw[f0] = '%s (%s)' % (nm, hw.detail)
-                    print('  opaque library function: %s (0x%X; %s)' % (nm, f0, hw.detail))
+                    print('  opaque %s function: %s (0x%X; %s)' % ('game' if in_game(f0) else 'library', nm, f0, hw.detail))
                     continue
             stop = [(r, who) for r, who in ((a, 'original'), (b, 'attempt')) if r.status in ('hardware', 'unsupported')]
             if stop and any(isinstance(x, int) for x in inp['mem']):
@@ -659,6 +686,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
                 print('  not verifiable here (%s): %s (%s)' % (who, r.status, r.detail)); return 3
             outcomes[a.status] = outcomes.get(a.status, 0) + 1
             if a.status in ('fault', 'timeout'):            # the original crashes or loops on this input (a wild pointer or a cycle
+                if a.status == 'timeout' and clog: add_hints(inp, clog)   # (its comparisons still point at inputs worth trying)
                 continue                                    # from the mutation, a null): not an input the game gives it; not compared
             if rd: all_reads |= {x for x in rd if not (CODE_LO <= x < CODE_HI) and not (STACK_SP - STACK_WINDOW <= x < STACK_SP + 0x400)}
             used |= a.models | b.models
@@ -691,20 +719,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
                     e[t] += c[t]
             if new and a.status == 'ok': corpus.append(inp)
             if (new and k >= floor or k == floor) and all(cover.get(pc, [0, 0])[t] or (pc, t) in just0 for pc in brs for t in (0, 1)): break
-            if a.status == 'ok':                            # comparison hints toward directions still uncovered
-                for e_ in clog:
-                    pc, addr, width, want = e_[:4]
-                    c = cover.get(pc) or ccov.get(pc, [0, 0])
-                    if c[0] and c[1] or (CODE_LO <= addr < CODE_HI) or (STACK_SP - STACK_WINDOW <= addr < STACK_SP + 0x400) or any(l <= addr < h for l, h in shadow): continue
-                    key = (pc, addr, want)
-                    if key in hinted: continue
-                    hinted.add(key)
-                    vals = list(range(want + 1)) if len(e_) > 4 and 0 < want <= 64 else (want, want + 1, want - 1) if want else (0, 1, -1, 0x80, -0x80)
-                    for v in vals:
-                        n = {'args': list(inp['args']), 'mem': dict(inp['mem'])}
-                        for q in range(width): n['mem'][addr + q] = (v >> (8 * q)) & 255
-                        hints.append(n)
-                del hints[:-2000]
+            if a.status == 'ok': add_hints(inp, clog)
             if verbose and k % 500 == 0: print('  run %d: %d/%d directions, corpus %d, %d bytes read, %.0fs' % (k, sum((cover.get(pc, [0, 0])[0] > 0) + (cover.get(pc, [0, 0])[1] > 0) for pc in brs), 2 * len(brs), len(corpus), len(fn_reads), time.time() - t0))
         just = unreachable()
         dirs = [(pc, t) for pc in sorted(brs) for t in (0, 1)]
@@ -724,6 +739,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
                 sens = 'no'
                 for i_ in ins:                              # the same input with the stack window filled 0x00, then 0xFF
                     ia = [i_['args'][i] for i in ints][:8]; fa = [i_['args'][i] for i in flts][:8]
+                    mach = machs[i_.get('b', 0)]
                     r0 = mach.run(opc, ia, fa, dict(i_['mem'], stackfill=0))
                     r1 = mach.run(opc, ia, fa, dict(i_['mem'], stackfill=0xFF))
                     if r0.status != r1.status or (r0.status == 'ok' and differences(mach, r0, r1, rtype, i_['mem'], ((lo, hi), (lo, hi)), {})):
@@ -742,7 +758,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
     is_recomp = 'scripts/recomp.py' in open(src).read(600)
     is_pure = os.path.abspath(src).startswith(os.path.join(R, 'port/sdk/pure') + os.sep)
     if record and (total_ok or is_recomp or is_pure) and any(it[7] for it in summary):
-        sha = hashlib.sha1(open(base, 'rb').read()).hexdigest()[:12] if base else 'elf'
+        sha = '+'.join(hashlib.sha1(open(b_, 'rb').read()).hexdigest()[:12] if b_ else 'elf' for b_ in bases)
         vp = os.path.join(R, 'config/port_verified.tsv')
         rows_ = []
         def row(name, method, items):
@@ -875,11 +891,13 @@ def main():
         bad = (validate_captures() if caps else 0) + (validate_matched(n, seed) if n else 0)
         sys.exit(1 if bad else 0)
     if cmd == 'check':
-        runs = int(opt('--runs', '200000')); base = opt('--base'); seed = int(opt('--seed', '1'))
+        base = []
+        while '--base' in a: base.append(opt('--base'))
+        runs = int(opt('--runs', '200000')); seed = int(opt('--seed', '1'))
         rec = flag('--record'); v = flag('-v'); alt = opt('--src'); global NO_OPAQUE_LIST; NO_OPAQUE_LIST = flag('--no-opaque-list')
         if alt and rec and 'scripts/recomp.py' not in open(alt).read(600) and not os.path.abspath(alt).startswith(os.path.join(R, 'port/sdk/pure') + os.sep):
             die('--record: nonmatching/UNIT.c, port/sdk/pure/*.c or a file generated by scripts/recomp.py')
-        if base is None and os.path.exists(os.path.join(OUT, 'base.bin')): base = os.path.join(OUT, 'base.bin')
+        if not base: base = [os.path.join(OUT, 'base.bin')] if os.path.exists(os.path.join(OUT, 'base.bin')) else [None]
         if len(a) != 1: die(__doc__)
         sys.exit(check(a[0], runs, base, seed, rec, v, alt))
     if cmd == 'snapshot':
