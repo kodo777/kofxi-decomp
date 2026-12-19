@@ -71,3 +71,4 @@
 0x100860	sceGsPutDispEnv	libgraph	writes PMODE/SMODE2/DISPFB/DISPLAY privileged registers (0x12000000)
 0x11d378	scePadRead	libpad	32-byte DMA frame copy per port/slot, returns length
 0x1bbb70	ADXT_SetOutputMono	cri	CONFIRM name: one flag in the ADXT handle
+0x1017f0	sceGsExecLoadImage	libgraph	GIF channel 2 normal-mode sends: the 6-qword packet, then NLOOP qwords of image; -1 on a CHCR busy timeout

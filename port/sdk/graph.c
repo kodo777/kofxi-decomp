@@ -97,3 +97,14 @@ int FUN_001004d8(void) { port_log("TRAP: syscall 128 (DTV/progressive output) is
 /* sceGsPutDispEnv(disp) (0x100860): writes PMODE, SMODE2, DISPFB/DISPLAY and BGCOLOR (GS privileged registers) from the
    display environment; game memory is unchanged. Headless M0 has no display (M1 takes the values here). */
 void FUN_00100860(void *disp) { (void)disp; }
+
+/* sceGsExecLoadImage(li, image) (0x1017F0): waits for GIF DMA channel 2 to be idle (a timeout prints and returns -1; the host
+   transfers synchronously, so it never times out), sends the 6-qword sceGsLoadImage packet (built by sceGsSetDefLoadImage),
+   then the image: (li+80 qword & 0x7FFF) qwords, the IMAGE GIFtag's NLOOP. Addresses with 0x70000000 set are scratchpad
+   (bit 31 in MADR). Returns 0. */
+int FUN_001017f0(void *li, void *image)
+{
+    port_gif_send((unsigned int)li, 6);
+    port_gif_send((unsigned int)image, (unsigned int)(*(u64 *)((char *)li + 80) & 0x7FFF));
+    return 0;
+}
