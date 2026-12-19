@@ -74,22 +74,40 @@ static void backtrace_frames(void)
 }
 
 int port_stub_log = -1;   /* PORT_STUBS=log: exploration only (each stub logs once and returns 0; nothing after it counts) */
-unsigned int port_stub_seen[64];
-
-static unsigned int frames_seen_log(unsigned int mips)
-{
-    unsigned int h = (mips >> 2) * 2654435761u >> 26;   /* 64-bit set of seen stubs, collisions only lose a log line */
-    unsigned int bit = 1u << (mips & 31), r = port_stub_seen[h] & bit;
-    port_stub_seen[h] |= bit;
-    return r;
-}
+static struct { unsigned int idx, frame; char caller[96]; } attempts_run[256];
+static unsigned int nattempts_run;
+/* the stubs reached (PORT_STUBS=log): the trap report lists them with their call counts and first caller */
+static struct { unsigned int mips, calls, frame; const char *name; char caller[96]; } stubs_hit[1024];
+static unsigned int nstubs_hit;
 
 unsigned int port_stub_soft(unsigned int mips, const char *name, void *caller)
 {
+    unsigned int i;
     if (port_stub_log < 0) { const char *e = getenv("PORT_STUBS"); port_stub_log = e && !strcmp(e, "log"); }
     if (!port_stub_log) port_stub(mips, name, caller);
-    if (!frames_seen_log(mips)) { char b[160]; host_name(caller, b, sizeof b); port_log("stub: %s (0x%X) from %s, returning 0", name, mips, b); }
+    for (i = 0; i < nstubs_hit && stubs_hit[i].mips != mips; i++) {}
+    if (i == nstubs_hit) {
+        if (i == sizeof stubs_hit / sizeof *stubs_hit) { port_log("more than %u distinct stubs reached", i); exit(3); }
+        stubs_hit[i].mips = mips; stubs_hit[i].name = name; stubs_hit[i].frame = port_frames;
+        host_name(caller, stubs_hit[i].caller, sizeof stubs_hit[i].caller); nstubs_hit++;
+        port_log("stub: %s (0x%X) from %s, returning 0", name, mips, stubs_hit[i].caller);
+    }
+    stubs_hit[i].calls++;
     return 0;
+}
+
+/* the end-of-run report (--frames reached): frames, GIF traffic, and every stub reached, the library functions to implement next */
+void port_report(void)
+{
+    extern unsigned int port_gif_transfers, port_gif_qwords;
+    unsigned int i;
+    port_log("report: %u frames, %u GIF transfers (%u qwords), %u stubs reached%s", port_frames, port_gif_transfers, port_gif_qwords,
+             nstubs_hit, nstubs_hit ? " (first frame, calls, name, first caller):" : "");
+    for (i = 0; i < nstubs_hit; i++)
+        fprintf(stderr, "    %5u %8u  %-14s 0x%06X  %s\n", stubs_hit[i].frame, stubs_hit[i].calls, stubs_hit[i].name, stubs_hit[i].mips, stubs_hit[i].caller);
+    if (nattempts_run) port_log("report: %u unverified attempts run (PORT_ATTEMPTS=explore; first frame, unit, first caller):", nattempts_run);
+    for (i = 0; i < nattempts_run; i++)
+        fprintf(stderr, "    %5u  nonmatching/%s.c  %s\n", attempts_run[i].frame, port_attempts[attempts_run[i].idx].unit, attempts_run[i].caller);
 }
 
 void port_stub(unsigned int mips, const char *name, void *caller)
@@ -100,11 +118,23 @@ void port_stub(unsigned int mips, const char *name, void *caller)
     exit(3);
 }
 
+/* an attempt reached without permission. PORT_ATTEMPTS=explore (exploration only, like PORT_STUBS=log: nothing after it counts)
+   lets it run once logged; the report lists it. */
+static int attempt_explore = -1;
 void port_attempt_trap(unsigned int idx, void *caller)
 {
     char b[160]; host_name(caller, b, sizeof b);
+    if (attempt_explore < 0) { const char *e = getenv("PORT_ATTEMPTS"); attempt_explore = e && !strcmp(e, "explore"); }
+    if (attempt_explore && nattempts_run < sizeof attempts_run / sizeof *attempts_run) {
+        port_log("attempt (unverified, explore): %s (nonmatching/%s.c) from %s", port_attempts[idx].name, port_attempts[idx].unit, b);
+        attempts_run[nattempts_run].idx = idx; attempts_run[nattempts_run].frame = port_frames;
+        memcpy(attempts_run[nattempts_run].caller, b, sizeof attempts_run[0].caller - 1); nattempts_run++;
+        port_attempt_ok[idx] = 1;
+        return;
+    }
     port_log("TRAP: %s is a non-matching attempt (nonmatching/%s.c) %s; called from %s", port_attempts[idx].name, port_attempts[idx].unit,
              port_attempts[idx].verified ? "and runs only with --attempts" : "not verified by fnstat (config/port_verified.tsv)", b);
+    backtrace_frames();
     exit(3);
 }
 

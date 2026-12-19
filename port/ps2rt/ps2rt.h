@@ -7,8 +7,12 @@ extern unsigned int port_frames, port_max_frames;
 void port_log(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
 const char *port_mips_name(unsigned int addr, unsigned int *start);
 void port_stub(unsigned int mips, const char *name, void *caller) __attribute__((noreturn));
+void port_report(void);   /* the end-of-run report: frames, GIF traffic, stubs reached */
+void port_frame(void);    /* one vsync: counts the frame, runs the vsync callback, stops at --frames */
 int sha1_file(const char *path, char hex[41]);
 void port_platform_init(const char *iso);
 void port_gs_crt(int inter, int omode, int ffmode);   /* the display mode (SetGsCrt) */
+int port_disc_read(unsigned int lsn, unsigned int nsect, void *buf);   /* 2048-byte sectors from the ISO; 0 = past its end */
+int port_disc_find(const char *path, unsigned int *lsn, unsigned int *size);   /* ISO9660 path lookup */
 void port_gif_send(unsigned int addr, unsigned int qwc);   /* a GIF transfer (normal mode): M1 interprets it */
 #endif

@@ -16,6 +16,53 @@ void port_platform_init(const char *path)
 
 /* Timer 0 counts BUSCLK/256 (576 kHz) in 16 bits (sys_main sets T0_MODE = 0x83). M0: the wall clock; a statcheck build will
    make it a function of the frame number (docs/PORT-DESIGN.md section 3). */
+int port_disc_read(unsigned int lsn, unsigned int nsect, void *buf)
+{
+    if (fseeko(iso, (off_t)lsn * 2048, SEEK_SET) || fread(buf, 2048, nsect, iso) != nsect) return 0;
+    return 1;
+}
+
+/* ISO9660 lookup: path with '\\' or '/' separators, case-insensitive, ";1" optional; 1 = found */
+static int name_eq(const unsigned char *n, int nl, const char *p, int pl)
+{
+    int i;
+    if (nl > 2 && n[nl - 2] == ';') nl -= 2;
+    if (pl > 2 && p[pl - 2] == ';') pl -= 2;
+    if (nl != pl) return 0;
+    for (i = 0; i < nl; i++) { int a = n[i], b = (unsigned char)p[i]; if (a >= 'a' && a <= 'z') a -= 32; if (b >= 'a' && b <= 'z') b -= 32; if (a != b) return 0; }
+    return 1;
+}
+int port_disc_find(const char *path, unsigned int *lsn, unsigned int *size)
+{
+    static unsigned char pvd[2048], dir[65536];
+    unsigned int dl, ds;
+    if (!port_disc_read(16, 1, pvd)) return 0;
+    dl = pvd[156 + 2] | pvd[156 + 3] << 8 | pvd[156 + 4] << 16 | (unsigned)pvd[156 + 5] << 24;
+    ds = pvd[156 + 10] | pvd[156 + 11] << 8 | pvd[156 + 12] << 16 | (unsigned)pvd[156 + 13] << 24;
+    for (;;) {
+        unsigned int i = 0, found = 0, el = 0, es = 0, fl = 0; int pl;
+        while (*path == '\\' || *path == '/') path++;
+        if (!*path) return 0;
+        for (pl = 0; path[pl] && path[pl] != '\\' && path[pl] != '/'; pl++) {}
+        if (ds > sizeof dir || !port_disc_read(dl, (ds + 2047) / 2048, dir)) return 0;
+        while (i < ds) {
+            unsigned char *e = dir + i;
+            if (!e[0]) { i = (i / 2048 + 1) * 2048; continue; }
+            if (name_eq(e + 33, e[32], path, pl)) {
+                el = e[2] | e[3] << 8 | e[4] << 16 | (unsigned)e[5] << 24; es = e[10] | e[11] << 8 | e[12] << 16 | (unsigned)e[13] << 24;
+                fl = e[25]; found = 1; break;
+            }
+            i += e[0];
+        }
+        if (!found) return 0;
+        path += pl;
+        while (*path == '\\' || *path == '/') path++;
+        if (!*path) { if (fl & 2) return 0; *lsn = el; *size = es; return 1; }
+        if (!(fl & 2)) return 0;
+        dl = el; ds = es;
+    }
+}
+
 static unsigned int timer0(void)
 {
     struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t);
@@ -55,3 +102,12 @@ void port_gs_crt(int inter, int omode, int ffmode)
 /* GIF transfers: M0 counts them (M1's GS interpreter reads the packets) */
 unsigned int port_gif_transfers, port_gif_qwords;
 void port_gif_send(unsigned int addr, unsigned int qwc) { (void)addr; port_gif_transfers++; port_gif_qwords += qwc; }
+
+/* one vsync (sceGsSyncV): M0 runs as fast as it can; M1 paces to 59.94 Hz here */
+void port_vsync_callback(void);
+void port_frame(void)
+{
+    port_frames++;
+    port_vsync_callback();
+    if (port_max_frames && port_frames >= port_max_frames) { port_report(); exit(0); }
+}

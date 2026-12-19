@@ -3,6 +3,7 @@
    (rand's seed in the newlib reent struct), so statcheck compares the same bytes. */
 #include <stdarg.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include "ps2rt.h"
 
@@ -55,4 +56,15 @@ int FUN_00128ef8(void)
 {
     *RAND_NEXT = *RAND_NEXT * 6364136223846793005ull + 1;
     return (int)((*RAND_NEXT >> 32) & 0x7FFFFFFF);
+}
+
+/* malloc (0x1265F8, newlib: _malloc_r on the reent at 0x35BDE8). One game call (the CRI file-list buffer at boot), so a bump
+   allocator from the end of BSS: newlib's first chunk sits at _end with an 8-byte header. CONFIRM against the capture. */
+void *FUN_001265f8(unsigned int n)
+{
+    static unsigned int brk = 0x01DFBF80;
+    unsigned int p = brk + 8;
+    brk = (p + n + 7) & ~7u;
+    if (brk > 0x01FFF000) { port_log("malloc(%u): the EE heap is full", n); exit(3); }
+    return (void *)p;
 }

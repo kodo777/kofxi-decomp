@@ -5,7 +5,7 @@
 #include "ps2rt.h"
 
 typedef unsigned long long u64;
-typedef struct { short inter, omode, ffmode, rev; int intc_on, intc_id; } GParam;   /* 0x358410 */
+typedef struct { short inter, omode, ffmode, rev; int (*vsync_cb)(int); int intc_id; } GParam;   /* 0x358410 */
 #define GPARAM ((GParam *)0x358410)
 #define GS_REV 0x1B   /* CONFIRM: GS CSR revision byte as PCSX2 reports it (read back from the capture's 0x358416) */
 
@@ -19,7 +19,7 @@ int FUN_00100230(short mode, short inter, short omode, short ffmode)
     if (mode == 1) return 0;
     if (mode != 0 && mode != 5) return 0;
     g->inter = inter; g->omode = omode; g->ffmode = ffmode != 0; g->rev = GS_REV;
-    if (mode == 0 && g->intc_on) { g->intc_id = 0; g->intc_on = 0; }   /* DisableIntc(2), RemoveIntcHandler(2, id) */
+    if (mode == 0 && g->vsync_cb) { g->intc_id = 0; g->vsync_cb = 0; }   /* DisableIntc(2), RemoveIntcHandler(2, id) */
     port_gs_crt(inter & 1, omode & 0xFF, ffmode & 1);
     return 0;
 }
@@ -57,3 +57,25 @@ int FUN_001020a0(u64 *env, short psm, short w, short h, short ztest, short zpsm)
     env[15] = 0x48;
     return 8;
 }
+
+/* sceGsSyncVCallback(f) (0x102000): installs f as the VBLANK-start interrupt handler (GParam +8, the handler id at +12; 0
+   removes it); returns the old one. The game passes host functions: the stored word is a host code pointer, which the
+   boot-state comparison translates back to its MIPS address (docs/PORT.md). */
+#define INTC_ID 1   /* CONFIRM: the AddIntcHandler id PCSX2's kernel hands out (the capture's 0x35841C) */
+void *FUN_00102000(int (*f)(int))
+{
+    GParam *g = GPARAM; void *old = (void *)g->vsync_cb;
+    if (!f) { g->vsync_cb = 0; g->intc_id = 0; return old; }
+    g->vsync_cb = f; g->intc_id = INTC_ID;
+    return old;
+}
+
+/* sceGsSyncV(mode) (0x1010B8): waits for the next vsync; returns the field (CSR FIELD bit) in interlaced mode. No caller reads
+   the result. One call is one frame of the port (port_frame: the vsync callback runs inside, --frames stops there). */
+int FUN_001010b8(int mode)
+{
+    (void)mode;
+    port_frame();
+    return GPARAM->inter == 1 ? (int)(port_frames & 1) : 0;
+}
+void port_vsync_callback(void) { GParam *g = GPARAM; if (g->vsync_cb) g->vsync_cb(2); }

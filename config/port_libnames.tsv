@@ -17,3 +17,46 @@
 0x111f08	sceFsReset	sif	after the reboot (shape)
 0x115098	sceSifLoadFileReset	sif	binds an RPC (SceSifrpcBind) before the module loads
 0x115fe8	sceSifLoadModule	sif	(path, arglen, args) over the module table g_366440; result > 0 = loaded
+0x1003c0	sceGsGetGParam	libgraph	returns 0x358410; every libgraph function starts with it
+0x100230	sceGsResetGraph	libgraph	(mode, inter, omode, ffmode): GS CSR 0x200/0x100 writes, SetGsCrt tail call, GParam halfwords
+0x100920	sceGsGetFbPages	libgraph	frame buffer size in pages from (psm, w, h); helper of SetDefDrawEnv (name ours)
+0x1020a0	sceGsSetDefDrawEnv	libgraph	FRAME_2/ZBUF_2/XYOFFSET_2/SCISSOR_2/PRMODECONT/COLCLAMP/DTHE/TEST_2 address words 0x4D 0x4F 0x19 0x41 0x1A 0x46 0x45 0x48
+0x100cd8	sceGsPutDrawEnv	libgraph	"sceGsPutDrawEnv: DMA Ch.2 does not terminate" (D2 CHCR/MADR/QWC writes)
+0x102000	sceGsSyncVCallback	libgraph	AddIntcHandler(2, f, -1) into GParam+8/+12, returns the old callback
+0x1010b8	sceGsSyncV	libgraph	waits on the vsync (GParam+8 decides the path), returns CSR FIELD in interlaced mode
+0x10cee0	FlushCache	kernel	syscall 100
+0x103068	sceVif1Reset	libvifpk	writes VIF1 FBRST (0x10003810) = 1, ERR (0x10003820) = 6 (name ours)
+0x1003d0	sceGsGifReset	libgraph	VIF0/VU1 reset, PATH3 mask from 0x358420, GIF CTRL (0x10003000) = 1 (name ours)
+0x102508	sceDmaReset	libdma	clears the channel registers through the table at 0x358460, D_CTRL DMAE
+0x1024e0	sceDmaGetChan	libdma	table at 0x358460, 0 for ch >= 10
+0x11cad0	scePadInit	libpad	pad_initAll's first call
+0x11cf28	scePadPortOpen	libpad	(port, slot, dma buffer); pad_initAll loops until 1
+0x11d3f0	scePadGetState	libpad	states 1/5/7 busy in pad_initAll
+0x11d818	scePadInfoMode	libpad	(port, slot, 4, -1) = number of modes
+0x11d950	scePadSetMainMode	libpad	(port, slot, 1, 3) = analog, locked
+0x11bc88	sceCdInit	libcdvd	"Libcdvd Exit" string
+0x11c918	sceCdMmode	libcdvd	sys_initIop, after sceCdInit
+0x11c188	sceCdDiskReady	libcdvd	DiskReady strings; 6 = not ready in the callers
+0x11b970	sceCdSync	libcdvd	(mode) after every read; 1 = non-blocking
+0x11c658	sceCdGetError	libcdvd	0 after a good read; 1 (aborted) after sceCdBreak in sys_waitDiscReady
+0x11c7a8	sceCdBreak	libcdvd	sys_waitDiscReady: spins until it succeeds, then waits for GetError == 1
+0x11c3a8	sceCdRead	libcdvd	(lsn, nsect, buf, mode {30, 1, 0}) with the disc table g_366de0
+0x11ca10	sceCdReadClock	libcdvd	BCD clock; sys_main seeds rand from it
+0x1265f8	malloc	libc	newlib: _malloc_r(*0x35BDE8, n)
+0x119130	sceSdRemoteInit	libsdr	snd_init's first sound call
+0x119288	sceSdRemote	libsdr	(1, command 0x80xx, ...) SPU2 commands
+0x1b8198	ADXPS2_SetupDvdFs	cri	"ADXRT Ver.3020"; calls cvFsAddDev; argument's first word = root dir "data"
+0x1b8298	ADXPS2_SetupFileList	cri	"DVCI: Invalidate filelist buffer pointer/size" (name ours)
+0x1b1d28	ADXT_Init	cri	"ADXT/PS2EE Ver.9.71", adxt_exec_tsvr/fssvr/main_thrd
+0x1aef20	ADXF_LoadPartitionNw	cri	(ptid, "\zdx\kofxibgm.afs", ptinfo, buf), polled with GetPtStat == 3
+0x1af940	ADXF_GetPtStat	cri	3 = loaded (snd_init loop)
+0x1b0348	ADXF_OpenAfs	cri	(ptid, flid) in file_loadAfsSync
+0x1b04a0	ADXF_Close	cri	file_loadAfsSync, file_cancelAsyncLoad
+0x1b0a60	ADXF_ReadNw	cri	"E0120401:'buf' isn't 64byte alignment.(adxf_ReadNw)"
+0x1b1048	ADXF_GetFsizeSct	cri	"(adxf_GetFsizeSct)"
+0x1b12c0	ADXF_GetNumReadSct	cri	"(adxf_GetNumReadSct)"
+0x1b1328	ADXF_GetStat	cri	"(adxf_GetStat)"; 3 = read end, 4 = error in file_loadAfsSync
+0x1b87b8	ADXT_Create	cri	"adxt_Create: parameter error"
+0x1b9d68	ADXT_SetOutPan	cri	"adxt_SetOutPan: parameter error"
+0x1ba638	ADXT_SetReloadSct	cri	"adxt_SetReloadSct: parameter error"
+0x1ba088	ADXT_SetOutVol	cri	"adxt_SetOutVol: parameter error"
