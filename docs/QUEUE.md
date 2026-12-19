@@ -673,7 +673,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 661 | 0x32bb50 | obj_scriptOpSetRandomSpawnArea | 128 | leaf | fpu |  | matched | src/fun_0032bb50.c |
 | 662 | 0x33a8d0 | practice_applyGaugeMode | 128 | leaf | - |  | matched | src/fun_0033a8d0.c |
 | 663 | 0x341640 | scene_GalleryIsPageSlotUnlocked | 128 | leaf | - |  | matched | src/fun_00341640.c |
-| 664 | 0x12e930 | FUN_0012e930 | 144 | leaf | - |  | parked | similar-ref pilot 2026-12-18: ref generic (0.472). hi,lo declaration order, hi assigned first (86.0), j == 0 ? lo : hi (97.9), if/else (83.1): no gain over 99.4 / parked tier 20261215-122751: 99.4% (register 4/34) -> permuter / batch note: best 99.4%: lo/hi register swap only (target lo=v1 hi=a0). colorsolve: zext n51 (hi) must be created before andi n47 (lo); no single cost change does it. Tried 2026-12-15: hi assigned before lo (86.0, ori/andi order follows source), hi inline in ternary (82.5, not hoisted), load into a ushort v then lo/hi from v (99.4, no change), if/else into v then *p=v (99.4, no change), opt_propagation off (76.8), opt_common_subs off (86.2). lo/hi are not user-var nodes (copy-propagated into codegen temps), so declaration order cannot reach them |
+| 664 | 0x12e930 | FUN_0012e930 | 144 | leaf | - |  | failed | no new gain: expression/type/parenthesis forms all keep the same 4-word lo/hi v1/a0 swap; 4 min of -j1 permuter (base score 20, best score 20) found no score-0 output. |
 | 665 | 0x12f670 | gfx_resetKeyedTable | 144 | leaf | - |  | matched | src/fun_0012f670.c |
 | 666 | 0x13f570 | com_checkScriptFlagToggle | 144 | leaf | - |  | matched | done before the queue existed |
 | 667 | 0x141910 | com_checkCondOpDone | 144 | leaf | - |  | matched | src/fun_00141910.c |
