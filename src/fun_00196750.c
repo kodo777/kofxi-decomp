@@ -15,8 +15,11 @@ int FUN_00196750(unsigned char *a0, unsigned char *a1)
   unsigned short t1;
   int j;
   int i;
-  t0 = a0[4] - 15;
-  t1 = a1[4] - 15;
+  unsigned char c0, c1;
+  c0 = a0[4];
+  c1 = a1[4];
+  t0 = c0 - 15;
+  t1 = c1 - 15;
   if (t0 > 8)
   {
     return -1;
