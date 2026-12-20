@@ -247,10 +247,11 @@ M1 status (2026-12-20):
   versions until that is decided.
 
 ### Temporary port arrangements
-Each goes when its function matches (or its definition is settled); `scripts/passthrough_census.py` lists them (kind dual-decl).
+Each goes when its function matches (or its definition is settled); `scripts/passthrough_census.py` lists them (kind dual-decl; 0x324E30 as a known type-used finding).
 | where | what | why |
 |---|---|---|
 | nonmatching/fun_00173c20.c | PORT_DUAL_DECL: gfx_nextLayerDepth declared (int, float, int) for CodeWarrior, (float, int, int) for the port, through a LAYER() call macro | the attempt scores 93.3% with its own order, 93.0% with the definition's; the same EE registers, but the port's i686 stack needs the definition's order (census decl-order) |
+| nonmatching/fun_00324e30.c (0x324E30, relabelled game 2026-12-21) | `int f32_roundAwayFromZero();` declared without a prototype in the attempt (no symbols.h; census type-used, config/passthrough_known.tsv: real original bug, kept for matching) | the original calls it K&R-style: fptodp promotes the float into a0, the callee (float(float)) reads f12 and the caller reads an int from v0. **Pending port item**: once it matches, or before 0x324E30 runs in the port, find what f12 and v0 really hold at the two calls on the PS2 (mipsdiff on the snapshots; scripts/explain.py if the f12 value is compiler residue, e.g. the mul.s in the fptodp delay slot) and decide PORT_FIX vs faithful, as for the other pass-through cases |
 
 ### Check 1 PCSX2 session: captures to take
 Check 1 compares the port's GS with PCSX2's software renderer on the same GS input, from PCSX2 GS dumps:
