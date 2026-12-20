@@ -1,3 +1,4 @@
+/* NON-MATCHING best attempt: no new gain: unsigned short/unsigned int pad types and dead_assignments off keep 95.7-97.5% (int pad base still 97.5). */
 /* NON-MATCHING best attempt: best 97.5% (was 96.6%): splitting pointer p = g_charTbl; p += a * 279; changed address/register scheduling; target-first block closer (11 diffs, remaining andi after call + a0/a2 g_charTbl scheduling). 2026-12-19 tried p split, scene after p, char* offset, index form all else 96.57. */
 #include "symbols.h"
 
