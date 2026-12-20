@@ -1,3 +1,4 @@
+/* NON-MATCHING best attempt: no further gain: 120 permutations of y/x/i/k/ym declarations, loop form variants (while/do/for-full/ym-before-i), inline helpers for ym/k and block/register k all keep 99.7% or worse (best 99.7); s3/s4 ym/k swap unchanged. */
 /* NON-MATCHING best attempt: best 99.7%: still only ym(y-16) s4 / k(q[0]*10+i, a compiler temp n68) s3 swapped in case0-3. Parked retry 2026-12-15 tried: y-16 inline without ym (not hoisted, 95.9%), #pragma opt_propagation off (85.3%), opt_common_subs off (96.0%), k = q[0]*10; k += i (99.6%, k still a temp), inline helper cell(k,xp,y,ym) for the body (99.7%, unchanged), inline helper row(q,x,y) for the whole loop with locals i,k,ym (99.4%). k never survives as a user var, so ym (var) is always created before it; needs a way to make ym a temp created after n68, or k a real var. */
 #include "symbols.h"
 
