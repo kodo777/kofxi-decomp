@@ -1,3 +1,4 @@
+/* NON-MATCHING best attempt: no new gain: early arg==0 return, local pointer pp copy and local n=*arg all stay 92.1% (536/536); prologue beqz/lw order and i/temp reg swap unchanged. */
 /* NON-MATCHING best attempt: best 92.1%: unsigned int c = flags at inner-loop head + flags = c << 1 + *(char *)src++ literal now reproduces target's andi a2,t0,0xff / sll a2 / andi t0,a2 flag copy exactly. Remaining: (1) prologue target beqz a0 then lw v1,0(a0) then move s0,a0 (ours move s0,a0 first, beqz s0); (2) one-off regalloc, target i=a3 + shared temp t0, ours temp a3 + i a4 (rest shifts by one). Tried: int i declared before flags (no change), int i at function top (89.4%). Next: permuter on this source, or a separate p copy so arg is not coalesced into s0 */
 #include "symbols.h"
 
