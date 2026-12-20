@@ -11410,7 +11410,6 @@ g_92f7b1 = 0x92F7B1;
 g_92f7b8 = 0x92F7B8;
 g_92f7c0 = 0x92F7C0;
 g_93f338 = 0x93F338;
-g_93f340 = 0x93F340;
 g_93f35a = 0x93F35A;
 g_9affd0 = 0x9AFFD0;
 g_9affd4 = 0x9AFFD4;

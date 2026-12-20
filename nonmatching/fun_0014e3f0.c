@@ -33,7 +33,6 @@ extern SeEntry g_398f00[];
 extern SeEntry *g_415d38;
 extern unsigned short g_3a97e0[];
 extern unsigned short g_3a97d0[];
-extern signed char g_93f340;
 extern unsigned char g_415d18;
 extern long long g_415d30;
 extern int g_415d50[][2];
@@ -203,7 +202,7 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
         snd_playBgm(code);
         return -1;
     case 6:
-        e = g_3921a0[g_93f340];
+        e = g_3921a0[g_stageId];
         break;
     case 7:
         e = g_415d38;
@@ -337,14 +336,14 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
         if (n == 0xFF) {
             return -1;
         }
-        if (g_93f340 == 7 && idx >= 5) {
+        if (g_stageId == 7 && idx >= 5) {
             for (j = start; j < end + 1; j++) {
                 if (*(unsigned short *)&g_slots[j].f4144 >= 0x605u) {
                     return -1;
                 }
             }
         }
-        if (g_93f340 == 4 && idx == 12) {
+        if (g_stageId == 4 && idx == 12) {
             for (j = start; j < end + 1; j++) {
                 if (*(unsigned char *)&g_slots[j].f4144 == 12) {
                     return -1;

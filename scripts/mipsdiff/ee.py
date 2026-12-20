@@ -558,6 +558,8 @@ class EE:
             if sub == 18:                               # pextuw
                 return lambda: setq(rd, (H[rt] & M32) | (H[rs] & M32) << 32 | (H[rt] >> 32) << 64 | (H[rs] >> 32) << 96)
             if sub == 16: return lanewise(32, lambda a, b: min(a + b, M32))
+            if sub == 20: return lanewise(16, lambda a, b: min(a + b, 0xFFFF))          # padduh (unsigned saturating)
+            if sub == 24: return lanewise(8, lambda a, b: min(a + b, 0xFF))              # paddub
         if fn == 9:                                     # MMI2
             if sub == 8: return lambda: setq(rd, self.hi | self.hi1 << 64)
             if sub == 9: return lambda: setq(rd, self.lo | self.lo1 << 64)
