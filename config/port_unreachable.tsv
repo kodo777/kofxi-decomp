@@ -70,3 +70,4 @@
 0x14F730	taken	FUN_0014e3f0 e->type 3 with obj == 0 after ADXT_StartMemIdx: the case starts with n = obj->id & 0xC (lw 0xDC(obj)), so a null obj faults before this test
 0x14FA34	taken	FUN_0014e3f0 e->type 6 with obj == 0: as 0x14F730 (the case starts with obj->id)
 0x14FF54	taken	FUN_0014e3f0 e->type 4 with obj == 0: as 0x14F730 (start = (obj->id & 0xC) + 1 before the slot search)
+0x14E6E4	taken	FUN_0014e3f0 group 8-15 after a group-5 handler: the 32-entry table g_35e440 holds 12 distinct handlers, all matched C (0x14D830 0x14D900 0x14D9E0 0x14DA40 0x14DAB0 0x14DB80 0x14DC50 0x14DDA0 0x14DDF0 0x14DEA0 0x14DF50 0x14DF60, src/); each returns -1 (tested before) or (code & ~0xFFF) | (unsigned char | G<<8) with G in {1, 2, 3, 6}, so bits 8-11 are G; an index >= 32 jumps to non-code (word 0x10000 at 0x35E4C0) and crashes the original
