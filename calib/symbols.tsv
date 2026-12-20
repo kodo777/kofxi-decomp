@@ -2680,7 +2680,6 @@
 0x415c4c	g_415c4c	-
 0x415c04	g_415c04	-
 0x415c14	g_415c14	-
-0x9f9780	g_9f9780	-
 0x415898	g_415898	-
 0x415968	g_415968	-
 0x41596a	g_41596a	-
@@ -2745,7 +2744,6 @@
 0x9bd508	g_9bd508	-
 0x19aed0	FUN_0019aed0	-
 0x35d470	s_35d470	-
-0x93f35a	g_93f35a	-
 0x9bc8d0	g_9bc8d0	-
 0x9bc8d4	g_9bc8d4	-
 0x361cf8	g_361cf8	-
@@ -2963,9 +2961,7 @@
 0x15dbf0	scene_WinQuoteExit	likely
 0x170ae0	scene_ContinueExit	likely
 0x17bca0	scene_AttractTitleExit	confirmed
-0x9F9720	g_9f9720	-
 0x1E0BEE4	g_padBits	-
-0x9F9748	g_9f9748	-
 0x9BD4B8	g_lzCtx	-
 0x9BD4C0	g_lzSrc	-
 0x9BD4C8	g_lzDst	-
@@ -5234,5 +5230,5 @@
 0x392240	g_392240	-
 0x3921a0	g_3921a0	-
 0x35e440	g_35e440	-
-0x3a97d0	g_3a97d0	-
-0x3a97e0	g_3a97e0	-
+0x3997d0	g_3997d0	-
+0x3997e0	g_3997e0	-

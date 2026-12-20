@@ -29,6 +29,7 @@
 #undef net_recvCharaSelect
 #undef Task
 #include "../include/scene.h"
+#include "../include/settings.h"
 
 typedef struct { char pad[16]; void *data; } Task;
 typedef struct { int i0; unsigned short h4, h6, h8, ha; unsigned char bc, bd, be, bf, b10, b11, b12, b13; short h14, h16; float f18; } TA;
@@ -38,7 +39,7 @@ typedef struct { int count; char *ents; } EL;
 #define CID ((unsigned char *)&g_sides[0].member[0].charaId)
 #define T550 ((TEnt *)g_35c550)
 
-extern unsigned char g_9f9720, g_9f9748;
+
 extern unsigned int g_padBits;
 extern unsigned char g_415998[], g_4159a0[], g_4159b0[];
 extern unsigned short g_415980[];
@@ -177,8 +178,8 @@ void scene_CharaSelectCursorTask(Task *task)
                     if (a->bc != 0) {
                         a->bc = 0;
                     } else if (a->h6 == 0) {
-                        if (g_93f35a == 1) a->bc = 1;
-                        else if (g_93f35a == 3) a->bc = 1;
+                        if (g_settings.playStyle == 1) a->bc = 1;
+                        else if (g_settings.playStyle == 3) a->bc = 1;
                         else a->bc = 2;
                     } else {
                         a->bc = 1;
@@ -190,9 +191,9 @@ void scene_CharaSelectCursorTask(Task *task)
                 if (g_415960)
                     a2 = 0x100;
                 if (g_gameMode == 7) {
-                    if (side == g_9f9720 && (g_padBits & 0x901E00))
+                    if (side == g_9e9720 && (g_padBits & 0x901E00))
                         a2 &= 0xFF00;
-                    if (side == g_9f9720 && (g_padBits & 0x200000)) {
+                    if (side == g_9e9720 && (g_padBits & 0x200000)) {
                         a2 &= 0xFF00;
                         a->bc = 1;
                     }
@@ -269,7 +270,7 @@ void scene_CharaSelectCursorTask(Task *task)
                     if (g_415960)
                         b2 = 0x100;
                     b2 &= 0xDFFF;
-                    if (pad_readButtons(g_gameMode == 8 ? g_9f9748 : side, 1, 0x400))
+                    if (pad_readButtons(g_gameMode == 8 ? g_9e9748 : side, 1, 0x400))
                         b2 |= 0x2000;
                     {
                         unsigned char r = menu_colorFromButtons(b2);
