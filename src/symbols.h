@@ -896,8 +896,6 @@ extern void FUN_00103f78(float, void *, void *);
 extern void FUN_00103e80(float, void *, void *);
 extern void stage_getScaledNodePos(char *, char *);
 extern char s_35c960[], s_35d470[], s_3642b0[];
-extern unsigned char g_93f35a;
-extern unsigned char g_9f9780;
 extern float g_9bc8a0, g_9bc8a4, g_9bc8a8, g_9bc8ac, g_9bc8b0, g_9bc8b4, g_9bc8b8, g_9bc8bc;
 extern float g_9bc8c0, g_9bc8c4, g_9bc8c8, g_9bc8cc, g_9bc8d0, g_9bc8d4;
 extern short g_9bc8dc;

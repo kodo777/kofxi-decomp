@@ -4,7 +4,7 @@ extern void director_resetBanks(void);
 extern void file_resetLoadStatus(void);
 extern int director_getCtrlSignal(int a, int b);
 extern int director_isCtrlDone(int a, int b);
-extern void fillFloatRamp(float a, float b, int c, int d);
+extern void fillFloatRamp(int c, int d, float a, float b);
 extern void side_resetByMode(void);
 extern int stage_loadData(void);
 extern void FUN_001284a8(char *, ...);
@@ -61,8 +61,8 @@ int scene_GamePlayLoadStep(void)
     case 1:
         side_resetByMode();
         if (scene_GamePlayLoadScreenStep()) {
-            fillFloatRamp(2.6f, 0.0001f, 256, 383);
-            fillFloatRamp(15.0f, 0.01f, 384, 511);
+            fillFloatRamp(256, 383, 2.6f, 0.0001f);
+            fillFloatRamp(384, 511, 15.0f, 0.01f);
             director_createCtrlTask(1, 1, 0);
             director_createCtrlTask(0, 1, 0);
             g_1dc03e0++;

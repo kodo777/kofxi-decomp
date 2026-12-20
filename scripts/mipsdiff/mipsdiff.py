@@ -20,7 +20,9 @@ Exit: 0 verified / validation passed, 1 a difference or uncovered branches, 2 us
 """
 import collections, json, os, random, re, struct, subprocess, sys, hashlib, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import ee
+import ee, argseed
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+import portstale
 from ee import EE, M64, M32, RAM_SIZE, EXT_BASE, EXT_SIZE, SPR_BASE, SPR_SIZE
 
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -505,13 +507,13 @@ def record_uninit(unit, uninit_all, sha):
     (fill 0x00 and 0xFF give identical results) is decided 'unused' automatically; any other needs a human decision: what the
     PS2 leaves there (an fnstat capture), recorded as zero / value V / unused, with the reason."""
     p = os.path.join(R, 'config/port_uninit.tsv')
-    head = '# function\tpc\tside\tevidence (mipsdiff runs, fill-sensitive, differences set aside, base)\tdecision (unused / zero / value V / ?)\treason\n'
+    head = '# function\tpc\tside\tevidence (mipsdiff runs, fill-sensitive, differences set aside, base)\tdecision (unused / zero / value V / ?)\treason\tsource for side attempt (path@sha1-12, scripts/portstale.py)\n'
     rows = {}
     if os.path.exists(p):
         for l in open(p):
             if l.startswith('#') or not l.strip(): continue
-            c = l.rstrip('\n').split('\t') + [''] * 6
-            rows[(c[0], c[1], c[2])] = c[:6]
+            c = l.rstrip('\n').split('\t') + [''] * 7
+            rows[(c[0], c[1], c[2])] = c[:7]
     for fname, sites in uninit_all:
         orig_pcs = {u for u, sd, *_ in sites if sd == 'original'}
         for k in [k for k in rows if k[0] == fname and k[2] == 'attempt' and int(k[1], 16) in orig_pcs]: del rows[k]
@@ -520,17 +522,19 @@ def record_uninit(unit, uninit_all, sha):
             k = (fname, '0x%X' % upc, side)
             ev = '%d runs, fill-sensitive %s, %d set aside, %s' % (n_, sens, sa, sha)
             old = rows.get(k)
-            if old and old[4] not in ('', '?') and not old[4].endswith('(auto)'): rows[k] = [k[0], k[1], k[2], ev, old[4], old[5]]
+            src_ = portstale.stamp_of(portstale.unit_of_function(fname) or unit) if side == 'attempt' else ''
+            if old and old[4] not in ('', '?') and not old[4].endswith('(auto)'): rows[k] = [k[0], k[1], k[2], ev, old[4], old[5], src_]
             elif side == 'original' and sens == 'no':
-                rows[k] = [k[0], k[1], k[2], ev, 'unused (auto)', 'the 0x00 and 0xFF stack fills give identical results']
+                rows[k] = [k[0], k[1], k[2], ev, 'unused (auto)', 'the 0x00 and 0xFF stack fills give identical results', '']
             else:
                 rows[k] = [k[0], k[1], k[2], ev, '?', 'attempt-only read: the C reads a local the original does not' if side == 'attempt'
-                           else 'the value reaches a result: needs what the PS2 leaves there']
+                           else 'the value reaches a result: needs what the PS2 leaves there', src_]
     with open(p, 'w') as f:
         f.write(head)
-        for k in sorted(rows): f.write('\t'.join(rows[k]) + '\n')
+        for k in sorted(rows): f.write('\t'.join(rows[k]).rstrip('\t') + '\n')
 
 NO_OPAQUE_LIST = False
+ARGSEED = None                                       # --argseed LOG: the port's PORT_ARGLOG lines (argseed.py)
 def opaque_listed(fname):
     """config/port_opaque.tsv: library functions made opaque from the start for one function under test (FUNCTION, LIBADDR,
     reason): the library code is the same on both sides, so its result becomes an input and its call arguments are compared;
@@ -602,6 +606,21 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
             lo, hi = min(tree), max(func_end(t) for t in tree)
             print('  recompiled call tree: %s' % ' '.join('0x%X' % t for t in sorted(tree)))
         cand = callsite_args(ram0, opc, len(params))
+        snap = argseed.sample_callers(machs, opc, len(params), CODE_LO, CODE_HI, func_start, callsite_args, in_game)
+        fkey = hashlib.sha1(('%s|%s' % (opc, '|'.join(bases))).encode() + b''.join(open(b_, 'rb').read(1 << 16) for b_ in bases)).hexdigest()[:16]
+        fv, ft, fran = argseed.sample_frames(machs, opc, len(params), sym_addr('sys_updateFrame'),
+                                             cache=os.path.join(OUT, 'argseed', '%s-%s.json' % (fname, fkey)))
+        print('  snapshot frames: %s frames run per base, %d tuples' % ('/'.join(map(str, fran)), len(ft)))
+        snap = ([snap[0][i] | fv[i] for i in range(len(params))], ft + [t for t in snap[1] if t not in ft], snap[2])
+        seedl, fcases, sbases, srep = argseed.seeds(ram0, opc, lo, hi, params, CODE_LO, CODE_HI, func_start, callsite_args, fname, ARGSEED, snap=snap)
+        for l_ in srep: print('  ' + l_)
+        cand = [sorted(set(cand[i] if i < len(cand) else ()) | set(sbases[i])) for i in range(len(params))]
+        fcases = {i: sorted(c, key=lambda c: (c[0], c[1] or 0, c[2])) for i, c in fcases.items() if c}
+        seedq = collections.deque({'args': list(t), 'mem': {}, 'b': b_} for t in seedl for b_ in range(len(machs)))   # run first
+        pre = argseed.presets(fname, R)                  # memory presets (config/mipsdiff_presets.tsv): each with the first seeds
+        for pn, pm in pre:
+            seedq.extend({'args': list(t), 'mem': dict(pm), 'b': b_} for t in seedl for b_ in range(len(machs)))
+        if pre: print('  memory presets: %s (each with all %d argument seeds)' % (', '.join(pn for pn, _ in pre), len(seedl)))
         lm_ = library_map(tree); op_, oh_, ol_ = {}, {}, {}
         for m_ in machs: m_.libmap = lm_; m_.opaque = op_; m_.opaque_hw = oh_; m_.opaque_listed = ol_
         mach = machs[0]
@@ -640,7 +659,9 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
                 n['mem']['io'] = io
             for _ in range(rnd.choice((1, 1, 2, 3))):
                 if params and (not (fr or ar) or rnd.random() < .3):
-                    i = rnd.randrange(len(params)); n['args'][i] = val(params[i], i)
+                    i = rnd.randrange(len(params))
+                    if i in fcases and rnd.random() < .5: n['args'][i] = argseed.apply_case(n['args'][i], rnd.choice(fcases[i]))   # one field
+                    else: n['args'][i] = val(params[i], i)
                 elif fr or ar:
                     a = rnd.choice(fr if fr and (not ar or rnd.random() < .6) else ar); r = rnd.random()
                     if r < .45: v = rnd.choice(dic or INTERESTING); width = rnd.choice((1, 2, 4))
@@ -678,7 +699,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         for m_ in machs: m_.m.ccover = ccov
         for k in range(runs):
             r_ = rnd.random()
-            inp = (hints.popleft() if hints and r_ < .5 else chints.pop() if chints and r_ < .65 else
+            inp = (seedq.popleft() if seedq else hints.popleft() if hints and r_ < .5 else chints.pop() if chints and r_ < .65 else
                    fresh() if not corpus or rnd.random() < .1 else mutate(rnd.choice(corpus)))
             iargs = [inp['args'][i] for i in ints][:8]; fargs = [inp['args'][i] for i in flts][:8]
             mach = machs[inp.get('b', 0)]
@@ -805,7 +826,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
             if ns: notes += '; %d uninitialised stack read sites (config/port_uninit.tsv)' % ns
             if mw or mr: notes += ('; MMIO log: %d register writes compared in order, written %s, read as inputs %s'
                                    % (sum(it[11][2] for it in items), ' '.join('0x%X' % x for x in mw) or '-', ' '.join('0x%X' % x for x in mr) or '-'))
-            rows_.append((name, '%s\t%s\t%s\t%s\t%s\n' % (name, method, time.strftime('%Y-%m-%d'), sha, notes)))
+            rows_.append((name, '%s\t%s\t%s\t%s\t%s\t%s\n' % (name, method, time.strftime('%Y-%m-%d'), sha, portstale.stamp_of(name), notes)))
         if is_recomp:
             for it in summary:
                 if it[7]: row('recomp:' + it[0], 'mipsdiff-recomp', [it])
@@ -816,12 +837,26 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         import fcntl
         lockf = open(os.path.join(OUT, 'record.lock'), 'w'); fcntl.flock(lockf, fcntl.LOCK_EX)   # parallel checks: one writer at a time
         names_ = {n for n, _ in rows_}
-        old = open(vp).read().splitlines(True) if os.path.exists(vp) else ['# unit\tmethod\tdate\tbase image\tfunction: runs, branch directions covered, modelled library functions (docs/PORT.md "Verifying attempts")\n']
-        keep = [l for l in old if l.split('\t', 1)[0] not in names_]
+        old = open(vp).read().splitlines(True) if os.path.exists(vp) else []
+        keep = [portstale.V_HEAD] + [l for l in old if not l.startswith('#') and l.split('\t', 1)[0] not in names_]
         open(vp, 'w').write(''.join(keep + [r for _, r in rows_]))
         record_uninit(unit, uninit_all, sha)
+        for n in names_: portstale.drop_pending(n)
         fcntl.flock(lockf, fcntl.LOCK_UN); lockf.close()
         print('recorded in config/port_verified.tsv')
+    elif record and not total_ok and not (is_recomp or is_pure):    # checked, not verified: what is left, with the source hash
+        sha = '+'.join(hashlib.sha1(open(b_, 'rb').read()).hexdigest()[:12] if b_ else 'elf' for b_ in bases)
+        left = '; '.join('%s: %d runs, %d differences, %d/%d directions (%.1f%%)' % (it[0], it[1], it[4], it[2], it[3], 100.0 * it[2] / it[3] if it[3] else 100)
+                         for it in summary)
+        import fcntl
+        lockf = open(os.path.join(OUT, 'record.lock'), 'w'); fcntl.flock(lockf, fcntl.LOCK_EX)
+        portstale.record_pending(unit, sha, left)
+        record_uninit(unit, uninit_all, sha)          # uninitialised reads are recorded on every recorded run, verified or not
+        fcntl.flock(lockf, fcntl.LOCK_UN); lockf.close()
+        print('recorded as pending in config/port_pending.tsv' + (' (uninitialised reads in config/port_uninit.tsv)' if any(x for _, x in uninit_all) else ''))
+    elif record:                                       # a recompiled/host function not verified: no row, but its uninitialised reads
+        sha = '+'.join(hashlib.sha1(open(b_, 'rb').read()).hexdigest()[:12] if b_ else 'elf' for b_ in bases)
+        record_uninit(unit, uninit_all, sha)
     print('VERIFIED' if total_ok else 'NOT VERIFIED')
     return 0 if total_ok else 1
 
@@ -928,7 +963,7 @@ def main():
         base = []
         while '--base' in a: base.append(opt('--base'))
         runs = int(opt('--runs', '200000')); seed = int(opt('--seed', '1'))
-        rec = flag('--record'); v = flag('-v'); alt = opt('--src'); global NO_OPAQUE_LIST; NO_OPAQUE_LIST = flag('--no-opaque-list')
+        rec = flag('--record'); v = flag('-v'); alt = opt('--src'); global NO_OPAQUE_LIST, ARGSEED; NO_OPAQUE_LIST = flag('--no-opaque-list'); ARGSEED = opt('--argseed', None)
         if alt and rec and 'scripts/recomp.py' not in open(alt).read(600) and not os.path.abspath(alt).startswith(os.path.join(R, 'port/sdk/pure') + os.sep):
             die('--record: nonmatching/UNIT.c, port/sdk/pure/*.c or a file generated by scripts/recomp.py')
         if not base: base = [os.path.join(OUT, 'base.bin')] if os.path.exists(os.path.join(OUT, 'base.bin')) else [None]

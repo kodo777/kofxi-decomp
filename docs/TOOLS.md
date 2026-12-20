@@ -556,3 +556,8 @@ reads use CFG liveness too, and a register no caller sets is reported as `uninit
 Fix a finding in the C (the real parameter or return; `make verify`), or, when that cannot match, mark the place with
 include/port.h (PORT_RETURN / PORT_ONLY / PORT_TYPE / PORT_FIX: empty under CodeWarrior) and say why. Only a reviewed
 false positive goes into passthrough_known.tsv. docs/PORT-STATCHECK.md 'Register pass-through'.
+`--check` also runs scripts/portstale.py --check (port verifications whose attempt source changed or has no hash) and
+scripts/addrcheck.py --check (attempts referring to a global address the original never forms; config/addrcheck_known.tsv):
+docs/PORT.md 'Verifying attempts' (2026-12-20).
+`decl-order` (gated, 2026-12-20): a declaration with the definition's integer/float counts in another order (byte-identical on the
+EE, wrong arguments on the port's i686 stack); declarations inside `#ifdef __MWERKS__` are skipped (the port never sees them).

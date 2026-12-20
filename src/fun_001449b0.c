@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_003046e0(float a, int col, int z, float *v, int n, float b);
+extern void FUN_003046e0(int col, int z, float *v, int n, float a, float b);
 
 extern int math_compareOp(int a, int b, int op);
 extern void actor_requestScriptJump(char *obj, unsigned short a);
@@ -39,7 +39,7 @@ int bullet_cmdJumpIfOffsetInRange(unsigned short *p, char *obj)
     v[5] = (*((short *) (obj + 2))) + (h * (*((float *) (obj + 0x94))));
     v[7] = *((short *) (obj + 2));
     v[9] = *((short *) (obj + 2));
-    FUN_003046e0(1.0f, 0xffff00, 0, v, 5, *((float *) (obj + 4)));
+    FUN_003046e0(0xffff00, 0, v, 5, 1.0f, *((float *) (obj + 4)));
   }
   return 6;
 }

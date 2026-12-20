@@ -8,6 +8,8 @@
  *    (docs/FLOAT-AUDIT.md: toward zero, FTZ/DAZ)
  * Options: --attempts  let nonmatching/ attempts that config/port_verified.tsv lists (an fnstat MATCH) run; others trap
  *          --frames N  stop cleanly after N frames (sceGsSyncV calls; M0's done condition), default: run until a trap
+ *          --pad FRAME[+N]:BUTTON[,BUTTON...]  hold buttons on port 0 from sceGsSyncV call FRAME for N frames (repeatable)
+ *          --png N OUT.png  write the display output at sceGsSyncV call N (repeatable)
  *          --dump-at N OUT  write the arena at the N-th sceGsSyncV call to OUT (snapshot layout) and stop
  *          --no-sha1   skip the image checks (tests only) */
 #define _GNU_SOURCE
@@ -25,6 +27,7 @@
 #include <ucontext.h>
 #include <unistd.h>
 #include "ps2rt.h"
+#include "../gs/gs.h"
 
 #define RAM_LO 0x00100000u
 #define RAM_HI 0x02000000u
@@ -103,6 +106,7 @@ void port_report(void)
 {
     extern unsigned int port_gif_transfers, port_gif_qwords;
     unsigned int i;
+    gs_report();
     port_log("report: %u frames, %u GIF transfers (%u qwords), %u stubs reached%s", port_frames, port_gif_transfers, port_gif_qwords,
              nstubs_hit, nstubs_hit ? " (first frame, calls, name, first caller):" : "");
     for (i = 0; i < nstubs_hit; i++)
@@ -123,15 +127,33 @@ void port_stub(unsigned int mips, const char *name, void *caller)
 /* an attempt reached without permission. PORT_ATTEMPTS=explore (exploration only, like PORT_STUBS=log: nothing after it counts)
    lets it run once logged; the report lists it. */
 static int attempt_explore = -1;
-void port_attempt_trap(unsigned int idx, void *caller)
+/* PORT_ARGLOG=NAME (with PORT_ATTEMPTS=explore): every distinct argument tuple NAME is called with is logged as
+   `arglog: NAME a0 a1 a2 a3` (the first four stack words; seeds for mipsdiff --argseed, scripts/mipsdiff/argseed.py). The
+   gate stays closed for NAME so each call comes through here. */
+static const char *arglog_name; static int arglog_init;
+static unsigned int arglog_seen[8192][4]; static unsigned int arglog_n;
+static void arglog(unsigned int idx, const unsigned int *args)
 {
-    char b[160]; host_name(caller, b, sizeof b);
+    unsigned int i;
+    for (i = 0; i < arglog_n; i++) if (!memcmp(arglog_seen[i], args, 16)) return;
+    if (arglog_n < 8192) memcpy(arglog_seen[arglog_n++], args, 16);
+    port_log("arglog: %s 0x%X 0x%X 0x%X 0x%X", port_attempts[idx].name, args[0], args[1], args[2], args[3]);
+}
+void port_attempt_trap(unsigned int idx, void *caller, unsigned int *args)
+{
+    char b[160];
+    if (!arglog_init) { arglog_name = getenv("PORT_ARGLOG"); arglog_init = 1; }
+    if (arglog_name && !strcmp(arglog_name, port_attempts[idx].name)) {
+        arglog(idx, args);
+        if (port_attempt_ok[idx] == 2) return;
+    }
+    host_name(caller, b, sizeof b);
     if (attempt_explore < 0) { const char *e = getenv("PORT_ATTEMPTS"); attempt_explore = e && !strcmp(e, "explore"); }
     if (attempt_explore && nattempts_run < sizeof attempts_run / sizeof *attempts_run) {
         port_log("attempt (unverified, explore): %s (nonmatching/%s.c) from %s", port_attempts[idx].name, port_attempts[idx].unit, b);
         attempts_run[nattempts_run].idx = idx; attempts_run[nattempts_run].frame = port_frames;
         memcpy(attempts_run[nattempts_run].caller, b, sizeof attempts_run[0].caller - 1); nattempts_run++;
-        port_attempt_ok[idx] = 1;
+        port_attempt_ok[idx] = arglog_name && !strcmp(arglog_name, port_attempts[idx].name) ? 2 : 1;   /* 2: logged, gate kept */
         return;
     }
     port_log("TRAP: %s is a non-matching attempt (nonmatching/%s.c) %s; called from %s", port_attempts[idx].name, port_attempts[idx].unit,
@@ -255,8 +277,10 @@ int main(int argc, char **argv)
         if (!strcmp(argv[i], "--attempts")) attempts = 1;
         else if (!strcmp(argv[i], "--no-sha1")) nosha = 1;
         else if (!strcmp(argv[i], "--frames") && i + 1 < argc) port_max_frames = (unsigned)atoi(argv[++i]);
+        else if (!strcmp(argv[i], "--pad") && i + 1 < argc) { if (port_pad_script(argv[++i])) { fprintf(stderr, "bad --pad %s (FRAME[+N]:BUTTON[,BUTTON...])\n", argv[i]); return 2; } }
+        else if (!strcmp(argv[i], "--png") && i + 2 < argc) { unsigned n = (unsigned)atoi(argv[++i]); gs_png_at(n, argv[++i]); }
         else if (!strcmp(argv[i], "--dump-at") && i + 2 < argc) { port_dump_at = (unsigned)atoi(argv[++i]); port_dump_out = argv[++i]; }
-        else { fprintf(stderr, "usage: %s [--attempts] [--frames N] [--dump-at N OUT] [--no-sha1]\n", argv[0]); return 2; }
+        else { fprintf(stderr, "usage: %s [--attempts] [--frames N] [--dump-at N OUT] [--png N OUT.png]... [--pad FRAME[+N]:BUTTONS]... [--no-sha1]\n", argv[0]); return 2; }
     }
     read_cfg(PORT_ROOT);
     if (!nosha) {

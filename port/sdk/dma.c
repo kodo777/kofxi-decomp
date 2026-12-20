@@ -53,3 +53,7 @@ void FUN_00102810(unsigned int chan, unsigned int tag)
     }
     port_log("sceDmaSend: a chain of more than 100000 tags (a loop?)");
 }
+
+/* sceDmaSync(chan, mode, timeout) (0x102AB0): mode 1 returns the channel's CHCR STR bit (busy), any other mode waits for the
+   channel (0x102388) and returns 0. A host send completes inside sceDmaSend, so the channel is never busy. */
+int FUN_00102ab0(unsigned int chan, int mode, int timeout) { (void)chan; (void)mode; (void)timeout; return 0; }

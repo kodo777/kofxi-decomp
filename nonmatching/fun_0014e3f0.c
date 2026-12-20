@@ -31,9 +31,8 @@ extern SeTablePair g_392240[];
 extern SeEntry *g_3921a0[];
 extern SeEntry g_398f00[];
 extern SeEntry *g_415d38;
-extern unsigned short g_3a97e0[];
-extern unsigned short g_3a97d0[];
-extern signed char g_93f340;
+extern unsigned short g_3997e0[];
+extern unsigned short g_3997d0[];
 extern unsigned char g_415d18;
 extern long long g_415d30;
 extern int g_415d50[][2];
@@ -122,25 +121,25 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
                 }
             } else {
                 for (i = 0;; i += 2) {
-                    if (g_3a97e0[i] == 0xFFFF) {
+                    if (g_3997e0[i] == 0xFFFF) {
                         break;
                     }
-                    if ((code & 0xFF) == g_3a97e0[i]) {
-                        if (g_3a97e0[i + 1] == 0x509) {
-                            code = (code & 0xFFFF0000) | (g_3a97e0[i + 1] | 0x100) | 0x70000000;
+                    if ((code & 0xFF) == g_3997e0[i]) {
+                        if (g_3997e0[i + 1] == 0x509) {
+                            code = (code & 0xFFFF0000) | (g_3997e0[i + 1] | 0x100) | 0x70000000;
                         } else {
-                            code = (code & 0xFFFF0000) | (g_3a97e0[i + 1] | 0x100);
+                            code = (code & 0xFFFF0000) | (g_3997e0[i + 1] | 0x100);
                         }
                         break;
                     }
                 }
                 if (actor->charId == 47) {
                     for (i = 0;; i += 2) {
-                        if (g_3a97d0[i] == 0xFFFF) {
+                        if (g_3997d0[i] == 0xFFFF) {
                             break;
                         }
-                        if ((code & 0xFF) == g_3a97d0[i]) {
-                            code = (code & 0xFFFF0000) | (g_3a97d0[i + 1] | 0x100);
+                        if ((code & 0xFF) == g_3997d0[i]) {
+                            code = (code & 0xFFFF0000) | (g_3997d0[i + 1] | 0x100);
                             break;
                         }
                     }
@@ -203,7 +202,7 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
         snd_playBgm(code);
         return -1;
     case 6:
-        e = g_3921a0[g_93f340];
+        e = g_3921a0[g_stageId];
         break;
     case 7:
         e = g_415d38;
@@ -284,7 +283,7 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
 
     switch (e->type) {
     case 0:
-        if (g_9f9780 == 8 && (idx == 110 || idx == 111)) {
+        if (g_gameMode == 8 && (idx == 110 || idx == 111)) {
             return -1;
         }
         if (idx == 104) {
@@ -338,14 +337,14 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
         if (n == 0xFF) {
             return -1;
         }
-        if (g_93f340 == 7 && idx >= 5) {
+        if (g_stageId == 7 && idx >= 5) {
             for (j = start; j < end + 1; j++) {
                 if (*(unsigned short *)&g_slots[j].f4144 >= 0x605u) {
                     return -1;
                 }
             }
         }
-        if (g_93f340 == 4 && idx == 12) {
+        if (g_stageId == 4 && idx == 12) {
             for (j = start; j < end + 1; j++) {
                 if (*(unsigned char *)&g_slots[j].f4144 == 12) {
                     return -1;

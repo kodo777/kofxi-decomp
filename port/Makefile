@@ -23,7 +23,7 @@ LDLIBS    := -lm
 
 UNITS  := $(shell cd $(R) && $(PY) scripts/portgen.py units)
 GOBJS  := $(patsubst %.c,$(B)/gobj/%.o,$(UNITS))
-PSRC   := $(wildcard ps2rt/*.c platform/*.c sdk/*.c sdk/pure/*.c cri/*.c net/*.c)
+PSRC   := $(wildcard ps2rt/*.c platform/*.c sdk/*.c sdk/pure/*.c cri/*.c net/*.c gs/*.c)
 POBJS  := $(patsubst %.c,$(B)/obj/port/%.o,$(PSRC))
 RECOMP := $(B)/obj/port/gen_recomp.o
 POBJS  += $(RECOMP)
@@ -49,7 +49,8 @@ $(B)/obj/port/%.o: %.c
 	@mkdir -p $(dir $@)
 	$(CC) $(HOSTFLAGS) -c $< -o $@
 
-$(GEN)/codeptrs.tsv: $(R)/scripts/portcensus.py $(R)/config/port_relocs_review.tsv $(R)/build/labels.json
+# the C units' own entry points count as function starts (scripts/cstarts.py), so the census follows the sources
+$(GEN)/codeptrs.tsv: $(R)/scripts/portcensus.py $(R)/scripts/cstarts.py $(R)/config/port_relocs_review.tsv $(R)/build/labels.json $(R)/config/symbol_addrs.txt $(wildcard $(R)/src/*.c $(R)/nonmatching/*.c $(R)/port/game/fix/*.c)
 	cd $(R) && $(PY) scripts/portcensus.py --summary
 
 # portgen writes the gen sources and the final object list (attempts renamed and gated)
@@ -72,3 +73,10 @@ clean:
 
 -include $(GOBJS:.o=.d) $(POBJS:.o=.d)
 .PHONY: all clean
+
+# check 1 (docs/PORT.md): replays a PCSX2 GS dump (prepared by scripts/check1.py) through port/gs; no game code
+gsreplay: $(B)/gsreplay
+$(B)/gsreplay: tools/gsreplay.c gs/gs.c gs/gs.h
+	@mkdir -p $(B)
+	$(CC) $(HOSTFLAGS) -Igs tools/gsreplay.c gs/gs.c -o $@ -m32 -no-pie $(LDLIBS)
+.PHONY: gsreplay

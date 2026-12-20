@@ -19,7 +19,7 @@ DECL(1) DECL(2) DECL(3) DECL(4) DECL(5) DECL(6) DECL(7) DECL(8) DECL(9) DECL(10)
 
 extern short *director_getSpriteSlot(int a, int b);
 extern short *director_getCtrlSlot(int a, int b);
-extern void gfx_queueCircle(int, float, float, float, float, float, int);
+extern void gfx_queueCircle(float, float, float, float, float, int, int);
 
 /* director_drawShape 0x324260, 3024 bytes */
 /* desc: Builds and queues a flat polygon or circle primitive for a director sprite. */
@@ -154,7 +154,7 @@ void director_drawShape(S324 *s)
             float dx = q->v[0].x - q->v[2].x;
             float px = q->v[0].x - (float)g_cam.viewLeft;
             float py = q->v[0].y - (float)g_cam.viewTop;
-            gfx_queueCircle(q->v[0].col, 1.0f, px, py, q->v[0].z, math_fabsf(dx) / 2.0f, 56);
+            gfx_queueCircle(1.0f, px, py, q->v[0].z, math_fabsf(dx) / 2.0f, q->v[0].col, 56);
         }
     }
 }

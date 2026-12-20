@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_003046e0(float a, int col, int z, float *v, int n, float b);
+extern void FUN_003046e0(int col, int z, float *v, int n, float a, float b);
 
 extern short *actor_getOwnerActor(char *obj);
 extern void actor_requestScriptJump(char *obj, unsigned short a);
@@ -50,7 +50,7 @@ int bullet_cmdJumpIfOwnerXCrossed(unsigned short *p, char *obj)
     v[9] = g_stage.outTop;
     v[3] = g_stage.outBottom;
     v[5] = g_stage.outBottom;
-    FUN_003046e0(1.0f, 0xffff00, 0, v, 5, *((float *) (obj + (new_var2 = 4))));
+    FUN_003046e0(0xffff00, 0, v, 5, 1.0f, *((float *) (obj + (new_var2 = 4))));
   }
   return 2;
 }

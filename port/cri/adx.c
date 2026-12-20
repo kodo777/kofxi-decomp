@@ -89,19 +89,31 @@ int FUN_001b0a60(Adxf *h, int nsct, unsigned int buf)
 }
 
 /* ADXT players: silent. The handle is a host object; the work buffer in EE memory is not touched. */
-typedef struct { int maxch; unsigned int work; int stat; } Adxt;
+typedef struct { int maxch; unsigned int work; int stat; int vol; } Adxt;
 static Adxt adxt[32]; static int nadxt;
 void FUN_001b7f40(int a) { (void)a; }   /* ADXT setting, (-1) at boot (unconfirmed) */
 Adxt *FUN_001b87b8(int maxch, unsigned int work, int worksize)   /* ADXT_Create */
 {
     (void)worksize;
     if (nadxt == 32) { port_log("cri: out of ADXT handles"); exit(3); }
-    adxt[nadxt].maxch = maxch; adxt[nadxt].work = work; adxt[nadxt].stat = 0;
+    adxt[nadxt].maxch = maxch; adxt[nadxt].work = work; adxt[nadxt].stat = 0; adxt[nadxt].vol = 0;
     return &adxt[nadxt++];
 }
 void FUN_001b9d68(Adxt *h, int ch, int pan) { (void)h; (void)ch; (void)pan; }   /* ADXT_SetOutPan */
 void FUN_001ba638(Adxt *h, int nsct) { (void)h; (void)nsct; }                   /* ADXT_SetReloadSct */
-void FUN_001ba088(Adxt *h, int vol) { (void)h; (void)vol; }                     /* ADXT_SetOutVol */
+void FUN_001ba088(Adxt *h, int vol) { if (h) h->vol = vol; }                     /* ADXT_SetOutVol (kept for ADXT_GetOutVol) */
+int FUN_001ba138(Adxt *h) { return h ? (short)h->vol : 0; }                      /* ADXT_GetOutVol: lh of the volume; 0 for a null handle */
+void FUN_001b4a30(Adxt *h, int on) { (void)h; (void)on; }                       /* ADXT_SetLpFlg (CONFIRM name): 0/1 loop flag of the handle's stream */
+/* playback (names from the error strings). Silent: a start ends at once (ADXT_STAT_PLAYEND 5), a stop returns to STOP (0) */
+#define ADXT_STAT_STOP 0
+#define ADXT_STAT_PLAYEND 5
+void FUN_001b9280(Adxt *h) { if (h) h->stat = ADXT_STAT_STOP; }                                      /* ADXT_Stop */
+void FUN_001bb010(Adxt *h, int on) { (void)h; (void)on; }                                            /* ADXT_Pause */
+void FUN_001bc260(Adxt *h, void *afs, int idx) { (void)afs; (void)idx; if (h) h->stat = ADXT_STAT_PLAYEND; }   /* ADXT_StartMemIdx */
+void FUN_001bc0e0(Adxt *h, void *data) { (void)data; if (h) h->stat = ADXT_STAT_PLAYEND; }          /* ADXT_StartMem2 */
+void FUN_001bbe20(Adxt *h, int patid, int fid) { (void)patid; (void)fid; if (h) h->stat = ADXT_STAT_PLAYEND; }   /* ADXT_StartAfs (stops, then starts file fid of partition patid) */
+int FUN_001b9370(Adxt *h) { return h ? h->stat : -1; }                                              /* ADXT_GetStat: -1 for a null handle as the original */
+void FUN_001b1eb8(void) { nadxt = 0; }                                                               /* ADXT_Finish (CONFIRM name; 'ADXT handle is still active'): only snd_shutdown calls it */
 
 /* ADXT_SetOutputMono(flag) (0x1BBB70; CONFIRM the name, the code walks every ADXT handle through adxt_Get/SetOutPan and
    adxt_Get/SetOutBalance): mono or stereo output from the sound options. The port's players are silent. */

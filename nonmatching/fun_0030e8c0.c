@@ -190,7 +190,7 @@ extern short g_9bd9b8;
 extern unsigned char g_9bcec0;
 extern char s_403628[];
 extern char s_403630[];
-extern char s_4036e8[];
+extern char s_3636e8[];
 
 extern int sides_getCpuMask(void);
 extern void FUN_0013b460(void);
@@ -208,7 +208,7 @@ extern void actor_clearLinkedPairs(void);
 extern void FUN_0017dba0(void);
 extern void FUN_0012e930(void);
 extern void director_resetSlots(void);
-extern void fillFloatRamp(float a, float b, int c, int d);
+extern void fillFloatRamp(int c, int d, float a, float b);
 extern Task *task_create(void (*fn)(void), char *name, int a, int b, int c);
 extern void gfx_createSlideBoxPair(unsigned char idx, int arg);
 extern void FUN_0012f7f0(void);
@@ -489,9 +489,9 @@ void FUN_0030e8d0(int arg)
     g_9bb830[0] = 0;
     g_9bb831 = 0;
     director_resetSlots();
-    fillFloatRamp(3.0f, 0.01f, 1, 5);
-    fillFloatRamp(15.0f, 0.01f, 6, 100);
-    fillFloatRamp(2.6f, 0.0001f, 256, 300);
+    fillFloatRamp(1, 5, 3.0f, 0.01f);
+    fillFloatRamp(6, 100, 15.0f, 0.01f);
+    fillFloatRamp(256, 300, 2.6f, 0.0001f);
     if (g_gameMode == 6 || g_gameMode == 14) {
         g_415c60 = 0;
         if (g_9bd9f8 >= 64) {
@@ -612,7 +612,7 @@ void FUN_0030e8d0(int arg)
             if (i == 0) {
                 o->b8c |= 2;
             }
-            gfx_initSpriteWorkWithData(o->s9c, s_4036e8, charRes_get(p->member[m].m01));
+            gfx_initSpriteWorkWithData(o->s9c, s_3636e8, charRes_get(p->member[m].m01));
             actor_createStartPartners(t);
         }
         d = ((Task *)p->w64[0])->data;

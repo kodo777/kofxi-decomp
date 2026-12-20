@@ -20,10 +20,16 @@
                      code was written with; natively a pointer to the variable arguments copied into 8-byte slots like the EE's
                      save area (callees read it that way: FUN_0012e610's format walker, the FUN_0015c870 handler tables). The
                      native copy reads 16 int-sized arguments; a double passed through `...` is not supported (none found yet).
+     PORT_DUAL_DECL(why)  marks a declaration given twice, `#ifdef __MWERKS__` (what the attempt was matched with) / `#else`
+                     (what the port needs), with a call macro mapping one to the other: for an attempt whose score depends on a
+                     declaration the port cannot use (census kind decl-order). Expands to nothing in both builds. TEMPORARY:
+                     each use is listed in docs/PORT.md 'Temporary port arrangements' and goes when the function matches or
+                     the definition is settled; the census skips a CodeWarrior-only declaration only in a file carrying it.
      port_regT0      native stand-in for t0 where an uninitialized local lives in it: set by the functions whose t0 on
                      return is read that way (each says so), read through PORT_UNINIT. Weak, so every unit may define it. */
 #ifndef PORT_H
 #define PORT_H
+#define PORT_DUAL_DECL(why)
 #ifdef __MWERKS__
 #define PORT_RETURN(x)
 #define PORT_FIX(...)

@@ -529,8 +529,11 @@ else bad "park --keep-note test: $PROW is $(q_status "$PROW"), not parked"; fi
 # parked pick order: a register-only row at >= 99% gets no Opus attempt even when parked_order.txt lists it first; a row whose newest note
 # names a concrete untried change is taken before closer rows
 git reset -q --hard "$WTHEAD"
-RREG=$(awk -F'\t' '$5 == "register" && $4 + 0 >= 99 {print $1; exit}' docs/PARKED.tsv)
-if [ -n "$RREG" ] && [ "$(q_status "$RREG")" = parked ]; then
+RREG=""   # the first register-only row at >= 99% that is still parked (PARKED.tsv lags matches: 0x196410 matched by PR #2)
+for r in $(awk -F'\t' '$5 == "register" && $4 + 0 >= 99 {print $1}' docs/PARKED.tsv); do
+  [ "$(q_status "$r")" = parked ] && { RREG=$r; break; }
+done
+if [ -n "$RREG" ]; then
   { echo "$RREG"; cat config/parked_order.txt; } > tmp.o && mv tmp.o config/parked_order.txt
   [ "$(python3 -I scripts/fn.py peek --tier parked)" != "$RREG" ] && ok "register-only row $RREG at >= 99%: no Opus attempt (peek skips it although listed first)" || bad "peek returned the register-only row $RREG at >= 99%"
   git checkout -q -- config/parked_order.txt

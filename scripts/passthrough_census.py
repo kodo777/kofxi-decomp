@@ -4,7 +4,9 @@ right bytes only because MIPS registers carry a value the C does not name. Nativ
   python3 -I scripts/passthrough_census.py [--src-only | --nonmatching-only] [UNIT ...]
   python3 -I scripts/passthrough_census.py --check     weekly (scripts/test-batch.sh --full): exit 1 on a finding that is
         not in config/passthrough_known.tsv (accepted findings with their reason: unit, function, kind, subject, reason;
-        subject = the callee, or the registers for `reads`); a known entry no longer found is listed (remove it)
+        subject = the callee, or the registers for `reads`); a known entry no longer found is listed (remove it).
+        --check also runs scripts/portstale.py --check (a port verification whose attempt source changed since, or has no
+        hash, fails) and scripts/addrcheck.py --check (an attempt referring to a global address its original never forms fails)
 
 Three kinds, read from the original code (scripts/fnstat/fnstat.py RegFlow: linear scans, delay slots, callees reached first
 counted recursively; no control flow, so these are candidates to read, not proofs):
@@ -23,6 +25,12 @@ counted recursively; no control flow, so these are candidates to read, not proof
   decl-mismatch  a unit's own declaration of a function defined elsewhere disagrees with the definition in the registers
              it implies: integer or float parameter counts, or a float vs integer return; textual, so either may be wrong.
              Not gated by --check (matched code calls many stubs with extra arguments); for sweeping saved attempts
+  dual-decl      a PORT_DUAL_DECL use (informational; temporary arrangements, docs/PORT.md); dual-untagged (gated): a declaration
+             inside #ifdef __MWERKS__ in a file without the tag
+  decl-order     a declaration with the definition's integer and float counts but another order of them: the same EE
+             registers (so matched code can carry it), but the port passes arguments in order on the i686 stack and the callee
+             reads the wrong ones. Gated by --check (frame 1186: gfx_drawString's declaration of gfx_queueStringQuad, 2026-12-20).
+             Fix: the definition's prototype at the caller (a shared header), arguments in its order; make verify
   (float registers count everywhere: f12..f19 are the float arguments, numbered apart from a0..t3; f0 the float result)
   short-call a C call passes fewer arguments than the callee reads on entry, and the caller has not written that register before
              the call: the callee gets whatever the caller left there (usually the caller's own argument)
@@ -33,6 +41,7 @@ Port checklist (what each kind asks of the C; include/port.h):
                                          (trace the callers; port_regT0 for a t0 value set by an earlier call), or 0
                                          for a path that cannot run; say which in a comment
   decl-mismatch                          read both; harmless when a stub is called with extra arguments
+  decl-order                             declare it as defined, pass the arguments in that order (the EE registers do not change)
 Output: one line per finding (unit, function, kind, detail), then counts; a full run also writes build/passthrough/census.tsv. docs/PORT-STATCHECK.md 'Register pass-through'."""
 import os, re, sys
 
@@ -227,6 +236,14 @@ def main(argv):
     for (d, f), ds in perunit.items():
         if d not in dirs or only and f[:-2] not in only and f not in only: continue
         t = re.sub(r'/\*.*?\*/', '', open(os.path.join(ROOT, d, f), errors='replace').read(), flags=re.S)
+        # declarations only CodeWarrior compiles (#ifdef __MWERKS__ ... #else/#endif) never reach the port: not checked, but only
+        # in a file that marks them PORT_DUAL_DECL (include/port.h; temporary, listed in docs/PORT.md); every use is reported
+        mw = re.findall(r'#ifdef\s+__MWERKS__\b.*?(?=#else|#endif)', t, flags=re.S)
+        if mw and any(PROTO.search(b_) for b_ in mw):
+            tags = re.findall(r'PORT_DUAL_DECL\("([^"]*)"\)', t)
+            if tags: found += [(d, f, '-', 'dual-decl', 'PORT_DUAL_DECL (temporary): ' + x) for x in tags]
+            else: found.append((d, f, '-', 'dual-untagged', 'a declaration only CodeWarrior compiles (#ifdef __MWERKS__) without PORT_DUAL_DECL'))
+        t = re.sub(r'#ifdef\s+__MWERKS__\b.*?(?=#else|#endif)', '', t, flags=re.S)
         own = {n for n, *_ in ds}
         for m in PROTO.finditer(t):
             c, ps = m.group(2), m.group(3).strip()
@@ -241,6 +258,12 @@ def main(argv):
             rk = 'int' if '*' in ret else rkind(ret)
             if {rk, rkind(dret)} == {'int', 'float'}: why.append('returns %s, the definition %s' % (rk, rkind(dret)))
             if why: found.append((d, f, c, 'decl-mismatch', 'declares %s: %s' % (c, '; '.join(why))))
+            elif [F.is_float(F.ptype(q)) for q in mine] != [F.is_float(F.ptype(q)) for q in dps]:
+                # same counts, so the same EE registers (byte-identical on the PS2), but another order: on the port's i686
+                # every argument is passed in order on the stack, so the callee reads them in the wrong slots
+                sig = lambda qs: ''.join('f' if F.is_float(F.ptype(q)) else 'i' for q in qs)
+                found.append((d, f, c, 'decl-order', 'declares %s with integer/float parameters in the order %s, the definition %s: '
+                              'the same EE registers, other i686 stack slots' % (c, sig(mine), sig(dps))))
     found += uninit_stack(only)
     lines = ['%s/%s\t%s\t%s\t%s' % x for x in sorted(found)]
     if '--check' not in argv:
@@ -252,6 +275,7 @@ def main(argv):
     if '--check' in argv:
         def subject(k, txt):
             if k.startswith('uninit-stack'): return txt.split()[2]
+            if k in ('dual-untagged', 'dual-decl'): return k
             return txt.split()[0] if k in ('reads', 'uninit-local') else re.search(r'(?:calls|result of|after calling|declares) (\w+)', txt).group(1)
         known = {}
         kp = os.path.join(ROOT, 'config', 'passthrough_known.tsv')
@@ -259,12 +283,17 @@ def main(argv):
             c = l.rstrip('\n').split('\t')
             if len(c) >= 5 and not l.startswith('#'): known[tuple(c[:4])] = c[4]
         keys = {('%s/%s' % (d, f), n, k, subject(k, txt)) for d, f, n, k, txt in found
-                if k not in ('decl-mismatch', 'uninit-marked', 'uninit-stack-marked') and not (k == 'uninit-stack-lib' and 'decided' in txt)}
+                if k not in ('decl-mismatch', 'uninit-marked', 'uninit-stack-marked', 'dual-decl') and not (k == 'uninit-stack-lib' and 'decided' in txt)}
         new = sorted(keys - set(known)); gone = sorted(set(known) - keys)
         for x in new: print('NEW\t' + '\t'.join(x))
         for x in gone: print('GONE\t' + '\t'.join(x) + '\t(no longer found: remove it from config/passthrough_known.tsv)')
         print('# passthrough census: %d finding%s, %d known, %d new' % (len(keys), '' if len(keys) == 1 else 's', len(keys & set(known)), len(new)))
-        return 1 if new else 0
+        # the port's verification tables against the current sources, and the attempts' global addresses against the original's
+        sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+        import portstale, addrcheck
+        pl, pbad = portstale.check(); print('\n'.join(pl))
+        al, abad = addrcheck.run(addrcheck.all_units()); print('\n'.join(l for l in al if not l.startswith('known')))
+        return 1 if (new or pbad or abad) else 0
     kinds = {}
     for d, _, _, k, _ in found: kinds[(d, k)] = kinds.get((d, k), 0) + 1
     print('# ' + ', '.join('%s %s: %d' % (d, k, v) for (d, k), v in sorted(kinds.items())) if found else '# no findings')

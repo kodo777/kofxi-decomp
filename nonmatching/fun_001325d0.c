@@ -29,6 +29,8 @@
 #undef net_recvCharaSelect
 #undef Task
 #include "../include/scene.h"
+#include "../include/settings.h"
+#include "../include/challenge.h"
 
 typedef struct { char pad[16]; void *data; } Task;
 typedef struct { int i0; unsigned short h4, h6, h8, ha; unsigned char bc, bd, be, bf, b10, b11, b12, b13; short h14, h16; float f18; } TA;
@@ -38,8 +40,7 @@ typedef struct { int count; char *ents; } EL;
 #define CID ((unsigned char *)&g_sides[0].member[0].charaId)
 #define T550 ((TEnt *)g_35c550)
 
-extern unsigned char g_9f9720, g_9f9748;
-extern unsigned int g_padBits;
+
 extern unsigned char g_415998[], g_4159a0[], g_4159b0[];
 extern unsigned short g_415980[];
 extern unsigned short g_415960;
@@ -58,8 +59,7 @@ extern int net_recvCharaSelect(void);
 extern int net_sendCharaSelect(void);
 extern unsigned char menu_colorFromButtons(unsigned short);
 extern unsigned char FUN_0013b010(unsigned char, unsigned char);
-extern void gfx_addSpriteEntry(EL *l, int a, int b, int c, float f0, float f1, float f2, int d, int e, int f, int g,
-                         int s0, int s8, int s10, int s18, int s20, int i28, int i30, int i38, int i40);
+extern void gfx_addSpriteEntry(EL *l, int a, int b, int c, float f0, int d, int e, int f, int g, int s0, int s8, int s10, float f1, float f2, int s18, int s20, int i28, int i30, int i38, int i40);
 extern void gfx_drawSpriteList(char *s, char *buf, int n, float x, float y, float z);
 
 /* scene_CharaSelectCursorTask 0x1325D0, 3792 bytes */
@@ -165,7 +165,7 @@ void scene_CharaSelectCursorTask(Task *task)
             }
         } else {
             s1 = pad_getSlotInputPracticeSwap(side, 1);
-            if (!(g_gameMode == 7 && (g_padBits & 0xB01E00)) && !(g_gameMode == 13 && net_isLobbyTypeZero()) && (s1 & 0x2000)) {
+            if (!(g_gameMode == 7 && (g_challenge.flags & 0xB01E00)) && !(g_gameMode == 13 && net_isLobbyTypeZero()) && (s1 & 0x2000)) {
                 v = pad_getSlotInputPracticeSwap(side, 2);
                 if (v & 1) {
                     if (a->bc != 0) a->bc = 0; else a->bc = 1;
@@ -177,8 +177,8 @@ void scene_CharaSelectCursorTask(Task *task)
                     if (a->bc != 0) {
                         a->bc = 0;
                     } else if (a->h6 == 0) {
-                        if (g_93f35a == 1) a->bc = 1;
-                        else if (g_93f35a == 3) a->bc = 1;
+                        if (g_settings.playStyle == 1) a->bc = 1;
+                        else if (g_settings.playStyle == 3) a->bc = 1;
                         else a->bc = 2;
                     } else {
                         a->bc = 1;
@@ -190,9 +190,9 @@ void scene_CharaSelectCursorTask(Task *task)
                 if (g_415960)
                     a2 = 0x100;
                 if (g_gameMode == 7) {
-                    if (side == g_9f9720 && (g_padBits & 0x901E00))
+                    if (side == g_9e9720 && (g_challenge.flags & 0x901E00))
                         a2 &= 0xFF00;
-                    if (side == g_9f9720 && (g_padBits & 0x200000)) {
+                    if (side == g_9e9720 && (g_challenge.flags & 0x200000)) {
                         a2 &= 0xFF00;
                         a->bc = 1;
                     }
@@ -269,7 +269,7 @@ void scene_CharaSelectCursorTask(Task *task)
                     if (g_415960)
                         b2 = 0x100;
                     b2 &= 0xDFFF;
-                    if (pad_readButtons(g_gameMode == 8 ? g_9f9748 : side, 1, 0x400))
+                    if (pad_readButtons(g_gameMode == 8 ? g_9e9748 : side, 1, 0x400))
                         b2 |= 0x2000;
                     {
                         unsigned char r = menu_colorFromButtons(b2);
@@ -298,17 +298,17 @@ void scene_CharaSelectCursorTask(Task *task)
                 switch (side) {
                 case 0:
                     if (a->b13 & 8)
-                        gfx_addSpriteEntry(&l, 3, -11, -11, 0.0f, 1.0f, 1.0f, 0, 0, 64, 64, 0, 0, 0, 64, 64, -1, -1, -1, -1);
+                        gfx_addSpriteEntry(&l, 3, -11, -11, 0.0f, 0, 0, 64, 64, 0, 0, 0, 1.0f, 1.0f, 64, 64, -1, -1, -1, -1);
                     else
-                        gfx_addSpriteEntry(&l, 4, -11, -11, 0.0f, 1.0f, 1.0f, 0, 0, 64, 64, 0, 0, 0, 64, 64, -1, -1, -1, -1);
-                    gfx_addSpriteEntry(&l, 0, -7, -7, 0.03f, 1.0f, 1.0f, (unsigned short)s2[0], (unsigned short)s2[1], 56, 56, 1, 0, 0, 1024, 1024, -1, -1, -1, -1);
+                        gfx_addSpriteEntry(&l, 4, -11, -11, 0.0f, 0, 0, 64, 64, 0, 0, 0, 1.0f, 1.0f, 64, 64, -1, -1, -1, -1);
+                    gfx_addSpriteEntry(&l, 0, -7, -7, 0.03f, (unsigned short)s2[0], (unsigned short)s2[1], 56, 56, 1, 0, 0, 1.0f, 1.0f, 1024, 1024, -1, -1, -1, -1);
                     break;
                 case 1:
                     if (a->b13 & 8)
-                        gfx_addSpriteEntry(&l, 5, -11, -11, 0.0f, 1.0f, 1.0f, 0, 0, 64, 64, 0, 0, 0, 64, 64, -1, -1, -1, -1);
+                        gfx_addSpriteEntry(&l, 5, -11, -11, 0.0f, 0, 0, 64, 64, 0, 0, 0, 1.0f, 1.0f, 64, 64, -1, -1, -1, -1);
                     else
-                        gfx_addSpriteEntry(&l, 6, -11, -11, 0.0f, 1.0f, 1.0f, 0, 0, 64, 64, 0, 0, 0, 64, 64, -1, -1, -1, -1);
-                    gfx_addSpriteEntry(&l, 0, -7, -7, 0.03f, 1.0f, 1.0f, (unsigned short)s2[0], (unsigned short)s2[1], 56, 56, 0, 0, 0, 1024, 1024, -1, -1, -1, -1);
+                        gfx_addSpriteEntry(&l, 6, -11, -11, 0.0f, 0, 0, 64, 64, 0, 0, 0, 1.0f, 1.0f, 64, 64, -1, -1, -1, -1);
+                    gfx_addSpriteEntry(&l, 0, -7, -7, 0.03f, (unsigned short)s2[0], (unsigned short)s2[1], 56, 56, 0, 0, 0, 1.0f, 1.0f, 1024, 1024, -1, -1, -1, -1);
                     break;
                 }
                 gfx_drawSpriteList(s_35d840, buf, l.count, (float)a->h14, (float)a->h16, a->f18);

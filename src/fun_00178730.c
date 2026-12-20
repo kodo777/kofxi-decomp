@@ -6,7 +6,7 @@ void gfx_queueScaledSprite(unsigned int a, unsigned int b, int c, int d, int e, 
 
 /* gfx_queueStringQuad 0x178730, 400 bytes */
 /* desc: Queues one textured or scaled sprite quad for gfx_drawString using the quad parameter block. */
-void gfx_queueStringQuad(short *a0, int **a1, int a2, int a3, int a4, int a5, V10 *p, float f0, float f1, float f2, float f3, float f4)
+void gfx_queueStringQuad(short *a0, int **a1, float f0, int a2, float f1, int a3, float f2, int a4, int a5, V10 *p, float f3, float f4)
 {
     V10 v;
     v = *p;

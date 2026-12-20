@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern void FUN_003046e0(float a, int col, int z, float *v, int n, float b);
+extern void FUN_003046e0(int col, int z, float *v, int n, float a, float b);
 extern int *side_getOpponentPointTask(int);
 
 /* FUN_00143c60 0x143c60, 384 bytes */
@@ -29,7 +29,7 @@ int FUN_00143c60(unsigned short *p, char *obj)
         v[5] = g_stage.outBottom;
         v[7] = g_stage.outTop;
         v[9] = g_stage.outTop;
-        FUN_003046e0(1.0f, 0xffff00, 0, v, 5, *(float *)(obj + 4));
+        FUN_003046e0(0xffff00, 0, v, 5, 1.0f, *(float *)(obj + 4));
     }
     return 2;
 }

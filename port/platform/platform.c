@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <time.h>
 #include "ps2rt.h"
+#include "../gs/gs.h"
 
 static FILE *iso;
 static struct timespec t0;
@@ -101,7 +102,7 @@ void port_gs_crt(int inter, int omode, int ffmode)
 
 /* GIF transfers: M0 counts them (M1's GS interpreter reads the packets) */
 unsigned int port_gif_transfers, port_gif_qwords;
-void port_gif_send(unsigned int addr, unsigned int qwc) { (void)addr; port_gif_transfers++; port_gif_qwords += qwc; }
+void port_gif_send(unsigned int addr, unsigned int qwc) { port_gif_transfers++; port_gif_qwords += qwc; gs_gif(addr, qwc); }
 
 /* one vsync (sceGsSyncV): M0 runs as fast as it can; M1 paces to 59.94 Hz here */
 void port_vsync_callback(void);
@@ -122,6 +123,7 @@ void port_frame(void)
 {
     if (port_dump_out && port_frames + 1 == port_dump_at) { dump_arena(); port_report(); exit(0); }
     port_frames++;
+    gs_vsync();
     port_vsync_callback();
     if (port_max_frames && port_frames >= port_max_frames) { port_report(); exit(0); }
 }

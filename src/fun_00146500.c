@@ -2,7 +2,7 @@
 
 extern int actor_getOwnerActor(int);
 extern void actor_requestScriptJump(char *obj, unsigned short a);
-extern void FUN_003046e0(float a, int col, int z, float *v, int n, float b);
+extern void FUN_003046e0(int col, int z, float *v, int n, float a, float b);
 extern float math_fabsf(float x);
 
 /* FUN_00146500 0x146500, 1616 bytes */
@@ -74,7 +74,7 @@ int FUN_00146500(unsigned short *p, char *obj)
         v[9] = y - h2;
         v[3] = y + h2;
         v[5] = y + h2;
-        FUN_003046e0(1.0f, 0xffff00, 0, v, 5, *(float *)(obj + 4));
+        FUN_003046e0(0xffff00, 0, v, 5, 1.0f, *(float *)(obj + 4));
     }
     return 6;
 }

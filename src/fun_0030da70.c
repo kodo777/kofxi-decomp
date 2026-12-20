@@ -122,8 +122,8 @@ extern void actor_clearLinkedPairs(void);
 extern void FUN_0017dba0(void);
 extern void FUN_0012e930(void);
 extern void director_resetSlots(void);
-extern void fillFloatRamp(float a, float b, int c, int d);
-extern void director_setBattleDepthRamp(float a, float b, int c, int d);
+extern void fillFloatRamp(int c, int d, float a, float b);
+extern void director_setBattleDepthRamp(int c, int d, float a, float b);
 extern TaskRec *task_create(void *fn, char *name, int a, int b, int c);
 extern void actor_updateLinkedPairs(void), actor_applyMirrorOffsets(void), obj_applyWorldShiftWithCam(void), FUN_0031ff90(void);
 extern void FUN_00161680(void), actor_updateStageHalfFlags(void), FUN_0017f2d0(void), actor_updateListedFacing(void);
@@ -279,9 +279,9 @@ void FUN_0030da70(int arg)
     g_9bb830[0] = 0;
     g_9bb831 = 0;
     director_resetSlots();
-    fillFloatRamp(3.0f, 0.01f, 1, 5);
-    director_setBattleDepthRamp(15.0f, 0.01f, 6, 100);
-    fillFloatRamp(2.6f, 0.0001f, 256, 300);
+    fillFloatRamp(1, 5, 3.0f, 0.01f);
+    director_setBattleDepthRamp(6, 100, 15.0f, 0.01f);
+    fillFloatRamp(256, 300, 2.6f, 0.0001f);
 
     if (g_gameMode == 6 || g_gameMode == 14) {
         g_415c60 = 0;

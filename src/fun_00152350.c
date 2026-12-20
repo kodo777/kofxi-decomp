@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00304290(float a, float b, int color, int c, float *pts, int n);
+extern void FUN_00304290(int color, int c, float *pts, int n, float a, float b);
 
 extern void stage_getPartRecord(void *out, unsigned short a);
 extern void stage_getTextureSize(void *out, short a);
@@ -31,7 +31,7 @@ void stage_drawObjectParts(int arg)
         quad[5] = y - 8;
         quad[6] = x;
         quad[7] = y + 8;
-        FUN_00304290(1.0f, 0.001f + *(float *)(obj + 4), 0xff00ff, 0, quad, 4);
+        FUN_00304290(0xff00ff, 0, quad, 4, 1.0f, 0.001f + *(float *)(obj + 4));
     }
     for (i = 0, s2 = obj; i < 6; i++, s2 += 0x28) {
         *(char **)(s1 + 4) = s_35e7b8;

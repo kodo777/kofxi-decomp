@@ -37,6 +37,14 @@ docs/PORT-STATCHECK.md. This file is the working guide: how to build and run, an
     (0x1A49D0, 0x1A54F0, 0x312C20). The port build now fails on -Wreturn-type (other warnings: build/port/gobj/**.warn). A result that depends on an unmarked case is not trusted.
 
 ## Verifying attempts (scripts/mipsdiff, decision B of 2026-12-19)
+Source hashes (user rule, 2026-12-20): every config/port_verified.tsv row carries the source it was verified on (path@sha1-12:
+the whole attempt file for a unit, the function's own text for host:/recomp: rows), as do config/port_uninit.tsv rows on the
+attempt side; config/port_pending.tsv lists attempts checked but not verified (what is left, same hash). `scripts/portstale.py
+--check` (run by `passthrough_census.py --check`, so by every test-batch run) fails when a verified attempt changed since its
+check: re-run `mipsdiff.py check ... --record`. A pending row whose source changed shows `re-check`.
+Static address check (user rule, 2026-12-20): `scripts/addrcheck.py --check` (also in the census): the global addresses an
+attempt's object refers to (HI16/LO16 pairs, R_MIPS_26) must be among those the original code of the same functions forms
+(lui pairs, jal/j targets); exceptions with their reason in config/addrcheck_known.tsv.
 An unmatched attempt runs in the port only once it is verified (config/port_verified.tsv; portgen links the rest as traps,
 PORT_ATTEMPTS=explore runs them anyway for exploration only). Verification compares the original MIPS with the attempt compiled
 by CodeWarrior, both run in one R5900 interpreter (scripts/mipsdiff/ee.py), so FPU modelling cannot create or hide a difference.
@@ -182,3 +190,91 @@ Gates on every step:
 
 Needed from the user: one PCSX2 capture at the first vsync after boot (the exact steps are given when the port reaches the
 frame loop). Not needed for M0: GS dumps (M1), fight recordings (M3), the real PS2 (FLOAT-AUDIT edge cases, later).
+
+## M1: first boot to the title screen (CPU software renderer; plan approved 2026-12-20)
+Rules agreed with the plan:
+- **Licence**: PCSX2 is GPL-3. Its software renderer is a behaviour reference only, like the AGPL prior art: no code, tables or
+  swizzle code are copied or ported from it. Matching its output is fine. The renderer is written from the GS manual's
+  rules (formats, swizzles, rasterization, blending).
+- **Reference**: PCSX2's software renderer stands in for the real PS2 during M1. A pixel difference that only PCSX2 decides
+  (behaviour the manual leaves open, or where PCSX2 may itself differ from the hardware) is tagged `PCSX2-reference` in the
+  difference lists, so it can be rechecked on a real PS2 later.
+- **Packet comparisons** (check 2) are anchored to a scene and game state (the title screen idle, an attract scene's first
+  frame by g_sceneId), never to a frame index from boot.
+
+Step 0, PATH1/VU1 census (`python3 -I scripts/pathcensus.py`, 2026-12-20): no VU1 interpreter is needed.
+- VIF1 and its DMA channel (D1) are touched only by libgraph's sceGsSyncPath (0x101150, waits for idle) and the reset
+  functions (0x1003D0, 0x101970). The game never sends on channel 1: all 51 sceDmaSend calls pass the handle g_9be688,
+  which sys_main gets from sceDmaGetChan(2). The only other sceDmaGetChan calls are channels 8/9 (scratchpad DMA) in
+  library code at 0x1E20D8-0x1E2280. Nothing writes VU1 micro or data memory, and with no VIF1 transfer there is no MPG
+  upload, no XGKICK (PATH1) and no DIRECT (PATH2). Everything reaches the GS through PATH3 (GIF DMA channel 2), plus the
+  privileged registers written by libgraph (0x100230, 0x100860 sceGsPutDispEnv, 0x1010B8 sceGsSyncV, 0x101970; 0x1B2CD8 in CRI).
+- Game code only polls D2_CHCR (35 functions); all transfers go through sceDmaSend.
+- The 3D stage backgrounds use VU0 in macro mode on the CPU: libvu0's sceVu0 matrix/vector functions (0x103398-0x104320,
+  12 called from game code by the stage_* functions) and three game functions with inline COP2 (stage_scaleMatrixAxes,
+  0x309CA0, 0x309D70). The only VU0 micro-mode call (VCALLMSR at 0x102D70) is reached from library code only. The results
+  go out as ordinary GIF packets (stage_drawMesh*).
+- Scope change: the attract loop's demo fight (scene 0x102) draws a stage, so the 10-minute attract run of M1 needs libvu0's
+  macro-mode functions and those three game functions in portable C (PORT-DESIGN placed them in M3). They are pure
+  computations, so they are checked by mipsdiff once ee.py runs VU0 macro instructions. This is not a VU1 interpreter;
+  it is listed as a separate M1 item after the title screen.
+
+M1 status (2026-12-20):
+- GS renderer (port/gs/gs.c, written from the GS manual): GIF unpacker (PACKED, REGLIST, IMAGE; A+D), the two contexts'
+  register state, local memory with every PSM's block/column layout, host-to-local and local-to-local transfers, CLUT loads
+  (CSM1/CSM2), sprites, triangles, strips, fans and lines, texture function, fog, alpha/destination-alpha/Z tests, blending,
+  bilinear magnification, and the display merge (PMODE, DISPFB/DISPLAY 1/2). sceGsPutDispEnv (port/sdk/graph.c) now writes
+  the privileged registers. `--png N OUT.png` (repeatable) writes the displayed image at sceGsSyncV call N; `--pad
+  FRAME[+N]:BUTTONS` holds port-0 buttons for scripted runs. Not yet compared with PCSX2 pixel by pixel (that is check 1).
+- First frames: the memory-card warning (frame 160 on) renders in verified mode. With `--pad 180:LEFT --pad 200:CIRCLE`
+  ("Yes") and PORT_ATTEMPTS=explore, the logo sequence (LOGO01-04.DAT, frames 396-1176) renders: GameSync SDK, ACCESS
+  NetFront, SNK Playmore. Exploration then stops at frame 1182 on a code pointer from result_runScript into 0x17AEC0.
+- Frame-1182 stop fixed (2026-12-20) as a class: the C units define 120 functions at addresses build/labels.json does not list
+  as starts (second entry points: script command handlers, op-table entries, the `return 0` default handler 0x157970 that fills
+  2035 table words). scripts/cstarts.py lists them; portcensus.py counts them as function starts and portgen.py names them, so
+  every data word pointing at one is relocated (2854 relocations, was 1161). Then the census's new `decl-order` kind (gated)
+  found 23 declarations with the definition's int/float counts in another order (same EE registers, wrong i686 stack slots; the
+  first one, gfx_drawString's gfx_queueStringQuad, read 17.0f as a pointer at frame 1186): fixed at the caller where that stays
+  byte-identical, at the definition for gfx_addSpriteEntry and gfx_queueStringQuad, and per compiler (#ifdef __MWERKS__,
+  which the census skips) in the fun_00173c20 attempt to keep its 93.3%. CRI additions: ADXT_GetStat, ADXT_GetOutVol,
+  ADXT_StartAfs, ADXT_SetLpFlg, ADXT_Finish; libdma sceDmaSync.
+- Now (explore mode, PORT_STUBS=log, `--pad 180:LEFT --pad 200:CIRCLE`): 3000 frames without a trap; the title screen's
+  PRESS START BUTTON renders at frame 2000, without the title artwork: result_objTask's callees 0x1789E0, 0x178CF0, 0x17A260
+  have no C yet (stubs returning 0). They were labelled library (a borderline classifier call, pinned) but are game code: their
+  only caller is result_objTask, they call only game functions (result_getResData, gfx_queueSprite, gfx_queuePolygon,
+  math_rotatePointAroundPivot, gfx_queueCircle) and the soft-double helpers, and use no strings. Relabelled game in
+  config/label_overrides.tsv (2026-12-20); they enter the matching queue when QUEUE.md is regenerated on master. No host
+  versions until that is decided.
+
+### Temporary port arrangements
+Each goes when its function matches (or its definition is settled); `scripts/passthrough_census.py` lists them (kind dual-decl).
+| where | what | why |
+|---|---|---|
+| nonmatching/fun_00173c20.c | PORT_DUAL_DECL: gfx_nextLayerDepth declared (int, float, int) for CodeWarrior, (float, int, int) for the port, through a LAYER() call macro | the attempt scores 93.3% with its own order, 93.0% with the definition's; the same EE registers, but the port's i686 stack needs the definition's order (census decl-order) |
+
+### Check 1 PCSX2 session: captures to take
+Check 1 compares the port's GS with PCSX2's software renderer on the same GS input, from PCSX2 GS dumps:
+`make -C port gsreplay`, then `python3 -I scripts/check1.py run DUMP build/check1/NAME [--ref SHOT.png] [--frame N]`
+(info/compare subcommands too; .gs, .gs.xz and .gs.zst). It loads the dump's starting state (4 MB local memory, general and
+privileged registers) into port/gs, writes frame000.png and compares it with the screenshot PCSX2 embeds in the dump (the
+display circuits), then replays the dump's transfers and vsyncs and compares frame N (default: the last) with a PCSX2
+screenshot of the same frame (the rasterizer). Differences are counted with their box and marked in diffNNN.png. Dumps and
+screenshots hold game art: keep them under build/ (gitignored), never commit them. Tested on a synthetic dump only (2026-12-20).
+PCSX2 settings for the whole session (v2.8): Graphics -> Renderer: Software; Deinterlacing: Off; Media Capture -> Screenshot
+size: Internal Resolution (Uncorrected), PNG; any GS dump compression. Hotkeys -> Graphics: "Save Single Frame GS Dump" bound.
+- Dumps (one single-frame dump each; they land in PCSX2's snaps folder): (1) the memory-card warning screen, (2) a logo with
+  the image fully faded in (e.g. SNK Playmore), (3) the title screen with its artwork and PRESS START BUTTON, (4) a fight
+  frame in Practice.
+- Reference screenshot for each: open the dump in PCSX2 (File -> Start File, the .gs file: PCSX2 plays it back with the
+  software renderer), pause, take a screenshot. Give me the dump and its screenshot paths.
+The GS dumps of check 1 (software renderer, plan M1) and, in the same session, these RAM snapshots for mipsdiff (`mipsdiff.py
+snapshot OUT` with PCSX2 paused from its own menu, not the game's pause menu; PINE on). Real play only: no edits to the team
+list or other game memory.
+- build/mipsdiff/base-proj.bin, for FUN_0014e3f0 (snd_ sound-code resolver): Practice, player 1 team Athena (id 0x12 = 18),
+  Ramon (0x17 = 23), Malin (0x18 = 24); player 2 team with Kula (0x1C = 28: branch 0x14FC08, sound idx 1). In the fight, with Athena on point, throw a Psycho Ball (down,
+  down-forward, forward + punch) and pause while the ball is on screen. Covers the projectile directions 0x14E9B8/0x14EA38
+  (obj->bulletTask +0x5DC set) and the character branches 0x14FC88-0x14FDCC (ids 23, 18, 24 must be in the team list
+  g_415d80; the main-menu and fight snapshots have 7, 2, 9, 3, 4, 5).
+- Check after taking it: `python3 -I -c "d=open('build/mipsdiff/base-proj.bin','rb').read(); print(list(d[0x315d80:0x315d86]))"`
+  (file offset = address - 0x100000) lists 18, 23, 24 among the ids. Then `mipsdiff.py check fun_0014e3f0 --base
+  build/mipsdiff/base.bin --base build/mipsdiff/base-fight.bin --base build/mipsdiff/base-proj.bin --record`.

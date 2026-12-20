@@ -11,7 +11,7 @@ extern int FUN_001b9370(int);
 extern void FUN_001284a8(char *, ...);
 extern void slots_clearEntry(int);
 extern float snd_calcStagePan(int);
-extern void FUN_0014d700(float, int);
+extern void FUN_0014d700(int, float);
 extern float snd_calcPanGain(float);
 extern void FUN_001b9280(int);
 extern void FUN_001ba088(int, int);
@@ -60,7 +60,7 @@ int FUN_0014c760(void)
                             f = snd_calcStagePan(s->f415c);
                             fl = &s->f4158;
                             if (*fl & 0x40000000) {
-                                FUN_0014d700(f, i);
+                                FUN_0014d700(i, f);
                             }
                             if (*fl & 0x20000000) {
                                 g = snd_calcPanGain(f);

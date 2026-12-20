@@ -5,6 +5,7 @@
 #define actor_getCharSpriteTable FUN_0018d780_shared_h
 #define FUN_0019f2c0 FUN_0019f2c0_shared_h
 #include "symbols.h"
+#include "port.h"
 #undef actor_selectColorEffect
 #undef gfx_nextLayerDepth
 #undef actor_getCharSpriteTable
@@ -32,7 +33,17 @@ typedef struct Out {
 
 extern int *actor_getCharSpriteTable(unsigned short a);
 extern int *charRes_get(unsigned short a);
+/* CodeWarrior keeps the attempt's argument order (93.3%; the definition's order gives 93.0%): the same EE registers, but the
+   port passes arguments on the i686 stack in order, so it calls in the definition's order (census decl-order). Temporary:
+   docs/PORT.md 'Temporary port arrangements' */
+PORT_DUAL_DECL("gfx_nextLayerDepth: attempt order (int, float, int) for CodeWarrior, the definition's (float, int, int) for the port")
+#ifdef __MWERKS__
 extern float gfx_nextLayerDepth(int fl, float f, int sel);
+#define LAYER(fl, f, sel) gfx_nextLayerDepth(fl, f, sel)
+#else
+extern float gfx_nextLayerDepth(float f, int fl, int sel);
+#define LAYER(fl, f, sel) gfx_nextLayerDepth(f, fl, sel)
+#endif
 extern int FUN_0012efd0(unsigned char *o, unsigned char *e, int a, int b);
 extern void actor_selectColorEffect(unsigned char *o);
 extern void FUN_0019f2c0(int a);
@@ -105,13 +116,13 @@ void FUN_00173c20(unsigned char *o)
             if (e[0x11] && e[0x10]) {
                 mode = e[0x12] & 3;
                 switch ((e[0x12] >> 4) & 0xf) {
-                case 0: fsel = *(float *)(o + 4) = gfx_nextLayerDepth(*(int *)(o + 0xdc), *(float *)(o + 4), o[8]); break;
-                case 1: fsel = gfx_nextLayerDepth(*(int *)(o + 0xdc), *(float *)(o + 4), 1); break;
-                case 2: fsel = gfx_nextLayerDepth(*(int *)(o + 0xdc), *(float *)(o + 4), 2); break;
-                case 3: fsel = gfx_nextLayerDepth(*(int *)(o + 0xdc), *(float *)(o + 4), 3); break;
-                case 4: fsel = gfx_nextLayerDepth(*(int *)(o + 0xdc), *(float *)(o + 4), 4); break;
-                case 5: fsel = gfx_nextLayerDepth(*(int *)(o + 0xdc), *(float *)(o + 4), 5); break;
-                case 6: fsel = gfx_nextLayerDepth(*(int *)(o + 0xdc), *(float *)(o + 4), 6); break;
+                case 0: fsel = *(float *)(o + 4) = LAYER(*(int *)(o + 0xdc), *(float *)(o + 4), o[8]); break;
+                case 1: fsel = LAYER(*(int *)(o + 0xdc), *(float *)(o + 4), 1); break;
+                case 2: fsel = LAYER(*(int *)(o + 0xdc), *(float *)(o + 4), 2); break;
+                case 3: fsel = LAYER(*(int *)(o + 0xdc), *(float *)(o + 4), 3); break;
+                case 4: fsel = LAYER(*(int *)(o + 0xdc), *(float *)(o + 4), 4); break;
+                case 5: fsel = LAYER(*(int *)(o + 0xdc), *(float *)(o + 4), 5); break;
+                case 6: fsel = LAYER(*(int *)(o + 0xdc), *(float *)(o + 4), 6); break;
                 }
                 switch (mode) {
                 case 3:
@@ -181,7 +192,7 @@ void FUN_00173c20(unsigned char *o)
                 out.b36 = 1;
                 out.x = *(short *)o;
                 out.y = *(short *)(o + 2);
-                out.f38 = gfx_nextLayerDepth(*(int *)(o + 0xdc), *(float *)(o + 4), 8);
+                out.f38 = LAYER(*(int *)(o + 0xdc), *(float *)(o + 4), 8);
                 if (!(*(int *)(o + 0xdc) & 0x300))
                     out.b36 = 0;
                 else if (*(int *)(o + 0x48c) & 0x8000)
