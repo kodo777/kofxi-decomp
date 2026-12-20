@@ -2780,7 +2780,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2768 | 0x34ecb0 | net_roomListReply | 592 | rest | calls7 | 00129f70 002099d0 task_setOrCreate 0020d6c0 clearBuf_1de4380 | matched | src/fun_0034ecb0.c |
 | 2769 | 0x351c90 | net_resultPrepare | 592 | rest | calls5,rodata3 | 0010f948 pad_getSlotInput sides_getB06Mask 002099d0 002eccb0 | matched | src/fun_00351c90.c |
 | 2770 | 0x1422c0 | fx_createActorEffectTask | 608 | rest | calls5,rodata1 | gfx_nextObjDepth side_getExtraTaskByIndex fx_createEffectTas | matched | src/fun_001422c0.c |
-| 2771 | 0x147c80 | FUN_00147c80 | 608 | rest | calls3 | actor_getOwnerActor actor_requestScriptJump actor_getAnimAtt | failed | no new gain: opt_dead_assignments/propagation/common_subs/fold/strength/no_branch/reposition/optimization4 alone and dead+prop all stay 99.1%. |
+| 2771 | 0x147c80 | FUN_00147c80 | 608 | rest | calls3 | actor_getOwnerActor actor_requestScriptJump actor_getAnimAtt | failed | no gain: opt_dead_assignments off, v0/v1/v2 type changes, struct-copy probe and moving v2 load all keep 99.1% or worse; 3-cycle v0/v2/o (s7/s0/s4) unchanged. |
 | 2772 | 0x150940 | stage_selectForFight | 608 | rest | calls6 | dpmul dpdiv litodp dptoul 00128ef8 net_selectStage | matched | src/fun_00150940.c |
 | 2773 | 0x158220 | fx_cmdSpawnSideSlotScript | 608 | rest | calls2,fpu | fx_createEffectTask rand_unitFloat | matched | src/fun_00158220.c |
 | 2774 | 0x15eaa0 | result_pickWinQuoteId | 608 | rest | calls3,fpu | pad_getSlotInput rand_unitFloat net_getResultButtons | matched | src/fun_0015eaa0.c |
