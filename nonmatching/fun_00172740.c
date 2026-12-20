@@ -1,4 +1,5 @@
-/* NON-MATCHING best attempt: best 96.6%: the D delay-slot rule is fully met (every branch, beqzl copy and delay slot matches; no part of the rule is broken). What's left is list scheduling inside the first block after jal pad_readButtons: the target puts andi v1,v0,0xffff right after the jal and lui/lhu g_sceneId before sll a0,a3,3; ours puts lui g_sceneId, andi, lhu after addu a3. No change (96.6) from: pad=call()&0xFFFF in one statement, int pad without a mask, p via a char* offset (a*558), g_sceneId read into an int local before p. Worse: unsigned short pad (an extra andi, reg shift), p computed before the call (91.4). Earlier: no_branch_likely on, opt_repositioncode on (40%). Next: permuter (register/schedule only), or p as a 558-byte struct pointer */
+/* NON-MATCHING best attempt: no new gain: unsigned short/unsigned int pad types and dead_assignments off keep 95.7-97.5% (int pad base still 97.5). */
+/* NON-MATCHING best attempt: best 97.5% (was 96.6%): splitting pointer p = g_charTbl; p += a * 279; changed address/register scheduling; target-first block closer (11 diffs, remaining andi after call + a0/a2 g_charTbl scheduling). 2026-12-19 tried p split, scene after p, char* offset, index form all else 96.57. */
 #include "symbols.h"
 
 extern unsigned short g_charTbl[];
@@ -24,7 +25,8 @@ void FUN_00172740(int a)
         return;
     pad = pad_readButtons(a, 1, 0);
     scene = g_sceneId;
-    p = g_charTbl + a * 279;
+    p = g_charTbl;
+    p += a * 279;
     if (scene == 0x303) {
         if (g_gameMode == 14) {
             out = pad_mapKeyConfigButtons(g_9e9480, (unsigned short)pad);
