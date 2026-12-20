@@ -1,0 +1,5 @@
+# Memory presets for scripts/mipsdiff (argseed.py): states that random byte mutation does not reach (several fields at once),
+# combined with the function's argument seeds before mutation starts. function, name, spec, reason.
+# spec: ADDR[+STRIDE*N]:WIDTH=VALUE joined by ';' (ADDR hex or SYMBOL[+0xOFF]); writes VALUE (little endian) at ADDR + k*STRIDE, k < N.
+FUN_0014e3f0	slots-busy	g_slots+0x4180*13:1=0xAB;g_slots+0x414A+0x4180*13:2=0xFFFF	every sound slot in use (f0 != 0) at the top priority (f414a 0xFFFF): the slot searches snd_findSeSlot 0x14CE20 and 0x14CF30 return 0xFF (no free slot)
+FUN_0014e3f0	slots-ab7	g_slots+0x4180*7:1=0xAB	seven slots marked 0xAB: the group-2 0xFF path counts >= 7 and stops slots 8-12 (0x14E7C8)

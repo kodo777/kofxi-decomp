@@ -617,6 +617,10 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         cand = [sorted(set(cand[i] if i < len(cand) else ()) | set(sbases[i])) for i in range(len(params))]
         fcases = {i: sorted(c, key=lambda c: (c[0], c[1] or 0, c[2])) for i, c in fcases.items() if c}
         seedq = collections.deque({'args': list(t), 'mem': {}, 'b': b_} for t in seedl for b_ in range(len(machs)))   # run first
+        pre = argseed.presets(fname, R)                  # memory presets (config/mipsdiff_presets.tsv): each with the first seeds
+        for pn, pm in pre:
+            seedq.extend({'args': list(t), 'mem': dict(pm), 'b': b_} for t in seedl[:2000] for b_ in range(len(machs)))
+        if pre: print('  memory presets: %s (each with %d argument seeds)' % (', '.join(pn for pn, _ in pre), min(2000, len(seedl))))
         lm_ = library_map(tree); op_, oh_, ol_ = {}, {}, {}
         for m_ in machs: m_.libmap = lm_; m_.opaque = op_; m_.opaque_hw = oh_; m_.opaque_listed = ol_
         mach = machs[0]

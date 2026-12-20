@@ -229,3 +229,16 @@ M1 status (2026-12-20):
 - First frames: the memory-card warning (frame 160 on) renders in verified mode. With `--pad 180:LEFT --pad 200:CIRCLE`
   ("Yes") and PORT_ATTEMPTS=explore, the logo sequence (LOGO01-04.DAT, frames 396-1176) renders: GameSync SDK, ACCESS
   NetFront, SNK Playmore. Exploration then stops at frame 1182 on a code pointer from result_runScript into 0x17AEC0.
+
+### Check 1 PCSX2 session: captures to take
+The GS dumps of check 1 (software renderer, plan M1) and, in the same session, these RAM snapshots for mipsdiff (`mipsdiff.py
+snapshot OUT` with PCSX2 paused from its own menu, not the game's pause menu; PINE on). Real play only: no edits to the team
+list or other game memory.
+- build/mipsdiff/base-proj.bin, for FUN_0014e3f0 (snd_ sound-code resolver): Practice, player 1 team Athena (id 0x12 = 18),
+  Ramon (0x17 = 23), Malin (0x18 = 24), any opponents. In the fight, with Athena on point, throw a Psycho Ball (down,
+  down-forward, forward + punch) and pause while the ball is on screen. Covers the projectile directions 0x14E9B8/0x14EA38
+  (obj->bulletTask +0x5DC set) and the character branches 0x14FC88-0x14FDCC (ids 23, 18, 24 must be in the team list
+  g_415d80; the main-menu and fight snapshots have 7, 2, 9, 3, 4, 5).
+- Check after taking it: `python3 -I -c "d=open('build/mipsdiff/base-proj.bin','rb').read(); print(list(d[0x315d80:0x315d86]))"`
+  (file offset = address - 0x100000) lists 18, 23, 24 among the ids. Then `mipsdiff.py check fun_0014e3f0 --base
+  build/mipsdiff/base.bin --base build/mipsdiff/base-fight.bin --base build/mipsdiff/base-proj.bin --record`.

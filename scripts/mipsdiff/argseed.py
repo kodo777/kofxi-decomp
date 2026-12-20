@@ -40,7 +40,7 @@ def _flow(ram, pc):
 
 def track(ram, lo, hi, init, on_cmp=None, stop=None):
     """dataflow over [lo, hi) along branches (delay slots included, likely branches' slots only when taken; a call's caller-saved
-    registers are lost after it): regs[r] = (param, shift, mask) for registers holding (param >> shift) & mask (mask None: all
+    registers are lost after it): regs[r] = (param, shift, mask, add) for registers holding ((param >> shift) & mask) + add (mask None: all
     bits), consts[r] = known constants; at a join a register keeps the first value that reached it (a may-analysis: these are
     input seeds, not facts). on_cmp(param, shift, mask, kind, value) for comparisons; stop: return the state on entry to that pc"""
     ins = {lo: (dict(init), {0: 0})}; work = [lo]; seen_cmp = set(); visits = {}
@@ -110,18 +110,18 @@ def _step(ram, pc, regs, consts, on_cmp=None):
                 if rd and v: regs[rd] = v
                 if rd and c is not None: consts[rd] = c
             elif fn in (2, 0x3A) and rt in regs:                           # srl / dsrl
-                p, s, m = regs[rt]; kill(rd)
-                if rd: regs[rd] = (p, s + sa, (m >> sa) if m is not None else (M32 >> (s + sa)))
+                p, s, m, d = regs[rt]; kill(rd)
+                if rd and d == 0: regs[rd] = (p, s + sa, (m >> sa) if m is not None else (M32 >> (s + sa)), 0)
             elif fn == 0x24 and (rs in regs and rt in consts or rt in regs and rs in consts):   # and with a constant mask
-                v, c = (regs[rs], consts[rt]) if rs in regs else (regs[rt], consts[rs]); p, s, m = v; kill(rd)
-                if rd: regs[rd] = (p, s, c & (m if m is not None else M32 >> s))
+                v, c = (regs[rs], consts[rt]) if rs in regs else (regs[rt], consts[rs]); p, s, m, d = v; kill(rd)
+                if rd and d == 0: regs[rd] = (p, s, c & (m if m is not None else M32 >> s), 0)
             elif fn in (0x25, 0x26, 0x21, 0x2D) and (rs in regs) != (rt in regs):        # or/xor/addu with an untracked value:
                 v = regs[rs] if rs in regs else regs[rt]; kill(rd)                     # the parameter's other fields are kept
                 if rd: regs[rd] = v                                                    # (code = (code & 0xFF) | 0x30000100)
             elif fn in (0x2A, 0x2B) and on_cmp and (rs in regs and rt in consts):            # slt/sltu field, const
-                p, s, m = regs[rs]; on_cmp(p, s, m, 'lt', consts[rt]); kill(rd)
+                p, s, m, d = regs[rs]; on_cmp(p, s, m, 'lt', (consts[rt] - d) & M32); kill(rd)
             elif fn in (0x2A, 0x2B) and on_cmp and (rt in regs and rs in consts):
-                p, s, m = regs[rt]; on_cmp(p, s, m, 'lt', consts[rs] + 1); kill(rd)
+                p, s, m, d = regs[rt]; on_cmp(p, s, m, 'lt', (consts[rs] + 1 - d) & M32); kill(rd)
             elif fn in (8, 9, 0x0C, 0x0D, 0x0F) or fn in (0x18, 0x19, 0x1A, 0x1B): pass    # jr/jalr/syscall/break/sync, mult/div
             elif rd: kill(rd)
         elif op == 15: kill(rt); consts[rt] = imm << 16
@@ -130,21 +130,25 @@ def _step(ram, pc, regs, consts, on_cmp=None):
             if c is not None: consts[rt] = c | imm if op == 13 else c ^ imm
             elif v: regs[rt] = v
         elif op in (9, 25):                                                # addiu / daddiu
-            c = consts.get(rs); kill(rt)
+            c = consts.get(rs); v = regs.get(rs); kill(rt)
             if c is not None: consts[rt] = (c + _sx(imm)) & M32
+            elif v: regs[rt] = v[:3] + (v[3] + _sx(imm),)                  # a field plus a constant (idx - 110 < 2: cases 110, 111)
         elif op == 12:                                                     # andi
             v = regs.get(rs); kill(rt)
-            if v: p, s, m = v; regs[rt] = (p, s, imm & (m if m is not None else M32 >> s))
+            if v and v[3] == 0: p, s, m, d = v; regs[rt] = (p, s, imm & (m if m is not None else M32 >> s), 0)
         elif op in (10, 11):                                               # slti / sltiu
             v = regs.get(rs); kill(rt)
-            if v and on_cmp: on_cmp(*v, 'lt', _sx(imm) & M32 if op == 10 else _sx(imm) & M32)
+            if v and on_cmp:
+                on_cmp(*v[:3], 'lt', (_sx(imm) - v[3]) & M32)
+                if v[3] and 0 < _sx(imm) <= 64:                            # field + d < n with d != 0: the window -d .. n-1-d
+                    for x in range(_sx(imm)): on_cmp(*v[:3], 'eq', (x - v[3]) & M32)
         elif op in (4, 5, 20, 21):                                         # beq/bne(l)
             if on_cmp and not (rs == 0 and rt == 0):
                 for a, b in ((rs, rt), (rt, rs)):
                     if a in regs and b in consts:
-                        p, s, m = regs[a]; on_cmp(p, s, m, 'eq', consts[b])
+                        p, s, m, d = regs[a]; on_cmp(p, s, m, 'eq', (consts[b] - d) & M32)
         elif op in (6, 7, 22, 23, 1):                                      # blez/bgtz/bltz/bgez on a field: sign/zero cases
-            if on_cmp and rs in regs: p, s, m = regs[rs]; on_cmp(p, s, m, 'eq', 0)
+            if on_cmp and rs in regs: p, s, m, d = regs[rs]; on_cmp(p, s, m, 'eq', (-d) & M32)
         elif op == 3 or op == 2: pass                                      # jal/j (the delay slot is the next instruction)
         elif op in (32, 33, 34, 35, 36, 37, 38, 39, 55, 30, 49, 53): kill(rt)   # loads
         elif op in (40, 41, 43, 63, 31, 57, 61, 47): pass                  # stores, cache
@@ -167,7 +171,7 @@ def field_cases(ram, lo, hi, nparams):
             if m is not None and 1 < bin(m).count('1') <= 4 and (m // (m & -m)) & (m // (m & -m) + 1) == 0:   # contiguous
                 for x in range(0, m + 1, m & -m): out[p].add((s, m, x))       # a small field (up to 16 values): all of them
             if m is not None and m & (m - 1) == 0 and v == 0: out[p].add((s, m, m))   # a flag test: set and clear
-    track(ram, lo, hi, {4 + i: (i, 0, None) for i in range(min(nparams, 4))}, on_cmp)
+    track(ram, lo, hi, {4 + i: (i, 0, None, 0) for i in range(min(nparams, 4))}, on_cmp)
     return out
 
 
@@ -183,14 +187,14 @@ def callsite_values(ram, target, nparams, code_lo, code_hi, func_start, callsite
         if _w(ram, pc) != jal: continue
         f = func_start(pc)
         if f is None or f in seen: continue
-        regs, consts = track(ram, f, pc + 4, {4 + i: (i, 0, None) for i in range(4)}, stop=pc)
+        regs, consts = track(ram, f, pc + 4, {4 + i: (i, 0, None, 0) for i in range(4)}, stop=pc)
         regs, consts = dict(regs), dict(consts); _step(ram, pc + 4, regs, consts)          # the jal's delay slot
         for i in range(min(nparams, 4)):
             v = regs.get(4 + i)
             if not v: continue
-            p, s, m = v                                                    # the wrapper's parameter p, shifted and masked
+            p, s, m, d = v                                                 # the wrapper's parameter p, shifted and masked, plus d
             up = callsite_values(ram, f, p + 1, code_lo, code_hi, func_start, callsite_args, depth - 1, seen)
-            for x in up[p]: out[i].add(((x >> s) & (m if m is not None else M32)) & M32)
+            for x in up[p]: out[i].add((((x >> s) & (m if m is not None else M32)) + d) & M32)
     return out
 
 
@@ -335,3 +339,34 @@ def sample_frames(machs, target, nparams, root, frames=600, hold=8, seed=3, cach
     for t in log:
         for i in range(min(nparams, len(t))): out[i].add(t[i])
     return out, log, ran
+
+
+def presets(name, root):
+    """[(preset name, {address: byte})] for function `name` from config/mipsdiff_presets.tsv"""
+    import os
+    p = os.path.join(root, 'config', 'mipsdiff_presets.tsv'); out = []
+    if not os.path.exists(p): return out
+    syms = {}
+    for l in open(os.path.join(root, 'config', 'symbol_addrs.txt')):
+        m_ = re.match(r'\s*(\w+)\s*=\s*0x([0-9A-Fa-f]+);', l)
+        if m_: syms[m_.group(1)] = int(m_.group(2), 16)
+    def addr(t):
+        t = t.strip(); m_ = re.fullmatch(r'(\w+?)(?:\+(0x[0-9A-Fa-f]+))?', t)
+        if t.startswith('0x') and '+' not in t: return int(t, 16)
+        return syms[m_.group(1)] + (int(m_.group(2), 16) if m_.group(2) else 0)
+    for l in open(p):
+        if l.startswith('#') or not l.strip(): continue
+        c = l.rstrip('\n').split('\t')
+        if c[0] != name: continue
+        mem = {}
+        for part in c[2].split(';'):
+            loc, val = part.split('=')
+            loc, width = loc.rsplit(':', 1)
+            m_ = re.fullmatch(r'(.+?)\+(0x[0-9A-Fa-f]+)\*(\d+)', loc)
+            base, stride, n = (addr(m_.group(1)), int(m_.group(2), 16), int(m_.group(3))) if m_ else (addr(loc), 0, 1)
+            v = int(val, 0)
+            for k in range(n):
+                for b in range(int(width)): mem[base + k * stride + b] = (v >> (8 * b)) & 255
+        out.append((c[1], mem))
+    return out
+
