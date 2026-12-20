@@ -1,3 +1,4 @@
+/* NON-MATCHING best attempt: no new gain: float g user var (initialized/assigned before case), zero user var, declaration order variants stay 98.6% or below; creation order g<zero<dy not achieved. */
 /* NON-MATCHING best attempt: best 98.6%: same 18 words (c lhu a2 vs a1 + lbu flags scheduled before sll; case floats dy f4/g f2/zero f1 vs f1/f4/f2). Tried 2026-12-15: the case '0.0f +' terms are compiler-generated (ACC zero for adda/madd), dropping them gives identical code (kept dropped); target colour order needs creation g < zero < dy, but inlining (float)dy after the first madd statement (either position) gives 87.3% (beql/xori: dy cvt is no longer the case head); pragma opt_propagation off 98.5%, opt_common_subs off 78.6%; eh before cw no change. Next: find a way to number the dy cvt after the codegen zero while keeping it first in source order (zero is a codegen value; maybe a float user var for g declared first) */
 #include "symbols.h"
 #include "port.h"
