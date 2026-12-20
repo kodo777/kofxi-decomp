@@ -32,6 +32,22 @@ def func_text(path, name):
     return t[m.start():i]
 
 
+_recomp = None
+def recomp_c():
+    """build/port/gen/recomp.c, the port build's copy; where it was never built (a fresh worktree, test-batch) the same
+    deterministic scripts/recomp.py output is generated into build/portstale/recomp.c (0.1 s). Rows keep the build path."""
+    global _recomp
+    if _recomp is None:
+        if os.path.exists(os.path.join(R, 'build/port/gen/recomp.c')): _recomp = 'build/port/gen/recomp.c'
+        else:
+            import subprocess
+            os.makedirs(os.path.join(R, 'build/portstale'), exist_ok=True)
+            subprocess.run([sys.executable, '-I', os.path.join(R, 'scripts/recomp.py'), '--out', os.path.join(R, 'build/portstale/recomp.c')],
+                           cwd=R, check=True, capture_output=True)
+            _recomp = 'build/portstale/recomp.c'
+    return _recomp
+
+
 def source_of(unit, fn=None):
     """(path, function or None) of a table row: unit rows hash the whole file, host:/recomp: rows one function"""
     if unit.startswith('host:'):
@@ -39,7 +55,7 @@ def source_of(unit, fn=None):
         for f in sorted(os.listdir(d)):
             if f.endswith('.c') and func_text(os.path.join('port/sdk/pure', f), name): return os.path.join('port/sdk/pure', f), name
         return None, name
-    if unit.startswith('recomp:'): return 'build/port/gen/recomp.c', unit[7:]
+    if unit.startswith('recomp:'): return recomp_c(), unit[7:]
     for d in ('nonmatching', 'src'):
         p = os.path.join(d, unit + '.c')
         if os.path.exists(os.path.join(R, p)): return p, None
@@ -55,6 +71,7 @@ def digest(path, fn=None):
 def stamp_of(unit):
     p, fn = source_of(unit)
     h = digest(p, fn)
+    if unit.startswith('recomp:'): p = 'build/port/gen/recomp.c'
     return '%s@%s' % (p, h) if h else '-'
 
 
@@ -71,7 +88,8 @@ def state(unit, recorded):
     now = digest(p, fn)
     if not recorded or recorded == '-' or '@' not in recorded: return 'NOHASH', '%s@%s' % (p, now)
     rp, rh = recorded.rsplit('@', 1)
-    if rp != p: return 'STALE', 'source moved: recorded %s, now %s' % (rp, p)
+    if rp != p and not (unit.startswith('recomp:') and rp == 'build/port/gen/recomp.c'):
+        return 'STALE', 'source moved: recorded %s, now %s' % (rp, p)
     if now != rh: return 'STALE', 'source changed since the check: recorded %s, now %s' % (rh, now)
     return 'ok', recorded
 
