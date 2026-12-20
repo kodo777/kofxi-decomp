@@ -59,12 +59,18 @@ int FUN_00128ef8(void)
 }
 
 /* malloc (0x1265F8, newlib: _malloc_r on the reent at 0x35BDE8). One game call (the CRI file-list buffer at boot), so a bump
-   allocator from the end of BSS: newlib's first chunk sits at _end with an 8-byte header. CONFIRM against the capture. */
+   allocator writing newlib's size words. The boot capture (build/mipsdiff/boot-vsync1.bin, first sceGsSyncV) holds two chunks
+   from _end: the stdout buffer (0x1DFBF88, size 0x410: the PS2's printf of the boot path) and CRI's partition record
+   (0x1DFC398, size 0x60); the top chunk starts at 0x1DFC3F8. The port prints on the host and replaces CRI's partition
+   reads, so it starts at that top. CONFIRM the game's call lands there (a capture after it: nothing else allocates first). */
 void *FUN_001265f8(unsigned int n)
 {
-    static unsigned int brk = 0x01DFBF80;
+    static unsigned int brk = 0x01DFC3F8;
     unsigned int p = brk + 8;
-    brk = (p + n + 7) & ~7u;
+    unsigned int sz = (n + 4 + 7) & ~7u;            /* newlib: request + the size word, 8-aligned, at least 16 */
+    if (sz < 16) sz = 16;
+    *(unsigned int *)(p - 4) = sz | 1;               /* PREV_INUSE */
+    brk = p - 8 + sz;
     if (brk > 0x01FF0000) { port_log("malloc(%u): the EE heap is full", n); exit(3); }   /* above: recompiled code's EE frames (recomp_rt.h) */
     return (void *)p;
 }

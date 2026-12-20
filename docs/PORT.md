@@ -155,8 +155,15 @@ Steps (status 2026-12-19):
      card", the "no adapter" network path) and the 11 attempts on the boot path are verified (config/port_verified.tsv:
      mipsdiff, with +mmio-log for 0x31E820). `--attempts --frames 6000` runs without a trap, 0 stubs reached; exploration
      mode reaches no unverified attempt either.
-6. Next: trap report and the boot-state comparison. `build/port/kofxi --attempts --dump-at 1 OUT` writes the arena at the first
-   sceGsSyncV call (snapshot layout); the PCSX2 side is a snapshot paused on a breakpoint at sceGsSyncV (0x1010B8), first hit.
+6. Done (2026-12-20): the boot-state comparison. `build/port/kofxi --attempts --dump-at 1 OUT` writes the arena at the first
+   sceGsSyncV call (snapshot layout); build/mipsdiff/boot-vsync1.bin (sha1 6bbcec38...) is PCSX2 paused on a breakpoint at
+   sceGsSyncV (0x1010B8), first hit, normal BIOS boot. `python3 -I scripts/bootcmp.py PCSX2.bin PORT.bin` classifies each
+   differing word: host code pointers translated by name (1,162, all equal), config/port_bootmask.tsv ranges (human-reviewed:
+   the Timer 1 overflow count, pad DMA buffers, an RPC client, the power-off thread's stack, the newlib heap, the main stack;
+   194 words), library work areas (referenced only by library code, listed by owner; 2,026 words: CRI ADX, SIF, libc, cdvd,
+   pad, sdr), and game globals: 0 differ. The trap report: `--attempts --frames 6000` reaches no stub and no trap.
+   Still open before M0 closes: an fnstat MATCH for the reimplemented functions with game-visible results (rand/srand), and
+   the heap start's confirmation (port/sdk/libc.c malloc: a capture after the game's call).
 
 Gates on every step:
 - `scripts/passthrough_census.py --check`, `make check-nonmatching`, and `make verify` MATCH whenever a matched file is touched.

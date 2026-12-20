@@ -1,0 +1,9 @@
+# Boot-state comparison masks (scripts/bootcmp.py, docs/PORT.md M0 step 6): ranges a game function references whose bytes
+# the port cannot or need not reproduce. Human-reviewed; each with its kind and evidence.
+# lo	hi	kind	reason
+0x36E118	0x36E120	clock	libtimer's Timer 1 overflow count (port/sdk/timer.c TIMER_WORK): 0x10 on the PS2 at the first sceGsSyncV, derived from the frame count in the port
+0x9BEA40	0x9BEC40	iop	scePadPortOpen DMA buffers of pad_initAll (ports 0 and 1): the IOP's pad module writes them
+0x9E97C0	0x9EB7C0	stack	D_9E97C0: the 8 KB stack of the power-off thread (sys_createPowerOffThread); the PS2 ran it to its WaitSema
+0x1BF3240	0x1BF3268	iop	sceSifBindRpc client data of FUN_001a7eb8 (RPC 0x80001101): IOP-side state, the port's RPC is host code
+0x1DFBF80	0x1FF0000	libheap	newlib heap from _end: the PS2's first chunk is the stdout buffer (0x410 bytes, the boot path printed), the second the CRI partition buffer at 0x1DFC3A0; the port prints on the host and replaces CRI's partition reads
+0x1FF0000	0x2000000	stack	the main thread's stack on the PS2; the recompiled stopgaps' EE frames in the port (port/ps2rt/recomp_rt.h)
