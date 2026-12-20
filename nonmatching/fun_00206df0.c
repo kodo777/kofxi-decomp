@@ -1,3 +1,4 @@
+/* NON-MATCHING best attempt: best 99.5% (was 99.4%): declare long i (instead of int i) fixes the loop increment to target daddiu s6,s6,1 without andi masks (99.51, 2244/2244). Remaining: jtbl label vs @150, branch polarity of the ramp.b5==255 if (beq vs bne), missing duplicated lw v0,0x30(a0) in the b delay slot; local al/b5/val and branch/ternary variants do not change those. */
 /* NON-MATCHING best attempt: best 99.4% (was 99.4%, now target size 2244): with split c/d assignments revert/reverse the alpha branch to 'if (s->ramp.b5 == 255) alpha=s->ramp.val; else alpha=s->ramp.b5;' so code size matches target 2244 bytes and most nops/moves align. Remaining: branch opcode polarity (target beq vs ours bne), missing duplicated 'lw v0,0x30(a0)' in the branch delay slot, and daddu/addiu on loop i. */
 /* NON-MATCHING best attempt: best 98.5%: (was 97.4%) declare 's' before px/py (colorsolve hint: x->s1, s->s3, 97.7), 'short py, px' order (px s1/py s2, 97.9), wrap the loop in 'if (!(o->f270 & 4)) {...}' instead of early return (bnez to shared epilogue, 98.5), 'int res' declared before pal (fixes 0x100/0x110 slots). unsigned short i gave daddiu but adds andi masks (97.8, reverted). Remaining: w in a1 (target a2) with c/d split order (target: srl a1,w,16; andi v0,a1,0xff; sb a1; sq v0,0xc0; srl v0,w,24; andi s7 - try c=(u8)(w>>16) separate from s->w, or s->w = c after); alpha block delay slots (target lw v0,0x30(a0) of g_menuCtx->f30 hoisted into both arms of the b5!=255 if; we have nops); i++ is daddiu in target (int gives addiu; ushort adds masks: try long/u8 w/o masks); continue-target nop before daddiu; 8 bytes long overall */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
@@ -107,7 +108,7 @@ void FUN_00206df0(MenuObj *o)
     short x, y;
     MenuSpr *s;
     short py, px;
-    int i;
+    long i;
     unsigned int *tbl;
     int off;
     char *p;
