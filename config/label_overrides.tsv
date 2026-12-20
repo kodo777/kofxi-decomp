@@ -1,6 +1,8 @@
 # addr	label	reason : applied by scripts/classify.py after smoothing
 0x159fa0	lib	borderline (P(game) 0.47-0.50); pinned so adding extra_starts did not flip it
-0x1789e0	lib	borderline (0.19-0.20); pinned
+0x1789e0	game	game code (2026-12-20): only caller result_objTask (game), calls only game code (result_getResData, gfx_queueSprite) and the soft-double helpers; no strings; was pinned lib as borderline (0.19-0.20)
+0x178cf0	game	game code (2026-12-20): only caller result_objTask; calls math_rotatePointAroundPivot, gfx_queuePolygon and the soft-double helpers; no strings (was a kept library pocket, docs/CLASSIFICATION.md)
+0x17a260	game	game code (2026-12-20): only caller result_objTask; calls gfx_queueCircle and the soft-double helpers; no strings
 0x34bb50	lib	borderline after smoothing; pinned
 0x20ed00	lib	first function of a GCC library object (network lobby SDK), 16-aligned by object alignment; sd saves, t5-t7 temps (docs/CLASSIFICATION.md, 2026-11-08)
 0x2fd030	game	save/options pocket labelled lib by the HMM: CW prologue (sq s0 / sd ra) like 0x2FDFA0, game RAM, called by matched save_* code; Mad Gear RE: save build/read/checksums (docs/PRIOR-ART-3.md, 2026-12-12)

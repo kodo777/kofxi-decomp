@@ -5,6 +5,7 @@
 #define actor_getCharSpriteTable FUN_0018d780_shared_h
 #define FUN_0019f2c0 FUN_0019f2c0_shared_h
 #include "symbols.h"
+#include "port.h"
 #undef actor_selectColorEffect
 #undef gfx_nextLayerDepth
 #undef actor_getCharSpriteTable
@@ -33,7 +34,9 @@ typedef struct Out {
 extern int *actor_getCharSpriteTable(unsigned short a);
 extern int *charRes_get(unsigned short a);
 /* CodeWarrior keeps the attempt's argument order (93.3%; the definition's order gives 93.0%): the same EE registers, but the
-   port passes arguments on the i686 stack in order, so it calls in the definition's order (census decl-order) */
+   port passes arguments on the i686 stack in order, so it calls in the definition's order (census decl-order). Temporary:
+   docs/PORT.md 'Temporary port arrangements' */
+PORT_DUAL_DECL("gfx_nextLayerDepth: attempt order (int, float, int) for CodeWarrior, the definition's (float, int, int) for the port")
 #ifdef __MWERKS__
 extern float gfx_nextLayerDepth(int fl, float f, int sel);
 #define LAYER(fl, f, sel) gfx_nextLayerDepth(fl, f, sel)

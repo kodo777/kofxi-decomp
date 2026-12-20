@@ -240,7 +240,17 @@ M1 status (2026-12-20):
   ADXT_StartAfs, ADXT_SetLpFlg, ADXT_Finish; libdma sceDmaSync.
 - Now (explore mode, PORT_STUBS=log, `--pad 180:LEFT --pad 200:CIRCLE`): 3000 frames without a trap; the title screen's
   PRESS START BUTTON renders at frame 2000, without the title artwork: result_objTask's callees 0x1789E0, 0x178CF0, 0x17A260
-  (a library pocket inside the game region, docs/QUEUE.md) have no host version yet (stub, returning 0).
+  have no C yet (stubs returning 0). They were labelled library (a borderline classifier call, pinned) but are game code: their
+  only caller is result_objTask, they call only game functions (result_getResData, gfx_queueSprite, gfx_queuePolygon,
+  math_rotatePointAroundPivot, gfx_queueCircle) and the soft-double helpers, and use no strings. Relabelled game in
+  config/label_overrides.tsv (2026-12-20); they enter the matching queue when QUEUE.md is regenerated on master. No host
+  versions until that is decided.
+
+### Temporary port arrangements
+Each goes when its function matches (or its definition is settled); `scripts/passthrough_census.py` lists them (kind dual-decl).
+| where | what | why |
+|---|---|---|
+| nonmatching/fun_00173c20.c | PORT_DUAL_DECL: gfx_nextLayerDepth declared (int, float, int) for CodeWarrior, (float, int, int) for the port, through a LAYER() call macro | the attempt scores 93.3% with its own order, 93.0% with the definition's; the same EE registers, but the port's i686 stack needs the definition's order (census decl-order) |
 
 ### Check 1 PCSX2 session: captures to take
 Check 1 compares the port's GS with PCSX2's software renderer on the same GS input, from PCSX2 GS dumps:

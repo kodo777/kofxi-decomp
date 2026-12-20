@@ -25,6 +25,8 @@ counted recursively; no control flow, so these are candidates to read, not proof
   decl-mismatch  a unit's own declaration of a function defined elsewhere disagrees with the definition in the registers
              it implies: integer or float parameter counts, or a float vs integer return; textual, so either may be wrong.
              Not gated by --check (matched code calls many stubs with extra arguments); for sweeping saved attempts
+  dual-decl      a PORT_DUAL_DECL use (informational; temporary arrangements, docs/PORT.md); dual-untagged (gated): a declaration
+             inside #ifdef __MWERKS__ in a file without the tag
   decl-order     a declaration with the definition's integer and float counts but another order of them: the same EE
              registers (so matched code can carry it), but the port passes arguments in order on the i686 stack and the callee
              reads the wrong ones. Gated by --check (frame 1186: gfx_drawString's declaration of gfx_queueStringQuad, 2026-12-20).
@@ -234,7 +236,13 @@ def main(argv):
     for (d, f), ds in perunit.items():
         if d not in dirs or only and f[:-2] not in only and f not in only: continue
         t = re.sub(r'/\*.*?\*/', '', open(os.path.join(ROOT, d, f), errors='replace').read(), flags=re.S)
-        # declarations only CodeWarrior compiles (#ifdef __MWERKS__ ... #else/#endif) never reach the port: not checked
+        # declarations only CodeWarrior compiles (#ifdef __MWERKS__ ... #else/#endif) never reach the port: not checked, but only
+        # in a file that marks them PORT_DUAL_DECL (include/port.h; temporary, listed in docs/PORT.md); every use is reported
+        mw = re.findall(r'#ifdef\s+__MWERKS__\b.*?(?=#else|#endif)', t, flags=re.S)
+        if mw and any(PROTO.search(b_) for b_ in mw):
+            tags = re.findall(r'PORT_DUAL_DECL\("([^"]*)"\)', t)
+            if tags: found += [(d, f, '-', 'dual-decl', 'PORT_DUAL_DECL (temporary): ' + x) for x in tags]
+            else: found.append((d, f, '-', 'dual-untagged', 'a declaration only CodeWarrior compiles (#ifdef __MWERKS__) without PORT_DUAL_DECL'))
         t = re.sub(r'#ifdef\s+__MWERKS__\b.*?(?=#else|#endif)', '', t, flags=re.S)
         own = {n for n, *_ in ds}
         for m in PROTO.finditer(t):
@@ -267,6 +275,7 @@ def main(argv):
     if '--check' in argv:
         def subject(k, txt):
             if k.startswith('uninit-stack'): return txt.split()[2]
+            if k in ('dual-untagged', 'dual-decl'): return k
             return txt.split()[0] if k in ('reads', 'uninit-local') else re.search(r'(?:calls|result of|after calling|declares) (\w+)', txt).group(1)
         known = {}
         kp = os.path.join(ROOT, 'config', 'passthrough_known.tsv')
@@ -274,7 +283,7 @@ def main(argv):
             c = l.rstrip('\n').split('\t')
             if len(c) >= 5 and not l.startswith('#'): known[tuple(c[:4])] = c[4]
         keys = {('%s/%s' % (d, f), n, k, subject(k, txt)) for d, f, n, k, txt in found
-                if k not in ('decl-mismatch', 'uninit-marked', 'uninit-stack-marked') and not (k == 'uninit-stack-lib' and 'decided' in txt)}
+                if k not in ('decl-mismatch', 'uninit-marked', 'uninit-stack-marked', 'dual-decl') and not (k == 'uninit-stack-lib' and 'decided' in txt)}
         new = sorted(keys - set(known)); gone = sorted(set(known) - keys)
         for x in new: print('NEW\t' + '\t'.join(x))
         for x in gone: print('GONE\t' + '\t'.join(x) + '\t(no longer found: remove it from config/passthrough_known.tsv)')

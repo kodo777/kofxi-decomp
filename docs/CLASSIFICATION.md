@@ -28,7 +28,7 @@ A final smoothing step gives any run under 500 bytes the class of its larger nei
 `build/classify_report.txt`; the main ones:
 - 19 small "game" runs inside the SDK/library areas (e.g. 0x10D0E0, 0x111F40 (1,592 B, 100% of 47 edges to library), 0x118250, 0x1189E0, 0x274700 (10 functions), 0x279BE0 (7,032 B), 0x2FC520 (27 functions, 960 B)) -> library.
 - 6 "library" runs inside game code -> game, among them **0x16B8D0 (88 functions, 20,640 B, all 16-aligned, 100% of 385 edges to game)**, which the old delay-slot HMM had called library, and 0x160790, 0x171B30.
-- Kept as library although surrounded by game and 16-aligned: 0x15A150 (19 functions, 5.9 KB, 94% aligned), 0x178CF0 (2 functions, 5.7 KB), 0x31B5E0 (2), 0x324E30 (3, 9.2 KB). These need a hand look when the neighbouring game files are split.
+- Kept as library although surrounded by game and 16-aligned: 0x15A150 (19 functions, 5.9 KB, 94% aligned), 0x178CF0 (2 functions, 5.7 KB), 0x31B5E0 (2), 0x324E30 (3, 9.2 KB). These need a hand look when the neighbouring game files are split. 2026-12-20: 0x1789E0, 0x178CF0 and 0x17A260 relabelled game (config/label_overrides.tsv): their only caller is result_objTask and they call only game code; the port reached them at the title screen.
 
 ## The "544 functions" review
 Before: 544 library-labelled functions had only game callers (possible game leaf helpers). With the alignment rule and the pocket review this is **81**
