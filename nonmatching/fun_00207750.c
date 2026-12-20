@@ -1,3 +1,4 @@
+/* NON-MATCHING best attempt: no new gain: ctx pointer locals, then-block pointer, reversed branch and f1C local/initializer variants stay 99.2% or worse. */
 /* NON-MATCHING best attempt: best 99.2%: colorsolve-driven declarations fixed both loops (98.0->99.2): loop counter as fresh first-declared k, x as explicit user var (xx=tern; xx+=64), decl order k; j,i; loop 2 fresh vars (decl x2,y2; u,h,m; y2 computed after m=0; for(;m<8;m++,x2+=64)), h=4 before p/q fixed li s2,4 schedule; tail x=f14*64 before y=(i/2)*96. Remaining only tail: g_menuCtx CSE temp @169 gets a3 not a2 because the f18 load temp (codegen n230) is coloured first and takes a2 (colorsolve: n230 must be created before @169, no cost change does it). Tried: f18 inline, ti=f18 user var before/after ==6 test (copy-propagated, no change). Next: permuter on the tail, or ctx pointer local / different f1C/f20 branch shape */
 #include "symbols.h"
 #include "menuctx.h"
