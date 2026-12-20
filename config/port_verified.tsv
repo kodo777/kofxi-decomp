@@ -1,8 +1,6 @@
 # unit	method	date	base image	source (path@sha1-12, scripts/portstale.py)	function: runs, branch directions covered, modelled library functions (docs/PORT.md "Verifying attempts")
 fun_001a3130	mipsdiff	2026-12-19	48d917a9ca99	nonmatching/fun_001a3130.c@21a75f894c56	FUN_001a3130: 501 runs, 0/0 (100%)
-fun_00154700	mipsdiff	2026-12-19	48d917a9ca99	nonmatching/fun_00154700.c@9509206e4f0f	FUN_00154700: 501 runs, 0/0 (100%)
 fun_0020ed00	mipsdiff	2026-12-19	48d917a9ca99	nonmatching/fun_0020ed00.c@3ea1a8df9df7	FUN_0020ed00: 501 runs, 0/0 (100%)
-fun_00172740	mipsdiff	2026-12-19	48d917a9ca99	nonmatching/fun_00172740.c@e67d42aa0b46	FUN_00172740: 62230 runs, 42/42 (100%), models Deci2Call
 fun_0014b8a0	mipsdiff+opaque-hw+opaque-listed	2026-12-19	48d917a9ca99	nonmatching/fun_0014b8a0.c@44e793e81499	FUN_0014b8a0: 6998 runs, 14/14 (100%), models Deci2Call+FUN_001b0348+FUN_001b04a0+FUN_001b1328+FlushCache+opaque FUN_00101150+opaque FUN_001b0348+opaque FUN_001b04a0+opaque FUN_001b1328; fnstat pending: hardware behind opaque library calls FUN_00101150 (hardware register 0x10009000), FUN_001b0348 (syscall 47 at 0x10CB54), FUN_001b04a0 (syscall 47 at 0x10CB54); opaque by config/port_opaque.tsv: FUN_001b1328
 fun_001a2570	mipsdiff	2026-12-19	48d917a9ca99	nonmatching/fun_001a2570.c@8112447083fc	FUN_001a2570: 21614 runs, 34/34 (100%), models SyncDCache; 2 uninitialised stack read sites (config/port_uninit.tsv)
 recomp:FUN_001009e8	mipsdiff-recomp	2026-12-19	48d917a9ca99	build/port/gen/recomp.c@4d12eff6a9b6	FUN_001009e8: 3001 runs, 6/6 (100%)
@@ -21,3 +19,5 @@ fun_00154ab0	mipsdiff+opaque-hw	2026-12-19	48d917a9ca99+06dcf20fd21c	nonmatching
 fun_0031e820	mipsdiff+mmio-log+opaque-hw	2026-12-20	48d917a9ca99+06dcf20fd21c	nonmatching/fun_0031e820.c@f323b8285363	FUN_0031e820: 4000 runs, 8/8 (100%), models FUN_00102810+FlushCache+opaque FUN_00102810; fnstat pending: hardware behind opaque library calls FUN_00102810 (hardware register 0x1000A000); MMIO log: 0 register writes compared in order, written -, read as inputs 0x1000A000
 host:FUN_00128ee0	mipsdiff-host	2026-12-20	48d917a9ca99+06dcf20fd21c+6bbcec38f7b8	port/sdk/pure/libc.c@aaf957c8ce72	FUN_00128ee0: 501 runs, 0/0 (100%)
 host:FUN_00128ef8	mipsdiff-host	2026-12-20	48d917a9ca99+06dcf20fd21c+6bbcec38f7b8	port/sdk/pure/libc.c@5e378695a9f3	FUN_00128ef8: 501 runs, 0/0 (100%)
+fun_00154700	mipsdiff	2026-12-20	48d917a9ca99+06dcf20fd21c	nonmatching/fun_00154700.c@929b39dcc31a	FUN_00154700: 501 runs, 0/0 (100%)
+fun_00172740	mipsdiff	2026-12-20	48d917a9ca99+06dcf20fd21c	nonmatching/fun_00172740.c@9cf2d25924d1	FUN_00172740: 20001 runs, 42/42 (100%), models Deci2Call
