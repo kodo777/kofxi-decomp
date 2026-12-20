@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: 2026-12-18 (focused; the recorded next step): best 97.1%: 'end = start; end += 4;' and 'end = start; end += 2;' in the slot-range switches (96.0 -> 97.0 with all 18; keeping 'end = start + 2' in the third group (cases 9/10/4 of the second range block) gives 97.1). Ours is now 7 words LONG (7872 vs 7844; was 8 short): the compound form unfolds more than the target in some blocks; reverting single groups: first +4 group 96.7, second +4 group (range2) 96.2 (7848), other +2 groups 97.0-97.1, combinations not additive (96.9). explain: rand-loop bit test (target sltu/xori/bnezl at 0x6d8), case-8 lo/end a2/a3, jal 0x14cef0 arg in the slot, branch layout around 0xbd0/0xf10. similar.py refs are weak (best 0.267). | earlier: best 96.0% (parked retry, 3 attempts): compound assignments 'start += 5; start += lo; end += 5' in the slot-range blocks stop CW constant-folding the 8/0 base (94.0 to 94.8 on case 8 alone, 96.0 applied to all; a local struct {s,e} did NOT help). Remaining: 'end = start + 4' (cases 1/7 and range2 switch) and 'end = start + 2' (cases 9/10/4) are still folded to 12 or computed differently in ours - try 'end = start; end += 4' or similar compound forms; case-8 lo/end a2 vs a3 swap (target: start=0 before lo extraction, end=0 after hi); case 1/7 start lives in s4 vs s2 in target; plus older items: rand-loop bit test sltu/xori/bnezl, stageFlag==1 branch sense, prologue sw s5 delay slot, cnt GE 7 slti at vs v0, table-scan i in a4 vs v1. */
+/* NON-MATCHING best attempt: best 97.2% (was 97.0%): rewrite rand-loop bit test from bit=(mask&(1<<k))!=0; if(!bit) continue to nested if (mask & (1<<k)) { switch(k){...} break; } (negated-continue same); 97.18/7884B. Remaining schedule/size diffs. */
 /* called here with the full code / three arguments: hide the narrower funcs.h prototypes */
 #define snd_checkSeSlotFree snd_checkSeSlotFree_proto
 #define snd_playBgmFromMemory snd_playBgmFromMemory_proto
@@ -258,25 +258,23 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
     if (mask) {
         f = 0.0f;
         for (k = 0; k < 4; k++) {
-            bit = (mask & (1 << k)) != 0;
-            if (!bit) {
-                continue;
+            if (mask & (1 << k)) {
+                switch (k) {
+                case 0:
+                    f = f + 2.0f * rand_gameUnitFloat();
+                    break;
+                case 1:
+                    f = f + 4.0f * rand_gameUnitFloat();
+                    break;
+                case 2:
+                    f = f + 8.0f * rand_gameUnitFloat();
+                    break;
+                case 3:
+                    f = f + 16.0f * rand_gameUnitFloat();
+                    break;
+                }
+                break;
             }
-            switch (k) {
-            case 0:
-                f = f + 2.0f * rand_gameUnitFloat();
-                break;
-            case 1:
-                f = f + 4.0f * rand_gameUnitFloat();
-                break;
-            case 2:
-                f = f + 8.0f * rand_gameUnitFloat();
-                break;
-            case 3:
-                f = f + 16.0f * rand_gameUnitFloat();
-                break;
-            }
-            break;
         }
         if ((short)f != 0) {
             return -1;
@@ -308,17 +306,20 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
         start = 8;
         switch (hi) {
         case 0:
-            end = start; end += 4;
+            end = start;
+            end += 4;
             break;
         case 1:
             start += 5;
             end = start;
             break;
         case 2:
-            end = start; end += 4;
+            end = start;
+            end += 4;
             break;
         default:
-            end = start; end += 4;
+            end = start;
+            end += 4;
             break;
         }
         if (lo != 31) {
@@ -388,7 +389,8 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
 
     case 11:
         start = (obj->id & 0xC) + 1;
-        end = start; end += 2;
+        end = start;
+        end += 2;
         for (j = start; j < end + 1; j++) {
             if (idx == *(unsigned char *)&g_slots[j].f4144) {
                 return -1;
@@ -411,16 +413,20 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
         start = 8;
         switch (hi) {
         case 0:
-            end = start; end += 4;
+            end = start;
+            end += 4;
             break;
         case 1:
-            end = start; end += 4;
+            end = start;
+            end += 4;
             break;
         case 2:
-            end = start; end += 4;
+            end = start;
+            end += 4;
             break;
         default:
-            end = start; end += 4;
+            end = start;
+            end += 4;
             break;
         }
         if (lo != 31) {
@@ -488,16 +494,20 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
         start = (obj->id & 0xC) + 1;
         switch (hi) {
         case 0:
-            end = start + 2;
+            end = start;
+            end += 2;
             break;
         case 1:
-            end = start + 2;
+            end = start;
+            end += 2;
             break;
         case 2:
-            end = start + 2;
+            end = start;
+            end += 2;
             break;
         default:
-            end = start + 2;
+            end = start;
+            end += 2;
             break;
         }
         if (lo != 31) {
@@ -560,16 +570,20 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
         start = (obj->id & 0xC) + 1;
         switch (hi) {
         case 0:
-            end = start; end += 2;
+            end = start;
+            end += 2;
             break;
         case 1:
-            end = start; end += 2;
+            end = start;
+            end += 2;
             break;
         case 2:
-            end = start; end += 2;
+            end = start;
+            end += 2;
             break;
         default:
-            end = start; end += 2;
+            end = start;
+            end += 2;
             break;
         }
         if (lo != 31) {
@@ -632,16 +646,20 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
         start = (obj->id & 0xC) + 1;
         switch (hi) {
         case 0:
-            end = start; end += 2;
+            end = start;
+            end += 2;
             break;
         case 1:
-            end = start; end += 2;
+            end = start;
+            end += 2;
             break;
         case 2:
-            end = start; end += 2;
+            end = start;
+            end += 2;
             break;
         default:
-            end = start; end += 2;
+            end = start;
+            end += 2;
             break;
         }
         if (lo != 31) {

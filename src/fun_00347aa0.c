@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.9% (objdiff shows 100.0%, image differs by one word; start with --rodata 0x405210 0x405230 for the jump table). NameBuf struct view plus pointer temps fixed the v<90 store (t = g_3d4c58[a] first, then nb = (NameBuf *)g_3d4060; nb->name[c] = v + t: 96 -> 99.9%) and the case 95 a0/a1 swap (nb temp inside if (c < 7)). Remaining: 0x4000 path at 0x347d54, target addu a1,a0,a3 (c*2 first), ours addu a1,a3,a0; operand order in the source changes nothing; p = ((NameBuf *)g)->name + c with a g temp was worse (98.4%, +4 bytes); &p->name[c] / &p->name[c+1] was worse (95.2%). Next: permuter on the 0x4000 block. */
 #include "symbols.h"
 
 extern unsigned short g_1dfbe92, g_1dfbe94;
@@ -95,7 +94,7 @@ void FUN_00347aa0(void)
     } else if (q & 0x4000) {
         char *p;
         FUN_0014e3f0(318, 0);
-        p = (char *)((unsigned short *)g_3d4060 + (c & 0xffff));
+        p = (char *)((char *)((c & 0xffff) * 2) + (int)g_3d4060);
         if (*(unsigned short *)(p + 0x220) != 0xffff)
             FUN_00127120(p + 0x220, g_3d4060 + ((c & 0xffff) + 1) * 2 + 0x220, 16);
         else if (c)

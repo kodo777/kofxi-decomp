@@ -1,6 +1,7 @@
-/* NON-MATCHING best attempt: best 93.4%: parked phase 2: with opt_common_subs off (the optsweep hint): the original t/u pointers are still CSE'd into s0 (91.0%); separate block-scoped ushort* locals = per-call address but offsets fold into %lo (91.4%); Pos g_39a1cc[2] with g_39a1cc[1].x/.y direct = folds to %lo(g_39a1cc+4/+6) (91.2%). Target needs lui/addiu base in v0 then lhu 0/2(v0) per call, unfolded. Untried: a runtime index (arr[k] with k a variable/param), passing &arr[1] through a non-inline-visible path, opt_propagation off */
 #include "symbols.h"
 #include "menuctx.h"
+
+typedef struct { unsigned short x, y; } P204890;
 
 /* FUN_00204890 0x204890, 304 bytes */
 extern char *g_9eb7c8;
@@ -34,10 +35,14 @@ void FUN_00204890(void)
         }
     }
     if (g_menuCtx->f18 != 0) {
-        struct { unsigned short x, y; } *t = (void *)g_39a1d0;
-        struct { unsigned short x, y; } *u = (void *)g_39a1d0;
+        P204890 *t;
+        t = (P204890 *)g_39a1d0;
         FUN_00204480(t->x, t->y, s_39a058);
-        FUN_00204480(u->x - 32, u->y - 16, s_39a100);
+        {
+            P204890 *u;
+            u = (P204890 *)g_39a1d0;
+            FUN_00204480(u->x - 32, u->y - 16, s_39a100);
+        }
     }
     FUN_00204510();
 }

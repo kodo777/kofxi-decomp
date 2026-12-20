@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 85.4%: file_invalidateLoadCache takes void (src/fun_00301fd0.c), so the target's a0=14/a1=lbu at the call are incidental, not args; plain named globals in order g_1ddfe48=0; g_9e9478=0x10000; g_9bdae0|=2; g_1ddfe40=0; g_gameMode=14 put the lbu right after sw g_9e9478 with no pointer trick (85.4%, saved). Left: li a0,14 and lui v1,%hi(g_9bdae0) are scheduled before lui/sw g_1ddfe40 (target: after it; ours uses v0 for hi(g_1ddfe40), target reuses v1), a colouring/post-schedule difference. Worse: |= last (62.9%), split t=g_9bdae0 early + g_9bdae0=t|2 last (62.9%: lbu then sinks after all stores). Next: permuter (few non-register words), or statement/temp variants around g_1ddfe40/g_gameMode */
+/* NON-MATCHING best attempt: best 89.3%: g_9bdae0|=2; g_gameMode=14; g_1ddfe40=0 order improved from 85.4% to 89.3% (lbu/sb and store schedule closer); remaining 8-code/1-nonreg-word diff in li a0,14/lui v1 scheduling and g_1ddfe40 address colouring. Prior best 85.4% details: file_invalidateLoadCache takes void; original order 9bdae0,1ddfe40,gameMode. Statement order 9bdae0,gameMode,1ddfe40 is best; other 5 permutations 62-70%. Next: local/temp around g_1ddfe40/g_gameMode or permuter. */
 #include "symbols.h"
 
 extern void net_startScreenExitFade(void (*)(void));
@@ -19,8 +19,8 @@ void FUN_00350400(void)
     g_1ddfe48 = 0;
     g_9e9478 = 0x10000;
     g_9bdae0 |= 2;
-    g_1ddfe40 = 0;
     g_gameMode = 14;
+    g_1ddfe40 = 0;
     file_invalidateLoadCache();
     FUN_00301ae0(0, 9);
     gfx_initUiQuadBuffers();

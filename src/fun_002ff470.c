@@ -33,7 +33,7 @@ void FUN_002ff470(void)
         }
         switch (a) {
         case -1:
-            menu_showChoiceDefaultSecond(35, FUN_002ff250, 0);
+            { int p = (int)FUN_002ff250; menu_showChoiceDefaultSecond(35, (void *)p, 0); }
             return;
         case 0:
             if (b == 0) {
@@ -57,7 +57,7 @@ void FUN_002ff470(void)
             return;
         case -2:
             if (g_1cb0c20 != 0) {
-                menu_showChoiceDefaultSecond(35, FUN_002ff250, 0);
+                { int p = (int)FUN_002ff250; menu_showChoiceDefaultSecond(35, (void *)p, 0); }
             } else {
                 g_1cb0c20 = 1;
                 continue;

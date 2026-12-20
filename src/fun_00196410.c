@@ -22,6 +22,7 @@ static inline unsigned short kind(unsigned char *p)
     return p[4] - 15;
 }
 
+#pragma opt_dead_assignments off
 /* FUN_00196410 0x196410, 624 bytes */
 int FUN_00196410(unsigned char *a, unsigned char *b)
 {
@@ -29,11 +30,14 @@ int FUN_00196410(unsigned char *a, unsigned char *b)
     unsigned short s0;
     short r;
     unsigned char *s1 = (unsigned char *) g_9bd0c8 + 0x58;
+    unsigned char c0, c1;
 
     if (actor_testBoxOverlap(a, b, *(short *) ((char *) g_9bd0c8 + 0x86)) == -1)
         return -1;
-    s0 = kind(a);
-    t = kind(b);
+    c0 = a[4];
+    c1 = b[4];
+    s0 = c0 - 15;
+    t = c1 - 15;
     if (s0 < 13 && t < 13) {
         if (D_366040[t](a, b) < 0)
             return -1;

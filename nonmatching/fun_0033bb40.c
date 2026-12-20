@@ -1,8 +1,14 @@
+/* NON-MATCHING best attempt: no gain: unsigned int gv variant for g_1dde8a0 stays 99.0%, same a1/a0 swap. */
+/* NON-MATCHING best attempt: no further gain beyond 99.0%: local gv as unsigned short/int/uint/register/long (condition chain or all reads) stays 97.8-99.0%; g_1dde8a0 remains a1 vs target a0. */
+/* NON-MATCHING best attempt: best 99.0%: D_ labels for table offsets + inline (g_1dde8a0 & 2) conditions. No gain from removing unused b, inline a, a as uchar/separate assignment, local gv for conditions/all reads, or j as long/unsigned/short; g stays a1 vs target a0 and j addiu vs daddiu. */
+/* NON-MATCHING best attempt: best 99.0% (was 98.8%): use original D_003D317C/31A0/31AC/3260/326C/3278/3284/32D8 symbol names for D_3D30B0+offset expressions, fixing all reloc names. Remaining: g_1dde8a0 in a1 vs target a0 (whole a/b condition chain), daddiu vs addiu for j=1, slti v0 vs at in loop4 and one nop; local gv and j type variants did not improve. */
+/* NON-MATCHING best attempt: best 98.8% (was 98.2%): inline (g_1dde8a0 & 2) at the second/third b conditions and final else-if instead of reusing local b; fixes b CSE branch offsets (98.2->98.8). Left: g_1dde8a0 in a1 vs target a0, D_003D3260.. reloc symbol names vs D_3D30B0+off, daddiu vs addiu for j=1, loop4 slt at/v0 swap and one nop. */
 /* NON-MATCHING best attempt: best 98.2%: int i,j counters with (unsigned short) casts at every use and j=(unsigned short)(j+1) (94.2 -> 95.3%: target keeps raw j/i in s3/s2, andi at each use), i=j init in loop 1, a separate unsigned short k for the switch draw index plus j++ before i++ in loops 1/2b (95.3 -> 98.2%). Left: g_1dde8a0 sits in a1 (target a0) in the a/b condition chain and target has one extra 'andi v1,a0,2' there (b recomputed, not CSE'd: try g_1dde8a0 & 2 inline at its second use, which also fixes all the +4 branch offsets); loop 1 j=1 is daddiu in target (addiu ours); one extra nop at word 218 (loop 2b entry); loop 4 bound compares t-g_1dde8c8 with regs swapped (slt at,v1,v0). */
 #include "symbols.h"
 #include "port.h"
 
 extern char D_3D30B0[];
+extern char D_003D317C[], D_003D31A0[], D_003D31AC[], D_003D3260[], D_003D326C[], D_003D3278[], D_003D3284[], D_003D32D8[];
 extern unsigned short g_1dde8a0;
 extern unsigned char g_1dde888;
 extern int g_1dde8c0;
@@ -43,7 +49,7 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
         g_1dde8a0 = p->e[g_1dde8c8];
     }
     if ((g_1dde8a0 & 0xff) && (g_1dde8a0 & 0x3f00)) {
-        gfx_drawUiPart(D_3D30B0 + 0x1b0, 304, 24);
+        gfx_drawUiPart(D_003D3260, 304, 24);
         if (!(flag & 0xff)) {
             FUN_0033c460(g_1dde8a0);
         }
@@ -52,12 +58,12 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
         unsigned short v;
         int a = g_1dde8a0 & 1, b = g_1dde8a0 & 2;
         if (a && (g_1dde8a0 & 8)) v = 23;
-        else if (b && (g_1dde8a0 & 8)) v = 25;
-        else if (b && (g_1dde8a0 & 4)) v = 27;
+        else if ((g_1dde8a0 & 2) && (g_1dde8a0 & 8)) v = 25;
+        else if ((g_1dde8a0 & 2) && (g_1dde8a0 & 4)) v = 27;
         else if (a && (g_1dde8a0 & 4)) v = 29;
         else if (a) v = 22;
         else if (g_1dde8a0 & 8) v = 24;
-        else if (b) v = 26;
+        else if (g_1dde8a0 & 2) v = 26;
         else if (g_1dde8a0 & 4) v = 28;
         else v = 37;
         gfx_drawUiPart(D_3D30B0 + (v & 0xffff) * 12, 304, 24);
@@ -82,12 +88,12 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
             gfx_drawUiPart(D_3D30B0 + k * 12, 304, 24);
             break;
         case 0:
-            gfx_drawUiPart(D_3D30B0 + 0x1bc, 304, 24);
+            gfx_drawUiPart(D_003D326C, 304, 24);
             break;
         }
     }
     if (flag) {
-        gfx_drawUiPart(D_3D30B0 + 0xf0, 336, 48);
+        gfx_drawUiPart(D_003D31A0, 336, 48);
         practice_drawInputIcon((unsigned char)g_1dde8a0, 352, 48, 1);
         j = 1;
         if (g_1dde888 != 0) {
@@ -116,10 +122,10 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
                 } while (i <= 5);
             }
         }
-        gfx_drawUiPart(D_3D30B0 + 0xfc, (((unsigned short)j + 1) & 0xffff) * 16 + 336, 48);
+        gfx_drawUiPart(D_003D31AC, (((unsigned short)j + 1) & 0xffff) * 16 + 336, 48);
     }
-    gfx_drawUiPart(D_3D30B0 + 0x1c8, 272, 24);
-    gfx_drawUiPart(D_3D30B0 + 0x1d4, 336, 24);
+    gfx_drawUiPart(D_003D3278, 272, 24);
+    gfx_drawUiPart(D_003D3284, 336, 24);
     {
         int c = g_1dde8c8;
         if (c >= 14) n = 14;
@@ -149,10 +155,10 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
     }
     gfx_drawUiPart(D_3D30B0 + 0xc0, 16, 32);
     gfx_drawUiPart(D_3D30B0 + 0xc0, 32, 32);
-    gfx_drawUiPart(D_3D30B0 + 0xcc, 608, 32);
-    gfx_drawUiPart(D_3D30B0 + 0xcc, 592, 32);
+    gfx_drawUiPart(D_003D317C, 608, 32);
+    gfx_drawUiPart(D_003D317C, 592, 32);
     if (*(unsigned char *)(&g_9e8af0 + g_9e9730 * 12) != 3 && g_1dde888 != 0) {
-        gfx_drawUiPartAlpha(D_3D30B0 + 0x228, g_1dde8c0 * 16 + 352, 64, pct);
+        gfx_drawUiPartAlpha(D_003D32D8, g_1dde8c0 * 16 + 352, 64, pct);
     }
     j = 0;
     do {
