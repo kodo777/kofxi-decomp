@@ -848,8 +848,15 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         sha = '+'.join(hashlib.sha1(open(b_, 'rb').read()).hexdigest()[:12] if b_ else 'elf' for b_ in bases)
         left = '; '.join('%s: %d runs, %d differences, %d/%d directions (%.1f%%)' % (it[0], it[1], it[4], it[2], it[3], 100.0 * it[2] / it[3] if it[3] else 100)
                          for it in summary)
+        import fcntl
+        lockf = open(os.path.join(OUT, 'record.lock'), 'w'); fcntl.flock(lockf, fcntl.LOCK_EX)
         portstale.record_pending(unit, sha, left)
-        print('recorded as pending in config/port_pending.tsv')
+        record_uninit(unit, uninit_all, sha)          # uninitialised reads are recorded on every recorded run, verified or not
+        fcntl.flock(lockf, fcntl.LOCK_UN); lockf.close()
+        print('recorded as pending in config/port_pending.tsv' + (' (uninitialised reads in config/port_uninit.tsv)' if any(x for _, x in uninit_all) else ''))
+    elif record:                                       # a recompiled/host function not verified: no row, but its uninitialised reads
+        sha = '+'.join(hashlib.sha1(open(b_, 'rb').read()).hexdigest()[:12] if b_ else 'elf' for b_ in bases)
+        record_uninit(unit, uninit_all, sha)
     print('VERIFIED' if total_ok else 'NOT VERIFIED')
     return 0 if total_ok else 1
 
