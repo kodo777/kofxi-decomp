@@ -2064,7 +2064,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2052 | 0x354e20 | challenge_judgeWinUnlock0020 | 176 | rest | calls1 | side_judgeMatchWinner | matched | src/fun_00354e20.c |
 | 2053 | 0x354ed0 | challenge_judgeWinUnlock0040 | 176 | rest | calls1 | side_judgeMatchWinner | matched | src/fun_00354ed0.c |
 | 2054 | 0x356e10 | challenge_judgeWinActorFlag80 | 176 | rest | calls3 | array_setS16 side_getPointActorByIndex challenge_checkMatchR | matched | src/fun_00356e10.c |
-| 2055 | 0x358350 | FUN_00358350 | 176 | rest | calls3 | task_destroy gfx_setStillFadeByFrame gfx_queueStillDraw | todo |  |
+| 2055 | 0x358350 | FUN_00358350 | 176 | rest | calls3 | task_destroy gfx_setStillFadeByFrame gfx_queueStillDraw | matched | src/fun_00358350.c |
 | 2056 | 0x13c1e0 | com_checkAttackThreat | 192 | rest | calls1 | com_updateGuardDecision | matched | src/fun_0013c1e0.c |
 | 2057 | 0x13ce20 | com_inputGuardByHeight | 192 | rest | calls2,rodata1 | pad_feedSlotCommand actor_getPadSlot | matched | src/fun_0013ce20.c |
 | 2058 | 0x13d360 | com_stepJumpResponse | 192 | rest | calls2 | com_getThreatRangeBand com_startJumpOp | matched | src/fun_0013d360.c |

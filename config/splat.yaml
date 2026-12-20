@@ -2891,7 +2891,8 @@ segments:
       - [0x258130, c, fun_00358030]   # game
       - [0x2582E0, c, fun_003581e0]   # game
       - [0x2583D0, c, fun_003582d0]   # game
-      - [0x258450, asm, game_358350]   # game
+      - [0x258450, c, fun_00358350]   # game
+      - [0x2584C0, asm, game_3583c0]   # game
       - [0x258500, data, data0]
       - [0x25C540, .data, fun_00130360]
       - [0x25C5A0, data, data1]

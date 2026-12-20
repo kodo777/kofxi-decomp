@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: seed from the 2026-12-21 library-label audit pilot (relabelled game): exact match in the pilot compare, 104 B of code then zero padding to 0x358400 (not yet fn.py check). */
 #include "symbols.h"
 extern unsigned char g_9ba220;
 extern void gfx_setStillFadeByFrame(int);
