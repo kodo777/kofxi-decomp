@@ -1,8 +1,6 @@
 # ambiguous code-pointer words (scripts/portcensus.py): addr, target, decision (yes = relocate, no = an integer, ? = not reviewed), reason.
 # Only the decision and reason columns are kept across runs; the boot-state comparison (docs/PORT-DESIGN.md section 9) catches mistakes.
 0x35d820	0x1800d0	no	an integer: among GS register values (0x00100010, 0x01600000, 0x06000000) in a block game code loads at 0x35d838/0x35d840, not at this word; 2026-12-19
-0x35f6d0	0x15b7a0	no	auto: library target, no game code references the region
-0x35ff50	0x15bc30	no	auto: library target, no game code references the region
 0x361058	0x200000	no	auto: library target, no game code references the region
 0x361074	0x200000	no	auto: library target, no game code references the region
 0x36118c	0x200000	no	auto: library target, no game code references the region

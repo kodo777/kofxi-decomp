@@ -49,7 +49,8 @@ $(B)/obj/port/%.o: %.c
 	@mkdir -p $(dir $@)
 	$(CC) $(HOSTFLAGS) -c $< -o $@
 
-$(GEN)/codeptrs.tsv: $(R)/scripts/portcensus.py $(R)/config/port_relocs_review.tsv $(R)/build/labels.json
+# the C units' own entry points count as function starts (scripts/cstarts.py), so the census follows the sources
+$(GEN)/codeptrs.tsv: $(R)/scripts/portcensus.py $(R)/scripts/cstarts.py $(R)/config/port_relocs_review.tsv $(R)/build/labels.json $(R)/config/symbol_addrs.txt $(wildcard $(R)/src/*.c $(R)/nonmatching/*.c $(R)/port/game/fix/*.c)
 	cd $(R) && $(PY) scripts/portcensus.py --summary
 
 # portgen writes the gen sources and the final object list (attempts renamed and gated)

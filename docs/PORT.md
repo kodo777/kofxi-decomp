@@ -229,6 +229,18 @@ M1 status (2026-12-20):
 - First frames: the memory-card warning (frame 160 on) renders in verified mode. With `--pad 180:LEFT --pad 200:CIRCLE`
   ("Yes") and PORT_ATTEMPTS=explore, the logo sequence (LOGO01-04.DAT, frames 396-1176) renders: GameSync SDK, ACCESS
   NetFront, SNK Playmore. Exploration then stops at frame 1182 on a code pointer from result_runScript into 0x17AEC0.
+- Frame-1182 stop fixed (2026-12-20) as a class: the C units define 120 functions at addresses build/labels.json does not list
+  as starts (second entry points: script command handlers, op-table entries, the `return 0` default handler 0x157970 that fills
+  2035 table words). scripts/cstarts.py lists them; portcensus.py counts them as function starts and portgen.py names them, so
+  every data word pointing at one is relocated (2854 relocations, was 1161). Then the census's new `decl-order` kind (gated)
+  found 23 declarations with the definition's int/float counts in another order (same EE registers, wrong i686 stack slots; the
+  first one, gfx_drawString's gfx_queueStringQuad, read 17.0f as a pointer at frame 1186): fixed at the caller where that stays
+  byte-identical, at the definition for gfx_addSpriteEntry and gfx_queueStringQuad, and per compiler (#ifdef __MWERKS__,
+  which the census skips) in the fun_00173c20 attempt to keep its 93.3%. CRI additions: ADXT_GetStat, ADXT_GetOutVol,
+  ADXT_StartAfs, ADXT_SetLpFlg, ADXT_Finish; libdma sceDmaSync.
+- Now (explore mode, PORT_STUBS=log, `--pad 180:LEFT --pad 200:CIRCLE`): 3000 frames without a trap; the title screen's
+  PRESS START BUTTON renders at frame 2000, without the title artwork: result_objTask's callees 0x1789E0, 0x178CF0, 0x17A260
+  (a library pocket inside the game region, docs/QUEUE.md) have no host version yet (stub, returning 0).
 
 ### Check 1 PCSX2 session: captures to take
 The GS dumps of check 1 (software renderer, plan M1) and, in the same session, these RAM snapshots for mipsdiff (`mipsdiff.py

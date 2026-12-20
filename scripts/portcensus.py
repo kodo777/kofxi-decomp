@@ -13,6 +13,8 @@
            A relocation is applied for table and reloc-ref words (to the host function of the same symbol: game C, or the
            library function's port version or trapping stub), and for reviewed ambiguous words marked `yes` in config/port_relocs_review.tsv (columns addr, target,
            decision yes/no/?, reason; the script keeps decisions across runs).
+Function starts: build/labels.json plus every function the C units define at an address (scripts/cstarts.py: second entry
+points such as script command handlers, which data tables point at).
 Usage: python3 -I scripts/portcensus.py [--summary]   (needs orig/SLPS_256.60, build/labels.json, build/dataref.tsv)"""
 import collections, json, os, re, struct, sys
 
@@ -21,6 +23,9 @@ ELF = open(os.path.join(R, 'orig/SLPS_256.60'), 'rb').read()
 BASE = 0xFFF00   # file offset = address - BASE (one segment from 0x100000)
 DLO, DHI, CODE_END = 0x358400, 0x405700, 0x358400
 def W(a): return struct.unpack_from('<I', ELF, a - BASE)[0]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cstarts
+C_FUNCS = cstarts.c_functions()   # {address: C name}: every function the C units define
 
 def labels():
     d = json.load(open(os.path.join(R, 'build/labels.json')))
@@ -32,6 +37,8 @@ def labels():
             m = re.match(r'\s*(0x[0-9a-fA-F]+)', l)
             if m: false.add(int(m.group(1), 16))
     starts = [(a, k) for a, k in starts if a not in false]
+    have = {a for a, _ in starts}                   # entry points the C units define that labels.json does not list (cstarts.py)
+    starts = sorted(starts + [(a, 'game') for a in C_FUNCS if a not in have])
     out = []
     for i, (a, k) in enumerate(starts):
         end = starts[i + 1][0] if i + 1 < len(starts) else CODE_END
@@ -43,6 +50,7 @@ def names():
     for l in open(os.path.join(R, 'config/symbol_addrs.txt')):
         m = re.match(r'(\w+) = (0x[0-9A-Fa-f]+);', l)
         if m: n.setdefault(int(m.group(2), 16), m.group(1))
+    for a, nm_ in C_FUNCS.items(): n.setdefault(a, nm_)
     lib = {}
     p = os.path.join(R, 'config/port_libnames.tsv')
     if os.path.exists(p):

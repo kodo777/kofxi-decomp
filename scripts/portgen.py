@@ -36,6 +36,10 @@ def symtab():
         if not m: continue
         (func if 'type:func' in m.group(3) else data)[m.group(1)] = int(m.group(2), 16)
     labels = {int(k, 16): v for k, v in json.load(open(os.path.join(R, 'build/labels.json'))).items()}
+    sys.path.insert(0, os.path.join(R, 'scripts')); import cstarts
+    for a, n in cstarts.c_functions().items():        # entry points the C units define (scripts/cstarts.py)
+        labels.setdefault(a, 'game')
+        if n not in func and n not in data: func[n] = a
     return data, func, labels
 
 def nm(paths, args):

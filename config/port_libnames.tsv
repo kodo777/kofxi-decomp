@@ -60,6 +60,11 @@
 0x1b9d68	ADXT_SetOutPan	cri	"adxt_SetOutPan: parameter error"
 0x1ba638	ADXT_SetReloadSct	cri	"adxt_SetReloadSct: parameter error"
 0x1ba088	ADXT_SetOutVol	cri	"adxt_SetOutVol: parameter error"
+0x1ba138	ADXT_GetOutVol	cri	"E02080824 adxt_GetOutVol: parameter error"
+0x1b9370	ADXT_GetStat	cri	"E02080814 adxt_GetStat: parameter error"
+0x1bbe20	ADXT_StartAfs	cri	"E02080811 adxt_StartAfs: parameter error"
+0x1b1eb8	ADXT_Finish	cri	CONFIRM name: "ADXT handle is still active"; only snd_shutdown calls it
+0x1b4a30	ADXT_SetLpFlg	cri	CONFIRM name: passes the handle's stream (+0xC) to 0x1C9358, which stores a 0/1 flag at +0x56 (old value at +1)
 0x102280	sceGsSetDefClear	libgraph	writes a TEST_2/PRIM/RGBAQ/XYZ2 clear packet, returns 6 (qwords), called by sceGsSetDefDBuff
 0x101150	sceGsSyncPath	libgraph	polls D1/D2 CHCR and VIF1/GIF STAT, mode/timeout arguments
 0x1a5908	InitTimer	libtimer	returns 0x81068001 when already initialised; AddIntcHandler(9) for Timer 0; 128-entry alarm pool
@@ -67,6 +72,7 @@
 0x1215e8	__udivdi3	libgcc	64-bit unsigned division helper (div/divu pairs, called from GetTimerSystemTime)
 0x100dc0	sceGsSetDefDBuff	libgraph	two DispEnv + two DrawEnv setups, optional clear (sceGsSetDefClear)
 0x1004e8	sceGsSetDefDispEnv	libgraph	DTV/NTSC/PAL magnification by width; break 7 on width 0
+0x102ab0	sceDmaSync	libdma	mode 1: CHCR STR bit of the channel; else waits (0x102388) and returns 0
 0x102810	sceDmaSend	libdma	CHCR/MADR/QWC/TADR writes to the channel passed, chain flag bit
 0x100860	sceGsPutDispEnv	libgraph	writes PMODE/SMODE2/DISPFB/DISPLAY privileged registers (0x12000000)
 0x11d378	scePadRead	libpad	32-byte DMA frame copy per port/slot, returns length
