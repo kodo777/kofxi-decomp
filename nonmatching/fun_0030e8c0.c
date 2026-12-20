@@ -190,7 +190,7 @@ extern short g_9bd9b8;
 extern unsigned char g_9bcec0;
 extern char s_403628[];
 extern char s_403630[];
-extern char s_4036e8[];
+extern char s_3636e8[];
 
 extern int sides_getCpuMask(void);
 extern void FUN_0013b460(void);
@@ -612,7 +612,7 @@ void FUN_0030e8d0(int arg)
             if (i == 0) {
                 o->b8c |= 2;
             }
-            gfx_initSpriteWorkWithData(o->s9c, s_4036e8, charRes_get(p->member[m].m01));
+            gfx_initSpriteWorkWithData(o->s9c, s_3636e8, charRes_get(p->member[m].m01));
             actor_createStartPartners(t);
         }
         d = ((Task *)p->w64[0])->data;

@@ -4,7 +4,9 @@ right bytes only because MIPS registers carry a value the C does not name. Nativ
   python3 -I scripts/passthrough_census.py [--src-only | --nonmatching-only] [UNIT ...]
   python3 -I scripts/passthrough_census.py --check     weekly (scripts/test-batch.sh --full): exit 1 on a finding that is
         not in config/passthrough_known.tsv (accepted findings with their reason: unit, function, kind, subject, reason;
-        subject = the callee, or the registers for `reads`); a known entry no longer found is listed (remove it)
+        subject = the callee, or the registers for `reads`); a known entry no longer found is listed (remove it).
+        --check also runs scripts/portstale.py --check (a port verification whose attempt source changed since, or has no
+        hash, fails) and scripts/addrcheck.py --check (an attempt referring to a global address its original never forms fails)
 
 Three kinds, read from the original code (scripts/fnstat/fnstat.py RegFlow: linear scans, delay slots, callees reached first
 counted recursively; no control flow, so these are candidates to read, not proofs):
@@ -264,7 +266,12 @@ def main(argv):
         for x in new: print('NEW\t' + '\t'.join(x))
         for x in gone: print('GONE\t' + '\t'.join(x) + '\t(no longer found: remove it from config/passthrough_known.tsv)')
         print('# passthrough census: %d finding%s, %d known, %d new' % (len(keys), '' if len(keys) == 1 else 's', len(keys & set(known)), len(new)))
-        return 1 if new else 0
+        # the port's verification tables against the current sources, and the attempts' global addresses against the original's
+        sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+        import portstale, addrcheck
+        pl, pbad = portstale.check(); print('\n'.join(pl))
+        al, abad = addrcheck.run(addrcheck.all_units()); print('\n'.join(l for l in al if not l.startswith('known')))
+        return 1 if (new or pbad or abad) else 0
     kinds = {}
     for d, _, _, k, _ in found: kinds[(d, k)] = kinds.get((d, k), 0) + 1
     print('# ' + ', '.join('%s %s: %d' % (d, k, v) for (d, k), v in sorted(kinds.items())) if found else '# no findings')

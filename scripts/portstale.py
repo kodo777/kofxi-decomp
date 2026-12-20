@@ -1,0 +1,168 @@
+"""Source hashes for the port's verification tables, so a changed attempt cannot keep a verification it no longer has.
+
+  python3 -I scripts/portstale.py            list every row's source and state
+  python3 -I scripts/portstale.py --check    exit 1 if a row's source changed since it was checked (STALE) or has no hash (NOHASH)
+  python3 -I scripts/portstale.py --stamp    write the current hash into rows that have none (backfill; never overwrites one)
+
+Tables and their source column (path@sha1-12):
+  config/port_verified.tsv  unit, method, date, base image, SOURCE, notes. A unit row (fun_xxxxxxxx) hashes the whole attempt
+                            file (nonmatching/<unit>.c); a host:NAME row the text of NAME's definition in port/sdk/pure/*.c;
+                            a recomp:NAME row the text of NAME in build/port/gen/recomp.c (scripts/recomp.py output).
+  config/port_pending.tsv   unit, date, base image, SOURCE, result: attempts checked by mipsdiff but not verified (what is left);
+                            listed, a changed source marked `re-check`, never a failure (the gate already refuses them).
+  config/port_uninit.tsv    7th column SOURCE on rows whose side is `attempt` (the pc is in the attempt's code).
+Rows of config/port_unreachable.tsv name the original's branches only, so they need no hash.
+A unit that is matched now (src/<unit>.c) is no longer an attempt: its row is listed as `matched` (remove it), not a failure.
+scripts/mipsdiff/mipsdiff.py --record writes the column; scripts/passthrough_census.py --check runs --check (docs/PORT.md)."""
+import hashlib, os, re, sys
+
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+VERIFIED, PENDING, UNINIT = (os.path.join(R, 'config', f) for f in ('port_verified.tsv', 'port_pending.tsv', 'port_uninit.tsv'))
+V_HEAD = '# unit\tmethod\tdate\tbase image\tsource (path@sha1-12, scripts/portstale.py)\tfunction: runs, branch directions covered, modelled library functions (docs/PORT.md "Verifying attempts")\n'
+P_HEAD = '# unit\tdate\tbase image\tsource (path@sha1-12)\tresult: what is left before it can be verified (scripts/mipsdiff/mipsdiff.py --record on a NOT VERIFIED run)\n'
+
+
+def func_text(path, name):
+    """the definition of `name` in a C file: from the start of its line to the matching brace, or None"""
+    t = open(os.path.join(R, path), errors='replace').read()
+    m = re.search(r'^[^\n;{}]*\b%s\s*\([^;{]*\)\s*\{' % re.escape(name), t, re.M)
+    if not m: return None
+    i = m.end(); depth = 1
+    while i < len(t) and depth: depth += {'{': 1, '}': -1}.get(t[i], 0); i += 1
+    return t[m.start():i]
+
+
+def source_of(unit, fn=None):
+    """(path, function or None) of a table row: unit rows hash the whole file, host:/recomp: rows one function"""
+    if unit.startswith('host:'):
+        name = unit[5:]; d = os.path.join(R, 'port/sdk/pure')
+        for f in sorted(os.listdir(d)):
+            if f.endswith('.c') and func_text(os.path.join('port/sdk/pure', f), name): return os.path.join('port/sdk/pure', f), name
+        return None, name
+    if unit.startswith('recomp:'): return 'build/port/gen/recomp.c', unit[7:]
+    for d in ('nonmatching', 'src'):
+        p = os.path.join(d, unit + '.c')
+        if os.path.exists(os.path.join(R, p)): return p, None
+    return None, None
+
+
+def digest(path, fn=None):
+    if path is None or not os.path.exists(os.path.join(R, path)): return None
+    data = (func_text(path, fn) or '').encode() if fn else open(os.path.join(R, path), 'rb').read()
+    return hashlib.sha1(data).hexdigest()[:12] if data else None
+
+
+def stamp_of(unit):
+    p, fn = source_of(unit)
+    h = digest(p, fn)
+    return '%s@%s' % (p, h) if h else '-'
+
+
+def _rows(path):
+    if not os.path.exists(path): return []
+    return [l.rstrip('\n').split('\t') for l in open(path) if l.strip() and not l.startswith('#')]
+
+
+def state(unit, recorded):
+    """(state, detail): ok / STALE / NOHASH / matched / missing"""
+    p, fn = source_of(unit)
+    if p and p.startswith('src/') and not unit.startswith(('host:', 'recomp:')): return 'matched', p
+    if p is None: return 'missing', 'no source found'
+    now = digest(p, fn)
+    if not recorded or recorded == '-' or '@' not in recorded: return 'NOHASH', '%s@%s' % (p, now)
+    rp, rh = recorded.rsplit('@', 1)
+    if rp != p: return 'STALE', 'source moved: recorded %s, now %s' % (rp, p)
+    if now != rh: return 'STALE', 'source changed since the check: recorded %s, now %s' % (rh, now)
+    return 'ok', recorded
+
+
+def report():
+    """[(table, unit, extra, state, detail)]"""
+    out = []
+    for c in _rows(VERIFIED):
+        c += [''] * 6; out.append(('port_verified', c[0], '', *state(c[0], c[4])))
+    for c in _rows(PENDING):
+        c += [''] * 5; st, d = state(c[0], c[3])
+        out.append(('port_pending', c[0], c[4], 're-check' if st in ('STALE', 'NOHASH') else st, d))
+    for c in _rows(UNINIT):
+        c += [''] * 7
+        if c[2] != 'attempt': continue
+        unit = unit_of_function(c[0])
+        out.append(('port_uninit', unit or c[0], '%s %s' % (c[0], c[1]), *(state(unit, c[6]) if unit else ('missing', 'no unit defines ' + c[0]))))
+    return out
+
+
+_defs = None
+def unit_of_function(fn):
+    """the attempt unit whose file defines fn (nonmatching/ first)"""
+    global _defs
+    if _defs is None:
+        _defs = {}
+        for d in ('nonmatching', 'src'):
+            for f in sorted(os.listdir(os.path.join(R, d))):
+                if not f.endswith('.c'): continue
+                for m in re.finditer(r'^[^\n;{}#]*\b(\w+)\s*\([^;{]*\)\s*\{', open(os.path.join(R, d, f), errors='replace').read(), re.M):
+                    _defs.setdefault(m.group(1), f[:-2])
+    return _defs.get(fn)
+
+
+def stamp():
+    """backfill rows without a source column with the current hash (assumes the current source is the checked one)"""
+    n = 0
+    L = open(VERIFIED).read().split('\n') if os.path.exists(VERIFIED) else []
+    out = [V_HEAD.rstrip('\n')]
+    for l in L:
+        if not l.strip() or l.startswith('#'): continue
+        c = l.split('\t')
+        if len(c) == 5: c = c[:4] + [stamp_of(c[0])] + c[4:]; n += 1      # the old layout: unit, method, date, base, notes
+        elif c[4] in ('', '-'): c[4] = stamp_of(c[0]); n += 1
+        out.append('\t'.join(c))
+    open(VERIFIED, 'w').write('\n'.join(out) + '\n')
+    if os.path.exists(UNINIT):
+        L = open(UNINIT).read().split('\n'); out = []
+        for l in L:
+            if not l.strip(): continue
+            if l.startswith('#'):
+                out.append(l if 'source' in l else l + '\tsource for side attempt (path@sha1-12, scripts/portstale.py)'); continue
+            c = l.split('\t') + [''] * (7 - len(l.split('\t')))
+            if c[2] == 'attempt' and c[6] in ('', '-'):
+                u = unit_of_function(c[0]); c[6] = stamp_of(u) if u else '-'; n += 1
+            out.append('\t'.join(c[:7]).rstrip('\t') if c[2] != 'attempt' else '\t'.join(c[:7]))
+        open(UNINIT, 'w').write('\n'.join(out) + '\n')
+    if not os.path.exists(PENDING): open(PENDING, 'w').write(P_HEAD)
+    return n
+
+
+def record_pending(unit, base, result):
+    """a NOT VERIFIED mipsdiff run: (re)write the unit's row in config/port_pending.tsv"""
+    import time
+    rows = [c for c in _rows(PENDING) if c[0] != unit]
+    rows.append([unit, time.strftime('%Y-%m-%d'), base, stamp_of(unit), result])
+    open(PENDING, 'w').write(P_HEAD + ''.join('\t'.join(c) + '\n' for c in rows))
+
+
+def drop_pending(unit):
+    if os.path.exists(PENDING):
+        rows = [c for c in _rows(PENDING) if c[0] != unit]
+        open(PENDING, 'w').write(P_HEAD + ''.join('\t'.join(c) + '\n' for c in rows))
+
+
+def check(quiet=False):
+    """lines to print and whether the check fails"""
+    lines = []; bad = 0
+    for table, unit, extra, st, d in report():
+        if st in ('STALE', 'NOHASH'):
+            bad += 1; lines.append('%s\t%s\t%s%s: %s (re-verify: scripts/mipsdiff/mipsdiff.py check ... --record)' % (st, table, unit, ' ' + extra if extra else '', d))
+        elif st in ('re-check', 'matched', 'missing'):
+            lines.append('%s\t%s\t%s%s: %s' % (st, table, unit, ' ' + extra if extra else '', d))
+    lines.append('# port sources: %d row%s stale or without a hash' % (bad, '' if bad == 1 else 's'))
+    return lines, bad > 0
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if a == ['--stamp']: print('stamped %d rows' % stamp()); sys.exit(0)
+    if a == ['--check']:
+        lines, bad = check(); print('\n'.join(lines)); sys.exit(1 if bad else 0)
+    if a: print(__doc__); sys.exit(2)
+    for r in report(): print('\t'.join(r))

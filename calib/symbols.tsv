@@ -2961,7 +2961,6 @@
 0x15dbf0	scene_WinQuoteExit	likely
 0x170ae0	scene_ContinueExit	likely
 0x17bca0	scene_AttractTitleExit	confirmed
-0x1E0BEE4	g_padBits	-
 0x9BD4B8	g_lzCtx	-
 0x9BD4C0	g_lzSrc	-
 0x9BD4C8	g_lzDst	-

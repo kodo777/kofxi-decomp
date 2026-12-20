@@ -37,6 +37,14 @@ docs/PORT-STATCHECK.md. This file is the working guide: how to build and run, an
     (0x1A49D0, 0x1A54F0, 0x312C20). The port build now fails on -Wreturn-type (other warnings: build/port/gobj/**.warn). A result that depends on an unmarked case is not trusted.
 
 ## Verifying attempts (scripts/mipsdiff, decision B of 2026-12-19)
+Source hashes (user rule, 2026-12-20): every config/port_verified.tsv row carries the source it was verified on (path@sha1-12:
+the whole attempt file for a unit, the function's own text for host:/recomp: rows), as do config/port_uninit.tsv rows on the
+attempt side; config/port_pending.tsv lists attempts checked but not verified (what is left, same hash). `scripts/portstale.py
+--check` (run by `passthrough_census.py --check`, so by every test-batch run) fails when a verified attempt changed since its
+check: re-run `mipsdiff.py check ... --record`. A pending row whose source changed shows `re-check`.
+Static address check (user rule, 2026-12-20): `scripts/addrcheck.py --check` (also in the census): the global addresses an
+attempt's object refers to (HI16/LO16 pairs, R_MIPS_26) must be among those the original code of the same functions forms
+(lui pairs, jal/j targets); exceptions with their reason in config/addrcheck_known.tsv.
 An unmatched attempt runs in the port only once it is verified (config/port_verified.tsv; portgen links the rest as traps,
 PORT_ATTEMPTS=explore runs them anyway for exploration only). Verification compares the original MIPS with the attempt compiled
 by CodeWarrior, both run in one R5900 interpreter (scripts/mipsdiff/ee.py), so FPU modelling cannot create or hide a difference.

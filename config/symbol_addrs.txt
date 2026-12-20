@@ -12640,7 +12640,6 @@ g_challenge = 0x1DFBED0; // size:0x48
 g_1dfbf18 = 0x1DFBF18;
 g_1dfbf20 = 0x1DFBF20;
 g_1dfbf28 = 0x1DFBF28;
-g_padBits = 0x1E0BEE4;
 g_1000a000 = 0x1000A000;
 g_70000000 = 0x70000000;
 g_70000060 = 0x70000060;
