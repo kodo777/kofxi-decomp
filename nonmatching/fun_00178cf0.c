@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 78.9% (target 5476 bytes, ours 4844): frame layout matches (locals declared ang, c, quad, in, ptrs; ptrs[i] passed as rotate's 4th arg). Gap: angle cases 45/135/225/315. Target converts g and b mixes twice from the same float regs (we CSE them away) and masks each mix 0xffff, 0xffff, then 0xff at pack; block u16 locals fold to andi 0xff, function-scope u32 locals got only part of the 0xffff. Source shape: r=mix(c1[0],c2r), g=mix(c1[1],c1[1]), b=mix(c2b,c2b), mix=a*wa+b*wb to u32, second set swaps weights. Also untried: nested pack(alpha,mix(),..) calls, u8 local for g_9bb570 (andi t3,0xff). */
+/* NON-MATCHING best attempt: best 95.9% (5448 vs 5476 bytes): angle cases now match (78.9->95.0%): mix() returns float, g/b mixes computed once into float locals fg/fb and converted twice (g1=fg; g2=fg) into function-scope u16 r1..b2, pack takes u16 params. Block-1 scaled col as one expression of (unsigned int)(r*ratio)<<16 casts; depth = 0.01 * (float)(f19+200) gives the target's fptodp. Left: (1) rotate loop: target stores ptrs[i]=&quad[i].x AND passes &quad[i].x in a3 (passing &quad[i].x alone drops the store and s4/0x110 frame; passing ptrs[i] reloads it) - try rotate(..., ptrs[i] = &quad[i].x); (2) prelude: target loads &g_9bb580 first, f19 compared un-masked then andi 0xff before +200; (3) block 1: target loads g_9bb570 after computing col (ours hoists it), block 2 reuses it with andi t3,0xff before the index (ours no andi) - try a u8/int local for g_9bb570 or reversed compare g_9bb570 > o->f19. */
 #include "symbols.h"
 
 extern unsigned char g_9bb581[];
@@ -45,12 +45,12 @@ typedef struct {
     Grad178CF0 grad;
 } Obj178CF0;
 
-static inline unsigned short mix(unsigned int a, unsigned int b, float wa, float wb)
+static inline float mix(unsigned int a, unsigned int b, float wa, float wb)
 {
-    return (unsigned int)(a * wa + b * wb);
+    return a * wa + b * wb;
 }
 
-static inline int pack(int a, unsigned int r, unsigned int g, unsigned int b)
+static inline int pack(int a, unsigned short r, unsigned short g, unsigned short b)
 {
     return (a << 24) | ((r & 0xFF) << 16) | ((g & 0xFF) << 8) | (b & 0xFF);
 }
@@ -74,14 +74,15 @@ void FUN_00178cf0(Obj178CF0 *o)
     Vtx178CF0 quad[4];
     Vec178CF0 in[4];
     float *ptrs[4];
-    unsigned int r1, g1, b1, r2, g2, b2;
+    unsigned short r1, g1, b1, r2, g2, b2;
+    float fg, fb;
 
     if (*(signed char *)&g_9bb580[o->f19 * 2] == 1 && o->f19 == g_9bb570 && o->fAC != 0xFF) {
         return;
     }
     gr = &o->grad;
     tm = o->f30;
-    depth = 0.01 * (o->f19 + 200);
+    depth = 0.01 * (float)(o->f19 + 200);
     o->f2C = depth;
     quad[0].z = depth;
     quad[1].z = depth;
@@ -110,10 +111,7 @@ void FUN_00178cf0(Obj178CF0 *o)
             col = (alpha << 24) | (r << 16) | (g << 8) | b;
             if (o->f19 < g_9bb570 && *(signed char *)&g_9bb580[g_9bb570 * 2] == 1) {
                 ratio = (0xFF - g_9bb581[g_9bb570 * 2]) / 255.0f;
-                r = r * ratio;
-                g = g * ratio;
-                b = b * ratio;
-                col = (alpha << 24) | (r << 16) | (g << 8) | b;
+                col = (alpha << 24) | ((unsigned int)(r * ratio) << 16) | ((unsigned int)(g * ratio) << 8) | (unsigned int)(b * ratio);
             }
         }
         quad[0].color = col;
@@ -138,11 +136,13 @@ void FUN_00178cf0(Obj178CF0 *o)
                 break;
             case 45:
                 r1 = mix(gr->c1[0], r, t, u);
-                g1 = mix(gr->c1[1], gr->c1[1], t, u);
-                b1 = mix(b, b, t, u);
+                fg = mix(gr->c1[1], gr->c1[1], t, u);
+                g1 = fg;
+                fb = mix(b, b, t, u);
+                b1 = fb;
                 r2 = mix(gr->c1[0], r, u, t);
-                g2 = mix(gr->c1[1], gr->c1[1], u, t);
-                b2 = mix(b, b, u, t);
+                g2 = fg;
+                b2 = fb;
                 quad[1].color = pack(alpha, r1, g1, b1);
                 quad[2].color = pack(alpha, r2, g2, b2);
                 break;
@@ -152,11 +152,13 @@ void FUN_00178cf0(Obj178CF0 *o)
                 break;
             case 135:
                 r1 = mix(gr->c1[0], r, t, u);
-                g1 = mix(gr->c1[1], gr->c1[1], t, u);
-                b1 = mix(b, b, t, u);
+                fg = mix(gr->c1[1], gr->c1[1], t, u);
+                g1 = fg;
+                fb = mix(b, b, t, u);
+                b1 = fb;
                 r2 = mix(gr->c1[0], r, u, t);
-                g2 = mix(gr->c1[1], gr->c1[1], u, t);
-                b2 = mix(b, b, u, t);
+                g2 = fg;
+                b2 = fb;
                 quad[1].color = col2;
                 quad[0].color = pack(alpha, r2, g2, b2);
                 quad[3].color = pack(alpha, r1, g1, b1);
@@ -167,11 +169,13 @@ void FUN_00178cf0(Obj178CF0 *o)
                 break;
             case 225:
                 r1 = mix(gr->c1[0], r, t, u);
-                g1 = mix(gr->c1[1], gr->c1[1], t, u);
-                b1 = mix(b, b, t, u);
+                fg = mix(gr->c1[1], gr->c1[1], t, u);
+                g1 = fg;
+                fb = mix(b, b, t, u);
+                b1 = fb;
                 r2 = mix(gr->c1[0], r, u, t);
-                g2 = mix(gr->c1[1], gr->c1[1], u, t);
-                b2 = mix(b, b, u, t);
+                g2 = fg;
+                b2 = fb;
                 quad[0].color = col2;
                 quad[1].color = pack(alpha, r2, g2, b2);
                 quad[2].color = pack(alpha, r1, g1, b1);
@@ -182,11 +186,13 @@ void FUN_00178cf0(Obj178CF0 *o)
                 break;
             case 315:
                 r1 = mix(gr->c1[0], r, t, u);
-                g1 = mix(gr->c1[1], gr->c1[1], t, u);
-                b1 = mix(b, b, t, u);
+                fg = mix(gr->c1[1], gr->c1[1], t, u);
+                g1 = fg;
+                fb = mix(b, b, t, u);
+                b1 = fb;
                 r2 = mix(gr->c1[0], r, u, t);
-                g2 = mix(gr->c1[1], gr->c1[1], u, t);
-                b2 = mix(b, b, u, t);
+                g2 = fg;
+                b2 = fb;
                 quad[2].color = col2;
                 quad[0].color = pack(alpha, r1, g1, b1);
                 quad[3].color = pack(alpha, r2, g2, b2);
@@ -223,7 +229,7 @@ void FUN_00178cf0(Obj178CF0 *o)
                 ptrs[i] = &quad[i].x;
                 in[i].y = quad[i].y;
                 in[i].z = depth;
-                math_rotatePointAroundPivot(c, &in[i].x, ang, ptrs[i]);
+                math_rotatePointAroundPivot(c, &in[i].x, ang, &quad[i].x);
             }
         }
         gfx_queuePolygon(quad, 4);
