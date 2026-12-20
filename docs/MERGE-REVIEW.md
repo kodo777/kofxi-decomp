@@ -160,6 +160,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x3007F0-0x3008E0 | 3 | gfx | gfx_startProgressiveFlow .. gfx_progressiveRevert | - | - |
 | 0x3008E0-0x300EB0 | 8 | net | net_kddiShowMessageConfirm .. net_showBootMenuPrompt | - | - |
 | 0x301110-0x3013A0 | 3 | menu | menu_getMessageImageEntry .. menu_flushMessageTiles | - | - |
+| 0x301890-0x301AE0 | 3 | gfx | gfx_initUiQuadBuffers .. gfx_resetUiPacketPtr | - | - |
 | 0x3021D0-0x302D60 | 11 | gfx | gfx_uploadUiSharedTexture .. gfx_drawUiFullScreenImage | - | - |
 | 0x303170-0x303480 | 3 | gfx | gfx_sortUiQuadsByDepth .. gfx_flushUiQuads | - | - |
 | 0x303640-0x3036C0 | 3 | gfx | gfx_swapQueue .. gfx_isTexUploadDone | - | - |
@@ -206,7 +207,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x3369A0-0x336C10 | 3 | menu | menu_isButtonPressed .. menu_checkButtonWithSound | - | - |
 | 0x336CA0-0x336E10 | 3 | opts | opts_resetDisplay .. opts_resetAllDefaults | - | - |
 | 0x336FE0-0x337E70 | 3 | practice | practice_updateDummy .. practice_updateDummyJump | - | - |
-| 0x339A90-0x339E90 | 3 | pause | pause_practiceSettingsConfirmCharaSelect .. pause_drawPracticeConfirm | 0x3383D0-0x339F20 not all matched | - |
+| 0x339A90-0x339E90 | 3 | pause | pause_practiceSettingsConfirmCharaSelect .. pause_drawPracticeConfirm | 0x3383D0-0x339F20 all matched | - |
 | 0x339FF0-0x33A5F0 | 5 | practice | practice_clampOpts .. practice_quitToModeSetup | - | - |
 | 0x33A6F0-0x33AE30 | 11 | practice | practice_reloadFight .. practice_pickRandomStage | 0x33AD30-0x33DDA0 not all matched | - |
 | 0x33CFC0-0x33DDA0 | 3 | practice | practice_deleteInputAtCursor .. practice_updateInputComposer | 0x33AD30-0x33DDA0 not all matched | - |
@@ -240,4 +241,4 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x357EC0-0x358030 | 4 | unlock | unlock_queueFlag .. unlock_queueByGameCount | - | - |
 | 0x358030-0x358350 | 3 | scene | scene_NewChallenger .. scene_NewChallengerAllUnlockedWait | 0x358030-0x3581E0 all matched | - |
 
-232 runs, 1923 units; 6 reviewed (config/merge_review.tsv).
+233 runs, 1926 units; 6 reviewed (config/merge_review.tsv).
