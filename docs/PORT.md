@@ -131,7 +131,7 @@ the callees it pulls in):
 - 0x1A77F0 and 0x1A7B70 (boot-time GS/VIF setup reached from sys_main, names to confirm): identify first; clean C.
 Order: the replacements follow M0 (they change no behaviour); a new stopgap needs a line here when it is added.
 
-## M0: links and starts (headless to the frame loop)
+## M0: links and starts (headless to the frame loop) - done 2026-12-20
 Done when the game runs N frames headless without a trap, the boot state matches a PCSX2 capture, and a trap report lists
 the library functions M1 needs next.
 
@@ -162,8 +162,11 @@ Steps (status 2026-12-19):
    the Timer 1 overflow count, pad DMA buffers, an RPC client, the power-off thread's stack, the newlib heap, the main stack;
    194 words), library work areas (referenced only by library code, listed by owner; 2,026 words: CRI ADX, SIF, libc, cdvd,
    pad, sdr), and game globals: 0 differ. The trap report: `--attempts --frames 6000` reaches no stub and no trap.
-   Still open before M0 closes: an fnstat MATCH for the reimplemented functions with game-visible results (rand/srand), and
-   the heap start's confirmation (port/sdk/libc.c malloc: a capture after the game's call).
+   The two items left after it, closed the same day without a capture: srand/rand moved to port/sdk/pure/libc.c and
+   verified by mipsdiff against the original (host rows, 20,000 runs each on the three snapshots, 0 differences; the
+   equivalence check of the 2026-12-20 split, no hardware involved); the heap start read from the snapshots already taken
+   (EE newlib rounds chunks to 16 bytes, so file_initFileSystem's 82-byte request is the 0x60 chunk at 0x1DFC398 in all
+   three; the port's malloc now gives the same address and size word). M0 is done.
 
 Gates on every step:
 - `scripts/passthrough_census.py --check`, `make check-nonmatching`, and `make verify` MATCH whenever a matched file is touched.
@@ -173,7 +176,8 @@ Gates on every step:
   areas the port does not emulate (CRI ADXT work buffers and partition buffer, IOP-side state) are masked and listed.
 - Boot state: the arena at the first `sceGsSyncV` is compared with a PCSX2 RAM capture at the same point (fnstat compare, with
   its noise masks). M0 closes only when the game globals match, apart from listed IOP/clock-dependent bytes.
-- Reimplemented functions with game-visible results (rand/srand at least) get an fnstat MATCH before M0 closes.
+- Reimplemented functions with game-visible results (rand/srand at least) are verified against the original before M0
+  closes: by mipsdiff when they touch no hardware (port/sdk/pure), by fnstat at M1 otherwise (the platform layer).
 - test-batch `--full` before merging port-m0; make verify MATCH after the merge.
 
 Needed from the user: one PCSX2 capture at the first vsync after boot (the exact steps are given when the port reaches the
