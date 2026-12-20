@@ -4,7 +4,7 @@ Writes build/draft/<FUN_name>.s and prints the m2c result. Unmapped data/call ta
 import json, os, re, subprocess, sys
 addr = int(sys.argv[1], 0)
 A = sorted(int(k, 16) for k in json.load(open('build/labels.json')))
-end = next(s for s in A if s > addr and s % 16 == 0)
+end = min(0x358400, next((s for s in A if s > addr and s % 16 == 0), 0x358400))   # code ends at 0x358400
 name = 'FUN_%08x' % addr
 for l in open('config/symbol_addrs.txt'):
     m = re.match(r'(\w+) = 0x0*%X;' % addr, l)

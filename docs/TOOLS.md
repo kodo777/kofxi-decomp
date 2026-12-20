@@ -544,6 +544,13 @@ of every open row to build/similar_open.tsv in under a second.
   IRO_LocateFather_Cut_And_Paste_Without_Nopping becomes a Nop (expr NULL, IROLF_Reffed cleared); an int constant gets
   `u.node->rtype = unk18`. The mark pass and the CP type checker are the bulk.
 
+## Save-style census (scripts/sqcensus.py, config/sq_lib_known.tsv; 2026-12-21)
+CodeWarrior saves callee-saved registers with `sq`, every GCC-built library here (Sony, libc, CRI, network) with `sd` (docs/CLASSIFICATION.md
+'Update 2026-12-21'). `python3 -I scripts/sqcensus.py [--check]` lists library-labelled functions (build/labels.json minus
+config/false_starts.tsv) with an `sq` save of s0-s7/fp/ra to the stack; `--check` exits 1 on one not in config/sq_lib_known.tsv (addr, reason).
+`passthrough_census.py --check` runs it, so test-batch does on every pass. A new finding: relabel it game in config/label_overrides.tsv after a
+look at callers and callees (a pilot compile settles it), or list it as a reviewed exception (0x129B68: Sony region, CRI callers only).
+
 ## Register pass-through census (scripts/passthrough_census.py, config/passthrough_known.tsv; 2026-12-13)
 Finds C that matches only because a MIPS register carries a value the C does not name: a function reading an argument
 register its C does not declare (`reads`), a caller using the v0 of a function whose C is void (`void-used`), a call with

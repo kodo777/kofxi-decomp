@@ -293,6 +293,7 @@
 0x1229D8	dpmul	guess
 0x122EC8	litodp	guess
 0x122F78	dptoul	guess
+0x122970	dpsub	guess
 0x19f120	rand_unitFloat	guess
 0x415AA0	g_415aa0	-
 0x1a49d0	pool_allocSlot9eb900	guess

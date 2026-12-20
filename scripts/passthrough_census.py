@@ -7,6 +7,7 @@ right bytes only because MIPS registers carry a value the C does not name. Nativ
         subject = the callee, or the registers for `reads`); a known entry no longer found is listed (remove it).
         --check also runs scripts/portstale.py --check (a port verification whose attempt source changed since, or has no
         hash, fails) and scripts/addrcheck.py --check (an attempt referring to a global address its original never forms fails)
+        and scripts/sqcensus.py --check (a library-labelled function with sq saves not in config/sq_lib_known.tsv fails)
 
 Three kinds, read from the original code (scripts/fnstat/fnstat.py RegFlow: linear scans, delay slots, callees reached first
 counted recursively; no control flow, so these are candidates to read, not proofs):
@@ -290,10 +291,11 @@ def main(argv):
         print('# passthrough census: %d finding%s, %d known, %d new' % (len(keys), '' if len(keys) == 1 else 's', len(keys & set(known)), len(new)))
         # the port's verification tables against the current sources, and the attempts' global addresses against the original's
         sys.path.insert(0, os.path.join(ROOT, 'scripts'))
-        import portstale, addrcheck
+        import portstale, addrcheck, sqcensus
         pl, pbad = portstale.check(); print('\n'.join(pl))
         al, abad = addrcheck.run(addrcheck.all_units()); print('\n'.join(l for l in al if not l.startswith('known')))
-        return 1 if (new or pbad or abad) else 0
+        sl, sbad = sqcensus.run(); print('\n'.join(l for l in sl if not l.startswith('known')))   # library labels with CW-style sq saves
+        return 1 if (new or pbad or abad or sbad) else 0
     kinds = {}
     for d, _, _, k, _ in found: kinds[(d, k)] = kinds.get((d, k), 0) + 1
     print('# ' + ', '.join('%s %s: %d' % (d, k, v) for (d, k), v in sorted(kinds.items())) if found else '# no findings')

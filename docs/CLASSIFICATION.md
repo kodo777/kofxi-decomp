@@ -28,7 +28,7 @@ A final smoothing step gives any run under 500 bytes the class of its larger nei
 `build/classify_report.txt`; the main ones:
 - 19 small "game" runs inside the SDK/library areas (e.g. 0x10D0E0, 0x111F40 (1,592 B, 100% of 47 edges to library), 0x118250, 0x1189E0, 0x274700 (10 functions), 0x279BE0 (7,032 B), 0x2FC520 (27 functions, 960 B)) -> library.
 - 6 "library" runs inside game code -> game, among them **0x16B8D0 (88 functions, 20,640 B, all 16-aligned, 100% of 385 edges to game)**, which the old delay-slot HMM had called library, and 0x160790, 0x171B30.
-- Kept as library although surrounded by game and 16-aligned: 0x15A150 (19 functions, 5.9 KB, 94% aligned), 0x178CF0 (2 functions, 5.7 KB), 0x31B5E0 (2), 0x324E30 (3, 9.2 KB). These need a hand look when the neighbouring game files are split. 2026-12-20: 0x1789E0, 0x178CF0 and 0x17A260 relabelled game (config/label_overrides.tsv): their only caller is result_objTask and they call only game code; the port reached them at the title screen.
+- Kept as library although surrounded by game and 16-aligned: 0x15A150 (19 functions, 5.9 KB, 94% aligned), 0x178CF0 (2 functions, 5.7 KB), 0x31B5E0 (2), 0x324E30 (3, 9.2 KB). These need a hand look when the neighbouring game files are split. 2026-12-20: 0x1789E0, 0x178CF0 and 0x17A260 relabelled game (config/label_overrides.tsv): their only caller is result_objTask and they call only game code; the port reached them at the title screen. **2026-12-21: the three remaining pockets are game code too** (0x15A150 is inside the relabelled run 0x159FA0-0x15C2F0; 0x31B5E0 and 0x324E30 relabelled), see 'Update 2026-12-21' below.
 
 ## The "544 functions" review
 Before: 544 library-labelled functions had only game callers (possible game leaf helpers). With the alignment rule and the pocket review this is **81**
@@ -73,6 +73,29 @@ addresses each function references (string/table pools follow link order), `.rod
 ## Update 2026-10-30: branch-likely removed from the HMM
 CodeWarrior emits beql/bnel (see MATCHING-TIPS), and the fitted rates were nearly equal (game 0.21-0.23, library 0.17), so `scripts/segment.py` now ignores branch-likely
 (`SEG_LIKELY=1` brings it back, `SEG_NOP=0` also drops the nop-slot term). Re-run `make classify` pipeline (segment, classify), then `make split`, `make verify` (MATCH):
-- **0 functions change library -> game. 57 change game -> library** (2751 -> 2694 game): all 16-aligned, nop-slot ratio 0.10 (library-like), 27 of them had a branch-likely that had pushed them to game. Runs: 0x15B880 (8), 0x2FDCA0 (3), 0x30BB90 (6), 0x34BB50 (29), 0x34D7B0 (5) and 6 singles. None is in a C unit; all were `todo`, so they left the queue (2676 queued). They are probably 16-aligned GCC code.
+- **0 functions change library -> game. 57 change game -> library** (2751 -> 2694 game): all 16-aligned, nop-slot ratio 0.10 (library-like), 27 of them had a branch-likely that had pushed them to game. Runs: 0x15B880 (8), 0x2FDCA0 (3), 0x30BB90 (6), 0x34BB50 (29), 0x34D7B0 (5) and 6 singles. None is in a C unit; all were `todo`, so they left the queue (2676 queued). They are probably 16-aligned GCC code. **Wrong (2026-12-21)**: those runs use CodeWarrior's `sq` saves and pilot C compiles to them exactly; relabelled game, see 'Update 2026-12-21'.
 - Alignment-only variant (no codegen term at all, SEG_NOP=0): 2793 game, +42 library -> game, but those are the known library pockets (0x15A150, 0x178CF0, 0x31B5E0, 0x324E30, 0x2FD030 ...) with nop-slot ratio 0.08. Not adopted: alignment alone cannot separate 16-aligned GCC code. The 42 are NOT queued.
 - New UNCERTAIN runs in the report: game 0x118250 (5), 0x30C060 (9), 0x316BB0 (9); library 0x1789E0 (4), 0x34C2C0 (29).
+
+## Update 2026-12-21: save style separates game from every library; 76 functions relabelled game
+Audit of every library label pinned or with P(game) > 0.1 (callers, callees, strings, address range; tables in build/audit/, gitignored), then a
+compiler fingerprint and a pilot compile of one function per candidate run.
+- **Save style.** Functions that save callee-saved registers: matched CodeWarrior 1,297 of 1,300 `sq` only (3 use both, 0 `sd` only); Sony/libc
+  region 0x100000-0x12EF50 426 of 427 `sd` only (libgraph, libcdvd, libpad, libdma, libmc, sif, kernel, libvu0, libgcc all `sd`); CRI 1,512 `sd`,
+  network 2,380 `sd`, 0 `sq` in either. The one library exception is 0x129B68 (Sony region, only CRI callers; stays library). So `sq` saves mark
+  CodeWarrior code against Sony as well as CRI and network; alignment does not (every CW function is 16-aligned, so are about half of the library ones).
+  scripts/sqcensus.py now fails `passthrough_census.py --check` (and so test-batch) on a library-labelled function with `sq` saves not in
+  config/sq_lib_known.tsv.
+- **Pilots** (our compiler, build/audit/pilot.py: words compared by position, relocations by symbol address): exact match 0x15AB90, 0x34C870,
+  0x30BF00, 0x358350; near 0x17A360 (2 words swapped), 0x15AF80 (one word scheduled differently), 0x324E30 (registers only); same instruction
+  shape but not near: 0x316370 (92.6%), 0x31BDA0 (87.4%), 0x1A7B70 (91.1%).
+- **Relabelled game** (config/label_overrides.tsv, user decision): runs 0x159FA0-0x15C2F0 (27 functions; replaces the old borderline `lib` pin of
+  0x159FA0), 0x34BB50-0x34DDD0 (34, the network lobby screens: installed by net_lobbyMenuLoop as task handlers; game code, not the network
+  library), 0x30BB90-0x30C060 (6), 0x314E40-0x316BB0 (3), 0x31B5E0-0x31C510 (2), and 0x358350, 0x17A360, 0x324E30, 0x1A7B70. The two
+  0x31xxxx runs call Sony functions (sceGsSetDefLoadImage, sceDmaSend, FlushCache) but build the same GIF packets as game 0x312CB0 and use the
+  game's texture-cache and packet globals; 0x1A7B70's only caller is sys_main.
+- **Boundaries.** 0x15AFAC is a false start (config/false_starts.tsv): 0x15AF80-0x15B060 is one function. 0x358350 is 104 bytes of code and zero
+  padding to the end of code at 0x358400; labels.json also has a start in the data region (0x358910), which fn.py/inc_asm.py/draft.py unit ends
+  and gen_splat_yaml.py cuts now ignore (code ends at 0x358400).
+- Totals: game 3,063 -> 3,139 labels.
+

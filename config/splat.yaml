@@ -997,7 +997,6 @@ segments:
       - [0x789C0, c, fun_001788c0]   # game
       - [0x78A90, c, fun_00178990]   # game
       - [0x78AE0, asm, game_1789e0]   # game
-      - [0x7A460, asm, lib_17a360]
       - [0x7A4D0, c, fun_0017a3d0]   # game
       - [0x7A500, c, fun_0017a400]   # game
       - [0x7A530, c, fun_0017a430]   # game
@@ -1739,6 +1738,8 @@ segments:
       - [0xA5970, c, fun_001a5870]   # game
       - [0xA59D0, c, fun_001a58d0]   # game
       - [0xA64B0, asm, game_1a63b0]   # game
+      - [0xA7C70, asm, game_1a7b70]   # game
+      - [0xA7E60, asm, lib_1a7d60]
       - [0x103A40, c, fun_00203940]   # game
       - [0x103A60, c, fun_00203960]   # game
       - [0x103AE0, c, fun_002039e0]   # game
@@ -2113,7 +2114,6 @@ segments:
       - [0x20BB60, c, fun_0030ba60]   # game
       - [0x20BC20, c, fun_0030bb20]   # game
       - [0x20BC90, asm, game_30bb90]   # game
-      - [0x20C160, asm, game_30c060]   # game
       - [0x20C880, c, fun_0030c780]   # game
       - [0x20D7C0, c, scene_attractdemofight]   # game
       - [0x20D850, c, scene_gameplay]   # game
@@ -2157,8 +2157,7 @@ segments:
       - [0x2146A0, asm, game_3145a0]   # game
       - [0x214EA0, c, fun_00314da0]   # game
       - [0x214F40, asm, game_314e40]   # game
-      - [0x216CB0, asm, game_316bb0]   # game
-      - [0x21B6E0, asm, lib_31b5e0]
+      - [0x215800, asm, game_315700]   # game
       - [0x21C610, c, fun_0031c510]   # game
       - [0x21C980, c, fun_0031c880]   # game
       - [0x21CAD0, asm, game_31c9d0]   # game
@@ -2245,6 +2244,7 @@ segments:
       - [0x224330, c, fun_00324230]   # game
       - [0x224360, c, fun_00324260]   # game
       - [0x224F30, asm, game_324e30]   # game
+      - [0x2251E0, asm, lib_3250e0]
       - [0x227340, asm, game_327240]   # game
       - [0x227D80, c, fun_00327c80]   # game
       - [0x227D90, c, fun_00327c90]   # game

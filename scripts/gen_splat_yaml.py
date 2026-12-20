@@ -8,7 +8,7 @@ OFF = 0xFFF00
 CODE_LO, CODE_HI = 0x100000, 0x358400
 DATA_SPLIT = 0x3D4700            # .data | .rodata estimate (docs/DATA-LAYOUT.md)
 e = open(os.environ.get('ORIG', 'orig/SLPS_256.60'), 'rb').read()
-lab = json.load(open('build/labels.json')); A = sorted(int(k, 16) for k in lab)
+lab = json.load(open('build/labels.json')); A = sorted(a for a in (int(k, 16) for k in lab) if a < CODE_HI)   # labels.json also has starts in the data region (0x358910): never a code cut
 SPURIOUS = {a for a in A if a % 8}          # jal targets inside a function (5 of them); never a cut point
 sz = {A[i]: (A[i + 1] if i + 1 < len(A) else CODE_HI) - A[i] for i in range(len(A))}
 runs = []

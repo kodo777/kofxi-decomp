@@ -1,5 +1,4 @@
 # addr	label	reason : applied by scripts/classify.py after smoothing
-0x159fa0	lib	borderline (P(game) 0.47-0.50); pinned so adding extra_starts did not flip it
 0x1789e0	game	game code (2026-12-20): only caller result_objTask (game), calls only game code (result_getResData, gfx_queueSprite) and the soft-double helpers; no strings; was pinned lib as borderline (0.19-0.20)
 0x178cf0	game	game code (2026-12-20): only caller result_objTask; calls math_rotatePointAroundPivot, gfx_queuePolygon and the soft-double helpers; no strings (was a kept library pocket, docs/CLASSIFICATION.md)
 0x17a260	game	game code (2026-12-20): only caller result_objTask; calls gfx_queueCircle and the soft-double helpers; no strings
@@ -22,3 +21,79 @@
 0x2fdd00	game	save/options pocket labelled lib by the HMM: CW prologue (sq s0 / sd ra) like 0x2FDFA0, game RAM, called by matched save_* code; Mad Gear RE: save build/read/checksums (docs/PRIOR-ART-3.md, 2026-12-12)
 0x2fdd60	game	save/options pocket labelled lib by the HMM: CW prologue (sq s0 / sd ra) like 0x2FDFA0, game RAM, called by matched save_* code; Mad Gear RE: save build/read/checksums (docs/PRIOR-ART-3.md, 2026-12-12)
 0x2fde60	game	save/options pocket labelled lib by the HMM: CW prologue (sq s0 / sd ra) like 0x2FDFA0, game RAM, called by matched save_* code; Mad Gear RE: save build/read/checksums (docs/PRIOR-ART-3.md, 2026-12-12)
+0x159fa0	game	game code (2026-12-21 library-label audit, sq saves): effect-handler run 0x159FA0-0x15C2F0: pilot 0x15AB90 exact match; same family as matched fx_cmdSpawnFollowAnim10
+0x15a150	game	game code (2026-12-21 library-label audit, sq saves): effect-handler run 0x159FA0-0x15C2F0: pilot 0x15AB90 exact match; same family as matched fx_cmdSpawnFollowAnim10
+0x15a2b0	game	game code (2026-12-21 library-label audit, sq saves): effect-handler run 0x159FA0-0x15C2F0: pilot 0x15AB90 exact match; same family as matched fx_cmdSpawnFollowAnim10
+0x15a5a0	game	game code (2026-12-21 library-label audit, sq saves): effect-handler run 0x159FA0-0x15C2F0: pilot 0x15AB90 exact match; same family as matched fx_cmdSpawnFollowAnim10
+0x15a6f0	game	game code (2026-12-21 library-label audit, sq saves): effect-handler run 0x159FA0-0x15C2F0: pilot 0x15AB90 exact match; same family as matched fx_cmdSpawnFollowAnim10
+0x15a8a0	game	game code (2026-12-21 library-label audit, sq saves): effect-handler run 0x159FA0-0x15C2F0: pilot 0x15AB90 exact match; same family as matched fx_cmdSpawnFollowAnim10
+0x15a970	game	game code (2026-12-21 library-label audit, sq saves): effect-handler run 0x159FA0-0x15C2F0: pilot 0x15AB90 exact match; same family as matched fx_cmdSpawnFollowAnim10
+0x15ab10	game	game code (2026-12-21 library-label audit, sq saves): effect-handler run 0x159FA0-0x15C2F0: pilot 0x15AB90 exact match; same family as matched fx_cmdSpawnFollowAnim10
+0x15ab90	game	game code (2026-12-21 library-label audit, sq saves): effect-handler run 0x159FA0-0x15C2F0: pilot 0x15AB90 exact match; same family as matched fx_cmdSpawnFollowAnim10
+0x15abf0	game	game code (2026-12-21 library-label audit, sq saves): effect-handler run 0x159FA0-0x15C2F0: pilot 0x15AB90 exact match; same family as matched fx_cmdSpawnFollowAnim10
+0x15adc0	game	game code (2026-12-21 library-label audit, sq saves): effect-handler run 0x159FA0-0x15C2F0: pilot 0x15AB90 exact match; same family as matched fx_cmdSpawnFollowAnim10
+0x15aea0	game	game code (2026-12-21 library-label audit, sq saves): effect-handler run 0x159FA0-0x15C2F0: pilot 0x15AB90 exact match; same family as matched fx_cmdSpawnFollowAnim10
+0x15af80	game	game code (2026-12-21 library-label audit, sq saves): effect-handler run 0x159FA0-0x15C2F0: pilot 0x15AB90 exact match; same family as matched fx_cmdSpawnFollowAnim10
+0x15b060	game	game code (2026-12-21 library-label audit, sq saves): effect-handler run 0x159FA0-0x15C2F0: pilot 0x15AB90 exact match; same family as matched fx_cmdSpawnFollowAnim10
+0x15b250	game	game code (2026-12-21 library-label audit, sq saves): effect-handler run 0x159FA0-0x15C2F0: pilot 0x15AB90 exact match; same family as matched fx_cmdSpawnFollowAnim10
+0x15b470	game	game code (2026-12-21 library-label audit, sq saves): effect-handler run 0x159FA0-0x15C2F0: pilot 0x15AB90 exact match; same family as matched fx_cmdSpawnFollowAnim10
+0x15b590	game	game code (2026-12-21 library-label audit, sq saves): effect-handler run 0x159FA0-0x15C2F0: pilot 0x15AB90 exact match; same family as matched fx_cmdSpawnFollowAnim10
+0x15b6b0	game	game code (2026-12-21 library-label audit, sq saves): effect-handler run 0x159FA0-0x15C2F0: pilot 0x15AB90 exact match; same family as matched fx_cmdSpawnFollowAnim10
+0x15b7a0	game	game code (2026-12-21 library-label audit, sq saves): effect-handler run 0x159FA0-0x15C2F0: pilot 0x15AB90 exact match; same family as matched fx_cmdSpawnFollowAnim10
+0x15b880	game	game code (2026-12-21 library-label audit, sq saves): effect-handler run 0x159FA0-0x15C2F0: pilot 0x15AB90 exact match; same family as matched fx_cmdSpawnFollowAnim10
+0x15b9d0	game	game code (2026-12-21 library-label audit, sq saves): effect-handler run 0x159FA0-0x15C2F0: pilot 0x15AB90 exact match; same family as matched fx_cmdSpawnFollowAnim10
+0x15bb20	game	game code (2026-12-21 library-label audit, sq saves): effect-handler run 0x159FA0-0x15C2F0: pilot 0x15AB90 exact match; same family as matched fx_cmdSpawnFollowAnim10
+0x15bc30	game	game code (2026-12-21 library-label audit, sq saves): effect-handler run 0x159FA0-0x15C2F0: pilot 0x15AB90 exact match; same family as matched fx_cmdSpawnFollowAnim10
+0x15bd10	game	game code (2026-12-21 library-label audit, sq saves): effect-handler run 0x159FA0-0x15C2F0: pilot 0x15AB90 exact match; same family as matched fx_cmdSpawnFollowAnim10
+0x15bf10	game	game code (2026-12-21 library-label audit, sq saves): effect-handler run 0x159FA0-0x15C2F0: pilot 0x15AB90 exact match; same family as matched fx_cmdSpawnFollowAnim10
+0x15c030	game	game code (2026-12-21 library-label audit, sq saves): effect-handler run 0x159FA0-0x15C2F0: pilot 0x15AB90 exact match; same family as matched fx_cmdSpawnFollowAnim10
+0x15c170	game	game code (2026-12-21 library-label audit, sq saves): effect-handler run 0x159FA0-0x15C2F0: pilot 0x15AB90 exact match; same family as matched fx_cmdSpawnFollowAnim10
+0x34bb50	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34bc30	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34bde0	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34bfa0	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34c240	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34c2c0	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34c350	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34c450	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34c4e0	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34c5d0	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34c750	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34c870	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34c8c0	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34c940	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34c9f0	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34ca50	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34cb30	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34cb90	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34cc00	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34cc70	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34ccc0	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34cd10	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34cda0	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34cec0	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34cf10	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34cf90	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34d130	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34d2a0	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34d390	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34d7b0	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34d820	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34d910	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34d980	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x34db50	game	game code (2026-12-21 library-label audit, sq saves): net lobby run 0x34BB50-0x34DDD0: pilot 0x34C870 exact match; installed as screen handlers by net_lobbyMenuLoop/FUN_00348960 (task_setOrCreate, net_startScreenEnter)
+0x30bb90	game	game code (2026-12-21 library-label audit, sq saves): run 0x30BB90-0x30C060: pilot 0x30BF00 exact match; entered from stage_drawFrame
+0x30bc40	game	game code (2026-12-21 library-label audit, sq saves): run 0x30BB90-0x30C060: pilot 0x30BF00 exact match; entered from stage_drawFrame
+0x30bcc0	game	game code (2026-12-21 library-label audit, sq saves): run 0x30BB90-0x30C060: pilot 0x30BF00 exact match; entered from stage_drawFrame
+0x30bdd0	game	game code (2026-12-21 library-label audit, sq saves): run 0x30BB90-0x30C060: pilot 0x30BF00 exact match; entered from stage_drawFrame
+0x30bf00	game	game code (2026-12-21 library-label audit, sq saves): run 0x30BB90-0x30C060: pilot 0x30BF00 exact match; entered from stage_drawFrame
+0x30bf50	game	game code (2026-12-21 library-label audit, sq saves): run 0x30BB90-0x30C060: pilot 0x30BF00 exact match; entered from stage_drawFrame
+0x358350	game	game code (2026-12-21 library-label audit, sq saves): pilot exact match (104 B code + zero padding to 0x358400)
+0x17a360	game	game code (2026-12-21 library-label audit, sq saves): pilot 96.3% (two words in swapped order); called by gfx_drawWhiteFade/gfx_drawBlackFade
+0x324e30	game	game code (2026-12-21 library-label audit, sq saves): pilot shape 100% (registers only); textured sibling of matched director_drawShape, called by director_spriteTask
+0x314e40	game	game code (2026-12-21 library-label audit, sq saves): run 0x314E40-0x316BB0: pilot 0x316370 shape 92.6%; same packet code as game 0x312CB0, game globals g_1da4780/g_1da4790/g_1dc0370/g_9cb280
+0x315700	game	game code (2026-12-21 library-label audit, sq saves): run 0x314E40-0x316BB0: pilot 0x316370 shape 92.6%; same packet code as game 0x312CB0, game globals g_1da4780/g_1da4790/g_1dc0370/g_9cb280
+0x316370	game	game code (2026-12-21 library-label audit, sq saves): run 0x314E40-0x316BB0: pilot 0x316370 shape 92.6%; same packet code as game 0x312CB0, game globals g_1da4780/g_1da4790/g_1dc0370/g_9cb280
+0x31b5e0	game	game code (2026-12-21 library-label audit, sq saves): run 0x31B5E0-0x31C510: pilot 0x31BDA0 shape 87.4%; same packet code as game 0x312CB0, game globals, calls game FUN_003034b0
+0x31bda0	game	game code (2026-12-21 library-label audit, sq saves): run 0x31B5E0-0x31C510: pilot 0x31BDA0 shape 87.4%; same packet code as game 0x312CB0, game globals, calls game FUN_003034b0
+0x1a7b70	game	game code (2026-12-21 library-label audit, sq saves): pilot shape 91.1%; only caller sys_main; user decision: queue it, it matches if it is ours

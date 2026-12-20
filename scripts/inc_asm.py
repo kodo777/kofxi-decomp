@@ -9,7 +9,7 @@ D = 'build/asm_inc'
 def false_starts(): return {int(l.split('\t')[0], 0) for l in open('config/false_starts.tsv') if l.strip()} if os.path.exists('config/false_starts.tsv') else set()
 def labels():   # function starts (build/labels.json) minus config/false_starts.tsv
     f = false_starts(); return sorted(a for a in (int(k, 16) for k in json.load(open('build/labels.json'))) if a not in f)
-def unit_end(a, L): return next(s for s in L if s > a and s % 16 == 0)
+def unit_end(a, L): return min(0x358400, next((s for s in L if s > a and s % 16 == 0), 0x358400))   # code ends at 0x358400 (labels.json also has data-region starts)
 _refs = None
 def code_refs():   # splat's asm names a code address nothing else defines func_<ADDR> (jump-table/callback words in .data); the INCLUDE_ASM'd range must define the ones inside it
     global _refs

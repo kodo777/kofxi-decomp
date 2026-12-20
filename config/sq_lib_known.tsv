@@ -1,0 +1,2 @@
+# addr	reason : library-labelled functions with sq saves that stay library (scripts/sqcensus.py --check)
+0x129b68	stays library: in the Sony/libc region, called only by CRI functions; the one sq-saving function among the 427 that save s-registers there (2026-12-21 audit)

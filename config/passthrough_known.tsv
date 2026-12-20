@@ -8,3 +8,4 @@ src/fun_00339be0.c	pause_practiceSettingsConfirmMainMenu	short-call	pause_drawPr
 src/fun_0014d700.c	FUN_0014d700	decl-void-used	FUN_001b9d68	declared float but returns nothing (CW allocates differently as void); the f0 'use' is its own garbage return, no caller reads it
 src/fun_00345a40.c	net_netcnfDeleteWaitLoop	decl-short-call	FUN_001a8108	network library callee, not examined (CLAUDE.md: skip network library code)
 src/fun_00345b20.c	net_netcnfSyncWaitLoop	decl-short-call	FUN_001a8108	network library callee, not examined (CLAUDE.md: skip network library code)
+nonmatching/fun_00324e30.c	FUN_00324e30	type-used	f32_roundAwayFromZero	the original does the same: 0x324E30 calls it K&R-style (fptodp promotes the float into a0, the int result is read from v0; the callee reads f12, which holds the float by accident of the delay slot). Seeded pilot attempt (2026-12-21); a match needs a PORT_ mark for the port
