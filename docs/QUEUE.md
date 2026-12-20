@@ -821,7 +821,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 809 | 0x312a30 | gfx_queueSprite | 272 | leaf | fpu |  | matched | src/fun_00312a30.c |
 | 810 | 0x13f450 | com_checkActorStateCond | 288 | leaf | rodata1 |  | matched | src/fun_0013f450.c |
 | 811 | 0x141a70 | actor_resetBranchState | 288 | leaf | - |  | matched | src/fun_00141a70.c |
-| 812 | 0x150ba0 | FUN_00150ba0 | 288 | leaf | fpu |  | failed | no new gain: reordered increment/r, assignment increment, r=0 then += forms, operand order, no_branch_likely/opt_common_subs/opt_propagation all stay 91.3% or worse; hazard nop before adda and sb placement unchanged. |
+| 812 | 0x150ba0 | FUN_00150ba0 | 288 | leaf | fpu |  | failed | best 91.4% (was 91.3%): use original D_0092F140 symbol for g_92f13c[0].v[1] (fixes reloc name); remaining: sb is scheduled into mtc1-zero->adda.s hazard nop (target keeps nop, adda.s, sb, b, madd.s); no_branch_likely/common_subs/propagation/strength/dead_assignments off and r=0/r+= alternatives do not help. |
 | 813 | 0x153520 | actor_applyCamOffsetX | 288 | leaf | - |  | matched | src/fun_00153520.c |
 | 814 | 0x177ba0 | result_getNextVtransIndex | 288 | leaf | - |  | matched | src/fun_00177ba0.c |
 | 815 | 0x17d830 | side_collectMemberStateRequests | 288 | leaf | - |  | matched | src/fun_0017d830.c |
