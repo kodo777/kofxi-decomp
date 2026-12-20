@@ -1,3 +1,4 @@
+/* NON-MATCHING best attempt: no new gain beyond previous: raw local v plus opt_dead_assignments/propagation combos and casts still 99.4% with the lo/hi swap. */
 /* NON-MATCHING best attempt: best 99.4%: lo/hi register swap only (target lo=v1 hi=a0). colorsolve: zext n51 (hi) must be created before andi n47 (lo); no single cost change does it. Tried 2026-12-15: hi assigned before lo (86.0, ori/andi order follows source), hi inline in ternary (82.5, not hoisted), load into a ushort v then lo/hi from v (99.4, no change), if/else into v then *p=v (99.4, no change), opt_propagation off (76.8), opt_common_subs off (86.2). lo/hi are not user-var nodes (copy-propagated into codegen temps), so declaration order cannot reach them */
 #include "symbols.h"
 

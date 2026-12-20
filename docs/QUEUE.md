@@ -673,7 +673,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 661 | 0x32bb50 | obj_scriptOpSetRandomSpawnArea | 128 | leaf | fpu |  | matched | src/fun_0032bb50.c |
 | 662 | 0x33a8d0 | practice_applyGaugeMode | 128 | leaf | - |  | matched | src/fun_0033a8d0.c |
 | 663 | 0x341640 | scene_GalleryIsPageSlotUnlocked | 128 | leaf | - |  | matched | src/fun_00341640.c |
-| 664 | 0x12e930 | FUN_0012e930 | 144 | leaf | - |  | failed | no new gain: expression/type/parenthesis forms all keep the same 4-word lo/hi v1/a0 swap; 4 min of -j1 permuter (base score 20, best score 20) found no score-0 output. |
+| 664 | 0x12e930 | FUN_0012e930 | 144 | leaf | - |  | failed | no new gain beyond previous: raw local v plus opt_dead_assignments/propagation combos and casts still 99.4% with the lo/hi swap. |
 | 665 | 0x12f670 | gfx_resetKeyedTable | 144 | leaf | - |  | matched | src/fun_0012f670.c |
 | 666 | 0x13f570 | com_checkScriptFlagToggle | 144 | leaf | - |  | matched | done before the queue existed |
 | 667 | 0x141910 | com_checkCondOpDone | 144 | leaf | - |  | matched | src/fun_00141910.c |
