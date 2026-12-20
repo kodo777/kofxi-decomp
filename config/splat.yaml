@@ -600,6 +600,8 @@ segments:
       - [0x59EB0, c, fun_00159db0]   # game
       - [0x59FF0, c, fun_00159ef0]   # game
       - [0x5A0A0, asm, game_159fa0]   # game
+      - [0x5AC90, c, fun_0015ab90]   # game
+      - [0x5ACF0, asm, game_15abf0]   # game
       - [0x5C3F0, c, fun_0015c2f0]   # game
       - [0x5C550, c, fun_0015c450]   # game
       - [0x5C6B0, c, fun_0015c5b0]   # game
@@ -2115,6 +2117,8 @@ segments:
       - [0x20BB60, c, fun_0030ba60]   # game
       - [0x20BC20, c, fun_0030bb20]   # game
       - [0x20BC90, asm, game_30bb90]   # game
+      - [0x20C000, c, fun_0030bf00]   # game
+      - [0x20C050, asm, game_30bf50]   # game
       - [0x20C880, c, fun_0030c780]   # game
       - [0x20D7C0, c, scene_attractdemofight]   # game
       - [0x20D850, c, scene_gameplay]   # game
@@ -2747,6 +2751,8 @@ segments:
       - [0x24B970, c, fun_0034b870]   # game
       - [0x24BBA0, c, fun_0034baa0]   # game
       - [0x24BC50, asm, game_34bb50]   # game
+      - [0x24C970, c, fun_0034c870]   # game
+      - [0x24C9C0, asm, game_34c8c0]   # game
       - [0x24DED0, c, fun_0034ddd0]   # game
       - [0x24E090, c, fun_0034df90]   # game
       - [0x24E110, c, fun_0034e010]   # game

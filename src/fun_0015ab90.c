@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: seed from the 2026-12-21 library-label audit pilot (relabelled game): exact match in the pilot compare (build/audit/pilot.py; not yet fn.py check). */
 #include "symbols.h"
 extern int side_getPointActor(int);
 int FUN_0015ab90(int a0, int *a1, short *a2) {

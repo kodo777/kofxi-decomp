@@ -1430,7 +1430,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1418 | 0x308980 | stage_resolveSection4Nodes | 80 | rest | calls1 | stage_findNode | matched | src/fun_00308980.c |
 | 1419 | 0x3089d0 | stage_resolveSection5Nodes | 80 | rest | calls1 | stage_findNode | matched | src/fun_003089d0.c |
 | 1420 | 0x308a80 | stage_resolveSection7Nodes | 80 | rest | calls1 | stage_findNode | matched | src/fun_00308a80.c |
-| 1421 | 0x30bf00 | FUN_0030bf00 | 80 | rest | calls4 | 0010cee0 stage_resetMeshVertices 0030bc40 0030bdd0 | todo |  |
+| 1421 | 0x30bf00 | FUN_0030bf00 | 80 | rest | calls4 | 0010cee0 stage_resetMeshVertices 0030bc40 0030bdd0 | matched | src/fun_0030bf00.c |
 | 1422 | 0x30d2b0 | stage_applyAlphaAnims | 80 | rest | calls1 | stage_applyAlphaAnim | matched | src/fun_0030c780.c |
 | 1423 | 0x30d380 | stage_stopAnimNode | 80 | rest | calls1 | stage_stopAnimTree | matched | src/fun_0030c780.c |
 | 1424 | 0x30d4a0 | stage_updateAnims | 80 | rest | calls6 | stage_updateColorAnims 0030c060 0030c2a0 0030c700 stage_appl | matched | src/fun_0030c780.c |
@@ -1478,7 +1478,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1466 | 0x34b120 | net_categoryQuitConfirmInit | 80 | rest | calls3 | net_loadMessageFile 002099d0 task_setOrCreate | matched | src/fun_0034b120.c |
 | 1467 | 0x34b300 | net_categoryEnterReply | 80 | rest | calls2 | 00129f70 002099d0 | matched | src/fun_0034b300.c |
 | 1468 | 0x34b350 | net_lobbyMenuDraw | 80 | rest | calls3,rodata4 | 0020a460 0020e310 0020e910 | matched | src/fun_0034b350.c |
-| 1469 | 0x34c870 | FUN_0034c870 | 80 | rest | calls3 | task_setOrCreate clearBuf_1de4380 net_startScreenEnter | todo |  |
+| 1469 | 0x34c870 | FUN_0034c870 | 80 | rest | calls3 | task_setOrCreate clearBuf_1de4380 net_startScreenEnter | matched | src/fun_0034c870.c |
 | 1470 | 0x34cc70 | FUN_0034cc70 | 80 | rest | calls3 | task_setOrCreate net_startScreenEnter 0034bfa0 | todo |  |
 | 1471 | 0x34ccc0 | FUN_0034ccc0 | 80 | rest | calls3 | 0014e3f0 pad_readButtons net_startScreenExit | todo |  |
 | 1472 | 0x34cec0 | FUN_0034cec0 | 80 | rest | calls3 | task_setOrCreate clearBuf_1de4380 net_startScreenEnter | todo |  |
@@ -1511,7 +1511,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1499 | 0x14d7d0 | snd_calcPanGain | 96 | rest | calls1,fpu | math_fabsf | matched | src/fun_0014d7d0.c |
 | 1500 | 0x152c60 | stage_applyFadeColors | 96 | rest | calls2 | stage_getParamSection gfx_setFadeColors | matched | src/fun_00152c60.c |
 | 1501 | 0x1537d0 | stage_loadModelData | 96 | rest | calls4,rodata1 | 001297c8 file_loadCompressedDataSync heap_allocFirstFit64 st | matched | src/fun_001537d0.c |
-| 1502 | 0x15ab90 | FUN_0015ab90 | 96 | rest | calls1 | side_getPointActor | todo |  |
+| 1502 | 0x15ab90 | FUN_0015ab90 | 96 | rest | calls1 | side_getPointActor | matched | src/fun_0015ab90.c |
 | 1503 | 0x163d80 | file_cancelAsyncLoad | 96 | rest | calls1 | 001b04a0 | matched | src/fun_00163d80.c |
 | 1504 | 0x167260 | pad_checkSlotCommand | 96 | rest | calls2 | pad_checkSlotDirCode pad_checkSlotMotion | matched | src/fun_00167260.c |
 | 1505 | 0x16a650 | com_getCharCmdInputField | 96 | rest | calls1 | actor_loadCharCmdEntry | matched | src/fun_0016a650.c |
