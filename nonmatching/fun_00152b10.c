@@ -1,3 +1,4 @@
+/* NON-MATCHING best attempt: no new gain: marginRight short/ushort casts from w/outRight keep 89.1%; earlier outRight/rangeY statement swaps produce lower scores. */
 /* NON-MATCHING best attempt: best 89.1%: parked retry 2026-12-16 (3 attempts, saved code unchanged). Tried and worse: #pragma opt_common_subs off 50.1% (w/h reloaded per use, +36 bytes); short locals left/top/bottom/right feeding out* and margins 74.1% (CW folds left+0x20 to li 0x20, so the target really reads the margins back from the out* globals, copy-propagated); outRight=w + marginRight moved after marginLeft (store order outLeft,outBottom,outTop,mTop,mBottom,mLeft,outRight,mRight) 72.7% (outLeft=0 hoisted to the top again). Remaining is only the order of outBottom/rangeY and the early outRight/marginRight chain. Untried: permuter, volatile on g_stage subsets is impossible (one struct), marginRight from (short)g_stage.w - 0x20 */
 #include "symbols.h"
 
