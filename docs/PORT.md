@@ -235,7 +235,7 @@ The GS dumps of check 1 (software renderer, plan M1) and, in the same session, t
 snapshot OUT` with PCSX2 paused from its own menu, not the game's pause menu; PINE on). Real play only: no edits to the team
 list or other game memory.
 - build/mipsdiff/base-proj.bin, for FUN_0014e3f0 (snd_ sound-code resolver): Practice, player 1 team Athena (id 0x12 = 18),
-  Ramon (0x17 = 23), Malin (0x18 = 24), any opponents. In the fight, with Athena on point, throw a Psycho Ball (down,
+  Ramon (0x17 = 23), Malin (0x18 = 24); player 2 team with Kula (0x1C = 28: branch 0x14FC08, sound idx 1). In the fight, with Athena on point, throw a Psycho Ball (down,
   down-forward, forward + punch) and pause while the ball is on screen. Covers the projectile directions 0x14E9B8/0x14EA38
   (obj->bulletTask +0x5DC set) and the character branches 0x14FC88-0x14FDCC (ids 23, 18, 24 must be in the team list
   g_415d80; the main-menu and fight snapshots have 7, 2, 9, 3, 4, 5).
