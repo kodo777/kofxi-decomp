@@ -1,3 +1,4 @@
+/* NON-MATCHING best attempt: best 97.3% (was 96.0%): declare int s2 after x,y and compute s2 = x + 136 before base/switch; size matches target 1116 bytes, fixes coloring/layout; remaining inner-call argument/delay-slot and insn ordering differences. */
 /* NON-MATCHING best attempt: best 96.0% (saved attempt kept). 2026-12-15: (a) int s2 declared AFTER x,y and s2 used in every inner call: register colouring becomes exactly the target (x=s4, y=s3, s2=s2, frame 128), 92.9%: the only diff left is that every inner 'move aN,s2' lands in the jal delay slot (target: in argument order, a later arg in the slot) - CW defers plain register-variable arguments to just before the jal, so the target's inner arg was an expression at lowering time that became move s2 later. (b) x+136u everywhere (macro): CSE into s2 does happen with int x (no sign extensions, 92.9%) but the move is still deferred, same as (a). (c) unsigned s2 variable: same 92.9%. (d) int s2 for the first call + x+136u inner: no CSE, worse. Untried: combine (a)'s declaration order with the 96% shape (x+136 expressions inner) plus something that makes CW reuse s2 after scheduling; inline helper; opt_common_subs/opt pragmas; permuter on (a) (pure delay-slot order). */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define scene_RecordsDrawInitials FUN_00335b20_shared_h
@@ -31,9 +32,9 @@ extern unsigned char g_3d2630[];
 /* FUN_003356c0 0x3356C0, 1120 bytes */
 void FUN_003356c0(Arg *arg)
 {
-    int s2;
     MEnt *e;
     int x, y, i, m, k;
+    int s2;
     char *base;
     volatile Col *c;
 
@@ -41,6 +42,7 @@ void FUN_003356c0(Arg *arg)
     e = arg->e;
     x = e->x;
     y = e->y;
+    s2 = x + 136;
     base = g_3d2290;
     switch (e->t) {
     case 0:
@@ -65,7 +67,6 @@ void FUN_003356c0(Arg *arg)
             gfx_drawUiPartSized(base + 168, x + 32, y, 224, 64);
             gfx_drawUiPart(base + 168, x + 256, y);
         }
-        s2 = x + 136;
         gfx_drawUiPart(base + (i + 65) * 12, s2, y + 16);
         switch (g_1dde820) {
         case 8: {
