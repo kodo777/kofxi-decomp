@@ -182,3 +182,31 @@ Gates on every step:
 
 Needed from the user: one PCSX2 capture at the first vsync after boot (the exact steps are given when the port reaches the
 frame loop). Not needed for M0: GS dumps (M1), fight recordings (M3), the real PS2 (FLOAT-AUDIT edge cases, later).
+
+## M1: first boot to the title screen (CPU software renderer; plan approved 2026-12-20)
+Rules agreed with the plan:
+- **Licence**: PCSX2 is GPL-3. Its software renderer is a behaviour reference only, like the AGPL prior art: no code, tables or
+  swizzle code are copied or ported from it. Matching its output is fine. The renderer is written from the GS manual's
+  rules (formats, swizzles, rasterization, blending).
+- **Reference**: PCSX2's software renderer stands in for the real PS2 during M1. A pixel difference that only PCSX2 decides
+  (behaviour the manual leaves open, or where PCSX2 may itself differ from the hardware) is tagged `PCSX2-reference` in the
+  difference lists, so it can be rechecked on a real PS2 later.
+- **Packet comparisons** (check 2) are anchored to a scene and game state (the title screen idle, an attract scene's first
+  frame by g_sceneId), never to a frame index from boot.
+
+Step 0, PATH1/VU1 census (`python3 -I scripts/pathcensus.py`, 2026-12-20): no VU1 interpreter is needed.
+- VIF1 and its DMA channel (D1) are touched only by libgraph's sceGsSyncPath (0x101150, waits for idle) and the reset
+  functions (0x1003D0, 0x101970). The game never sends on channel 1: all 51 sceDmaSend calls pass the handle g_9be688,
+  which sys_main gets from sceDmaGetChan(2). The only other sceDmaGetChan calls are channels 8/9 (scratchpad DMA) in
+  library code at 0x1E20D8-0x1E2280. Nothing writes VU1 micro or data memory, and with no VIF1 transfer there is no MPG
+  upload, no XGKICK (PATH1) and no DIRECT (PATH2). Everything reaches the GS through PATH3 (GIF DMA channel 2), plus the
+  privileged registers written by libgraph (0x100230, 0x100860 sceGsPutDispEnv, 0x1010B8 sceGsSyncV, 0x101970; 0x1B2CD8 in CRI).
+- Game code only polls D2_CHCR (35 functions); all transfers go through sceDmaSend.
+- The 3D stage backgrounds use VU0 in macro mode on the CPU: libvu0's sceVu0 matrix/vector functions (0x103398-0x104320,
+  12 called from game code by the stage_* functions) and three game functions with inline COP2 (stage_scaleMatrixAxes,
+  0x309CA0, 0x309D70). The only VU0 micro-mode call (VCALLMSR at 0x102D70) is reached from library code only. The results
+  go out as ordinary GIF packets (stage_drawMesh*).
+- Scope change: the attract loop's demo fight (scene 0x102) draws a stage, so the 10-minute attract run of M1 needs libvu0's
+  macro-mode functions and those three game functions in portable C (PORT-DESIGN placed them in M3). They are pure
+  computations, so they are checked by mipsdiff once ee.py runs VU0 macro instructions. This is not a VU1 interpreter;
+  it is listed as a separate M1 item after the title screen.
