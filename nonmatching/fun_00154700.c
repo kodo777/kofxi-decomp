@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 86.1%: unchanged. Rule part broken: after colouring the target has li v1,255 + move a0/a1 before the last three zero stores (so d9d8/dad0/d9d0 are single lui v0/sb), ours pairs dad0/d9d0 on v1/v0 first; so before colouring li 255 must be earlier than the lui of the last stores (rule 3 height or rule 1 latest-start), not a statement-order tie. Tried 2026-12-13 (all 86.1%, no change): 0xFF in a local set before the last stores (constant propagated), chained g_9bb820[i]=g_9bb828[i]=0xFF, chained g_9bd9d8=g_9bdad0=g_9bd9d0=0. Next: no_branch_likely/opt_common_subs pragmas, call args from globals/locals that cannot be propagated, unsigned char loop index, pointer walk for the 0xFF loop */
+/* NON-MATCHING best attempt: best 98.1% (was 86.1%): put only g_9bd9d8 = 0 before the 4-trip 0xFF loop and leave g_9bdad0 = 0; g_9bd9d0 = 0 after the loop (breaking the chained assignment). Target schedule now matches through the FF unrolling and only differs in dad0/d9d0 being emitted after the FF stores instead of before them, plus D_009BB reloc naming. */
 #include "symbols.h"
 
 extern int g_9ba1f8;
@@ -34,10 +34,12 @@ void FUN_00154700(void)
     g_92f350 = 0;
     g_9bd9e8 = 0;
     g_9bdac8 = 0;
-    g_9bd9d8 = g_9bdad0 = g_9bd9d0 = 0;
+    g_9bd9d8 = 0;
     for (i = 0; i < 4; i++) {
         g_9bb820[i] = g_9bb828[i] = 0xFF;
     }
+    g_9bdad0 = 0;
+    g_9bd9d0 = 0;
     scene_setRankingPages(0, 0);
     side_applyContinueLimit();
     side_resetAll();
