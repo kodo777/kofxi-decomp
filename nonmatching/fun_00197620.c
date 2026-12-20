@@ -1,3 +1,4 @@
+/* NON-MATCHING best attempt: no new gain: ua/ub vs fa/fb direct, != comparisons and xor-ne0 forms stay 96.5% or worse; branch-likely/beqz and -c/lui ordering remain. */
 /* NON-MATCHING best attempt: best 96.5%: parked retry 2026-12-15 (6 attempts, no gain): 'if (v != 0)', unsigned v, opt_common_subs off (90.2), m=g_9b4528 before r=-c in the if (95.3), 'r = -r' in the if (copy-propagated to -c, identical 96.5), full if/else for r/m/t (89.4). colorsolve: the -c temps n105/n106 must colour before the late codegen lui n126 (hi g_9b4528); no cost change up to 4096 fixes it, so only creation order (a value for the g_9b4528 address created before -c) can. bnezl v1/move a0,a1 still beqz+nop. Left for permuter. */
 #include "symbols.h"
 #include "camera.h"
