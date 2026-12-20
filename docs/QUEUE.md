@@ -2480,7 +2480,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2468 | 0x1a10a0 | gfx_putDrawEnvNoZTest | 336 | rest | calls4 | 001009e8 00100cd8 00101150 0010cee0 | matched | src/fun_001a10a0.c |
 | 2469 | 0x20ebb0 | FUN_0020ebb0 | 336 | rest | calls9,fpu | fptodp 0020c180 0020c2e0 0020c550 0020c600 0020cd00 0020d030 | matched | src/fun_0020ebb0.c |
 | 2470 | 0x300a60 | net_kddiReadFile | 336 | rest | calls6,rodata3 | 0011e6d8 0011e838 0011ea88 0011ed18 0011f208 00271cc8 | matched | src/fun_00300a60.c |
-| 2471 | 0x3034b0 | FUN_003034b0 | 336 | rest | calls5,fpu | fptodp dpadd dpmul dpdiv dptofp | failed | no new gain: all pragma variants preserve 99.6% and statement reorder ABC only keeps it (other 5 permutations 19-96.8%). |
+| 2471 | 0x3034b0 | FUN_003034b0 | 336 | rest | calls5,fpu | fptodp dpadd dpmul dpdiv dptofp | failed | no gain: int/uint/void* params with casts, struct/array pointer views, globals array view, dummy 4th param (used/unused), volatile pointer locals all keep 99.6% (or worse); prologue c,a,b vs a,b,c move order unchanged. |
 | 2472 | 0x3066e0 | pause_challengeRetryPromptPage | 336 | rest | calls7,rodata1 | 0014e3f0 pad_readButtons 00302ea0 pause_setPage menu_isButto | matched | src/fun_003059f0.c |
 | 2473 | 0x309770 | stage_uploadMeshTexture | 336 | rest | calls3 | 00101150 001017f0 0010cee0 | matched | src/fun_00309770.c |
 | 2474 | 0x31f0a0 | gfx_drawBlackOverlay | 336 | rest | calls2,fpu | 00102810 0010cee0 | matched | src/fun_0031f0a0.c |
