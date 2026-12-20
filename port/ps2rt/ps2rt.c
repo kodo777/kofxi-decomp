@@ -127,15 +127,33 @@ void port_stub(unsigned int mips, const char *name, void *caller)
 /* an attempt reached without permission. PORT_ATTEMPTS=explore (exploration only, like PORT_STUBS=log: nothing after it counts)
    lets it run once logged; the report lists it. */
 static int attempt_explore = -1;
-void port_attempt_trap(unsigned int idx, void *caller)
+/* PORT_ARGLOG=NAME (with PORT_ATTEMPTS=explore): every distinct argument tuple NAME is called with is logged as
+   `arglog: NAME a0 a1 a2 a3` (the first four stack words; seeds for mipsdiff --argseed, scripts/mipsdiff/argseed.py). The
+   gate stays closed for NAME so each call comes through here. */
+static const char *arglog_name; static int arglog_init;
+static unsigned int arglog_seen[8192][4]; static unsigned int arglog_n;
+static void arglog(unsigned int idx, const unsigned int *args)
 {
-    char b[160]; host_name(caller, b, sizeof b);
+    unsigned int i;
+    for (i = 0; i < arglog_n; i++) if (!memcmp(arglog_seen[i], args, 16)) return;
+    if (arglog_n < 8192) memcpy(arglog_seen[arglog_n++], args, 16);
+    port_log("arglog: %s 0x%X 0x%X 0x%X 0x%X", port_attempts[idx].name, args[0], args[1], args[2], args[3]);
+}
+void port_attempt_trap(unsigned int idx, void *caller, unsigned int *args)
+{
+    char b[160];
+    if (!arglog_init) { arglog_name = getenv("PORT_ARGLOG"); arglog_init = 1; }
+    if (arglog_name && !strcmp(arglog_name, port_attempts[idx].name)) {
+        arglog(idx, args);
+        if (port_attempt_ok[idx] == 2) return;
+    }
+    host_name(caller, b, sizeof b);
     if (attempt_explore < 0) { const char *e = getenv("PORT_ATTEMPTS"); attempt_explore = e && !strcmp(e, "explore"); }
     if (attempt_explore && nattempts_run < sizeof attempts_run / sizeof *attempts_run) {
         port_log("attempt (unverified, explore): %s (nonmatching/%s.c) from %s", port_attempts[idx].name, port_attempts[idx].unit, b);
         attempts_run[nattempts_run].idx = idx; attempts_run[nattempts_run].frame = port_frames;
         memcpy(attempts_run[nattempts_run].caller, b, sizeof attempts_run[0].caller - 1); nattempts_run++;
-        port_attempt_ok[idx] = 1;
+        port_attempt_ok[idx] = arglog_name && !strcmp(arglog_name, port_attempts[idx].name) ? 2 : 1;   /* 2: logged, gate kept */
         return;
     }
     port_log("TRAP: %s is a non-matching attempt (nonmatching/%s.c) %s; called from %s", port_attempts[idx].name, port_attempts[idx].unit,
