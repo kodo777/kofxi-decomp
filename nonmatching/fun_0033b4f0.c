@@ -1,3 +1,4 @@
+/* NON-MATCHING best attempt: no new gain: p-first declaration, p/r assignment order, indexed array forms and char*+side*sizeof all keep 98.7% or worse; s0/s1 swap unchanged. */
 /* NON-MATCHING best attempt: best 98.7%: unchanged. Only r/p s0/s1 colouring (+sq s0 slot, li 8 a3 vs v1) left. explain: r's address is a codegen temp n51 (addu after the mult by 1204), numbered after every user var/CSE var, so it is always coloured before var p (n37). Tried this round: opt_propagation off (no change), opt_common_subs off (82.8), p as macro (84.8), second p-expression occurrence (p becomes CSE var @98 = n45, still < 51, same 98.7), p via char*+side*12 (same), r via int off local (same). To win p must be a codegen temp created after n51 or r a front-end var; no C form found. Next: permuter only. */
 #include "symbols.h"
 
