@@ -8,6 +8,8 @@
  *    (docs/FLOAT-AUDIT.md: toward zero, FTZ/DAZ)
  * Options: --attempts  let nonmatching/ attempts that config/port_verified.tsv lists (an fnstat MATCH) run; others trap
  *          --frames N  stop cleanly after N frames (sceGsSyncV calls; M0's done condition), default: run until a trap
+ *          --pad FRAME[+N]:BUTTON[,BUTTON...]  hold buttons on port 0 from sceGsSyncV call FRAME for N frames (repeatable)
+ *          --png N OUT.png  write the display output at sceGsSyncV call N (repeatable)
  *          --dump-at N OUT  write the arena at the N-th sceGsSyncV call to OUT (snapshot layout) and stop
  *          --no-sha1   skip the image checks (tests only) */
 #define _GNU_SOURCE
@@ -25,6 +27,7 @@
 #include <ucontext.h>
 #include <unistd.h>
 #include "ps2rt.h"
+#include "../gs/gs.h"
 
 #define RAM_LO 0x00100000u
 #define RAM_HI 0x02000000u
@@ -103,6 +106,7 @@ void port_report(void)
 {
     extern unsigned int port_gif_transfers, port_gif_qwords;
     unsigned int i;
+    gs_report();
     port_log("report: %u frames, %u GIF transfers (%u qwords), %u stubs reached%s", port_frames, port_gif_transfers, port_gif_qwords,
              nstubs_hit, nstubs_hit ? " (first frame, calls, name, first caller):" : "");
     for (i = 0; i < nstubs_hit; i++)
@@ -255,8 +259,10 @@ int main(int argc, char **argv)
         if (!strcmp(argv[i], "--attempts")) attempts = 1;
         else if (!strcmp(argv[i], "--no-sha1")) nosha = 1;
         else if (!strcmp(argv[i], "--frames") && i + 1 < argc) port_max_frames = (unsigned)atoi(argv[++i]);
+        else if (!strcmp(argv[i], "--pad") && i + 1 < argc) { if (port_pad_script(argv[++i])) { fprintf(stderr, "bad --pad %s (FRAME[+N]:BUTTON[,BUTTON...])\n", argv[i]); return 2; } }
+        else if (!strcmp(argv[i], "--png") && i + 2 < argc) { unsigned n = (unsigned)atoi(argv[++i]); gs_png_at(n, argv[++i]); }
         else if (!strcmp(argv[i], "--dump-at") && i + 2 < argc) { port_dump_at = (unsigned)atoi(argv[++i]); port_dump_out = argv[++i]; }
-        else { fprintf(stderr, "usage: %s [--attempts] [--frames N] [--dump-at N OUT] [--no-sha1]\n", argv[0]); return 2; }
+        else { fprintf(stderr, "usage: %s [--attempts] [--frames N] [--dump-at N OUT] [--png N OUT.png]... [--pad FRAME[+N]:BUTTONS]... [--no-sha1]\n", argv[0]); return 2; }
     }
     read_cfg(PORT_ROOT);
     if (!nosha) {

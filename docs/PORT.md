@@ -210,3 +210,14 @@ Step 0, PATH1/VU1 census (`python3 -I scripts/pathcensus.py`, 2026-12-20): no VU
   macro-mode functions and those three game functions in portable C (PORT-DESIGN placed them in M3). They are pure
   computations, so they are checked by mipsdiff once ee.py runs VU0 macro instructions. This is not a VU1 interpreter;
   it is listed as a separate M1 item after the title screen.
+
+M1 status (2026-12-20):
+- GS renderer (port/gs/gs.c, written from the GS manual): GIF unpacker (PACKED, REGLIST, IMAGE; A+D), the two contexts'
+  register state, local memory with every PSM's block/column layout, host-to-local and local-to-local transfers, CLUT loads
+  (CSM1/CSM2), sprites, triangles, strips, fans and lines, texture function, fog, alpha/destination-alpha/Z tests, blending,
+  bilinear magnification, and the display merge (PMODE, DISPFB/DISPLAY 1/2). sceGsPutDispEnv (port/sdk/graph.c) now writes
+  the privileged registers. `--png N OUT.png` (repeatable) writes the displayed image at sceGsSyncV call N; `--pad
+  FRAME[+N]:BUTTONS` holds port-0 buttons for scripted runs. Not yet compared with PCSX2 pixel by pixel (that is check 1).
+- First frames: the memory-card warning (frame 160 on) renders in verified mode. With `--pad 180:LEFT --pad 200:CIRCLE`
+  ("Yes") and PORT_ATTEMPTS=explore, the logo sequence (LOGO01-04.DAT, frames 396-1176) renders: GameSync SDK, ACCESS
+  NetFront, SNK Playmore. Exploration then stops at frame 1182 on a code pointer from result_runScript into 0x17AEC0.

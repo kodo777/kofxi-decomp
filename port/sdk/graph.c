@@ -3,6 +3,7 @@
    (GS CSR, SetGsCrt, the vsync interrupt handler) becomes platform calls. Unconfirmed values are marked CONFIRM: the boot-state
    comparison against PCSX2 decides them (docs/PORT.md). */
 #include "ps2rt.h"
+#include "../gs/gs.h"
 #include <stdlib.h>
 
 typedef unsigned long long u64;
@@ -95,8 +96,16 @@ int FUN_00100438(void) { port_log("TRAP: the ROM version check (DTV/progressive 
 int FUN_001004d8(void) { port_log("TRAP: syscall 128 (DTV/progressive output) is not ported yet"); port_report(); exit(3); }
 
 /* sceGsPutDispEnv(disp) (0x100860): writes PMODE, SMODE2, DISPFB/DISPLAY and BGCOLOR (GS privileged registers) from the
-   display environment; game memory is unchanged. Headless M0 has no display (M1 takes the values here). */
-void FUN_00100860(void *disp) { (void)disp; }
+   display environment (circuit 2, or circuit 1 when GParam +6 is 1, as the MIPS tests); game memory is unchanged. */
+void FUN_00100860(void *disp)
+{
+    const u64 *d = (const u64 *)disp;                 /* pmode, smode2, dispfb, display, bgcolor */
+    if (GPARAM->rev == 1) {                           /* GParam +6 == 1: circuit 1 (the MIPS's first path) */
+        gs_priv_write(0x00, d[0]); gs_priv_write(0x70, d[2]); gs_priv_write(0x80, d[3]); gs_priv_write(0xC0, d[4]);
+    } else {
+        gs_priv_write(0x00, d[0]); gs_priv_write(0x20, d[1]); gs_priv_write(0x90, d[2]); gs_priv_write(0xA0, d[3]); gs_priv_write(0xE0, d[4]);
+    }
+}
 
 /* sceGsExecLoadImage(li, image) (0x1017F0): waits for GIF DMA channel 2 to be idle (a timeout prints and returns -1; the host
    transfers synchronously, so it never times out), sends the 6-qword sceGsLoadImage packet (built by sceGsSetDefLoadImage),

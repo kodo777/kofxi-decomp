@@ -23,7 +23,7 @@ LDLIBS    := -lm
 
 UNITS  := $(shell cd $(R) && $(PY) scripts/portgen.py units)
 GOBJS  := $(patsubst %.c,$(B)/gobj/%.o,$(UNITS))
-PSRC   := $(wildcard ps2rt/*.c platform/*.c sdk/*.c sdk/pure/*.c cri/*.c net/*.c)
+PSRC   := $(wildcard ps2rt/*.c platform/*.c sdk/*.c sdk/pure/*.c cri/*.c net/*.c gs/*.c)
 POBJS  := $(patsubst %.c,$(B)/obj/port/%.o,$(PSRC))
 RECOMP := $(B)/obj/port/gen_recomp.o
 POBJS  += $(RECOMP)

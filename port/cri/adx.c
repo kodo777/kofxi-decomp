@@ -102,6 +102,13 @@ Adxt *FUN_001b87b8(int maxch, unsigned int work, int worksize)   /* ADXT_Create 
 void FUN_001b9d68(Adxt *h, int ch, int pan) { (void)h; (void)ch; (void)pan; }   /* ADXT_SetOutPan */
 void FUN_001ba638(Adxt *h, int nsct) { (void)h; (void)nsct; }                   /* ADXT_SetReloadSct */
 void FUN_001ba088(Adxt *h, int vol) { (void)h; (void)vol; }                     /* ADXT_SetOutVol */
+/* playback (names from the error strings). Silent: a start ends at once (ADXT_STAT_PLAYEND 5), a stop returns to STOP (0) */
+#define ADXT_STAT_STOP 0
+#define ADXT_STAT_PLAYEND 5
+void FUN_001b9280(Adxt *h) { if (h) h->stat = ADXT_STAT_STOP; }                                      /* ADXT_Stop */
+void FUN_001bb010(Adxt *h, int on) { (void)h; (void)on; }                                            /* ADXT_Pause */
+void FUN_001bc260(Adxt *h, void *afs, int idx) { (void)afs; (void)idx; if (h) h->stat = ADXT_STAT_PLAYEND; }   /* ADXT_StartMemIdx */
+void FUN_001bc0e0(Adxt *h, void *data) { (void)data; if (h) h->stat = ADXT_STAT_PLAYEND; }          /* ADXT_StartMem2 */
 
 /* ADXT_SetOutputMono(flag) (0x1BBB70; CONFIRM the name, the code walks every ADXT handle through adxt_Get/SetOutPan and
    adxt_Get/SetOutBalance): mono or stereo output from the sound options. The port's players are silent. */
