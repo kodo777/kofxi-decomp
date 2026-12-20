@@ -1018,7 +1018,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1006 | 0x14cb80 | snd_playBgm | 224 | scene-d2 | calls4 | snd_setBgmTrackVolume 001b4a30 001bb010 001bbe20 | matched | src/fun_0014cb80.c |
 | 1007 | 0x14aa00 | FUN_0014aa00 | 240 | scene-d2 | fpu |  | matched | src/fun_0014aa00.c |
 | 1008 | 0x14cf30 | FUN_0014cf30 | 336 | scene-d2 | - |  | failed | no new gain this pass: target/attempt diff rechecked (94.4%, 336 vs 344 bytes; clr loop nop and li 2 order); no new source form tested. |
-| 1009 | 0x15c870 | FUN_0015c870 | 464 | scene-d2 | calls1 | 0015c7c0 | failed | no new gain: mask/cast/temp and parameter type variants stay at 97.2% or fall below 95%. |
+| 1009 | 0x15c870 | FUN_0015c870 | 464 | scene-d2 | calls1 | 0015c7c0 | failed | no gain beyond 97.2%: changing FUN_0015c7c0 prototype first arg to int/uint, param uint/int variants, branch mask expression/local temp variants and 25 pragma on/off sweeps do not reorder the 0x1000 branch (target andi efff then s2 ffff + move a0; ours pre-mask ffff then efff + call mask). |
 | 1010 | 0x14d2f0 | snd_getStageSeFlag | 656 | scene-d2 | rodata1 |  | matched | src/fun_0014d2f0.c |
 | 1011 | 0x13b420 | side_resetTeamRandom | 64 | scene-d2 | calls3 | side_resetTeamWithChara 0013b290 menu_drawRandomChara | matched | src/fun_0013b420.c |
 | 1012 | 0x19fe60 | side_clearBonusCounters | 160 | scene-d2 | - |  | matched | src/fun_0019fdd0.c |
