@@ -1,3 +1,4 @@
+/* NON-MATCHING best attempt: no new gain: 6 declaration orders of s3/s4/s1 and alternate s1 types keep 95.2% (820/820). */
 /* NON-MATCHING best attempt: best 95.2%: slti fixed: 't6 > 0xC0' (was >= 0xC1) gives slti at like target; only remaining diff is a=s4/p=s3 swap (target a=s3,p=s4,b=s2) + resulting prologue schedule. Tried 2026-12-12: decl order a,b before p (no change); p=&((Pad1a*)&g_9bea20)[a] after a= (no change); p as macro (no CSE, 77.9%); unsigned char params (a=s3 but p=s2, b re-andi'd, 91.4%); unsigned char locals from int params (90.6%). Likely stack-residue swap (residue probe up to 97.8%); permuter candidate (register-only). */
 #include "symbols.h"
 

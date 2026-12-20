@@ -1,3 +1,4 @@
+/* NON-MATCHING best attempt: no new gain: declaration permutations of s3/s4/s1 and s1 types (uchar/short/ushort/uint/long/char) do not exceed 96.0%. */
 /* NON-MATCHING best attempt: best 96.0%: '#pragma opt_propagation off' (push/pop around the function) fixes the a->f36F lbu order in all 4 calls; only register words left (s1 kind flag vs s3 = side_getMemberActor result swapped, 36 words). colorsolve: n37 (var s1, cost 16, deg 69) must colour before n54 (temp of the 189fe0 call, cost 31, deg 73); needs n54 cost ~8. Tried this round: opt_common_subs off (84%), register int s1 (no change), s1=2/3 after a->f4DC+1 (no change), ternary for s1 in case 0 (93.9%). Next: permuter (register-only diffs) */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define actor_calcAttackDamage FUN_0018c2d0_shared_h
