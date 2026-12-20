@@ -559,3 +559,5 @@ false positive goes into passthrough_known.tsv. docs/PORT-STATCHECK.md 'Register
 `--check` also runs scripts/portstale.py --check (port verifications whose attempt source changed or has no hash) and
 scripts/addrcheck.py --check (attempts referring to a global address the original never forms; config/addrcheck_known.tsv):
 docs/PORT.md 'Verifying attempts' (2026-12-20).
+`decl-order` (gated, 2026-12-20): a declaration with the definition's integer/float counts in another order (byte-identical on the
+EE, wrong arguments on the port's i686 stack); declarations inside `#ifdef __MWERKS__` are skipped (the port never sees them).

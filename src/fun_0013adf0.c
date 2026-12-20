@@ -19,8 +19,8 @@ typedef struct FxPool {
 
 /* gfx_addSpriteEntry 0x13ADF0, 208 bytes */
 /* desc: Fills the next entry of a sprite list from the arguments and increments its count. */
-void gfx_addSpriteEntry(FxPool *p, short a, short b, short c, float f0, float f1, float f2, short d, short e, short f, short g,
-                  unsigned short s0, unsigned short s8, unsigned char s10,
+void gfx_addSpriteEntry(FxPool *p, short a, short b, short c, float f0, short d, short e, short f, short g,
+                  unsigned short s0, unsigned short s8, unsigned char s10, float f1, float f2,
                   unsigned short s18, unsigned short s20, int i28, int i30, int i38, int i40)
 {
     FxEnt *x = &p->ents[p->count];

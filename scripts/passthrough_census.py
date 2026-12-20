@@ -25,6 +25,10 @@ counted recursively; no control flow, so these are candidates to read, not proof
   decl-mismatch  a unit's own declaration of a function defined elsewhere disagrees with the definition in the registers
              it implies: integer or float parameter counts, or a float vs integer return; textual, so either may be wrong.
              Not gated by --check (matched code calls many stubs with extra arguments); for sweeping saved attempts
+  decl-order     a declaration with the definition's integer and float counts but another order of them: the same EE
+             registers (so matched code can carry it), but the port passes arguments in order on the i686 stack and the callee
+             reads the wrong ones. Gated by --check (frame 1186: gfx_drawString's declaration of gfx_queueStringQuad, 2026-12-20).
+             Fix: the definition's prototype at the caller (a shared header), arguments in its order; make verify
   (float registers count everywhere: f12..f19 are the float arguments, numbered apart from a0..t3; f0 the float result)
   short-call a C call passes fewer arguments than the callee reads on entry, and the caller has not written that register before
              the call: the callee gets whatever the caller left there (usually the caller's own argument)
@@ -35,6 +39,7 @@ Port checklist (what each kind asks of the C; include/port.h):
                                          (trace the callers; port_regT0 for a t0 value set by an earlier call), or 0
                                          for a path that cannot run; say which in a comment
   decl-mismatch                          read both; harmless when a stub is called with extra arguments
+  decl-order                             declare it as defined, pass the arguments in that order (the EE registers do not change)
 Output: one line per finding (unit, function, kind, detail), then counts; a full run also writes build/passthrough/census.tsv. docs/PORT-STATCHECK.md 'Register pass-through'."""
 import os, re, sys
 
@@ -229,6 +234,8 @@ def main(argv):
     for (d, f), ds in perunit.items():
         if d not in dirs or only and f[:-2] not in only and f not in only: continue
         t = re.sub(r'/\*.*?\*/', '', open(os.path.join(ROOT, d, f), errors='replace').read(), flags=re.S)
+        # declarations only CodeWarrior compiles (#ifdef __MWERKS__ ... #else/#endif) never reach the port: not checked
+        t = re.sub(r'#ifdef\s+__MWERKS__\b.*?(?=#else|#endif)', '', t, flags=re.S)
         own = {n for n, *_ in ds}
         for m in PROTO.finditer(t):
             c, ps = m.group(2), m.group(3).strip()
@@ -243,6 +250,12 @@ def main(argv):
             rk = 'int' if '*' in ret else rkind(ret)
             if {rk, rkind(dret)} == {'int', 'float'}: why.append('returns %s, the definition %s' % (rk, rkind(dret)))
             if why: found.append((d, f, c, 'decl-mismatch', 'declares %s: %s' % (c, '; '.join(why))))
+            elif [F.is_float(F.ptype(q)) for q in mine] != [F.is_float(F.ptype(q)) for q in dps]:
+                # same counts, so the same EE registers (byte-identical on the PS2), but another order: on the port's i686
+                # every argument is passed in order on the stack, so the callee reads them in the wrong slots
+                sig = lambda qs: ''.join('f' if F.is_float(F.ptype(q)) else 'i' for q in qs)
+                found.append((d, f, c, 'decl-order', 'declares %s with integer/float parameters in the order %s, the definition %s: '
+                              'the same EE registers, other i686 stack slots' % (c, sig(mine), sig(dps))))
     found += uninit_stack(only)
     lines = ['%s/%s\t%s\t%s\t%s' % x for x in sorted(found)]
     if '--check' not in argv:

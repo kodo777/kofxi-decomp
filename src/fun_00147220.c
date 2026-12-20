@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_003046e0(float a, int col, int z, float *v, int n, float b);
+extern void FUN_003046e0(int col, int z, float *v, int n, float a, float b);
 
 extern short *actor_getOwnerActor(char *obj);
 extern void actor_requestScriptJump(char *obj, unsigned short a);
@@ -33,7 +33,7 @@ int bullet_cmdJumpIfOwnerXDistance(unsigned short *p, char *obj)
         v[9] = *(short *)(obj + 2);
         v[3] = *(short *)(obj + 2) + d;
         v[5] = *(short *)(obj + 2) + d;
-        FUN_003046e0(1.0f, 0xffff00, 0, v, 5, *(float *)(obj + 4));
+        FUN_003046e0(0xffff00, 0, v, 5, 1.0f, *(float *)(obj + 4));
     }
     return 2;
 }
