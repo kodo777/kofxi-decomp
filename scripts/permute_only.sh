@@ -37,8 +37,10 @@ if [ "${COLOR_TIER_MIN:-20}" != 0 ] && [ -z "$(mine)" ]; then
   elif [ -n "$(git status --porcelain --untracked-files=no)" ]; then say "colouring tier skipped: tree not clean"
   else
     say "colouring tier (at most ${COLOR_TIER_MIN:-20} min)"
+    python3 -I scripts/portfixes.py baseline 2>&1 | sed 's/^/    /'   # port-fixes list around the tier's commits (scripts/portfixes.py, as batch.sh)
     ${COLORTIER:-python3 -I scripts/colortier.py} --max-min "${COLOR_TIER_MIN:-20}" 2>&1 | sed 's/^/    colortier: /'
     [ "${PIPESTATUS[0]}" -eq 3 ] && { say "colortier could not restore the tree or image: not starting the permuter"; exit 3; }
+    [ -z "$(git status --porcelain --untracked-files=no)" ] && { python3 -I scripts/portfixes.py record colortier 2>&1 | sed 's/^/    /'; }
   fi
 fi
 if [ -n "$(mine)" ]; then

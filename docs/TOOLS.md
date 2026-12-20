@@ -544,6 +544,27 @@ of every open row to build/similar_open.tsv in under a second.
   IRO_LocateFather_Cut_And_Paste_Without_Nopping becomes a Nop (expr NULL, IROLF_Reffed cleared); an int constant gets
   `u.node->rtype = unk18`. The mark pass and the CP type checker are the bulk.
 
+## Port-fixes list (scripts/portfixes.py, config/port_fixes.tsv; 2026-12-21)
+Every path that commits code runs one post-commit step: `scripts/portfixes.py baseline` before, `scripts/portfixes.py record LABEL` after.
+batch.sh: baseline at pre-flight start, record `pre-flight` after its hooks (finish_done, permport, merge tier, claimcheck, colortier),
+record of the item before at the top of every loop iteration (todo, retry, parked, with the parked tier's claimcheck), and once after the
+loop; naming/members iterations take a fresh baseline instead (renames change census keys, not code). permute_only.sh: around colortier.
+`record` runs `passthrough_census.py --keys` (every gated finding, known or not) and appends each src/ finding that was not in the baseline
+and is not already listed to config/port_fixes.tsv (date, label, commit = the last commit since the baseline that touched the file, unit,
+function, kind, subject, detail, status `open`), commits it `port: fixes list after LABEL`, and makes the current state the baseline.
+The match stands; a failure is logged loudly and never stops a batch. Rows are fixed like census findings (the real parameter or return;
+include/port.h marks; a reviewed entry in config/passthrough_known.tsv), then their status is set by hand. Origin: the 0x1789E0 match
+(2026-12-20) declared gfx_queueSprite in another order; the census only caught it at the next merge. test-batch group `portfix`.
+
+## Generated-file check (scripts/regen_check.sh; 2026-12-21)
+Regenerates config/splat.yaml and config/symbol_addrs.txt from their inputs (build/labels.json via make, config/cfiles.tsv,
+calib/symbols.tsv) and compares; exit 1 on a difference, working copies put back (`--fix` keeps the regenerated ones; then make split,
+make verify, commit). test-batch runs it on every pass (quick and full). docs/QUEUE.md is left out: scripts/gen_queue.py also reads
+analysis/notes/SCENES.md (the private notes repo behind the analysis/ symlink) and keeps QUEUE.md unchanged without it, so it is not
+determined by committed state; regenerate it on master by hand after a merge that changes labels or units (CLAUDE.md). Origin: the
+2026-12-21 merge resolved a splat.yaml conflict by taking master's side, which dropped 76 relabelled cut points (make verify still
+MATCHed: cuts do not change the image); test-batch's fresh build caught it.
+
 ## Save-style census (scripts/sqcensus.py, config/sq_lib_known.tsv; 2026-12-21)
 CodeWarrior saves callee-saved registers with `sq`, every GCC-built library here (Sony, libc, CRI, network) with `sd` (docs/CLASSIFICATION.md
 'Update 2026-12-21'). `python3 -I scripts/sqcensus.py [--check]` lists library-labelled functions (build/labels.json minus

@@ -59,15 +59,18 @@ if [ -z "${TB_INNER:-}" ]; then
   MODE=quick; ONLY=; TBB=
   for a in "$@"; do case "$a" in --full) MODE=full;; --quick) MODE=quick;; --only=*) MODE=only; ONLY=${a#--only=};; --base=*) TBB=${a#--base=};;
     --fresh|--clean|--reuse|--keep) ;; *) echo "usage: scripts/test-batch.sh [--quick | --full | --only=GROUP,...] [--base=REF] [--fresh] [--clean]"; exit 2;; esac; done
-  ALLG="stray restart alias permok parked merge auth overnight permute guards naming members doccommit"
+  ALLG="stray restart alias permok parked merge auth overnight permute guards naming members doccommit portfix"
   if [ -n "${TB_LOCKTEST:-}" ] || [ $MODE = full ]; then TB_GROUPS=all; MODE=full
   elif [ $MODE = only ]; then for g in ${ONLY//,/ }; do [[ " $ALLG " == *" $g "* ]] || { echo "unknown group '$g' (groups: $ALLG)"; exit 2; }; done; TB_GROUPS=$ONLY
   else TB_GROUPS=$(python3 -I scripts/tb_groups.py ${TBB:+--base "$TBB"} 2> build/test-batch/groups.why) || { cat build/test-batch/groups.why; exit 2; }
     sed 's/^/quick: /' build/test-batch/groups.why
     [ "$TB_GROUPS" = all ] && MODE=full
     if [ "$TB_GROUPS" = none ]; then   # still run the ~3 s census: src/ prototype changes are exactly what it checks
-      pt=$(python3 -I scripts/passthrough_census.py --check 2>&1) && { echo "ok: passthrough census: ${pt##*# passthrough census: }"; echo "quick: no scenario needed for the files changed (test-batch.sh --full runs everything)"; exit 0; }
-      echo "FAIL: passthrough census: new findings, not in config/passthrough_known.tsv:"; echo "$pt" | grep -v '^#' | head -20 | sed 's/^/    /'; echo "SOME FAILED (quick: none)"; exit 1
+      pt=$(python3 -I scripts/passthrough_census.py --check 2>&1); prc=$?; rg=$(scripts/regen_check.sh 2>&1); rrc=$?
+      [ $rrc = 0 ] || { echo "FAIL: regen check (generated files stale):"; echo "$rg" | sed 's/^/    /' | head -12; }
+      [ $prc = 0 ] && [ $rrc = 0 ] && { echo "ok: passthrough census: ${pt##*# passthrough census: }"; echo "ok: ${rg##*# }"; echo "quick: no scenario needed for the files changed (test-batch.sh --full runs everything)"; exit 0; }
+      [ $prc = 0 ] || { echo "FAIL: passthrough census: new findings, not in config/passthrough_known.tsv:"; echo "$pt" | grep -v '^#' | head -20 | sed 's/^/    /'; }
+      echo "SOME FAILED (quick: none)"; exit 1
     fi
   fi
   export TB_GROUPS TB_MODE=$MODE; echo "test-batch: $MODE run, groups: $TB_GROUPS"
@@ -270,6 +273,8 @@ case "$act" in
             echo "x" > docs/STRAYDOC.md; printf 'fun_00000000\t1\tset by an agent\n' >> config/gap_pad.tsv
             git add docs/MATCHING-TIPS.md docs/LOG.md docs/STRAYDOC.md config/gap_pad.tsv; git commit -qm "wip: test doc commit" >/dev/null 2>&1;;
   scratch)  echo note > build/scratch/note.txt;;
+  ptfind)   printf '#if 0\nextern float gfx_nextLayerDepth(int fl, float f, int sel); /* test: a reordered declaration (census decl-order; textual, so #if 0 keeps the image) */\n#endif\n' >> src/fun_0015ab90.c
+            git add src/fun_0015ab90.c; git commit -qm "wip: test pass-through finding" >/dev/null 2>&1;;
   naming)   ctx=$(printf '%s' "$*" | sed -n 's/.*Read \([^ ]*\) and follow.*/\1/p'); out=$(printf '%s' "$*" | sed -n 's/.*proposals to \([^ ]*\) and nothing.*/\1/p')
             a=$(grep -m1 -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | grep -o '0x[0-9a-f]*'); b=$(grep -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | sed -n 2p | grep -o '0x[0-9a-f]*')
             printf '%s\ttest_namedByStub\tguess\tstub description\n0x1\tbad name\tguess\tx\n%s\ttest_namedAlt\tguess\tsecond caller\n' "$a" "$b" > "$out";;
@@ -1076,6 +1081,21 @@ git diff --quiet "$WTHEAD" HEAD -- config/gap_pad.tsv && ok "agent's config/gap_
 [ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty"; git status --short | head -5; }
 
 fi  # doccommit
+if tb_group portfix; then
+# portfix: the agent commits code with a new pass-through finding (a declaration in another integer/float order than the definition:
+# census decl-order, like 0x1789E0 on 2026-12-20) -> the next record (top of item 2) lists it once in config/port_fixes.tsv, with item 1's
+# address and the agent's commit, and commits the list; the agent's commit stands; nothing stops the batch
+run portfix 2 "ptfind none" 0
+P1=$(echo "$LAST_OUT" | grep -o '^\[1/2\] 0x[0-9a-f]*' | cut -d' ' -f2)
+row=$(git show HEAD:config/port_fixes.tsv 2>/dev/null | grep -v '^#' | grep -P '\tsrc/fun_0015ab90.c\tgfx_nextLayerDepth\tdecl-order\tgfx_nextLayerDepth\t')
+[ -n "$row" ] && ok "finding listed in config/port_fixes.tsv (committed)" || bad "no decl-order row in HEAD:config/port_fixes.tsv"
+[ "$(echo "$row" | grep -c .)" = 1 ] && ok "listed once" || bad "listed $(echo "$row" | grep -c .) times"
+[ -n "$P1" ] && [ "$(echo "$row" | cut -f2)" = "$P1" ] && ok "labelled with item 1 ($P1)" || bad "label '$(echo "$row" | cut -f2)', expected item 1 '$P1'"
+c=$(echo "$row" | cut -f3); [ -n "$c" ] && git log -1 --format=%s "$c" 2>/dev/null | grep -q 'wip: test pass-through finding' && ok "commit column names the agent's commit" || bad "commit column '$c' is not the agent's commit"
+git log --format=%s "$WTHEAD"..HEAD | grep -q '^port: fixes list after' && ok "list committed by the record step" || bad "no 'port: fixes list after' commit"
+git log --format=%s "$WTHEAD"..HEAD | grep -q '^wip: test pass-through finding' && ok "the agent's commit stands" || bad "the agent's commit is gone"
+[ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty"; git status --short | head -5; }
+fi  # portfix
 if tb_group overnight; then
 # overnight.sh: a 5-hour limit that resets within the cap (stub: now + 2 min) -> sleeps until reset + MARGIN, restarts, finishes.
 # MARGIN=-180 puts the wake time at or before now, so the restart is immediate but the reset line is still parsed (no fixed dates anywhere).
@@ -1108,6 +1128,9 @@ touched=$(find tools orig/ $([ -e analysis ] && echo analysis/) -follow -newer "
 # ---- every run (quick and full, ~3 s): register pass-through census of the real tree (build/ only; docs/PORT-STATCHECK.md) ----
 pt=$(python3 -I scripts/passthrough_census.py --check 2>&1); rc=$?
 [ $rc = 0 ] && ok "passthrough census: ${pt##*# passthrough census: }" || { bad "passthrough census: new findings, not in config/passthrough_known.tsv (exit $rc):"; echo "$pt" | grep -v '^#' | head -20 | sed 's/^/    /'; }
+# ---- every run: generated files of the real tree against their inputs (scripts/regen_check.sh: splat.yaml, symbol_addrs.txt; a merge must regenerate them) ----
+rg=$(scripts/regen_check.sh 2>&1); rc=$?
+[ $rc = 0 ] && ok "regen check: ${rg##*# regen check: }" || { bad "regen check (exit $rc): generated files stale:"; echo "$rg" | head -12 | sed 's/^/    /'; }
 if [ $KEEP = 0 ]; then git worktree remove --force "$WT" 2>/dev/null || rm -rf "$WT"; git worktree prune; else echo "kept $WT"; fi
 [ -s "$BASE/timeouts" ] && bad "$(grep -c . "$BASE/timeouts") call(s) timed out: $(tr '\n' ';' < "$BASE/timeouts" | cut -c1-200)"
 if [ $fail = 0 ] && [ "$TB_GROUPS" = all ]; then echo "$(git -C "$ROOT" rev-parse HEAD) $(date +%F)" > "$BASE/last_full.txt"; fi

@@ -91,6 +91,11 @@ fi
 mkdir -p build; echo "$$ $STAMP" > "$LOCK"; trap 'rm -f "$LOCK"' EXIT   # Makefile refuses to run while this exists (unless BATCH_RUNNING is set)
 export BATCH_RUNNING=1
 say() { echo "$@" | tee -a "$SUMMARY"; }
+# port-fixes list (scripts/portfixes.py): the one post-commit step of every path that commits code. `pf baseline` at pre-flight start;
+# `pf record LABEL` once the pre-flight hooks (finish_done, permport, merge tier, claimcheck, colortier) are done and at the top of every
+# loop iteration for the item before (todo, retry, parked, with its claimcheck), and after the loop: new src/ pass-through findings go to
+# config/port_fixes.tsv (committed by the script). The match stands; a failure here is logged, never stops the batch.
+pf() { python3 -I scripts/portfixes.py "$@" 2>&1 | sed 's/^/    /' | tee -a "$SUMMARY"; [ "${PIPESTATUS[0]}" -eq 0 ] || say "    !!!!!! portfixes.py $* failed: the outcome stands, the port-fixes list may miss it"; }
 [ -n "$STALE" ] && echo "$STALE" >> "$SUMMARY"
 cur=none   # item being worked on (set in the main loop), named in the signal line
 # SIGTERM (systemctl stop / make nightly-stop) and SIGINT: write the line straight to the summary (the stdout pipe may already be gone), leave the
@@ -166,6 +171,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && say "$1: committed t
   else say "$1: $u ($a) was marked matched but no longer verifies (logs/$STAMP-preflight-$u.check); saved as an attempt"; fi
 done < <(python3 -I scripts/fn.py donepending)
 }
+pf baseline
 doc_strays pre-flight
 finish_done pre-flight
 python3 -I scripts/fn.py recover | grep -v '^recovered 0 ' | tee -a "$SUMMARY"
@@ -226,6 +232,7 @@ if [ "${COLOR_TIER_MIN:-20}" != 0 ]; then
   [ "${PIPESTATUS[0]}" -eq 3 ] && { say "colortier could not restore the tree or image, refusing to start"; exit 3; }
 fi
 if [ -n "$(git status --porcelain)" ] || ! make -s verify > /dev/null 2>&1; then say "tree dirty or make verify FAILED after permport, refusing to start"; exit 3; fi
+pf record pre-flight
 if [ -z "${KOFXI_NIGHTLY:-}" ]; then
   awk -v h="$PERM_PARKED_H" 'BEGIN{exit !(h+0 > 0)}' && say "pre-flight: one-off batch, no permuter started (nightly only; routed rows wait in build/permuter_queue.tsv)"
 elif awk -v h="$PERM_PARKED_H" 'BEGIN{exit !(h+0 > 0)}' && [ -x tools/dl/permuter/venv/bin/python ]; then
@@ -328,6 +335,8 @@ run_naming() {
 }
 
 for ((i = 1; i <= N; i++)); do
+  if [ "$TIER" = naming ] || [ "$TIER" = members ]; then pf baseline   # renames change the census keys, not the code: a fresh baseline, nothing recorded
+  elif [ $i -gt 1 ]; then pf record "$cur"; fi   # the item before (the tree is clean here: a dirty one breaks out of the loop)
   routed=0
   if [ "$TIER" = naming ] || [ "$TIER" = members ]; then run_naming; nr=$?; [ $nr -eq 0 ] && continue; [ $nr -eq 2 ] && code=0; break; fi
   addr=$(python3 -I scripts/fn.py peek ${TIER:+--tier $TIER})
@@ -448,6 +457,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"; parked=$((parked + 1
   fi
   if [ $fails -ge "$INFRA_MAX" ]; then reason="$INFRA_MAX consecutive infrastructure-like misses (tooling error, no attempt, or non-compiling final attempt)"; code=6; break; fi
 done
+[ "$cur" != none ] && [ "$TIER" != naming ] && [ "$TIER" != members ] && [ -z "$(git status --porcelain)" ] && pf record "$cur"
 say "stopped: $reason"
 if make -s verify 2>&1 | tail -1 | tee -a "$SUMMARY" | grep -q MATCH; then :; else say "WARNING: image does not verify"; [ $code -eq 0 ] && code=5; fi
 say "this batch: $matched matched ($opus_matched by $OPUS_MODEL), $failed not matched, $opus_used $OPUS_MODEL retries, $perm_routed routed to the permuter, $parked parked$({ [ "$TIER" = naming ] || [ "$TIER" = members ]; } && echo ", $TIER: $named_bundles bundles, $named renamed")"

@@ -8,6 +8,7 @@ right bytes only because MIPS registers carry a value the C does not name. Nativ
         --check also runs scripts/portstale.py --check (a port verification whose attempt source changed since, or has no
         hash, fails) and scripts/addrcheck.py --check (an attempt referring to a global address its original never forms fails)
         and scripts/sqcensus.py --check (a library-labelled function with sq saves not in config/sq_lib_known.tsv fails)
+        --keys: only the gated findings, known or not, one per line (unit, function, kind, subject, detail); for scripts/portfixes.py
 
 Three kinds, read from the original code (scripts/fnstat/fnstat.py RegFlow: linear scans, delay slots, callees reached first
 counted recursively; no control flow, so these are candidates to read, not proofs):
@@ -267,13 +268,13 @@ def main(argv):
                               'the same EE registers, other i686 stack slots' % (c, sig(mine), sig(dps))))
     found += uninit_stack(only)
     lines = ['%s/%s\t%s\t%s\t%s' % x for x in sorted(found)]
-    if '--check' not in argv:
+    if '--check' not in argv and '--keys' not in argv:
         for l in lines: print(l)
     if not only:                                  # the full census is kept in build/ (a partial run does not overwrite it)
         os.makedirs(os.path.join(ROOT, 'build', 'passthrough'), exist_ok=True)
         with open(os.path.join(ROOT, 'build', 'passthrough', 'census.tsv' if dirs == ['src', 'nonmatching'] else 'census-%s.tsv' % dirs[0]), 'w') as fh:
             fh.write('unit\tfunction\tkind\tdetail\n' + ''.join(l + '\n' for l in lines))
-    if '--check' in argv:
+    if '--check' in argv or '--keys' in argv:
         def subject(k, txt):
             if k.startswith('uninit-stack'): return txt.split()[2]
             if k in ('dual-untagged', 'dual-decl'): return k
@@ -283,8 +284,12 @@ def main(argv):
         for l in open(kp) if os.path.exists(kp) else []:
             c = l.rstrip('\n').split('\t')
             if len(c) >= 5 and not l.startswith('#'): known[tuple(c[:4])] = c[4]
-        keys = {('%s/%s' % (d, f), n, k, subject(k, txt)) for d, f, n, k, txt in found
-                if k not in ('decl-mismatch', 'uninit-marked', 'uninit-stack-marked', 'dual-decl') and not (k == 'uninit-stack-lib' and 'decided' in txt)}
+        gated = {('%s/%s' % (d, f), n, k, subject(k, txt)): txt for d, f, n, k, txt in found
+                 if k not in ('decl-mismatch', 'uninit-marked', 'uninit-stack-marked', 'dual-decl') and not (k == 'uninit-stack-lib' and 'decided' in txt)}
+        keys = set(gated)
+        if '--keys' in argv:   # every gated finding, known or not, with its detail (scripts/portfixes.py diffs two of these)
+            for x in sorted(gated): print('\t'.join(x) + '\t' + gated[x].replace('\t', ' '))
+            return 0
         new = sorted(keys - set(known)); gone = sorted(set(known) - keys)
         for x in new: print('NEW\t' + '\t'.join(x))
         for x in gone: print('GONE\t' + '\t'.join(x) + '\t(no longer found: remove it from config/passthrough_known.tsv)')
