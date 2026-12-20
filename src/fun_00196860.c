@@ -6,13 +6,17 @@ extern int g_9bd0f0;
 extern int g_9bd178;
 extern unsigned char g_366078[];
 
+#pragma opt_dead_assignments off
 int FUN_00196860(unsigned char *a0, unsigned char *a1)
 {
   unsigned short t;
   unsigned short u;
   unsigned char i;
-  t = a0[4] - 15;
-  u = a1[4] - 24;
+  unsigned char c0, c1;
+  c0 = a0[4];
+  c1 = a1[4];
+  t = c0 - 15;
+  u = c1 - 24;
   if (t > 3)
   {
     return -1;

@@ -845,7 +845,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 833 | 0x205d60 | FUN_00205d60 | 320 | leaf | - |  | matched | src/fun_00205d60.c |
 | 834 | 0x33a790 | practice_applySideControl | 320 | leaf | - |  | matched | src/fun_0033a790.c |
 | 835 | 0x167670 | pad_getDirectionSubMotion | 336 | leaf | - |  | matched | src/fun_00167670.c |
-| 836 | 0x196860 | FUN_00196860 | 336 | leaf | - |  | failed | no new gain: load/assignment split, declaration initializers, dead t assignments, u16/int/char casts, pointer/struct/operator forms, comparison rewrites and all pragma sweeps keep the 5-word v0/v1 swap (or 6-word 99.58 variants with t/u bound regs swapped); source order t first preserves bound regs but coalesces u, u-first gives target load colors but swaps bound regs. |
+| 836 | 0x196860 | FUN_00196860 | 336 | leaf | - |  | matched | src/fun_00196860.c |
 | 837 | 0x20a510 | FUN_0020a510 | 336 | leaf | rodata1 |  | matched | src/fun_0020a510.c |
 | 838 | 0x308520 | stage_allocTextureBuffers | 336 | leaf | - |  | matched | src/fun_00307a00.c |
 | 839 | 0x31c880 | gfx_queueMesTextDraw | 336 | leaf | fpu |  | matched | src/fun_0031c880.c |
