@@ -17,8 +17,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x1334A0-0x134660 | 3 | scene | scene_CharaSelectPortraitTask .. scene_CharaSelectPickedTeamTask | - | - |
 | 0x137710-0x139D50 | 10 | scene | scene_LeaderSelectCursorTask .. scene_OrderSelectDirectorTask | 0x137260-0x13B890 conflict | - |
 | 0x13B890-0x13D8C0 | 38 | com | com_resetState .. com_getTimeRank | 0x13C980-0x13DA20 not all matched | - |
-| 0x13DA20-0x141340 | 48 | com | com_updateRangeZone .. com_checkJumpOpDone | 0x13E1D0-0x13E6C0 all matched | - |
-| 0x141510-0x1419A0 | 4 | com | com_checkRangeOpDone .. com_checkCondOpDone | - | - |
+| 0x13DA20-0x1419A0 | 53 | com | com_updateRangeZone .. com_checkCondOpDone | 0x13E1D0-0x13E6C0 all matched | - |
 | 0x1427D0-0x142BB0 | 4 | math | math_vectorAngleDeg .. math_wrapDegrees | - | - |
 | 0x142BB0-0x143500 | 6 | bullet | bullet_initHoming .. bullet_isPastTopEdge | - | - |
 | 0x1439C0-0x143C10 | 7 | bullet | bullet_cmdCreateEffect .. bullet_cmdNop | - | - |
@@ -220,8 +219,8 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x342D00-0x342EE0 | 6 | net | net_resetPingPongBar .. net_isCountedLobbyType | - | - |
 | 0x3430A0-0x343330 | 5 | net | net_isInterfaceUp .. net_initState | - | - |
 | 0x3433F0-0x3437A0 | 9 | net | net_stageDrawTask .. net_sendRequest1140 | - | - |
-| 0x3440D0-0x3443F0 | 5 | net | net_exchangeInputFrame .. net_bootMenuReturnInit | 0x343980-0x344840 not all matched | - |
-| 0x344530-0x345850 | 29 | net | net_kddiBootEnter .. net_netcnfDeleteConfirmInit | 0x343980-0x344840 not all matched | - |
+| 0x3440D0-0x3443F0 | 5 | net | net_exchangeInputFrame .. net_bootMenuReturnInit | 0x343980-0x344840 all matched | - |
+| 0x344530-0x345850 | 29 | net | net_kddiBootEnter .. net_netcnfDeleteConfirmInit | 0x343980-0x344840 all matched | - |
 | 0x345A40-0x3465E0 | 19 | net | net_netcnfDeleteWaitLoop .. net_shutdownExit | - | - |
 | 0x3466F0-0x347AA0 | 29 | net | net_errorConfirmLoop .. net_nameEntryInit | 0x346C20-0x349200 not all matched | - |
 | 0x347DD0-0x348960 | 15 | net | net_serverSelectStoreAddr .. net_categorySelectInit | 0x346C20-0x349200 not all matched | - |
@@ -241,4 +240,4 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x357EC0-0x358030 | 4 | unlock | unlock_queueFlag .. unlock_queueByGameCount | - | - |
 | 0x358030-0x358350 | 3 | scene | scene_NewChallenger .. scene_NewChallengerAllUnlockedWait | 0x358030-0x3581E0 all matched | - |
 
-233 runs, 1922 units; 6 reviewed (config/merge_review.tsv).
+232 runs, 1923 units; 6 reviewed (config/merge_review.tsv).
