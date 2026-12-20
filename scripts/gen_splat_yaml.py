@@ -40,7 +40,7 @@ for name, s, e, ro in units:
     # remember what class the surrounding asm had, so the piece after the unit continues it
     after = max((c for c in cut if c <= s), default=CODE_LO); k = cut[after][0]
     cut[s] = (k, name, 'c')
-    if cut.get(e, (0, 0, ''))[2] != 'c': cut[e] = (k, '%s_%06x' % (k, e), 'asm')   # a following C unit keeps its own cut
+    if e < CODE_HI and cut.get(e, (0, 0, ''))[2] != 'c': cut[e] = (k, '%s_%06x' % (k, e), 'asm')   # a following C unit keeps its own cut; a unit ending at the end of code (0x358350) has no asm after it
 for v in [c for c in cut if cut[c][2] == 'asm']:       # drop an asm cut that would start inside a C unit's range
     if any(s < v < e for _, s, e, _ in units): del cut[v]
 lines = []

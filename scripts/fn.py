@@ -67,7 +67,12 @@ def starts():
     lab = json.load(open('build/labels.json')); f = {int(l.split('\t')[0], 0) for l in open('config/false_starts.tsv') if l.strip()} if os.path.exists('config/false_starts.tsv') else set()   # config/false_starts.tsv: Ghidra starts that are mid-function
     return sorted(a for a in (int(k, 16) for k in lab) if a not in f)
 def unit_end(a):   # capped at the end of code (0x358400): labels.json also has starts in the data region (0x358350 would otherwise run to 0x358910)
-    return min(0x358400, next((s for s in starts() if s > a and s % 16 == 0), 0x358400))
+    e = next((s for s in starts() if s > a and s % 16 == 0), 0x358400)
+    if e >= 0x358400:   # the last function: its unit ends with its code (16-aligned); the zeros up to 0x358400 (.data alignment) stay an asm piece
+        b = open(os.environ.get('ORIG', 'orig/SLPS_256.60'), 'rb').read(); e = 0x358400
+        while e > a and b[e - 4 - 0xFFF00:e - 0xFFF00] == bytes(4): e -= 4
+        e = (e + 15) & ~15
+    return e
 def cfile_rows():
     return [r for r in csv.reader(open('config/cfiles.tsv'), delimiter='\t')]
 def symname(addr):   # the C symbol of the function: calib/symbols.tsv name, else FUN_<addr> (uname() is the lower-case UNIT name)
