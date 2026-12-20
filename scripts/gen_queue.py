@@ -99,7 +99,7 @@ with open('docs/QUEUE.md', 'w') as o:
 
 Order: `scene` (SCENES.md functions) -> `leaf` (no calls, smallest first) -> `scene-dN` (callees of scenes, depth N) -> `rest` (by size).
 Excluded: library-labelled code, 8-mod-16 starts, functions with `syscall`, the UNCERTAIN game run at 0x10D8E0 (5 functions),
-and the four kept library pockets (0x15A150, 0x178CF0, 0x31B5E0, 0x324E30; already library).
+and the three kept library pockets (0x15A150, 0x31B5E0, 0x324E30; already library; 0x178CF0 was relabelled game on 2026-12-20).
 Flags: `callsN` distinct callees, `fpu` uses cop1, `rodataN` N references into the rodata area (jump table / string / float constant;
 these need a rodata range in config/cfiles.tsv, see docs/MATCHING-TIPS.md).
 Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `skip` (a human decision: `fn.py skip ADDR "reason" --human`; agents block instead), `blocked` (tooling/data layout, reason in the note; never picked), `retry` (failed row given a last Opus pass; picked after all `todo`, tier `retry`, at the end), `parked` (stop-loss: failed every stage, revisit after the struct/naming passes; never picked), `asm-only` (permanent asm: nop sleds, halt stubs; never picked), `gcc-unit` (GCC-built code, not CW; see docs/GCC-UNITS.md; never picked by `next`).
