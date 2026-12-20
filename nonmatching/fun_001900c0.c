@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 86.1%: (was 76.5) #pragma opt_propagation off around the function + 'c = 0; v[5..7][3] = c;' (v[4][3] = 0 literal) fixed the whole tail (move v0,zero / sw zero 0x5c); chained assignment or a plain local without the pragma was neutral (propagated to zero). Left: prologue only - lbu b28 index lands in a2 not a0, stunGauge base in a1 not a2, bc11_6 addr/load and lui 0x42e0 (112.0f) hoisted early in target, div.s operands swapped (s in f0, 112 in f2), 9cb280 lui later, f-reg swaps downstream. Next: try t = s / 112.0f with 112.0f in a float local, or reorder x1/s loads under the pragma (earlier order results were measured without it). */
+/* NON-MATCHING best attempt: best 86.9% (was 86.1%): declare float q; at function top and set q=112.0f; t=s/q, hoisted constant earlier (still 552 target vs 560 ours). Reorder x1 before s worse 78.5; both 82.2. Remaining prologue reg/constant schedule and f-reg swaps. */
 #include "symbols.h"
 
 extern float g_bc11_0, g_bc11_1, g_bc11_2, g_bc11_4, g_bc11_6;
@@ -19,6 +19,7 @@ void FUN_001900c0(int i)
     int p;
     int o;
     int c;
+    float q;
 
     p = i * 0x248;
     o = i * 0x38;
@@ -28,7 +29,8 @@ void FUN_001900c0(int i)
     x1 = FLD(float, g_bc11_6);
     v[0][1] = FLD(float, g_bc11_1);
     y1 = FLD(float, g_bc11_4);
-    t = s / 112.0f;
+    q = 112.0f;
+    t = s / q;
     v[0][0] = x0;
     v[6][0] = x1;
     v[7][0] = x1;
