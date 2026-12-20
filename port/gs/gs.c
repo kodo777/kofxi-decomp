@@ -585,8 +585,12 @@ void gs_gif(u32 addr, u32 qwc)
 }
 
 /* ---------------------------------------------------------------- privileged registers and the display */
-void gs_priv_write(u32 reg_, u64 v) { gs.priv[(reg_ >> 4) & 0xFF] = v; }
-u64 gs_priv_read(u32 reg_) { return gs.priv[(reg_ >> 4) & 0xFF]; }
+/* PMODE..BGCOLOR (0x0000-0x00E0) at their offset >> 4; CSR, IMR, BUSDIR, SIGLBLID (0x1000-0x1080) from slot 0x80 (they used
+   to share slots 0..8 with PMODE..DISPLAY1: a CSR write cleared PMODE; the game never wrote them, a dump replay does) */
+static u32 priv_slot(u32 reg_) { return reg_ < 0x1000 ? (reg_ >> 4) & 0x7F : 0x80 | ((reg_ >> 4) & 0x7F); }
+void gs_priv_write(u32 reg_, u64 v) { gs.priv[priv_slot(reg_)] = v; }
+u64 gs_priv_read(u32 reg_) { return gs.priv[priv_slot(reg_)]; }
+u32 *gs_vram(void) { return vram; }               /* the 4 MB local memory, hardware-addressed (scripts/check1.py loads a dump's) */
 
 static int circuit(int n, u32 *out, int *w, int *h)   /* n: 1 or 2 */
 {

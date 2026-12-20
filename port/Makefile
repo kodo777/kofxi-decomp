@@ -73,3 +73,10 @@ clean:
 
 -include $(GOBJS:.o=.d) $(POBJS:.o=.d)
 .PHONY: all clean
+
+# check 1 (docs/PORT.md): replays a PCSX2 GS dump (prepared by scripts/check1.py) through port/gs; no game code
+gsreplay: $(B)/gsreplay
+$(B)/gsreplay: tools/gsreplay.c gs/gs.c gs/gs.h
+	@mkdir -p $(B)
+	$(CC) $(HOSTFLAGS) -Igs tools/gsreplay.c gs/gs.c -o $@ -m32 -no-pie $(LDLIBS)
+.PHONY: gsreplay

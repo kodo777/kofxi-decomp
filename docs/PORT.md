@@ -243,6 +243,20 @@ M1 status (2026-12-20):
   (a library pocket inside the game region, docs/QUEUE.md) have no host version yet (stub, returning 0).
 
 ### Check 1 PCSX2 session: captures to take
+Check 1 compares the port's GS with PCSX2's software renderer on the same GS input, from PCSX2 GS dumps:
+`make -C port gsreplay`, then `python3 -I scripts/check1.py run DUMP build/check1/NAME [--ref SHOT.png] [--frame N]`
+(info/compare subcommands too; .gs, .gs.xz and .gs.zst). It loads the dump's starting state (4 MB local memory, general and
+privileged registers) into port/gs, writes frame000.png and compares it with the screenshot PCSX2 embeds in the dump (the
+display circuits), then replays the dump's transfers and vsyncs and compares frame N (default: the last) with a PCSX2
+screenshot of the same frame (the rasterizer). Differences are counted with their box and marked in diffNNN.png. Dumps and
+screenshots hold game art: keep them under build/ (gitignored), never commit them. Tested on a synthetic dump only (2026-12-20).
+PCSX2 settings for the whole session (v2.8): Graphics -> Renderer: Software; Deinterlacing: Off; Media Capture -> Screenshot
+size: Internal Resolution (Uncorrected), PNG; any GS dump compression. Hotkeys -> Graphics: "Save Single Frame GS Dump" bound.
+- Dumps (one single-frame dump each; they land in PCSX2's snaps folder): (1) the memory-card warning screen, (2) a logo with
+  the image fully faded in (e.g. SNK Playmore), (3) the title screen with its artwork and PRESS START BUTTON, (4) a fight
+  frame in Practice.
+- Reference screenshot for each: open the dump in PCSX2 (File -> Start File, the .gs file: PCSX2 plays it back with the
+  software renderer), pause, take a screenshot. Give me the dump and its screenshot paths.
 The GS dumps of check 1 (software renderer, plan M1) and, in the same session, these RAM snapshots for mipsdiff (`mipsdiff.py
 snapshot OUT` with PCSX2 paused from its own menu, not the game's pause menu; PINE on). Real play only: no edits to the team
 list or other game memory.

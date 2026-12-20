@@ -11,6 +11,7 @@ typedef unsigned char u8;
 void gs_gif(u32 addr, u32 qwc);             /* a PATH3 transfer of qwc qwords from the arena (GIF DMA channel 2) */
 void gs_priv_write(u32 reg, u64 v);         /* a privileged register (0x12000000 + reg): PMODE, SMODE2, DISPFB1/2, ... */
 u64 gs_priv_read(u32 reg);
+u32 *gs_vram(void);                         /* 4 MB local memory, in GS address order (block/column layout applied by the GS) */
 void gs_vsync(void);                        /* one vsync: the display circuits' output is ready (PNG dumps) */
 int gs_display(u32 *rgba, int *w, int *h);  /* the merged display output, 32-bit RGBA, at most 1024x1024; 0 if nothing shown */
 int gs_png_write(const char *path, const u32 *rgba, int w, int h);
