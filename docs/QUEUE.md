@@ -390,7 +390,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 378 | 0x18c750 | maxS16 | 48 | leaf | - |  | matched | src/fun_0018c750.c |
 | 379 | 0x18cc20 | side_getGaugeValue | 48 | leaf | - |  | matched | src/fun_0018cc20.c |
 | 380 | 0x1986b0 | file_cancelUnpack | 48 | leaf | - |  | matched | src/fun_001986b0.c |
-| 381 | 0x19c100 | FUN_0019c100 | 48 | leaf | - |  | failed | no further gain beyond 73.3%: exact saved form with signed char/int/char r, signed/unsigned return and return casts, with/without opt_rebuildconditionals off, keeps the missing sign-extension pair (40 vs 48 bytes). |
+| 381 | 0x19c100 | FUN_0019c100 | 48 | leaf | - |  | failed | no further gain: char/signed/unsigned char/int return with and without opt_rebuildconditionals off all stay 73.3% or lower (48/40 or 48/36); target dsll32/dsra32 sign-extension pair not emitted. |
 | 382 | 0x19f510 | debug_printfStub | 48 | leaf | - |  | matched | src/fun_0019f510.c |
 | 383 | 0x1a0630 | math_fixed16ToFloat | 48 | leaf | fpu |  | matched | src/fun_001a0630.c |
 | 384 | 0x1a3210 | pad_isAnyPortDisconnected | 48 | leaf | - |  | matched | src/fun_001a3210.c |
