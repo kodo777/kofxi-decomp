@@ -2570,7 +2570,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2558 | 0x153640 | FUN_00153640 | 400 | rest | calls6 | 001297c8 file_loadCompressedDataSync heap_allocFirstFit64 00 | matched | src/fun_00153640.c |
 | 2559 | 0x157660 | fx_opRespawnPastTop | 400 | rest | calls5 | gfx_nextObjDepth actor_requestSpriteAnim fx_createEffectTask | matched | src/fun_00157660.c |
 | 2560 | 0x1577f0 | fx_opRespawnPastBottom | 400 | rest | calls6 | gfx_nextObjDepth stage_setEnabled actor_requestSpriteAnim fx | matched | src/fun_001577f0.c |
-| 2561 | 0x15cde0 | FUN_0015cde0 | 400 | rest | calls1,fpu | gfx_selectQuadSide | failed | no new gain: direct/different clr loop forms producing the same loop still leave the alignment nop at 0x44 (target has it at 0x9c); pragma sweep and switch/if forms keep 97.9% or worse. |
+| 2561 | 0x15cde0 | FUN_0015cde0 | 400 | rest | calls1,fpu | gfx_selectQuadSide | failed | no new gain: duplicate/self n=0, n+=0 and extra label-ish conditionals after clr keep 97.9% (388/388) or change size/layout; alignment nop placement unchanged. |
 | 2562 | 0x16aa50 | gfx_slideBoxTask | 400 | rest | calls3,fpu | task_destroy gfx_stepFixedToward gfx_queuePolygon | matched | src/fun_0016aa50.c |
 | 2563 | 0x16e1c0 | actor_enterState2000Slot52 | 400 | rest | calls5 | 00141b90 actor_beginStateEntry actor_resetBranchContactState | matched | src/fun_0016e1c0.c |
 | 2564 | 0x178730 | gfx_queueStringQuad | 400 | rest | calls2,fpu | 0031a9d0 gfx_queueScaledSprite | matched | src/fun_00178730.c |
