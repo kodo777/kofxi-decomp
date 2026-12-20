@@ -218,7 +218,7 @@ segments:
       - [0x41A10, c, fun_00141910]   # game
       - [0x41AA0, c, fun_001419a0]   # game
       - [0x41B70, c, fun_00141a70]   # game
-      - [0x41C90, asm, game_141b90]   # game
+      - [0x41C90, c, fun_00141b90]   # game
       - [0x41D70, c, fun_00141c70]   # game
       - [0x41DA0, c, fun_00141ca0]   # game
       - [0x41DF0, c, fun_00141cf0]   # game
@@ -405,7 +405,9 @@ segments:
       - [0x4AA30, c, fun_0014a930]   # game
       - [0x4AAB0, c, fun_0014a9b0]   # game
       - [0x4AAC0, c, fun_0014a9c0]   # game
-      - [0x4AB00, asm, game_14aa00]   # game
+      - [0x4AB00, c, fun_0014aa00]   # game
+      - [0x4ABF0, asm, game_14aaf0]   # game
+      - [0x4AC80, c, fun_0014ab80]   # game
       - [0x4AD40, c, fun_0014ac40]   # game
       - [0x4AD70, c, fun_0014ac70]   # game
       - [0x4AD80, c, fun_0014ac80]   # game
@@ -462,7 +464,7 @@ segments:
       - [0x4DC80, c, fun_0014db80]   # game
       - [0x4DD50, c, fun_0014dc50]   # game
       - [0x4DEA0, c, fun_0014dda0]   # game
-      - [0x4DEF0, asm, game_14ddf0]   # game
+      - [0x4DEF0, c, fun_0014ddf0]   # game
       - [0x4DFA0, c, fun_0014dea0]   # game
       - [0x4E050, c, fun_0014df50]   # game
       - [0x4E060, c, fun_0014df60]   # game
@@ -1432,7 +1434,7 @@ segments:
       - [0x96340, c, fun_00196240]   # game
       - [0x96400, c, fun_00196300]   # game
       - [0x964B0, c, fun_001963b0]   # game
-      - [0x96510, asm, game_196410]   # game
+      - [0x96510, c, fun_00196410]   # game
       - [0x96780, c, fun_00196680]   # game
       - [0x96790, c, fun_00196690]   # game
       - [0x967A0, c, fun_001966a0]   # game
@@ -1446,7 +1448,8 @@ segments:
       - [0x96820, c, fun_00196720]   # game
       - [0x96830, c, fun_00196730]   # game
       - [0x96840, c, fun_00196740]   # game
-      - [0x96850, asm, game_196750]   # game
+      - [0x96850, c, fun_00196750]   # game
+      - [0x96960, c, fun_00196860]   # game
       - [0x96AB0, c, fun_001969b0]   # game
       - [0x97540, asm, game_197440]   # game
       - [0x979B0, c, fun_001978b0]   # game
@@ -1755,7 +1758,7 @@ segments:
       - [0x104580, c, fun_00204480]   # game
       - [0x104590, c, fun_00204490]   # game
       - [0x104610, c, fun_00204510]   # game
-      - [0x104990, asm, game_204890]   # game
+      - [0x104990, c, fun_00204890]   # game
       - [0x104AC0, c, fun_002049c0]   # game
       - [0x104C00, c, fun_00204b00]   # game
       - [0x104C10, c, fun_00204b10]   # game
@@ -1789,7 +1792,7 @@ segments:
       - [0x1065E0, c, fun_002064e0]   # game
       - [0x106630, c, fun_00206530]   # game
       - [0x1067A0, c, fun_002066a0]   # game
-      - [0x1068B0, asm, game_2067b0]   # game
+      - [0x1068B0, c, fun_002067b0]   # game
       - [0x106C30, c, fun_00206b30]   # game
       - [0x106EF0, asm, game_206df0]   # game
       - [0x1077C0, c, fun_002076c0]   # game
@@ -1951,7 +1954,7 @@ segments:
       - [0x1FF2F0, c, fun_002ff1f0]   # game
       - [0x1FF330, c, fun_002ff230]   # game
       - [0x1FF4D0, c, fun_002ff3d0]   # game
-      - [0x1FF570, asm, game_2ff470]   # game
+      - [0x1FF570, c, fun_002ff470]   # game
       - [0x1FF740, c, fun_002ff640]   # game
       - [0x1FF790, c, fun_002ff690]   # game
       - [0x1FF800, c, fun_002ff700]   # game
@@ -1991,7 +1994,7 @@ segments:
       - [0x2016B0, c, fun_003015b0]   # game
       - [0x201700, asm, game_301600]   # game
       - [0x201990, c, fun_00301890]   # game
-      - [0x201AD0, asm, game_3019d0]   # game
+      - [0x201AD0, c, fun_003019d0]   # game
       - [0x201BC0, c, fun_00301ac0]   # game
       - [0x201BE0, c, fun_00301ae0]   # game
       - [0x2020D0, c, fun_00301fd0]   # game
@@ -2467,7 +2470,7 @@ segments:
       - [0x238C80, c, fun_00338b80]   # game
       - [0x2393E0, c, fun_003392e0]   # game
       - [0x2395C0, c, fun_003394c0]   # game
-      - [0x2397F0, asm, game_3396f0]   # game
+      - [0x2397F0, c, fun_003396f0]   # game
       - [0x2398F0, c, fun_003397f0]   # game
       - [0x239A30, c, fun_00339930]   # game
       - [0x239B40, c, fun_00339a40]   # game
@@ -2505,6 +2508,7 @@ segments:
       - [0x23BC40, asm, game_33bb40]   # game
       - [0x23C300, c, fun_0033c200]   # game
       - [0x23C4D0, asm, game_33c3d0]   # game
+      - [0x23C560, c, fun_0033c460]   # game
       - [0x23C610, c, fun_0033c510]   # game
       - [0x23CAC0, c, fun_0033c9c0]   # game
       - [0x23CD90, asm, game_33cc90]   # game
@@ -2672,7 +2676,7 @@ segments:
       - [0x2477E0, c, fun_003476e0]   # game
       - [0x2478D0, c, fun_003477d0]   # game
       - [0x247B30, c, fun_00347a30]   # game
-      - [0x247BA0, asm, game_347aa0]   # game
+      - [0x247BA0, c, fun_00347aa0]   # game
       - [0x247ED0, c, fun_00347dd0]   # game
       - [0x247F30, c, fun_00347e30]   # game
       - [0x247FA0, c, fun_00347ea0]   # game
@@ -2759,7 +2763,7 @@ segments:
       - [0x24F720, c, fun_0034f620]   # game
       - [0x24F770, c, fun_0034f670]   # game
       - [0x24F810, c, fun_0034f710]   # game
-      - [0x24F890, asm, game_34f790]   # game
+      - [0x24F890, c, fun_0034f790]   # game
       - [0x24FD60, c, fun_0034fc60]   # game
       - [0x24FDE0, c, fun_0034fce0]   # game
       - [0x250250, c, fun_00350150]   # game
@@ -2825,7 +2829,7 @@ segments:
       - [0x253D40, c, fun_00353c40]   # game
       - [0x253DE0, c, fun_00353ce0]   # game
       - [0x253FC0, c, fun_00353ec0]   # game
-      - [0x254020, asm, game_353f20]   # game
+      - [0x254020, c, fun_00353f20]   # game
       - [0x2540C0, c, scene_id202_f]   # game
       - [0x2541B0, c, fun_003540b0]   # game
       - [0x254260, c, fun_00354160]   # game
@@ -3014,6 +3018,7 @@ segments:
       - [0x2DF4B4, rodatabin, rodata32]
       - [0x2E6960, .rodata, fun_001a3db0]
       - [0x2E69B4, rodatabin, rodata33]
+      - [0x2EF8C0, .rodata, fun_002067b0]
       - [0x2EF8E0, .rodata, fun_00206b30]
       - [0x2EF8F8, rodatabin, rodata34]
       - [0x2EFA80, .rodata, fun_0020a510]
@@ -3081,12 +3086,14 @@ segments:
       - [0x3052C0, .rodata, fun_00346f20]
       - [0x3052E0, .rodata, fun_00347010]
       - [0x305300, rodatabin, rodata59]
+      - [0x305310, .rodata, fun_00347aa0]
+      - [0x305330, rodatabin, rodata60]
       - [0x305690, .rodata, fun_00352240]
-      - [0x3056D8, rodatabin, rodata60]
+      - [0x3056D8, rodatabin, rodata61]
       - [0x305700, .rodata, fun_003543f0]
-      - [0x305738, rodatabin, rodata61]
+      - [0x305738, rodatabin, rodata62]
       - [0x305740, .rodata, fun_00358030]
-      - [0x305768, rodatabin, rodata62]
+      - [0x305768, rodatabin, rodata63]
   - name: tail
     type: bin
     start: 0x305800
