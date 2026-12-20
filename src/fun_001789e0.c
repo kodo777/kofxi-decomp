@@ -1,8 +1,19 @@
-/* this caller's gfx_queueSprite prototype takes the depth last (f12 either way; it fixes the argument move order) */
+/* CodeWarrior: this caller's gfx_queueSprite prototype takes the depth last (f12 either way; it fixes the argument move order;
+   the definition's order does not match). The port passes arguments on the i686 stack in order, so it calls in the
+   definition's order (census decl-order). Temporary: docs/PORT.md 'Temporary port arrangements' */
+#ifdef __MWERKS__
 #define gfx_queueSprite gfx_queueSprite_funcs
+#endif
 #include "symbols.h"
+#include "port.h"
+PORT_DUAL_DECL("gfx_queueSprite: depth last for CodeWarrior, the definition's order (depth first) for the port")
+#ifdef __MWERKS__
 #undef gfx_queueSprite
 void gfx_queueSprite(int, int, int, int, int, int, int, int, int, int, int, int, float);
+#define SPRITE(d, a, b, c, e, f, g, h, i, j, k, l, m) gfx_queueSprite(a, b, c, e, f, g, h, i, j, k, l, m, d)
+#else
+#define SPRITE(d, a, b, c, e, f, g, h, i, j, k, l, m) gfx_queueSprite(d, a, b, c, e, f, g, h, i, j, k, l, m)
+#endif
 
 extern unsigned char g_9bac60[];
 extern unsigned char g_9bb581[];
@@ -85,7 +96,7 @@ int FUN_001789e0(Obj1789E0 *o)
         if (o->f45) {
             flags |= 2;
         }
-        gfx_queueSprite(res, color, x, y, flags, (short)w, (short)h, (unsigned short)sx, (unsigned short)sy, o->fB0, (unsigned int)fx, (unsigned int)fy, depth);
+        SPRITE(depth, res, color, x, y, flags, (short)w, (short)h, (unsigned short)sx, (unsigned short)sy, o->fB0, (unsigned int)fx, (unsigned int)fy);
     }
     return 1;
 }
