@@ -1,3 +1,4 @@
+/* NON-MATCHING best attempt: no new gain beyond 99.3%: explicit loop register behavior not reproduced; rechecked target else-loop uses a2/a3/t0 with a0/a1 free. */
 /* NON-MATCHING best attempt: best 99.3%: unchanged, register allocation in the 2d (else) unrolled loop only (target j=a3, limit=a2, walker t0, so a0/a1 look busy; ours a2/a0/a1). colorsolve: no colour-before findings. Tried 2026-12-15: #pragma opt_common_subs off (42.0%, 1488 bytes), opt_dead_assignments off (99.0%), pts[j*2] indexing instead of pts+=2 (95.7%), register int j, pts+=2 in the for increment, float buf[16][2] with buf[j][0] (all 99.3%, no change). The target probably has a value live through the 2d loop in a0/a1 that the C does not have yet */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define gfx_beginPrimStub FUN_0019f3b0_shared_h
