@@ -754,6 +754,7 @@ extern char g_39ab48[], g_1c0a4e0[], s_3ef9a8[], s_3ef9b8[];
 void FUN_00225fd8(void *, void *, int);
 void FUN_00225f58();
 extern __int128 g_700000c0;       /* 0x700000C0 */
+extern __int128 g_700001f0;       /* 0x700001F0 */
 extern __int128 g_70000710;       /* 0x70000710 */
 extern __int128 g_70000190;       /* 0x70000190 */
 extern __int128 g_1d4d960;       /* 0x1D4D960 */
