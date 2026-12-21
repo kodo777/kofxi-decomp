@@ -1,5 +1,7 @@
-/* NON-MATCHING best attempt: best 91.6%: frame, spill slots and draw logic match. Left: p/x0 swap s3/s4 (n32 p must be coloured before x0; a local copy of p did not help); colour temps in the rgba (+1)>>1 block; loop (dx,dy) conversion order; s8 flag delay slot (if/else gives beqzl, 's8=0; if' gives beqz with sw in the slot but wrong order before slot fix); scratchpad tag stores reordered (sq,sq,sw,sw vs sq,sw,lw,sq,sw; volatile cast did not help). Found: rotation casts are (unsigned)(double) (dptoul); Y scale must be if/else with 'y -= 0x8000' on its own line, else constants fold; decl order sd0,sc0,sb0,sa0,s8,h,r,g,b gives the target spill slots; 'ca' temp keeps the two sra shifts. */
+#define g_1dc0370 g_1dc0370_symbols_h
 #include "symbols.h"
+#undef g_1dc0370
+extern int *g_1dc0370;   /* not volatile here, as in FUN_00316370 */
 
 typedef struct {
     char pad0[0x18];
@@ -13,8 +15,8 @@ typedef struct {
 typedef struct {
     Tex *t;
     int pad4;
-    unsigned pk8;
-    unsigned pkC;
+    int pk8;
+    int pkC;
     int x;
     int y;
     int a18;
@@ -34,10 +36,11 @@ void FUN_001017f0(void *, void *);
 void FUN_00101150(int, int);
 
 /* FUN_00315700 0x315700, 3184 bytes */
-void FUN_00315700(SprP *p)
+void FUN_00315700(void *arg)
 {
     int x1, x0;
     int y0, y1;
+    SprP *p = (SprP *)arg;
     int w;
     int fmt;
     float fx, fy;
@@ -75,7 +78,7 @@ void FUN_00315700(SprP *p)
         }
     } else {
         x1 = fx - p->a18 * p->f34;
-        x0 = g;
+        x0 = g;   /* g is never set: the original reads $f3 uninitialised here */
         if ((float)x0 != g) {
             x0++;
         }
@@ -99,16 +102,19 @@ void FUN_00315700(SprP *p)
     sc0 = (p->i24 + p->i2c) * 16;
     sb0 = p->i28 * 16 + 8;
     sa0 = (p->i28 + p->i30) * 16;
-    a = (int)(((p->pk8 & 0xff000000) >> 24) + 1) >> 1;
-    r = (((int)(p->pk8 & 0xff0000) >> 16) + 1) >> 1;
-    gg = (((int)(p->pk8 & 0xff00) >> 8) + 1) >> 1;
-    b = (int)((p->pk8 & 0xff) + 1) >> 1;
-    if ((((unsigned long)p->pkC << 40) >> 40) != 0) {
+    a = (unsigned)(p->pk8 & 0xff000000) >> 24;
+    r = (p->pk8 & 0xff0000) >> 16;
+    gg = (p->pk8 & 0xff00) >> 8;
+    b = p->pk8 & 0xff;
+    a = (a + 1) >> 1;
+    r = (int)(r + 1) >> 1;
+    gg = (int)(gg + 1) >> 1;
+    b = (int)(b + 1) >> 1;
+    s8 = 0;
+    if (p->pkC & 0xffffff) {
         s8 = 3;
-        ca = (int)(p->pkC & 0xff0000) >> 16;
+        ca = (p->pkC & 0xff0000) >> 16;
         a += ca >> 1;
-    } else {
-        s8 = 0;
     }
 
     sn = math_sinDeg(p->angle);
@@ -118,14 +124,14 @@ void FUN_00315700(SprP *p)
     ys[0] = ys[1] = y0;
     ys[2] = ys[3] = y1;
     for (i = 0; i < 4; i++) {
-        dx = xs[i] - fx;
-        dy = ys[i] - fy;
-        xs[i] = dx;
-        ys[i] = dy;
+        xs[i] -= fx;
+        ys[i] -= fy;
+        dx = xs[i];
+        dy = ys[i];
         xs[i] = (unsigned)(dx * cs - dy * sn + 0.5);
-        ys[i] = (unsigned)(dy * cs + dx * sn + 0.5);
-        xs[i] = xs[i] + fx;
-        ys[i] = ys[i] + fy;
+        ys[i] = (unsigned)(dx * sn + dy * cs + 0.5);
+        xs[i] += fx;
+        ys[i] += fy;
     }
 
     if (t->data != g_1da4790) {
@@ -142,21 +148,21 @@ void FUN_00315700(SprP *p)
         }
         g_1da4790 = t->data;
     }
-    d = (long *)g_700000d0;
-    g_1dc0370 = (int *)d;
+    g_1dc0370 = (int *)g_700000d0;
+    d = (long *)g_1dc0370;
     d[0] = 0x1000000000000004L;
     d[1] = 0xe;
     d[2] = 0;
     d[3] = 0x3f;
-    q = (long *)(g_1dc0370 += 8);
+    q = (long *)(*(int *volatile *)&g_1dc0370 + 8);
+    g_1dc0370 = (int *)q;
     if (fmt != 2) {
         tex = ((long)gfx_texSizeLog2(w) << 26) | 0x213480;
-        tex = ((long)s8 << 35) | (tex | ((long)gfx_texSizeLog2(h) << 30) | (4L << 32)) | (0x20000000L << 32);
+        *q = ((long)s8 << 35) | (tex | ((long)gfx_texSizeLog2(h) << 30) | (4L << 32)) | (0x20000000L << 32);
     } else {
         tex = ((long)gfx_texSizeLog2(w) << 26) | 0x13480;
-        tex = ((long)s8 << 35) | (tex | ((long)gfx_texSizeLog2(h) << 30) | (4L << 32)) | (0x20000000L << 32);
+        *q = ((long)s8 << 35) | (tex | ((long)gfx_texSizeLog2(h) << 30) | (4L << 32)) | (0x20000000L << 32);
     }
-    *q = tex;
     q = (long *)g_1dc0370;
     q[1] = 6;
     q[2] = 0;
@@ -241,11 +247,11 @@ void FUN_00315700(SprP *p)
     g_1dc0370[1] = yy;
     g_1dc0370[2] = -22477;
     g_1dc0370[3] = 0;
-    g_700001f0 = 0;
-    *(int *)&g_700001f0 = 0x70000000;
+    g_1dc0370 += 4;
     g_700000c0 = 0;
     *(int *)&g_700000c0 = 0x10000012;
-    g_1dc0370 += 4;
+    g_700001f0 = 0;
+    *(int *)&g_700001f0 = 0x70000000;
     FUN_0010cee0(0);
     FUN_00102810(g_9be688, &g_700000c0);
     while (g_1000a000 & 0x100) {
