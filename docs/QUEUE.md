@@ -1799,7 +1799,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1787 | 0x348650 | net_lobbyLoginReply | 128 | rest | calls4 | 00127120 002099d0 0020fe58 net_setAwaitReplyNext | matched | src/fun_00348650.c |
 | 1788 | 0x349950 | net_listSelectInit | 128 | rest | calls3 | 002099d0 task_setOrCreate net_startScreenEnter | matched | src/fun_00349950.c |
 | 1789 | 0x34a460 | net_isNameInList | 128 | rest | calls1 | net_compareWideStrings | matched | src/fun_0034a460.c |
-| 1790 | 0x34c240 | FUN_0034c240 | 128 | rest | calls3 | task_setOrCreate clearBuf_1de4380 net_startScreenEnter | todo |  |
+| 1790 | 0x34c240 | FUN_0034c240 | 128 | rest | calls3 | task_setOrCreate clearBuf_1de4380 net_startScreenEnter | matched | src/fun_0034c240.c |
 | 1791 | 0x34c8c0 | FUN_0034c8c0 | 128 | rest | calls3 | 0020fe58 clearBuf_1de4380 net_setAwaitReplyNext | todo |  |
 | 1792 | 0x34cf10 | FUN_0034cf10 | 128 | rest | calls4 | 001272d8 0020fe58 clearBuf_1de4380 net_setAwaitReplyNext | todo |  |
 | 1793 | 0x34df90 | net_resultAwaitSecondReply | 128 | rest | calls2 | scene_setCurrentAndNext net_setAwaitReplyNext | matched | src/fun_0034df90.c |
