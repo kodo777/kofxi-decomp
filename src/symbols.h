@@ -298,6 +298,7 @@ extern unsigned char g_92f120;
 extern unsigned char g_9bd9c8;
 extern int g_1d31e50;
 extern int g_1d31eb0;
+extern int g_1d11dd0;
 extern int g_1d31eb4;
 extern int g_1d31eb8;
 extern int g_1d31ebc;

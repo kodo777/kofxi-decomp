@@ -2025,7 +2025,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2013 | 0x3012f0 | menu_flushMessageTiles | 176 | rest | calls3 | 00102810 0010cee0 0020c0f0 | matched | src/fun_003012f0.c |
 | 2014 | 0x3021d0 | gfx_uploadUiSharedTexture | 176 | rest | calls4 | 00101150 001017f0 00102810 0010cee0 | matched | src/fun_003021d0.c |
 | 2015 | 0x302280 | gfx_uploadUiEntryTexture | 176 | rest | calls4 | 00101150 001017f0 00102810 0010cee0 | matched | src/fun_00302280.c |
-| 2016 | 0x30bb90 | FUN_0030bb90 | 176 | rest | calls1,fpu | 00103ac8 | todo |  |
+| 2016 | 0x30bb90 | FUN_0030bb90 | 176 | rest | calls1,fpu | 00103ac8 | matched | src/fun_0030bb90.c |
 | 2017 | 0x30d3f0 | stage_updateAnimStopTimers | 176 | rest | calls2 | stage_stopAnimNode stage_stopAnimEntry | matched | src/fun_0030c780.c |
 | 2018 | 0x310630 | scene_GamePlayRecordMembers | 176 | rest | calls1 | unlock_queueForChara | matched | src/fun_00310630.c |
 | 2019 | 0x312630 | net_authErrorInit | 176 | rest | calls6 | net_loadDnasMessageData 002099d0 task_setOrCreate 00273a80 0 | matched | src/fun_003122f0.c |
