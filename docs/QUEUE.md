@@ -1870,7 +1870,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1858 | 0x344530 | net_kddiBootEnter | 144 | rest | calls6,rodata3 | scene_setCurrentAndNext 0020a460 0020e310 0020e790 0020e910  | matched | src/fun_00344530.c |
 | 1859 | 0x344840 | net_netcnfPromptInit | 144 | rest | calls6 | task_initPool net_loadMessageFile 002099d0 task_setOrCreate  | matched | src/fun_00344840.c |
 | 1860 | 0x34c2c0 | FUN_0034c2c0 | 144 | rest | calls3,rodata1 | 0020fe58 clearBuf_1de4380 net_setAwaitReplyNext | matched | src/fun_0034c2c0.c |
-| 1861 | 0x34c450 | FUN_0034c450 | 144 | rest | calls3 | 002099d0 0034bc30 0034bde0 | todo |  |
+| 1861 | 0x34c450 | FUN_0034c450 | 144 | rest | calls3 | 002099d0 0034bc30 0034bde0 | matched | src/fun_0034c450.c |
 | 1862 | 0x34cd10 | FUN_0034cd10 | 144 | rest | calls4,rodata1 | 001272d8 00129f70 0020fe58 net_setAwaitReplyNext | todo |  |
 | 1863 | 0x34f340 | net_findRoomInit | 144 | rest | calls4 | 001272d8 002099d0 0020fe58 net_setAwaitReplyNext | matched | src/fun_0034f340.c |
 | 1864 | 0x350360 | net_startMatchModeSetup | 144 | rest | calls6 | 00154700 side_join task_initPool pool_resetSlots9eb900 00209 | matched | src/fun_00350360.c |
