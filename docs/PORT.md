@@ -289,6 +289,17 @@ M1 status (2026-12-20):
     the character art, and from frame 2219 the game reads the frame buffer back (local-to-host transfers, not implemented in
     port/gs: nothing is read back), after which the frame breaks up. Next renderer items: local-to-host transfers, then the
     title's own frames against check 1.
+  - 2026-12-21: that was not read-back. The unverified attempt for 0x3145A0 (draw-queue handler, 59.1%) built its GIFtag as
+    `(n + 2) | 0x2026c0008000L << 32`: NREG 12 and no EOP where the original has NREG 2, EOP, PRIM (lui 0x2026/ori 0xc000/
+    dsll32, li 0x8000), and on the i686 host the `L` suffix is a 32-bit long, so the upper word was lost too (the Makefile's
+    LONGFIX rewrites the `long` keyword, not literal suffixes: a `(long)` cast is safe). The unfinished PACKED tag swallowed
+    the next sceGsExecLoadImage packet (0x312CB0's), and an image qword written as A+D TRXDIR (0x8863...) looked like a
+    local-to-host request. Fixed in the attempt (31.9% now: one more saved register shifts the allocation; the queue keeps
+    59.1% as its recorded best). port/gs now reports, once with the caller, a GIF send that starts inside an unfinished
+    PACKED/REGLIST tag. With it the explore run shows the full title (logo, PRESS START BUTTON, (c) SNK PLAYMORE; frame 2900)
+    with no read-back up to frame 3200; the background burst is teal where PCSX2's is red-orange (about 255 minus PCSX2's
+    colour: next renderer item). From frame 3096 the title-demo path reaches two stubs (0x31AD50, 0x3250E0, from the
+    0x327240 attempt). Read-back is not needed on the title path so far.
 
 ### Temporary port arrangements
 Each goes when its function matches (or its definition is settled); `scripts/passthrough_census.py` lists them (kind dual-decl; 0x324E30 as a known type-used finding).

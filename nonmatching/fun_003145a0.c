@@ -34,7 +34,7 @@ void FUN_003145a0(Circ3145a0 *c)
     long *hd = (long *)g_700000d0;
 
     G = (int *)g_700000d0;
-    hd[0] = (long)(n + 2) | 0x2026c0008000L << 32;
+    hd[0] = (unsigned int)(n + 2) | (0x8000 | (long)0x2026c000 << 32);   /* GIFtag: NLOOP n + 2, EOP, PRE, PRIM 0x26C, PACKED, NREG 2 (as the original: lui 0x2026/ori 0xc000/dsll32, li 0x8000). Was "(n + 2) | 0x2026c0008000L << 32", 59.1%: NREG 12 and no EOP, which desynchronised the port GIF stream from the title (2026-12-21); this correct form scores 31.9% (one more saved register shifts the allocation) */
     hd[1] = 0x51;
     cb = col & 0xff;
     cr = (col & 0xff0000) >> 16;

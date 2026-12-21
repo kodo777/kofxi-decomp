@@ -82,6 +82,8 @@ static void backtrace_frames(void)
     for (int i = 2; i < n; i++) { char b[160]; host_name(f[i], b, sizeof b); fprintf(stderr, "      from %s\n", b); }
 }
 
+void port_gs_backtrace(void) { backtrace_frames(); }   /* port/gs: who started an unsupported transfer */
+
 int port_stub_log = -1;   /* PORT_STUBS=log: exploration only (each stub logs once and returns 0; nothing after it counts) */
 static struct { unsigned int idx, frame; char caller[96]; } attempts_run[256];
 static unsigned int nattempts_run;

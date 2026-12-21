@@ -147,6 +147,7 @@ static void clut_load(u64 tex0)
 
 /* ---------------------------------------------------------------- host-to-local and local-to-local transfers */
 static struct { int active; u32 x, y, w, h, dx, dy, psm, bp, bw; } xf;
+void port_gs_backtrace(void) __attribute__((weak));   /* the port's host backtrace (ps2rt.c); absent in gsreplay */
 static u8 xbuf[32]; static int xn, xnib;   /* transfer bytes not yet consumed */
 
 static void xfer_start(void)
@@ -165,7 +166,13 @@ static void xfer_start(void)
         for (u32 y = 0; y < rrh; y++) for (u32 x = 0; x < rrw; x++) tmp[y * rrw + x] = px_read(spsm, sbp, sbw, ssax + x, ssay + y);
         for (u32 y = 0; y < rrh; y++) for (u32 x = 0; x < rrw; x++) px_write(dpsm, dbp, dbw, dsax + x, dsay + y, tmp[y * rrw + x], 0);
         free(tmp); st.xfer_ll++;
-    } else if (dir == 1) port_log("gs: local-to-host transfer (not supported; nothing read back)");
+    } else if (dir == 1) {
+        static int told;
+        port_log("gs: local-to-host transfer (not supported; nothing read back): SBP 0x%X SBW %u SPSM 0x%X at %u,%u, %ux%u "
+                 "(BITBLTBUF 0x%llX TRXPOS 0x%llX TRXREG 0x%llX TRXDIR 0x%llX)", sbp, sbw, spsm, ssax, ssay, rrw, rrh,
+                 (unsigned long long)gs.bitbltbuf, (unsigned long long)gs.trxpos, (unsigned long long)gs.trxreg, (unsigned long long)gs.trxdir);
+        if (!told++ && port_gs_backtrace) port_gs_backtrace();
+    }
 }
 static void xfer_data(u64 d)                          /* one HWREG doubleword: pixels in row order, DPSM bits each, low first */
 {
@@ -613,6 +620,12 @@ static void gif_qword(u64 lo, u64 hi)
 void gs_gif(u32 addr, u32 qwc)
 {
     const u64 *q = (const u64 *)(unsigned long)addr;
+    /* a send that starts inside an unfinished PACKED/REGLIST tag: the producer's NLOOP/NREG did not match its data (an IMAGE tag
+       continued by the next send is normal: sceGsExecLoadImage sends the tag, then the image). Reported once, with the caller. */
+    { static int told; if (gif.nloop && gif.flg != 2 && !told++) {
+        port_log("gs: GIF send of %u qwords at 0x%X starts inside an unfinished FLG %u tag (%u loops, register %u of %u left): "
+                 "the stream is out of step from here", qwc, addr, gif.flg, gif.nloop, gif.ireg, gif.nreg);
+        if (port_gs_backtrace) port_gs_backtrace(); } }
     for (u32 i = 0; i < qwc; i++) gif_qword(q[2 * i], q[2 * i + 1]);
 }
 
