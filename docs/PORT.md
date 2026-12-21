@@ -19,6 +19,11 @@ docs/PORT-STATCHECK.md. This file is the working guide: how to build and run, an
     goes when its attempt is verified or matches (portgen then ignores it and says so). PORT_ATTEMPTS=explore still runs the
     attempt. A platform version (recompiled stopgap or host function) is kept over an unverified attempt of the same function;
     a verified one stops the build until the platform row is dropped (scripts/portgen.py).
+    A stand-in must not reach shared gameplay state: scripts/standin_check.py walks its static call graph in the original ELF
+    (jal, bal, tail-call j/b) and fails if it reaches a function or touches (lui+offset) a data range listed in
+    config/standin_forbidden.tsv (the rand_* draws, libc rand/srand, the network-mode random table). A skipped random draw
+    shifts every later one, so the game would diverge. portgen refuses to build the port while it fails, and every
+    test-batch run checks it. Indirect calls (jalr) are not followed; `-v` lists them with their call path.
   - `--window [SCALE]` (port/platform/window.c, SDL3 i686): the display output (what `--png` writes) in a window, 4:3
     letterboxed, paced to 59.94 Hz (`--no-pace`: unpaced); closing it ends the run with the report. Input reaches the game only
     through libpad (port/sdk/pad.c), port 0: a gamepad in SDL's standard layout (south CROSS, east CIRCLE, west SQUARE, north
@@ -275,7 +280,8 @@ M1 status (2026-12-20):
   - strncpy (0x12A598, called by task_create for task names; was a stub copying nothing) is a host function
     (port/sdk/pure/libc.c): 0 differences, 23/28 directions; the uncovered ones are the 16-byte-aligned copy loop (pending).
   - The verified-only run (`--attempts`, no explore) stops on the way to the title at unverified attempts: 0x14E3F0 (sound
-    request: a `skip` stand-in, 98.3% covered), then 0x307630 (still-image tiles, frame 203), 0x176DB0/0x1775A0/0x1770D0
+    request, 98.3% covered; it was a `skip` stand-in until 2026-12-21, when scripts/standin_check.py found it draws
+    rand_gameUnitFloat, so it traps again), then 0x307630 (still-image tiles, frame 203), 0x176DB0/0x1775A0/0x1770D0
     (result_* loaders, 1178-1182), 0x31D8F0/0x312CB0/0x314180/0x313590/0x3145A0 (draw-queue handlers, 1187-1919). Each needs a
     mipsdiff check (port-state bases where no snapshot drives it). Until then the title runs in explore mode only.
   - g_1000a000 (D2_CHCR by symbol spelling, 9 units) reads through the platform layer in the port (port/include/port_prelude.h).
@@ -290,7 +296,7 @@ Each goes when its function matches (or its definition is settled); `scripts/pas
 |---|---|---|
 | nonmatching/fun_00173c20.c | PORT_DUAL_DECL: gfx_nextLayerDepth declared (int, float, int) for CodeWarrior, (float, int, int) for the port, through a LAYER() call macro | the attempt scores 93.3% with its own order, 93.0% with the definition's; the same EE registers, but the port's i686 stack needs the definition's order (census decl-order) |
 | src/fun_001789e0.c (0x1789E0, matched by the 2026-12-20 batch) | PORT_DUAL_DECL: gfx_queueSprite declared with the depth float last for CodeWarrior, called in the definition's order (depth first) for the port, through a SPRITE() call macro | the definition's order does not match (argument moves in another order); same EE registers (f12 either way), but the i686 port passes arguments in order (census decl-order) |
-| config/port_standins.tsv | FUN_00178cf0 and FUN_0014e3f0 skipped (logged) instead of trapping | 0x178CF0: 119/188 directions; 0x14E3F0: 337/343 (fight branches); both 0 differences. Each row goes when its attempt is verified |
+| config/port_standins.tsv | FUN_00178cf0 skipped (logged) instead of trapping (0x14E3F0's row dropped 2026-12-21: it draws rand_gameUnitFloat) | 0x178CF0: 119/188 directions, 0 differences; reaches no forbidden state (scripts/standin_check.py). The row goes when its attempt is verified |
 | nonmatching/fun_00324e30.c (0x324E30, relabelled game 2026-12-21) | `int f32_roundAwayFromZero();` declared without a prototype in the attempt (no symbols.h; census type-used, config/passthrough_known.tsv: real original bug, kept for matching) | the original calls it K&R-style: fptodp promotes the float into a0, the callee (float(float)) reads f12 and the caller reads an int from v0. **Pending port item**: once it matches, or before 0x324E30 runs in the port, find what f12 and v0 really hold at the two calls on the PS2 (mipsdiff on the snapshots; scripts/explain.py if the f12 value is compiler residue, e.g. the mul.s in the fptodp delay slot) and decide PORT_FIX vs faithful, as for the other pass-through cases |
 
 ### Check 1 PCSX2 session: captures to take

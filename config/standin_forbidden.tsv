@@ -1,0 +1,12 @@
+# Shared gameplay state a port stand-in must not reach (scripts/standin_check.py; docs/PORT.md 'Stand-ins'). A stand-in skips its
+# function, so anything the function would have changed that later game logic reads must not be reachable from it.
+# kind (func: a function start, reached by jal/j/bal from the stand-in's static call graph; data: an address range accessed by a
+# lui+offset pair in a reached function), address (hex), size in bytes (data only, else -), reason.
+func	0x128EE0	-	srand (libc): seeds the generator every rand_* draw uses
+func	0x128EF8	-	rand (libc): advances the shared generator state; any skipped draw shifts every later gameplay draw
+func	0x19F120	-	rand_unitFloat: draws from rand
+func	0x19F180	-	rand_fillFloatTable: refills the network-mode random table from rand
+func	0x19F1E0	-	rand_nextTableFloat: advances the shared table index g_9bd588
+func	0x19F230	-	rand_gameUnitFloat: the game's random draw (rand_unitFloat or the table)
+data	0x9BD588	4	g_9bd588: index into the network-mode random table
+data	0x9BD5A0	1024	g_9bd5a0: the 256-float network-mode random table

@@ -67,8 +67,10 @@ if [ -z "${TB_INNER:-}" ]; then
     [ "$TB_GROUPS" = all ] && MODE=full
     if [ "$TB_GROUPS" = none ]; then   # still run the ~3 s census: src/ prototype changes are exactly what it checks
       pt=$(python3 -I scripts/passthrough_census.py --check 2>&1); prc=$?; rg=$(scripts/regen_check.sh 2>&1); rrc=$?
+      sc=$(python3 -I scripts/standin_check.py 2>&1); src=$?
+      [ $src = 0 ] || { echo "FAIL: stand-in check: a stand-in reaches shared gameplay state:"; echo "$sc" | grep '^FAIL' | head -10 | sed 's/^/    /'; }
       [ $rrc = 0 ] || { echo "FAIL: regen check (generated files stale):"; echo "$rg" | sed 's/^/    /' | head -12; }
-      [ $prc = 0 ] && [ $rrc = 0 ] && { echo "ok: passthrough census: ${pt##*# passthrough census: }"; echo "ok: ${rg##*# }"; echo "quick: no scenario needed for the files changed (test-batch.sh --full runs everything)"; exit 0; }
+      [ $prc = 0 ] && [ $rrc = 0 ] && [ $src = 0 ] && { echo "ok: passthrough census: ${pt##*# passthrough census: }"; echo "ok: ${rg##*# }"; echo "ok: ${sc##*# }"; echo "quick: no scenario needed for the files changed (test-batch.sh --full runs everything)"; exit 0; }
       [ $prc = 0 ] || { echo "FAIL: passthrough census: new findings, not in config/passthrough_known.tsv:"; echo "$pt" | grep -v '^#' | head -20 | sed 's/^/    /'; }
       echo "SOME FAILED (quick: none)"; exit 1
     fi

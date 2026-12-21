@@ -156,6 +156,11 @@ def link(objlist, platlist):
             if c[0] and not c[0].startswith('#'):
                 if len(c) < 3 or c[1] != 'skip' or not c[2].strip(): sys.exit('portgen: config/port_standins.tsv: want NAME<TAB>skip<TAB>reason: %r' % l)
                 standin[c[0]] = c[2]
+    if standin:   # a stand-in must not reach shared gameplay state (rand_*, config/standin_forbidden.tsv): refuse to generate the port
+        sc = subprocess.run([sys.executable, '-I', os.path.join(R, 'scripts/standin_check.py')], capture_output=True, text=True)
+        if sc.returncode != 0:
+            sys.exit('portgen: scripts/standin_check.py failed (exit %d): a stand-in reaches shared gameplay state; drop its row '
+                     'from config/port_standins.tsv\n%s%s' % (sc.returncode, sc.stdout, sc.stderr))
     gated = {n for n, _ in gate}
     for n in standin:
         if n not in gated: print('portgen: stand-in %s has no gated attempt (matched, or a platform version): drop its row' % n)

@@ -54,7 +54,7 @@ $(GEN)/codeptrs.tsv: $(R)/scripts/portcensus.py $(R)/scripts/cstarts.py $(R)/con
 	cd $(R) && $(PY) scripts/portcensus.py --summary
 
 # portgen writes the gen sources and the final object list (attempts renamed and gated)
-$(GEN)/stamp: $(GOBJS) $(POBJS) $(GEN)/codeptrs.tsv $(R)/scripts/portgen.py $(R)/config/symbol_addrs.txt $(R)/config/port_verified.tsv
+$(GEN)/stamp: $(GOBJS) $(POBJS) $(GEN)/codeptrs.tsv $(R)/scripts/portgen.py $(R)/config/symbol_addrs.txt $(R)/config/port_verified.tsv $(R)/config/port_standins.tsv $(R)/config/standin_forbidden.tsv $(R)/scripts/standin_check.py
 	@mkdir -p $(GEN)
 	$(file >$(GEN)/game_objs.txt,$(GOBJS))
 	$(file >$(GEN)/plat_objs.txt,$(POBJS))
