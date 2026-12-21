@@ -2680,7 +2680,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2668 | 0x14c130 | snd_applySoundOptions | 432 | rest | calls2 | 001ba088 001bbb70 | matched | src/fun_0014c130.c |
 | 2669 | 0x150cc0 | stage_createTasks | 432 | rest | calls8,rodata5 | stage_createPanelTasks stage_createObjectTasks 00152b10 stag | matched | src/fun_00150cc0.c |
 | 2670 | 0x152930 | stage_updateShake | 432 | rest | calls1,fpu | math_fabsf | matched | src/fun_00152930.c |
-| 2671 | 0x159fa0 | FUN_00159fa0 | 432 | rest | calls4 | fx_setScreenColor 0015c870 fx_createEffectTask side_getOppon | todo |  |
+| 2671 | 0x159fa0 | FUN_00159fa0 | 432 | rest | calls4 | fx_setScreenColor 0015c870 fx_createEffectTask side_getOppon | matched | src/fun_00159fa0.c |
 | 2672 | 0x15a6f0 | FUN_0015a6f0 | 432 | rest | calls4 | fx_applyFacingOffset fx_addFollowObject actor_requestSpriteA | todo |  |
 | 2673 | 0x167c40 | FUN_00167c40 | 432 | rest | calls2,fpu | math_fabsf side_getPointActor | matched | src/fun_00167c40.c |
 | 2674 | 0x16f800 | actor_enterState44000StageFlag | 432 | rest | calls6 | 00141b90 actor_beginStateEntry actor_resetBranchContactState | matched | src/fun_0016f800.c |
