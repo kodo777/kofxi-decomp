@@ -11994,6 +11994,7 @@ g_9bdb00 = 0x9BDB00;
 g_9bdb08 = 0x9BDB08;
 g_9bdb10 = 0x9BDB10;
 g_cam = 0x9BDB18; // size:0x34
+g_9bdb4e = 0x9BDB4E;
 g_sides = 0x9BDB50; // size:0x920
 g_9be470 = 0x9BE470;
 g_9be478 = 0x9BE478;
