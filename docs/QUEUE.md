@@ -2485,7 +2485,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2473 | 0x159380 | fx_cmdSpawnFollowAnim19to20 | 320 | rest | calls4 | fx_applyFacingOffset fx_addFollowObject actor_requestSpriteA | matched | src/fun_00159380.c |
 | 2474 | 0x159930 | fx_cmdSpawnFollowAnim32to33 | 320 | rest | calls4 | fx_applyFacingOffset fx_addFollowObject actor_requestSpriteA | matched | src/fun_00159930.c |
 | 2475 | 0x159db0 | fx_cmdSpawnFollowAnim46 | 320 | rest | calls4 | fx_applyFacingOffset fx_addFollowObject actor_requestSpriteA | matched | src/fun_00159db0.c |
-| 2476 | 0x15c030 | FUN_0015c030 | 320 | rest | calls3 | stage_setEnabled fx_createEffectTask 0019f2a0 | todo |  |
+| 2476 | 0x15c030 | FUN_0015c030 | 320 | rest | calls3 | stage_setEnabled fx_createEffectTask 0019f2a0 | matched | src/fun_0015c030.c |
 | 2477 | 0x1682e0 | pad_checkSlotMash | 320 | rest | calls2 | pad_toDirBitInput pad_getSlotHistoryInput | matched | src/fun_001682e0.c |
 | 2478 | 0x16e9b0 | actor_enterState4000Slot93 | 320 | rest | calls4 | 00141b90 actor_beginStateEntry actor_resetBranchContactState | matched | src/fun_0016e9b0.c |
 | 2479 | 0x176760 | result_objTask | 320 | rest | calls5 | task_destroy 001789e0 00178cf0 0017a260 result_runScript | matched | src/fun_00176760.c |
