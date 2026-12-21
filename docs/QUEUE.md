@@ -1480,7 +1480,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1468 | 0x34b350 | net_lobbyMenuDraw | 80 | rest | calls3,rodata4 | 0020a460 0020e310 0020e910 | matched | src/fun_0034b350.c |
 | 1469 | 0x34c870 | FUN_0034c870 | 80 | rest | calls3 | task_setOrCreate clearBuf_1de4380 net_startScreenEnter | matched | src/fun_0034c870.c |
 | 1470 | 0x34cc70 | FUN_0034cc70 | 80 | rest | calls3 | task_setOrCreate net_startScreenEnter 0034bfa0 | matched | src/fun_0034cc70.c |
-| 1471 | 0x34ccc0 | FUN_0034ccc0 | 80 | rest | calls3 | 0014e3f0 pad_readButtons net_startScreenExit | todo |  |
+| 1471 | 0x34ccc0 | FUN_0034ccc0 | 80 | rest | calls3 | 0014e3f0 pad_readButtons net_startScreenExit | matched | src/fun_0034ccc0.c |
 | 1472 | 0x34cec0 | FUN_0034cec0 | 80 | rest | calls3 | task_setOrCreate clearBuf_1de4380 net_startScreenEnter | todo |  |
 | 1473 | 0x34f620 | net_searchResultConfirmLoop | 80 | rest | calls3 | 0014e3f0 pad_readButtons 002099d0 | matched | src/fun_0034f620.c |
 | 1474 | 0x350dc0 | net_tickTimeout | 80 | rest | calls1 | 002099d0 | matched | src/fun_00350dc0.c |
