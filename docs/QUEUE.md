@@ -2350,7 +2350,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2338 | 0x13c870 | com_chooseShiftPartner | 272 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_0013c870.c |
 | 2339 | 0x13f8a0 | com_prestartNextAction | 272 | rest | calls2 | com_getScriptOpIndex com_findNextActionOp | matched | src/fun_0013f8a0.c |
 | 2340 | 0x143740 | actor_isPastOpponentOffsetX | 272 | rest | calls1,fpu | side_getOpponentPointTask | matched | src/fun_00143740.c |
-| 2341 | 0x15bb20 | FUN_0015bb20 | 272 | rest | calls2 | stage_setEnabled side_setActorsFlag100 | todo |  |
+| 2341 | 0x15bb20 | FUN_0015bb20 | 272 | rest | calls2 | stage_setEnabled side_setActorsFlag100 | matched | src/fun_0015bb20.c |
 | 2342 | 0x162c20 | aft_ghostFadeTask | 272 | rest | calls6,fpu | actor_applyCamOffsetX task_getParentWork task_destroy actor_ | matched | src/fun_00162c20.c |
 | 2343 | 0x163940 | actor_partnerFollowTask | 272 | rest | calls6 | actor_checkFlagBranches scene_change side_getExtraTaskByInde | matched | src/fun_00163940.c |
 | 2344 | 0x166560 | actor_isCmdSlotWaiting | 272 | rest | calls4 | 00164c60 actor_isMoveSealed actor_isInHitStop side_getH12 | matched | src/fun_00166560.c |
