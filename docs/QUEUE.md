@@ -2595,7 +2595,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2583 | 0x3480e0 | net_serverSelectLoop | 368 | rest | calls5,rodata1 | 0014e3f0 pad_readButtons menu_moveCursorByTable net_startScr | matched | src/fun_003480e0.c |
 | 2584 | 0x349a30 | net_listSelectLoop | 368 | rest | calls6,rodata1 | 0014e3f0 pad_readButtons 002099d0 menu_moveCursorByTable net | matched | src/fun_00349a30.c |
 | 2585 | 0x349d80 | net_listNameConfirmLoop | 368 | rest | calls8 | 0014e3f0 pad_readButtons net_loadMessageFile 002099d0 task_s | matched | src/fun_00349d80.c |
-| 2586 | 0x34d130 | FUN_0034d130 | 368 | rest | calls4 | 00127120 002099d0 0020d730 0034d2a0 | todo |  |
+| 2586 | 0x34d130 | FUN_0034d130 | 368 | rest | calls4 | 00127120 002099d0 0020d730 0034d2a0 | matched | src/fun_0034d130.c |
 | 2587 | 0x351a40 | net_battleStartInit | 368 | rest | calls9,rodata5 | 0010f948 net_loadBbmCharData 002099d0 0020d6c0 0020d850 002e | matched | src/fun_00351a40.c |
 | 2588 | 0x356ec0 | FUN_00356ec0 | 368 | rest | calls3 | array_setS16 side_getPointActorByIndex side_judgeMatchWinner | matched | src/fun_00356ec0.c |
 | 2589 | 0x13b460 | FUN_0013b460 | 384 | rest | calls6,fpu | menu_isCharaUnavailable snd_reloadAllMemberBanks sides_getCp | matched | src/fun_0013b460.c |
