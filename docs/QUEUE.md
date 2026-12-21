@@ -2382,7 +2382,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2370 | 0x30a510 | stage_collectDrawSubtree | 272 | rest | calls1 | stage_collectDrawSubtree | matched | src/fun_0030a510.c |
 | 2371 | 0x30a620 | stage_collectDrawNodes | 272 | rest | calls2 | stage_collectDrawSubtree stage_collectDrawNodes | matched | src/fun_0030a620.c |
 | 2372 | 0x30bcc0 | FUN_0030bcc0 | 272 | rest | calls3,fpu | 00103398 001038a8 001039e0 | failed | best 99.6%: only float reg swap (f0/f1) for val load/100.0f const/div operand order; diag says const temp n36 must colour before val temp n37. Tried: s decl split, s before i (worse), float f=index var, (e++)->val. Struct {float index; float val}, p0/p1 locals, v[4] stack. |
-| 2373 | 0x30bf50 | FUN_0030bf50 | 272 | rest | calls1 | 00103ac8 | todo |  |
+| 2373 | 0x30bf50 | FUN_0030bf50 | 272 | rest | calls1 | 00103ac8 | failed | best 98.1%: only load order/delay-slot of prologue differs (target lw 0x20,0x2c,0xb8(s0),0x10, p=addu in beqz delay slot; ours lw 0x2c first). p as 16-byte-array pointer with f(s, p++) reproduces the s1 running-pointer pattern (char* += 0x10 gets folded to constant offsets). Tried decl order, base temp, p inside each branch (worse). |
 | 2374 | 0x312490 | net_authStatusLoop | 272 | rest | calls7,rodata1 | 0010f948 00127088 00127120 002099d0 00273e90 net_authEnterEr | matched | src/fun_003122f0.c |
 | 2375 | 0x31f1f0 | sys_initGame | 272 | rest | calls14 | result_initRankings pad_resetButtonConfig 00154700 001549b0  | matched | src/fun_0031f1f0.c |
 | 2376 | 0x329310 | FUN_00329310 | 272 | rest | calls8 | slots_resetGlobals snd_stepBgmFadeOut scene_change scene_got | matched | src/fun_00329310.c |
