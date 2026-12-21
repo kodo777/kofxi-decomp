@@ -2342,7 +2342,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2330 | 0x3440d0 | net_exchangeInputFrame | 256 | rest | calls4 | 002ed5e0 002ed718 input_updateEdges net_abortSession | matched | src/fun_003440d0.c |
 | 2331 | 0x344ad0 | net_netcnfRequestNetList | 256 | rest | calls2,rodata1 | scene_setCurrentAndNext 001a8250 | matched | src/fun_00344ad0.c |
 | 2332 | 0x345690 | net_netcnfCardErrorInit | 256 | rest | calls5 | 0011ed18 0011ee38 scene_setCurrentAndNext net_loadMessageFil | matched | src/fun_00345690.c |
-| 2333 | 0x34c350 | FUN_0034c350 | 256 | rest | calls4,rodata1 | 0020fe58 net_setAwaitReplyNext 0034bc30 0034bde0 | matched | src/fun_0034c350.c |
+| 2333 | 0x34c350 | FUN_0034c350 | 256 | rest | calls4,rodata1 | 0020fe58 net_setAwaitReplyNext 0034bc30 0034bde0 | matched | src/fun_0034c2c0.c |
 | 2334 | 0x350150 | net_createRoomReply | 256 | rest | calls5,rodata3 | 0010f948 001272d8 00129f70 0020fe58 net_setAwaitReplyNext | matched | src/fun_00350150.c |
 | 2335 | 0x3507e0 | net_roomInfoAwaitAfterFade | 256 | rest | calls5,rodata1 | 0010f948 00129f70 scene_setCurrentAndNext 002099d0 net_setAw | matched | src/fun_003507e0.c |
 | 2336 | 0x355b40 | challenge_judgeWinByTimeOver | 256 | rest | calls1 | side_judgeMatchWinner | matched | src/fun_00355b40.c |
