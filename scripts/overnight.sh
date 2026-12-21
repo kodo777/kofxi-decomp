@@ -59,6 +59,7 @@ permute_rest() {
   log "$1: permuter only (no Claude calls) for the remaining $((left / 60)) min"
   if [ "$left" -gt 0 ]; then ( scripts/permute_only.sh "$left" 2>&1 | tee -a "$OLOG" ) & bpid=$!; wait "$bpid"; fi
   log "stopping: runtime cap reached (permuter-only time used)"
+  code=0   # a normal cap stop: exit 0, not the last batch.sh code (the 7 of the usage limit that led here)
 }
 all_empty() {   # every tier empty: nothing for Claude to do until a new phase or new bundles
   [ "$(python3 -I scripts/fn.py peek)" = none ] && [ "$(python3 -I scripts/fn.py peek --tier retry)" = none ] && [ "$(python3 -I scripts/fn.py peek --tier parked)" = none ] \
@@ -109,7 +110,9 @@ while :; do
   fi
   restarts=$((restarts + 1)); log "usage limit ($(grep -h -o -i 'resets[^·]*' "$ilog" | tail -1)); sleeping until $(date -d @"$wake" '+%F %T') (restart $restarts/$MAX_RESTARTS)"
   [ "$wake" -gt "$now" ] && sleep $((wake - now))
-  if [ $(( $(date +%s) - START )) -gt "$MAX_RUNTIME" ]; then log "stopping: max runtime reached"; break; fi
+  if [ $(( $(date +%s) - START )) -gt "$MAX_RUNTIME" ]; then log "stopping: max runtime reached"; code=0; break; fi   # a normal cap stop: exit 0
 done
 python3 -I scripts/progress.py --ro 2>&1 | tail -3 | tee -a "$OLOG"
+# exit: 0 for a finished run or a normal runtime-cap stop; otherwise the code that stopped it (10 auth, 7 restarts used or no
+# reset line, anything else from batch.sh)
 exit "$code"

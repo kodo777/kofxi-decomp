@@ -885,7 +885,7 @@ git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf bu
 chmod +x "$BASE/bin/fakeworker"; printf 'limit\nzero\nzero\n' > "$BASE/actions"; echo "scenario overnight past-cap limit (stub worker, 20 s permuter-only)"; t0=$(date +%s)
 out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 PERMUTE_ONLY_MAX=20 PERMUTE_WORKER="$BASE/bin/fakeworker" T scripts/overnight.sh 3 2>&1); rc=$?
 el=$(( $(date +%s) - t0 )); echo "$out" | grep -E 'usage limit|permute-only|stopping' | sed 's/^/    | /' | head -6
-[ "$rc" = 7 ] && ok "exit 7" || bad "exit $rc, expected 7"
+[ "$rc" = 0 ] && ok "exit 0 (a normal cap stop, not the 7 of the limit)" || bad "exit $rc, expected 0"
 echo "$out" | grep -q 'past the runtime cap: permuter only' && ok "past-cap limit: permuter only, unit not stopped at once" || bad "no 'permuter only' line"
 grep -q '^started PERMUTE_ONLY_END=set' "$BASE/fw.log" 2>/dev/null && ok "worker started with the deadline" || bad "stub worker not started"
 grep -q '^stopped' "$BASE/fw.log" 2>/dev/null && ok "worker stopped at the cap" || bad "stub worker not stopped"
