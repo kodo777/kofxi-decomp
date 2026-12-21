@@ -2434,7 +2434,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2422 | 0x345850 | D_345850 | 288 | rest | calls8 | 0011ed18 0011ee38 0014e3f0 scene_setCurrentAndNext pad_readB | matched | src/fun_00345850.c |
 | 2423 | 0x345e50 | net_connectStartLoop | 288 | rest | calls8 | sys_swapIopModules 002215d8 00221af0 00224ae8 net_awaitStatu | matched | src/fun_00345e50.c |
 | 2424 | 0x34af70 | net_recentAddToList | 288 | rest | calls5 | 00127120 0014e3f0 pad_readButtons 002099d0 task_setOrCreate | matched | src/fun_0034af70.c |
-| 2425 | 0x34c750 | FUN_0034c750 | 288 | rest | calls5,rodata1 | 0020d730 0020d790 0020d850 str_nextInt 0034bb50 | todo |  |
+| 2425 | 0x34c750 | FUN_0034c750 | 288 | rest | calls5,rodata1 | 0020d730 0020d790 0020d850 str_nextInt 0034bb50 | matched | src/fun_0034c750.c |
 | 2426 | 0x34cda0 | FUN_0034cda0 | 288 | rest | calls7,rodata1 | 00127120 001272d8 00129f70 scene_setCurrentAndNext 002099d0  | todo |  |
 | 2427 | 0x3505c0 | net_quitMatchFromPause | 288 | rest | calls13 | 001272d8 slots_resetGlobals slots_releaseAll task_initPool s | matched | src/fun_003505c0.c |
 | 2428 | 0x352dc0 | scene_ChallengeSelectCursorTask | 288 | rest | calls4,rodata4 | task_destroy gfx_drawUiPart gfx_drawUiPartSizedZAlpha gfx_dr | matched | src/fun_00352dc0.c |
