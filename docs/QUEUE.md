@@ -2802,7 +2802,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2790 | 0x3565f0 | challenge_judgeCombo15 | 528 | rest | calls2 | array_setS16 side_getPointActorByIndex | matched | src/fun_003565f0.c |
 | 2791 | 0x3577b0 | challenge_judgeCombo20 | 528 | rest | calls2 | array_setS16 side_getPointActorByIndex | matched | src/fun_003577b0.c |
 | 2792 | 0x14b2f0 | snd_loadMemberBank | 544 | rest | calls2,rodata5 | 001284a8 file_loadAfsSync | matched | src/fun_0014b2f0.c |
-| 2793 | 0x15b250 | FUN_0015b250 | 544 | rest | calls6 | gfx_nextObjDepth actor_requestSpriteAnim fx_createEffectTask | todo |  |
+| 2793 | 0x15b250 | FUN_0015b250 | 544 | rest | calls6 | gfx_nextObjDepth actor_requestSpriteAnim fx_createEffectTask | failed | best 97.6%: size identical (544); only diff: scheduler hoists 'lui a2,%hi(fx_scriptTask)' for the 2nd fx_createEffectTask above swc1 f4 / li 300 / sh 0x266 (target keeps it after them). Structure that gave 97.6%: if(r){...; if(r2){...} else {fx_deleteTask(r); return 0;} return r;} return 0; with int a0 reused as (a0&0xff)+8 and actor_requestSpriteAnim(unsigned short,..); tried r2=0 filler, early-return on r2 (worse), r=0 else (96.8%) |
 | 2794 | 0x1662d0 | actor_payCmdGaugeCost | 544 | rest | calls1,fpu | 00167e00 | matched | src/fun_001662d0.c |
 | 2795 | 0x16b220 | bullet_startPendingAttackAnim | 544 | rest | calls8 | 00141b90 actor_setAnimSubScript side_getMemberActor side_get | matched | src/fun_0016b220.c |
 | 2796 | 0x174f40 | hud_drawGameEntryPrompts | 544 | rest | calls3,fpu | 00175160 hud_stepEntryCountdown gfx_drawString | matched | src/fun_00174f40.c |
