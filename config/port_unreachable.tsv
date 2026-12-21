@@ -74,3 +74,7 @@
 0x14E7EC	taken	FUN_0014e3f0 stop loop of the 0xAB path: k (s3) is set to 8 at 0x14E7E0 and runs 8..12 (slti 13 at 0x14E814), so k == 0 never holds (the C test k != 0 is dead)
 0x14E7F8	taken	FUN_0014e3f0 stop loop of the 0xAB path: as 0x14E7EC, k == 4 never holds for k in 8..12
 0x17A2F4	taken	FUN_0017a260: bltzl s0 after andi s0,v1,0xffff (the sign test of the unsigned->float conversion of a u16): never negative
+0x314298	not taken	FUN_00314180 alpha halving: a1 = ((col & 0xFF000000) >> 24, srl) + 1 is 1..256, never negative, so the signed /2 rounding fix-up (bgez a1) is always taken
+0x3145FC	not taken	FUN_003145A0 alpha halving: ((col & 0xFF000000) >> 24, srl) + 1 is 1..256, never negative (as 0x314298)
+0x314784	not taken	FUN_003145A0 divide-by-zero trap check of i * 360 / n: the loop is entered only when n != 0 (beqz s2 at 0x314778) and n (s2) does not change in it
+0x312D38	not taken	FUN_00312CB0 header flag != 0: the original stores to address 1 (swr/swl at 0x312D44, a deliberate crash, an assert), so the original faults and no valid input goes there

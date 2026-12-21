@@ -141,14 +141,26 @@ void port_stub(unsigned int mips, const char *name, void *caller)
 static int attempt_explore = -1;
 /* PORT_ARGLOG=NAME (with PORT_ATTEMPTS=explore): every distinct argument tuple NAME is called with is logged as
    `arglog: NAME a0 a1 a2 a3` (the first four stack words; seeds for mipsdiff --argseed, scripts/mipsdiff/argseed.py). The
-   gate stays closed for NAME so each call comes through here. */
+   gate stays closed for NAME so each call comes through here.
+   PORT_ARGDUMP=DIR in addition: the arena at the call (before NAME runs) for each of the first PORT_ARGDUMP_N (default 4)
+   distinct tuples, as DIR/NAME-K.raw (snapshot layout; scripts/portsnap.py makes the mipsdiff base): the tuple's own state,
+   where arguments logged at one frame and a --dump-at image of another may not belong together (heap memory is reused). */
 static const char *arglog_name; static int arglog_init;
 static unsigned int arglog_seen[8192][4]; static unsigned int arglog_n;
 static void arglog(unsigned int idx, const unsigned int *args)
 {
     unsigned int i;
+    static const char *dir; static int ndump = -1;
     for (i = 0; i < arglog_n; i++) if (!memcmp(arglog_seen[i], args, 16)) return;
     if (arglog_n < 8192) memcpy(arglog_seen[arglog_n++], args, 16);
+    if (ndump < 0) { const char *e = getenv("PORT_ARGDUMP_N"); dir = getenv("PORT_ARGDUMP"); ndump = e ? atoi(e) : 4; }
+    if (dir && arglog_n <= (unsigned)ndump) {
+        char path[512];
+        snprintf(path, sizeof path, "%s/%s-%u.raw", dir, port_attempts[idx].name, arglog_n);
+        port_dump_arena(path);
+        port_log("arglog: %s 0x%X 0x%X 0x%X 0x%X (arena at the call: %s)", port_attempts[idx].name, args[0], args[1], args[2], args[3], path);
+        return;
+    }
     port_log("arglog: %s 0x%X 0x%X 0x%X 0x%X", port_attempts[idx].name, args[0], args[1], args[2], args[3]);
 }
 int port_attempt_trap(unsigned int idx, void *caller, unsigned int *args)

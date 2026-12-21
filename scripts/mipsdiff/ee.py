@@ -7,8 +7,9 @@ stays on fnstat, decision of 2026-12-19).
 
 Memory: EE RAM 0x00000000-0x01FFFFFF (KSEG0/1 and the 0x20/0x30 uncached mirrors fold onto it), the scratchpad 0x70000000 (16 KB),
 and an extra region at 0x02000000 where mipsdiff links the attempt. Floats: IEEE single with round toward zero, denormal operands
-read as zero, tiny results flushed to zero, overflow saturated to +-FLT_MAX (PCSX2's "chop" mode with clamping, the EE's documented
-behaviour); an operand with exponent 255 (no such value on the EE: PCSX2 clamps it) raises Unsupported.
+read as zero, tiny results flushed to zero, overflow saturated to +-Fmax. The EE FPU has no NaN or infinity: exponent 255 is an
+ordinary number (0x7F800000 = 2^128, 0xFFFFFFFF = -(2-2^-23)*2^128), so Fmax is 0x7FFFFFFF, not IEEE's 0x7F7FFFFF (the EE's
+documented behaviour; PCSX2 clamps to 0x7F7FFFFF instead because x86 would make such values NaN/Inf).
 """
 from fractions import Fraction
 import math, struct
@@ -19,7 +20,7 @@ RAM_SIZE = 0x02000000
 EXT_BASE, EXT_SIZE = 0x02000000, 0x00100000
 SPR_BASE, SPR_SIZE = 0x70000000, 0x4000
 RETURN = 0x7FFFFFF0          # ra of the call: reaching it ends the run
-FLT_MAX = 0x7F7FFFFF
+FLT_MAX = 0x7FFFFFFF           # EE Fmax: exponent 255 is an ordinary exponent
 
 
 class Unsupported(Exception): pass
@@ -49,10 +50,9 @@ def sx16(x): return x - 0x10000 if x & 0x8000 else x
 
 # ---- floats ---------------------------------------------------------------------------------------------------------------
 def f2q(b):
-    """float32 bits -> exact Fraction (denormals as zero)"""
+    """EE float bits -> exact Fraction (denormals as zero; exponent 255 ordinary)"""
     e = (b >> 23) & 0xFF
     if e == 0: return Fraction(0)
-    if e == 255: raise Unsupported('fpu: operand with exponent 255 (0x%08X)' % b)
     m = (b & 0x7FFFFF) | 0x800000; e -= 150
     q = Fraction(m << e) if e >= 0 else Fraction(m, 1 << -e)
     return -q if b >> 31 else q
@@ -65,7 +65,7 @@ def q2f(q, neg_zero=False):
     n, d = v.numerator, v.denominator
     e = n.bit_length() - d.bit_length()
     if (n << -e if e < 0 else n) < (d << e if e > 0 else d): e -= 1     # now 2^e <= v < 2^(e+1)
-    if e > 127: return sign | FLT_MAX
+    if e > 128: return sign | FLT_MAX
     if e < -126: return sign
     sh = 23 - e
     m = (n << sh) // d if sh >= 0 else n // (d << -sh)

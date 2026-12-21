@@ -80,7 +80,7 @@ void FUN_003145a0(Circ3145a0 *c)
     G[2] = -0x57cd;
     G[3] = 0;
     g_700000c0 = 0;
-    *(int *)&g_700000c0 = (n + 2) * 2 + 1 + 0x100000c0;
+    *(int *)&g_700000c0 = (n + 2) * 2 + 1 + 0x10000000;   /* DMA tag: ID cnt, QWC (n + 2) * 2 + 1 (original lui 0x1000/addu; was + 0x100000c0: QWC 192 too many, found by mipsdiff on call-time state 2026-12-21) */
     ((__int128 *)g_700000d0)[(n + 2) * 2 + 1] = 0;
     *(int *)&((__int128 *)g_700000d0)[(n + 2) * 2 + 1] = 0x70000000;
     G += 4;

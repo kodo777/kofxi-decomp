@@ -9,6 +9,7 @@ const char *port_mips_name(unsigned int addr, unsigned int *start);
 void port_stub(unsigned int mips, const char *name, void *caller) __attribute__((noreturn));
 void port_report(void);   /* the end-of-run report: frames, GIF traffic, stubs reached */
 extern unsigned int port_dump_at; extern const char *port_dump_out;   /* --dump-at N OUT */
+void port_dump_arena(const char *path);                                /* the arena, snapshot layout */
 int port_pad_script(const char *spec);   /* --pad (port/sdk/pad.c) */
 void port_frame(void);    /* one vsync: counts the frame, runs the vsync callback, stops at --frames */
 int sha1_file(const char *path, char hex[41]);

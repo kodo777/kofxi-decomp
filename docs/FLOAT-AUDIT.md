@@ -77,6 +77,11 @@ The EE FPU rounds every single-precision operation toward zero. A PC rounds to n
 - Other `div.s` sites in gameplay (`payCmdGaugeCost` /4, `getComboDamageScale` /100, `calcAttackParam9Loss`, `math_wrapDegrees`) divide by constants.
 - **Denormals**: no gameplay magnitude comes near them.
 - **Overflow clamping**: none expected.
+- **Exponent 255** (2026-12-22): on the EE an operand with exponent 255 is an ordinary number up to (2-2^-23)*2^128, and
+  Fmax is 0x7FFFFFFF; on x86 the same bits are Inf/NaN. scripts/mipsdiff/ee.py now models it (docs/PORT.md 'Verifying
+  attempts'). A site where real game state holds such a value needs a PORT_ mark in the port; mipsdiff found 0xFFFFFFFF at
+  0x3142C0 (FUN_00314180) and 0x31468C/0x3148F8/0x314910 (FUN_003145A0) only on a state that did not belong to the call: on
+  call-time state neither function reads one. No PORT_ mark needed so far.
 
 ### Library maths and accumulator ops
 

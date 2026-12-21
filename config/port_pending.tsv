@@ -1,2 +1,6 @@
 # unit	date	base image	source (path@sha1-12)	result: what is left before it can be verified (scripts/mipsdiff/mipsdiff.py --record on a NOT VERIFIED run)
-fun_0014e3f0	2026-12-21	48d917a9ca99+06dcf20fd21c+e5142257aab3	nonmatching/fun_0014e3f0.c@e1e5078338e6	FUN_0014e3f0: 199996 runs, 0 differences, 337/343 directions (98.3%); left (2026-12-21, with base-proj.bin): 0x14E9B8/0x14EA38 projectile (obj +0x5DC set: the frames run from base-proj never call it with Athena's obj while the ball is out; next: an --argseed tuple with that obj and a projectile sound code), 0x14FC88/0x14FCC4/0x14FDC0/0x14FDCC character branches
+fun_003145a0	2026-12-21	40aa63456398+bd0c84072d5d+0d55107d26b4	nonmatching/fun_003145a0.c@7f46f8e9e64c	FUN_003145a0: 200000 runs, 0 differences, 0/16 directions (0.0%)
+fun_00313590	2026-12-21	40aa63456398+bd0c84072d5d+0d55107d26b4	nonmatching/fun_00313590.c@d1bc650f23f3	FUN_00313590: 200000 runs, 0 differences, 0/36 directions (0.0%)
+fun_001770d0	2026-12-21	40aa63456398+bd0c84072d5d+0d55107d26b4	nonmatching/fun_001770d0.c@08fc1766f77a	FUN_001770d0: 200000 runs, 0 differences, 14/30 directions (46.7%)
+fun_00176db0	2026-12-21	a0dd973c47a4	nonmatching/fun_00176db0.c@78eef22ffe55	FUN_00176db0: 199997 runs, 0 differences, 34/36 directions (94.4%)
+fun_00312cb0	2026-12-22	0428c1d68715	nonmatching/fun_00312cb0.c@de0ccc2e6841	FUN_00312cb0: 199997 runs, 0 differences, 51/52 directions (98.1%)

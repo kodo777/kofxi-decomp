@@ -114,11 +114,16 @@ void port_vsync_callback(void);
    PCSX2 capture paused at the same call (docs/PORT.md, M0 step 6). Host code pointers stay host values: the comparison
    translates them by name. */
 unsigned int port_dump_at; const char *port_dump_out;
+/* the arena to PATH in the snapshot layout (also PORT_ARGDUMP's dumps at an attempt's call, ps2rt.c) */
+void port_dump_arena(const char *path)
+{
+    FILE *f = fopen(path, "wb");
+    if (!f || fwrite((void *)0x100000, 1, 0x2000000 - 0x100000, f) != 0x2000000 - 0x100000
+        || fwrite((void *)0x70000000, 1, 0x4000, f) != 0x4000 || fclose(f)) { port_log("dump: cannot write %s", path); exit(2); }
+}
 static void dump_arena(void)
 {
-    FILE *f = fopen(port_dump_out, "wb");
-    if (!f || fwrite((void *)0x100000, 1, 0x2000000 - 0x100000, f) != 0x2000000 - 0x100000
-        || fwrite((void *)0x70000000, 1, 0x4000, f) != 0x4000 || fclose(f)) { port_log("dump: cannot write %s", port_dump_out); exit(2); }
+    port_dump_arena(port_dump_out);
     port_log("dump: arena at sceGsSyncV call %u written to %s", port_frames + 1, port_dump_out);
 }
 

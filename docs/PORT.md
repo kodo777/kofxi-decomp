@@ -103,6 +103,16 @@ by CodeWarrior, both run in one R5900 interpreter (scripts/mipsdiff/ee.py), so F
   sampler runs only 3 frames from a title base: a Timer 1 read (0x10000800, a clock: not modelled) stops sys_updateFrame, so
   take the dump just before the function's first call. `--argseed LOG` tuples are now also run whole (argseed.py promised
   it, but only used the values per parameter).
+- Call-time bases (2026-12-22): `PORT_ARGDUMP=DIR` (with `PORT_ARGLOG=NAME`, `PORT_ATTEMPTS=explore`) writes the arena at the
+  call for each of the first `PORT_ARGDUMP_N` (default 4) distinct argument tuples, as DIR/NAME-K.raw; portsnap.py makes the
+  base. Use these rather than a `--dump-at` image of another frame: arguments logged at frames 1714-1930 point into heap
+  memory that the frame-2000 image had reused, so 0x314180 ran on a loop count of 0x012BA800 and read 0xFFFFFFFF as a float.
+  On its call-time state the original never sees that operand. Dumps: build/mipsdiff/argdump/.
+- EE floats in ee.py (2026-12-22): exponent 255 is an ordinary number (no NaN or infinity), Fmax is 0x7FFFFFFF, overflow and
+  x/0 clamp to +-Fmax, denormals read as zero and tiny results flush to zero, rounding toward zero. Before this an exponent-255
+  operand made the function unverifiable. The port's x86 floats do not share this: a site where real game state carries an
+  exponent-255 value needs a PORT_ mark (docs/FLOAT-AUDIT.md section 2); none found yet (0x314180, 0x3145A0: only from
+  mismatched state, see above). PCSX2 clamps to 0x7F7FFFFF instead; validate's 13 captures do not reach either value.
 - Several snapshots: `--base` may be given more than once (base.bin main menu, base-fight.bin Practice fight): each input
   belongs to one image, runs alternate, coverage is combined; the row records every image's sha1. A function the main menu
   never drives (the fight scenes of scene_dispatch) is covered from the fight snapshot.
@@ -324,6 +334,10 @@ PCSX2 saves with each dump is the displayed frame after the dump's vsyncs (640x4
 start), so it serves as the rasterizer reference: memory card and logo identical; fight 14815 of 286720 pixels differ (the
 two fighters and a monkey: PCSX2's sprites look filtered where ours show the texture's doubled texels, which our bilinear path
 reproduces as stored: open); title 198793 differ (the red radial background and PRESS START are missing; the logo matches).
+Correction (2026-12-22, from the user): the third dump is not the idle title but the screen after pressing START (red
+radial burst); the idle title is blue/teal on PCSX2 too, so the port's teal title is likely right. The dump directory is now
+build/check1/3-after-start; compare the port's idle title against base-title.bin-time visuals (build/mipsdiff/base-title.bin,
+PCSX2 paused at the idle title after the intro cutscene, sha1 194b8379...) before calling anything there a bug.
 check1.py's reading of the saved GS state was wrong (16 general registers with PRMODE; the real order, read from the values,
 has 15 without PRMODE): it shifted ALPHA/TEST/TEXA and broke the title and fight frames until fixed.
 PCSX2 settings for the whole session (v2.8): Graphics -> Renderer: Software; Deinterlacing: Off; Media Capture -> Screenshot
