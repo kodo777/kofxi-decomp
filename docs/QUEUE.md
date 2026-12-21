@@ -1593,7 +1593,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1581 | 0x349d20 | net_listNameConfirmInit | 96 | rest | calls3 | net_loadMessageFile 002099d0 task_setOrCreate | matched | src/fun_00349d20.c |
 | 1582 | 0x34a160 | net_listDeleteConfirmInit | 96 | rest | calls3 | net_loadMessageFile 002099d0 task_setOrCreate | matched | src/fun_0034a160.c |
 | 1583 | 0x34c9f0 | FUN_0034c9f0 | 96 | rest | calls2 | 002099d0 0034c750 | matched | src/fun_0034c9f0.c |
-| 1584 | 0x34cb30 | FUN_0034cb30 | 96 | rest | calls3 | 0020fe58 clearBuf_1de4380 net_setAwaitReplyNext | todo |  |
+| 1584 | 0x34cb30 | FUN_0034cb30 | 96 | rest | calls3 | 0020fe58 clearBuf_1de4380 net_setAwaitReplyNext | matched | src/fun_0034cb30.c |
 | 1585 | 0x3508e0 | net_sendRoomEnterRequest | 96 | rest | calls3 | 001272d8 0020fe58 net_setAwaitReplyNext | matched | src/fun_003508e0.c |
 | 1586 | 0x352ee0 | FUN_00352ee0 | 96 | rest | calls1,rodata2 | gfx_drawUiPartZ | matched | src/fun_00352ee0.c |
 | 1587 | 0x353ec0 | challenge_setActorClearFlags | 96 | rest | calls2 | array_setS16 side_getPointActorByIndex | matched | src/fun_00353ec0.c |
