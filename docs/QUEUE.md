@@ -791,7 +791,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 779 | 0x307fc0 | stage_parseSection3 | 224 | leaf | - |  | matched | src/fun_00307a00.c |
 | 780 | 0x3083a0 | stage_parseSection7 | 224 | leaf | - |  | matched | src/fun_00307a00.c |
 | 781 | 0x336a10 | menu_isButtonPressedNoDir | 224 | leaf | - |  | matched | src/fun_00336a10.c |
-| 782 | 0x34bb50 | FUN_0034bb50 | 224 | leaf | - |  | todo |  |
+| 782 | 0x34bb50 | FUN_0034bb50 | 224 | leaf | - |  | matched | src/fun_0034bb50.c |
 | 783 | 0x3541d0 | scene_CharaSelectSetChallengeChara | 224 | leaf | - |  | matched | src/fun_003541d0.c |
 | 784 | 0x12f700 | gfx_setKeyedTableEntry | 240 | leaf | - |  | matched | src/fun_0012f700.c |
 | 785 | 0x13e8b0 | com_getCornerState | 240 | leaf | - |  | matched | src/fun_0013e8b0.c |
