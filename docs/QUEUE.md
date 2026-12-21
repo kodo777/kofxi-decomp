@@ -2773,7 +2773,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2761 | 0x3536a0 | challenge_resetForRetry | 496 | rest | calls1,rodata1 | challenge_resetUiState | matched | src/fun_003536a0.c |
 | 2762 | 0x1449b0 | bullet_cmdJumpIfOffsetInRange | 512 | rest | calls3,fpu | actor_requestScriptJump math_compareOp 003046e0 | matched | src/fun_001449b0.c |
 | 2763 | 0x157460 | fx_opRecenterFighters | 512 | rest | calls1,fpu | math_fabsf | matched | src/fun_00157460.c |
-| 2764 | 0x15bd10 | FUN_0015bd10 | 512 | rest | calls5 | gfx_nextObjDepth fx_setScreenColor actor_requestSpriteAnim a | todo |  |
+| 2764 | 0x15bd10 | FUN_0015bd10 | 512 | rest | calls5 | gfx_nextObjDepth fx_setScreenColor actor_requestSpriteAnim a | matched | src/fun_0015bd10.c |
 | 2765 | 0x15cbe0 | gfx_stepQuadSideColor | 512 | rest | calls1 | gfx_selectQuadSide | matched | src/fun_0015cbe0.c |
 | 2766 | 0x167020 | FUN_00167020 | 512 | rest | calls2 | pad_toDirBitInput file_getGamePlayPack5Entry5 | matched | src/fun_00167020.c |
 | 2767 | 0x167800 | actor_checkCmdGaugeCost | 512 | rest | calls2 | 00167e00 side_getGaugeValue | matched | src/fun_00167800.c |

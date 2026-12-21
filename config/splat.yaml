@@ -619,7 +619,7 @@ segments:
       - [0x5BAD0, c, fun_0015b9d0]   # game
       - [0x5BC20, c, fun_0015bb20]   # game
       - [0x5BD30, c, fun_0015bc30]   # game
-      - [0x5BE10, asm, game_15bd10]   # game
+      - [0x5BE10, c, fun_0015bd10]   # game
       - [0x5C010, c, fun_0015bf10]   # game
       - [0x5C130, c, fun_0015c030]   # game
       - [0x5C270, c, fun_0015c170]   # game
