@@ -5,4 +5,9 @@
 #ifndef PORT_PRELUDE_H
 #define PORT_PRELUDE_H
 #define __int128 _BitInt(128) __attribute__((aligned(16)))
+/* g_1000a000: game C that matches only through the symbol spelling of D2_CHCR (include/ee_hw.h; 9 units, every use a read
+   `while (g_1000a000 & 0x100)`) reads it through the platform layer here instead of a fault at 0x1000A000. The macro also
+   turns symbols.h's `extern volatile unsigned int g_1000a000;` into a declaration of the accessor. */
+volatile unsigned int *port_hw_d2_chcr(void);
+#define g_1000a000 (*port_hw_d2_chcr())
 #endif

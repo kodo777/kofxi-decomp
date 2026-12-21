@@ -92,6 +92,9 @@ void ee_hw_write32(unsigned int addr, unsigned int v)
     exit(3);
 }
 
+/* g_1000a000 in game C (port/include/port_prelude.h): each read is a fresh ee_hw_read32 of D2_CHCR */
+volatile unsigned int *port_hw_d2_chcr(void) { static volatile unsigned int v; v = ee_hw_read32(0x1000A000); return &v; }
+
 /* SetGsCrt: the display mode the game chose (M1 opens the window from it) */
 static int crt_inter, crt_omode, crt_ffmode;
 void port_gs_crt(int inter, int omode, int ffmode)
@@ -104,7 +107,7 @@ void port_gs_crt(int inter, int omode, int ffmode)
 unsigned int port_gif_transfers, port_gif_qwords;
 void port_gif_send(unsigned int addr, unsigned int qwc) { port_gif_transfers++; port_gif_qwords += qwc; gs_gif(addr, qwc); }
 
-/* one vsync (sceGsSyncV): M0 runs as fast as it can; M1 paces to 59.94 Hz here */
+/* one vsync (sceGsSyncV): headless runs as fast as it can; --window shows the frame, takes input and paces to 59.94 Hz */
 void port_vsync_callback(void);
 /* --dump-at N OUT: the arena at the N-th sceGsSyncV call (on entry, before the vsync callback), in the snapshot layout
    (mipsdiff.py snapshot / fnstat: RAM 0x100000-0x2000000, then the 16 KB scratchpad), for the boot-state comparison with a
@@ -124,6 +127,7 @@ void port_frame(void)
     if (port_dump_out && port_frames + 1 == port_dump_at) { dump_arena(); port_report(); exit(0); }
     port_frames++;
     gs_vsync();
+    port_window_frame();
     port_vsync_callback();
     if (port_max_frames && port_frames >= port_max_frames) { port_report(); exit(0); }
 }

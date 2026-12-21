@@ -9,3 +9,14 @@ int FUN_00128ef8(void)
     *RAND_NEXT = *RAND_NEXT * 6364136223846793005ull + 1;
     return (int)((*RAND_NEXT >> 32) & 0x7FFFFFFF);
 }
+
+/* strncpy(dst, src, n) (0x12A598, newlib's EE version: 8/16 bytes at a time with ld/lq when both are aligned and n is large
+   enough, else byte by byte): copies at most n bytes up to and including the NUL, pads the rest of n with zeros, returns dst.
+   task_create copies the task name with it. */
+char *FUN_0012a598(char *dst, const char *src, unsigned int n)
+{
+    char *d = dst;
+    while (n) { n--; if ((*d++ = *src++) == 0) break; }
+    while (n) { n--; *d++ = 0; }
+    return dst;
+}

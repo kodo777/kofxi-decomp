@@ -10,6 +10,10 @@
  *          --frames N  stop cleanly after N frames (sceGsSyncV calls; M0's done condition), default: run until a trap
  *          --pad FRAME[+N]:BUTTON[,BUTTON...]  hold buttons on port 0 from sceGsSyncV call FRAME for N frames (repeatable)
  *          --png N OUT.png  write the display output at sceGsSyncV call N (repeatable)
+ *          --window [SCALE]  show the display in an SDL3 window (640x480 x SCALE, default 2), paced to 59.94 Hz, with keyboard
+ *                    and gamepad input on port 0 (port/platform/window.c); --no-pace: unpaced; closing the window ends the run
+ *          --key FRAME[+N]:KEY[,KEY...]  push SDL key events (scancode names) at FRAME, released after N frames (window tests)
+ *          --window-shot N OUT.png  read back what the window shows at sceGsSyncV call N
  *          --dump-at N OUT  write the arena at the N-th sceGsSyncV call to OUT (snapshot layout) and stop
  *          --no-sha1   skip the image checks (tests only) */
 #define _GNU_SOURCE
@@ -38,7 +42,7 @@ extern const struct { unsigned int at, mips; void (*fn)(void); } port_relocs[];
 extern const unsigned int port_nrelocs;
 extern const struct { unsigned int addr; const char *name; char game; } port_mips_names[];
 extern const unsigned int port_nmips_names;
-extern const struct { const char *name, *unit; char verified; } port_attempts[];
+extern const struct { const char *name, *unit; char verified, standin; } port_attempts[];
 extern const unsigned int port_nattempts;
 extern const unsigned int port_nrecomp_stopgaps;   /* scripts/recomp.py */
 extern unsigned char port_attempt_ok[];
@@ -81,6 +85,9 @@ static void backtrace_frames(void)
 int port_stub_log = -1;   /* PORT_STUBS=log: exploration only (each stub logs once and returns 0; nothing after it counts) */
 static struct { unsigned int idx, frame; char caller[96]; } attempts_run[256];
 static unsigned int nattempts_run;
+/* stand-ins (config/port_standins.tsv): an unverified attempt whose function is skipped instead of trapping */
+static struct { unsigned int idx, frame, calls; char caller[96]; } standins_hit[64];
+static unsigned int nstandins_hit;
 /* the stubs reached (PORT_STUBS=log): the trap report lists them with their call counts and first caller */
 static struct { unsigned int mips, calls, frame; const char *name; char caller[96]; } stubs_hit[1024];
 static unsigned int nstubs_hit;
@@ -114,6 +121,9 @@ void port_report(void)
     if (nattempts_run) port_log("report: %u unverified attempts run (PORT_ATTEMPTS=explore; first frame, unit, first caller):", nattempts_run);
     for (i = 0; i < nattempts_run; i++)
         fprintf(stderr, "    %5u  nonmatching/%s.c  %s\n", attempts_run[i].frame, port_attempts[attempts_run[i].idx].unit, attempts_run[i].caller);
+    if (nstandins_hit) port_log("report: %u stand-ins used (config/port_standins.tsv: skipped, nothing drawn or written; first frame, calls, name, first caller):", nstandins_hit);
+    for (i = 0; i < nstandins_hit; i++)
+        fprintf(stderr, "    %5u %8u  %-14s %s\n", standins_hit[i].frame, standins_hit[i].calls, port_attempts[standins_hit[i].idx].name, standins_hit[i].caller);
 }
 
 void port_stub(unsigned int mips, const char *name, void *caller)
@@ -139,13 +149,13 @@ static void arglog(unsigned int idx, const unsigned int *args)
     if (arglog_n < 8192) memcpy(arglog_seen[arglog_n++], args, 16);
     port_log("arglog: %s 0x%X 0x%X 0x%X 0x%X", port_attempts[idx].name, args[0], args[1], args[2], args[3]);
 }
-void port_attempt_trap(unsigned int idx, void *caller, unsigned int *args)
+int port_attempt_trap(unsigned int idx, void *caller, unsigned int *args)
 {
     char b[160];
     if (!arglog_init) { arglog_name = getenv("PORT_ARGLOG"); arglog_init = 1; }
     if (arglog_name && !strcmp(arglog_name, port_attempts[idx].name)) {
         arglog(idx, args);
-        if (port_attempt_ok[idx] == 2) return;
+        if (port_attempt_ok[idx] == 2) return 0;
     }
     host_name(caller, b, sizeof b);
     if (attempt_explore < 0) { const char *e = getenv("PORT_ATTEMPTS"); attempt_explore = e && !strcmp(e, "explore"); }
@@ -154,7 +164,19 @@ void port_attempt_trap(unsigned int idx, void *caller, unsigned int *args)
         attempts_run[nattempts_run].idx = idx; attempts_run[nattempts_run].frame = port_frames;
         memcpy(attempts_run[nattempts_run].caller, b, sizeof attempts_run[0].caller - 1); nattempts_run++;
         port_attempt_ok[idx] = arglog_name && !strcmp(arglog_name, port_attempts[idx].name) ? 2 : 1;   /* 2: logged, gate kept */
-        return;
+        return 0;
+    }
+    if (port_attempts[idx].standin) {          /* skipped: the gate returns 0 without running the attempt */
+        unsigned int k;
+        for (k = 0; k < nstandins_hit && standins_hit[k].idx != idx; k++) {}
+        if (k == nstandins_hit && k < sizeof standins_hit / sizeof *standins_hit) {
+            standins_hit[k].idx = idx; standins_hit[k].frame = port_frames; standins_hit[k].calls = 0;
+            memcpy(standins_hit[k].caller, b, sizeof standins_hit[0].caller - 1); nstandins_hit++;
+            port_log("stand-in: %s (nonmatching/%s.c, not verified) skipped from %s; config/port_standins.tsv", port_attempts[idx].name,
+                     port_attempts[idx].unit, b);
+        }
+        if (k < nstandins_hit) standins_hit[k].calls++;
+        return 1;
     }
     port_log("TRAP: %s is a non-matching attempt (nonmatching/%s.c) %s; called from %s", port_attempts[idx].name, port_attempts[idx].unit,
              port_attempts[idx].verified ? "and runs only with --attempts" : "not verified (no row in config/port_verified.tsv)", b);
@@ -272,7 +294,7 @@ static void apply_relocs(void)
 
 int main(int argc, char **argv)
 {
-    int attempts = 0, nosha = 0;
+    int attempts = 0, nosha = 0, window = 0;
     for (int i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "--attempts")) attempts = 1;
         else if (!strcmp(argv[i], "--no-sha1")) nosha = 1;
@@ -280,7 +302,11 @@ int main(int argc, char **argv)
         else if (!strcmp(argv[i], "--pad") && i + 1 < argc) { if (port_pad_script(argv[++i])) { fprintf(stderr, "bad --pad %s (FRAME[+N]:BUTTON[,BUTTON...])\n", argv[i]); return 2; } }
         else if (!strcmp(argv[i], "--png") && i + 2 < argc) { unsigned n = (unsigned)atoi(argv[++i]); gs_png_at(n, argv[++i]); }
         else if (!strcmp(argv[i], "--dump-at") && i + 2 < argc) { port_dump_at = (unsigned)atoi(argv[++i]); port_dump_out = argv[++i]; }
-        else { fprintf(stderr, "usage: %s [--attempts] [--frames N] [--dump-at N OUT] [--png N OUT.png]... [--pad FRAME[+N]:BUTTONS]... [--no-sha1]\n", argv[0]); return 2; }
+        else if (!strcmp(argv[i], "--window")) { window = 1; if (i + 1 < argc && argv[i + 1][0] >= '1' && argv[i + 1][0] <= '9') window = atoi(argv[++i]); }
+        else if (!strcmp(argv[i], "--no-pace")) port_window_nopace();
+        else if (!strcmp(argv[i], "--key") && i + 1 < argc) { if (port_key_script(argv[++i])) { fprintf(stderr, "bad --key %s (FRAME[+N]:KEY[,KEY...], SDL scancode names)\n", argv[i]); return 2; } }
+        else if (!strcmp(argv[i], "--window-shot") && i + 2 < argc) { unsigned n = (unsigned)atoi(argv[++i]); port_window_shot_at(n, argv[++i]); }
+        else { fprintf(stderr, "usage: %s [--attempts] [--frames N] [--dump-at N OUT] [--png N OUT.png]... [--pad FRAME[+N]:BUTTONS]... [--window [SCALE]] [--no-pace] [--key FRAME[+N]:KEYS]... [--window-shot N OUT.png]... [--no-sha1]\n", argv[0]); return 2; }
     }
     read_cfg(PORT_ROOT);
     if (!nosha) {
@@ -300,6 +326,7 @@ int main(int argc, char **argv)
     port_log("%u attempt functions gated, %u allowed%s", port_nattempts, ok, attempts ? "" : " (no --attempts)");
     port_log("%u recompiled stopgap functions linked (build/port/gen/recomp.c; docs/PORT.md 'Recompiled stopgaps')", port_nrecomp_stopgaps);
     port_platform_init(cfg_iso);
+    if (window) port_window_open(window);
     /* the EE FPU's rule (docs/FLOAT-AUDIT.md): round toward zero, flush denormals (FTZ) and treat them as zero (DAZ) */
     unsigned int mx = (0x1F80 & ~0x6000) | 0x6000 | 0x8000 | 0x0040;
     __asm__ volatile("ldmxcsr %0" : : "m"(mx));

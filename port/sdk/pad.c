@@ -1,5 +1,6 @@
-/* libpad on the host. M0: port 0 holds a DualShock 2 in analog mode, port 1 is empty; no buttons are pressed. M1 feeds SDL3
-   input into the same calls (docs/PORT-DESIGN.md section 1: same button-word layout). States as libpad defines them:
+/* libpad on the host: port 0 holds a DualShock 2 in analog mode, port 1 is empty. Buttons come from --pad scripts and, with
+   --window, the keyboard and an SDL3 gamepad (port/platform/window.c), in libpad's button-word layout (docs/PORT-DESIGN.md
+   section 1). States as libpad defines them:
    0 disconnected, 1 finding the pad, 2 stable (scePadStateFindCTP1), 5 exec-cmd, 6 stable, 7 error. */
 #include "ps2rt.h"
 #include <stdlib.h>
@@ -64,8 +65,9 @@ int FUN_0011d378(int port, int slot, unsigned char *data)
     int i;
     (void)slot;
     if (!connected(port)) return 0;
-    unsigned short m = held();
+    unsigned short m = held() | port_input_buttons();
     for (i = 0; i < 32; i++) data[i] = frame[i];
+    port_input_sticks(data + 4);
     data[2] = (unsigned char)~(m & 0xFF); data[3] = (unsigned char)~(m >> 8);
     return 32;
 }

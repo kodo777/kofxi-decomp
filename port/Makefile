@@ -19,7 +19,7 @@ LONGFIX   := perl -pi -e 'next if /^\#/; s/\blong(\s+long)?\b/long long/g'
 HOSTFLAGS := -std=gnu11 -m32 -D_FILE_OFFSET_BITS=64 -D_TIME_BITS=64 -fno-pie -O2 -g -msse2 -mfpmath=sse -Wall -Wno-unused-function -I$(R)/port/ps2rt -I$(R)/include \
              -DPORT_ROOT='"$(R)"' -MMD -MP
 LDFLAGS   := -m32 -no-pie -rdynamic -Wl,-Ttext-segment=0x40000000
-LDLIBS    := -lm
+LDLIBS    := -lm -lSDL3
 
 UNITS  := $(shell cd $(R) && $(PY) scripts/portgen.py units)
 GOBJS  := $(patsubst %.c,$(B)/gobj/%.o,$(UNITS))

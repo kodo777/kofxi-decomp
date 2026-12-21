@@ -14,6 +14,18 @@ docs/PORT-STATCHECK.md. This file is the working guide: how to build and run, an
     `PORT_STUBS=log` logs each once and returns 0 instead: exploration only, never for a result anyone relies on.
   - `--attempts`: nonmatching/ attempts listed in config/port_verified.tsv (each verified by mipsdiff or fnstat) run in place of the original;
     any other attempt traps when reached.
+  - Stand-ins (config/port_standins.tsv, `NAME<TAB>skip<TAB>reason`): an unverified attempt listed there is skipped (its gate
+    returns 0) instead of trapping; the first use is logged with its caller and the end-of-run report counts the calls. A row
+    goes when its attempt is verified or matches (portgen then ignores it and says so). PORT_ATTEMPTS=explore still runs the
+    attempt. A platform version (recompiled stopgap or host function) is kept over an unverified attempt of the same function;
+    a verified one stops the build until the platform row is dropped (scripts/portgen.py).
+  - `--window [SCALE]` (port/platform/window.c, SDL3 i686): the display output (what `--png` writes) in a window, 4:3
+    letterboxed, paced to 59.94 Hz (`--no-pace`: unpaced); closing it ends the run with the report. Input reaches the game only
+    through libpad (port/sdk/pad.c), port 0: a gamepad in SDL's standard layout (south CROSS, east CIRCLE, west SQUARE, north
+    TRIANGLE, shoulders L1/R1, triggers L2/R2, back SELECT, start START, stick clicks L3/R3, d-pad, both sticks analog) or the
+    keyboard (arrows d-pad, Enter START, Backspace SELECT, Z SQUARE, X CROSS, A TRIANGLE, S CIRCLE, Q L1, W R1, E L2, R R2).
+    `--key FRAME[+N]:KEY[,KEY...]` pushes SDL key events (scancode names) through the same queue (scripted tests of the window
+    path); `--window-shot N OUT.png` reads back what the window shows. SDL runs with the default MXCSR, the game with the EE's.
 - Generated tables: scripts/portcensus.py (library calls from game code, code-pointer words in data, classified; ambiguous
   words reviewed in config/port_relocs_review.tsv). Library names with evidence: config/port_libnames.tsv.
 
@@ -78,6 +90,14 @@ by CodeWarrior, both run in one R5900 interpreter (scripts/mipsdiff/ee.py), so F
   hardware register page it builds) becomes opaque on both sides when a run reaches it: each call is recorded with its
   argument registers (stack addresses normalised: the frames differ) and returns a value that is part of the input. The call
   sequences must be equal too. A callee that reads a clock (timer registers, COP0 Count) is never opaque: decision A.
+- Port-state bases (2026-12-21): `scripts/portsnap.py PORT.bin OUT.bin` turns a port arena dump (`--dump-at N`) into a base
+  image by translating the host code pointers back to MIPS addresses (only words that are a host function's start and differ
+  from the ELF's load image). It is an input only, for functions no PCSX2 snapshot drives (the title screen): both sides run
+  from the same bytes, so equivalence is decided as with any base; it says nothing about what the PS2 holds. The base sha1s go
+  into the row as usual; the dumps stay under build/mipsdiff/ (port-title1712/1918/1950 for 0x17A260 and 0x178CF0). The frame
+  sampler runs only 3 frames from a title base: a Timer 1 read (0x10000800, a clock: not modelled) stops sys_updateFrame, so
+  take the dump just before the function's first call. `--argseed LOG` tuples are now also run whole (argseed.py promised
+  it, but only used the values per parameter).
 - Several snapshots: `--base` may be given more than once (base.bin main menu, base-fight.bin Practice fight): each input
   belongs to one image, runs alternate, coverage is combined; the row records every image's sha1. A function the main menu
   never drives (the fight scenes of scene_dispatch) is covered from the fight snapshot.
@@ -245,6 +265,24 @@ M1 status (2026-12-20):
   math_rotatePointAroundPivot, gfx_queueCircle) and the soft-double helpers, and use no strings. Relabelled game in
   config/label_overrides.tsv (2026-12-20); they enter the matching queue when QUEUE.md is regenerated on master. No host
   versions until that is decided.
+- 2026-12-21 (window and title artwork):
+  - Window and pad path done (`--window`, above). Tested with scripted SDL key events (`--key 180:Left --key 200:S`): the
+    memory-card prompt is answered through the window's event queue and the title is reached; a real keyboard/gamepad session
+    is the user's to try.
+  - 0x17A260 (title circle) verified by mipsdiff on port-state bases: 1001 runs, 0 differences, its one other direction
+    justified unreachable (the sign test of a u16 to float conversion). 0x178CF0 (title polygons, 95.9%): 0 differences but
+    119/188 directions (its colour conversions' >= 2^31 and sign paths need large ratios): a `skip` stand-in for now.
+  - strncpy (0x12A598, called by task_create for task names; was a stub copying nothing) is a host function
+    (port/sdk/pure/libc.c): 0 differences, 23/28 directions; the uncovered ones are the 16-byte-aligned copy loop (pending).
+  - The verified-only run (`--attempts`, no explore) stops on the way to the title at unverified attempts: 0x14E3F0 (sound
+    request: a `skip` stand-in, 98.3% covered), then 0x307630 (still-image tiles, frame 203), 0x176DB0/0x1775A0/0x1770D0
+    (result_* loaders, 1178-1182), 0x31D8F0/0x312CB0/0x314180/0x313590/0x3145A0 (draw-queue handlers, 1187-1919). Each needs a
+    mipsdiff check (port-state bases where no snapshot drives it). Until then the title runs in explore mode only.
+  - g_1000a000 (D2_CHCR by symbol spelling, 9 units) reads through the platform layer in the port (port/include/port_prelude.h).
+  - The port's title differs from the PCSX2 title dump (XI logo on a red radial burst): the port shows a diamond pattern after
+    the character art, and from frame 2219 the game reads the frame buffer back (local-to-host transfers, not implemented in
+    port/gs: nothing is read back), after which the frame breaks up. Next renderer items: local-to-host transfers, then the
+    title's own frames against check 1.
 
 ### Temporary port arrangements
 Each goes when its function matches (or its definition is settled); `scripts/passthrough_census.py` lists them (kind dual-decl; 0x324E30 as a known type-used finding).
@@ -252,6 +290,7 @@ Each goes when its function matches (or its definition is settled); `scripts/pas
 |---|---|---|
 | nonmatching/fun_00173c20.c | PORT_DUAL_DECL: gfx_nextLayerDepth declared (int, float, int) for CodeWarrior, (float, int, int) for the port, through a LAYER() call macro | the attempt scores 93.3% with its own order, 93.0% with the definition's; the same EE registers, but the port's i686 stack needs the definition's order (census decl-order) |
 | src/fun_001789e0.c (0x1789E0, matched by the 2026-12-20 batch) | PORT_DUAL_DECL: gfx_queueSprite declared with the depth float last for CodeWarrior, called in the definition's order (depth first) for the port, through a SPRITE() call macro | the definition's order does not match (argument moves in another order); same EE registers (f12 either way), but the i686 port passes arguments in order (census decl-order) |
+| config/port_standins.tsv | FUN_00178cf0 and FUN_0014e3f0 skipped (logged) instead of trapping | 0x178CF0: 119/188 directions; 0x14E3F0: 337/343 (fight branches); both 0 differences. Each row goes when its attempt is verified |
 | nonmatching/fun_00324e30.c (0x324E30, relabelled game 2026-12-21) | `int f32_roundAwayFromZero();` declared without a prototype in the attempt (no symbols.h; census type-used, config/passthrough_known.tsv: real original bug, kept for matching) | the original calls it K&R-style: fptodp promotes the float into a0, the callee (float(float)) reads f12 and the caller reads an int from v0. **Pending port item**: once it matches, or before 0x324E30 runs in the port, find what f12 and v0 really hold at the two calls on the PS2 (mipsdiff on the snapshots; scripts/explain.py if the f12 value is compiler residue, e.g. the mul.s in the fptodp delay slot) and decide PORT_FIX vs faithful, as for the other pass-through cases |
 
 ### Check 1 PCSX2 session: captures to take
@@ -261,7 +300,15 @@ Check 1 compares the port's GS with PCSX2's software renderer on the same GS inp
 privileged registers) into port/gs, writes frame000.png and compares it with the screenshot PCSX2 embeds in the dump (the
 display circuits), then replays the dump's transfers and vsyncs and compares frame N (default: the last) with a PCSX2
 screenshot of the same frame (the rasterizer). Differences are counted with their box and marked in diffNNN.png. Dumps and
-screenshots hold game art: keep them under build/ (gitignored), never commit them. Tested on a synthetic dump only (2026-12-20).
+screenshots hold game art: keep them under build/ (gitignored), never commit them. `GS_TRACE=X,Y` logs every pixel write at frame
+buffer (X, Y) with its draw state (port/gs, gsreplay and the port alike).
+Results (2026-12-21, the user's dumps in build/check1/, PCSX2 v2.8 software renderer, deinterlacing off): the `*.dumpshot.png`
+PCSX2 saves with each dump is the displayed frame after the dump's vsyncs (640x448; the embedded screenshot is the 640x480
+start), so it serves as the rasterizer reference: memory card and logo identical; fight 14815 of 286720 pixels differ (the
+two fighters and a monkey: PCSX2's sprites look filtered where ours show the texture's doubled texels, which our bilinear path
+reproduces as stored: open); title 198793 differ (the red radial background and PRESS START are missing; the logo matches).
+check1.py's reading of the saved GS state was wrong (16 general registers with PRMODE; the real order, read from the values,
+has 15 without PRMODE): it shifted ALPHA/TEST/TEXA and broke the title and fight frames until fixed.
 PCSX2 settings for the whole session (v2.8): Graphics -> Renderer: Software; Deinterlacing: Off; Media Capture -> Screenshot
 size: Internal Resolution (Uncorrected), PNG; any GS dump compression. Hotkeys -> Graphics: "Save Single Frame GS Dump" bound.
 - Dumps (one single-frame dump each; they land in PCSX2's snaps folder): (1) the memory-card warning screen, (2) a logo with

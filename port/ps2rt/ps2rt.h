@@ -17,4 +17,13 @@ void port_gs_crt(int inter, int omode, int ffmode);   /* the display mode (SetGs
 int port_disc_read(unsigned int lsn, unsigned int nsect, void *buf);   /* 2048-byte sectors from the ISO; 0 = past its end */
 int port_disc_find(const char *path, unsigned int *lsn, unsigned int *size);   /* ISO9660 path lookup */
 void port_gif_send(unsigned int addr, unsigned int qwc);   /* a GIF transfer (normal mode): M1 interprets it */
+/* --window (port/platform/window.c, SDL3) */
+void port_window_open(int scale);
+void port_window_frame(void);
+int port_window_on(void);
+void port_window_nopace(void);
+void port_window_shot_at(unsigned frame, const char *path);
+int port_key_script(const char *spec);
+unsigned short port_input_buttons(void);   /* held buttons, libpad bit order, 1 = held */
+int port_input_sticks(unsigned char out[4]);   /* DualShock analog bytes (right X/Y, left X/Y); 0 = no gamepad */
 #endif

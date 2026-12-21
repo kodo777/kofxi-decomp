@@ -1,0 +1,6 @@
+# Stand-ins (docs/PORT.md 'Stand-ins'): unverified nonmatching/ attempts the port skips instead of trapping, so a scene can run
+# before they match or are verified. NAME, behaviour (skip: the gate returns 0, the attempt does not run), reason. Every use is
+# logged (first call, then the call count in the end-of-run report). A row goes when its attempt is verified (portgen ignores it
+# then) or matches; PORT_ATTEMPTS=explore still runs the attempt.
+FUN_00178cf0	skip	title screen artwork polygons (result_objTask, 0x178CF0): attempt 95.9%, mipsdiff on the port's title-screen bases 0 differences but 119/188 branch directions (the float->unsigned >= 2^31 and unsigned->float sign paths of its colour conversions need large ratios; 2026-12-21)
+FUN_0014e3f0	skip	sound-effect request (menu cursor/confirm sounds from 0x2FDD60; the port has no audio output yet): attempt checked by mipsdiff, 0 differences, 333/345 directions; the rest (fight branches) wait for the PCSX2 Psycho Ball snapshot (docs/PORT.md check 1 session; 2026-12-21)

@@ -279,14 +279,28 @@ static inline u32 fb_read(const Draw *d, int x, int y)
     return v;
 }
 
+/* GS_TRACE=X,Y (debugging, check 1): every pixel written at framebuffer (X, Y) of any frame buffer is logged with its draw state */
+static int trace_x = -2, trace_y;
+static int trace_tu, trace_tv;
+static void trace(const Draw *d, int x, int y, const char *what, int r, int g, int b, int a, u32 t, u32 out)
+{
+    if (trace_x == -2) { const char *e = getenv("GS_TRACE"); trace_x = -1; if (e && sscanf(e, "%d,%d", &trace_x, &trace_y) != 2) trace_x = -1; }
+    if (x != trace_x || y != trace_y) return;
+    Ctx *c = &gs.c[d->ctxt];
+    port_log("trace (%d,%d) %s: prim 0x%llX fbp 0x%X psm 0x%X tme %d tex0 0x%llX texel 0x%08X tfx %d tcc %d rgba %d,%d,%d,%d test 0x%llX "
+             "abe %d alpha 0x%llX texa 0x%llX fbmsk 0x%X tex1 0x%llX uv16 %d,%d -> 0x%08X", x, y, what, gs.prim, d->fbp, d->fpsm, d->tme, c->tex0, t, d->tfx,
+             d->tcc, r, g, b, a, c->test, d->abe, c->alpha, gs.texa, d->fbmsk, c->tex1, trace_tu, trace_tv, out);
+}
+
 /* one pixel: texture function, fog, tests, blend, write */
 static void pixel(const Draw *d, int x, int y, u32 z, int r, int g, int b, int a, int f, int tu, int tv)
 {
+    u32 texel = 0;
     if (x < d->sx0 || x > d->sx1 || y < d->sy0 || y > d->sy1) return;
     if ((gs.scanmsk & 3) == 2 && !(y & 1)) return;
     if ((gs.scanmsk & 3) == 3 && (y & 1)) return;
     if (d->tme) {
-        u32 t = sample(d, tu, tv);
+        u32 t = sample(d, tu, tv); texel = t; trace_tu = tu; trace_tv = tv;
         int tr = (int)(t & 255), tg = (int)(t >> 8 & 255), tb = (int)(t >> 16 & 255), ta = (int)(t >> 24);
         switch (d->tfx) {
         case 0: r = tr * r >> 7; g = tg * g >> 7; b = tb * b >> 7; a = d->tcc ? ta * a >> 7 : a; break;
@@ -355,6 +369,7 @@ static void pixel(const Draw *d, int x, int y, u32 z, int r, int g, int b, int a
         out = (u32)r | (u32)g << 8 | (u32)b << 16 | (u32)a << 24;
         keep = d->fbmsk | (rgb_only ? 0xFF000000u : 0);
     }
+    if (trace_x != -1) trace(d, x, y, "write", r, g, b, a, texel, out);
     px_write(d->fpsm, d->fbp * 32, d->fbw, (u32)x, (u32)y, out, keep);
     st.pixels++;
 }

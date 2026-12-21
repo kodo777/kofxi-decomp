@@ -3,6 +3,8 @@
 #include "symbols.h"
 #include "ee_hw.h"
 #undef FUN_001014c8
+void FUN_001017f0(void *li, void *image);   /* sceGsExecLoadImage (port: needs a declaration) */
+int FUN_00101150(int mode, int timeout);    /* sceGsSyncPath */
 
 typedef __int128 Q;
 void FUN_001014c8(void *p, short a, int b, int c, int d, int e, short f, short g);
