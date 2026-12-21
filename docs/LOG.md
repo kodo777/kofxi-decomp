@@ -1618,3 +1618,4 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
 - 0x15A150 FUN_0015a150 matched (sibling of 0x15A5A0): keep x0/y0 as int copies of q[0]/q[4] (96->99.9%); y0 loaded after x store; 'if (r) {...; return r;} return 0;' gave the beqzl delay-slot move (99.9->100%).
 - 2026-12-22 matched FUN_0034d130 (0x34D130, copies received name list into g_3d4090 entries, registers itself as a task, calls FUN_0034d2a0): 94.9% -> 100% by taking the base as `int *g = (int *)g_1dedddc0` and reading g[1]; a char* or struct view folded the first count read into lui/lw and lost the shared address register.
 - 0x15C170 FUN_0015c170 matched: (short)(a+b)/2 cast before +480 gives the dsll32/dsra32 truncation; g_cam members used for the view rect.
+- FUN_0034cf90 (0x34CF90) matched: sibling of 0x34d130; storing pk[1] (lw g_1de4370 hoisted) before pk[0]/pk[2] took 95.1% -> 100%
