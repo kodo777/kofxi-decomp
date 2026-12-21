@@ -2468,7 +2468,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2456 | 0x3076d0 | gfx_drawStillImageTiles | 304 | rest | calls7 | 00101150 001014c8 001017f0 0010cee0 gfx_drawStillTile gfx_re | matched | src/fun_003076d0.c |
 | 2457 | 0x308270 | stage_parseSection6 | 304 | rest | calls1 | 001272d8 | matched | src/fun_00307a00.c |
 | 2458 | 0x30a7e0 | stage_drawBlendedMeshes | 304 | rest | calls4 | 001a77f0 001a79b0 stage_drawMeshCulled48 stage_drawMeshCulle | matched | src/fun_0030a7e0.c |
-| 2459 | 0x30bdd0 | FUN_0030bdd0 | 304 | rest | calls4 | 00103418 00103690 0030bcc0 0030bdd0 | todo |  |
+| 2459 | 0x30bdd0 | FUN_0030bdd0 | 304 | rest | calls4 | 00103418 00103690 0030bcc0 0030bdd0 | matched | src/fun_0030bdd0.c |
 | 2460 | 0x30d500 | stage_drawFrame | 304 | rest | calls7 | stage_uploadAnimTextures stage_drawLayers stage_updateTreeTr | matched | src/fun_0030c780.c |
 | 2461 | 0x3103e0 | scene_GamePlayRoundEndWaitLoop | 304 | rest | calls6 | gfx_resetDepthCounters scene_change gfx_createSlideBoxPair s | matched | src/fun_003103e0.c |
 | 2462 | 0x328920 | director_spriteOpStartGradientQuad | 304 | rest | calls1,fpu | director_spriteStopChild | matched | src/fun_00328920.c |
