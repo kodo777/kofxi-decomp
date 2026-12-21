@@ -1704,7 +1704,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1692 | 0x34a990 | net_requestRecentList | 112 | rest | calls3 | 00127120 0020fe58 net_setAwaitReplyNext | matched | src/fun_0034a990.c |
 | 1693 | 0x34cb90 | FUN_0034cb90 | 112 | rest | calls3 | 0020fe58 net_setAwaitReplyNext 0034bfa0 | matched | src/fun_0034cb90.c |
 | 1694 | 0x34cc00 | FUN_0034cc00 | 112 | rest | calls3 | 0020fe58 net_setAwaitReplyNext 0034bfa0 | matched | src/fun_0034cc00.c |
-| 1695 | 0x34d7b0 | FUN_0034d7b0 | 112 | rest | calls3 | net_loadMessageFile 002099d0 task_setOrCreate | todo |  |
+| 1695 | 0x34d7b0 | FUN_0034d7b0 | 112 | rest | calls3 | net_loadMessageFile 002099d0 task_setOrCreate | matched | src/fun_0034d7b0.c |
 | 1696 | 0x34d910 | FUN_0034d910 | 112 | rest | calls3 | 001272d8 0020fe58 net_setAwaitReplyNext | todo |  |
 | 1697 | 0x351290 | net_sendLeaderSelect | 112 | rest | calls3,rodata1 | 0010f948 002ed460 net_tickTimeout | matched | src/fun_00351290.c |
 | 1698 | 0x351f20 | net_resultSendWaitLoop | 112 | rest | calls2 | 002099d0 net_getConnState | matched | src/fun_00351f20.c |
