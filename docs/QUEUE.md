@@ -1729,7 +1729,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1717 | 0x154680 | stage_loadRandomOther | 128 | rest | calls3 | 00128ef8 snd_loadStageBankSync stage_load | matched | src/fun_00154680.c |
 | 1718 | 0x156910 | fx_setScreenColor | 128 | rest | calls2 | stage_setEnabled gfx_setFadeColors | matched | src/fun_00156910.c |
 | 1719 | 0x158fb0 | fx_opSetOwnerFlags10ClearOppSlot | 128 | rest | calls1 | side_getOpponentIndex | matched | src/fun_00158fb0.c |
-| 1720 | 0x15ab10 | FUN_0015ab10 | 128 | rest | calls4 | array_setS16 0015c870 side_getMemberTask side_getPointActor | todo |  |
+| 1720 | 0x15ab10 | FUN_0015ab10 | 128 | rest | calls4 | array_setS16 0015c870 side_getMemberTask side_getPointActor | matched | src/fun_0015ab10.c |
 | 1721 | 0x15e550 | scene_WinQuoteRelease | 128 | rest | calls5 | heap_freeAndClear file_releaseMesData file_freeMesBuffer deb | matched | src/fun_0015e550.c |
 | 1722 | 0x15ee10 | callQueueB_flush | 128 | rest | calls1 | 0015c870 | matched | src/fun_0015ee10.c |
 | 1723 | 0x15eff0 | actor_applyAnimRequest | 128 | rest | calls1 | actor_clearAnimFrameData | matched | src/fun_0015eff0.c |
