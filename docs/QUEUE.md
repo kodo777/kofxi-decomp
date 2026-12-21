@@ -2547,7 +2547,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2535 | 0x1410d0 | com_checkMoveOpDone | 352 | rest | calls2 | com_isMemberAttackInRange side_getPointActor | matched | src/fun_001410d0.c |
 | 2536 | 0x159030 | fx_cmdSpawnFollowAnimByCmd | 352 | rest | calls5 | 0014e3f0 fx_applyFacingOffset fx_addFollowObject actor_reque | matched | src/fun_00159030.c |
 | 2537 | 0x159c50 | fx_cmdSpawnFollowAnim41to44 | 352 | rest | calls4 | fx_applyFacingOffset fx_addFollowObject actor_requestSpriteA | matched | src/fun_00159c50.c |
-| 2538 | 0x15a150 | FUN_0015a150 | 352 | rest | calls5 | gfx_nextObjDepth fx_applyFacingOffset fx_addFollowObject act | todo |  |
+| 2538 | 0x15a150 | FUN_0015a150 | 352 | rest | calls5 | gfx_nextObjDepth fx_applyFacingOffset fx_addFollowObject act | matched | src/fun_0015a150.c |
 | 2539 | 0x1645e0 | bullet_transferToSide | 352 | rest | calls1 | bullet_findFreeSlot | matched | src/fun_001645e0.c |
 | 2540 | 0x167e00 | FUN_00167e00 | 352 | rest | calls1 | actor_getAnimAttrType | matched | src/fun_00167e00.c |
 | 2541 | 0x168f40 | actor_checkCommandsFlag2000 | 352 | rest | calls6 | pad_getSlotButtonsAndDir 001684e0 actor_getHorizontalMoveInd | matched | src/fun_00168f40.c |
