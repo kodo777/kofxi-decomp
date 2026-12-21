@@ -208,6 +208,16 @@ def runtime_values(path, name, nparams):
     return out
 
 
+def runtime_tuples(path, name, nparams):
+    """the --argseed tuples whole, in file order (a call's arguments together: e.g. aligned dst + aligned src + a long n)"""
+    out = []
+    if not path: return out
+    for line in open(path, errors='replace'):
+        m_ = re.search(r'arglog: (\S+) ((?:0x[0-9A-Fa-f]+ ?)+)', line)
+        if m_ and m_.group(1) == name: out.append(tuple(([int(x, 16) for x in m_.group(2).split()] + [0] * nparams)[:nparams]))
+    return out
+
+
 def apply_case(base, case):
     s, m, v = case
     if m is None: return (v << s) & M32
@@ -227,6 +237,7 @@ def seeds(ram, opc, lo, hi, params, code_lo, code_hi, func_start, callsite_args,
     def add(t):
         if t not in seen and len(out) < cap: seen.add(t); out.append(t)
     for t in stuples: add(tuple((list(t) + [0] * n)[:n]))             # the snapshot tuples whole, as the game passed them
+    for t in runtime_tuples(arglog, name, n): add(t)                    # the runtime tuples whole (as the comment below says)
     # the runtime tuples whole (the parameters together, as the game passed them), then each parameter's values over the
     # first value of the others, then every case written into every base value of its parameter
     first = [bases[i][0] if i in ints else 0 for i in range(n)]

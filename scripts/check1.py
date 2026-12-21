@@ -15,21 +15,26 @@ Dump layout (v2.x, written by PCSX2's GSDump): u32 0xFFFFFFFF, u32 header size, 
 serial_offset, serial_size, crc, screenshot_width, screenshot_height, screenshot_offset, screenshot_size; offsets from the
 header's start), serial, screenshot (RGBA); the saved GS state (state_size bytes); the privileged registers (8192 bytes);
 then packets: 0 transfer (u8 path, u32 size, data), 1 vsync (u8 field), 2 read FIFO2 (u32 size), 3 registers (8192 bytes).
-Older dumps start with u32 crc, u32 state_size (no header, no screenshot). The saved state: u32 version, 16 general registers
-(PRIM PRMODE PRMODECONT TEXCLUT SCANMSK TEXA FOGCOL DIMX DTHE COLCLAMP PABE BITBLTBUF TRXDIR TRXPOS TRXREG TRXREG), per context
-12 (XYOFFSET TEX0 TEX1 CLAMP MIPTBP1 MIPTBP2 SCISSOR ALPHA TEST FBA FRAME ZBUF), 6 vertex (RGBAQ ST UV FOG XYZ, one unused),
-two transfer ints, then the 4 MB local memory at offset 380 (`info` prints what is left after it; --vram-off overrides).
+Older dumps start with u32 crc, u32 state_size (no header, no screenshot). The saved state: u32 version, 15 general registers
+(PRIM PRMODECONT TEXCLUT SCANMSK TEXA FOGCOL DIMX DTHE COLCLAMP PABE BITBLTBUF TRXDIR TRXPOS TRXREG TRXREG; no PRMODE), per context
+12 (XYOFFSET TEX0 TEX1 CLAMP MIPTBP1 MIPTBP2 SCISSOR ALPHA TEST FBA FRAME ZBUF), 7 vertex words (RGBAQ ST UV, then four whose
+order is not settled: XYZ-like and FOG-like values, not restored), two transfer ints, then the 4 MB local memory at offset 380
+(`info` prints what is left after it; --vram-off overrides). Layout read from the 2026-12-21 dumps' values (no PCSX2 code): with this
+order every register holds a value of its own kind (TEXA TA1 0x80, COLCLAMP 1, BITBLTBUF of the last upload, TRXDIR 3 idle,
+TRXREG twice; SCISSOR 640x448, FRAME/ZBUF bases, ALPHA 0x44). The first reading (16 general registers with PRMODE) shifted them
+(ALPHA got TEST's value, TEXA SCANMSK's) and broke the title and fight frames.
 The general registers are restored by one A+D packet (TRXDIR and XYZ left out: they would start a transfer or a vertex)."""
 import os, struct, subprocess, sys, zlib
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VRAM = 4 << 20
-GEN = [(0x00, 'PRIM'), (0x1B, 'PRMODE'), (0x1A, 'PRMODECONT'), (0x1C, 'TEXCLUT'), (0x22, 'SCANMSK'), (0x3B, 'TEXA'), (0x3D, 'FOGCOL'),
+GEN = [(0x00, 'PRIM'), (0x1A, 'PRMODECONT'), (0x1C, 'TEXCLUT'), (0x22, 'SCANMSK'), (0x3B, 'TEXA'), (0x3D, 'FOGCOL'),
        (0x44, 'DIMX'), (0x45, 'DTHE'), (0x46, 'COLCLAMP'), (0x49, 'PABE'), (0x50, 'BITBLTBUF'), (0x53, 'TRXDIR'), (0x51, 'TRXPOS'),
-       (0x52, 'TRXREG'), (None, 'TRXREG (unused)')]
+       (0x52, 'TRXREG'), (None, 'TRXREG (second copy)')]
 CTX = [(0x18, 'XYOFFSET'), (0x06, 'TEX0'), (0x14, 'TEX1'), (0x08, 'CLAMP'), (0x34, 'MIPTBP1'), (0x36, 'MIPTBP2'), (0x40, 'SCISSOR'),
        (0x42, 'ALPHA'), (0x47, 'TEST'), (0x4A, 'FBA'), (0x4C, 'FRAME'), (0x4E, 'ZBUF')]
-VTX = [(0x01, 'RGBAQ'), (0x02, 'ST'), (0x03, 'UV'), (0x0A, 'FOG'), (None, 'XYZ'), (None, 'unused')]
+VTX = [(0x01, 'RGBAQ'), (0x02, 'ST'), (0x03, 'UV'), (None, 'vertex 4 (XYZ-like)'), (None, 'vertex 5 (FOG-like)'), (None, 'vertex 6'),
+       (None, 'vertex 7')]
 SKIP = {0x53}                       # TRXDIR: writing it starts a transfer
 
 

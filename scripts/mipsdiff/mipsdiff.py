@@ -21,7 +21,8 @@ Exit: 0 verified / validation passed, 1 a difference or uncovered branches, 2 us
 import collections, json, os, random, re, struct, subprocess, sys, hashlib, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ee, argseed
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+# scripts/ goes last: it holds dis.py, which would shadow the standard dis module (traceback -> inspect -> dis)
+sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 import portstale
 from ee import EE, M64, M32, RAM_SIZE, EXT_BASE, EXT_SIZE, SPR_BASE, SPR_SIZE
 
@@ -985,6 +986,7 @@ def main():
         if imgs[0] != imgs[1]:
             n = sum(1 for i in range(0, len(imgs[0]), 4096) if imgs[0][i:i + 4096] != imgs[1][i:i + 4096])
             die('the two reads differ in %d pages: pause PCSX2 (System > Pause) and run it again' % n, 1)
+        if os.path.dirname(a[0]): os.makedirs(os.path.dirname(a[0]), exist_ok=True)
         open(a[0], 'wb').write(imgs[0])
         print('wrote %s (%d bytes, sha1 %s)' % (a[0], len(imgs[0]), hashlib.sha1(imgs[0]).hexdigest()))
         sys.exit(0)
