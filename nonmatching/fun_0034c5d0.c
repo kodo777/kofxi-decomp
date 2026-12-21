@@ -1,11 +1,11 @@
-/* NON-MATCHING best attempt: best 99.2%: only diff is s_3d8700 arg (int param of FUN_0020e140): literal 0x3d8700 gives lui/ori, target lui/addiu inline; (int)&sym or (int)array cast gets hoisted out of loop into an s-reg (shifts all regs). Fixed: init order i,off,y,j; decl order off,y,j; increments off,y,j. Untried: pointer-typed prototype for FUN_0020e140 via function-pointer cast. */
+/* NON-MATCHING best attempt: best 99.2%: only diff is the 2nd arg of FUN_0020e140 (int param): literal 0x3d8700 gives lui/ori, target lui/addiu %lo(s_3d8700) inside the loop. Every pointer->int conversion is hoisted by LICM into an s-reg ((int)&sym, (int)arr, (unsigned)arr, and an inline wrapper taking char* then casting: 92%); function-pointer cast to a char* prototype makes an indirect jalr (97%); s_3d8700 - (char *)0 stays in the loop but adds addiu+move (95.5%). Pointer args (s_3d8a60) are not hoisted, so the original callee param was a pointer: likely fix is changing FUN_0020e140's 2nd param in src/fun_0020e140.c to char * (body a + b[0]*12 unchanged) and regenerating include/funcs.h (scripts/funcs.py), outside an agent's allowed edits */
 #include "symbols.h"
 
 /* FUN_0034c5d0 0x34C5D0, 384 bytes */
 extern unsigned short g_1dfbe92;
 extern char *g_3d4080;
 extern char s_3d7ec0[], s_3d8940[], s_3d89e0[], s_3d8a30[], s_3d8a60[];
-extern int s_3d8700;
+extern char s_3d8700[];
 extern void FUN_0020e370(int, int, int, char *, char *);
 extern void FUN_0020de20(int, int, int, char *);
 extern void FUN_0020dda0(int, int, char *);
