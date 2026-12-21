@@ -2777,7 +2777,7 @@ segments:
       - [0x24BC50, c, fun_0034bb50]   # game
       - [0x24BD30, c, fun_0034bc30]   # game
       - [0x24BEE0, c, fun_0034bde0]   # game
-      - [0x24C0A0, asm, game_34bfa0]   # game
+      - [0x24C0A0, c, fun_0034bfa0]   # game
       - [0x24C340, c, fun_0034c240]   # game
       - [0x24C3C0, c, fun_0034c2c0]   # game
       - [0x24C550, c, fun_0034c450]   # game
