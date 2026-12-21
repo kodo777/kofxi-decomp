@@ -353,7 +353,7 @@ def sample_frames(machs, target, nparams, root, frames=600, hold=8, seed=3, cach
 
 
 def presets(name, root):
-    """[(preset name, {address: byte})] for function `name` from config/mipsdiff_presets.tsv"""
+    """[(preset name, {address: byte, 'rets': {function: values}})] for function `name` from config/mipsdiff_presets.tsv"""
     import os
     p = os.path.join(root, 'config', 'mipsdiff_presets.tsv'); out = []
     if not os.path.exists(p): return out
@@ -372,6 +372,10 @@ def presets(name, root):
         mem = {}
         for part in c[2].split(';'):
             loc, val = part.split('=')
+            if loc.startswith('ret@'):                  # ret@FUNC=V[,V...]: an opaque library function's return values, in call
+                rets = mem.setdefault('rets', {})       # order, the last one repeating (mipsdiff.opaque_model)
+                rets[addr(loc[4:])] = tuple(int(x, 0) for x in val.split(','))
+                continue
             loc, width = loc.rsplit(':', 1)
             m_ = re.fullmatch(r'(.+?)\+(0x[0-9A-Fa-f]+)\*(\d+)', loc)
             base, stride, n = (addr(m_.group(1)), int(m_.group(2), 16), int(m_.group(3))) if m_ else (addr(loc), 0, 1)

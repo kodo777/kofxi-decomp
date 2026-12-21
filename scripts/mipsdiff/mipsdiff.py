@@ -31,6 +31,7 @@ ELF = os.path.join(R, 'orig/SLPS_256.60')
 CODE_LO, CODE_HI = 0x100000, 0x358400          # game and library code (config/splat.yaml: data starts at 0x358400)
 RODATA = (0x3D4700, 0x405700)                  # .rodata (splat.yaml file 0x2D4800-0x305800): constant, never an input
 OUT = os.path.join(R, 'build/mipsdiff')
+PROGRESS_EVERY = int(os.environ.get('MIPSDIFF_PROGRESS', 2000))   # check: a progress line every this many iterations (flushed)
 STACK_SP = 0x01FF0000
 STACK_WINDOW = 0x10000                         # bytes below the entry sp: locals, never compared (the two frames differ)
 
@@ -252,6 +253,81 @@ def _poll(m):
 def _ret(v):
     def f(m): m.gpr[2] = v
     return f
+# libcdvd as the port has it (port/sdk/cdvd.c): reads are synchronous sector copies from the user's disc image, read in place
+# through port/local.cfg (`iso = PATH`) after the sha1 check (the port's build/port/sha1.cache, same key); never copied. Both sides
+# get the same sectors, so a loader's result (a pack split, a decompressed file) is compared on real data instead of zeros.
+ISO_SHA1 = '5df730fae1e8f13294cd497f2b0939497038033e'
+_disc = None
+def disc():
+    global _disc
+    if _disc is None:
+        cfg = os.path.join(R, 'port/local.cfg'); path = None
+        if os.path.exists(cfg):
+            for l in open(cfg):
+                m_ = re.match(r'\s*iso\s*=\s*(.+?)\s*$', l)
+                if m_ and not l.startswith('#'): path = m_.group(1)
+        if not path: raise ee.Unsupported('sceCdRead: no `iso = ...` in port/local.cfg')
+        st = os.stat(path); key = '%s %d %d %d' % (path, st.st_size, int(st.st_mtime), st.st_ino)
+        cache = os.path.join(R, 'build/port/sha1.cache'); got = None
+        if os.path.exists(cache):
+            for l in open(cache):
+                if l.startswith(key + ' '): got = l[len(key) + 1:].strip()
+        if got is None:
+            h = hashlib.sha1()
+            with open(path, 'rb') as f:
+                for b in iter(lambda: f.read(1 << 22), b''): h.update(b)
+            got = h.hexdigest()
+            os.makedirs(os.path.dirname(cache), exist_ok=True)
+            with open(cache, 'a') as f: f.write('%s %s\n' % (key, got))
+        if got != ISO_SHA1: raise ee.Unsupported('sceCdRead: %s has sha1 %s, expected %s' % (path, got, ISO_SHA1))
+        _disc = open(path, 'rb')
+    return _disc
+def _cd_read(m):                        # sceCdRead(lsn, nsect, buf, mode): 1 = accepted; past the image: GetError 0x30
+    lsn, n, buf = m.gpr[4] & M32, m.gpr[5] & M32, m.gpr[6] & M32
+    f = disc(); f.seek(lsn * 2048); data = f.read(n * 2048)
+    if len(data) != n * 2048: m.cd_err = 0x30; m.gpr[2] = 1; return
+    for k in range(0, len(data), 2048):  # journaled like any write (undone after the run)
+        bm, bo = m._where(buf + k, 2048)
+        if m.undo is not None: m.undo.append((bm, bo, bytes(bm[bo:bo + 2048]), (buf + k) & M32))
+        bm[bo:bo + 2048] = data[k:k + 2048]
+    m.cd_err = 0; m.gpr[2] = 1
+def _cd_error(m): m.gpr[2] = getattr(m, 'cd_err', 0)
+def _lz(m):                             # file_decompressLz (0x1A43F0, matched; src/fun_001a43f0.c): too slow interpreted on a
+    """the same byte loop as the original, on live memory (an overlapping source reads what was already written, as on the EE);
+    the written range is journaled. Checked against the interpreted original on DEMO\\OPENING.GRC (docs/PORT.md)."""
+    src, dst0 = m.gpr[4] & M32, m.gpr[5] & M32   # 12 MB file (DEMO\OPENING.GRC: past the 2M step cap)
+    sm, so = m._where(src, 1); dm, do = m._where(dst0, 1)
+    old = bytearray(); n = 0; i = so
+    def put(v):
+        nonlocal n
+        if do + n >= len(dm): raise ee.Fault('bad address 0x%08X' % (dst0 + n))
+        old.append(dm[do + n]); dm[do + n] = v; n += 1
+    try:
+        while True:
+            c = sm[i]
+            if c & 0xC0 == 0xC0:
+                cnt = c & 0x3F
+                if cnt == 0: break
+                if cnt == 1: put(sm[i + 1])
+                else:
+                    off = sm[i + 1]
+                    for _ in range(cnt):
+                        j = n - off
+                        put(dm[do + j] if do + j >= 0 else m.rd(dst0 + j, 1))
+                i += 2
+            else: put(c); i += 1
+    except IndexError: raise ee.Fault('bad address (file_decompressLz past its buffer)')
+    finally:
+        if m.undo is not None and old: m.undo.append((dm, do, bytes(old), dst0))
+    m.gpr[2] = n
+MODELS.update({
+    0x1A43F0: ('file_decompressLz', _lz),
+    0x11C3A8: ('sceCdRead', _cd_read),
+    0x11C658: ('sceCdGetError', _cd_error),
+    0x11C188: ('sceCdDiskReady', lambda m: m.gpr.__setitem__(2, 2)),   # 2 = ready
+    0x11B970: ('sceCdSync', lambda m: m.gpr.__setitem__(2, 0)),        # 0 = every read has completed
+})
+
 SYSCALLS = {                            # kernel calls with no clock or hardware input, the same answer for both sides
     62: ('EndOfHeap', _ret(0x01F00000)),    # the heap end the kernel reports (a fixed value: both sides call it alike)
     100: ('FlushCache', _ret(0)),
@@ -265,14 +341,20 @@ SYSCALLS = {                            # kernel calls with no clock or hardware
 
 def opaque_model(addr, name):
     """an opaque library function: records (address, argument registers) in m.trace, stack addresses as 'stack' (the two frames
-    differ), and returns the next value of the input's 'rets' list (0 when it runs out)"""
+    differ), and returns the next value of the input's 'rets' list (0 when it runs out), or with a preset's {function: values} the
+    function's next value (the last repeating)"""
     def f(m):
         args = []
         for r in arity(addr, m):
             v = m.gpr[r] & M32
             args.append('stack' if STACK_SP - STACK_WINDOW <= v < STACK_SP + 0x400 else v)
         m.trace.append((addr, tuple(args)))
-        m.gpr[2] = ee.s32(m.rets[m.nret]) if m.nret < len(m.rets) else 0; m.nret += 1
+        if isinstance(m.rets, dict):                     # a preset's per-function values (ret@FUNC=...): the last one repeats
+            vs = m.rets.get(addr, ()); k = m.nret_f.get(addr, 0); m.nret_f[addr] = k + 1
+            m.gpr[2] = ee.s32(vs[min(k, len(vs) - 1)]) if vs else 0
+        else:
+            m.gpr[2] = ee.s32(m.rets[m.nret]) if m.nret < len(m.rets) else 0
+        m.nret += 1
     return (name, f)
 
 _arity = {}
@@ -388,7 +470,7 @@ class Machine:
             m.undo.append((bm, bo, bytes(bm[bo:bo + STACK_WINDOW]), STACK_SP - STACK_WINDOW)); bm[bo:bo + STACK_WINDOW] = bytes([fill]) * STACK_WINDOW
         nin = len(m.undo)
         status, detail = 'ok', ''; hwpc = None; hwentry = 0; m.lib_entry = 0; m.libmap = self.libmap
-        m.trace = []; m.rets = (mem or {}).get('rets', ()); m.nret = 0
+        m.trace = []; m.rets = (mem or {}).get('rets', ()); m.nret = 0; m.nret_f = {}; m.cd_err = 0
         m.stack_win = (STACK_SP - STACK_WINDOW, STACK_SP); m.stack_written = set(); m.uninit = 0
         try:
             m.call(pc, args, fargs, sp=STACK_SP)
@@ -419,11 +501,13 @@ class Machine:
         if ee.MMIO_LO <= ee.phys(a) < ee.MMIO_HI: return 0     # an EE register read in MMIO-log mode: 0 unless the input sets it
         bm, bo = self.m._where(a, 1); return bm[bo]
 
-def differences(mach, a, b, rtype, mem, code=None, stats=None):
+def differences(mach, a, b, rtype, mem, code=None, stats=None, fmap=None):
     """a, b: Results of the original and the attempt on the same input. What differs (empty: equal). `code`: ((lo, hi) of the
     original function, (lo, hi) of the attempt's code): an aligned word holding an address inside the original function on one
     side and inside the attempt on the other is a code address (a saved return address copied into data) and counts as equal;
-    stats['codewords'] counts them."""
+    stats['codewords'] counts them. `fmap`: {original entry: attempt entry} of the unit's functions: an aligned word holding a
+    function's original entry on one side and its attempt entry on the other is a pointer to that function (a callback the unit
+    passes, e.g. net_findRoomInit's FUN_0034f360) and counts as equal; stats['funcptrs'] counts them."""
     if a.status != b.status: return ['outcome: original %s %s / attempt %s %s' % (a.status, a.detail, b.status, b.detail)]
     if a.status in ('hardware', 'unsupported', 'timeout'): return []
     out = []
@@ -441,8 +525,8 @@ def differences(mach, a, b, rtype, mem, code=None, stats=None):
         if x is None: x = mach.byte(addr, mem)
         if y is None: y = mach.byte(addr, mem)
         if x != y: d.append((addr, x, y))
-    if d and code:
-        (olo, ohi), (alo, ahi) = code
+    if d and (code or fmap):
+        (olo, ohi), (alo, ahi) = code or ((0, 0), (0, 0))
         def word(res, w): return int.from_bytes(bytes(res.mem[w + k] if w + k in res.mem else mach.byte(w + k, mem) for k in range(4)), 'little')
         keep = []; skip = set()
         for addr, x, y in d:
@@ -451,6 +535,10 @@ def differences(mach, a, b, rtype, mem, code=None, stats=None):
             if olo <= word(a, w) < ohi and alo <= word(b, w) < ahi:
                 skip.add(w)
                 if stats is not None: stats['codewords'] = stats.get('codewords', 0) + 1
+                continue
+            if fmap and fmap.get(word(a, w)) == word(b, w):
+                skip.add(w)
+                if stats is not None: stats['funcptrs'] = stats.get('funcptrs', 0) + 1
                 continue
             keep.append((addr, x, y))
         d = keep
@@ -579,6 +667,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         machs.append(Machine(ram_b, spr_b, ext_b))
         if len(machs) == 1: info = info_b
     mach = machs[0]; ram0 = mach.m.ram
+    fmap = {sym_addr(f): v for f, v in funcs.items() if sym_addr(f) is not None}   # pointers to the unit's own functions
     for n, a, z in info['bound']: print('  %s: bound to the original at 0x%X (%d bytes)' % (n, a, z))
     for lo_, hi_ in info['shadow']: print('  a relocated table of the original at 0x%X-0x%X: private copy, never mutated' % (lo_, hi_))
     for n, w, z in info['private']:
@@ -699,6 +788,11 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         t0 = time.time(); ok_steps = []; ccov = {}; mmio_rd = set(); mmio_w = set(); mmio_n = 0
         for m_ in machs: m_.m.ccover = ccov
         for k in range(runs):
+            if k and k % PROGRESS_EVERY == 0:              # progress (iterations, not compared runs: skipped inputs count here)
+                ndir = sum((cover.get(pc, [0, 0])[0] > 0) + (cover.get(pc, [0, 0])[1] > 0) for pc in brs)
+                print('  progress: iteration %d, %d runs (%s), %d differences, directions %d/%d covered (+%d justified unreachable), corpus %d, %.0f s'
+                      % (k, sum(outcomes.values()), ', '.join('%s %d' % kv for kv in sorted(outcomes.items())) or '-', len(diffs), ndir, 2 * len(brs),
+                         sum(1 for pc in brs for t in (0, 1) if not cover.get(pc, [0, 0])[t] and (pc, t) in just0), len(corpus), time.time() - t0), flush=True)
             r_ = rnd.random()
             inp = (seedq.popleft() if seedq else hints.popleft() if hints and r_ < .5 else chints.pop() if chints and r_ < .65 else
                    fresh() if not corpus or rnd.random() < .1 else mutate(rnd.choice(corpus)))
@@ -740,7 +834,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
             if rd: all_reads |= {x for x in rd if not (CODE_LO <= x < CODE_HI) and not (STACK_SP - STACK_WINDOW <= x < STACK_SP + 0x400)}
             used |= a.models | b.models
             mmio_rd |= set(a.mmio_reads); mmio_w |= {e[0] for e in a.mmio}; mmio_n += len(a.mmio)
-            d = differences(mach, a, b, rtype, inp['mem'], ((lo, hi), (min(funcs.values()), EXT_BASE + EXT_SIZE)), stats)
+            d = differences(mach, a, b, rtype, inp['mem'], ((lo, hi), (min(funcs.values()), EXT_BASE + EXT_SIZE)), stats, fmap=fmap)
             for side, r_ in (('original', a), ('attempt', b)):
                 if a.status == 'ok' and r_.uninit:
                     e_ = uninit_sites.setdefault((side, r_.uninit_pc), [0, 0, []]); e_[0] += 1
@@ -800,6 +894,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         used |= {'opaque ' + v[0] for v in mach.opaque.values()}
         if used: print('  modelled library functions: ' + ', '.join(sorted(used)))
         if stats.get('codewords'): print('  %d words held a code address of the function on each side (a saved return address copied into data): equal' % stats['codewords'])
+        if stats.get('funcptrs'): print('  %d words held a pointer to one of the unit\'s own functions on each side (original entry / attempt entry): equal' % stats['funcptrs'])
         ok = not diffs and covered == need and outcomes.get('ok', 0) > 0
         total_ok &= ok
         if mmio_w or mmio_rd:
@@ -928,6 +1023,7 @@ def validate_matched(n, seed):
         ext0 = bytearray(EXT_SIZE)
         try: funcs, info = link(obj, ext0, image=ram0)
         except SystemExit: print('%s: does not link' % u); bad += 1; continue
+        fmap = {sym_addr(f): v for f, v in funcs.items() if sym_addr(f) is not None}   # pointers to the unit's own functions
         for fname, apc in funcs.items():
             opc = sym_addr(fname)
             if opc is None or not (CODE_LO <= opc < CODE_HI): continue
@@ -938,7 +1034,7 @@ def validate_matched(n, seed):
                 args = [rnd.choice(INTERESTING) & M32 for _ in range(8)]; fargs = [fbits(rnd.choice(FLOATS)) for _ in range(8)]
                 a = run_one(opc, ram0, spr0, ext0, args, fargs, max_steps=200_000)
                 b = run_one(apc, ram0, spr0, ext0, args, fargs, max_steps=200_000)
-                d = differences(Machine(bytearray(ram0), bytearray(spr0), ext0), a, b, sig[0], {})
+                d = differences(Machine(bytearray(ram0), bytearray(spr0), ext0), a, b, sig[0], {}, fmap=fmap)
                 res.append((a.status, d))
             sts = sorted({s for s, d in res}); nd = sum(1 for s, d in res if d)
             bad += nd > 0; done += 1

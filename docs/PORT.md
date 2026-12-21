@@ -119,6 +119,15 @@ by CodeWarrior, both run in one R5900 interpreter (scripts/mipsdiff/ee.py), so F
 - Budget: `--runs` (default 200000) is a ceiling; a check stops once every direction is covered after max(500, 1000 per
   conditional branch, at most 20000) runs. The original's step cap is 2M until 20 runs finish, then 20x the median finished
   run (at least 50000): a run the original does not finish is not an input.
+- libcdvd and the LZ loader are modelled (2026-12-22), as the port has them (port/sdk/cdvd.c): sceCdRead (0x11C3A8) copies the
+  sectors from the user's disc image, read in place through port/local.cfg after the sha1 check (the port's
+  build/port/sha1.cache, same key), never copied; sceCdGetError 0 (0x30 past the image), sceCdDiskReady 2, sceCdSync 0.
+  file_decompressLz (0x1A43F0, matched) runs as the same byte loop in Python on live memory: interpreted, the 12 MB
+  DEMO\OPENING.GRC passes the step cap. Before, these were opaque: an opaque function returns the input's next `rets` value (0
+  when they run out), so a seed or preset input spun in `while (sceCdRead(...) == 0)` and loaders parsed zeros.
+- Presets may also give an opaque function's return values: `ret@FUNC=V[,V...]` (in call order, the last repeating).
+- An input that makes a callee opaque (hardware reached in a library function) is run again with it opaque (before, it was
+  dropped: a seed or preset tuple runs once, so 0x176DB0's presets never counted).
 - config/port_opaque.tsv makes a library function opaque from the start for one function under test, with a reason: for
   branches that depend on library state the snapshot cannot reach (a finished file read on the main menu). The library code
   is the same on both sides, so this only widens the inputs.
@@ -137,7 +146,11 @@ by CodeWarrior, both run in one R5900 interpreter (scripts/mipsdiff/ee.py), so F
 - Branch directions no valid input reaches are listed with their reason in config/port_unreachable.tsv; they are reported as
   justified and not required.
 - A word holding a code address of the function on each side (a saved return address a library copied into data) counts as
-  equal; the count is reported.
+  equal; the count is reported. So does a word holding one of the unit's own functions, its original entry on one side and
+  its attempt entry on the other (a callback the unit passes, e.g. net_findRoomInit storing FUN_0034f360 through
+  FUN_002099d0), in check and in validate --matched; a pointer to a different function of the unit still differs.
+- check prints a progress line every 2000 iterations (MIPSDIFF_PROGRESS=n), flushed: runs by outcome, differences,
+  directions covered and justified, corpus, elapsed.
 - `mipsdiff.py validate [--captures] [--matched N]`: the interpreter's checks, run after any change to ee.py. Every real PCSX2
   fnstat capture (title KOF XI; the selftest's are skipped) must write what PCSX2 wrote and return what it returned, and N
   matched units linked from their own CodeWarrior objects must agree with the original on every run (2026-12-19: 13 of 13
