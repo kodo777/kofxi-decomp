@@ -2058,7 +2058,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2046 | 0x34a0b0 | net_clearRecentListEntry | 176 | rest | calls1 | 001272d8 | matched | src/fun_0034a0b0.c |
 | 2047 | 0x34a4e0 | net_getNameListFlags | 176 | rest | calls1 | net_compareWideStrings | matched | src/fun_0034a4e0.c |
 | 2048 | 0x34aec0 | net_recentAddConfirmLoop | 176 | rest | calls4 | 0014e3f0 pad_readButtons 002099d0 net_recentAddToList | matched | src/fun_0034aec0.c |
-| 2049 | 0x34c940 | FUN_0034c940 | 176 | rest | calls3 | 0020fe58 net_setAwaitReplyNext 0034c750 | todo |  |
+| 2049 | 0x34c940 | FUN_0034c940 | 176 | rest | calls3 | 0020fe58 net_setAwaitReplyNext 0034c750 | matched | src/fun_0034c940.c |
 | 2050 | 0x350af0 | net_roomEnterStatusLoop | 176 | rest | calls4,rodata3 | 0010f948 002099d0 002eda40 net_abortSession | matched | src/fun_00350af0.c |
 | 2051 | 0x3540b0 | scene_ChallengeSelectEnter | 176 | rest | calls5,rodata1 | task_create scene_setCurrent file_invalidateLoadCache stage_ | matched | src/fun_003540b0.c |
 | 2052 | 0x354e20 | challenge_judgeWinUnlock0020 | 176 | rest | calls1 | side_judgeMatchWinner | matched | src/fun_00354e20.c |
