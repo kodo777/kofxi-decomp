@@ -2719,7 +2719,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2707 | 0x3424c0 | scene_GalleryPlayDemo | 448 | rest | calls7 | dpmul dpdiv litodp dptoul 00128ef8 scene_setCurrent file_inv | matched | src/fun_003424c0.c |
 | 2708 | 0x346100 | net_loadConfigChainInit | 448 | rest | calls6 | scene_setCurrentAndNext net_loadMessageFile 002099d0 task_se | matched | src/fun_00346100.c |
 | 2709 | 0x34a2a0 | net_recentListSelectDraw | 448 | rest | calls8,rodata16 | 0020a460 0020a660 0020dda0 0020e310 0020e370 0020e910 0020e9 | matched | src/fun_0034a2a0.c |
-| 2710 | 0x34bde0 | FUN_0034bde0 | 448 | rest | calls7 | 00127120 00129e28 0020d6c0 0020d790 0020d850 str_nextInt 003 | todo |  |
+| 2710 | 0x34bde0 | FUN_0034bde0 | 448 | rest | calls7 | 00127120 00129e28 0020d6c0 0020d790 0020d850 str_nextInt 003 | matched | src/fun_0034bde0.c |
 | 2711 | 0x34ddd0 | net_sendBattleResult | 448 | rest | calls6,rodata2 | 0010f948 00127120 001272d8 0020fe58 net_isCountedLobbyType n | matched | src/fun_0034ddd0.c |
 | 2712 | 0x357030 | challenge_judgeComboKoHp38 | 448 | rest | calls1 | side_getPointActorByIndex | matched | src/fun_00357030.c |
 | 2713 | 0x140c00 | com_startCommandOp | 464 | rest | calls5 | com_inputCharCommand pad_feedSlotCommand com_getCharCmdInput | matched | src/fun_00140c00.c |
