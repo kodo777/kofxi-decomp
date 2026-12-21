@@ -2915,7 +2915,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2903 | 0x178170 | result_clearTask | 736 | rest | calls17,rodata1 | task_destroy file_clearLoadHeap file_cancelAsyncLoad 00163de | matched | src/fun_00178170.c |
 | 2904 | 0x188a00 | actor_checkAirJump | 736 | rest | calls5 | actor_checkHyperJumpInput actor_getPadSlot pad_getSlotInput  | matched | src/fun_00188a00.c |
 | 2905 | 0x331180 | FUN_00331180 | 736 | rest | calls5 | task_destroy gfx_drawUiPartRotated gfx_drawUiFullScreenImage | matched | src/fun_00331180.c |
-| 2906 | 0x15a2b0 | FUN_0015a2b0 | 752 | rest | calls10 | gfx_nextObjDepth 0014e3f0 fx_applyFacingOffset fx_setScreenC | todo |  |
+| 2906 | 0x15a2b0 | FUN_0015a2b0 | 752 | rest | calls10 | gfx_nextObjDepth 0014e3f0 fx_applyFacingOffset fx_setScreenC | failed | best 98.9%: only the swc1 f4 store after first gfx_nextObjDepth is scheduled 3 insns later than target (before the next fx_createEffectTask arg setup); nested if(r){..if(r2){..}else{delete;return 0}; 59c check after the else} + return 0 got layout right. Tried float temp, r2=0 init, dead r2=0 store. |
 | 2907 | 0x167380 | FUN_00167380 | 752 | rest | calls4 | 00167380 pad_getDirectionSubMotion pad_toDirBitInput pad_get | matched | src/fun_00167380.c |
 | 2908 | 0x16af30 | actor_startExtraAnim | 752 | rest | calls9 | scene_change side_getExtraTaskByIndex actor_getAnimAttrType  | matched | src/fun_0016af30.c |
 | 2909 | 0x1941f0 | actor_tryRecordCatch | 752 | rest | calls2 | side_getPointActorByIndex actor_getCharHitTable | matched | src/fun_001941f0.c |
