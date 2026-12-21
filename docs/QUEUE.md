@@ -2739,7 +2739,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2727 | 0x3361d0 | scene_SaveDataMenuItemTask | 464 | rest | calls4,rodata1 | gfx_drawUiPart gfx_drawUiPartZAlpha 00302ea0 menu_updateItem | matched | src/fun_003361d0.c |
 | 2728 | 0x33c200 | practice_drawInputIcon | 464 | rest | calls1 | gfx_drawUiPart | matched | src/fun_0033c200.c |
 | 2729 | 0x345b20 | net_netcnfSyncWaitLoop | 464 | rest | calls4 | scene_setCurrentAndNext 001a80e8 001a8108 002099d0 | matched | src/fun_00345b20.c |
-| 2730 | 0x34d980 | FUN_0034d980 | 464 | rest | calls6,rodata1 | 001272d8 00129f70 002099d0 0020fe58 clearBuf_1de4380 net_set | todo |  |
+| 2730 | 0x34d980 | FUN_0034d980 | 464 | rest | calls6,rodata1 | 001272d8 00129f70 002099d0 0020fe58 clearBuf_1de4380 net_set | matched | src/fun_0034d980.c |
 | 2731 | 0x3532a0 | challenge_updateFight | 464 | rest | calls2,rodata2 | task_create challenge_setActorClearFlags | matched | src/fun_003532a0.c |
 | 2732 | 0x3553f0 | challenge_judgeSideFlag80x5 | 464 | rest | calls1 | side_getPointActorByIndex | matched | src/fun_003553f0.c |
 | 2733 | 0x130180 | scene_AttractRankingLoadTask | 480 | rest | calls12,fpu,rodata1 | scene_change file_loadDataToNewBlock heap_freeAndClear file_ | matched | src/fun_00130180.c |
