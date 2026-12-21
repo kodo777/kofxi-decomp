@@ -1585,3 +1585,4 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
 - 2026-12-21 matched FUN_0034c9f0 (0x34C9F0, calls FUN_0034c750(i + 10, g_1dedddc0[i] + 0x10) for ten 0x74-byte entries, then enters FUN_0034ca50) on the first compiled attempt.
 - 2026-12-21 matched FUN_0034cb30 (0x34CB30, clears the 0x1DE4380 buffer, sends request 0x3530 with {g_1dedd80, 100, 0, 1} and waits for FUN_0034cb90) on the first attempt.
 - 2026-12-22 matched FUN_0034cb90 (0x34CB90, calls FUN_0034bfa0(0, n, data) from the 0x1DEDDC0 buffer, sends request 0x3530 with {g_1dedd80, 110, 0, 1} and waits for FUN_0034cc00) on the first attempt, reusing the `#pragma opt_propagation off` shape of FUN_0034cc70.
+- 2026-12-22 matched FUN_0034cc00 (0x34CC00, calls FUN_0034bfa0(1, n, data) from the 0x1DEDDC0 buffer, sends request 0x3530 with {g_1dedd80, 120, 0, 1} and waits for FUN_0034cc70) on the first attempt, same shape as FUN_0034cb90.
