@@ -287,6 +287,9 @@ M1 status (2026-12-20):
   - 0x17A260 (title circle) verified by mipsdiff on port-state bases: 1001 runs, 0 differences, its one other direction
     justified unreachable (the sign test of a u16 to float conversion). 0x178CF0 (title polygons, 95.9%): 0 differences but
     119/188 directions (its colour conversions' >= 2^31 and sign paths need large ratios): a `skip` stand-in for now.
+    2026-12-22: verified (base-title.bin + port-title1712, 119/119; the other 69 justified unreachable by a reaching-definition
+    check: 38 u32->float sign fix-ups of colour bytes, 30 float->u32 fix-ups bounded by 255 * 65537, the divide trap); the
+    stand-in row is gone and it runs as a verified attempt.
   - strncpy (0x12A598, called by task_create for task names; was a stub copying nothing) is a host function
     (port/sdk/pure/libc.c): 0 differences, 23/28 directions; the uncovered ones are the 16-byte-aligned copy loop (pending).
   - The verified-only run (`--attempts`, no explore) stops on the way to the title at unverified attempts: 0x14E3F0 (sound
@@ -317,7 +320,7 @@ Each goes when its function matches (or its definition is settled); `scripts/pas
 |---|---|---|
 | nonmatching/fun_00173c20.c | PORT_DUAL_DECL: gfx_nextLayerDepth declared (int, float, int) for CodeWarrior, (float, int, int) for the port, through a LAYER() call macro | the attempt scores 93.3% with its own order, 93.0% with the definition's; the same EE registers, but the port's i686 stack needs the definition's order (census decl-order) |
 | src/fun_001789e0.c (0x1789E0, matched by the 2026-12-20 batch) | PORT_DUAL_DECL: gfx_queueSprite declared with the depth float last for CodeWarrior, called in the definition's order (depth first) for the port, through a SPRITE() call macro | the definition's order does not match (argument moves in another order); same EE registers (f12 either way), but the i686 port passes arguments in order (census decl-order) |
-| config/port_standins.tsv | FUN_00178cf0 skipped (logged) instead of trapping (0x14E3F0's row dropped 2026-12-21: it draws rand_gameUnitFloat) | 0x178CF0: 119/188 directions, 0 differences; reaches no forbidden state (scripts/standin_check.py). The row goes when its attempt is verified |
+| config/port_standins.tsv | (empty since 2026-12-22: FUN_00178cf0 verified; 0x14E3F0's row dropped 2026-12-21: it draws rand_gameUnitFloat) | rows must pass scripts/standin_check.py |
 | nonmatching/fun_00324e30.c (0x324E30, relabelled game 2026-12-21) | `int f32_roundAwayFromZero();` declared without a prototype in the attempt (no symbols.h; census type-used, config/passthrough_known.tsv: real original bug, kept for matching) | the original calls it K&R-style: fptodp promotes the float into a0, the callee (float(float)) reads f12 and the caller reads an int from v0. **Pending port item**: once it matches, or before 0x324E30 runs in the port, find what f12 and v0 really hold at the two calls on the PS2 (mipsdiff on the snapshots; scripts/explain.py if the f12 value is compiler residue, e.g. the mul.s in the fptodp delay slot) and decide PORT_FIX vs faithful, as for the other pass-through cases |
 
 ### Check 1 PCSX2 session: captures to take

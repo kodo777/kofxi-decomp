@@ -2,4 +2,3 @@
 # before they match or are verified. NAME, behaviour (skip: the gate returns 0, the attempt does not run), reason. Every use is
 # logged (first call, then the call count in the end-of-run report). A row goes when its attempt is verified (portgen ignores it
 # then) or matches; PORT_ATTEMPTS=explore still runs the attempt.
-FUN_00178cf0	skip	title screen artwork polygons (result_objTask, 0x178CF0): attempt 95.9%, mipsdiff on the port's title-screen bases 0 differences but 119/188 branch directions (the float->unsigned >= 2^31 and unsigned->float sign paths of its colour conversions need large ratios; 2026-12-21)

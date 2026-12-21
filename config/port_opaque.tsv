@@ -1,2 +1,3 @@
 # function	library address	reason (docs/PORT.md "Verifying attempts")
 fun_0014b8a0	0x1B1328	ADXF_GetStat: snd_pollAfsRead branches on a finished AFS read (stat 3). Not reached from either snapshot without this listing: base.bin (main menu) 12/14, base-fight.bin (Practice) 13/14 with 0 differences (2026-12-19); 0x14BA28 not taken needs it
+fun_00176db0	0x1284A8	printf ("back up released\n", g_3de670) just before the 12-15 MB allocation: its syscall 119/120 ends a run as hardware, so every run past it lost its coverage (0x176FCC/0x177028 not taken) unless an early run happened to make it opaque
