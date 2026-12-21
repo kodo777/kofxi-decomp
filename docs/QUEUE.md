@@ -2603,7 +2603,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2591 | 0x140f50 | com_replayPreviousOp | 384 | rest | calls4,rodata1 | com_startScriptOp com_checkScriptOpDone com_getScriptOpGroup | matched | src/fun_00140f50.c |
 | 2592 | 0x143c60 | FUN_00143c60 | 384 | rest | calls2,fpu | side_getOpponentPointTask 003046e0 | matched | src/fun_00143c60.c |
 | 2593 | 0x149020 | bullet_cmdSetMemberExtraPos | 384 | rest | calls2,fpu | actor_getOwnerActor side_getMemberExtraWork | matched | src/fun_00149020.c |
-| 2594 | 0x15c170 | FUN_0015c170 | 384 | rest | calls4 | gfx_nextObjDepth actor_requestSpriteAnim actor_runParamLoade | todo |  |
+| 2594 | 0x15c170 | FUN_0015c170 | 384 | rest | calls4 | gfx_nextObjDepth actor_requestSpriteAnim actor_runParamLoade | matched | src/fun_0015c170.c |
 | 2595 | 0x162de0 | aft_ghostTrailTask | 384 | rest | calls10 | actor_applyCamOffsetX task_getParentWork task_destroy actor_ | matched | src/fun_00162de0.c |
 | 2596 | 0x166670 | actor_hasMoveAttrAllowFlag | 384 | rest | calls1 | actor_getAnimAttrType | matched | src/fun_00166670.c |
 | 2597 | 0x189aa0 | actor_initGaugeParams | 384 | rest | calls1 | actor_getDamageTableValue | matched | src/fun_00189aa0.c |
