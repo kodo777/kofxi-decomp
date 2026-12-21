@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 92.7%: registers all match; only first-call arg setup differs (target emits 'move a1,zero; move t1,s4' and puts 'addiu a2,%lo(fx_scriptTask)' in the jal delay slot, ours emits addiu first and delays move t1,s4; scheduler tie on source order, same pattern as 0x15adc0). Declaring locals s,r,x,y before assigning fixed the s1-s3 colouring (91.6->92.7%); short x/y with short params and a typed function-pointer param did not change the order. Untried: a2 via a local fn pointer, other types for arg 2. */
 #include "symbols.h"
 
 typedef struct {
@@ -17,7 +16,7 @@ typedef struct {
     void *f5e8;             /* 0x5E8 */
 } S15AEA0;
 
-extern Task *fx_createEffectTask(Task *, int, void (*)(void *), short, short, void *);
+extern Task *fx_createEffectTask(Task *, int, void *, short, short, S15AEA0 *);
 extern void actor_requestSpriteAnim(int, int *);
 extern void fx_addFollowObject(Task *, short, short);
 extern char g_35eba8[];
@@ -25,13 +24,12 @@ extern char g_35eba8[];
 /* FUN_0015aea0 0x15AEA0, 224 bytes */
 Task *FUN_0015aea0(int c, Task *o, short *p)
 {
-    S15AEA0 *s;
     Task *r;
+    S15AEA0 *s = ((S15AEA0 *)o->work);
     short x;
     short y;
     x = p[0];
     y = p[4];
-    s = (S15AEA0 *)o->work;
     r = fx_createEffectTask(o, 0, fx_scriptTask, x, y, s);
     if (r) {
         S15AEA0 *t = (S15AEA0 *)r->work;
