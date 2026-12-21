@@ -2248,7 +2248,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2236 | 0x347410 | net_serverSelectInitFresh | 224 | rest | calls6 | 00127120 task_setOrCreate 0020d6c0 net_destroyPromptTasks cl | matched | src/fun_00347410.c |
 | 2237 | 0x349f60 | net_listRegisterName | 224 | rest | calls3 | 00127120 002099d0 net_destroyTaskSlot | matched | src/fun_00349f60.c |
 | 2238 | 0x34a1c0 | net_listDeleteConfirmLoop | 224 | rest | calls4 | 0014e3f0 pad_readButtons 002099d0 net_clearRecentListEntry | matched | src/fun_0034a1c0.c |
-| 2239 | 0x34ca50 | FUN_0034ca50 | 224 | rest | calls4 | 0014e3f0 pad_readButtons 002099d0 net_startScreenExit | todo |  |
+| 2239 | 0x34ca50 | FUN_0034ca50 | 224 | rest | calls4 | 0014e3f0 pad_readButtons 002099d0 net_startScreenExit | matched | src/fun_0034ca50.c |
 | 2240 | 0x350c30 | net_roomRecvSeedPoll | 224 | rest | calls6,rodata1 | 0010f948 001272d8 rand_fillFloatTable 002ed2f0 net_abortSess | matched | src/fun_00350c30.c |
 | 2241 | 0x3551e0 | FUN_003551e0 | 224 | rest | calls1 | side_judgeMatchWinner | matched | src/fun_003551e0.c |
 | 2242 | 0x140b10 | com_startWaitOp | 240 | rest | calls2 | com_getScriptWaitFrames com_replayPreviousOp | matched | src/fun_00140b10.c |
