@@ -2295,7 +2295,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2283 | 0x348250 | net_sendServerEnterRequest | 240 | rest | calls6 | 00127120 001272d8 00129f70 0020d6c0 0020fe58 net_setAwaitRep | matched | src/fun_00348250.c |
 | 2284 | 0x3486d0 | net_playerInfoReply | 240 | rest | calls5,rodata1 | 001272d8 00129f70 002099d0 0020fe58 net_setAwaitReplyNext | matched | src/fun_003486d0.c |
 | 2285 | 0x34c4e0 | FUN_0034c4e0 | 240 | rest | calls4 | 0014e3f0 pad_readButtons 002099d0 net_startScreenExit | matched | src/fun_0034c4e0.c |
-| 2286 | 0x34d2a0 | FUN_0034d2a0 | 240 | rest | calls5 | 0014e3f0 pad_readButtons 002099d0 net_startScreenExit net_se | todo |  |
+| 2286 | 0x34d2a0 | FUN_0034d2a0 | 240 | rest | calls5 | 0014e3f0 pad_readButtons 002099d0 net_startScreenExit net_se | matched | src/fun_0034d2a0.c |
 | 2287 | 0x34d820 | FUN_0034d820 | 240 | rest | calls5 | 001272d8 0014e3f0 pad_readButtons 002099d0 task_setOrCreate | todo |  |
 | 2288 | 0x351420 | net_recvOrderSelect | 240 | rest | calls2 | 002ed2f0 net_tickTimeout | matched | src/fun_00351420.c |
 | 2289 | 0x3581e0 | scene_NewChallengerWait | 240 | rest | calls4 | scene_change scene_setNext pool_freeBlockCoalesce scene_Gall | matched | src/fun_003581e0.c |
