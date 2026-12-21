@@ -2763,7 +2763,7 @@ segments:
       - [0x24BD30, asm, game_34bc30]   # game
       - [0x24C340, c, fun_0034c240]   # game
       - [0x24C3C0, c, fun_0034c2c0]   # game
-      - [0x24C450, asm, game_34c350]   # game
+      - [0x24C450, c, fun_0034c350]   # game
       - [0x24C550, c, fun_0034c450]   # game
       - [0x24C5E0, c, fun_0034c4e0]   # game
       - [0x24C6D0, asm, game_34c5d0]   # game
