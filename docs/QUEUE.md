@@ -1801,7 +1801,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1789 | 0x34a460 | net_isNameInList | 128 | rest | calls1 | net_compareWideStrings | matched | src/fun_0034a460.c |
 | 1790 | 0x34c240 | FUN_0034c240 | 128 | rest | calls3 | task_setOrCreate clearBuf_1de4380 net_startScreenEnter | matched | src/fun_0034c240.c |
 | 1791 | 0x34c8c0 | FUN_0034c8c0 | 128 | rest | calls3 | 0020fe58 clearBuf_1de4380 net_setAwaitReplyNext | matched | src/fun_0034c8c0.c |
-| 1792 | 0x34cf10 | FUN_0034cf10 | 128 | rest | calls4 | 001272d8 0020fe58 clearBuf_1de4380 net_setAwaitReplyNext | todo |  |
+| 1792 | 0x34cf10 | FUN_0034cf10 | 128 | rest | calls4 | 001272d8 0020fe58 clearBuf_1de4380 net_setAwaitReplyNext | matched | src/fun_0034cf10.c |
 | 1793 | 0x34df90 | net_resultAwaitSecondReply | 128 | rest | calls2 | scene_setCurrentAndNext net_setAwaitReplyNext | matched | src/fun_0034df90.c |
 | 1794 | 0x34e0e0 | net_requestRoomList | 128 | rest | calls3 | 001272d8 0020fe58 net_setAwaitReplyNext | matched | src/fun_0034e0e0.c |
 | 1795 | 0x34e160 | net_requestRoomListPage | 128 | rest | calls3 | 001272d8 0020fe58 net_setAwaitReplyNext | matched | src/fun_0034e160.c |
