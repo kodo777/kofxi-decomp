@@ -2253,7 +2253,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2241 | 0x3551e0 | FUN_003551e0 | 224 | rest | calls1 | side_judgeMatchWinner | matched | src/fun_003551e0.c |
 | 2242 | 0x140b10 | com_startWaitOp | 240 | rest | calls2 | com_getScriptWaitFrames com_replayPreviousOp | matched | src/fun_00140b10.c |
 | 2243 | 0x14e250 | snd_controlFade | 240 | rest | calls3,rodata1 | task_create task_destroy snd_setVolumeStub | matched | src/fun_0014e250.c |
-| 2244 | 0x15b6b0 | FUN_0015b6b0 | 240 | rest | calls4 | gfx_nextObjDepth fx_addFollowObject actor_requestSpriteAnim  | todo |  |
+| 2244 | 0x15b6b0 | FUN_0015b6b0 | 240 | rest | calls4 | gfx_nextObjDepth fx_addFollowObject actor_requestSpriteAnim | matched | src/fun_0015b6b0.c |
 | 2245 | 0x15c600 | fx_scriptTask | 240 | rest | calls4 | fx_stepFrame fx_scriptUpdateActor bullet_deleteObjectTask fx | matched | src/fun_0015c600.c |
 | 2246 | 0x161f40 | aft_start | 240 | rest | calls1 | aft_getWork | matched | src/fun_00161f40.c |
 | 2247 | 0x162940 | aft_ghostTask | 240 | rest | calls6,fpu | actor_applyCamOffsetX task_getParentWork task_destroy actor_ | matched | src/fun_00162940.c |
