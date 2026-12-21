@@ -2400,7 +2400,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2388 | 0x13cfa0 | com_doShiftChange | 288 | rest | calls2 | com_canShiftToPartner com_startComboOp | matched | src/fun_0013cfa0.c |
 | 2389 | 0x143500 | FUN_00143500 | 288 | rest | calls1,fpu | side_getOpponentPointTask | matched | src/fun_00143500.c |
 | 2390 | 0x143620 | FUN_00143620 | 288 | rest | calls1,fpu | side_getOpponentPointTask | matched | src/fun_00143620.c |
-| 2391 | 0x15b470 | FUN_0015b470 | 288 | rest | calls6 | gfx_nextObjDepth fx_addFollowObject actor_requestSpriteAnim  | todo |  |
+| 2391 | 0x15b470 | FUN_0015b470 | 288 | rest | calls6 | gfx_nextObjDepth fx_addFollowObject actor_requestSpriteAnim | matched | src/fun_0015b470.c |
 | 2392 | 0x15b590 | FUN_0015b590 | 288 | rest | calls6 | gfx_nextObjDepth fx_addFollowObject actor_requestSpriteAnim  | todo |  |
 | 2393 | 0x15bf10 | FUN_0015bf10 | 288 | rest | calls2 | fx_createEffectTask 0019f2a0 | todo |  |
 | 2394 | 0x166c40 | actor_checkCmdButtons | 288 | rest | calls3 | actor_getPadSlot 00171ff0 pad_matchInputMask | matched | src/fun_00166c40.c |
