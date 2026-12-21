@@ -2654,7 +2654,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2642 | 0x140750 | com_inputComboCommand | 416 | rest | calls2,rodata1 | pad_feedSlotCommand actor_getPadSlot | matched | src/fun_00140750.c |
 | 2643 | 0x144c70 | bullet_stepAndDraw | 416 | rest | calls12 | 00142040 actor_getOwnerActor callQueueB_flush callQueueA_flu | matched | src/fun_00144c70.c |
 | 2644 | 0x159790 | fx_cmdSpawnOptionalFollowEffect | 416 | rest | calls4,rodata1 | fx_applyFacingOffset fx_addFollowObject actor_requestSpriteA | matched | src/fun_00159790.c |
-| 2645 | 0x15a970 | FUN_0015a970 | 416 | rest | calls4 | fx_applyFacingOffset fx_addFollowObject actor_requestSpriteA | todo |  |
+| 2645 | 0x15a970 | FUN_0015a970 | 416 | rest | calls4 | fx_applyFacingOffset fx_addFollowObject actor_requestSpriteA | matched | src/fun_0015a970.c |
 | 2646 | 0x15cf70 | fx_toolBackStripeTask | 416 | rest | calls9,fpu | task_destroy gfx_stepQuadSideColor fx_createToolBackStripeTa | matched | src/fun_0015cf70.c |
 | 2647 | 0x17fed0 | actor_applyHitEntry | 416 | rest | calls7 | side_getPointActor side_getH12 side_setH12 side_getH12ByActo | matched | src/fun_0017fed0.c |
 | 2648 | 0x186ba0 | actor_memberEnterFromEdge | 416 | rest | calls9 | actor_checkFlagBranches actor_resetSlots3B0 actor_startPartn | matched | src/fun_00186ba0.c |
