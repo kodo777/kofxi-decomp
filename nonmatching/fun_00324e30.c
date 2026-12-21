@@ -1,11 +1,12 @@
-/* NON-MATCHING best attempt: seed from the 2026-12-21 library-label audit pilot (relabelled game): pilot shape 100%, aligned 88.8%: register allocation only; f32_roundAwayFromZero declared without a prototype in the pilot. Compiles without symbols.h: f32_roundAwayFromZero needs a prototype-less int declaration here; with funcs.h float(float) it drops to 84% aligned, so the unit needs its own declaration arrangement */
+/* NON-MATCHING best attempt: best 99.7%: 5 words left, all the f0*14 index temps at +0x50..0x70 (target lhu a3 / sll,subu,sll a2, ours a1/a0); everything else identical. Fixed: r/q/e s-reg swap by typing pc8 as a 14-byte struct array, e = &s->pc8[s->f0] (e becomes a late temp, s0); FPR swap by sy = s->f24; sy /= s->fec; then sx = s->f20; sx /= s->fea (sy first, numerator loaded first). Left: a0/a1 must be busy across the index computation though no target instruction there uses them. No effect: int/u16/long index local, inline getter, byte arithmetic, operand order, q->a vs s->q.a, typed r/r2 structs, nested if, explicit fptodp prototype, opt_propagation off, opt_common_subs off. Early short px=s->fc, py=s->fe locals do give a2/a3 but break the f14/f16 schedule; two uninitialised extra fptodp args give a2/a3 but add 2 moves. Untried: ubprobe/optsweep/padscan (not agent commands), permuter from this seed. Compiles without symbols.h: f32_roundAwayFromZero needs the prototype-less int declaration below */
 extern float math_fabsf(float);
 #include "camera.h"
 
 typedef struct { float x, y, z, u, v; int col; int zero; } Vtx324;
 typedef struct { int a; int b; Vtx324 v[4]; int c; int d; short e; short pad82[2]; short f86; short f88; unsigned char b8a; unsigned char b8b; unsigned char b8c; char tail[11]; } Q324;
 typedef struct { int c; char pad[12]; } Col324;
-typedef struct { unsigned short f0; short f2; unsigned short f4; short pad6; int f8; short fc; short fe; float f10; short f14; short f16; char pad18[4]; unsigned char f1c; char pad1d[3]; float f20; float f24; char pad28[8]; Q324 q; char *pc8; char pad_cc[8]; unsigned short fd4; char pad_d6[4]; unsigned short fda; short fdc; char pad_de[0xea - 0xde]; short fea; short fec; char pad_ee[0xf8 - 0xee]; float ff8; float ffc; char pad100[4]; Col324 col[4]; } S324;
+typedef struct { unsigned short f0, f2, f4, f6, f8, fa, fc; } E324;
+typedef struct { unsigned short f0; short f2; unsigned short f4; short pad6; int f8; short fc; short fe; float f10; short f14; short f16; char pad18[4]; unsigned char f1c; char pad1d[3]; float f20; float f24; char pad28[8]; Q324 q; E324 *pc8; char pad_cc[8]; unsigned short fd4; char pad_d6[4]; unsigned short fda; short fdc; char pad_de[0xea - 0xde]; short fea; short fec; char pad_ee[0xf8 - 0xee]; float ff8; float ffc; char pad100[4]; Col324 col[4]; } S324;
 
 extern short *director_getSpriteSlot(int a, int b);
 extern short *director_getCtrlSlot(int a, int b);
@@ -17,8 +18,8 @@ void FUN_00324e30(S324 *s)
 {
     Q324 *q;
     short *r, *r2;
-    char *e;
-    float sy, X, Y;
+    E324 *e;
+    float sx, sy, X, Y;
     int t;
 
     director_getBankBase(s->fdc);
@@ -26,13 +27,16 @@ void FUN_00324e30(S324 *s)
     r2 = director_getSpriteSlot(s->fda, s->fdc);
     if (r[5] != 0) return;
     q = &s->q;
-    e = s->pc8 + s->f0 * 14;
+    e = &s->pc8[s->f0];
     q->a = 0;
     q->b = *(int *)(r2 + 2);
     s->f14 = s->fc + r[3];
     s->f16 = s->fe + r[4];
-    sy = s->f24 / (float)s->fec;
-    X = (float)(s->f14 + g_cam.viewLeft) - math_fabsf((float)f32_roundAwayFromZero(s->ff8 * (s->f20 / (float)s->fea)));
+    sy = s->f24;
+    sy /= s->fec;
+    sx = s->f20;
+    sx /= s->fea;
+    X = (float)(s->f14 + g_cam.viewLeft) - math_fabsf((float)f32_roundAwayFromZero(s->ff8 * sx));
     q->v[0].x = X;
     q->v[1].x = X;
     q->v[2].x = q->v[0].x + s->f20;
@@ -54,7 +58,7 @@ void FUN_00324e30(S324 *s)
     q->v[1].zero = 0;
     q->v[2].zero = 0;
     q->v[3].zero = 0;
-    t = ((unsigned short *)e)[1];
+    t = e->f2;
     switch (t) {
     case 0:
         q->c = 0;
@@ -66,7 +70,7 @@ void FUN_00324e30(S324 *s)
         q->c = 0x2000;
     }
     q->d = 1;
-    q->e = ((unsigned short *)e)[2];
+    q->e = e->f4;
     q->f86 = 0;
     q->f88 = 0;
     q->b8a = 0;
