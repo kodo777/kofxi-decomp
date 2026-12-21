@@ -725,7 +725,8 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
                     nm = next((n for n, v in symbols().items() if v == f0), 'FUN_%08x' % f0)
                     mach.opaque[f0] = opaque_model(f0, nm); mach.opaque_hw[f0] = '%s (%s)' % (nm, hw.detail)
                     print('  opaque %s function: %s (0x%X; %s)' % ('game' if in_game(f0) else 'library', nm, f0, hw.detail))
-                    continue
+                    seedq.appendleft(inp)                   # run this input again with the callee opaque: a seed or preset
+                    continue                                # tuple runs once, and was lost here (0x176DB0's presets, 2026-12-22)
             stop = [(r, who) for r, who in ((a, 'original'), (b, 'attempt')) if r.status in ('hardware', 'unsupported')]
             if stop and any(isinstance(x, int) for x in inp['mem']):
                 outcomes['wild'] = outcomes.get('wild', 0) + 1  # reached only through mutated memory (a wild pointer): not an input
