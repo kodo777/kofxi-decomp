@@ -1016,7 +1016,7 @@ void side_checkStreakRankings(void);                                            
 int side_pickRouteEvent(int);                                                                     /* 0x19EF10 */
 void rand_fillFloatTable(void);                                                            /* 0x19F180 */
 float rand_nextTableFloat(void);                                                                  /* 0x19F1E0 */
-void FUN_0019f2a0(void);                                                                   /* 0x19F2A0 */
+void FUN_0019f2a0(unsigned int a, int b, int c, unsigned char *d);                                                                /* 0x19F2A0 */
 void FUN_0019f2c0(void);                                                                   /* 0x19F2C0 */
 void gfx_beginOverlayDrawStub(void);                                                                   /* 0x19F2D0 */
 void gfx_endOverlayDrawStub(void);                                                                   /* 0x19F2E0 */

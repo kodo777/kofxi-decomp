@@ -2402,7 +2402,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2390 | 0x143620 | FUN_00143620 | 288 | rest | calls1,fpu | side_getOpponentPointTask | matched | src/fun_00143620.c |
 | 2391 | 0x15b470 | FUN_0015b470 | 288 | rest | calls6 | gfx_nextObjDepth fx_addFollowObject actor_requestSpriteAnim | matched | src/fun_0015b470.c |
 | 2392 | 0x15b590 | FUN_0015b590 | 288 | rest | calls6 | gfx_nextObjDepth fx_addFollowObject actor_requestSpriteAnim | matched | src/fun_0015b590.c |
-| 2393 | 0x15bf10 | FUN_0015bf10 | 288 | rest | calls2 | fx_createEffectTask 0019f2a0 | todo |  |
+| 2393 | 0x15bf10 | FUN_0015bf10 | 288 | rest | calls2 | fx_createEffectTask 0019f2a0 | matched | src/fun_0015bf10.c |
 | 2394 | 0x166c40 | actor_checkCmdButtons | 288 | rest | calls3 | actor_getPadSlot 00171ff0 pad_matchInputMask | matched | src/fun_00166c40.c |
 | 2395 | 0x16cfc0 | actor_enterStateNoBitSlot34 | 288 | rest | calls3 | 00141b90 actor_beginStateEntry actor_getOpponentSide | matched | src/fun_0016cfc0.c |
 | 2396 | 0x16d1f0 | actor_enterState08Slot36 | 288 | rest | calls4 | 00141b90 actor_beginStateEntry actor_resetBranchContactState | matched | src/fun_0016d1f0.c |
