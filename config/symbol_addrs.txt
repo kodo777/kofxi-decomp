@@ -10283,6 +10283,7 @@ g_35ebd8 = 0x35EBD8;
 D_35EBE0 = 0x35EBE0;
 g_35ebe8 = 0x35EBE8;
 g_35ebf0 = 0x35EBF0;
+g_35ebf8 = 0x35EBF8;
 g_35ec08 = 0x35EC08;
 g_35ec30 = 0x35EC30;
 g_35ec38 = 0x35EC38;

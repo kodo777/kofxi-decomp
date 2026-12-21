@@ -2516,7 +2516,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2504 | 0x1586b0 | fx_issueCodeTask | 336 | rest | calls4 | 0014e3f0 fx_deleteTask side_getMemberActor side_getPointActo | matched | src/fun_001586b0.c |
 | 2505 | 0x15a5a0 | FUN_0015a5a0 | 336 | rest | calls4 | gfx_nextObjDepth fx_applyFacingOffset actor_requestSpriteAni | matched | src/fun_0015a5a0.c |
 | 2506 | 0x15b880 | FUN_0015b880 | 336 | rest | calls4 | fx_applyFacingOffset fx_addFollowObject actor_requestSpriteA | matched | src/fun_0015b880.c |
-| 2507 | 0x15b9d0 | FUN_0015b9d0 | 336 | rest | calls3 | gfx_nextObjDepth actor_requestSpriteAnim fx_createEffectTask | todo |  |
+| 2507 | 0x15b9d0 | FUN_0015b9d0 | 336 | rest | calls3 | gfx_nextObjDepth actor_requestSpriteAnim fx_createEffectTask | matched | src/fun_0015b9d0.c |
 | 2508 | 0x1637f0 | actor_partnerTask | 336 | rest | calls9 | cam_outcode actor_checkFlagBranches scene_change side_getExt | matched | src/fun_001637f0.c |
 | 2509 | 0x167f60 | actor_applyCmdStartEffects | 336 | rest | calls2 | 00167e00 actor_setColorEffect | matched | src/fun_00167f60.c |
 | 2510 | 0x1692f0 | actor_checkCommandsState10 | 336 | rest | calls4 | pad_getSlotButtonsAndDir 001684e0 pad_getHorizontalDirIndex  | matched | src/fun_001692f0.c |
