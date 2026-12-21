@@ -192,7 +192,8 @@ static inline int clamp255(int v) { return v < 0 ? 0 : v > 255 ? 255 : v; }
 typedef struct {                                      /* everything one primitive's pixels need */
     int ctxt, tme, fge, abe, fst, iip;
     u32 fbp, fbw, fpsm, fbmsk, zbp, zpsm, zmsk;
-    u32 tbp, tbw, tpsm, tw, th, tcc, tfx, cpsm, csa, wms, wmt, minu, maxu, minv, maxv, mmag;
+    u32 tbp, tbw, tpsm, tw, th, tcc, tfx, cpsm, csa, wms, wmt, minu, maxu, minv, maxv, mmag, mmin, lcm, lodl;
+    int lodk;                                          /* TEX1 K: signed 7.4 fixed point (1/16) */
     u32 ate, atst, aref, afail, date, datm, zte, ztst;
     u32 aA, aB, aC, aD, afix, pabe, fba, colclamp;
     int sx0, sx1, sy0, sy1, ofx, ofy;
@@ -213,7 +214,8 @@ static void draw_setup(Draw *d)
     d->cpsm = (u32)(c->tex0 >> 51) & 15; d->csa = (u32)(c->tex0 >> 56) & 31;
     d->wms = (u32)c->clamp & 3; d->wmt = (u32)(c->clamp >> 2) & 3; d->minu = (u32)(c->clamp >> 4) & 0x3FF; d->maxu = (u32)(c->clamp >> 14) & 0x3FF;
     d->minv = (u32)(c->clamp >> 24) & 0x3FF; d->maxv = (u32)(c->clamp >> 34) & 0x3FF;
-    d->mmag = (u32)(c->tex1 >> 5) & 1;
+    d->mmag = (u32)(c->tex1 >> 5) & 1; d->mmin = (u32)(c->tex1 >> 6) & 7; d->lcm = (u32)c->tex1 & 1; d->lodl = (u32)(c->tex1 >> 19) & 3;
+    d->lodk = (int)((u32)(c->tex1 >> 32) & 0xFFF); if (d->lodk & 0x800) d->lodk -= 0x1000;
     d->ate = (u32)c->test & 1; d->atst = (u32)(c->test >> 1) & 7; d->aref = (u32)(c->test >> 4) & 255; d->afail = (u32)(c->test >> 12) & 3;
     d->date = (u32)(c->test >> 14) & 1; d->datm = (u32)(c->test >> 15) & 1; d->zte = (u32)(c->test >> 16) & 1; d->ztst = (u32)(c->test >> 17) & 3;
     d->aA = (u32)c->alpha & 3; d->aB = (u32)(c->alpha >> 2) & 3; d->aC = (u32)(c->alpha >> 4) & 3; d->aD = (u32)(c->alpha >> 6) & 3; d->afix = (u32)(c->alpha >> 32) & 255;
@@ -259,9 +261,20 @@ static u32 texel(const Draw *d, int u, int v)        /* RGBA of texel (u, v) aft
     st.unsup_psm++;
     return 0xFF00FF80u;
 }
+/* the filter of a pixel (GS TEX1): LOD = K (LCM 1) or log2(1/|Q|) * 2^L + K (LCM 0); LOD <= 0 magnifies (MMAG), above
+   minifies (MMIN: 0 NEAREST, 1 LINEAR, 2-5 the mipmap modes, whose base-level filter is NEAREST for 2/3 and LINEAR for 4/5;
+   no mipmap levels are read: the game's TEX1 writes all have MXL 0). Q is 1 for UV (FST) coordinates. */
+static float pix_q = 1.0f;
+static int filter_linear(const Draw *d)
+{
+    float lod = (float)d->lodk / 16.0f;
+    if (!d->lcm) { float q = pix_q < 0 ? -pix_q : pix_q; if (q > 0) lod += -log2f(q) * (float)(1 << d->lodl); }
+    if (lod <= 0.0f) return (int)d->mmag;
+    return d->mmin == 1 || d->mmin == 4 || d->mmin == 5;
+}
 static u32 sample(const Draw *d, int u16, int v16)   /* u16, v16: texel coordinates in 1/16 */
 {
-    if (!d->mmag) return texel(d, u16 >> 4, v16 >> 4);
+    if (!filter_linear(d)) return texel(d, u16 >> 4, v16 >> 4);
     int u = u16 - 8, v = v16 - 8, fu = u & 15, fv = v & 15, iu = u >> 4, iv = v >> 4;
     u32 c00 = texel(d, iu, iv), c10 = texel(d, iu + 1, iv), c01 = texel(d, iu, iv + 1), c11 = texel(d, iu + 1, iv + 1), out = 0;
     for (int k = 0; k < 32; k += 8) {
@@ -387,6 +400,7 @@ static void draw_sprite(const Vtx *v0, const Vtx *v1)
     int x0 = v0->x - d.ofx, y0 = v0->y - d.ofy, x1 = v1->x - d.ofx, y1 = v1->y - d.ofy;
     float u0, w0, u1, w1;
     tex_uv(&d, v0, &u0, &w0); tex_uv(&d, v1, &u1, &w1);
+    pix_q = d.fst ? 1.0f : v1->q;
     if (x0 > x1) { int t = x0; x0 = x1; x1 = t; float f = u0; u0 = u1; u1 = f; }
     if (y0 > y1) { int t = y0; y0 = y1; y1 = t; float f = w0; w0 = w1; w1 = f; }
     int px0 = (x0 + 15) >> 4, px1 = (x1 + 15) >> 4, py0 = (y0 + 15) >> 4, py1 = (y1 + 15) >> 4;   /* [p0, p1): centres at integers */
@@ -450,11 +464,13 @@ static void draw_triangle(const Vtx *a, const Vtx *b, const Vtx *c)
         f = (int)(l[0] * v[0]->f + l[1] * v[1]->f + l[2] * v[2]->f);
         z = (u32)((double)l[0] * v[0]->z + (double)l[1] * v[1]->z + (double)l[2] * v[2]->z);
         int tu = 0, tv = 0;
+        pix_q = 1.0f;
         if (d.tme) {
             if (d.fst) { tu = (int)(l[0] * U[0] + l[1] * U[1] + l[2] * U[2]); tv = (int)(l[0] * W[0] + l[1] * W[1] + l[2] * W[2]); }
             else {
                 float s = l[0] * S[0] + l[1] * S[1] + l[2] * S[2], t = l[0] * T[0] + l[1] * T[1] + l[2] * T[2], q = l[0] * Q[0] + l[1] * Q[1] + l[2] * Q[2];
                 if (q == 0) q = 1;
+                pix_q = q;
                 tu = (int)(s / q * (float)(1 << d.tw) * 16.0f); tv = (int)(t / q * (float)(1 << d.th) * 16.0f);
             }
         }
@@ -465,6 +481,7 @@ static void draw_triangle(const Vtx *a, const Vtx *b, const Vtx *c)
 static void draw_line(const Vtx *a, const Vtx *b)
 {
     Draw d; draw_setup(&d);
+    pix_q = d.fst ? 1.0f : b->q;
     int x0 = (a->x - d.ofx + 8) >> 4, y0 = (a->y - d.ofy + 8) >> 4, x1 = (b->x - d.ofx + 8) >> 4, y1 = (b->y - d.ofy + 8) >> 4;
     int n = abs(x1 - x0) > abs(y1 - y0) ? abs(x1 - x0) : abs(y1 - y0);
     for (int i = 0; i < n; i++) {   /* the end point is not drawn */

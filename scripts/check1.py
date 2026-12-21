@@ -5,6 +5,9 @@ showed then, and every GIF transfer / vsync / privileged-register write after it
 build/port/gsreplay (make -C port gsreplay), replays it and compares images pixel by pixel:
   frame000  (the display of the loaded state)          against the dump's embedded screenshot: the display circuits
   frameNNN  (after replaying N vsyncs of GS input)      against a PCSX2 screenshot of that frame (--ref): the rasterizer
+The *.dumpshot.png PCSX2 saves alongside a dump is not the last replayed frame: on the 2026-12-21 title dump its fade alpha
+(0x2B) is that of the frame drawn before the dump (the replay's frames draw 0x2E and 0x30), so the replayed frame N differs
+from it wherever the frame changes; a PCSX2 playback screenshot of frame N is the exact reference.
 PCSX2 is the behaviour reference only; this file reads its dump format (layout below), no PCSX2 code is used.
 
   python3 -I scripts/check1.py info DUMP                     header, state layout, packet counts
@@ -18,8 +21,12 @@ then packets: 0 transfer (u8 path, u32 size, data), 1 vsync (u8 field), 2 read F
 Older dumps start with u32 crc, u32 state_size (no header, no screenshot). The saved state: u32 version, 15 general registers
 (PRIM PRMODECONT TEXCLUT SCANMSK TEXA FOGCOL DIMX DTHE COLCLAMP PABE BITBLTBUF TRXDIR TRXPOS TRXREG TRXREG; no PRMODE), per context
 12 (XYOFFSET TEX0 TEX1 CLAMP MIPTBP1 MIPTBP2 SCISSOR ALPHA TEST FBA FRAME ZBUF), 7 vertex words (RGBAQ ST UV, then four whose
-order is not settled: XYZ-like and FOG-like values, not restored), two transfer ints, then the 4 MB local memory at offset 380
-(`info` prints what is left after it; --vram-off overrides). Layout read from the 2026-12-21 dumps' values (no PCSX2 code): with this
+order is not settled: XYZ-like and FOG-like values, not restored), two transfer ints (380 bytes so far), then one byte whose
+meaning is not known, then the 4 MB local memory at offset 381 (`info` prints what is left after it; --vram-off overrides).
+381 is measured: every colour of the title dumpshot is an aligned 32-bit word of the local memory at byte phase 381 (and at
+377/385), at 380/382/383 almost none (0.1%); at 380 the start display came out channel-rotated (green/purple title). Dumps
+whose images are all uploaded in-stream replay identically at either offset (memcard, logo), so only memory PCSX2 wrote
+before the dump shows the difference (the title's font, the start display). Layout read from the 2026-12-21 dumps' values (no PCSX2 code): with this
 order every register holds a value of its own kind (TEXA TA1 0x80, COLCLAMP 1, BITBLTBUF of the last upload, TRXDIR 3 idle,
 TRXREG twice; SCISSOR 640x448, FRAME/ZBUF bases, ALPHA 0x44). The first reading (16 general registers with PRMODE) shifted them
 (ALPHA got TEST's value, TEXA SCANMSK's) and broke the title and fight frames.
@@ -67,7 +74,7 @@ def parse(b, vram_off=None):
     priv = b[o:o + 8192]; o += 8192
     if len(state) != ssize or len(priv) != 8192: die('the file ends inside the state or the registers')
     d['state_version'] = struct.unpack_from('<I', state, 0)[0]
-    vo = 380 if vram_off is None else vram_off
+    vo = 381 if vram_off is None else vram_off
     if vo + VRAM > len(state): die('state of %d bytes has no 4 MB local memory at offset %d' % (len(state), vo))
     d.update(state_size=ssize, vram_off=vo, tail=len(state) - vo - VRAM, vram=state[vo:vo + VRAM], priv=priv)
     regs = []; q = 4
