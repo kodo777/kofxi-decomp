@@ -1620,3 +1620,4 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
 - 0x15C170 FUN_0015c170 matched: (short)(a+b)/2 cast before +480 gives the dsll32/dsra32 truncation; g_cam members used for the view rect.
 - FUN_0034cf90 (0x34CF90) matched: sibling of 0x34d130; storing pk[1] (lw g_1de4370 hoisted) before pk[0]/pk[2] took 95.1% -> 100%
 - FUN_00159fa0 (0x159FA0) matched: reading t->work into a local at the top of the case 0x36 block (before the fxScriptPtr store) hoists the lw into the branch delay slot; 97.9% -> 100%; the short h = s/2 local gives the dsll32/dsra32 arg truncation.
+- 0x15A6F0 FUN_0015a6f0 matched (+ func_0015A850 g_sides[(fdc&0xc)>>2].b07++ tail); anim index needs int v with explicit &0xff masks, unsigned fdc for srl.
