@@ -2514,7 +2514,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2502 | 0x1541c0 | stage_WeatherParticleInit | 336 | rest | calls1,fpu | rand_gameUnitFloat | matched | src/fun_001541c0.c |
 | 2503 | 0x156a90 | side_setH12FlagByIndex | 336 | rest | calls4 | side_getH12 side_setH12 side_getH12ByActor side_setH12ByActo | matched | src/fun_00156a90.c |
 | 2504 | 0x1586b0 | fx_issueCodeTask | 336 | rest | calls4 | 0014e3f0 fx_deleteTask side_getMemberActor side_getPointActo | matched | src/fun_001586b0.c |
-| 2505 | 0x15a5a0 | FUN_0015a5a0 | 336 | rest | calls4 | gfx_nextObjDepth fx_applyFacingOffset actor_requestSpriteAni | todo |  |
+| 2505 | 0x15a5a0 | FUN_0015a5a0 | 336 | rest | calls4 | gfx_nextObjDepth fx_applyFacingOffset actor_requestSpriteAni | failed | best 95.7%: all matches except f5e8 select (n==0x3c ? g_35e9f8 : g_35ea00 at 0x5e8). Target layout: beq s0,0x3c->then; else path 'b L2' with lui in delay slot, then-block lui/addiu e9f8/b/sw, L2: addiu ea00/sw. Tried if(n==0x3c)/else, if(n!=0x3c)/else, ternaries both ways, g_35e9f8+8, temp ptr; none reproduce |
 | 2506 | 0x15b880 | FUN_0015b880 | 336 | rest | calls4 | fx_applyFacingOffset fx_addFollowObject actor_requestSpriteA | todo |  |
 | 2507 | 0x15b9d0 | FUN_0015b9d0 | 336 | rest | calls3 | gfx_nextObjDepth actor_requestSpriteAnim fx_createEffectTask | todo |  |
 | 2508 | 0x1637f0 | actor_partnerTask | 336 | rest | calls9 | cam_outcode actor_checkFlagBranches scene_change side_getExt | matched | src/fun_001637f0.c |
