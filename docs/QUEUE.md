@@ -1636,7 +1636,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1624 | 0x1732c0 | pad_clearSlotFlags | 112 | rest | calls1 | pad_slotAccessStub | matched | src/fun_001732c0.c |
 | 1625 | 0x173ac0 | actor_initSpriteLayers | 112 | rest | calls2 | actor_resetSpriteLayer actor_initSpriteLayer | matched | src/fun_00173ac0.c |
 | 1626 | 0x176480 | result_loadCheckLoad | 112 | rest | calls3 | scene_change result_checkUsesClearMesData file_createMesFont | matched | src/fun_00176480.c |
-| 1627 | 0x17a360 | FUN_0017a360 | 112 | rest | calls1 | gfx_queuePolygon | todo |  |
+| 1627 | 0x17a360 | FUN_0017a360 | 112 | rest | calls1 | gfx_queuePolygon | failed | best 92.6%: one word moved, sw a2,0x18(sp) (v[0].z=16.0f) is picked before addiu a0,sp,16; target has it after. Post-RA scheduler t6 tie (both L3 h2, original order decides, pre-RA pass put the z store before the la). Tried: per-vertex x,y,z,c order (same), float z local (same), V *p = v before or after the colour stores (same), volatile v (84.9%) |
 | 1628 | 0x17a430 | result_cmdReleaseSlot | 112 | rest | calls1 | slots_releaseIndex | matched | src/fun_0017a430.c |
 | 1629 | 0x17bca0 | scene_AttractTitleExit | 112 | rest | calls4 | scene_gotoNext result_getClearState result_startClear gfx_se | matched | src/fun_0017bca0.c |
 | 1630 | 0x17e790 | actor_stepAnimAndMove | 112 | rest | calls6 | callQueueB_flush callQueueA_flush actor_stepAnim actor_updat | matched | src/fun_0017e790.c |
