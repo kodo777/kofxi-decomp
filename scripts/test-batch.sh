@@ -1115,6 +1115,31 @@ c=$(echo "$row" | cut -f3); [ -n "$c" ] && git log -1 --format=%s "$c" 2>/dev/nu
 git log --format=%s "$WTHEAD"..HEAD | grep -q '^port: fixes list after' && ok "list committed by the record step" || bad "no 'port: fixes list after' commit"
 git log --format=%s "$WTHEAD"..HEAD | grep -q '^wip: test pass-through finding' && ok "the agent's commit stands" || bad "the agent's commit is gone"
 [ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty"; git status --short | head -5; }
+# portfix: the record step's port checks of committed src/ units (scripts/portunit.py, 2026-12-22): one commit with a unit the port's
+# gcc refuses (a call without a declaration: port-compile, as 0x34CC70), a unit defining a recompiled stopgap (port-recomp-dup, as
+# 0x1A7B70), one defining a host function (port-host-dup) and a matched unit that still has a verified attempt row
+# (port-verified-replaced, as 0x17A260) -> four rows in config/port_fixes.tsv, committed; the commit stands; a second record adds none
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -f build/portfixes/baseline.json
+python3 -I scripts/portfixes.py baseline
+PV=$(cut -f1 config/port_verified.tsv | grep -v '^#' | grep -E '^fun_[0-9a-f]{8}$' | while read -r u; do [ -f "nonmatching/$u.c" ] && [ ! -f "src/$u.c" ] && { echo "$u"; break; }; done)
+RA=$(grep -v '^#' config/port_recomp.tsv | head -1 | cut -f1); RF=$(printf 'FUN_%08x' "$RA")
+printf '#include "symbols.h"\nvoid tb_portcompile(void) { tb_undeclared_fn(1); }\n' > src/fun_7ffff000.c
+printf 'void %s(void) { }\n' "$RF" > src/fun_7ffff010.c
+printf 'void FUN_00128ee0(unsigned int seed) { (void)seed; }\n' > src/fun_7ffff020.c
+cp "nonmatching/$PV.c" "src/$PV.c"
+git add src/fun_7ffff000.c src/fun_7ffff010.c src/fun_7ffff020.c "src/$PV.c"; git commit -qm "wip: test port checks"
+out=$(T python3 -I scripts/portfixes.py record tbport 2>&1); rc=$?
+rows=$(git show HEAD:config/port_fixes.tsv 2>/dev/null | grep -v '^#' | grep -P '\ttbport\t')
+[ "$rc" = 0 ] && ok "record exits 0 with port-check findings" || bad "record exit $rc: $(echo "$out" | tail -2)"
+echo "$rows" | grep -qP '\tsrc/fun_7ffff000.c\t-\tport-compile\ttb_undeclared_fn\t' && ok "port-compile row (call without a declaration)" || bad "no port-compile row: $(echo "$out" | tail -3)"
+echo "$rows" | grep -qP "\tsrc/fun_7ffff010.c\t$RF\tport-recomp-dup\t" && ok "port-recomp-dup row ($RF)" || bad "no port-recomp-dup row for $RF"
+echo "$rows" | grep -qP '\tsrc/fun_7ffff020.c\tFUN_00128ee0\tport-host-dup\tport/sdk/pure/libc.c\t' && ok "port-host-dup row (FUN_00128ee0, libc.c)" || bad "no port-host-dup row"
+echo "$rows" | grep -qP "\tsrc/$PV.c\t-\tport-verified-replaced\t$PV\t" && ok "port-verified-replaced row ($PV)" || bad "no port-verified-replaced row for $PV"
+[ "$(echo "$rows" | grep -cP '\tport-[a-z-]+\t')" = 4 ] && ok "exactly four port-check rows (the stub's census findings, e.g. reads for the parameterless recomp stand-in, are listed too)" || bad "$(echo "$rows" | grep -cP '\tport-[a-z-]+\t') port-check rows"
+git log --format=%s -3 | grep -q '^wip: test port checks' && git log -1 --format=%s | grep -q '^port: fixes list after tbport ([0-9]* new findings)' && ok "list committed after the commit, which stands" || bad "commits: $(git log --format=%s -3 | tr '\n' ';')"
+out2=$(T python3 -I scripts/portfixes.py record tbport2 2>&1)
+echo "$out2" | grep -q 'tbport2: 0 new findings' && ok "second record: nothing new (no duplicate rows)" || bad "second record: $(echo "$out2" | tail -2)"
+[ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty"; git status --short | head -5; }
 fi  # portfix
 if tb_group overnight; then
 # overnight.sh: a 5-hour limit that resets within the cap (stub: now + 2 min) -> sleeps until reset + MARGIN, restarts, finishes.

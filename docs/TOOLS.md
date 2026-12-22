@@ -556,6 +556,13 @@ function, kind, subject, detail, status `open`), commits it `port: fixes list af
 The match stands; a failure is logged loudly and never stops a batch. Rows are fixed like census findings (the real parameter or return;
 include/port.h marks; a reviewed entry in config/passthrough_known.tsv), then their status is set by hand. Origin: the 0x1789E0 match
 (2026-12-20) declared gfx_queueSprite in another order; the census only caught it at the next merge. test-batch group `portfix`.
+Port checks (scripts/portunit.py, 2026-12-22), in the same `record`: each src/*.c unit added or changed since the baseline commit is
+compiled alone with the port's flags (`make -C port build/port/gobj/src/<unit>.o`, no link; kind `port-compile`, subject the
+undeclared function when that is the error), and its functions are compared with what the port already runs: a recompiled stopgap
+of config/port_recomp.tsv (`port-recomp-dup`), a function the platform layer defines in port/**.c (`port-host-dup`), and a
+config/port_verified.tsv attempt row for the unit (`port-verified-replaced`). Origin: the 2026-12-22 master merge, where five net
+units matched that day called functions without a declaration (the port's gcc refuses), 0x1A7B70 duplicated its stopgap and
+0x17A260's attempt row was left over; nothing saw them until the next port build. Same rows, same status handling; the match stands.
 
 ## Generated-file check (scripts/regen_check.sh; 2026-12-21)
 Regenerates config/splat.yaml and config/symbol_addrs.txt from their inputs (build/labels.json via make, config/cfiles.tsv,

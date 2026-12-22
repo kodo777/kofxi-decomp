@@ -8,17 +8,21 @@ permport, the merge tier, claimcheck, colortier; scripts/permute_only.sh: colort
                                                   baseline) and the list is committed `port: fixes list after LABEL`; the
                                                   baseline becomes the current state. No baseline: takes one, records nothing.
 
-Findings: `scripts/passthrough_census.py --keys` (the kinds --check gates, known or not). Only src/ (matched code: what the port
+Findings: `scripts/passthrough_census.py --keys` (the kinds --check gates, known or not), and the port checks of the src/ units
+committed since the baseline (scripts/portunit.py: port-compile, the unit compiled alone with the port's flags; port-recomp-dup,
+port-host-dup, a function the platform layer already runs; port-verified-replaced, an attempt row the match supersedes). Only src/ (matched code: what the port
 compiles); attempts in nonmatching/ are not port fixes yet. A finding already listed (same unit, function, kind, subject) is not
 appended again. Exit 0, also when nothing was found; 2 when the census itself fails (the caller logs it and goes on).
 config/port_fixes.tsv: date, label, commit, unit, function, kind, subject, detail, status (open; set by hand to fixed/known/... ).
 Fix a row in the C (the real parameter or return) or with include/port.h marks, or review it into config/passthrough_known.tsv."""
 import datetime, json, os, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import portunit
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B = os.path.join(R, 'build', 'portfixes', 'baseline.json')
 L = os.path.join(R, 'config', 'port_fixes.tsv')
-HDR = '# date\tlabel\tcommit\tunit\tfunction\tkind\tsubject\tdetail\tstatus : new pass-through findings of committed matches (scripts/portfixes.py)\n'
+HDR = '# date\tlabel\tcommit\tunit\tfunction\tkind\tsubject\tdetail\tstatus : new pass-through and port-check findings of committed matches (scripts/portfixes.py)\n'
 
 def sh(a): return subprocess.run(a, cwd=R, capture_output=True, text=True)
 
@@ -45,6 +49,11 @@ def record(label):
     if not os.path.exists(B): save(census()); print('portfixes: no baseline, took one'); return 0
     base = json.load(open(B)); cur = census()
     new = [k for k in sorted(set(cur) - {tuple(k) for k in base['keys']}) if k[0].startswith('src/') and k not in listed()]
+    if base.get('head'):                                       # port checks of the src/ units committed since the baseline
+        try: pu = portunit.units_findings(base['head'])
+        except Exception as e: print('portfixes: port unit checks failed: %s' % e); pu = {}
+        for k, v in sorted(pu.items()):
+            if k not in listed() and k not in new: new.append(k); cur[k] = v
     if new and sh(['git', 'status', '--porcelain', '--', 'config/port_fixes.tsv']).stdout.strip():
         print('portfixes: config/port_fixes.tsv has uncommitted changes, not recording (baseline kept)'); return 2
     rows = []
@@ -57,11 +66,11 @@ def record(label):
             if new_file: f.write(HDR)
             f.writelines(rows)
         sh(['git', 'add', 'config/port_fixes.tsv'])
-        r = sh(['git', 'commit', '-q', '-m', 'port: fixes list after %s (%d new pass-through finding%s)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+        r = sh(['git', 'commit', '-q', '-m', 'port: fixes list after %s (%d new finding%s)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
                 % (label, len(rows), '' if len(rows) == 1 else 's'), '--', 'config/port_fixes.tsv'])
         if r.returncode: print('portfixes: commit failed: ' + (r.stderr or r.stdout)[-300:]); return 2
         for x in rows: print('portfixes: NEW ' + '\t'.join(x.split('\t')[2:8]))
-    save(cur)
+    save({k: v for k, v in cur.items() if not k[2].startswith('port-')})   # census keys only: the unit checks look at commits
     print('portfixes: %s: %d new finding%s' % (label, len(rows), '' if len(rows) == 1 else 's'))
     return 0
 
