@@ -1698,3 +1698,4 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
 - 2026-12-23 argument logs tracked (user decision): config/mipsdiff/arglog/*.log, the `arglog:` lines of build/mipsdiff/arglog/ and argseed/ (11 files, 56 KB; memory images stay in build/). recheck refuses a recipe whose base images or logs are not in the checkout and names them; so does the STALE hint.
 
 - 2026-12-23: PORT.md: real-hardware float test harness planned as a later item (VU0 edge cases, the 9 libvu0 functions, FPU float-audit cases; ELF loaded at 0x1000000 so the game's libvu0 bytes run at their own addresses, relocation as fallback). PS2 model and homebrew boot method still open.
+- 2026-12-23: harness target: SCPH-50000 with FMCB (user); output to USB via uLaunchELF, memory card fallback.

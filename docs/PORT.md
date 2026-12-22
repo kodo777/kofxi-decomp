@@ -440,5 +440,6 @@ is validated (fnstat captures first, this harness later), the 9 libvu0 host vers
   through ee.py, differences listed by rule tag). The same ELF also runs in PCSX2: hardware vs PCSX2 vs ee.py shows which
   PCSX2-reference rules PCSX2 itself gets wrong. Each tagged rule in this file then becomes "hardware-confirmed (case ids)" or is
   corrected. Run time: under a few minutes (user, 2026-12-23).
-- **Open (user):** PS2 model (SCPH number, recorded with every run since results may differ between revisions) and how homebrew is
-  booted (FMCB/OPL, ps2link over the network, ...), which decides the output path.
+- **Target (user, 2026-12-23):** SCPH-50000, homebrew booted from FMCB (Free McBoot). The ELF is started from FMCB's launcher
+  (uLaunchELF) off USB or the memory card, so results go to mass:/ (USB, preferred) with mc0:/ as fallback. The model is recorded
+  in every result file's header, since results may differ between hardware revisions.
