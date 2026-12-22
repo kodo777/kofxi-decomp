@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 89.3%: parked retry 2026-12-16 (3 attempts, no gain): case 0x40 loop plain C(id,B(..),i) index instead of j+=4 byte offset 89.1% (worse); loop value via local v first 89.3% (no change); i[&g_sides[id].b28] to get target's 'addu v0,s2(i),a1' operand order 89.3% (no change, CW canonicalises). Remaining loop diff: target computes c-base (id*9*4+sp) before 'move a2,zero' and the i+&g_sides add, so a2/a1 are free early and li a1,1 lands in the jal slot; ours computes c-base late, so a2 (id*9) stays live and move a2,zero goes to the slot. Not tried: opt_propagation on/other pragmas for just this loop, a row pointer local for c[id]. */
+/* NON-MATCHING best attempt: best 94.8%: 89.3 -> 94.8, size now equal (1968), explain 177 -> 84 differing words. What helped: (1) c/a/b are real initialised local int arrays (like sibling hud_stockCtrlTask), not float-struct copies with casts, and NO opt_propagation pragma; (2) fl = member[m].m10 read BEFORE v = a[..], which makes the first half of cases 1/0x11/0x21 exact; (3) plain for loop with c[..][b[..][i]][i]. A real match needs fn.py start --rodata 0x35DBC0 0x35DC54 (own templates, neighbours 0x137710/0x13A500 own the adjacent ranges; g_35dbc0/g_35dc10/g_35dc30 then become unused); the unit was built without it, so objdiff also counts template symbol names. Left: only the c[id][b[b05-1][m]][k] lookup, 4 times (3 cases + loop): target creates/colours the c row base (id*36+sp) in v1 and the b index chain in v0, ours the reverse. No change (84 words, identical code): row pointer local int (*row)[3] = c[id], index local n, cell pointer local (propagation folds all three). Worse: those locals with opt_propagation off 94.7%, 16 bytes too long. unsigned char m drops the andi 0xff; int m with (unsigned char)m at the b index keeps it. Not tried: a static inline helper taking (id, m) as unsigned char (would explain the andi 0xff on m and on p->id in the loop), row/index locals used more than once */
 #include "symbols.h"
 
 typedef struct { int pad[4]; signed char *q; } E10;
@@ -6,27 +6,20 @@ extern E10 *g_415c48[];
 extern E10 *g_415c18[];
 extern int director_isCtrlDone(int a, int b);
 
-typedef struct { float f[18]; } TC;
-typedef struct { float f[6]; } TA;
-typedef struct { float f[9]; } TB;
-
 typedef struct { unsigned char id; signed char st; short pad; int t4; int v8; } P;
 
-#define C(t, b, k) (((int (*)[3][3])&c)[t][b][k])
-#define A(t, k) (((int (*)[3])&a)[t][k])
-#define B(n, m) (((int (*)[3])&b)[n][m])
-
 /* FUN_00139d50 0x139D50, 1968 bytes */
-#pragma push
-#pragma opt_propagation off
 void FUN_00139d50(int *arg0)
 {
-    TC c = *(TC *)g_35dbc0;
-    TA a = *(TA *)g_35dc10;
-    TB b = *(TB *)g_35dc30;
+    int c[2][3][3] = {
+        { {0x1c, 0x1d, 0x1e}, {0x16, 0x17, 0x18}, {0x19, 0x1a, 0x1b} },
+        { {0x39, 0x3a, 0x3b}, {0x33, 0x34, 0x35}, {0x36, 0x37, 0x38} }
+    };
+    int a[2][3] = { {0x0d, 0x0f, 0x12}, {0x2a, 0x2c, 0x2f} };
+    int b[3][3] = { {1, 1, 1}, {0, 2, 0}, {0, 1, 2} };
     P *p = (P *)arg0[4];
     signed char *q;
-    int i, j, v;
+    int i, v;
     int m;
     signed char fl;
 
@@ -39,12 +32,12 @@ void FUN_00139d50(int *arg0)
         if (q[1] > 0) {
             p->t4 = 0;
             m = g_sides[p->id].b28;
-            v = A(p->id, g_sides[p->id].b05 - 1);
             fl = g_sides[p->id].member[m].m10;
+            v = a[p->id][g_sides[p->id].b05 - 1];
             director_createCtrlTask(v, 1, 0);
             p->v8 = v;
             if (fl & 0x80)
-                director_createCtrlTask(C(p->id, B(g_sides[p->id].b05 - 1, (unsigned char)m), 0), 1, 0);
+                director_createCtrlTask(c[p->id][b[g_sides[p->id].b05 - 1][(unsigned char)m]][0], 1, 0);
             if (q[3] != 0)
                 p->st = 0x30;
             else
@@ -59,12 +52,12 @@ void FUN_00139d50(int *arg0)
         if (q[1] >= 2) {
             p->t4 = 0;
             m = g_sides[p->id].b29;
-            v = A(p->id, g_sides[p->id].b05 - 1);
             fl = g_sides[p->id].member[m].m10;
+            v = a[p->id][g_sides[p->id].b05 - 1];
             director_createCtrlTask(v, 1, 0);
             p->v8 = v;
             if (fl & 0x80)
-                director_createCtrlTask(C(p->id, B(g_sides[p->id].b05 - 1, (unsigned char)m), 1), 1, 0);
+                director_createCtrlTask(c[p->id][b[g_sides[p->id].b05 - 1][(unsigned char)m]][1], 1, 0);
             if (q[3] != 0)
                 p->st = 0x30;
             else
@@ -78,12 +71,12 @@ void FUN_00139d50(int *arg0)
         if (g_415c18[p->id]->q[1] >= 3) {
             p->t4 = 0;
             m = g_sides[p->id].b2a;
-            v = A(p->id, g_sides[p->id].b05 - 1);
             fl = g_sides[p->id].member[m].m10;
+            v = a[p->id][g_sides[p->id].b05 - 1];
             director_createCtrlTask(v, 1, 0);
             p->v8 = v;
             if (fl & 0x80)
-                director_createCtrlTask(C(p->id, B(g_sides[p->id].b05 - 1, (unsigned char)m), 2), 1, 0);
+                director_createCtrlTask(c[p->id][b[g_sides[p->id].b05 - 1][(unsigned char)m]][2], 1, 0);
             p->st = 0x30;
         }
         break;
@@ -97,18 +90,11 @@ void FUN_00139d50(int *arg0)
     case 0x32:
         break;
     case 0x40:
-        v = A(p->id, g_sides[p->id].b05 - 1);
+        v = a[p->id][g_sides[p->id].b05 - 1];
         director_createCtrlTask(v, 1, 0);
         p->v8 = v;
-        i = 0;
-        if (g_sides[p->id].b05 > 0) {
-            j = 0;
-            do {
-                v = *(int *)(j + (char *)&C(p->id, B(g_sides[p->id].b05 - 1, i[&g_sides[p->id].b28]), 0));
-                director_createCtrlTask(v, 1, 0);
-                j += 4;
-            } while (++i < g_sides[p->id].b05);
-        }
+        for (i = 0; i < g_sides[p->id].b05; i++)
+            director_createCtrlTask(c[p->id][b[g_sides[p->id].b05 - 1][(&g_sides[p->id].b28)[i]]][i], 1, 0);
         p->st++;
     case 0x41:
         if (director_isCtrlDone(p->v8, 0))
@@ -118,4 +104,3 @@ void FUN_00139d50(int *arg0)
         break;
     }
 }
-#pragma pop
