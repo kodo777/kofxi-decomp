@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 98.7%: unchanged. Only r/p s0/s1 colouring (+sq s0 slot, li 8 a3 vs v1) left. explain: r's address is a codegen temp n51 (addu after the mult by 1204), numbered after every user var/CSE var, so it is always coloured before var p (n37). Tried this round: opt_propagation off (no change), opt_common_subs off (82.8), p as macro (84.8), second p-expression occurrence (p becomes CSE var @98 = n45, still < 51, same 98.7), p via char*+side*12 (same), r via int off local (same). To win p must be a codegen temp created after n51 or r a front-end var; no C form found. Next: permuter only. */
 #include "symbols.h"
 
 typedef struct Rec33b4f0 {
@@ -17,7 +16,7 @@ typedef struct Play33b4f0 {
 extern volatile int g_1dde8e0;
 extern char g_9e8b10, g_9e8af0;
 extern void pause_open();
-extern void gfx_drawUiPart(char *a, int b, int c, int d);
+extern void gfx_drawUiPart(char *, int, int);
 extern char s_3d2778[];
 extern char s_404df0[];
 extern char s_404e18[];
@@ -72,6 +71,8 @@ int practice_drawInputDisplay(int side, int in)
                 r->st = 0;
                 g_9e95c0 = 9;
                 pause_open();
+                /* emits no code, but a second definition keeps r a real variable (coloured after p: r s1, p s0) */
+                r = (Rec33b4f0 *)&g_9e8b10 + side;
             }
             if (g_gameMode == 8) {
                 g_1dde8e0 = 0;
@@ -122,7 +123,7 @@ int practice_drawInputDisplay(int side, int in)
                 p->st = 0;
             } else {
                 if (g_gameMode == 8) {
-                    gfx_drawUiPart(s_3d2778, side * 0x170 + 0x20, 16, 8);
+                    gfx_drawUiPart(s_3d2778, side * 0x170 + 0x20, 16);
                 }
                 t = p->p4[p->idx + 1];
                 u = t;
