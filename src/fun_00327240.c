@@ -1,9 +1,8 @@
-/* NON-MATCHING best attempt: best 98.6%: locals 'unsigned short wc = r->wc; unsigned short wa = r->wa;' (wc declared first) used for u/v and the wa/wc args fixes the zext order in the 31b0d0/31ad50 arg setup (andi a0,a1 / andi a2,a2 now match), but wa/wc regs are swapped (ours wa=a1, wc=a2) and the wc load is hoisted early (lhu a1,0xc at +0x758 instead of before its conversion) with an extra andi v1 before the wc unsigned->float. Declaring wa first: 98.2% (zext order wrong again). Tried, no gain: inline assignment (wa = r->wa) in the u/v expressions (copy-propagated, = 98.4 baseline); only wc as local after u (98.4); 'unsigned int wc' local inside the b0d0 branch (98.5, changes loads, 4 bytes short); u without (unsigned int) cast (no change). Next: keep wc-first locals, make the wc conversion not need andi (e.g. int/unsigned int local for wc only in the conversion) or permuter on this 98.6 base. */
-/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+/* director_setQuadUv is called unprototyped here: the shared prototype is renamed out of the way */
 #define director_setQuadUv FUN_00323ba0_shared_h
 #include "symbols.h"
 #undef director_setQuadUv
-extern int director_setQuadUv();   /* called undeclared in this attempt */
+extern int director_setQuadUv();
 #include "camera.h"
 #include "gamemode.h"
 #include "settings.h"
@@ -20,6 +19,12 @@ typedef struct Rec327240 {
     unsigned short wa;
     unsigned short wc;
 } Rec327240;
+
+typedef struct Tex327240 {
+    int w0;
+    int w4;
+    int w8;
+} Tex327240;
 
 typedef struct Sub327240 {
     int z;
@@ -218,10 +223,8 @@ void FUN_00327240(Obj327240 *o)
         float *pv = s->v;
         int cx = (float)o->x - o->fx / 2.0f;
         int cy = (float)o->y - o->fy / 2.0f;
-        unsigned short wc = r->wc;
-        unsigned short wa = r->wa;
-        float u = o->fx / (float)(unsigned int)wa;
-        float v = o->fy / (float)(unsigned int)wc;
+        float u = o->fx / (float)(unsigned int)r->wa;
+        float v = o->fy / (float)(unsigned int)r->wc;
         if (o->e0 == 2) {
             p[0] -= (float)(g_cam.viewLeft + 320);
             p[1] -= (float)(g_cam.viewTop + 240);
@@ -233,9 +236,9 @@ void FUN_00327240(Obj327240 *o)
             p[22] -= (float)(g_cam.viewTop + 240);
             FUN_0031b310(p, s->b8b, g_92ef68, s->s80 + 1);
         } else if (s->b8b == 3) {
-            FUN_0031b0d0(((int *)(**(char ***)&s->ptr + s->s80 * 12))[2], pv[2], u, v, s->s80, ((int *)pv)[5], ((int *)pv)[6],cx, cy, o->d4, r->w6, r->w8, wa, wc);
+            FUN_0031b0d0((*(Tex327240 **)s->ptr)[s->s80].w8, pv[2], u, v, s->s80, ((int *)pv)[5], ((int *)pv)[6],cx, cy, o->d4, r->w6, r->w8, r->wa, r->wc);
         } else {
-            FUN_0031ad50(((int *)(**(char ***)&s->ptr + s->s80 * 12))[2], pv[2], u, v, s->s80, ((int *)pv)[5], ((int *)pv)[6],cx, cy, o->d4, r->w6, r->w8, wa, wc, o->w28, o->de);
+            FUN_0031ad50((*(Tex327240 **)s->ptr)[s->s80].w8, pv[2], u, v, s->s80, ((int *)pv)[5], ((int *)pv)[6],cx, cy, o->d4, r->w6, r->w8, r->wa, r->wc, o->w28, o->de);
         }
     }
 done:;
