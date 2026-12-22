@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 95.7%: unchanged this round. Tried (no effect, all 95.7%): lo inlined into the b28 index (v & 0xf), lo as unsigned char, register int lo, q = arg->b0a + idx (addu a3,s3 vs s3,a3 is canonicalised, operand order in C does not change it). colorsolve: andi n70 (lo) must be created before addu n69 (g_sides.b28 base + s); lo is always folded into a temp after the base temp. Remaining idea: different base/stride expression for b28 (side struct pointer, or s computed after lo through a separate statement), permuter */
+/* NON-MATCHING best attempt: best 99.9%: one word left, 0xc0 target addu a1,a3,s3 (idx + arg) vs ours addu a1,s3,a3. What fixed the prologue (95.7 -> 99.9): b28 read as integer address, *(unsigned char *)((v & 0xf) + (int)((char *)&g_sides[0].b28 + s)), no lo local. For q = arg->b0a + idx, tried by explain only: (idx + (int)arg->b0a), (idx + (int)arg) with q[0xa], ((Arg *)(idx + (int)arg))->b0a, &((unsigned char *)arg)[idx + 0xa], the ->b0a form with int idx, and with (char *)idx + (int)arg (int idx). The ->b0a forms fix 0xc0 but recolour the prologue (26 words), the others 32-35. Not tried: (char *)idx + (int)arg with unsigned char idx, permuter from this version */
 #include "symbols.h"
 #include "scene.h"
 
@@ -45,11 +45,10 @@ extern unsigned short tbl_363e90[];
 #pragma opt_rebuildconditionals off
 void FUN_001854f0(F1854f0Arg *arg, short v)
 {
-    register int lo = v & 0xf;
     unsigned char hi = (v & 0xf0) >> 4;
     int s = arg->side * 0x248;
     F1854f0Obj **mp = (F1854f0Obj **)((char *)&g_sides[0].memberPtr[0] + s);
-    unsigned char idx = ((unsigned char *)&g_sides[0].b28 + s)[lo];
+    unsigned char idx = *(unsigned char *)((v & 0xf) + (int)((char *)&g_sides[0].b28 + s));
     F1854f0Inner *s2 = mp[*((unsigned char *)&g_sides[0].b03 + s)]->inner;
     F1854f0Obj *o2 = mp[idx];
     F1854f0Inner *s1 = o2->inner;
