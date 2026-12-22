@@ -1,2 +1,3 @@
 # date	label	commit	unit	function	kind	subject	detail	status : new pass-through and port-check findings of committed matches (scripts/portfixes.py)
 2026-12-22	0x307630	4b1a8639f	src/fun_00307630.c	-	port-verified-replaced	fun_00307630	config/port_verified.tsv still has the attempt row fun_00307630: the matched C replaces the attempt, drop the row	open
+2026-12-23	0x178cf0	9ca0af3de	src/fun_00178cf0.c	-	port-verified-replaced	fun_00178cf0	config/port_verified.tsv still has the attempt row fun_00178cf0: the matched C replaces the attempt, drop the row	open
