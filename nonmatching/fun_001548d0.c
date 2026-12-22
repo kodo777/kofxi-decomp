@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 95.6%: f0/e0/350 must sit in the unrolled FF-loop block ahead of the FF stores. Session 2026-12-15: opt_loop_invariants off + f0/e0/350 at top of loop body 95.6 (kept in the body, but dead-store elimination keeps only the last iteration's copy -> lands before 828[3]); invariants off + stores before loop 78.8; separate 4-trip loop for f0/e0/350 before FF loop 78.8 (merged into block 1); 86.5 swapped single-block variant + invariants off 86.5 (li 0xff and a0/a1 moves still scheduled after f0/e0); opt_unroll_loops on + if(i==0){3 stores} 42.8 (not unrolled). Untried: anything that keeps only the FIRST iteration's copy (peeling), opt_dead_assignments off with body stores */
+/* NON-MATCHING best attempt: best 95.6%: f0/e0/350 must open the second block (after li v1,255 and before 828[0]); no gain. Session 2026-12-22, explain only: f0/e0/350 merge into block 1 (12 differing words) with a 1-trip or 2-trip loop {f0/e0/350 + 8 literal FF stores} (1-trip also with invariants on); indexed FF loop + f0/e0/350 + literal FF stores (dead loop vanishes with its block boundary); 2-trip (&g_9bd9f0)[i*-16]=0 loop + 350 + literal FF stores; 4-trip {f0/e0/350,828[i],820[i]} invariants off + literal FF stores or a second FF loop. 2-trip outer {f0/e0/350, inner 4-trip FF loop} invariants off: outer stays rolled (59 words) but block 1 is right. Untried: opt_dead_assignments off with body stores; all 11 stores literal in a 4-trip loop */
 #include "symbols.h"
 
 extern unsigned int g_9ba1f8;
@@ -48,4 +48,10 @@ void FUN_001548d0(void)
     separate 4-trip loop holding f0/e0/350 then FF loop 78.8 (merged into block 1);
     86.5 variant + invariants off 86.5 (li/a0/a1 still after f0/e0); opt_unroll_loops on +
     if (i == 0) {3 stores} in body 42.8 (still not unrolled).
+   Session 2026-12-22 (explain only, 12 differing words each unless noted; f0/e0/350 merge into block 1):
+    1-trip loop holding f0/e0/350 + 8 literal FF stores, invariants on or off; the same with 2 trips;
+    indexed FF loop, then f0/e0/350, then literal FF stores (the loop dies, so does its block boundary);
+    2-trip (&g_9bd9f0)[i * -16] = 0 loop, then 350 and literal FF stores;
+    4-trip loop {f0/e0/350, 828[i], 820[i]} (invariants off), then literal FF stores or a second FF loop.
+    2-trip outer loop {f0/e0/350, inner 4-trip FF loop}: outer stays rolled, 59 words, but block 1 is right.
 */
