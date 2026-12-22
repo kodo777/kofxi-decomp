@@ -298,6 +298,7 @@ extern unsigned char g_92f120;
 extern unsigned char g_9bd9c8;
 extern int g_1d31e50;
 extern int g_1d31eb0;
+extern int g_1d11dd0;
 extern int g_1d31eb4;
 extern int g_1d31eb8;
 extern int g_1d31ebc;
@@ -567,6 +568,7 @@ extern S92f13c g_92f13c[]; /* 0x92F13C */
 typedef struct { volatile unsigned char n[2]; char pad[22]; } S92f144; /* 0x18 stride */
 extern S92f144 g_92f144[]; /* 0x92F144 */
 extern unsigned char g_92ef50; /* 0x92EF50 */
+extern volatile signed char g_9bdb4e; /* 0x9BDB4E */
 extern ListNode *g_listHead2; /* 0x1D347AC */
 extern ListNode g_listPool2[]; /* 0x1D351C0 */
 extern short g_9bda60; /* 0x9BDA60 */
@@ -752,6 +754,7 @@ extern char g_39ab48[], g_1c0a4e0[], s_3ef9a8[], s_3ef9b8[];
 void FUN_00225fd8(void *, void *, int);
 void FUN_00225f58();
 extern __int128 g_700000c0;       /* 0x700000C0 */
+extern __int128 g_700001f0;       /* 0x700001F0 */
 extern __int128 g_70000710;       /* 0x70000710 */
 extern __int128 g_70000190;       /* 0x70000190 */
 extern __int128 g_1d4d960;       /* 0x1D4D960 */
