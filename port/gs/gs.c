@@ -721,6 +721,15 @@ void gs_png_at(unsigned frame, const char *path) { if (npngs < 64) { pngs[npngs]
 void gs_vsync(void)
 {
     st.frames++;
+    {   /* GS_VRAM_AT=N:PATH (debugging, check 1): the 4 MB local memory at sceGsSyncV call N, in GS address order */
+        static int vat = -2; static unsigned vframe; static char vpath[512];
+        if (vat == -2) { const char *e = getenv("GS_VRAM_AT"); vat = -1; if (e && sscanf(e, "%u:%511s", &vframe, vpath) == 2) vat = 1; }
+        if (vat == 1 && port_frames == vframe) {
+            FILE *f = fopen(vpath, "wb");
+            if (!f || fwrite(vram, 1, 4 << 20, f) != 4 << 20) port_log("gs: cannot write %s", vpath); else port_log("gs: frame %u local memory written to %s", port_frames, vpath);
+            if (f) fclose(f);
+        }
+    }
     for (int i = 0; i < npngs; i++) if (pngs[i].frame == port_frames) {
         static u32 img[1024 * 1024]; int w = 0, h = 0;
         if (!gs_display(img, &w, &h)) { port_log("gs: frame %u: display off (PMODE 0x%llX), no PNG", port_frames, gs.priv[0]); continue; }

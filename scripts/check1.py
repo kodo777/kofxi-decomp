@@ -21,12 +21,14 @@ then packets: 0 transfer (u8 path, u32 size, data), 1 vsync (u8 field), 2 read F
 Older dumps start with u32 crc, u32 state_size (no header, no screenshot). The saved state: u32 version, 15 general registers
 (PRIM PRMODECONT TEXCLUT SCANMSK TEXA FOGCOL DIMX DTHE COLCLAMP PABE BITBLTBUF TRXDIR TRXPOS TRXREG TRXREG; no PRMODE), per context
 12 (XYOFFSET TEX0 TEX1 CLAMP MIPTBP1 MIPTBP2 SCISSOR ALPHA TEST FBA FRAME ZBUF), 7 vertex words (RGBAQ ST UV, then four whose
-order is not settled: XYZ-like and FOG-like values, not restored), two transfer ints (380 bytes so far), then one byte whose
-meaning is not known, then the 4 MB local memory at offset 381 (`info` prints what is left after it; --vram-off overrides).
-381 is measured: every colour of the title dumpshot is an aligned 32-bit word of the local memory at byte phase 381 (and at
-377/385), at 380/382/383 almost none (0.1%); at 380 the start display came out channel-rotated (green/purple title). Dumps
-whose images are all uploaded in-stream replay identically at either offset (memcard, logo), so only memory PCSX2 wrote
-before the dump shows the difference (the title's font, the start display). Layout read from the 2026-12-21 dumps' values (no PCSX2 code): with this
+order is not settled: XYZ-like and FOG-like values, not restored), two transfer ints (380 bytes so far), then 45 bytes whose
+meaning is not known, then the 4 MB local memory at offset 425 (`info` prints what is left after it, 84 bytes; --vram-off overrides).
+425 is measured (2026-12-22, idle-title dumps): the port's own local memory at the idle title (GS_VRAM_AT) equals the dump's in
+2156 non-zero 256-byte blocks at 425 and 275 at 381, and its font texture and CLUT appear in the dump 44 bytes after where 381
+put them. 381 (the first measurement, 2026-12-21) had only the right byte phase (381 = 425 - 44: every colour of the title
+dumpshot is an aligned 32-bit word at either); at 381 the title's PRESS START / SNK PLAYMORE text came out garbled (the CLUT at
+CBP 0x3F20 read 44 bytes early). Dumps whose images are all uploaded in-stream replay identically at either offset (memcard,
+logo, fight), so only memory PCSX2 wrote before the dump shows the difference (the title's font). Layout read from the 2026-12-21 dumps' values (no PCSX2 code): with this
 order every register holds a value of its own kind (TEXA TA1 0x80, COLCLAMP 1, BITBLTBUF of the last upload, TRXDIR 3 idle,
 TRXREG twice; SCISSOR 640x448, FRAME/ZBUF bases, ALPHA 0x44). The first reading (16 general registers with PRMODE) shifted them
 (ALPHA got TEST's value, TEXA SCANMSK's) and broke the title and fight frames.
@@ -74,7 +76,7 @@ def parse(b, vram_off=None):
     priv = b[o:o + 8192]; o += 8192
     if len(state) != ssize or len(priv) != 8192: die('the file ends inside the state or the registers')
     d['state_version'] = struct.unpack_from('<I', state, 0)[0]
-    vo = 381 if vram_off is None else vram_off
+    vo = 425 if vram_off is None else vram_off
     if vo + VRAM > len(state): die('state of %d bytes has no 4 MB local memory at offset %d' % (len(state), vo))
     d.update(state_size=ssize, vram_off=vo, tail=len(state) - vo - VRAM, vram=state[vo:vo + VRAM], priv=priv)
     regs = []; q = 4

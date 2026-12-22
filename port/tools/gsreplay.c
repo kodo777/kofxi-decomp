@@ -76,6 +76,8 @@ int main(int argc, char **argv)
         i += sz;
     }
     printf("replayed %u vsyncs, %llu transfer bytes\n", frame, bytes);
+    const char *vo = getenv("GSREPLAY_VRAM_OUT");   /* local memory after the replay (check1 debugging: what the replay changed) */
+    if (vo) { FILE *f = fopen(vo, "wb"); if (!f || fwrite(gs_vram(), 1, 4 << 20, f) != 4 << 20) { fprintf(stderr, "gsreplay: cannot write %s\n", vo); return 2; } fclose(f); }
     gs_report();
     return 0;
 }

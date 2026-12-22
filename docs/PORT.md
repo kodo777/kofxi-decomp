@@ -358,11 +358,16 @@ Idle title (2026-12-22, the user's dumps build/check1/5-idle-title-a and -b, 8 s
 (`PORT_STUBS=log PORT_ATTEMPTS=explore --attempts --pad 180:LEFT --pad 200:CIRCLE`, frames 2480-3090 every 10) matches them
 once the background's colour cycle is in the same phase (the cycle moves ~1.5 per channel per frame; PCSX2's a and b differ
 from each other by 23.8 on average): frame 3010 vs b has no pixel off by more than 8 (text included); 2980 vs a and 2800 vs b
-the same outside PRESS START, which is in its off blink phase there. The idle title lasts to frame ~3096 (then attract mode,
-stub 0x31AD50). So the idle title is right. Replay-only (check1 on those dumps, port/gs from the dump's state), open: PRESS
-START and (c) SNK PLAYMORE come out garbled (the port's own frames draw them cleanly: suspect GS state the dump does not
-carry, e.g. a CLUT loaded before the dump with later TEX0 CLD=0), and the background drifts by ~+1.5 R/B per replayed vsync
-(frame 2 within 8 of PCSX2's shot, frame 4 within 32): the feedback blend accumulates a rounding difference.
+the same outside PRESS START, which is in its off blink phase there.
+The idle title lasts to frame ~3096 (then attract mode, stub 0x31AD50). So the idle title is right. The replay of those dumps
+first garbled PRESS START and (c) SNK PLAYMORE: check1.py read the dump's local memory at state offset 381, 44 bytes early (the
+font's CLUT at CBP 0x3F20 is only in the memory PCSX2 wrote before the dump; the dump uploads only to 0x3480). The offset is
+425 (measured against the port's own local memory, GS_VRAM_AT: 2156 equal blocks at 425, 275 at 381). With 425 the replay's
+frame 2 is within 7 (a) and 5 (b) of PCSX2's shots everywhere, text included; the later replayed frames move by ~1.5 per channel
+per frame, the background's colour cycle (the same rate as in the port's own run), not a rasterizer drift. 3-after-start
+improves by 3213 pixels at 425; memcard, logo and fight are unchanged (all their images are uploaded in-stream).
+Debug switches: `GS_VRAM_AT=N:PATH` (port, gsreplay) writes the 4 MB local memory at sceGsSyncV call N; gsreplay's
+`GSREPLAY_VRAM_OUT=PATH` writes it after the replay.
 check1.py's reading of the saved GS state was wrong (16 general registers with PRMODE; the real order, read from the values,
 has 15 without PRMODE): it shifted ALPHA/TEST/TEXA and broke the title and fight frames until fixed.
 PCSX2 settings for the whole session (v2.8): Graphics -> Renderer: Software; Deinterlacing: Off; Media Capture -> Screenshot
