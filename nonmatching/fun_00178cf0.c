@@ -1,5 +1,6 @@
-/* NON-MATCHING best attempt: best 95.9% (5448 vs 5476 bytes): angle cases now match (78.9->95.0%): mix() returns float, g/b mixes computed once into float locals fg/fb and converted twice (g1=fg; g2=fg) into function-scope u16 r1..b2, pack takes u16 params. Block-1 scaled col as one expression of (unsigned int)(r*ratio)<<16 casts; depth = 0.01 * (float)(f19+200) gives the target's fptodp. Left: (1) rotate loop: target stores ptrs[i]=&quad[i].x AND passes &quad[i].x in a3 (passing &quad[i].x alone drops the store and s4/0x110 frame; passing ptrs[i] reloads it) - try rotate(..., ptrs[i] = &quad[i].x); (2) prelude: target loads &g_9bb580 first, f19 compared un-masked then andi 0xff before +200; (3) block 1: target loads g_9bb570 after computing col (ours hoists it), block 2 reuses it with andi t3,0xff before the index (ours no andi) - try a u8/int local for g_9bb570 or reversed compare g_9bb570 > o->f19. */
+/* NON-MATCHING best attempt: best 98.9% (5484 vs 5476 bytes): focused pass 2026-12-22: divcheck.h (bne/div/break 7), ptrs[] stored then passed to the rotate call (keeps the sw, fixes the 0x110 frame), {ptrs,in} as one frame struct no longer needed, depth uses (id & 0xFF), block 2 index (g_9bb570 & 0xFF), col2 OR chain as one expression, loop body x,y,z then ptrs, ratio after depth, y2 before x2. Body from 0x74 to the end matches; left: prelude only, target builds g_9bb580's address before lbu o->f19 so a0 stays live and move s2,a0 lands in the first bne slot (ours: bnel copying andi, +2 words). Untried: anything that makes the table address an IR value before the f19 load; colorsolve has no findings; permuter run seeded from this (worktree). */
 #include "symbols.h"
+#include "divcheck.h"
 
 extern unsigned char g_9bb581[];
 
@@ -60,10 +61,10 @@ void FUN_00178cf0(Obj178CF0 *o)
 {
     Grad178CF0 *gr;
     short *tm;
-    float ratio = 1.0f;
     float depth;
+    float ratio = 1.0f;
     float t, u;
-    int x, y, x2, y2;
+    int x, y, y2, x2;
     int left, top;
     int alpha;
     int rot, angle;
@@ -76,13 +77,15 @@ void FUN_00178cf0(Obj178CF0 *o)
     float *ptrs[4];
     unsigned short r1, g1, b1, r2, g2, b2;
     float fg, fb;
+    unsigned char id;
 
-    if (*(signed char *)&g_9bb580[o->f19 * 2] == 1 && o->f19 == g_9bb570 && o->fAC != 0xFF) {
+    id = o->f19;
+    if (*(signed char *)&g_9bb580[id * 2] == 1 && id == g_9bb570 && o->fAC != 0xFF) {
         return;
     }
     gr = &o->grad;
     tm = o->f30;
-    depth = 0.01 * (float)(o->f19 + 200);
+    depth = 0.01 * (float)((id & 0xFF) + 200);
     o->f2C = depth;
     quad[0].z = depth;
     quad[1].z = depth;
@@ -123,11 +126,8 @@ void FUN_00178cf0(Obj178CF0 *o)
             unsigned int g = gr->c2[1];
             unsigned int b = gr->c2[2];
             col2 = (alpha << 24) | (r << 16) | (g << 8) | b;
-            if (o->f19 < g_9bb570 && *(signed char *)&g_9bb580[g_9bb570 * 2] == 1) {
-                unsigned int sr = r * ratio;
-                unsigned int sg = g * ratio;
-                unsigned int sb = b * ratio;
-                col2 = (alpha << 24) | (sr << 16) | (sg << 8) | sb;
+            if (o->f19 < g_9bb570 && *(signed char *)&g_9bb580[(g_9bb570 & 0xFF) * 2] == 1) {
+                col2 = (alpha << 24) | ((unsigned int)(r * ratio) << 16) | ((unsigned int)(g * ratio) << 8) | (unsigned int)(b * ratio);
             }
             switch (angle) {
             case 0:
@@ -226,10 +226,10 @@ void FUN_00178cf0(Obj178CF0 *o)
             c[2] = o->f2C;
             for (i = 0; i < 4; i++) {
                 in[i].x = quad[i].x;
-                ptrs[i] = &quad[i].x;
                 in[i].y = quad[i].y;
                 in[i].z = depth;
-                math_rotatePointAroundPivot(c, &in[i].x, ang, &quad[i].x);
+                ptrs[i] = &quad[i].x;
+                math_rotatePointAroundPivot(c, &in[i].x, ang, ptrs[i]);
             }
         }
         gfx_queuePolygon(quad, 4);
