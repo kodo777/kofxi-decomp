@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.9% (5484 vs 5476 bytes): focused pass 2026-12-22: divcheck.h (bne/div/break 7), ptrs[] stored then passed to the rotate call (keeps the sw, fixes the 0x110 frame), {ptrs,in} as one frame struct no longer needed, depth uses (id & 0xFF), block 2 index (g_9bb570 & 0xFF), col2 OR chain as one expression, loop body x,y,z then ptrs, ratio after depth, y2 before x2. Body from 0x74 to the end matches; left: prelude only, target builds g_9bb580's address before lbu o->f19 so a0 stays live and move s2,a0 lands in the first bne slot (ours: bnel copying andi, +2 words). Untried: anything that makes the table address an IR value before the f19 load; colorsolve has no findings; permuter run seeded from this (worktree). */
+/* NON-MATCHING best attempt: best 99.6% (5476 vs 5476 bytes, equal length): focused pass 2026-12-22 (permuter hint): as the 98.9% attempt, plus 'c[1] = o->f28;' moved from the rotate block to right after 'id = o->f19;' (behaviour-preserving: nothing writes o->f28 before, line 95 reads it too). That keeps a0 live past the table address, so the target's prelude shape appears (address first, bne + bnel with the andi copy); left: prelude registers (address a1 vs a2, id a2 vs t0, move s2,a0 not in the bne slot) and the f28 load/store sitting in block 0 instead of 0x14DC. The target reads nothing early: something else keeps a0 (and a1) live over the address; colorsolve has no findings. Earlier: divcheck.h, ptrs[] stored then passed to the rotate call, (id & 0xFF) depth, (g_9bb570 & 0xFF) block-2 index, one-expression col2, loop body x,y,z,ptrs, ratio after depth, y2 before x2. */
 #include "symbols.h"
 #include "divcheck.h"
 
@@ -80,6 +80,7 @@ void FUN_00178cf0(Obj178CF0 *o)
     unsigned char id;
 
     id = o->f19;
+    c[1] = o->f28;
     if (*(signed char *)&g_9bb580[id * 2] == 1 && id == g_9bb570 && o->fAC != 0xFF) {
         return;
     }
@@ -222,7 +223,6 @@ void FUN_00178cf0(Obj178CF0 *o)
         quad[3].x = x2;
         if (rot) {
             c[0] = o->f24;
-            c[1] = o->f28;
             c[2] = o->f2C;
             for (i = 0; i < 4; i++) {
                 in[i].x = quad[i].x;
