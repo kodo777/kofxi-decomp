@@ -411,3 +411,34 @@ list or other game memory.
 - Check after taking it: `python3 -I -c "d=open('build/mipsdiff/base-proj.bin','rb').read(); print(list(d[0x315d80:0x315d86]))"`
   (file offset = address - 0x100000) lists 18, 23, 24 among the ids. Then `mipsdiff.py check fun_0014e3f0 --base
   build/mipsdiff/base.bin --base build/mipsdiff/base-fight.bin --base build/mipsdiff/base-proj.bin --record`.
+
+## Later: real-hardware float test harness (VU0 + EE FPU; planned 2026-12-23, not started)
+Why: the ee.py VU0 model (decision of 2026-12-23: PCSX2's VU interpreter is the reference; rules taken from COP1 docs are tagged
+"documented for COP1, assumed for VU"; Sony's VU manual is not used) and the FPU rules of FLOAT-AUDIT.md rest on PCSX2 where
+nothing public documents the behaviour. A test ELF run on a real PS2 confirms or corrects each tagged rule. Until the VU0 model
+is validated (fnstat captures first, this harness later), the 9 libvu0 host versions stay pending.
+- **What it runs.** (1) The 9 libvu0 functions the menu backdrop needs (0x103418, 0x1038A8, 0x103A48, 0x103AC8, 0x103B18, 0x103CC0,
+  0x103D90, 0x103E80, 0x103F78) as the game's own bytes, not ps2sdk's libvu0: N input sets each (random and edge vectors),
+  recording outputs and VU0 status/MAC/clip flags. (2) VU0 edge cases, one macro instruction each in fixed inline asm: overflow to
+  the max value, exponent-255 inputs, denormal inputs and results, VDIV x/0 and 0/0, VSQRT/VRSQRT of a negative, VFTOI0/4/12/15
+  saturation and VITOF, VMADD against VMUL+VADD (fused or two roundings), VMAX/VMINI with mixed signs and exponent 255, the ACC of
+  VMULA/VMADDA/VOPMULA/VOPMSUB. (3) Last-bit sweeps for ADD/SUB/MUL/MADD (~10^5 operand pairs each, mismatches against
+  round-toward-zero stored). (4) The EE FPU cases of FLOAT-AUDIT.md: add/sub/mul/div rounding, x/0 -> +-max, cvt.w.s saturation,
+  min/max, madd.s/msub.s, and the soft-double helpers (0x1215E8-0x123140) on rand_unitFloat's inputs.
+- **Addresses.** ps2sdk ELFs load at 0x100000, over the libvu0 addresses, and the copied code is not position-independent: all 9
+  `jal 0x116EA0` and `j 0x116EF0` (shared helpers, 0x50 and 0x18 bytes), and 0x103D90/0x103E80/0x103F78 also `jal 0x103D18` and
+  `j` inside themselves (their `lui 0x3FC9` is a float constant, pi/2, not an address). Plan: a linker script that loads the test
+  ELF higher (e.g. 0x1000000, under the 32 MB EE RAM top, stack and heap placed to match) and leaves 0x100000-0x120000 free; at run
+  time the harness copies the needed game ranges (0x103418-0x104070, 0x103D18, 0x116EA0-0x116F08, the soft-double helpers) to their
+  original addresses, flushes the caches (FlushCache 0 and 2), and calls them there. Fallback if the low range can't be kept free
+  (EE kernel/loader use): relocate the copies, patching every j/jal (and any lui/addiu address pair, found by the same scan, which
+  must report zero unexplained ones) and checking the patched code against the original by disassembly. The game bytes come from
+  the user's own SLPS_256.60 at build time (sha1 checked); nothing from the game is committed.
+- **Output and host side.** One binary result file (header with the build hash and case-list hash; a record per case: id, inputs,
+  outputs, flags) to USB (mass:/), memory card (mc0:/) as fallback. scripts/hwfloat/: `gen.py` (the case list, so the PS2 side does
+  no maths of its own), `build.sh` (needs ps2sdk and its gcc: download only after the user approves), `compare.py` (every case
+  through ee.py, differences listed by rule tag). The same ELF also runs in PCSX2: hardware vs PCSX2 vs ee.py shows which
+  PCSX2-reference rules PCSX2 itself gets wrong. Each tagged rule in this file then becomes "hardware-confirmed (case ids)" or is
+  corrected. Run time: under a few minutes (user, 2026-12-23).
+- **Open (user):** PS2 model (SCPH number, recorded with every run since results may differ between revisions) and how homebrew is
+  booted (FMCB/OPL, ps2link over the network, ...), which decides the output path.
