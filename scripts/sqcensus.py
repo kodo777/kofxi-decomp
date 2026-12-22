@@ -1,7 +1,8 @@
 """Save-style census of the library labels: CodeWarrior (game) saves callee-saved registers with `sq`, the GCC-built libraries
 (Sony, libc, CRI, network) with `sd` (docs/CLASSIFICATION.md, 2026-12-21 audit: 1,297 of 1,300 matched CW functions that save
 s-registers are sq-only; 0 of 4,318 library ones outside the exceptions below use sq). A library-labelled function that saves an
-s-register (s0-s7, fp, ra) with `sq` to the stack is probably mislabelled game code.
+s-register (s0-s7, fp, ra) with `sq` to the stack is probably mislabelled game code. Assumes no library was built with SN's ProDG
+compiler, which also saves with `sq` (no SN/ProDG strings in the ELF; docs/CLASSIFICATION.md 'Save style').
 
   python3 -I scripts/sqcensus.py            list every library-labelled function with an sq save (known ones marked)
   python3 -I scripts/sqcensus.py --check    exit 1 on one not listed in config/sq_lib_known.tsv (scripts/passthrough_census.py

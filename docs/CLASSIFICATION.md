@@ -86,6 +86,11 @@ compiler fingerprint and a pilot compile of one function per candidate run.
   CodeWarrior code against Sony as well as CRI and network; alignment does not (every CW function is 16-aligned, so are about half of the library ones).
   scripts/sqcensus.py now fails `passthrough_census.py --check` (and so test-batch) on a library-labelled function with `sq` saves not in
   config/sq_lib_known.tsv.
+  **Assumption: no library here was built with SN Systems' ProDG compiler** (SN's own build of ee-gcc). decomp-compat-kit (LinuxJessi,
+  docs/SDK-ARCHIVE.md there) reads `sq`/16-byte saves as ProDG or pre-R3.0 CodeWarrior; a ProDG-built library would save with `sq` and
+  this census would call it game code. Checked 2026-12-22: the ELF's compiler strings are only `Append: GCC2096 SCE3020` (Sony's ee-gcc
+  2.96, SDK 3.0.2; 9 copies in the CRI/SCE rodata) and `MW MIPS C Compiler (2.4.1.01)`; nothing from SN/ProDG (no `SN Systems`,
+  `ProDG`, `snsys`, `libsn`). If a library with `sq` saves turns up, check for an SN build before relabelling it.
 - **Pilots** (our compiler, build/audit/pilot.py: words compared by position, relocations by symbol address): exact match 0x15AB90, 0x34C870,
   0x30BF00, 0x358350; near 0x17A360 (2 words swapped), 0x15AF80 (one word scheduled differently), 0x324E30 (registers only); same instruction
   shape but not near: 0x316370 (92.6%), 0x31BDA0 (87.4%), 0x1A7B70 (91.1%).

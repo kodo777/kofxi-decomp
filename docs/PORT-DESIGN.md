@@ -337,3 +337,9 @@ rollback netplay, and the 64-bit build.
     startup (5df730fae1e8f13294cd497f2b0939497038033e), never copied or extracted into the repo.
 11. **Code-pointer relocations** (M0): `scripts/portcensus.py` classifies the 1851 code-pointer words; only the ambiguous ones are
     listed for review, and the boot-state comparison catches mistakes.
+12. **Later goal, no work yet: a shiftable build** (noted 2026-12-22, after Snowboard Kids 2's SHIFTABILITY work): the matching build
+    still links correctly when code or data moves, because every reference is a symbol or relocation rather than a fixed address
+    (data tables with code or data pointers, the `D_`/`s_` labels splat emits, hard-coded addresses in the C). It needs the same
+    pointer classification as the port's code-pointer relocations (item 11, scripts/portcensus.py) applied to the data segments too,
+    plus a test that inserts padding and checks the build still runs. Prerequisite for modding and for matched-C changes that move
+    code; not needed for the port, which already runs with its own layout.
