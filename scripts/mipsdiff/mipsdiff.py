@@ -862,7 +862,10 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
                     if c[t] and not e[t]: new = True
                     e[t] += c[t]
             if new and a.status == 'ok': corpus.append(inp)
-            if (new and k >= floor or k == floor) and all(cover.get(pc, [0, 0])[t] or (pc, t) in just0 for pc in brs for t in (0, 1)): break
+            # stop at the first compared run at or past the floor with every direction covered or justified (was: only at k == floor
+            # exactly, or on new coverage after it; a faulted or timed-out iteration `continue`s before this line, so a run whose
+            # floor iteration faulted never stopped early: 0x312CB0 / 0x313590 ran to 200000, 2026-12-22)
+            if k >= floor and all(cover.get(pc, [0, 0])[t] or (pc, t) in just0 for pc in brs for t in (0, 1)): break
             if a.status == 'ok': add_hints(inp, clog)
             if verbose and k % 500 == 0: print('  run %d: %d/%d directions, corpus %d, %d bytes read, %.0fs' % (k, sum((cover.get(pc, [0, 0])[0] > 0) + (cover.get(pc, [0, 0])[1] > 0) for pc in brs), 2 * len(brs), len(corpus), len(fn_reads), time.time() - t0))
         just = unreachable()
