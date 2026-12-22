@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.1% (7844 vs 7844 bytes, equal length, register-only): focused pass 2026-12-22 from the PR #2 attempt (97.2%): in the three (obj->id & 0xC) + 1 slot-range switches 'end = start;' before the switch and only 'end += 2;' per case (target adds 2 to start's register without re-masking); slot-code test after FUN_0014cf30 as one || chain (271 || 272 || 274 || 275, CW makes the 274..275 range check); stageFlag test as switch (stageFlag) { case 1: ... default: ... } (target: beql == 1 -> then, b -> else); snd_checkSeSlotFree declared (u8, u8, u8) here (target passes start unmasked and narrows end + 1); first 'obj = actor;' dropped (obj is address-taken, the target stores it once); FUN_001284a8 branch shares the outer 'return -1'. Left: register colouring only (explain: 64 root causes, e.g. colour n601 before n47 (var n), start before n), plus 2 imm words; colorsolve next. */
+/* NON-MATCHING best attempt: best 99.2% (7844 vs 7844 bytes, equal length, register-only): the slot number shares the variable lo with the range clamp (permuter 2026-12-22: no separate n; lo is dead after start += lo in every case, so behaviour is the same; if this attempt is ever matched with the reuse, it goes on the permuter cleanup worklist: check whether a clean version with a separate n still matches). Focused pass 2026-12-22 from the PR #2 attempt (97.2%): in the three (obj->id & 0xC) + 1 slot-range switches 'end = start;' before the switch and only 'end += 2;' per case (target adds 2 to start's register without re-masking); slot-code test after FUN_0014cf30 as one || chain (271 || 272 || 274 || 275, CW makes the 274..275 range check); stageFlag test as switch (stageFlag) { case 1: ... default: ... } (target: beql == 1 -> then, b -> else); snd_checkSeSlotFree declared (u8, u8, u8) here (target passes start unmasked and narrows end + 1); first 'obj = actor;' dropped (obj is address-taken, the target stores it once); FUN_001284a8 branch shares the outer 'return -1'. Left: register colouring only (explain: 64 root causes, e.g. colour n601 before n47 (var n), start before n), plus 2 imm words; colorsolve next. */
 /* called here with the full code / three arguments: hide the narrower funcs.h prototypes */
 #define snd_checkSeSlotFree snd_checkSeSlotFree_proto
 #define snd_playBgmFromMemory snd_playBgmFromMemory_proto
@@ -88,7 +88,6 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
     unsigned char end;
     unsigned char lo;
     unsigned char hi;
-    unsigned char n;
     unsigned short j;
     int k;
     int cnt;
@@ -329,11 +328,11 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
             end = start;
         }
         if (hi == 1) {
-            n = snd_checkSeSlotFree(start, end + 1, e->b3);
+            lo = snd_checkSeSlotFree(start, end + 1, e->b3);
         } else {
-            n = FUN_0014cf30(start, end + 1, e->b3);
+            lo = FUN_0014cf30(start, end + 1, e->b3);
         }
-        if (n == 0xFF) {
+        if (lo == 0xFF) {
             return -1;
         }
         if (g_stageId == 7 && idx >= 5) {
@@ -350,44 +349,44 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
                 }
             }
         }
-        g_slots[n].f414c = FUN_0014aa00(code, e->b4);
-        g_slots[n].f4150 = e->b7;
-        g_slots[n].pad4154 = e->b6 & 1;
-        FUN_001b9280(g_slots[n].f4);
-        FUN_001b4a30(g_slots[n].f4, (unsigned char)g_slots[n].pad4154);
-        FUN_001ba088(g_slots[n].f4, g_slots[n].f414c);
-        FUN_001b4a30(g_slots[n].f4, (unsigned char)g_slots[n].pad4154);
-        FUN_001b9d68(g_slots[n].f4, 0, g_slots[n].f4150);
-        FUN_001b4a30(g_slots[n].f4, (unsigned char)g_slots[n].pad4154);
-        FUN_001bc260(g_slots[n].f4, FUN_0044f2c0, sid);
-        g_slots[n].f4140 = (int)obj;
+        g_slots[lo].f414c = FUN_0014aa00(code, e->b4);
+        g_slots[lo].f4150 = e->b7;
+        g_slots[lo].pad4154 = e->b6 & 1;
+        FUN_001b9280(g_slots[lo].f4);
+        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
+        FUN_001ba088(g_slots[lo].f4, g_slots[lo].f414c);
+        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
+        FUN_001b9d68(g_slots[lo].f4, 0, g_slots[lo].f4150);
+        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
+        FUN_001bc260(g_slots[lo].f4, FUN_0044f2c0, sid);
+        g_slots[lo].f4140 = (int)obj;
         if (obj != 0) {
             switch (stageFlag) {
             case 1:
                 if (code & 0x20000000) {
-                    g_slots[n].f415c = (int)actor;
+                    g_slots[lo].f415c = (int)actor;
                 }
                 if (code & 0x40000000) {
-                    g_slots[n].f415c = (int)actor;
+                    g_slots[lo].f415c = (int)actor;
                 }
                 break;
             default:
                 if (code & 0x20000000) {
-                    g_slots[n].f4148 = obj->animId;
+                    g_slots[lo].f4148 = obj->animId;
                 }
                 if (code & 0x40000000) {
-                    g_slots[n].f4148 = obj->animId;
+                    g_slots[lo].f4148 = obj->animId;
                 }
                 break;
             }
         }
-        g_slots[n].f0 = 0xAB;
-        g_slots[n].f4144 = code;
-        g_slots[n].f414a = e->b3;
-        g_slots[n].f4156 = stageFlag;
-        g_slots[n].f4158 = code;
-        g_slots[n].f4155 = 0;
-        return (signed char)n;
+        g_slots[lo].f0 = 0xAB;
+        g_slots[lo].f4144 = code;
+        g_slots[lo].f414a = e->b3;
+        g_slots[lo].f4156 = stageFlag;
+        g_slots[lo].f4158 = code;
+        g_slots[lo].f4155 = 0;
+        return (signed char)lo;
 
     case 11:
         start = (obj->id & 0xC) + 1;
@@ -398,8 +397,8 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
                 return -1;
             }
         }
-        n = snd_findSeSlot(start, end + 1, e->b3);
-        if (n != 0xFF) {
+        lo = snd_findSeSlot(start, end + 1, e->b3);
+        if (lo != 0xFF) {
             goto fill2;
         }
         goto range2;
@@ -448,43 +447,43 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
             }
             g_415d10 = 1;
         }
-        n = FUN_0014cf30(start, end + 1, e->b3);
-        if (n == 0xFF) {
+        lo = FUN_0014cf30(start, end + 1, e->b3);
+        if (lo == 0xFF) {
             if (code == 271 || code == 272 || code == 274 || code == 275) {
                 FUN_001284a8(s_3dd040);
             }
             return -1;
         }
-        if (g_slots[n].f4144 == 271 || g_slots[n].f4144 == 272 || g_slots[n].f4144 == 274 || g_slots[n].f4144 == 275) {
+        if (g_slots[lo].f4144 == 271 || g_slots[lo].f4144 == 272 || g_slots[lo].f4144 == 274 || g_slots[lo].f4144 == 275) {
             return -1;
         }
     fill2:
-        g_slots[n].f414c = FUN_0014aa00(code, e->b4);
-        g_slots[n].f4150 = e->b7;
-        g_slots[n].pad4154 = e->b6 & 1;
-        FUN_001b9280(g_slots[n].f4);
-        FUN_001b4a30(g_slots[n].f4, (unsigned char)g_slots[n].pad4154);
-        FUN_001ba088(g_slots[n].f4, g_slots[n].f414c);
-        FUN_001b4a30(g_slots[n].f4, (unsigned char)g_slots[n].pad4154);
-        FUN_001b9d68(g_slots[n].f4, 0, g_slots[n].f4150);
-        FUN_001b4a30(g_slots[n].f4, (unsigned char)g_slots[n].pad4154);
-        FUN_001bc260(g_slots[n].f4, FUN_0081c2c0, sid);
-        g_slots[n].f4140 = (int)obj;
+        g_slots[lo].f414c = FUN_0014aa00(code, e->b4);
+        g_slots[lo].f4150 = e->b7;
+        g_slots[lo].pad4154 = e->b6 & 1;
+        FUN_001b9280(g_slots[lo].f4);
+        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
+        FUN_001ba088(g_slots[lo].f4, g_slots[lo].f414c);
+        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
+        FUN_001b9d68(g_slots[lo].f4, 0, g_slots[lo].f4150);
+        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
+        FUN_001bc260(g_slots[lo].f4, FUN_0081c2c0, sid);
+        g_slots[lo].f4140 = (int)obj;
         if (obj != 0) {
             if (code & 0x20000000) {
-                g_slots[n].f4148 = obj->animId;
+                g_slots[lo].f4148 = obj->animId;
             }
             if (code & 0x40000000) {
-                g_slots[n].f4148 = obj->animId;
+                g_slots[lo].f4148 = obj->animId;
             }
         }
-        g_slots[n].f0 = 0xAB;
-        g_slots[n].f4144 = code;
-        g_slots[n].f414a = e->b3;
-        g_slots[n].f4156 = stageFlag;
-        g_slots[n].f4158 = code;
-        g_slots[n].f4155 = 0;
-        return (signed char)n;
+        g_slots[lo].f0 = 0xAB;
+        g_slots[lo].f4144 = code;
+        g_slots[lo].f414a = e->b3;
+        g_slots[lo].f4156 = stageFlag;
+        g_slots[lo].f4158 = code;
+        g_slots[lo].f4155 = 0;
+        return (signed char)lo;
 
     case 9:
         lo = e->b5 & 0x1F;
@@ -512,8 +511,8 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
             start += lo;
             end = start;
         }
-        n = FUN_0014cf30(start, end + 1, e->b3);
-        if (n == 0xFF) {
+        lo = FUN_0014cf30(start, end + 1, e->b3);
+        if (lo == 0xFF) {
             return -1;
         }
         for (k = 0; k < 6; k++) {
@@ -524,7 +523,7 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
         return -1;
 
     case 3:
-        n = obj->id & 0xC;
+        lo = obj->id & 0xC;
         for (k = 0; k < 6; k++) {
             if (g_415d80[k] == chr) {
                 goto fill3;
@@ -532,32 +531,32 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
         }
         return -1;
     fill3:
-        g_slots[n].f414c = FUN_0014aaf0(e->b4);
-        g_slots[n].f4150 = e->b7;
-        g_slots[n].pad4154 = e->b6 & 1;
-        FUN_001b9280(g_slots[n].f4);
-        FUN_001b4a30(g_slots[n].f4, (unsigned char)g_slots[n].pad4154);
-        FUN_001ba088(g_slots[n].f4, g_slots[n].f414c);
-        FUN_001b4a30(g_slots[n].f4, (unsigned char)g_slots[n].pad4154);
-        FUN_001b9d68(g_slots[n].f4, 0, g_slots[n].f4150);
-        FUN_001b4a30(g_slots[n].f4, (unsigned char)g_slots[n].pad4154);
-        FUN_001bc260(g_slots[n].f4, (void *)g_415d50[k][0], sid);
-        g_slots[n].f4140 = (int)obj;
+        g_slots[lo].f414c = FUN_0014aaf0(e->b4);
+        g_slots[lo].f4150 = e->b7;
+        g_slots[lo].pad4154 = e->b6 & 1;
+        FUN_001b9280(g_slots[lo].f4);
+        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
+        FUN_001ba088(g_slots[lo].f4, g_slots[lo].f414c);
+        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
+        FUN_001b9d68(g_slots[lo].f4, 0, g_slots[lo].f4150);
+        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
+        FUN_001bc260(g_slots[lo].f4, (void *)g_415d50[k][0], sid);
+        g_slots[lo].f4140 = (int)obj;
         if (obj != 0) {
             if (code & 0x20000000) {
-                g_slots[n].f4148 = obj->animId;
+                g_slots[lo].f4148 = obj->animId;
             }
             if (code & 0x40000000) {
-                g_slots[n].f4148 = obj->animId;
+                g_slots[lo].f4148 = obj->animId;
             }
         }
-        g_slots[n].f0 = 0xAB;
-        g_slots[n].f4144 = code;
-        g_slots[n].f414a = e->b3;
-        g_slots[n].f4156 = stageFlag;
-        g_slots[n].f4158 = code;
-        g_slots[n].f4155 = 0;
-        return (signed char)n;
+        g_slots[lo].f0 = 0xAB;
+        g_slots[lo].f4144 = code;
+        g_slots[lo].f414a = e->b3;
+        g_slots[lo].f4156 = stageFlag;
+        g_slots[lo].f4158 = code;
+        g_slots[lo].f4155 = 0;
+        return (signed char)lo;
 
     case 10:
         lo = e->b5 & 0x1F;
@@ -585,8 +584,8 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
             start += lo;
             end = start;
         }
-        n = FUN_0014cf30(start, end + 1, e->b3);
-        if (n == 0xFF) {
+        lo = FUN_0014cf30(start, end + 1, e->b3);
+        if (lo == 0xFF) {
             return -1;
         }
         for (k = 0; k < 2; k++) {
@@ -597,7 +596,7 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
         return -1;
 
     case 6:
-        n = obj->id & 0xC;
+        lo = obj->id & 0xC;
         for (k = 0; k < 2; k++) {
             if ((&g_415d40)[k] == chr) {
                 goto fill4;
@@ -605,32 +604,32 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
         }
         return -1;
     fill4:
-        g_slots[n].f414c = FUN_0014aaf0(e->b4);
-        g_slots[n].f4150 = e->b7;
-        g_slots[n].pad4154 = e->b6 & 1;
-        FUN_001b9280(g_slots[n].f4);
-        FUN_001b4a30(g_slots[n].f4, (unsigned char)g_slots[n].pad4154);
-        FUN_001ba088(g_slots[n].f4, g_slots[n].f414c);
-        FUN_001b4a30(g_slots[n].f4, (unsigned char)g_slots[n].pad4154);
-        FUN_001b9d68(g_slots[n].f4, 0, g_slots[n].f4150);
-        FUN_001b4a30(g_slots[n].f4, (unsigned char)g_slots[n].pad4154);
-        FUN_001bc260(g_slots[n].f4, g_47b2c0[k], sid);
-        g_slots[n].f4140 = (int)obj;
+        g_slots[lo].f414c = FUN_0014aaf0(e->b4);
+        g_slots[lo].f4150 = e->b7;
+        g_slots[lo].pad4154 = e->b6 & 1;
+        FUN_001b9280(g_slots[lo].f4);
+        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
+        FUN_001ba088(g_slots[lo].f4, g_slots[lo].f414c);
+        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
+        FUN_001b9d68(g_slots[lo].f4, 0, g_slots[lo].f4150);
+        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
+        FUN_001bc260(g_slots[lo].f4, g_47b2c0[k], sid);
+        g_slots[lo].f4140 = (int)obj;
         if (obj != 0) {
             if (code & 0x20000000) {
-                g_slots[n].f4148 = obj->animId;
+                g_slots[lo].f4148 = obj->animId;
             }
             if (code & 0x40000000) {
-                g_slots[n].f4148 = obj->animId;
+                g_slots[lo].f4148 = obj->animId;
             }
         }
-        g_slots[n].f0 = 0xAB;
-        g_slots[n].f4144 = code;
-        g_slots[n].f414a = e->b3;
-        g_slots[n].f4156 = stageFlag;
-        g_slots[n].f4158 = code;
-        g_slots[n].f4155 = 0;
-        return (signed char)n;
+        g_slots[lo].f0 = 0xAB;
+        g_slots[lo].f4144 = code;
+        g_slots[lo].f414a = e->b3;
+        g_slots[lo].f4156 = stageFlag;
+        g_slots[lo].f4158 = code;
+        g_slots[lo].f4155 = 0;
+        return (signed char)lo;
 
     case 4:
         lo = e->b5 & 0x1F;
@@ -658,8 +657,8 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
             start += lo;
             end = start;
         }
-        n = FUN_0014cf30(start, end + 1, e->b3);
-        if (n == 0xFF) {
+        lo = FUN_0014cf30(start, end + 1, e->b3);
+        if (lo == 0xFF) {
             return -1;
         }
         for (k = 0; k < 6; k++) {
@@ -671,58 +670,58 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
     found4:
         if (obj->charId == 28) {
             if (idx == 1) {
-                g_slots[n].f414c = FUN_0014ab80(250);
+                g_slots[lo].f414c = FUN_0014ab80(250);
             } else {
-                g_slots[n].f414c = FUN_0014aa00(code, e->b4);
+                g_slots[lo].f414c = FUN_0014aa00(code, e->b4);
             }
         } else if (obj->charId == 23) {
             if (idx == 8 || idx == 9) {
-                g_slots[n].f414c = FUN_0014ab80(250);
+                g_slots[lo].f414c = FUN_0014ab80(250);
             } else if (idx == 12) {
-                g_slots[n].f414c = FUN_0014ab80(220);
+                g_slots[lo].f414c = FUN_0014ab80(220);
             } else {
-                g_slots[n].f414c = FUN_0014aa00(code, e->b4);
+                g_slots[lo].f414c = FUN_0014aa00(code, e->b4);
             }
         } else if (obj->charId == 18) {
             if (idx == 13 || idx == 14 || idx == 15) {
-                g_slots[n].f414c = FUN_0014ab80(250);
+                g_slots[lo].f414c = FUN_0014ab80(250);
             } else {
-                g_slots[n].f414c = FUN_0014aa00(code, e->b4);
+                g_slots[lo].f414c = FUN_0014aa00(code, e->b4);
             }
         } else if (obj->charId == 24) {
             if (idx == 11 || idx == 7) {
-                g_slots[n].f414c = FUN_0014ab80(250);
+                g_slots[lo].f414c = FUN_0014ab80(250);
             } else {
-                g_slots[n].f414c = FUN_0014aa00(code, e->b4);
+                g_slots[lo].f414c = FUN_0014aa00(code, e->b4);
             }
         } else {
-            g_slots[n].f414c = FUN_0014aa00(code, e->b4);
+            g_slots[lo].f414c = FUN_0014aa00(code, e->b4);
         }
-        g_slots[n].f4150 = e->b7;
-        g_slots[n].pad4154 = e->b6 & 1;
-        FUN_001b9280(g_slots[n].f4);
-        FUN_001b4a30(g_slots[n].f4, (unsigned char)g_slots[n].pad4154);
-        FUN_001ba088(g_slots[n].f4, g_slots[n].f414c);
-        FUN_001b4a30(g_slots[n].f4, (unsigned char)g_slots[n].pad4154);
-        FUN_001b9d68(g_slots[n].f4, 0, g_slots[n].f4150);
-        FUN_001b4a30(g_slots[n].f4, (unsigned char)g_slots[n].pad4154);
-        FUN_001bc260(g_slots[n].f4, (void *)g_415d50[k][0], sid);
-        g_slots[n].f4140 = (int)obj;
+        g_slots[lo].f4150 = e->b7;
+        g_slots[lo].pad4154 = e->b6 & 1;
+        FUN_001b9280(g_slots[lo].f4);
+        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
+        FUN_001ba088(g_slots[lo].f4, g_slots[lo].f414c);
+        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
+        FUN_001b9d68(g_slots[lo].f4, 0, g_slots[lo].f4150);
+        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
+        FUN_001bc260(g_slots[lo].f4, (void *)g_415d50[k][0], sid);
+        g_slots[lo].f4140 = (int)obj;
         if (obj != 0) {
             if (code & 0x20000000) {
-                g_slots[n].f4148 = obj->animId;
+                g_slots[lo].f4148 = obj->animId;
             }
             if (code & 0x40000000) {
-                g_slots[n].f4148 = obj->animId;
+                g_slots[lo].f4148 = obj->animId;
             }
         }
-        g_slots[n].f0 = 0xAB;
-        g_slots[n].f4144 = code;
-        g_slots[n].f414a = e->b3;
-        g_slots[n].f4156 = stageFlag;
-        g_slots[n].f4158 = code;
-        g_slots[n].f4155 = 0;
-        return (signed char)n;
+        g_slots[lo].f0 = 0xAB;
+        g_slots[lo].f4144 = code;
+        g_slots[lo].f414a = e->b3;
+        g_slots[lo].f4156 = stageFlag;
+        g_slots[lo].f4158 = code;
+        g_slots[lo].f4155 = 0;
+        return (signed char)lo;
 
     case 8:
         lo = e->b5 & 0x1F;
@@ -752,34 +751,34 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
             start += lo;
             end = start;
         }
-        n = FUN_0014cf30(start, end + 1, e->b3);
-        if (n == 0xFF) {
+        lo = FUN_0014cf30(start, end + 1, e->b3);
+        if (lo == 0xFF) {
             return -1;
         }
-        g_slots[n].f414c = FUN_0014aa00(code, e->b4);
-        FUN_001b9280(g_slots[n].f4);
-        FUN_001b4a30(g_slots[n].f4, e->b6 & 1);
-        FUN_001ba088(g_slots[n].f4, g_slots[n].f414c);
-        FUN_001b4a30(g_slots[n].f4, e->b6 & 1);
-        FUN_001b9d68(g_slots[n].f4, 0, e->b7);
-        FUN_001b4a30(g_slots[n].f4, e->b6 & 1);
-        FUN_001bc260(g_slots[n].f4, FUN_0044f2c0, sid);
-        g_slots[n].f4140 = (int)obj;
+        g_slots[lo].f414c = FUN_0014aa00(code, e->b4);
+        FUN_001b9280(g_slots[lo].f4);
+        FUN_001b4a30(g_slots[lo].f4, e->b6 & 1);
+        FUN_001ba088(g_slots[lo].f4, g_slots[lo].f414c);
+        FUN_001b4a30(g_slots[lo].f4, e->b6 & 1);
+        FUN_001b9d68(g_slots[lo].f4, 0, e->b7);
+        FUN_001b4a30(g_slots[lo].f4, e->b6 & 1);
+        FUN_001bc260(g_slots[lo].f4, FUN_0044f2c0, sid);
+        g_slots[lo].f4140 = (int)obj;
         if (obj != 0) {
             if (code & 0x20000000) {
-                g_slots[n].f4148 = obj->animId;
+                g_slots[lo].f4148 = obj->animId;
             }
             if (code & 0x40000000) {
-                g_slots[n].f4148 = obj->animId;
+                g_slots[lo].f4148 = obj->animId;
             }
         }
-        g_slots[n].f0 = 0xAB;
-        g_slots[n].f4144 = code;
-        g_slots[n].f414a = e->b3;
-        g_slots[n].f4156 = stageFlag;
-        g_slots[n].f4158 = code;
-        g_slots[n].f4155 = 0;
-        return (signed char)n;
+        g_slots[lo].f0 = 0xAB;
+        g_slots[lo].f4144 = code;
+        g_slots[lo].f414a = e->b3;
+        g_slots[lo].f4156 = stageFlag;
+        g_slots[lo].f4158 = code;
+        g_slots[lo].f4155 = 0;
+        return (signed char)lo;
     }
     return -1;
 }
