@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 89.8%: 89.7->89.8 by making the ten case-0 byte globals (g_4159a0..b8) volatile in the unit: stores now in source order like target. Remaining: constant colouring in case 0 - target 1=a3, 0xff=a2, 3=a1, ps=a0; ours 1=v0 because its CSE temp n50 has degree 28 >= k=25 so it is coloured first. Tried: reading g_settings.playStyle directly in the loop (90.5% but dispatch reg a1 vs a2, 1 still v0); #pragma opt_propagation off (83.7%, code grows). Next: find what extends the 1-constant's live range (fallthrough into case 0x10?) or permuter */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define scene_CharaSelectDirectorLoop FUN_00131480_shared_h
 #define snd_cancelAfsRead FUN_0014bd10_shared_h
@@ -11,8 +10,7 @@
 #undef gfx_requestTexUploadStub
 
 extern int           g_415958;
-extern volatile unsigned char g_4159a0, g_4159a1, g_4159a2, g_4159a3, g_4159a9, g_4159aa;
-extern volatile unsigned char g_4159a8, g_4159b0, g_4159b1, g_4159b8;
+extern unsigned char g_4159a0[], g_4159a8[], g_4159b0[], g_4159b8;
 extern int           g_4159c0[];
 extern int           g_415608;
 typedef struct T610 { int a, b, c; } T610;
@@ -30,25 +28,22 @@ extern void gfx_requestTexUploadStub(char *);
 /* FUN_00131170 0x131170, 784 bytes */
 void FUN_00131170(int arg)
 {
-    int st = g_415958;
-    unsigned char ps;
     int i;
     Side *s;
 
-    switch (st) {
+    switch (g_415958) {
     case 0:
-        g_4159b0 = 0;
-        g_4159b1 = 1;
         g_4159b8 = 0;
-        g_4159a8 = 0;
-        g_4159a9 = 1;
-        g_4159a0 = 0xFF;
+        g_4159b0[0] = 0;
+        g_4159b0[1] = 1;
+        g_4159a8[0] = 0;
+        g_4159a8[1] = 1;
+        g_4159a8[2] = 0xFF;
         g_415958 = 0x10;
-        g_4159aa = 0xFF;
-        g_4159a1 = 0xFF;
-        g_4159a2 = 0xFF;
-        g_4159a3 = 0xFF;
-        ps = g_settings.playStyle;
+        g_4159a0[0] = 0xFF;
+        g_4159a0[1] = 0xFF;
+        g_4159a0[2] = 0xFF;
+        g_4159a0[3] = 0xFF;
         for (i = 0, s = g_sides; i < 4; i++, s++) {
             if (!(s->b50 & 1) || s->b0a != 1) {
                 s->member[0].m01 = 0xFF;
@@ -58,7 +53,7 @@ void FUN_00131170(int arg)
                 s->member[2].m01 = 0xFF;
                 s->member[2].charaId = 0xFF;
                 s->b05 = 3;
-                if (ps == 1 || ps == 3) {
+                if (g_settings.playStyle == 1 || g_settings.playStyle == 3) {
                     s->b05 = 1;
                 }
                 s->b50 &= 0xFE;
@@ -80,10 +75,10 @@ void FUN_00131170(int arg)
         break;
     case 0x20:
         {
-            int *src = g_4159c0;
-            T610 *dst = g_415610;
+            int *src;
+            T610 *dst;
             unsigned u;
-            for (u = 0; u < 54; u++) {
+            for (u = 0, src = g_4159c0, dst = g_415610; u < 54; u++) {
                 dst->c = *src;
                 src++;
                 dst++;
