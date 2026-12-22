@@ -1904,7 +1904,7 @@ segments:
       - [0x10CC50, c, fun_0020cb50]   # game
       - [0x10CD40, c, fun_0020cc40]   # game
       - [0x10CE00, c, fun_0020cd00]   # game
-      - [0x10CEE0, asm, game_20cde0]   # game
+      - [0x10CEE0, c, fun_0020cde0]   # game
       - [0x10D130, c, fun_0020d030]   # game
       - [0x10D230, c, fun_0020d130]   # game
       - [0x10D420, c, fun_0020d320]   # game

@@ -891,7 +891,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 879 | 0x339ff0 | practice_clampOpts | 560 | leaf | rodata1 |  | matched | src/fun_00339ff0.c |
 | 880 | 0x160790 | gfx_stepAlphaRamp | 576 | leaf | - |  | matched | src/fun_00160790.c |
 | 881 | 0x18b7c0 | side_updateTeamId | 592 | leaf | - |  | matched | src/fun_0018b7c0.c |
-| 882 | 0x20cde0 | FUN_0020cde0 | 592 | leaf | - |  | parked | revived: deferred: group B (GS packet writers) below 80%: CW inline asm tested on 0x31EA90 2026-11-16, not a lever (docs/PARKED-GROUPS.md B); revive when there is a new technique / was parked: parked after batch 20261101-203811 / batch note: best 76.6%: GS sprite packet builder; a1/a3 (v/h) register assignment swapped vs target, ours 8 bytes short (missing extra g_1c0a458 pointer reloads/frame size 0x60 vs 0x70); tried declaration order, branch assignment order, long long s |
+| 882 | 0x20cde0 | FUN_0020cde0 | 592 | leaf | - |  | matched | src/fun_0020cde0.c |
 | 883 | 0x31e590 | gfx_flushDrawQueue | 608 | leaf | - |  | matched | src/fun_0031e590.c |
 | 884 | 0x322c00 | fillFloatRamp | 608 | leaf | fpu |  | matched | src/fun_00322c00.c |
 | 885 | 0x149b20 | bullet_cmdPlaceOnScreen | 624 | leaf | - |  | matched | src/fun_00149b20.c |
