@@ -3,6 +3,9 @@
 extern char g_1dedddc0[];
 extern unsigned char *g_3d4090;
 void FUN_0020d730(unsigned short *dst, unsigned char *src);
+extern void *FUN_00127120(void *d, const void *s, int n);
+extern void FUN_002099d0(void *);
+extern void FUN_0034d2a0(void);
 
 /* FUN_0034d130 0x34D130, 368 bytes */
 void FUN_0034d130(void)

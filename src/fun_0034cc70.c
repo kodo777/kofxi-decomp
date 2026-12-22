@@ -5,6 +5,7 @@ extern struct Msg g_1dedddc0;
 extern void FUN_0034bfa0(int, int, char *);
 extern void FUN_002099d0(void *);
 extern void FUN_0034ccc0(void);
+extern void net_startScreenEnter(void *);
 
 /* FUN_0034cc70 0x34CC70, 80 bytes */
 #pragma opt_propagation off

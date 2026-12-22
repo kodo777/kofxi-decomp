@@ -4,6 +4,7 @@ extern unsigned int pad_readButtons(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern int g_1ddfe50;
 extern char D_34D910[];
+extern void FUN_002099d0(void *);
 
 /* FUN_0034d820 0x34D820, 240 bytes */
 void D_34D820(void)

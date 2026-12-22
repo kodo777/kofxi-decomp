@@ -184,7 +184,7 @@ the callees it pulls in):
 - 0x101058 sceGsSwapDBuff: clean C (the PutDispEnv/PutDrawEnv choice by buffer id).
 - 0x101468 (callee of 0x1014C8, name to confirm) and 0x1014C8 sceGsSetDefLoadImage: clean C (BITBLTBUF/TRXPOS/TRXREG/TRXDIR
   packet).
-- 0x1A77F0 and 0x1A7B70 (boot-time GS/VIF setup reached from sys_main, names to confirm): identify first; clean C.
+- 0x1A77F0 (boot-time GS/VIF setup reached from sys_main, name to confirm): identify first; clean C. 0x1A7B70 left the list 2026-12-22: matched (src/fun_001a7b70.c, a static GS packet), so the port runs the matched C.
 Order: the replacements follow M0 (they change no behaviour); a new stopgap needs a line here when it is added.
 
 ## M0: links and starts (headless to the frame loop) - done 2026-12-20
