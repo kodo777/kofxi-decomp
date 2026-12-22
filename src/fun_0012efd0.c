@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 97.0%: int local flag a2 (param int p2 unused) drops the extra andi (1684 bytes = target); in case 0x40000 put a2 = 0 after s0 = g_411de0+... (96.8->97.0). Left: flag n34 coloured #12 (degree 29 > k=25) so gets v1 not a2 -> 0x40000 shared block beql+copied andi vs beq+nop, arm temps a1/a0 vs v1; case 2 v0/v1 swap. Tried: ushort local, uchar param (both +andi, 96.9%), flag decl first/last (no change). Target daddiu for li 1 suggests uchar/ushort flag yet no andi at beqzl: try uninitialised uchar local whose test is folded, or lowering the flag's degree */
 #pragma divbyzerocheck on
 #include "symbols.h"
 #include "divcheck.h"
@@ -9,7 +8,7 @@ typedef struct TblEnt3ec {
     unsigned char b8, b9, b10, b11;
 } TblEnt3ec;
 
-extern TblEnt3ec g_3dc1c0[];
+extern const TblEnt3ec g_3dc1c0[];
 extern short g_4121f0[];
 extern char g_411d20[];
 extern char g_411df0[];
@@ -23,18 +22,16 @@ extern float math_fabsf(float x);
 #define TBL(s) (g_sides[((s) & 0xc) >> 2].member[((s) & 0x30) >> 4].m01)
 
 /* FUN_0012efd0 0x12EFD0, 1696 bytes
- * 96.8% (2026-12-12): unsigned char k3 (case 3 andi in beq slot), t/2 (srl), c = s3->b9 read before the 666 store fixed.
- * 97.0% (2026-12-15): int local flag a2 (unused int param p2) removes the andi (1684 bytes); in case 0x40000 write a2 = 0 AFTER s0.
- * Left: flag coloured early (#12, degree 29 > k) so it takes v1 not a2; 0x40000 beql vs beq+nop; case 2 v0/v1 swap.
- * Tried: ushort local / uchar param flag (+andi, 96.9%), flag declaration first/last (no change). */
+ * What decided it: the flag is the unsigned char 3rd parameter reused, tested as `if (a2)` (no andi) and set last in each case
+ * (after s0/s6: fewer interferences, so it is coloured late and gets a2); the g_3dc1c0 table is const, so CW may load s3->b9
+ * ahead of the store to 666. */
 #pragma push
 #pragma opt_repositioncode off
-char *FUN_0012efd0(char *self, char *out, int p2, unsigned char kind)
+char *FUN_0012efd0(char *self, char *out, unsigned char a2, unsigned char kind)
 {
-    int a2;
     unsigned short s6;
     int s7 = 0;
-    TblEnt3ec *s3;
+    const TblEnt3ec *s3;
     unsigned int s2;
     unsigned char s1 = out[19];
     char *s0 = 0;
@@ -43,7 +40,6 @@ char *FUN_0012efd0(char *self, char *out, int p2, unsigned char kind)
     int bit;
     int k;
     unsigned char k3;
-    int c;
     unsigned char *q;
 
     if (!(U8(666) & 1)) {
@@ -60,7 +56,7 @@ char *FUN_0012efd0(char *self, char *out, int p2, unsigned char kind)
     if (kind == 30) {
         char *o = (char *)side_getMemberActor(S32(220));
         U8(665) = *(unsigned char *)(o + 665);
-        s3 = (TblEnt3ec *)((char *)g_3dc1c0 + *(unsigned short *)(o + 658) * 12);
+        s3 = (const TblEnt3ec *)((char *)g_3dc1c0 + *(unsigned short *)(o + 658) * 12);
     } else {
         s3 = &g_3dc1c0[kind];
     }
@@ -97,16 +93,16 @@ char *FUN_0012efd0(char *self, char *out, int p2, unsigned char kind)
         break;
     case 0x100000:
         s1 = 0;
-        a2 = 1;
         s6 = ((s2 & 0x30) >> 4) + ((s2 & 0xc) >> 2) * 3;
+        a2 = 1;
         break;
     default:
         s1 &= 0xf;
-        a2 = 1;
         s6 = ((s2 & 0x30) >> 4) + ((s2 & 0xc) >> 2) * 3;
+        a2 = 1;
         break;
     }
-    if (a2 != 0) {
+    if (a2) {
         if (bit == 0) {
             *(int *)(out + 4) = 0;
             s0 = (char *)&g_4121f0[s7 + (s1 * 16 + s6 * 256)];
@@ -134,9 +130,8 @@ char *FUN_0012efd0(char *self, char *out, int p2, unsigned char kind)
             case 2:
                 *(int *)(out + 4) = 0;
                 if (!(U8(666) & 1)) {
-                    c = s3->b9;
                     U8(666) |= 1;
-                    if (U8(667) % c == 0) {
+                    if (U8(667) % s3->b9 == 0) {
                         U8(665) = U8(665) + 1;
                     }
                     U8(667) = U8(667) + 1;
