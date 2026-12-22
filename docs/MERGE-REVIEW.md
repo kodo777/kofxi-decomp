@@ -13,8 +13,8 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x130000-0x130800 | 7 | scene | scene_AttractRanking .. scene_setRankingPages | - | - |
 | 0x130800-0x130B80 | 3 | menu | menu_resetSelectTimers .. menu_buildRandomTeams | - | - |
 | 0x130B80-0x131170 | 6 | scene | scene_ModeSetup .. scene_CharaSelectExit | - | - |
-| 0x131CD0-0x132290 | 3 | menu | menu_hasAnyCharaUnlock .. menu_clearRandomTeamWork | 0x131170-0x1334A0 not all matched | - |
-| 0x132290-0x134660 | 5 | scene | scene_CharaSelectMoveCursor .. scene_CharaSelectPickedTeamTask | 0x131170-0x1334A0 not all matched | - |
+| 0x131CD0-0x132290 | 3 | menu | menu_hasAnyCharaUnlock .. menu_clearRandomTeamWork | 0x131170-0x1334A0 all matched | - |
+| 0x132290-0x134660 | 5 | scene | scene_CharaSelectMoveCursor .. scene_CharaSelectPickedTeamTask | 0x131170-0x1334A0 all matched | - |
 | 0x137710-0x139D50 | 10 | scene | scene_LeaderSelectCursorTask .. scene_OrderSelectDirectorTask | 0x137260-0x13B890 conflict | - |
 | 0x13B890-0x13D8C0 | 38 | com | com_resetState .. com_getTimeRank | 0x13C980-0x13DA20 not all matched | - |
 | 0x13DA20-0x1419A0 | 53 | com | com_updateRangeZone .. com_checkCondOpDone | 0x13E1D0-0x13E6C0 all matched | - |
@@ -210,6 +210,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x339A90-0x339E90 | 3 | pause | pause_practiceSettingsConfirmCharaSelect .. pause_drawPracticeConfirm | 0x3383D0-0x339F20 all matched | - |
 | 0x339FF0-0x33A5F0 | 5 | practice | practice_clampOpts .. practice_quitToModeSetup | - | - |
 | 0x33A6F0-0x33AE30 | 11 | practice | practice_reloadFight .. practice_pickRandomStage | 0x33AD30-0x33DDA0 not all matched | - |
+| 0x33B4E0-0x33BA50 | 4 | practice | practice_pauseMenuStub .. practice_applySettingsStub | 0x33AD30-0x33DDA0 not all matched | - |
 | 0x33CFC0-0x33DDA0 | 3 | practice | practice_deleteInputAtCursor .. practice_updateInputComposer | 0x33AD30-0x33DDA0 not all matched | - |
 | 0x33DF10-0x33E330 | 4 | practice | practice_releaseUnsharedMemberRes .. practice_applyRandomTeams | - | - |
 | 0x33E790-0x3404D0 | 5 | scene | scene_GalleryItemTask .. scene_GalleryPulseValue | 0x33F940-0x340FB0 conflict | - |
@@ -241,4 +242,4 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x357EC0-0x358030 | 4 | unlock | unlock_queueFlag .. unlock_queueByGameCount | - | - |
 | 0x358030-0x358350 | 3 | scene | scene_NewChallenger .. scene_NewChallengerAllUnlockedWait | 0x358030-0x3581E0 all matched | - |
 
-233 runs, 1928 units; 6 reviewed (config/merge_review.tsv).
+234 runs, 1932 units; 6 reviewed (config/merge_review.tsv).
