@@ -903,6 +903,14 @@ new_=$(tail -n +$((sl0 + 1)) build/permuter/summary.txt 2>/dev/null)
 [ "$rc" = 0 ] && echo "$new_" | grep -q "FUN_${MU#fun_} skipped: already matched" && ! echo "$new_" | grep -q 'setup failed' && [ ! -s build/permuter_queue.tsv ] \
   && ok "permute_all.sh skips a queue line for a matched function ($MU)" || bad "permute_all.sh on a matched queue line: exit $rc, summary: $(echo "$new_" | tail -1 | cut -c1-160)"
 if [ -f "$BASE/pq.save" ]; then mv "$BASE/pq.save" build/permuter_queue.tsv; else : > build/permuter_queue.tsv; fi
+# make status (progress.py --ro) during a permuter-only phase: not just 'no batch running' (2026-12-22); a worker named
+# scripts/permute_all.sh (a copy of the stub worker) so progress.py recognises it, its deadline from the worker's environment
+mkdir -p "$BASE/pw/scripts"; cp "$BASE/bin/fakeworker" "$BASE/pw/scripts/permute_all.sh"; chmod +x "$BASE/pw/scripts/permute_all.sh"; rm -f "$BASE/fw.log"
+COLOR_TIER_MIN=0 PERMUTE_WORKER="$BASE/pw/scripts/permute_all.sh" scripts/permute_only.sh 6 >/dev/null 2>&1 & PO=$!; sleep 3
+st=$(python3 -I scripts/progress.py --ro 2>&1 | tail -2 | head -1); wait "$PO"
+st2=$(python3 -I scripts/progress.py --ro 2>&1 | tail -1)
+echo "$st" | grep -q 'permuter-only phase is active: .*permute_only.sh pid [0-9]* until [0-9-]* [0-9:]*; 1 worker' && [ "$st2" = "no batch running" ] \
+  && ok "status reports the permuter-only phase (deadline, workers), then 'no batch running'" || bad "status during permute-only: '$st' / after: '$st2'"
 # permute_only.sh on its own (what the kofxi-permute unit runs) and the permute-start argument check
 rm -f "$BASE/fw.log"; PERMUTE_WORKER="$BASE/bin/fakeworker" T scripts/permute_only.sh 5 >/dev/null 2>&1; rc=$?
 [ "$rc" = 0 ] && grep -q '^stopped' "$BASE/fw.log" 2>/dev/null && ok "permute_only.sh runs the worker and stops it after 5 s" || bad "permute_only.sh: exit $rc, worker log: $(cat "$BASE/fw.log" 2>/dev/null)"

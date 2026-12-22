@@ -52,4 +52,31 @@ if RO:
         pid = int(open('build/batch.lock').read().split()[0]); os.kill(pid, 0)
         logs = sorted(glob.glob('logs/batch-2*.txt')); print('batch in progress (pid %d): %s' % (pid, logs[-1] if logs else '?'))
         if logs: print('  ' + '\n  '.join(open(logs[-1]).read().strip().split('\n')[-3:]))
-    except (OSError, ValueError): print('no batch running')
+    except (OSError, ValueError):
+        # no batch.sh, but the nightly unit may be in its permuter-only phase (overnight.sh -> scripts/permute_only.sh, no Claude
+        # calls) or kofxi-permute may run: say so, with the deadline and what the workers hold (2026-12-22: status said only
+        # 'no batch running' while the unit ran the permuter for 7 h)
+        import time
+        root = os.path.realpath('.'); po = []; pa = []
+        for d in os.listdir('/proc'):
+            if not d.isdigit(): continue
+            try:
+                cmd = open('/proc/%s/cmdline' % d, 'rb').read().split(b'\0')
+                if os.path.realpath('/proc/%s/cwd' % d) != root: continue
+            except OSError: continue
+            try: env = dict(e.split(b'=', 1) for e in open('/proc/%s/environ' % d, 'rb').read().split(b'\0') if b'=' in e)
+            except OSError: env = {}
+            # the deadline: permute_only.sh exports PERMUTE_ONLY_END after it starts, so only its workers' environment has it
+            if len(cmd) > 1 and cmd[1].endswith(b'scripts/permute_only.sh'): po.append((int(d), env.get(b'PERMUTE_ONLY_END')))
+            elif len(cmd) > 1 and cmd[1].endswith(b'scripts/permute_all.sh'): pa.append((int(d), env.get(b'PERMUTE_ONLY_END')))
+        units = [u for u in ('kofxi-batch', 'kofxi-permute') if subprocess.run(['systemctl', '--user', 'is-active', '--quiet', u]).returncode == 0]
+        if po or pa or units:
+            held = sorted(f for f in os.listdir('build/permuter/inflight')) if os.path.isdir('build/permuter/inflight') else []
+            until = next((time.strftime('%Y-%m-%d %H:%M', time.localtime(int(e))) for _, e in po + pa if e), None)
+            print('no batch.sh running, but the permuter-only phase is active: %s%s%s; %d worker%s%s' % (
+                'unit ' + ', '.join(units) if units else 'no systemd unit',
+                ', scripts/permute_only.sh pid %s' % ','.join(str(p_) for p_, _ in po) if po else '',
+                ' until %s' % until if until else '', len(pa), '' if len(pa) == 1 else 's',
+                ' (permuting %s)' % ', '.join(held) if held else ''))
+            print('  (no Claude calls; `make nightly-stop` or `make permute-stop` stops it)')
+        else: print('no batch running')
