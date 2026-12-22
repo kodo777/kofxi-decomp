@@ -893,6 +893,16 @@ grep -q '^stopped' "$BASE/fw.log" 2>/dev/null && ok "worker stopped at the cap" 
 pgrep -f "$BASE/bin/fakeworker" >/dev/null && bad "stub worker still running" || ok "no worker left running"
 fi  # overnight
 if tb_group permute; then
+# permute_all.sh: a queue line whose function matched since it was queued (src/<unit>.c, no nonmatching/<unit>.c; 0x14AB80 and three
+# more from the PR replays, 2026-12-22) is skipped with a summary line, not a gcc -E "setup failed"; PARKED_H=0: exits when the queue is empty
+MU=$(ls src/fun_*.c | while read -r f; do b=$(basename "$f" .c); [ -f "nonmatching/$b.c" ] || { echo "$b"; break; }; done)
+cp build/permuter_queue.tsv "$BASE/pq.save" 2>/dev/null; printf 'FUN_%s\t%s\n' "${MU#fun_}" "$MU" > build/permuter_queue.tsv
+sl0=$(wc -l < build/permuter/summary.txt 2>/dev/null || echo 0)
+PARKED_H=0 T scripts/permute_all.sh 0.01 1 >/dev/null 2>&1; rc=$?
+new_=$(tail -n +$((sl0 + 1)) build/permuter/summary.txt 2>/dev/null)
+[ "$rc" = 0 ] && echo "$new_" | grep -q "FUN_${MU#fun_} skipped: already matched" && ! echo "$new_" | grep -q 'setup failed' && [ ! -s build/permuter_queue.tsv ] \
+  && ok "permute_all.sh skips a queue line for a matched function ($MU)" || bad "permute_all.sh on a matched queue line: exit $rc, summary: $(echo "$new_" | tail -1 | cut -c1-160)"
+if [ -f "$BASE/pq.save" ]; then mv "$BASE/pq.save" build/permuter_queue.tsv; else : > build/permuter_queue.tsv; fi
 # permute_only.sh on its own (what the kofxi-permute unit runs) and the permute-start argument check
 rm -f "$BASE/fw.log"; PERMUTE_WORKER="$BASE/bin/fakeworker" T scripts/permute_only.sh 5 >/dev/null 2>&1; rc=$?
 [ "$rc" = 0 ] && grep -q '^stopped' "$BASE/fw.log" 2>/dev/null && ok "permute_only.sh runs the worker and stops it after 5 s" || bad "permute_only.sh: exit $rc, worker log: $(cat "$BASE/fw.log" 2>/dev/null)"

@@ -39,6 +39,12 @@ while :; do
   if [ $tier = parked ]; then turn=1   # parked_perm.py returns a row with a `turn 1` record only when it is due its second turn
     grep -q "^0x${n#FUN_}	.*	turn 1\$" build/permuter/parked_tried.tsv 2>/dev/null && { turn=2; hours=$PARKED_H2; tag=" (parked tier, turn 2)"; }
   fi
+  if [ ! -f "nonmatching/$u.c" ]; then   # matched since it was queued (a stale line, e.g. from a PR replay): nothing to permute
+    if [ -f "src/$u.c" ]; then why="skipped: already matched (src/$u.c, no nonmatching/$u.c)"; else why="setup failed ($tier): no nonmatching/$u.c and no src/$u.c"; fi
+    echo "$(date +%F\ %T) $n $why" >> build/permuter/summary.txt
+    [ $tier = parked ] && printf '0x%s\t%s\t%s\t-\tdone\n' "${n#FUN_}" "$(date +%F)" "${why%%:*}" >> build/permuter/parked_tried.tsv
+    exec 7>&-; continue
+  fi
   echo $$ > "build/permuter/inflight/$n"; exec 7>&-
   sm=$(python3 -I scripts/permute_setup.py "$n" "$u" $seed 2>&1 >/dev/null) || { exec 7>build/permuter/pick.lock; flock 7   # record + unclaim under the lock (below)
     echo "$(date +%F\ %T) $n setup failed ($tier): $(echo "$sm" | tail -1 | cut -c1-160)" >> build/permuter/summary.txt
