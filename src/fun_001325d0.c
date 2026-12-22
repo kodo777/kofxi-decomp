@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 93.6%: colorsolve hints worked: lower-part s1 split into its own unsigned short b2 and the CF00 menu loop given its own counter j, both declared BEFORE sd (declared order b2, j, sd, s1,a2,v): sd now s0 as in target (93.4->93.6). Next (untried, colorsolve 2026-12-15): b2 coloured before j -> declare j before b2; then n143 (addu n142,n141) before @231 (addu n138,n137 / addiu 1, the m00-loop q/e pointer): q[i] strength-reduction in m00 loop still differs (target s1 +1); n440 (lbu g_gameMode, gameMode 8 ternary) before n442 (li 0). Remaining from earlier note: bc case 2 reloads g_35c4a0[k*3], n-switch explicit default, slt order in b05 vs h6. */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define menu_colorFromButtons FUN_0013b150_shared_h
 #define pad_getSlotInputPracticeSwap FUN_00171be0_shared_h
@@ -33,7 +32,7 @@
 #include "../include/challenge.h"
 
 typedef struct { char pad[16]; void *data; } Task;
-typedef struct { int i0; unsigned short h4, h6, h8, ha; unsigned char bc, bd, be, bf, b10, b11, b12, b13; short h14, h16; float f18; } TA;
+typedef struct { int i0; unsigned short h4, h6, h8, ha; unsigned char bc, bd[3], b10[3], b13; short h14, h16; float f18; } TA;
 typedef struct { signed char c0, c1; short h2, h4, h6, h8; } TEnt;
 typedef struct { int count; char *ents; } EL;
 
@@ -45,8 +44,8 @@ extern unsigned char g_415998[], g_4159a0[], g_4159b0[];
 extern unsigned short g_415980[];
 extern unsigned short g_415960;
 extern unsigned char g_415bf8;
-extern signed char g_35c4a0[];
-extern unsigned char g_35c730[][10], g_35c7f0[][10];
+extern signed char g_35c4a0[][3];
+extern short g_35c730[][2], g_35c7f0[][2];
 extern char s_35d840[];
 
 extern unsigned short pad_getSlotInputPracticeSwap(int, int);
@@ -64,18 +63,20 @@ extern void gfx_drawSpriteList(char *s, char *buf, int n, float x, float y, floa
 
 /* scene_CharaSelectCursorTask 0x1325D0, 3792 bytes */
 #pragma push
-#pragma opt_rebuildconditionals off
 void scene_CharaSelectCursorTask(Task *task)
 {
     char buf[584];
     EL l;
     TA *a;
     int side, i, n, off;
-    unsigned short b2;
     int j;
-    Side *sd;
+    unsigned short b2;
     unsigned short s1, a2, v;
     unsigned char t0;
+    char *w;
+    unsigned short *e;
+    signed char *q;
+    Side *sd;
 
     l.ents = buf;
     l.count = 0;
@@ -101,27 +102,25 @@ void scene_CharaSelectCursorTask(Task *task)
             } else {
                 if (g_4159b0[side & 1] & 0x80) {
                     unsigned char *p;
-                    unsigned short *e;
-                    signed char *q;
                     int r = 11.0f * rand_unitFloat();
                     p = &g_415998[side];
                     e = &g_415980[side * 3];
                     *p = 0;
-                    q = &g_35c4a0[r * 3];
-                    for (i = 0; i < 3; i++) {
-                        switch (sd->member[i].m00) {
+                    q = g_35c4a0[r];
+                    for (i = 0, w = (char *)sd; i < 3; i++, w += 32, e++, q++) {
+                        switch (((Side *)w)->member[0].m00) {
                         case 0:
-                            e[i] = sd->member[i].charaId;
+                            *e = ((Side *)w)->member[0].charaId;
                             break;
                         case 1:
                             *p = 1;
                             a->h4 = scene_CharaSelectMoveCursor(side, a->h4, 4);
-                            e[i] = a->h4;
+                            *e = a->h4;
                             break;
                         case 2:
                             *p = 2;
-                            a->h4 = q[i];
-                            e[i] = q[i];
+                            a->h4 = *q;
+                            *e = *q;
                             break;
                         default:
                             break;
@@ -151,7 +150,7 @@ void scene_CharaSelectCursorTask(Task *task)
                     }
                 }
             }
-        } else if (sd->b05 <= a->h6) {
+        } else if (a->h6 >= sd->b05) {
             g_4159a0[side] = sd->member[sd->b05 - 1].charaId;
             if (g_gameMode == 13) {
                 int m = 1 << side;
@@ -160,8 +159,8 @@ void scene_CharaSelectCursorTask(Task *task)
                     sd->b50 |= 9;
                 }
             } else {
-                sd->b50 |= 9;
                 g_415bf8 |= (1 << side) & 0xFF;
+                sd->b50 |= 9;
             }
         } else {
             s1 = pad_getSlotInputPracticeSwap(side, 1);
@@ -186,7 +185,8 @@ void scene_CharaSelectCursorTask(Task *task)
                 }
             }
             if (g_4159b0[side & 1] & 0x80) {
-                a2 = (pad_getSlotInputPracticeSwap(side, 7) | a->ha);
+                a2 = pad_getSlotInputPracticeSwap(side, 7);
+                a2 |= a->ha;
                 if (g_415960)
                     a2 = 0x100;
                 if (g_gameMode == 7) {
@@ -210,8 +210,8 @@ void scene_CharaSelectCursorTask(Task *task)
                             a->h8 = 3;
                         }
                     }
-                    a->bd = a->h4;
-                    a->b10 = 0;
+                    a->bd[0] = a->h4;
+                    a->b10[0] = 0;
                     break;
                 case 1:
                     if (!(a2 & 0x2000)) {
@@ -223,8 +223,8 @@ void scene_CharaSelectCursorTask(Task *task)
                     }
                     FUN_0014e3f0(0x125, 0);
                     a->h4 = scene_CharaSelectMoveCursor(side, a->h4, 4);
-                    a->bd = a->h4;
-                    a->b10 = 1;
+                    a->bd[0] = a->h4;
+                    a->b10[0] = 1;
                     break;
                 case 2:
                     if (!(a2 & 0x2000)) {
@@ -237,13 +237,14 @@ void scene_CharaSelectCursorTask(Task *task)
                     FUN_0014e3f0(0x125, 0);
                     {
                         int k = 11.0f * rand_unitFloat();
-                        a->h4 = g_35c4a0[k * 3];
-                        a->bd = g_35c4a0[k * 3];
-                        a->be = g_35c4a0[k * 3 + 1];
-                        a->bf = g_35c4a0[k * 3 + 2];
-                        a->b10 = 2;
-                        a->b11 = 2;
-                        a->b12 = 2;
+                        signed char *t = g_35c4a0[k];
+                        a->h4 = *t;
+                        a->bd[0] = *t;
+                        a->bd[1] = g_35c4a0[k][1];
+                        a->bd[2] = g_35c4a0[k][2];
+                        a->b10[0] = 2;
+                        a->b10[1] = 2;
+                        a->b10[2] = 2;
                     }
                     break;
                 }
@@ -254,7 +255,7 @@ void scene_CharaSelectCursorTask(Task *task)
             }
 
             switch (a->bc) {
-            case 0: n = 1; break;
+            case 0:
             case 1: n = 1; break;
             case 2: n = 3; break;
             }
@@ -263,14 +264,19 @@ void scene_CharaSelectCursorTask(Task *task)
             if (g_415960)
                 b2 = 0x100;
             for (j = 0; j < n; j++) {
-                a->h4 = (&a->bd)[j];
+                a->h4 = a->bd[j];
                 if ((b2 & 0xCF00) && !menu_isCharaUnavailable(side, a->h4, 1)) {
                     b2 = pad_getSlotInputPracticeSwap(side, 1);
                     if (g_415960)
                         b2 = 0x100;
                     b2 &= 0xDFFF;
-                    if (pad_readButtons(g_gameMode == 8 ? g_9e9748 : side, 1, 0x400))
-                        b2 |= 0x2000;
+                    {
+                        int s = side;
+                        if (g_gameMode == 8)
+                            s = g_9e9748;
+                        if (pad_readButtons(s, 1, 0x400))
+                            b2 |= 0x2000;
+                    }
                     {
                         unsigned char r = menu_colorFromButtons(b2);
                         unsigned char *m = (unsigned char *)sd;
@@ -281,18 +287,18 @@ void scene_CharaSelectCursorTask(Task *task)
                         m[0x150 + a->h6 * 32] = a->h4;
                         m[0x151 + a->h6 * 32] = w;
                         m[0x152 + a->h6 * 32] = w;
-                        m[0x14C + a->h6 * 32] = (&a->b10)[j];
+                        m[0x14C + a->h6 * 32] = a->b10[j];
                         a->h6++;
                     }
                 }
             }
             for (i = 0; i < n; i++) {
                 short *s2;
-                a->h4 = (&a->bd)[i];
+                a->h4 = a->bd[i];
                 if (T550[a->h4].c0 == -1)
-                    s2 = (short *)g_35c7f0[a->h4];
+                    s2 = g_35c7f0[a->h4];
                 else
-                    s2 = (short *)g_35c730[a->h4];
+                    s2 = g_35c730[a->h4];
                 a->h14 = T550[a->h4].h2;
                 a->h16 = T550[a->h4].h4;
                 switch (side) {
@@ -313,17 +319,20 @@ void scene_CharaSelectCursorTask(Task *task)
                 }
                 gfx_drawSpriteList(s_35d840, buf, l.count, (float)a->h14, (float)a->h16, a->f18);
             }
-            a->h4 = a->bd;
-            g_4159a0[side] = a->h4;
-            g_415bf8 &= ~(1 << side) & 0xFF;
-            g_415998[side] = a->bc & 3;
+            {
+                unsigned char *p = &g_415998[side];
+                a->h4 = a->bd[0];
+                g_4159a0[side] = a->h4;
+                *p = a->bc & 3;
+                g_415bf8 &= ~(1 << side) & 0xFF;
+            }
             if (b2 & 0xCF00) {
                 if (T550[a->h4].c0 != -1)
                     FUN_0014e3f0(0x138, 0);
                 else if (g_415960 == 0)
                     FUN_0014e3f0(0x127, 0);
                 a->h4 = scene_CharaSelectMoveCursor(side, a->h4, 5);
-                a->bd = a->h4;
+                a->bd[0] = a->h4;
             }
         }
     } else {
