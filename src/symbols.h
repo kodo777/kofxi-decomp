@@ -362,9 +362,6 @@ extern unsigned int g_1c0a060; /* 0x1C0A060 */
 extern unsigned char  g_1c0a450[];   /* 0x1C0A450 */
 extern int            g_1c0a458;    /* 0x1C0A458 */
 extern int            g_1c0a490;     /* 0x1C0A490 */
-extern unsigned char g_1c0a451; /* 0x1C0A451 */
-extern unsigned char g_1c0a452; /* 0x1C0A452 */
-extern unsigned char g_1c0a453; /* 0x1C0A453 */
 extern int g_1c0a4b0;/* 0x1C0A4B0 */
 extern int g_1c0a4a8; /* 0x1C0A4A8 */
 extern int g_1c0a4a0; /* 0x1C0A4A0 */
