@@ -362,7 +362,10 @@ the same outside PRESS START, which is in its off blink phase there.
 The idle title lasts to frame ~3096 (then attract mode, stub 0x31AD50). So the idle title is right. The replay of those dumps
 first garbled PRESS START and (c) SNK PLAYMORE: check1.py read the dump's local memory at state offset 381, 44 bytes early (the
 font's CLUT at CBP 0x3F20 is only in the memory PCSX2 wrote before the dump; the dump uploads only to 0x3480). The offset is
-425 (measured against the port's own local memory, GS_VRAM_AT: 2156 equal blocks at 425, 275 at 381). With 425 the replay's
+425, computed from the state layout (check1.py state_layout(), from PCSX2's GSState::Freeze/GSDump read as a reference: the
+vertex fields and the transfer state m_tr come before local memory; the layout's total must equal the header's state_size,
+4194813 for all six dumps, and the header's serial/screenshot offsets are checked), and confirmed against the port's own local
+memory (GS_VRAM_AT: 2156 equal blocks at 425, 275 at 381). With 425 the replay's
 frame 2 is within 7 (a) and 5 (b) of PCSX2's shots everywhere, text included; the later replayed frames move by ~1.5 per channel
 per frame, the background's colour cycle (the same rate as in the port's own run), not a rasterizer drift. 3-after-start
 improves by 3213 pixels at 425; memcard, logo and fight are unchanged (all their images are uploaded in-stream).

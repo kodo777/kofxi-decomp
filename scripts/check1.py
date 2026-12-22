@@ -20,16 +20,12 @@ header's start), serial, screenshot (RGBA); the saved GS state (state_size bytes
 then packets: 0 transfer (u8 path, u32 size, data), 1 vsync (u8 field), 2 read FIFO2 (u32 size), 3 registers (8192 bytes).
 Older dumps start with u32 crc, u32 state_size (no header, no screenshot). The saved state: u32 version, 15 general registers
 (PRIM PRMODECONT TEXCLUT SCANMSK TEXA FOGCOL DIMX DTHE COLCLAMP PABE BITBLTBUF TRXDIR TRXPOS TRXREG TRXREG; no PRMODE), per context
-12 (XYOFFSET TEX0 TEX1 CLAMP MIPTBP1 MIPTBP2 SCISSOR ALPHA TEST FBA FRAME ZBUF), 7 vertex words (RGBAQ ST UV, then four whose
-order is not settled: XYZ-like and FOG-like values, not restored), two transfer ints (380 bytes so far), then 45 bytes whose
-meaning is not known, then the 4 MB local memory at offset 425 (`info` prints what is left after it, 84 bytes; --vram-off overrides).
-425 is measured (2026-12-22, idle-title dumps): the port's own local memory at the idle title (GS_VRAM_AT) equals the dump's in
-2156 non-zero 256-byte blocks at 425 and 275 at 381, and its font texture and CLUT appear in the dump 44 bytes after where 381
-put them. 381 (the first measurement, 2026-12-21) had only the right byte phase (381 = 425 - 44: every colour of the title
-dumpshot is an aligned 32-bit word at either); at 381 the title's PRESS START / SNK PLAYMORE text came out garbled (the CLUT at
-CBP 0x3F20 read 44 bytes early). Dumps whose images are all uploaded in-stream replay identically at either offset (memcard,
-logo, fight), so only memory PCSX2 wrote before the dump shows the difference (the title's font). Layout read from the 2026-12-21 dumps' values (no PCSX2 code): with this
-order every register holds a value of its own kind (TEXA TA1 0x80, COLCLAMP 1, BITBLTBUF of the last upload, TRXDIR 3 idle,
+12 (XYOFFSET TEX0 TEX1 CLAMP MIPTBP1 MIPTBP2 SCISSOR ALPHA TEST FBA FRAME ZBUF), then the vertex and transfer state
+(the state layout, field by field with sizes, is state_layout(): read from PCSX2's GSState::Freeze and GSDump as a reference,
+no code taken; parse() checks the header's offsets and that the layout's total equals state_size, and takes the local memory's
+offset from it: 425 for state version 9, after the vertex (RGBAQ ST 8, UV FOG u32, XYZ 8), 8 skipped bytes and the transfer
+state m_tr (45 bytes). --vram-off overrides it for experiments. The first reading took 381, fitted by colour phase: 44 bytes
+early, which garbled the title's font CLUT (2026-12-22). With this order every register holds a value of its own kind (TEXA TA1 0x80, COLCLAMP 1, BITBLTBUF of the last upload, TRXDIR 3 idle,
 TRXREG twice; SCISSOR 640x448, FRAME/ZBUF bases, ALPHA 0x44). The first reading (16 general registers with PRMODE) shifted them
 (ALPHA got TEST's value, TEXA SCANMSK's) and broke the title and fight frames.
 The general registers are restored by one A+D packet (TRXDIR and XYZ left out: they would start a transfer or a vertex)."""
@@ -42,8 +38,39 @@ GEN = [(0x00, 'PRIM'), (0x1A, 'PRMODECONT'), (0x1C, 'TEXCLUT'), (0x22, 'SCANMSK'
        (0x52, 'TRXREG'), (None, 'TRXREG (second copy)')]
 CTX = [(0x18, 'XYOFFSET'), (0x06, 'TEX0'), (0x14, 'TEX1'), (0x08, 'CLAMP'), (0x34, 'MIPTBP1'), (0x36, 'MIPTBP2'), (0x40, 'SCISSOR'),
        (0x42, 'ALPHA'), (0x47, 'TEST'), (0x4A, 'FBA'), (0x4C, 'FRAME'), (0x4E, 'ZBUF')]
-VTX = [(0x01, 'RGBAQ'), (0x02, 'ST'), (0x03, 'UV'), (None, 'vertex 4 (XYZ-like)'), (None, 'vertex 5 (FOG-like)'), (None, 'vertex 6'),
-       (None, 'vertex 7')]
+VTX = [(0x01, 'RGBAQ', 8), (0x02, 'ST', 8), (0x03, 'UV', 4), (None, 'FOG (m_v.FOG, u32)', 4), (None, 'XYZ (not restored: a write kicks a vertex)', 8)]
+
+
+def state_layout(version):
+    """(field, offset, size) of PCSX2's saved GS state (GSState::Freeze, read as a reference, no code taken): u32 version,
+    15 general registers of 8 bytes (TRXREG twice; PRMODE after PRIM when version <= 6), per context 12 of 8 (TEX2 after TEX1
+    when <= 6, then 28 bytes when <= 4), the vertex RGBAQ ST (8) UV FOG (u32) XYZ (8), 8 bytes skipped, the transfer m_tr
+    (x y int; from version 9 also w h int, BITBLTBUF TRXPOS TRXREG 8 each, rect 16, total start end int, write bool), then
+    the 4 MB local memory, 4 GIF paths (tag 16 + reg u32) and Q (float). The sum must equal the dump's state_size."""
+    f = []; o = 0
+    def add(n, z):
+        nonlocal o; f.append((n, o, z)); o += z
+    add('version', 4)
+    for i, (a, n) in enumerate(GEN):
+        add(n, 8)
+        if i == 0 and version <= 6: add('PRMODE (old)', 8)
+    for c in (1, 2):
+        for a, n in CTX:
+            add('%s_%d' % (n, c), 8)
+            if n == 'TEX1' and version <= 6: add('TEX2_%d (old)' % c, 8)
+        if version <= 4: add('ctx %d old words' % c, 28)
+    for a, n, z in VTX: add(n, z)
+    add('obsolete (skipped)', 8)
+    add('tr.x', 4); add('tr.y', 4)
+    if version >= 9:
+        for n, z in (('tr.w', 4), ('tr.h', 4), ('tr.blit', 8), ('tr.pos', 8), ('tr.reg', 8), ('tr.rect', 16), ('tr.total', 4),
+                     ('tr.start', 4), ('tr.end', 4), ('tr.write', 1)): add(n, z)
+    add('local memory', VRAM)
+    for k in range(4): add('path %d tag' % k, 16); add('path %d reg' % k, 4)
+    add('q', 4)
+    return f, o
+
+
 SKIP = {0x53}                       # TRXDIR: writing it starts a transfer
 
 
@@ -68,22 +95,30 @@ def parse(b, vram_off=None):
         hsize = u32(4); h = 8
         ver, ssize, soff, slen, crc, sw, sh, shoff, shlen = struct.unpack_from('<9I', b, h)
         d.update(version=ver, crc=crc, serial=b[h + soff:h + soff + slen].decode('ascii', 'replace'))
-        if shlen and sw * sh * 4 == shlen: d['shot'] = (sw, sh, b[h + shoff:h + shoff + shlen])
+        # GSDumpHeader (9 u32 after the 0xFFFFFFFF marker and header_size): serial right after it, the screenshot right after the
+        # serial, header_size = 36 + serial + screenshot; the state follows the header, its size in state_size
+        if soff != 36 or shoff != soff + slen or shlen != sw * sh * 4 or hsize != 36 + slen + shlen:
+            die('dump header not understood: header_size %d, serial at %d (%d bytes), screenshot %dx%d at %d (%d bytes)' % (hsize, soff, slen, sw, sh, shoff, shlen))
+        if shlen: d['shot'] = (sw, sh, b[h + shoff:h + shoff + shlen])
         o = h + hsize
     else:
         d.update(version=None, crc=u32(0), serial='?'); ssize = u32(4); o = 8
     state = b[o:o + ssize]; o += ssize
     priv = b[o:o + 8192]; o += 8192
     if len(state) != ssize or len(priv) != 8192: die('the file ends inside the state or the registers')
-    d['state_version'] = struct.unpack_from('<I', state, 0)[0]
-    vo = 425 if vram_off is None else vram_off
+    d['state_version'] = sv = struct.unpack_from('<I', state, 0)[0]
+    if d['version'] is not None and d['version'] != sv: die('header state_version %d, state block version %d' % (d['version'], sv))
+    lay, total = state_layout(sv)
+    if total != ssize: die('state version %d: the layout gives %d bytes, the dump says state_size %d (format not understood)' % (sv, total, ssize))
+    off = {n: o_ for n, o_, z in lay}
+    vo = off['local memory'] if vram_off is None else vram_off
     if vo + VRAM > len(state): die('state of %d bytes has no 4 MB local memory at offset %d' % (len(state), vo))
-    d.update(state_size=ssize, vram_off=vo, tail=len(state) - vo - VRAM, vram=state[vo:vo + VRAM], priv=priv)
-    regs = []; q = 4
-    for a, n in GEN: regs.append((a, n, struct.unpack_from('<Q', state, q)[0])); q += 8
+    d.update(state_size=ssize, vram_off=vo, vram_off_layout=off['local memory'], tail=len(state) - vo - VRAM, vram=state[vo:vo + VRAM], priv=priv)
+    rd = lambda n, z: int.from_bytes(state[off[n]:off[n] + z], 'little')
+    regs = [(a, n, rd(n, 8)) for a, n in GEN]
     for c in (0, 1):
-        for a, n in CTX: regs.append((a + c, '%s_%d' % (n, c + 1), struct.unpack_from('<Q', state, q)[0])); q += 8
-    for a, n in VTX: regs.append((a, n, struct.unpack_from('<Q', state, q)[0])); q += 8
+        for a, n in CTX: regs.append((a + c, '%s_%d' % (n, c + 1), rd('%s_%d' % (n, c + 1), 8)))
+    for a, n, z in VTX: regs.append((a, n, rd(n, z)))
     d['regs'] = regs
     recs = []; counts = {}
     while o < len(b):
