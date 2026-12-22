@@ -1,5 +1,5 @@
-/* NON-MATCHING best attempt: best 95.9% (5448 vs 5476 bytes): angle cases now match (78.9->95.0%): mix() returns float, g/b mixes computed once into float locals fg/fb and converted twice (g1=fg; g2=fg) into function-scope u16 r1..b2, pack takes u16 params. Block-1 scaled col as one expression of (unsigned int)(r*ratio)<<16 casts; depth = 0.01 * (float)(f19+200) gives the target's fptodp. Left: (1) rotate loop: target stores ptrs[i]=&quad[i].x AND passes &quad[i].x in a3 (passing &quad[i].x alone drops the store and s4/0x110 frame; passing ptrs[i] reloads it) - try rotate(..., ptrs[i] = &quad[i].x); (2) prelude: target loads &g_9bb580 first, f19 compared un-masked then andi 0xff before +200; (3) block 1: target loads g_9bb570 after computing col (ours hoists it), block 2 reuses it with andi t3,0xff before the index (ours no andi) - try a u8/int local for g_9bb570 or reversed compare g_9bb570 > o->f19. */
 #include "symbols.h"
+#include "divcheck.h"
 
 extern unsigned char g_9bb581[];
 
@@ -55,15 +55,30 @@ static inline int pack(int a, unsigned short r, unsigned short g, unsigned short
     return (a << 24) | ((r & 0xFF) << 16) | ((g & 0xFF) << 8) | (b & 0xFF);
 }
 
+/* Compile-time stand-in, not original code, for an earlier function of the original file (as in fun_0017a260.c; which function is
+   not known). b198 keeps the argument registers of the last soft-double helper calls across functions, so the first helper call
+   below counts as reading a0/a1 and both stay taken up to it. Its section is not in the linker script (/DISCARD/), so none of it
+   reaches the image. */
+#ifdef __MWERKS__
+#pragma define_section discard ".discard"
+__declspec(discard) float prev_scaleDepth178CF0(float v)
+{
+    return 0.01 * v;
+}
+#endif
+
 /* FUN_00178cf0 0x178CF0, 5488 bytes */
+/* desc: Draws an object's rectangle as a flat or two-colour gradient quad, darkened under a higher layer, flipped and rotated. */
 void FUN_00178cf0(Obj178CF0 *o)
 {
     Grad178CF0 *gr;
     short *tm;
-    float ratio = 1.0f;
     float depth;
+    int n = o->f19;
+    signed char *ent = (signed char *)&g_9bb580[n * 2];
+    float ratio = 1.0f;
     float t, u;
-    int x, y, x2, y2;
+    int x, y, y2, x2;
     int left, top;
     int alpha;
     int rot, angle;
@@ -77,12 +92,14 @@ void FUN_00178cf0(Obj178CF0 *o)
     unsigned short r1, g1, b1, r2, g2, b2;
     float fg, fb;
 
-    if (*(signed char *)&g_9bb580[o->f19 * 2] == 1 && o->f19 == g_9bb570 && o->fAC != 0xFF) {
+    int cur;
+
+    if (*ent == 1 && n == g_9bb570 && o->fAC != 0xFF) {
         return;
     }
     gr = &o->grad;
     tm = o->f30;
-    depth = 0.01 * (float)(o->f19 + 200);
+    depth = 0.01 * (float)((unsigned char)n + 200);
     o->f2C = depth;
     quad[0].z = depth;
     quad[1].z = depth;
@@ -109,8 +126,9 @@ void FUN_00178cf0(Obj178CF0 *o)
             unsigned int g = gr->c1[1];
             unsigned int b = gr->c1[2];
             col = (alpha << 24) | (r << 16) | (g << 8) | b;
-            if (o->f19 < g_9bb570 && *(signed char *)&g_9bb580[g_9bb570 * 2] == 1) {
-                ratio = (0xFF - g_9bb581[g_9bb570 * 2]) / 255.0f;
+            cur = g_9bb570;
+            if (o->f19 < cur && *(signed char *)&g_9bb580[cur * 2] == 1) {
+                ratio = (0xFF - g_9bb581[cur * 2]) / 255.0f;
                 col = (alpha << 24) | ((unsigned int)(r * ratio) << 16) | ((unsigned int)(g * ratio) << 8) | (unsigned int)(b * ratio);
             }
         }
@@ -123,11 +141,8 @@ void FUN_00178cf0(Obj178CF0 *o)
             unsigned int g = gr->c2[1];
             unsigned int b = gr->c2[2];
             col2 = (alpha << 24) | (r << 16) | (g << 8) | b;
-            if (o->f19 < g_9bb570 && *(signed char *)&g_9bb580[g_9bb570 * 2] == 1) {
-                unsigned int sr = r * ratio;
-                unsigned int sg = g * ratio;
-                unsigned int sb = b * ratio;
-                col2 = (alpha << 24) | (sr << 16) | (sg << 8) | sb;
+            if (o->f19 < cur && *(signed char *)&g_9bb580[(unsigned char)cur * 2] == 1) {
+                col2 = (alpha << 24) | ((unsigned int)(r * ratio) << 16) | ((unsigned int)(g * ratio) << 8) | (unsigned int)(b * ratio);
             }
             switch (angle) {
             case 0:
@@ -226,10 +241,10 @@ void FUN_00178cf0(Obj178CF0 *o)
             c[2] = o->f2C;
             for (i = 0; i < 4; i++) {
                 in[i].x = quad[i].x;
-                ptrs[i] = &quad[i].x;
                 in[i].y = quad[i].y;
                 in[i].z = depth;
-                math_rotatePointAroundPivot(c, &in[i].x, ang, &quad[i].x);
+                ptrs[i] = &quad[i].x;
+                math_rotatePointAroundPivot(c, &in[i].x, ang, ptrs[i]);
             }
         }
         gfx_queuePolygon(quad, 4);
