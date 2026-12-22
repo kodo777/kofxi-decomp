@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 93.3%: (92.7->93.3) declared e before sx (colorsolve hint, 93.0); w split as a240 = w>>16; e[0x16]=a240; ...; a240=(unsigned char)a240 puts srl w>>16 before sb 0x14 like target (93.3) but adds andi 0xffff (a240 is ushort); same with an int temp (cr) loses the order again (93.0). Left: that andi; addu operand order at 359; s5==255 bne vs beql; bnez offsets; jtbl name; arg temps/reg order (y/e colour order) as before. */
+/* NON-MATCHING best attempt: best 94.1%: (93.3->94.1; explain 60->39 words before the s5 fix) sy declared before sx fixes all s-regs; body wrapped in if (!(flags & 4)) {...} instead of return gives the plain bnez to the epilogue; s5 as if (e[0x1d] != 255) s5 = e[0x1d]; else s5 = e[0x1c]; gives the target's beql; (char *) base fixes the addu order at 594; chained a240 = e[0x16] = w >> 16 drops the extra andi. Left: sb 0x14 sinks after sb 0x16/0x17 (target srl8, srl16->a2, sb14, srl24, sb16, andi, sb17); two in-loop if/else on out.b30 (670, 6f4) get beqzl + moved lh where target has beqz+nop and an aligned else label; last call computes sy arg before sx and stores p+4 early; sw s6 vs jal slot at 260; jtbl name. Tried without gain: switch(s5) (beq+b), ternary s5, reading e[0x16]/e[0x17] back (74 words). Tried together, 93.1%: sx/sy as ternaries (s-regs shift), uchar temps b2/b3 (sb order same), short px/py locals (call order same), int x,y prototype (call order same) */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define actor_selectColorEffect FUN_0012eef0_shared_h
 #define gfx_nextLayerDepth FUN_0012fb50_shared_h
@@ -60,7 +60,7 @@ void FUN_00173c20(unsigned char *o)
     float fy = *(float *)(o + 0x94);
     short y = *(short *)(o + 2);
     unsigned char *e;
-    int sx, sy;
+    int sy, sx;
     unsigned char *s6;
     long i;
     Out out;
@@ -94,10 +94,8 @@ void FUN_00173c20(unsigned char *o)
     out.f28 = fx;
     out.f2c = fy;
     actor_selectColorEffect(o);
-    if (*(int *)(o + 0x270) & 4)
-        return;
-    FUN_0019f2c0(0x18000);
-    {
+    if (!(*(int *)(o + 0x270) & 4)) {
+        FUN_0019f2c0(0x18000);
         o[0x29a] &= 0xfe;
         for (i = 0; i < 3; i++) {
             unsigned short mode;
@@ -158,21 +156,19 @@ void FUN_00173c20(unsigned char *o)
                     out.w14 = 0;
                     out.w18 = -1;
                     if (*(int *)(o + 0xdc) & 0x80000)
-                        out.w18 = *(int *)(*(int *)((char *)side_getMemberTask(*(int *)(o + 0xdc)) + 16) + (int)i * 0x28 + 0x29c);
+                        out.w18 = *(int *)(*(char **)((char *)side_getMemberTask(*(int *)(o + 0xdc)) + 16) + (int)i * 0x28 + 0x29c);
                 }
                 w = *(unsigned int *)p;
                 e[0x13] = w;
                 e[0x14] = w >> 8;
-                a240 = w >> 16;
-                e[0x16] = a240;
-                e[0x17] = w >> 24;
-                a240 = (unsigned char)a240;
-                a224 = (unsigned char)(w >> 24);
+                a240 = e[0x16] = w >> 16;
+                a224 = e[0x17] = w >> 24;
                 r316 = FUN_0012efd0(o, e, o[0x298], *(unsigned short *)(o + 0x292));
                 i288 = *(int *)(s6 + 0x28);
-                s5 = (unsigned char)e[0x1d];
-                if (s5 == 255)
-                    s5 = (unsigned char)e[0x1c];
+                if (e[0x1d] != 255)
+                    s5 = e[0x1d];
+                else
+                    s5 = e[0x1c];
                 if (!(*(int *)(o + 0x270) & 0x49200) && !(*(int *)(o + 0x270) & 0x200000))
                     gfx_stepAlphaRamp(e + 0x18);
                 if (*(int *)(o + 0xdc) & 0x70000) {
