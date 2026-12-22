@@ -1162,6 +1162,21 @@ git log --format=%s -3 | grep -q '^wip: test port checks' && git log -1 --format
 out2=$(T python3 -I scripts/portfixes.py record tbport2 2>&1)
 echo "$out2" | grep -q 'tbport2: 0 new findings' && ok "second record: nothing new (no duplicate rows)" || bad "second record: $(echo "$out2" | tail -2)"
 [ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty"; git status --short | head -5; }
+# mipsdiff check --record writes the arguments it ran with to config/port_recipes.tsv; `recheck KEY --dry-run` re-runs exactly those (2026-12-23:
+# a stale-row re-check without the first check's --argseed/--runs demoted 0x14E3F0 to pending and faulted every 0x313590 run)
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp
+out=$(T python3 -I scripts/mipsdiff/mipsdiff.py check host --src port/sdk/pure/libgraph.c --runs 2000 --record 2>&1); rc=$?
+RK=$(grep -oP '^host:FUN_[0-9a-f]{8}(?=\t[0-9-]+\thost --src port/sdk/pure/libgraph.c --runs 2000$)' config/port_recipes.tsv 2>/dev/null | head -1)
+[ -n "$RK" ] && ok "check --record saved its recipe ($RK: host --src port/sdk/pure/libgraph.c --runs 2000)" || bad "no recipe row after check --record (exit $rc; $(echo "$out" | tail -1 | cut -c1-100))"
+[ -n "$RK" ] && python3 -I scripts/mipsdiff/mipsdiff.py recheck "$RK" --dry-run | grep -q "check host --src port/sdk/pure/libgraph.c --runs 2000 --record" && ok "recheck $RK --dry-run uses the recipe" || bad "recheck $RK --dry-run: $(python3 -I scripts/mipsdiff/mipsdiff.py recheck "${RK:-none}" --dry-run 2>&1 | tail -1 | cut -c1-120)"
+# a recipe whose base image is not in this checkout (the test worktree has no build/mipsdiff/): not run, the missing file named
+MK=$(awk -F'\t' '$3 ~ /--base build\/mipsdiff\// {print $1; exit}' config/port_recipes.tsv); MB=$(awk -F'\t' -v k="$MK" '$1 == k' config/port_recipes.tsv | grep -o 'build/mipsdiff/[^ ]*' | head -1)
+if [ -n "$MK" ] && [ ! -e "$MB" ]; then
+  r=$(python3 -I scripts/mipsdiff/mipsdiff.py recheck "$MK" --dry-run 2>&1); rc=$?
+  [ $rc != 0 ] && echo "$r" | grep -q "NOT RUN: the recipe needs .*$MB.*not present in this checkout" && ok "recheck $MK without its local base: not run, $MB named" || bad "recheck $MK with $MB missing: exit $rc, $(echo "$r" | tail -1 | cut -c1-120)"
+else ok "no recipe with a missing local base to test (skipped)"; fi
+python3 -I scripts/portstale.py --check 2>/dev/null | grep -P '^STALE' | grep -v 'recheck\|no recipe recorded' && bad "a STALE line without the recheck/no-recipe hint" || ok "STALE lines name recheck or say no recipe"
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp
 fi  # portfix
 if tb_group overnight; then
 # overnight.sh: a 5-hour limit that resets within the cap (stub: now + 2 min) -> sleeps until reset + MARGIN, restarts, finishes.

@@ -13,17 +13,24 @@ hardware registers, COP0 or syscalls stay on fnstat.
       build/mipsdiff/base.bin) with randomised arguments and randomised bytes among those the original reads; runs are kept when
       they reach a new branch direction of the original (coverage-guided). Verified: every run equal and every reachable branch
       direction of the original covered; --record then appends the unit to config/port_verified.tsv (method, runs, coverage).
+  mipsdiff.py recheck KEY... | --stale [--dry-run]
+      re-run a recorded check with the arguments it was recorded with (config/port_recipes.tsv, written by every check --record), --record
+      included; --stale: every STALE row of scripts/portstale.py. A row recorded before recipes existed: its bases are found by their recorded
+      sha1 under build/mipsdiff/ and the default budget is used, with a warning (an --argseed file or --runs it needed is not known). A recipe
+      whose base images or argument logs are not present in this checkout is not run: it names the missing files. Argument logs are
+      tracked in config/mipsdiff/arglog/ (`arglog:` lines only); memory images stay local under build/mipsdiff/.
   mipsdiff.py snapshot OUT [--slot N | --socket PATH]
       reads EE RAM and the scratchpad from a paused PCSX2 over PINE (twice; refuses if the reads differ, i.e. the game was not
       paused) into OUT; the PINE connection is fnstat's (--slot/--socket as for fnstat.py capture)
 Exit: 0 verified / validation passed, 1 a difference or uncovered branches, 2 usage, 3 not verifiable here (hardware, unsupported).
 """
-import collections, json, os, random, re, struct, subprocess, sys, hashlib, time
+import collections, glob, json, os, random, re, struct, subprocess, sys, hashlib, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ee, argseed
 # scripts/ goes last: it holds dis.py, which would shadow the standard dis module (traceback -> inspect -> dis)
 sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 import portstale
+RECIPE_ARGS = []   # the check arguments of this run, saved by --record (config/port_recipes.tsv)
 from ee import EE, M64, M32, RAM_SIZE, EXT_BASE, EXT_SIZE, SPR_BASE, SPR_SIZE
 
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -943,6 +950,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         record_uninit(unit, uninit_all, sha)
         for n in names_: portstale.drop_pending(n)
         fcntl.flock(lockf, fcntl.LOCK_UN); lockf.close()
+        portstale.save_recipe(names_, RECIPE_ARGS)
         print('recorded in config/port_verified.tsv')
     elif record and not total_ok and not (is_recomp or is_pure):    # checked, not verified: what is left, with the source hash
         sha = '+'.join(hashlib.sha1(open(b_, 'rb').read()).hexdigest()[:12] if b_ else 'elf' for b_ in bases)
@@ -950,7 +958,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
                          for it in summary)
         import fcntl
         lockf = open(os.path.join(OUT, 'record.lock'), 'w'); fcntl.flock(lockf, fcntl.LOCK_EX)
-        portstale.record_pending(unit, sha, left)
+        portstale.record_pending(unit, sha, left); portstale.save_recipe([unit], RECIPE_ARGS)
         record_uninit(unit, uninit_all, sha)          # uninitialised reads are recorded on every recorded run, verified or not
         fcntl.flock(lockf, fcntl.LOCK_UN); lockf.close()
         print('recorded as pending in config/port_pending.tsv' + (' (uninitialised reads in config/port_uninit.tsv)' if any(x for _, x in uninit_all) else ''))
@@ -1061,6 +1069,8 @@ def main():
         bad = (validate_captures() if caps else 0) + (validate_matched(n, seed) if n else 0)
         sys.exit(1 if bad else 0)
     if cmd == 'check':
+        global RECIPE_ARGS
+        RECIPE_ARGS = [os.path.relpath(x, R) if os.path.exists(x) and os.path.isabs(x) else x for x in a if x not in ('--record', '-v')]
         base = []
         while '--base' in a: base.append(opt('--base'))
         runs = int(opt('--runs', '200000')); seed = int(opt('--seed', '1'))
@@ -1070,6 +1080,38 @@ def main():
         if not base: base = [os.path.join(OUT, 'base.bin')] if os.path.exists(os.path.join(OUT, 'base.bin')) else [None]
         if len(a) != 1: die(__doc__)
         sys.exit(check(a[0], runs, base, seed, rec, v, alt))
+    if cmd == 'recheck':
+        dry = flag('--dry-run'); keys = list(a)
+        if '--stale' in keys:
+            keys = [k for k in keys if k != '--stale'] + [u for t, u, x, st, d in portstale.report() if st in ('STALE', 'NOHASH', 're-check') and t in ('port_verified', 'port_pending')]
+        if not keys: die(__doc__)
+        rc = 0; rcp = portstale.recipes(); rows = {c[0]: c for c in portstale._rows(portstale.VERIFIED)}
+        rows.update({c[0]: [c[0], '', c[1], c[2], c[3]] for c in portstale._rows(portstale.PENDING) if c[0] not in rows})
+        for k in dict.fromkeys(keys):
+            if k in rcp: args = rcp[k].split()
+            else:   # before recipes: the bases by their recorded sha1, the unit (or host --src FILE) from the row
+                c = rows.get(k)
+                if not c: print('%s: no recipe and no row' % k); rc = 1; continue
+                want = c[3].split('+'); found = {}
+                for f in glob.glob(os.path.join(OUT, '**', '*.bin'), recursive=True):
+                    if len(found) == len(want): break
+                    h = hashlib.sha1(open(f, 'rb').read()).hexdigest()[:12]
+                    if h in want and h not in found: found[h] = os.path.relpath(f, R)
+                if any(h not in found for h in want if h != 'elf'): print('%s: no recipe; base image(s) %s not found under build/mipsdiff/' % (k, ' '.join(h for h in want if h not in found))); rc = 1; continue
+                src = c[4].split('@')[0]
+                head = ['host', '--src', src] if k.startswith('host:') else [k] if not k.startswith('recomp:') else None
+                if head is None: print('%s: no recipe (recompiled stopgap: run its check by hand)' % k); rc = 1; continue
+                args = head + sum((['--base', found[h]] for h in want if h != 'elf'), [])
+                print('%s: no recipe recorded: bases found by hash, default budget; an --argseed file or --runs the first check needed is not known' % k)
+            need = [args[i + 1] for i in range(len(args) - 1) if args[i] in ('--base', '--argseed', '--src')]
+            gone = [x for x in need if not os.path.exists(os.path.join(R, x))]
+            if gone:   # memory images are local (build/, never in git): say which ones this checkout lacks instead of running without them
+                print('%s: NOT RUN: the recipe needs %s, not present in this checkout (%s)' % (k, ', '.join(gone), 'memory images are local, under build/mipsdiff/ of the checkout that took them; copy them here or re-run there' if any(g.endswith(('.bin', '.raw')) for g in gone) else 'restore the file'))
+                rc = 1; continue
+            cmdl = [sys.executable, '-I', '-u', os.path.abspath(__file__), 'check'] + args + ['--record']
+            print('%s: %s' % (k, ' '.join(['scripts/mipsdiff/mipsdiff.py', 'check'] + args + ['--record'])))
+            if not dry: rc |= subprocess.run(cmdl, cwd=R).returncode
+        sys.exit(rc)
     if cmd == 'snapshot':
         slot = int(opt('--slot', '28011')); sock = opt('--socket')
         sys.path.insert(0, os.path.join(R, 'scripts/fnstat')); sys.dont_write_bytecode = True

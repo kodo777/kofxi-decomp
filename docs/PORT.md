@@ -103,6 +103,14 @@ by CodeWarrior, both run in one R5900 interpreter (scripts/mipsdiff/ee.py), so F
   sampler runs only 3 frames from a title base: a Timer 1 read (0x10000800, a clock: not modelled) stops sys_updateFrame, so
   take the dump just before the function's first call. `--argseed LOG` tuples are now also run whole (argseed.py promised
   it, but only used the values per parameter).
+- Re-check recipes (2026-12-23): every `check --record` also writes the arguments it ran with (bases, `--argseed`, `--runs`, `--src`)
+  to config/port_recipes.tsv under the row's key, and `mipsdiff.py recheck KEY... | --stale [--dry-run]` re-runs them with --record; the
+  STALE lines of scripts/portstale.py name the recheck command. A row recorded before recipes existed: recheck finds its bases by their
+  recorded sha1 under build/mipsdiff/ and warns that an --argseed or --runs it needed is not known (0x14E3F0 needs
+  config/mipsdiff/arglog/14e3f0-hand.log and 300000 runs, 0x313590 config/mipsdiff/arglog/313590.log; both seeded by hand). Argument logs
+  are tracked in config/mipsdiff/arglog/ (the `arglog:` lines only, argument values; user decision 2026-12-23; capture them there with
+  PORT_ARGLOG and keep only those lines); memory images stay local under build/mipsdiff/ (game RAM, never in git). A recipe whose base or
+  log is not present in the checkout is not run: recheck and the STALE line name the missing files.
 - Call-time bases (2026-12-22): `PORT_ARGDUMP=DIR` (with `PORT_ARGLOG=NAME`, `PORT_ATTEMPTS=explore`) writes the arena at the
   call for each of the first `PORT_ARGDUMP_N` (default 4) distinct argument tuples, as DIR/NAME-K.raw; portsnap.py makes the
   base. Use these rather than a `--dump-at` image of another frame: arguments logged at frames 1714-1930 point into heap

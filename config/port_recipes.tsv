@@ -1,0 +1,3 @@
+# key (port_verified/port_pending unit)	date	mipsdiff check arguments (written by --record; `mipsdiff.py recheck KEY` re-runs them)
+fun_0014e3f0	2026-12-23	fun_0014e3f0 --base build/mipsdiff/base.bin --base build/mipsdiff/base-fight.bin --base build/mipsdiff/base-proj.bin --argseed config/mipsdiff/arglog/14e3f0-hand.log --runs 300000
+fun_00313590	2026-12-23	fun_00313590 --base build/mipsdiff/argdump/FUN_00313590-1.bin --base build/mipsdiff/argdump/FUN_00313590-2.bin --base build/mipsdiff/argdump/FUN_00313590-3.bin --argseed config/mipsdiff/arglog/313590.log --runs 18000

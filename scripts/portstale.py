@@ -165,12 +165,29 @@ def drop_pending(unit):
         open(PENDING, 'w').write(P_HEAD + ''.join('\t'.join(c) + '\n' for c in rows))
 
 
+RECIPES = os.path.join(R, 'config/port_recipes.tsv')
+R_HEAD = '# key (port_verified/port_pending unit)\tdate\tmipsdiff check arguments (written by --record; `mipsdiff.py recheck KEY` re-runs them)\n'
+def recipes():
+    if not os.path.exists(RECIPES): return {}
+    return {c[0]: c[2] for c in (l.rstrip('\n').split('\t') for l in open(RECIPES)) if len(c) >= 3 and not c[0].startswith('#')}
+def save_recipe(keys, args):   # the arguments a recorded check ran with (bases, --argseed, --runs, --src ...), so a stale row is re-run the same way
+    old = recipes(); ks = set(keys); line = ' '.join(args)
+    for k in ks: old[k] = line
+    import time as t_
+    dates = {c[0]: c[1] for c in (l.rstrip('\n').split('\t') for l in open(RECIPES)) if len(c) >= 3} if os.path.exists(RECIPES) else {}
+    open(RECIPES, 'w').write(R_HEAD + ''.join('%s\t%s\t%s\n' % (k, t_.strftime('%Y-%m-%d') if k in ks else dates.get(k, '-'), v) for k, v in sorted(old.items())))
+
+
 def check(quiet=False):
     """lines to print and whether the check fails"""
-    lines = []; bad = 0
+    lines = []; bad = 0; rcp = recipes()
     for table, unit, extra, st, d in report():
         if st in ('STALE', 'NOHASH'):
-            bad += 1; lines.append('%s\t%s\t%s%s: %s (re-verify: scripts/mipsdiff/mipsdiff.py check ... --record)' % (st, table, unit, ' ' + extra if extra else '', d))
+            bad += 1; hint = ('re-verify: scripts/mipsdiff/mipsdiff.py recheck %s' % unit) if unit in rcp else 're-verify: scripts/mipsdiff/mipsdiff.py check ... --record; no recipe recorded'
+            if unit in rcp:
+                a_ = rcp[unit].split(); gone = [a_[i + 1] for i in range(len(a_) - 1) if a_[i] in ('--base', '--argseed', '--src') and not os.path.exists(os.path.join(R, a_[i + 1]))]
+                if gone: hint += '; needs %s, not present in this checkout' % ', '.join(gone)
+            lines.append('%s\t%s\t%s%s: %s (%s)' % (st, table, unit, ' ' + extra if extra else '', d, hint))
         elif st in ('re-check', 'matched', 'missing'):
             lines.append('%s\t%s\t%s%s: %s' % (st, table, unit, ' ' + extra if extra else '', d))
     lines.append('# port sources: %d row%s stale or without a hash' % (bad, '' if bad == 1 else 's'))
