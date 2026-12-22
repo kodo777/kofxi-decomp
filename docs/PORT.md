@@ -304,6 +304,8 @@ M1 status (2026-12-20):
     2026-12-22: verified (base-title.bin + port-title1712, 119/119; the other 69 justified unreachable by a reaching-definition
     check: 38 u32->float sign fix-ups of colour bytes, 30 float->u32 fix-ups bounded by 255 * 65537, the divide trap); the
     stand-in row is gone and it runs as a verified attempt.
+    2026-12-23: matched by the batch (9ca0af3de), as were 0x307630 and 0x31D8F0: their attempt rows are gone from
+    config/port_verified.tsv and the port compiles the matched C.
   - strncpy (0x12A598, called by task_create for task names; was a stub copying nothing) is a host function
     (port/sdk/pure/libc.c): 0 differences, 23/28 directions; the uncovered ones are the 16-byte-aligned copy loop (pending).
   - The verified-only run (`--attempts`, no explore) stops on the way to the title at unverified attempts: 0x14E3F0 (sound
