@@ -33,3 +33,31 @@ int FUN_00102280(void *cp_, int ztest, int x, int y, int w, int h, int r, int g,
     cp[11] = 0x48;
     return 6;
 }
+
+/* sceGsSetDefStoreImage(sp, sbp, sbw, spsm, x, y, w, h) (0x1016B0): the 7-qword packet sceGsExecStoreImage sends to read a
+   rectangle of GS local memory back (local to host). Qword 0 is VIF1 code: NOP, MSKPATH3 (mask PATH3), FLUSHA, DIRECT 6; then
+   an A+D GIFtag (NLOOP 5, EOP) and BITBLTBUF (source side), TRXPOS (source corner), TRXREG, FINISH, TRXDIR 1 as data/address
+   pairs. sbp, spsm, x, w and h are narrowed to short and sign-extended; sbw and y are shifted as full words. Returns 7. */
+int FUN_001016b0(void *sp_, int sbp, int sbw, int spsm, int x, int y, int w, int h)
+{
+    unsigned int *vif = (unsigned int *)sp_;
+    u64 *sp = (u64 *)sp_;
+
+    vif[0] = 0;                 /* NOP */
+    vif[1] = 0x06008000;        /* MSKPATH3: mask PATH3 */
+    vif[2] = 0x13000000;        /* FLUSHA */
+    vif[3] = 0x50000006;        /* DIRECT, 6 qwords */
+    sp[2] = (u64)1 << 60 | 0x8000 | 5;   /* GIFtag: NREG 1, EOP, NLOOP 5 */
+    sp[3] = 0x0E;               /* A+D */
+    sp[4] = (u64)(s64)(short)sbp | (u64)(s64)(int)((unsigned int)sbw << 16) | (u64)((s64)(short)spsm << 24);
+    sp[5] = 0x50;               /* BITBLTBUF */
+    sp[6] = (u64)(s64)(short)x | (u64)(s64)(int)((unsigned int)y << 16);
+    sp[7] = 0x51;               /* TRXPOS */
+    sp[8] = (u64)(s64)(short)w | (u64)((s64)(short)h << 32);
+    sp[9] = 0x52;               /* TRXREG */
+    sp[10] = 0;
+    sp[11] = 0x61;              /* FINISH */
+    sp[12] = 1;                 /* local to host */
+    sp[13] = 0x53;              /* TRXDIR */
+    return 7;
+}

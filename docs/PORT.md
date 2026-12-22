@@ -252,7 +252,8 @@ Rules agreed with the plan:
 
 Step 0, PATH1/VU1 census (`python3 -I scripts/pathcensus.py`, 2026-12-20): no VU1 interpreter is needed.
 - VIF1 and its DMA channel (D1) are touched only by libgraph's sceGsSyncPath (0x101150, waits for idle) and the reset
-  functions (0x1003D0, 0x101970). The game never sends on channel 1: all 51 sceDmaSend calls pass the handle g_9be688,
+  function 0x1003D0 and by sceGsExecStoreImage (0x101970, which runs VIF1 in reverse to read GS memory back; 2026-12-22, it was
+  listed as a reset function here). The game never sends on channel 1: all 51 sceDmaSend calls pass the handle g_9be688,
   which sys_main gets from sceDmaGetChan(2). The only other sceDmaGetChan calls are channels 8/9 (scratchpad DMA) in
   library code at 0x1E20D8-0x1E2280. Nothing writes VU1 micro or data memory, and with no VIF1 transfer there is no MPG
   upload, no XGKICK (PATH1) and no DIRECT (PATH2). Everything reaches the GS through PATH3 (GIF DMA channel 2), plus the
@@ -326,6 +327,13 @@ M1 status (2026-12-20):
     with no read-back up to frame 3200; the background burst is teal where PCSX2's is red-orange (about 255 minus PCSX2's
     colour: next renderer item). From frame 3096 the title-demo path reaches two stubs (0x31AD50, 0x3250E0, from the
     0x327240 attempt). Read-back is not needed on the title path so far.
+  - 2026-12-22: local-to-host transfers (read-back) in port/gs (`gs_read`: TRXDIR 1 hands the area out in SPSM packing), with
+    sceGsSetDefStoreImage (0x1016B0, pure C in port/sdk/pure/libgraph.c, mipsdiff-host 0 differences) and a host
+    sceGsExecStoreImage (0x101970, port/sdk/graph.c: the MIPS's byte count per SPSM, its TRXREG height rounding written
+    back into the packet, the dropped extra qwords; -1 where the hardware would time out). The only caller is
+    stage_initTextureDescriptors (0x309250): stage textures of type 8/4 are uploaded as PSMT8/PSMT4 at block 0x3480 and read
+    back as PSMCT32 (the pre-swizzle), so stages need it, not the title. `make -C port gsrbtest` checks the round trip for
+    every PSM size and odd areas; not yet seen in a run (the attract sequence loads no stage in 6000 frames).
 
 ### Temporary port arrangements
 Each goes when its function matches (or its definition is settled); `scripts/passthrough_census.py` lists them (kind dual-decl; 0x324E30 as a known type-used finding).

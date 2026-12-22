@@ -80,3 +80,11 @@ $(B)/gsreplay: tools/gsreplay.c gs/gs.c gs/gs.h
 	@mkdir -p $(B)
 	$(CC) $(HOSTFLAGS) -Igs tools/gsreplay.c gs/gs.c -o $@ -m32 -no-pie $(LDLIBS)
 .PHONY: gsreplay
+
+# GS read-back test: host-to-local, then local-to-host through the port's sceGsSetDefStoreImage/sceGsExecStoreImage; no game code
+gsrbtest: $(B)/gsrbtest
+	$(B)/gsrbtest
+$(B)/gsrbtest: tools/gsrbtest.c gs/gs.c gs/gs.h sdk/graph.c sdk/pure/libgraph.c
+	@mkdir -p $(B)
+	$(CC) $(HOSTFLAGS) -Igs -Ips2rt tools/gsrbtest.c gs/gs.c sdk/graph.c sdk/pure/libgraph.c -o $@ -m32 -no-pie $(LDLIBS)
+.PHONY: gsrbtest

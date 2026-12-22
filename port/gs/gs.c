@@ -104,7 +104,7 @@ static struct {
     u64 priv[0x100];                          /* privileged registers by (offset >> 4) */
 } gs = { .q = 1.0f };
 
-static struct { unsigned prims[8], sprites_tex, tris, pixels, xfer_in, xfer_ll, regs[0x100], unsup_psm, frames; } st;
+static struct { unsigned prims[8], sprites_tex, tris, pixels, xfer_in, xfer_ll, xfer_out, regs[0x100], unsup_psm, frames; } st;
 
 /* CLUT buffer: 512 halfwords (a CT32 entry i: low half at i, high half at i + 256) */
 static u16 clut[512];
@@ -145,8 +145,10 @@ static void clut_load(u64 tex0)
     }
 }
 
-/* ---------------------------------------------------------------- host-to-local and local-to-local transfers */
+/* ---------------------------------------------------------------- host-to-local, local-to-local and local-to-host transfers */
 static struct { int active; u32 x, y, w, h, dx, dy, psm, bp, bw; } xf;
+static struct { int active; u32 x, y, w, h, sx, sy, psm, bp, bw; } xr;   /* local to host: the pixels gs_read() hands out */
+static u8 rbuf[8]; static int rn;   /* bytes of the current pixel(s) not yet handed out */
 void port_gs_backtrace(void) __attribute__((weak));   /* the port's host backtrace (ps2rt.c); absent in gsreplay */
 static u8 xbuf[32]; static int xn, xnib;   /* transfer bytes not yet consumed */
 
@@ -157,7 +159,7 @@ static void xfer_start(void)
     u32 dbp = (u32)(gs.bitbltbuf >> 32) & 0x3FFF, dbw = (u32)(gs.bitbltbuf >> 48) & 63, dpsm = (u32)(gs.bitbltbuf >> 56) & 63;
     u32 ssax = (u32)gs.trxpos & 0x7FF, ssay = (u32)(gs.trxpos >> 16) & 0x7FF, dsax = (u32)(gs.trxpos >> 32) & 0x7FF, dsay = (u32)(gs.trxpos >> 48) & 0x7FF;
     u32 rrw = (u32)gs.trxreg & 0xFFF, rrh = (u32)(gs.trxreg >> 32) & 0xFFF;
-    xf.active = 0;
+    xf.active = 0; xr.active = 0; rn = 0;
     if (dir == 0) {
         xf.active = 1; xf.x = 0; xf.y = 0; xf.w = rrw; xf.h = rrh; xf.dx = dsax; xf.dy = dsay; xf.psm = dpsm; xf.bp = dbp; xf.bw = dbw;
         xn = 0; xnib = 0; st.xfer_in++;
@@ -166,13 +168,37 @@ static void xfer_start(void)
         for (u32 y = 0; y < rrh; y++) for (u32 x = 0; x < rrw; x++) tmp[y * rrw + x] = px_read(spsm, sbp, sbw, ssax + x, ssay + y);
         for (u32 y = 0; y < rrh; y++) for (u32 x = 0; x < rrw; x++) px_write(dpsm, dbp, dbw, dsax + x, dsay + y, tmp[y * rrw + x], 0);
         free(tmp); st.xfer_ll++;
-    } else if (dir == 1) {
-        static int told;
-        port_log("gs: local-to-host transfer (not supported; nothing read back): SBP 0x%X SBW %u SPSM 0x%X at %u,%u, %ux%u "
-                 "(BITBLTBUF 0x%llX TRXPOS 0x%llX TRXREG 0x%llX TRXDIR 0x%llX)", sbp, sbw, spsm, ssax, ssay, rrw, rrh,
-                 (unsigned long long)gs.bitbltbuf, (unsigned long long)gs.trxpos, (unsigned long long)gs.trxreg, (unsigned long long)gs.trxdir);
-        if (!told++ && port_gs_backtrace) port_gs_backtrace();
+    } else if (dir == 1) {                            /* local to host: the EE reads the pixels (gs_read) */
+        xr.active = rrw && rrh; xr.x = 0; xr.y = 0; xr.w = rrw; xr.h = rrh; xr.sx = ssax; xr.sy = ssay; xr.psm = spsm; xr.bp = sbp; xr.bw = sbw;
+        st.xfer_out++;
     }
+}
+/* Local to host (TRXDIR 1): up to n bytes of the transfer area into dst, pixels in row order packed as SPSM stores them (4-bit:
+   two per byte, low nibble first; 24-bit: three bytes; little-endian), the inverse of xfer_data. Returns the bytes written;
+   fewer than n once the area is exhausted (the hardware would leave the EE waiting on an empty FIFO). */
+u32 gs_read(void *dst, u32 n)
+{
+    u8 *d = (u8 *)dst; u32 k = 0, bits = psm_bits(xr.psm);
+    while (k < n) {
+        if (rn == 0) {                                /* the next pixel (two for 4-bit formats) into rbuf */
+            u32 v, v2 = 0;
+            if (!xr.active) break;
+            v = px_read(xr.psm, xr.bp, xr.bw, xr.sx + xr.x, xr.sy + xr.y);
+            if (++xr.x >= xr.w) { xr.x = 0; if (++xr.y >= xr.h) xr.active = 0; }
+            if (bits == 4) {
+                if (xr.active) {
+                    v2 = px_read(xr.psm, xr.bp, xr.bw, xr.sx + xr.x, xr.sy + xr.y);
+                    if (++xr.x >= xr.w) { xr.x = 0; if (++xr.y >= xr.h) xr.active = 0; }
+                }
+                rbuf[0] = (u8)((v & 15) | (v2 & 15) << 4); rn = 1;
+            } else {
+                for (u32 j = 0; j < bits / 8; j++) rbuf[bits / 8 - 1 - j] = (u8)(v >> (8 * j));   /* stored reversed: handed out from the end */
+                rn = (int)(bits / 8);
+            }
+        }
+        d[k++] = rbuf[--rn];
+    }
+    return k;
 }
 static void xfer_data(u64 d)                          /* one HWREG doubleword: pixels in row order, DPSM bits each, low first */
 {
@@ -742,7 +768,7 @@ void gs_vsync(void)
 void gs_report(void)
 {
     port_log("gs: %u pixels; primitives point %u line %u strip %u tri %u tristrip %u fan %u sprite %u (textured %u); "
-             "host-to-local %u, local-to-local %u; unsupported texture formats %u",
+             "host-to-local %u, local-to-local %u, local-to-host %u; unsupported texture formats %u",
              st.pixels, st.prims[0], st.prims[1], st.prims[2], st.prims[3], st.prims[4], st.prims[5], st.prims[6], st.sprites_tex,
-             st.xfer_in, st.xfer_ll, st.unsup_psm);
+             st.xfer_in, st.xfer_ll, st.xfer_out, st.unsup_psm);
 }

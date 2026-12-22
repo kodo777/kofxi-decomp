@@ -118,6 +118,44 @@ int FUN_001017f0(void *li, void *image)
     return 0;
 }
 
+/* sceGsExecStoreImage(sp, dst) (0x101970): reads the rectangle described by the sceGsSetDefStoreImage packet sp (BITBLTBUF at
+   +32, TRXREG at +64) back from GS local memory into dst (local to host). Called only by stage_initTextureDescriptors, which
+   uploads PSMT8/PSMT4 stage textures and reads them back as PSMCT32 (the pre-swizzle trick). The MIPS waits for VIF1 DMA (D1)
+   to be idle, masks the FINISH interrupt, sends the packet through VIF1 (DIRECT: the 6 qwords after the VIF codes reach the
+   GIF), waits for FINISH, turns VIF1 and the GS bus around (VIF1_STAT FDR, BUSDIR 1), then takes the data: groups of 8 qwords
+   by D1 DMA to dst, the remaining whole qwords from the VIF1 FIFO, then the byte tail through a stack qword; when the byte
+   count (from SPSM's pixel size) is not a multiple of 16 it first rounds the transfer height up and writes that TRXREG back
+   into the packet (game memory, through the uncached alias), and reads and drops the extra qwords. Then it restores BUSDIR,
+   VIF1_STAT, the interrupt mask and the GS CSR and puts its MSKPATH3 0 qword (0x358440) into the VIF1 FIFO. Returns 0; -1 on
+   a hardware timeout (here: the GS handing out fewer bytes than the transfer needs, which the synchronous GS cannot do for a
+   well-formed packet). A PSM outside the table reads nothing (the MIPS's default case). Game-visible effects: dst, the TRXREG
+   rewrite and the result. */
+int FUN_00101970(void *sp_, int dst_)
+{
+    u64 *sp = (u64 *)sp_;
+    unsigned char *dst = (unsigned char *)dst_, tail[16];
+    int w = (int)(sp[8] & 0xFFF), h = (int)(sp[8] >> 32 & 0xFFF), psm = (int)(sp[4] >> 24 & 0x3F);
+    int bytes, hr, rounded;                           /* bytes to keep; the rounded height and its size in qwords */
+    switch (psm) {
+    case 0x00: case 0x30: bytes = w * h * 4; hr = (h + 3) & 0x1FFC; rounded = (w * hr) >> 2; break;              /* CT32, Z32 */
+    case 0x01: case 0x31: bytes = w * h * 3; hr = (h + 15) & 0x1FF0; rounded = (w * hr * 3) >> 4; break;        /* CT24, Z24 */
+    case 0x02: case 0x0A: case 0x32: case 0x3A: bytes = w * h * 2; hr = (h + 7) & ~7; rounded = (w * hr) >> 3; break;   /* 16-bit */
+    case 0x13: case 0x1B: bytes = w * h; hr = (h + 7) & ~7; rounded = (w * hr) >> 4; break;                    /* T8, T8H */
+    case 0x14: case 0x24: case 0x2C: bytes = (w * h) >> 1; hr = (h + 7) & ~7; rounded = (w * hr) >> 5; break;   /* T4, T4HL, T4HH */
+    default: bytes = 0; hr = h; rounded = 0; break;
+    }
+    int whole = bytes >> 4, rest = bytes & 15, extra = 0;
+    if (rest) { sp[8] = (u64)w | (u64)hr << 32; extra = rounded - whole - 1; }   /* the TRXREG rewrite */
+    port_gif_send((unsigned int)sp_ + 16, 6);
+    if (gs_read(dst, (u32)whole * 16) != (u32)whole * 16 || (rest && gs_read(tail, 16) != 16)) {
+        port_log("sceGsExecStoreImage: the GS handed out fewer bytes than %d (PSM 0x%X, %dx%d): returning -1", bytes, psm, w, h);
+        return -1;
+    }
+    for (int i = 0; i < rest; i++) dst[whole * 16 + i] = tail[i];
+    for (int i = 0; i < extra; i++) gs_read(tail, 16);
+    return 0;
+}
+
 /* (0x1A7D60, name to confirm; called by sys_main) GS local-to-local copy of the 640x448 frame: only when the byte at 0x9CB282
    is set. Builds at 0x1BEFC50 a DMA cnt tag (5 qwords), a GIFtag (NLOOP 4, A+D) and BITBLTBUF (source 0 when a0 != 0, else
    0x1180, width 640; destination 0x2300, width 640), TRXREG 640x448, TRXPOS 0, TRXDIR 2 (local to local), then an end tag at
