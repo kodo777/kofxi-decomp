@@ -1,8 +1,11 @@
-/* NON-MATCHING best attempt: best 98.3%: only diff is loop FUN_0015c870(ent[i].a,.b,.c,.d) arg load order (target d,a,b + c in jal slot; ours c,d,b + a in slot). The order is invariant (explain shows identical findings) under: arg temps in target order d,a,b,c (propagated away), int temp for d, (int)(short) cast on d, short field a + (unsigned short) cast, casted fn-pointer prototype (jalr, 97.8%), local variadic prototype void FUN_0015c870(int, ...) (no change), E157980 *e = &s1->ent[i] in loop, pointer-walk loop e++ (same order, worse regs), short cd[2] array for c/d. #pragma opt_propagation off: worse (370 words); #pragma scheduling off: no change. Conclusion: order comes from call lowering, not source shape; untried: per-unit GAP pad (scripts/padscan.py, human) since stack residue may steer the tie, permuter with arg-type/prototype mutations. */
-/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+/* symbols.h's declarations of these two are renamed out of the way: this unit needs its own. FUN_0015c870 must have its
+ * real variadic prototype here (unsigned short first parameter): it decides the argument load order in the ent loop. */
 #define fx_scriptTask FUN_0015c600_shared_h
+#define FUN_0015c870 FUN_0015c870_shared_h
 #include "symbols.h"
 #undef fx_scriptTask
+#undef FUN_0015c870
+extern int FUN_0015c870(unsigned short, void *, ...);
 #include "scene.h"
 
 typedef struct E157980 { unsigned short a; short pad; int b; short c; short d; } E157980;
@@ -59,9 +62,9 @@ R157980 *FUN_00157980(int a0, R157980 *obj, long long *a2)
         s1->w5a0 = -1;
         if (s1->b59c & 1) {
             for (i = 0; i < s1->b5a8; i++)
-                FUN_0015c870(s1->ent[i].a, s1->ent[i].b, s1->ent[i].c, s1->ent[i].d);
+                FUN_0015c870(s1->ent[i].a, (void *)s1->ent[i].b, s1->ent[i].c, s1->ent[i].d);
         }
-        FUN_0015c870(0x105, side_getMemberTask(s1->dc), 0);
+        FUN_0015c870(0x105, (void *)side_getMemberTask(s1->dc), 0);
     }
     r = fx_createEffectTask(obj, 0, fx_scriptTask, 0, 0, 0);
     if (!r) goto end;
