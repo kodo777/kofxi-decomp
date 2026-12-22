@@ -324,8 +324,8 @@ M1 status (2026-12-20):
     local-to-host request. Fixed in the attempt (31.9% now: one more saved register shifts the allocation; the queue keeps
     59.1% as its recorded best). port/gs now reports, once with the caller, a GIF send that starts inside an unfinished
     PACKED/REGLIST tag. With it the explore run shows the full title (logo, PRESS START BUTTON, (c) SNK PLAYMORE; frame 2900)
-    with no read-back up to frame 3200; the background burst is teal where PCSX2's is red-orange (about 255 minus PCSX2's
-    colour: next renderer item). From frame 3096 the title-demo path reaches two stubs (0x31AD50, 0x3250E0, from the
+    with no read-back up to frame 3200; the teal background is correct for the idle title (it matches the 5-idle-title PCSX2
+    dumps, see 'Idle title' below; the red-orange burst is the screen after START). From frame 3096 the title-demo path reaches two stubs (0x31AD50, 0x3250E0, from the
     0x327240 attempt). Read-back is not needed on the title path so far.
   - 2026-12-22: local-to-host transfers (read-back) in port/gs (`gs_read`: TRXDIR 1 hands the area out in SPSM packing), with
     sceGsSetDefStoreImage (0x1016B0, pure C in port/sdk/pure/libgraph.c, mipsdiff-host 0 differences) and a host
@@ -333,7 +333,9 @@ M1 status (2026-12-20):
     back into the packet, the dropped extra qwords; -1 where the hardware would time out). The only caller is
     stage_initTextureDescriptors (0x309250): stage textures of type 8/4 are uploaded as PSMT8/PSMT4 at block 0x3480 and read
     back as PSMCT32 (the pre-swizzle), so stages need it, not the title. `make -C port gsrbtest` checks the round trip for
-    every PSM size and odd areas; not yet seen in a run (the attract sequence loads no stage in 6000 frames).
+    every PSM size and odd areas; not yet seen in a run: the title path never reads back (frames 2219-3000 byte-identical
+    with and without it, 0 local-to-host transfers) and the attract sequence loads no stage. Next: a stage run through a
+    scripted --pad route into Practice.
 
 ### Temporary port arrangements
 Each goes when its function matches (or its definition is settled); `scripts/passthrough_census.py` lists them (kind dual-decl; 0x324E30 as a known type-used finding).
@@ -359,7 +361,7 @@ start), so it serves as the rasterizer reference: memory card and logo identical
 two fighters and a monkey: PCSX2's sprites look filtered where ours show the texture's doubled texels, which our bilinear path
 reproduces as stored: open); title 198793 differ (the red radial background and PRESS START are missing; the logo matches).
 Correction (2026-12-22, from the user): the third dump is not the idle title but the screen after pressing START (red
-radial burst); the idle title is blue/teal on PCSX2 too, so the port's teal title is likely right. The dump directory is now
+radial burst); the idle title is blue/teal on PCSX2 too, and the port's teal title is right (confirmed by the idle-title dumps below). The dump directory is now
 build/check1/3-after-start; compare the port's idle title against base-title.bin-time visuals (build/mipsdiff/base-title.bin,
 PCSX2 paused at the idle title after the intro cutscene, sha1 194b8379...) before calling anything there a bug.
 Idle title (2026-12-22, the user's dumps build/check1/5-idle-title-a and -b, 8 s apart, before START): the port's own run
