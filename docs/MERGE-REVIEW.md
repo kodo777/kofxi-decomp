@@ -14,7 +14,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x130800-0x130B80 | 3 | menu | menu_resetSelectTimers .. menu_buildRandomTeams | - | - |
 | 0x130B80-0x131170 | 6 | scene | scene_ModeSetup .. scene_CharaSelectExit | - | - |
 | 0x131CD0-0x132290 | 3 | menu | menu_hasAnyCharaUnlock .. menu_clearRandomTeamWork | 0x131170-0x1334A0 not all matched | - |
-| 0x1334A0-0x134660 | 3 | scene | scene_CharaSelectPortraitTask .. scene_CharaSelectPickedTeamTask | - | - |
+| 0x132290-0x134660 | 5 | scene | scene_CharaSelectMoveCursor .. scene_CharaSelectPickedTeamTask | 0x131170-0x1334A0 not all matched | - |
 | 0x137710-0x139D50 | 10 | scene | scene_LeaderSelectCursorTask .. scene_OrderSelectDirectorTask | 0x137260-0x13B890 conflict | - |
 | 0x13B890-0x13D8C0 | 38 | com | com_resetState .. com_getTimeRank | 0x13C980-0x13DA20 not all matched | - |
 | 0x13DA20-0x1419A0 | 53 | com | com_updateRangeZone .. com_checkCondOpDone | 0x13E1D0-0x13E6C0 all matched | - |
@@ -241,4 +241,4 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x357EC0-0x358030 | 4 | unlock | unlock_queueFlag .. unlock_queueByGameCount | - | - |
 | 0x358030-0x358350 | 3 | scene | scene_NewChallenger .. scene_NewChallengerAllUnlockedWait | 0x358030-0x3581E0 all matched | - |
 
-233 runs, 1926 units; 6 reviewed (config/merge_review.tsv).
+233 runs, 1928 units; 6 reviewed (config/merge_review.tsv).
