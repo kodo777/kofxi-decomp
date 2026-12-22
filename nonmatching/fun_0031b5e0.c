@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.0%: only the first 48 instructions differ, 1 word short; frame, spills and the whole packet part match. Fixed: u/v scale is 512.0 (0x4080<<32), not 4.0; g_1dc0370 non-volatile + FUN_00316370 header/tail recipe; first bump t = *(int *volatile *)&g_1dc0370 then t[24] = u0*16; a/r/g/b unsigned, extracted then halved in place (a spills sw not sq); tex2, tex declared before p; r = g = b = chain; float-to-int in x0,x1,y0,y1 order. Left: (1) the target builds 1.0 in s0 before the fptodp call (dsll32 s0; move a0,s0), ours after it in a0. No change: explicit fptodp call, 1 or (double)1.0f, propagated double local, inline helper; k = 1.0; k -= f gives s0 but adds moves; a float local adds a runtime conversion. (2) colour temporaries are a2/a3/t0 in the target, a0/a1/a2 in ours, as if a0 and a1 were busy through the first block; no change: unused 2nd param, loads through arg; worse: nested colour expressions, tex or tex2 loaded after the colours. Next: permuter. Same fixes should apply to sibling 0x31bda0 */
+/* NON-MATCHING best attempt: best 98.9%: same length as the target (493 words); only scheduling and registers of the first block (words 3-37) differ. Fixed: the early 1.0 (dsll32 s0 before fptodp, move a0,s0 after) = file-scope static const double one_ = 1.0 instead of a literal (98.0 -> 98.6, as in sibling 0x31bda0); p = &o->p as a statement after the colour halving, not a declaration initialiser (98.6 -> 98.9, brings lui 0xff up to the target slot). Left: target keeps a0 and a1 out of block 1: temps are a2/a3/t0 where ours uses a0/a1/a2/a3 (0xff000000 in a3, 0xff in a2, col in t0), and col is loaded before tex/tex2 (ours tex, tex2, col). Same residue as sibling 0x31bda0. Not tried on this version: tex/tex2 assigned after col or after the colours, o->col as a struct member repeated instead of the col local, col read through p (p+0x14). Next: these three, then permuter */
 #define g_1dc0370 g_1dc0370_symbols_h
 #include "symbols.h"
 #include "ee_hw.h"
@@ -27,12 +27,14 @@ typedef struct {
     P31b p;
 } O31b;
 
+static const double one_ = 1.0;   /* a literal 1.0 is built after the fptodp call, a const object before it (s0) */
+
 void FUN_0031b5e0(void *arg)
 {
     int x0, x1, y0, y1;
     O31b *o = (O31b *)arg;
     int tex2, tex;
-    P31b *p = &o->p;
+    P31b *p;
     int u0, u1, v0, v1;
     unsigned int r, g, b, a;
     int col;
@@ -53,8 +55,9 @@ void FUN_0031b5e0(void *arg)
     r = (int)(r + 1) >> 1;
     g = (int)(g + 1) >> 1;
     b = (int)(b + 1) >> 1;
+    p = &o->p;
     if (g_9bd9c8 & 2)
-        r = g = b = (unsigned int)(128.0 * (1.0 - *(float *)&g_9bd9c0));
+        r = g = b = (unsigned int)(128.0 * (one_ -*(float *)&g_9bd9c0));
     FUN_003034b0(&c1, &c2, &d);
     if (d < 0.999f) {
         x0 = (unsigned int)(16.0 * (p->f0 - 0.1));

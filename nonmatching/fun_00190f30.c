@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.8%: (1) calls 2/3 pass t1=64 not 0 (target li a5,64; move a7,a5): real arg fix 95.8->98.1; (2) goto-form for fba&4 (if(!(fba&4)) goto off; ... off: flag=0; goto inc; at function end) gives target beqzl+move-in-slot 95.5->95.8 (else-form gives same as plain if); (3) flag=1 moved after the three float->short conversions shortens its live range (degree 26>k) -> flag in a1 98.1->98.8. Left: pure colouring: h (owner->h, propagated temp n57) s2 vs s1 and switch var s2 s1 swapped; s4/s3s swapped (declaring s4 before s3s made it worse, 95.3); lui v0/v1 for g_9bd9b8 at clamp. colorsolve: want n57 before n272 (y addu) and s2 var before n57. Next: h as non-propagated (use owner->h via register var / declare order), y declared earlier, permuter (register-only residue) */
+/* NON-MATCHING best attempt: best 99.0%: declaring s4 before s3s fixes the s3/s4 swap once (g_9bc8b0-g_9bc8a4)/2 has its own short (half, not the reused switch var s2) and h is declared last: 46 -> 35 differing words, 98.8->99.0. Left: h s2 vs target s1, with switch var s2/half/y s1 vs target s2 (one swap); clamp g_9bd9b8 += a1: lui v0 vs v1 and move a0,zero scheduled before the lh. Tried and worse: opt_propagation off (131 words, 8 too long, extra f21 save; h stays a codegen temp), short s2 = s3s + s2 (59 words, addu into v0), short half += s3s (95.3%, 4 words short: no re-extension before addu, so y must stay int). colorsolve: h temp n58 (degree 213) must be coloured before y addu n273 (degree 27, k 25) and half n237. Untried: lower the degree of y below 25 so it leaves simplify earlier; a0=0 after g_9bd9b8 += a1; permuter from this source */
 /* 95.5%: gfx_addSpriteEntryEx a2 is short (unsigned short added andi zero-extends),
  * second/third call y-arg is an int temp (target addu s2 then sign-extends per call).
  * Left: h s1/s2 colouring vs switch var; flag in v0 not a1; `if (!(fba&4)) flag=0`
@@ -34,7 +34,6 @@ extern float g_9bc8a0, g_9bc8a4, g_9bc8a8, g_9bc8b0;
 /* FUN_00190f30 0x190F30, 2192 bytes */
 void FUN_00190f30(HudOwner *owner)
 {
-    Hud *h;
     int col = 0x80fcb212;
     char buf[584];
     L l;
@@ -42,9 +41,10 @@ void FUN_00190f30(HudOwner *owner)
     signed char s3 = 0;
     short a1;
     short a0;
-    short s2, s3s, s4;
+    short s4, s3s, half, s2;
     int y;
     int flag;
+    Hud *h;
 
     h = owner->h;
     l.ents = buf;
@@ -153,7 +153,7 @@ void FUN_00190f30(HudOwner *owner)
     if (g_9bd9b8 < 0) col = 0x800000ff;
     s4 = g_9bc8a0;
     s3s = g_9bc8a4;
-    s2 = (g_9bc8b0 - g_9bc8a4) / 2.0f;
+    half = (g_9bc8b0 - g_9bc8a4) / 2.0f;
     flag = 1;
     if (g_9bda60 < 11 && !(g_1d4d918 & 0x10100)) {
         if (!(h->fba & 4)) goto off;
@@ -165,7 +165,7 @@ void FUN_00190f30(HudOwner *owner)
         if (g_settings.opt3 == 1) {
             gfx_addSpriteEntryEx(&l, 1, s4, s3s, 0.0f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f,
                          128, 128, -1, -1, -1, -1, 64, 64, 0, 0, 0, h->f10, 8192);
-            y = s3s + s2;
+            y = s3s + half;
             gfx_addSpriteEntryEx(&l, 1, s4, y, 0.01f, 0, 64, 128, 64, 0, 0, 0, 1.0f, 1.0f,
                          128, 128, col, col, col, col, 64, 0, 0, 0, 0, h->f10, 8192);
             gfx_addSpriteEntryEx(&l, 3, s4, y, 0.01f, 0, 64, 128, 64, 0, 0, 0, 1.0f, 1.0f,

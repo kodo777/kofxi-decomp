@@ -53,7 +53,7 @@ segments:
       - [0x2F050, c, fun_0012ef50]   # game
       - [0x2F0A0, c, fun_0012efa0]   # game
       - [0x2F0B0, c, fun_0012efb0]   # game
-      - [0x2F0D0, asm, game_12efd0]   # game
+      - [0x2F0D0, c, fun_0012efd0]   # game
       - [0x2F770, c, fun_0012f670]   # game
       - [0x2F800, c, fun_0012f700]   # game
       - [0x2F8F0, c, fun_0012f7f0]   # game
@@ -79,14 +79,14 @@ segments:
       - [0x30FE0, c, scene_charaselect]   # game
       - [0x310A0, c, fun_00130fa0]   # game
       - [0x31200, c, fun_00131100]   # game
-      - [0x31270, asm, game_131170]   # game
+      - [0x31270, c, fun_00131170]   # game
       - [0x31580, c, fun_00131480]   # game
       - [0x31D70, c, fun_00131c70]   # game
       - [0x31DD0, c, fun_00131cd0]   # game
       - [0x31F40, c, fun_00131e40]   # game
       - [0x32340, c, fun_00132240]   # game
       - [0x32390, c, fun_00132290]   # game
-      - [0x326D0, asm, game_1325d0]   # game
+      - [0x326D0, c, fun_001325d0]   # game
       - [0x335A0, c, fun_001334a0]   # game
       - [0x339A0, c, fun_001338a0]   # game
       - [0x34100, c, fun_00134000]   # game
@@ -406,7 +406,7 @@ segments:
       - [0x4AAB0, c, fun_0014a9b0]   # game
       - [0x4AAC0, c, fun_0014a9c0]   # game
       - [0x4AB00, c, fun_0014aa00]   # game
-      - [0x4ABF0, asm, game_14aaf0]   # game
+      - [0x4ABF0, c, fun_0014aaf0]   # game
       - [0x4AC80, c, fun_0014ab80]   # game
       - [0x4AD40, c, fun_0014ac40]   # game
       - [0x4AD70, c, fun_0014ac70]   # game
@@ -574,7 +574,7 @@ segments:
       - [0x57560, c, fun_00157460]   # game
       - [0x57760, c, fun_00157660]   # game
       - [0x578F0, c, fun_001577f0]   # game
-      - [0x57A80, asm, game_157980]   # game
+      - [0x57A80, c, fun_00157980]   # game
       - [0x58040, c, fun_00157f40]   # game
       - [0x58320, c, fun_00158220]   # game
       - [0x58580, c, fun_00158480]   # game
@@ -634,7 +634,7 @@ segments:
       - [0x5C7F0, c, fun_0015c6f0]   # game
       - [0x5C8C0, c, fun_0015c7c0]   # game
       - [0x5C920, c, fun_0015c820]   # game
-      - [0x5C970, asm, game_15c870]   # game
+      - [0x5C970, c, fun_0015c870]   # game
       - [0x5CB40, c, fun_0015ca40]   # game
       - [0x5CB80, c, fun_0015ca80]   # game
       - [0x5CCE0, c, fun_0015cbe0]   # game
@@ -648,7 +648,7 @@ segments:
       - [0x5DD30, c, fun_0015dc30]   # game
       - [0x5E1A0, c, fun_0015e0a0]   # game
       - [0x5E650, c, fun_0015e550]   # game
-      - [0x5E6D0, asm, game_15e5d0]   # game
+      - [0x5E6D0, c, fun_0015e5d0]   # game
       - [0x5EAE0, c, fun_0015e9e0]   # game
       - [0x5EBA0, c, fun_0015eaa0]   # game
       - [0x5EE00, c, fun_0015ed00]   # game
@@ -942,7 +942,7 @@ segments:
       - [0x732C0, c, fun_001731c0]   # game
       - [0x73360, c, fun_00173260]   # game
       - [0x733C0, c, fun_001732c0]   # game
-      - [0x73430, asm, game_173330]   # game
+      - [0x73430, c, fun_00173330]   # game
       - [0x736D0, c, fun_001735d0]   # game
       - [0x73750, c, fun_00173650]   # game
       - [0x738A0, c, fun_001737a0]   # game
@@ -1023,7 +1023,7 @@ segments:
       - [0x789C0, c, fun_001788c0]   # game
       - [0x78A90, c, fun_00178990]   # game
       - [0x78AE0, c, fun_001789e0]   # game
-      - [0x78DF0, asm, game_178cf0]   # game
+      - [0x78DF0, c, fun_00178cf0]   # game
       - [0x7A360, c, fun_0017a260]   # game
       - [0x7A460, c, fun_0017a360]   # game
       - [0x7A4D0, c, fun_0017a3d0]   # game
@@ -1084,7 +1084,7 @@ segments:
       - [0x7C5C0, asm, game_17c4c0]   # game
       - [0x7D0F0, c, fun_0017cff0]   # game
       - [0x7D360, c, fun_0017d260]   # game
-      - [0x7D3E0, asm, game_17d2e0]   # game
+      - [0x7D3E0, c, fun_0017d2e0]   # game
       - [0x7D5F0, c, fun_0017d4f0]   # game
       - [0x7D610, c, fun_0017d510]   # game
       - [0x7D640, c, fun_0017d540]   # game
@@ -1172,7 +1172,7 @@ segments:
       - [0x82AD0, asm, game_1829d0]   # game
       - [0x82D60, c, fun_00182c60]   # game
       - [0x82E40, c, fun_00182d40]   # game
-      - [0x83440, asm, game_183340]   # game
+      - [0x83440, c, fun_00183340]   # game
       - [0x83670, c, fun_00183570]   # game
       - [0x83700, c, fun_00183600]   # game
       - [0x83790, c, fun_00183690]   # game
@@ -1395,7 +1395,7 @@ segments:
       - [0x8F980, c, fun_0018f880]   # game
       - [0x8F9D0, asm, game_18f8d0]   # game
       - [0x8FFB0, c, fun_0018feb0]   # game
-      - [0x901C0, asm, game_1900c0]   # game
+      - [0x901C0, c, fun_001900c0]   # game
       - [0x903F0, c, fun_001902f0]   # game
       - [0x906B0, c, fun_001905b0]   # game
       - [0x90D00, c, fun_00190c00]   # game
@@ -1811,7 +1811,7 @@ segments:
       - [0x1058C0, c, fun_002057c0]   # game
       - [0x105900, c, fun_00205800]   # game
       - [0x105960, c, fun_00205860]   # game
-      - [0x105A60, asm, game_205960]   # game
+      - [0x105A60, c, fun_00205960]   # game
       - [0x105D30, c, fun_00205c30]   # game
       - [0x105D80, c, fun_00205c80]   # game
       - [0x105E60, c, fun_00205d60]   # game
@@ -1831,7 +1831,8 @@ segments:
       - [0x107850, asm, game_207750]   # game
       - [0x107D70, c, fun_00207c70]   # game
       - [0x107DA0, c, fun_00207ca0]   # game
-      - [0x107DF0, asm, game_207cf0]   # game
+      - [0x107DF0, c, fun_00207cf0]   # game
+      - [0x108010, asm, game_207f10]   # game
       - [0x108200, c, fun_00208100]   # game
       - [0x108250, c, fun_00208150]   # game
       - [0x108290, c, fun_00208190]   # game
@@ -1876,12 +1877,13 @@ segments:
       - [0x10A4E0, c, fun_0020a3e0]   # game
       - [0x10A500, c, fun_0020a400]   # game
       - [0x10A520, c, fun_0020a420]   # game
-      - [0x10A560, asm, game_20a460]   # game
+      - [0x10A560, c, fun_0020a460]   # game
       - [0x10A610, c, fun_0020a510]   # game
       - [0x10A760, c, fun_0020a660]   # game
       - [0x10A780, c, fun_0020a680]   # game
       - [0x10A7F0, c, fun_0020a6f0]   # game
       - [0x10AB20, asm, game_20aa20]   # game
+      - [0x10B120, c, fun_0020b020]   # game
       - [0x10B4F0, c, fun_0020b3f0]   # game
       - [0x10B8D0, c, fun_0020b7d0]   # game
       - [0x10B9E0, c, fun_0020b8e0]   # game
@@ -1898,11 +1900,11 @@ segments:
       - [0x10C540, asm, game_20c440]   # game
       - [0x10C650, c, fun_0020c550]   # game
       - [0x10C700, c, fun_0020c600]   # game
-      - [0x10C860, asm, game_20c760]   # game
+      - [0x10C860, c, fun_0020c760]   # game
       - [0x10CC50, c, fun_0020cb50]   # game
       - [0x10CD40, c, fun_0020cc40]   # game
       - [0x10CE00, c, fun_0020cd00]   # game
-      - [0x10CEE0, asm, game_20cde0]   # game
+      - [0x10CEE0, c, fun_0020cde0]   # game
       - [0x10D130, c, fun_0020d030]   # game
       - [0x10D230, c, fun_0020d130]   # game
       - [0x10D420, c, fun_0020d320]   # game
@@ -2090,7 +2092,7 @@ segments:
       - [0x207450, c, fun_00307350]   # game
       - [0x207490, c, fun_00307390]   # game
       - [0x207710, c, fun_00307610]   # game
-      - [0x207730, asm, game_307630]   # game
+      - [0x207730, c, fun_00307630]   # game
       - [0x2077D0, c, fun_003076d0]   # game
       - [0x207900, c, fun_00307800]   # game
       - [0x207970, c, fun_00307870]   # game
@@ -2155,7 +2157,8 @@ segments:
       - [0x20D8D0, c, fun_0030d7d0]   # game
       - [0x20D930, c, fun_0030d830]   # game
       - [0x20DB70, c, fun_0030da70]   # game
-      - [0x20E9C0, asm, game_30e8c0]   # game
+      - [0x20E9C0, c, fun_0030e8c0]   # game
+      - [0x20FA70, asm, game_30f970]   # game
       - [0x210020, c, fun_0030ff20]   # game
       - [0x2102B0, c, fun_003101b0]   # game
       - [0x2104E0, c, fun_003103e0]   # game
@@ -2172,7 +2175,7 @@ segments:
       - [0x211BE0, c, fun_00311ae0]   # game
       - [0x211D00, c, fun_00311c00]   # game
       - [0x211F90, c, fun_00311e90]   # game
-      - [0x211FB0, asm, game_311eb0]   # game
+      - [0x211FB0, c, fun_00311eb0]   # game
       - [0x212050, c, fun_00311f50]   # game
       - [0x212200, c, fun_00312100]   # game
       - [0x212240, c, fun_00312140]   # game
@@ -2199,7 +2202,7 @@ segments:
       - [0x21C980, c, fun_0031c880]   # game
       - [0x21CAD0, asm, game_31c9d0]   # game
       - [0x21D690, c, fun_0031d590]   # game
-      - [0x21D9F0, asm, game_31d8f0]   # game
+      - [0x21D9F0, c, fun_0031d8f0]   # game
       - [0x21E090, c, fun_0031df90]   # game
       - [0x21E1F0, asm, game_31e0f0]   # game
       - [0x21E5E0, c, fun_0031e4e0]   # game
@@ -2209,7 +2212,7 @@ segments:
       - [0x21E920, asm, game_31e820]   # game
       - [0x21EB20, c, fun_0031ea20]   # game
       - [0x21EB70, c, fun_0031ea70]   # game
-      - [0x21EB90, asm, game_31ea90]   # game
+      - [0x21EB90, c, fun_0031ea90]   # game
       - [0x21EC30, c, fun_0031eb30]   # game
       - [0x21EFB0, c, fun_0031eeb0]   # game
       - [0x21F060, c, fun_0031ef60]   # game
@@ -2282,7 +2285,7 @@ segments:
       - [0x224360, c, fun_00324260]   # game
       - [0x224F30, asm, game_324e30]   # game
       - [0x2251E0, asm, lib_3250e0]
-      - [0x227340, asm, game_327240]   # game
+      - [0x227340, c, fun_00327240]   # game
       - [0x227D80, c, fun_00327c80]   # game
       - [0x227D90, c, fun_00327c90]   # game
       - [0x227DA0, c, fun_00327ca0]   # game
@@ -2435,7 +2438,11 @@ segments:
       - [0x22D510, c, fun_0032d410]   # game
       - [0x22DD80, c, fun_0032dc80]   # game
       - [0x22DFE0, c, fun_0032dee0]   # game
-      - [0x22E1F0, asm, game_32e0f0]   # game
+      - [0x22E1F0, c, fun_0032e0f0]   # game
+      - [0x22E460, c, fun_0032e360]   # game
+      - [0x22E6E0, c, fun_0032e5e0]   # game
+      - [0x22EB10, c, fun_0032ea10]   # game
+      - [0x22EF30, asm, game_32ee30]   # game
       - [0x22F5B0, c, fun_0032f4b0]   # game
       - [0x22F7E0, asm, game_32f6e0]   # game
       - [0x22FB10, c, fun_0032fa10]   # game
@@ -2456,6 +2463,7 @@ segments:
       - [0x230430, c, fun_00330330]   # game
       - [0x2304D0, c, fun_003303d0]   # game
       - [0x230A70, asm, game_330970]   # game
+      - [0x230E40, c, fun_00330d40]   # game
       - [0x231280, c, fun_00331180]   # game
       - [0x231560, c, fun_00331460]   # game
       - [0x231860, c, fun_00331760]   # game
@@ -2538,7 +2546,7 @@ segments:
       - [0x23AEB0, c, fun_0033adb0]   # game
       - [0x23AF30, asm, game_33ae30]   # game
       - [0x23B5E0, c, fun_0033b4e0]   # game
-      - [0x23B5F0, asm, game_33b4f0]   # game
+      - [0x23B5F0, c, fun_0033b4f0]   # game
       - [0x23BB10, c, fun_0033ba10]   # game
       - [0x23BB40, c, fun_0033ba40]   # game
       - [0x23BB50, c, fun_0033ba50]   # game
@@ -2731,6 +2739,7 @@ segments:
       - [0x2488C0, c, fun_003487c0]   # game
       - [0x248930, c, fun_00348830]   # game
       - [0x248A60, asm, game_348960]   # game
+      - [0x248BF0, c, fun_00348af0]   # game
       - [0x248CB0, c, fun_00348bb0]   # game
       - [0x248E40, c, fun_00348d40]   # game
       - [0x248E80, c, fun_00348d80]   # game
@@ -2790,7 +2799,7 @@ segments:
       - [0x24C3C0, c, fun_0034c2c0]   # game
       - [0x24C550, c, fun_0034c450]   # game
       - [0x24C5E0, c, fun_0034c4e0]   # game
-      - [0x24C6D0, asm, game_34c5d0]   # game
+      - [0x24C6D0, c, fun_0034c5d0]   # game
       - [0x24C850, c, fun_0034c750]   # game
       - [0x24C970, c, fun_0034c870]   # game
       - [0x24C9C0, c, fun_0034c8c0]   # game
@@ -2927,7 +2936,7 @@ segments:
       - [0x255FD0, c, fun_00355ed0]   # game
       - [0x256100, asm, game_356000]   # game
       - [0x2562A0, c, fun_003561a0]   # game
-      - [0x256560, asm, game_356460]   # game
+      - [0x256560, c, fun_00356460]   # game
       - [0x2566F0, c, fun_003565f0]   # game
       - [0x256900, c, fun_00356800]   # game
       - [0x2569C0, c, fun_003568c0]   # game
@@ -2994,7 +3003,8 @@ segments:
       - [0x2D0D70, .data, fun_00320900]
       - [0x2D0DC0, data, data15]
       - [0x2D0DF0, .data, fun_00321ec0]
-      - [0x2D0E20, data, data16]
+      - [0x2D0E20, .data, fun_00327240]
+      - [0x2D0E40, data, data16]
       - [0x2D17D0, .data, fun_00329960]
       - [0x2D1820, data, data17]
       - [0x2D4800, rodatabin, rodata0]
@@ -3042,64 +3052,67 @@ segments:
       - [0x2DD1B0, .rodata, fun_00150cc0]
       - [0x2DD1F4, rodatabin, rodata14]
       - [0x2DD350, .rodata, fun_00157120]
-      - [0x2DD390, rodatabin, rodata15]
+      - [0x2DD390, .rodata, fun_00157980]
       - [0x2DD3B0, .rodata, fun_00157f40]
       - [0x2DD3D0, .rodata, fun_001588e0]
-      - [0x2DD3F4, rodatabin, rodata16]
+      - [0x2DD3F4, rodatabin, rodata15]
       - [0x2DD400, .rodata, fun_00159790]
       - [0x2DD420, .rodata, fun_0015d110]
-      - [0x2DD42C, rodatabin, rodata17]
+      - [0x2DD42C, rodatabin, rodata16]
       - [0x2DD450, .rodata, scene_leaderselectb]
-      - [0x2DD460, rodatabin, rodata18]
+      - [0x2DD460, rodatabin, rodata17]
       - [0x2DD4E0, .rodata, fun_0015dc30]
-      - [0x2DD50C, rodatabin, rodata19]
+      - [0x2DD50C, rodatabin, rodata18]
       - [0x2DD560, .rodata, fun_0016b500]
-      - [0x2DD584, rodatabin, rodata20]
+      - [0x2DD584, rodatabin, rodata19]
       - [0x2DD5D0, .rodata, scene_cntdemoa]
-      - [0x2DD5E0, rodatabin, rodata21]
+      - [0x2DD5E0, rodatabin, rodata20]
       - [0x2DD5F0, .rodata, fun_00171b30]
       - [0x2DD620, .rodata, fun_00171be0]
       - [0x2DD650, .rodata, fun_00171cb0]
       - [0x2DD680, .rodata, fun_00171d40]
-      - [0x2DD6B0, rodatabin, rodata22]
+      - [0x2DD6B0, rodatabin, rodata21]
       - [0x2DD7A0, .rodata, fun_00175ee0]
-      - [0x2DD7C4, rodatabin, rodata23]
+      - [0x2DD7C4, rodatabin, rodata22]
       - [0x2DE7F0, .rodata, fun_0017ec90]
-      - [0x2DE814, rodatabin, rodata24]
+      - [0x2DE814, rodatabin, rodata23]
       - [0x2DE820, .rodata, fun_00180ba0]
       - [0x2DE860, .rodata, fun_00182330]
-      - [0x2DE880, rodatabin, rodata25]
+      - [0x2DE880, .rodata, fun_00183340]
+      - [0x2DE89C, rodatabin, rodata24]
       - [0x2DE8A0, .rodata, fun_00184cc0]
       - [0x2DE8E0, .rodata, fun_001897f0]
       - [0x2DE920, .rodata, fun_0018db40]
       - [0x2DE960, .rodata, fun_0018ec60]
-      - [0x2DE9BC, rodatabin, rodata26]
+      - [0x2DE9BC, rodatabin, rodata25]
       - [0x2DEA10, .rodata, fun_00198140]
-      - [0x2DEA1C, rodatabin, rodata27]
+      - [0x2DEA1C, rodatabin, rodata26]
       - [0x2DEAA0, .rodata, fun_001986e0]
-      - [0x2DED14, rodatabin, rodata28]
+      - [0x2DED14, rodatabin, rodata27]
       - [0x2DF060, .rodata, fun_0019c400]
       - [0x2DF080, .rodata, fun_0019d430]
-      - [0x2DF0A8, rodatabin, rodata29]
+      - [0x2DF0A8, rodatabin, rodata28]
       - [0x2DF0B0, .rodata, fun_0019d740]
-      - [0x2DF404, rodatabin, rodata30]
+      - [0x2DF404, rodatabin, rodata29]
       - [0x2DF410, .rodata, fun_0019f780]
-      - [0x2DF470, rodatabin, rodata31]
+      - [0x2DF470, rodatabin, rodata30]
       - [0x2DF490, .rodata, fun_001a1550]
-      - [0x2DF4B4, rodatabin, rodata32]
+      - [0x2DF4B4, rodatabin, rodata31]
       - [0x2E6960, .rodata, fun_001a3db0]
-      - [0x2E69B4, rodatabin, rodata33]
+      - [0x2E69B4, rodatabin, rodata32]
       - [0x2EF8C0, .rodata, fun_002067b0]
       - [0x2EF8E0, .rodata, fun_00206b30]
-      - [0x2EF8F8, rodatabin, rodata34]
+      - [0x2EF8F8, rodatabin, rodata33]
       - [0x2EFA80, .rodata, fun_0020a510]
-      - [0x2EFAA0, rodatabin, rodata35]
+      - [0x2EFAA0, rodatabin, rodata34]
       - [0x303170, .rodata, fun_002fe460]
-      - [0x3031D4, rodatabin, rodata36]
+      - [0x3031D4, rodatabin, rodata35]
       - [0x303360, .rodata, fun_00301ae0]
-      - [0x303394, rodatabin, rodata37]
+      - [0x303394, rodatabin, rodata36]
       - [0x303740, .rodata, fun_0030da70]
-      - [0x303778, rodatabin, rodata38]
+      - [0x303778, rodatabin, rodata37]
+      - [0x303780, .rodata, fun_0030e8c0]
+      - [0x3037B8, rodatabin, rodata38]
       - [0x303870, .rodata, fun_00311a40]
       - [0x303880, .rodata, fun_003122f0]
       - [0x3038A8, rodatabin, rodata39]

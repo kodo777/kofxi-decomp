@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.0%: length (476 words), frame, spills, fade block and the whole packet part have the right code; only scheduling and registers of the first block (words 3-53) differ. Fixed: FUN_00316370 recipe (non-volatile g_1dc0370, header, tail order, void *arg); first bump t = *(int *volatile *)&g_1dc0370; r,g,b,a unsigned declared in that order; the early 1.0 (dsll32 s0 before fptodp, move a0,s0 after) comes from a file-scope static const double one_ = 1.0 instead of a literal: this should also fix sibling 0x31b5e0 item (1). p = &o->p as a statement after the tbl initialiser (not a declaration initialiser) fixes the lui order and v0 reuse. Left: target keeps a0 and a1 busy through block 1 (temps a2/v1, idx and col in a3, tbl address in t0); ours still uses a1/a0. Same 476 words: tex;w;p;in-place halving 95.6%, there a comes before r as in the target but tex loads before idx. No effect on the 1.0: volatile read, k local, inline helper, 1.0L, explicit dpsub/cvt calls; opt_propagation off breaks the function (450 words). No effect on block 1: o assigned late, const tbl, typed param, two reused temps. For a match the unit also needs its table template: fn.py start with --rodata 0x3D0930 0x3D0944 (not tried). Next: permuter */
+/* NON-MATCHING best attempt: best 99.6%: 477 words against 476; the whole function has the right code except one extra move in the fade block (move s0,v0 after dpsub; then lui v0/move a1,s0 where the target has lui v1/move a1,v0); all branch-target diffs follow from it. Block 1 solved (96 -> 99.6): a0/a1 are out of block 1 because they stay live into the first call, written as void f(void *arg, int n) with fptodp(arg, n, x) called explicitly (int n is a guess, only the register liveness is evidenced), plus statement order w = tbl[o->idx]; tex; a,r,g,b; p. Sibling 0x31b5e0 has the same a0/a1 residue: try it there. The explicit call moves the 1.0 after it (one_ - call(): 475 words, no s0); double k = one_; k = k - call(); 128.0 * k puts the 1.0 back early in s0 but k then stays in s0 (the extra move). k with a single assignment (128.0 * (k - call())) is propagated and is late again. Not tried: k assigned twice with the difference in another variable (e = k - call()), explicit dpsub(one_, call()), static inline sub(x, y), 1.0 as a long constant with long prototypes. Use fn.py start with --rodata 0x3D0930 0x3D0944 (table template; the unit builds and links with it). Next: these with fn.py explain --src, then permuter */
 #define g_1dc0370 g_1dc0370_symbols_h
 #include "symbols.h"
 #include "ee_hw.h"
@@ -29,7 +29,9 @@ typedef struct {
 static const double one_ = 1.0;   /* a literal 1.0 is built after the fptodp call, a const object before it (s0) */
 
 /* FUN_0031bda0 0x31BDA0, 1904 bytes */
-void FUN_0031bda0(void *arg)
+/* arg and n stay live (a0, a1) into the first call: this keeps both registers out of block 1, as in the target */
+extern double fptodp(void *, int, float);
+void FUN_0031bda0(void *arg, int n)
 {
     int w;
     int x0, x1, y0, y1;
@@ -47,15 +49,19 @@ void FUN_0031bda0(void *arg)
     int *t;
 
 #define COL (*(int *)((char *)o + 36))
+    w = tbl[o->idx];
     tex = o->tex;
     a = (int)(((unsigned)(COL & 0xff000000) >> 24) + 1) >> 1;
     r = (((COL & 0xff0000) >> 16) + 1) >> 1;
     g = (((COL & 0xff00) >> 8) + 1) >> 1;
     b = ((COL & 0xff) + 1) >> 1;
-    w = tbl[o->idx];
     p = &o->p;
-    if (g_9bd9c8 & 2)
-        r = g = b = (unsigned int)(128.0 * (one_ - *(float *)&g_9bd9c0));
+    if (g_9bd9c8 & 2) {
+        double k = one_;
+
+        k = k - fptodp(arg, n, *(float *)&g_9bd9c0);
+        r = g = b = (unsigned int)(128.0 * k);
+    }
     FUN_003034b0(&c1, &c2, &d);
     if (d < 0.999f) {
         x0 = (unsigned int)(16.0 * (p->f0 - 0.1));

@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 89.9% (1024 vs 1000 bytes): fixed since 81.5%: g_9cb280 if inverted (if (g!=0) divide else plain) gives the target's then=divide layout; tail-1 quad is a separate symbol g_70000710 (declared __int128 in symbols.h; lui per access, value 0x70000000 not CSEd with the address); s = y*16+0x7100; s = ((s-0x8000)*448)/480+0x8000 two statements stops the -0xf00 fold; switch default:v=1/case 0:v=1/case 1: case 2: v=2 (case 1 before 2 gives the target's compare order 2 then 1). v=1 init + empty case 0 was worse (83.8%: drops default/case0 b blocks). ((__int128*)g_700000d0)[20*5] hoisted the address into s1 (worse). Still differs: both g_9cb280 ifs use beqz+nop where target has beqzl with else's first insn (sll) in the slot (+24 bytes of nops: try no_branch_likely off / pragma, or else-block shape), switch case-2/1 block lacks the target's b to the join with li v=2 in its slot (ours falls through + nop), constants/v in a1 vs v1, x/y in a0/v1 vs a1/a0 (colorsolve: declare/create y before v) */
+/* NON-MATCHING best attempt: best 99.1% (992 vs 1000 bytes), 89.9% -> 99.1%: ONE cause left, the constant fold in e31e_scrY: target addiu +0x7100 then addiu -0x8000, ours folds both to addiu -0xf00 (2 words wrong + 2 missing, offsets 154/15c and 244/24c); other listed diffs are only branch offsets and a4-a7 vs t0-t3 register names. What fixed the rest: (1) static inline size helper, switch with case 0: return 1 / case 1,2: return 2 / default: return 1 LAST (the emptied default block after case 2 keeps the target's b with li v1,2 in its slot; default first or a dead return after the switch lost it); no default at all = v live over the loop, worse; (2) static inline scrY with a TERNARY on g_9cb280 (if/else puts an aligned label nop at the else head, so beqz+nop; the ternary gives beqzl with the moved sll); (3) int x, y, v order, n++ after the g_1dc0370 += 4, no opt_rebuildconditionals pragma. Fold still there with, inside the ternary: plain ((y-0x8000)*448)/480; (s=y, ((s-0x8000)...)); (s=y, s=((s-0x8000)...)); (s=y, s=s-0x8000, ...). y -= 0x8000 on the parameter stops the argument substitution (133 words). No fold in if/else statement form (s=E; s=f(s); return s). Untried: assignment embedded in both arms as a macro, CONV(s = y*16+0x7100) as in nonmatching/fun_0032e5e0.c; ((s=y)-0x8000); (int)((unsigned)y-0x8000); nested inline sc(y) with statements called in the ternary arm; s = g ? .. : ..; store s after */
 #include "symbols.h"
 #include "ee_hw.h"
 
@@ -8,9 +8,27 @@ extern void FUN_00102810();
 typedef struct { float x, y, f; int pad; unsigned char t; } E31e;
 typedef struct { E31e *list; float key; } A31e;
 
+static inline int e31e_size(E31e *e)
+{
+    switch (e->t) {
+    case 0:
+        return 1;
+    case 1:
+    case 2:
+        return 2;
+    default:
+        return 1;
+    }
+}
+
+static inline int e31e_scrY(int y)
+{
+    int s;
+    return g_9cb280 != 0 ? (s = y, s = s - 0x8000, (s * 448) / 480 + 0x8000) : y;
+}
+
 /* FUN_0031e0f0 0x31E0F0, 1008 bytes */
 #pragma push
-#pragma opt_rebuildconditionals off
 void FUN_0031e0f0(A31e *a)
 {
     int i;
@@ -20,21 +38,9 @@ void FUN_0031e0f0(A31e *a)
     g_1dc0370 = (int *)g_700000d0;
     for (i = 0; i < 100; i++, e++) {
         if (e->f == key) {
-            int v;
-            int x, y, s;
+            int x, y, v;
             int *q;
-            switch (e->t) {
-            default:
-                v = 1;
-                break;
-            case 0:
-                v = 1;
-                break;
-            case 1:
-            case 2:
-                v = 2;
-                break;
-            }
+            v = e31e_size(e);
             x = (int)e->x;
             y = (int)e->y;
             if (v == 2) {
@@ -49,13 +55,7 @@ void FUN_0031e0f0(A31e *a)
             g_1dc0370[2] = 255;
             g_1dc0370[3] = 128;
             q = g_1dc0370; g_1dc0370 = q + 4; q[4] = x * 16 + 0x6c00;
-            if (g_9cb280 != 0) {
-                s = y * 16 + 0x7100;
-                s = ((s - 0x8000) * 448) / 480 + 0x8000;
-            }
-            else
-                s = y * 16 + 0x7100;
-            g_1dc0370[1] = s;
+            g_1dc0370[1] = e31e_scrY(y * 16 + 0x7100);
             g_1dc0370[2] = -22477;
             g_1dc0370[3] = 0;
             q = g_1dc0370; g_1dc0370 = q + 4; q[4] = 255;
@@ -63,17 +63,11 @@ void FUN_0031e0f0(A31e *a)
             g_1dc0370[2] = 255;
             g_1dc0370[3] = 128;
             q = g_1dc0370; g_1dc0370 = q + 4; q[4] = (x + v) * 16 + 0x6c00;
-            if (g_9cb280 != 0) {
-                s = (y + v) * 16 + 0x7100;
-                s = ((s - 0x8000) * 448) / 480 + 0x8000;
-            }
-            else
-                s = (y + v) * 16 + 0x7100;
-            n++;
-            g_1dc0370[1] = s;
+            g_1dc0370[1] = e31e_scrY((y + v) * 16 + 0x7100);
             g_1dc0370[2] = -22477;
             g_1dc0370[3] = 0;
             g_1dc0370 += 4;
+            n++;
             if (n >= 20) {
                 g_700000c0 = 0;
                 *(int *)&g_700000c0 = 20 * 5 + 0x10000000;

@@ -1,15 +1,16 @@
-/* NON-MATCHING best attempt: best 91.9%: (int)(py[n]*16+0x7100-0x8000u) in the XY then-arm keeps target's separate addiu 0x7100/addiu -0x8000 (91.1 -> 91.9; ours 3040 vs 3056 bytes). Left: r/g/b/w16/h16 still sq-spilled where target uses sw (target computes al/r/b/g straight to sw slots), GIF tag block order around g_1dc0370 differs, f8&0xffffff is dsll32/dsrl32 in target. Tried: static inline adjY() helper 82.2%, al/r/b/g as single expressions 91.7%. Untried: unsigned f8/col, r/g/b as unsigned char/short. */
+/* NON-MATCHING best attempt: best 98.8%: size equal (3056), only registers and one schedule left. (1) corner loop tail: target has px reload in a2 and slti v1 scheduled before the two addu; ours px v1, slti v0 after the stores; (2) DMA poll and the x/y/i/j reloads after it: target a2, ours a0; (3) s0/s1 swap of literal 8 vs g_1dc0370 pointer at 0x313C94-0x313D30. Fixed (91.9 -> 98.8): FUN_00316370 recipe (non-volatile g_1dc0370, unsigned r/g/b and w16/h16, void *arg cast to a local declared after stride, slot order = declaration order), tx*fc + ty*fs order, two-step colour maths (raw values first, then +1 >> 1), tag held in an unsigned __int128 local = pcpyld plus pointer reload (97.3 -> 98.8; the cast alone is folded). Untried: px += before py +=, EE_HW_R32 poll on this shape, per-corner locals, permuter (register-only). */
 /* Rotated sprite-tile drawer; layout follows FUN_00312cb0 (nonmatching sibling) plus a 4-corner rotation. */
 #define FUN_001014c8 FUN_001014c8_symbols_h
+#define g_1dc0370 g_1dc0370_symbols_h
 #include "symbols.h"
 #include "ee_hw.h"
 #undef FUN_001014c8
+#undef g_1dc0370
+extern int *g_1dc0370;   /* not volatile here: the target keeps using the pointer it just stored */
 
 #pragma pack(1)
 typedef struct { char pad; int v; } Unal;
 #pragma pack()
-
-typedef __int128 Q;
 
 typedef struct {
     char pad[0xc];
@@ -45,58 +46,57 @@ int gfx_texSizeLog2(int a);
 float math_cosDeg(int a);
 
 #define RGBA \
-    t = g_1dc0370; \
-    g_1dc0370 = t + 4; \
-    t[4] = r; \
+    *(g_1dc0370 += 4) = r; \
     g_1dc0370[1] = g; \
     g_1dc0370[2] = b; \
     g_1dc0370[3] = al;
 
 #define UV(u, v) \
-    t = g_1dc0370; \
-    g_1dc0370 = t + 4; \
-    t[4] = (u); \
+    *(g_1dc0370 += 4) = (u); \
     g_1dc0370[1] = (v); \
     g_1dc0370[2] = 0; \
     g_1dc0370[3] = 0;
 
 #define XY(n) \
-    t = g_1dc0370; \
-    g_1dc0370 = t + 4; \
-    t[4] = px[n] * 16 + 0x6c00; \
+    *(g_1dc0370 += 4) = px[n] * 16 + 0x6c00; \
     g_1dc0370[1] = g_9cb280 ? ((int)(py[n] * 16 + 0x7100 - 0x8000u) * 0x1c0 / 480 + 0x8000) & ~0xF : py[n] * 16 + 0x7100; \
     g_1dc0370[2] = -0x57cd; \
     g_1dc0370[3] = 0;
 
-/* 91.9%: (int)(py*16 + 0x7100 - 0x8000u) keeps the target's separate addiu 0x7100 / addiu -0x8000 (91.1 -> 91.9).
- * Tried: static inline adjY(v) helper (82.2%), r/g/b/al as one expression each (91.7%). */
+/* 98.8%. Declaration order w16..stride, a (cast from void *arg), x, al, r, g, b gives the target's spill slots.
+ * The 128-bit local `tag` gives the pcpyld and the g_1dc0370 reload after it (97.3 -> 98.8); a cast alone is folded here.
+ * Left, registers only: a2 vs v1/a0 (px reload in the corner loop, DMA poll, x/y/i/j reloads), s0/s1 swap at 0x313C94. */
 /* FUN_00313590 0x313590, 3056 bytes */
-void FUN_00313590(SprArg *a)
+void FUN_00313590(void *arg)
 {
+    unsigned int w16, h16;
+    unsigned int i, j;
+    int x0, y;
+    int stepX, stepY;
+    int w, h;
+    int stride;
+    SprArg *a = (SprArg *)arg;
+    int x;
+    int al;
+    unsigned int r, g, b;
     SprHdr *hdr = a->hdr;
     unsigned int nx = hdr->nx;
     unsigned int ny = hdr->ny;
-    int w = hdr->w;
-    int h = hdr->h;
-    char *src = (char *)hdr + hdr->ofs;
-    int stride;
-    int x0, y;
-    int stepX, stepY;
-    int w16, h16;
-    int col;
-    int f8;
-    int r, g, b, al;
+    char *src;
     int k;
-    unsigned int i, j;
-    int x;
     int n;
     int cx, cy;
     int tx, ty;
     float fc, fs;
     int px[4], py[4];
-    int *t;
+    long *d;
     long *p;
+    long tex;
+    unsigned __int128 tag;
 
+    w = hdr->w;
+    h = hdr->h;
+    src = (char *)hdr + hdr->ofs;
     stride = w * h * 2;
     if (hdr->type == 2) {
         stride = w * h * 4;
@@ -118,19 +118,17 @@ void FUN_00313590(SprArg *a)
         y += a->dy;
         stepY = -stepY;
     }
-    col = a->col;
-    f8 = a->f8;
-    al = (col & 0xff000000) >> 24;
-    r = (col & 0xff0000) >> 16;
-    g = (col & 0xff00) >> 8;
-    b = col & 0xff;
+    al = (unsigned)(a->col & 0xff000000) >> 24;
+    r = (a->col & 0xff0000) >> 16;
+    g = (a->col & 0xff00) >> 8;
+    b = a->col & 0xff;
     al = (al + 1) >> 1;
-    r = (r + 1) >> 1;
-    b = (b + 1) >> 1;
-    g = (g + 1) >> 1;
+    r = (int)(r + 1) >> 1;
+    g = (int)(g + 1) >> 1;
+    b = (int)(b + 1) >> 1;
     k = 0;
-    if (f8 & 0xffffff) {
-        int fa = (f8 & 0xff0000) >> 16;
+    if (a->f8 & 0xffffff) {
+        int fa = (a->f8 & 0xff0000) >> 16;
         k = 3;
         al += fa >> 1;
     }
@@ -151,7 +149,7 @@ void FUN_00313590(SprArg *a)
                 tx = px[n];
                 ty = py[n];
                 px[n] = (unsigned)(tx * fs - ty * fc + 0.5);
-                py[n] = (unsigned)(ty * fs + tx * fc + 0.5);
+                py[n] = (unsigned)(tx * fc + ty * fs + 0.5);
                 py[n] += cy;
                 px[n] += cx;
             }
@@ -170,30 +168,30 @@ void FUN_00313590(SprArg *a)
                 g_1da4790 = (unsigned short *)src;
             }
             src += stride;
-            p = (long *)g_700000d0;
-            g_1dc0370 = (int *)p;
-            p[0] = 0x1000000000000004L;
-            p[1] = 0xe;
-            p[2] = 0;
-            p[3] = 0x3f;
-            p = (long *)(g_1dc0370 + 8);
+            g_1dc0370 = (int *)g_700000d0;
+            d = (long *)g_1dc0370;
+            d[0] = 0x1000000000000004L;
+            d[1] = 0xe;
+            d[2] = 0;
+            d[3] = 0x3f;
+            p = (long *)(*(int *volatile *)&g_1dc0370 + 8);
             g_1dc0370 = (int *)p;
             if (hdr->type != 2) {
-                *p = ((long)k << 35) | (((long)gfx_texSizeLog2(w) << 26) | 0x213480 | ((long)gfx_texSizeLog2(h) << 30) | 0x400000000L) | 0x2000000000000000L;
+                tex = ((long)gfx_texSizeLog2(w) << 26) | 0x213480;
+                *p = ((long)k << 35) | (tex | ((long)gfx_texSizeLog2(h) << 30) | (4L << 32)) | (0x20000000L << 32);
             } else {
-                *p = ((long)k << 35) | (((long)gfx_texSizeLog2(w) << 26) | 0x13480 | ((long)gfx_texSizeLog2(h) << 30) | 0x400000000L) | 0x2000000000000000L;
+                tex = ((long)gfx_texSizeLog2(w) << 26) | 0x13480;
+                *p = ((long)k << 35) | (tex | ((long)gfx_texSizeLog2(h) << 30) | (4L << 32)) | (0x20000000L << 32);
             }
-            p = (long *)g_1dc0370;
-            p[1] = 6;
-            p[2] = 0;
-            p[3] = 0x14;
-            p[4] = 5;
-            p[5] = 8;
-            p[6] = 0xc0aa400000008001L;
-            p[7] = 0x513513513513L;
-            t = g_1dc0370;
-            g_1dc0370 = t + 16;
-            t[16] = 8;
+            ((long *)g_1dc0370)[1] = 6;
+            ((long *)g_1dc0370)[2] = 0;
+            ((long *)g_1dc0370)[3] = 0x14;
+            ((long *)g_1dc0370)[4] = 5;
+            ((long *)g_1dc0370)[5] = 8;
+            tag = 0xc0aa400000008001UL;
+            ((long *)g_1dc0370)[6] = tag;
+            ((long *)g_1dc0370)[7] = 0x513513513513L;
+            *(g_1dc0370 += 16) = 8;
             g_1dc0370[1] = 8;
             g_1dc0370[2] = 0;
             g_1dc0370[3] = 0;
@@ -208,15 +206,15 @@ void FUN_00313590(SprArg *a)
             UV(w16, h16)
             RGBA
             XY(3)
-            *(Q *)0x700001f0 = 0;
-            *(int *)0x700001f0 = 0x70000000;
-            *(Q *)0x700000c0 = 0;
-            *(int *)0x700000c0 = 0x10000012;
             g_1dc0370 += 4;
+            g_700000c0 = 0;
+            *(int *)&g_700000c0 = 0x10000012;
+            g_700001f0 = 0;
+            *(int *)&g_700001f0 = 0x70000000;
             FUN_0010cee0(0);
             FUN_00102810(g_9be688, &g_700000c0);
-            while (EE_HW_R32(D2_CHCR) & 0x100)
-                ;
+            while (g_1000a000 & 0x100) {
+            }
             x += stepX;
         }
         y += stepY;

@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 92.3% (was 91.4%): init order X[3]=X[2]=x+w; X[1]=X[0]=x; then cy, Y[2],Y[0],Y[3],Y[1] (after cx) gained 0.9; px=X/py=Y user vars indexed px[i]/py[i] declared before p did NOT replace the strength-reduced temp @64 (colorsolve unchanged); a pointer loop (*px++) gets fully unrolled (52.8%, 2000 bytes) - keep the indexed loop. Remaining is register colouring only: arg homes target x=s4,y=s3,w=s1,h=s0,p=s2 (ours x=s2,y=s1,w=s0,h=s3,p=s4); colorsolve says p's cost 126 (all the stores through q/p) must drop to ~5, i.e. in the target the store base is probably a different variable than the one loaded from g_1c0a470/460 (untried: separate non-coalescing pointer for the stores), and the X/Y stores still schedule X[1],X[0] before X[3],X[2]. Untried: permuter. */
+/* NON-MATCHING best attempt: best 99.9% (was 92.3%): 5 words left, all in the loop tail: the *px += cx / *py += cy value is in a2 in the target, a0 in ours (0x168-0x188); needs a0 and a1 busy there. Gains: pointer loop px++/py++ with #pragma opt_unroll_loops off (px, py declared before p) 92.3->96.2; cx/cy computed after the X/Y stores, chains X[2]=X[3]=..., i=0 before px=X, u/v computed before f, f = (g_9cb280 != 0) & 0xFFFF as in FUN_0020a6f0 -> 99.9. No effect on the tail (same 5 words): separate or reordered increments, compound temp t, local pointer copies, inline helper for the adds or the rounding; worse: Y before X, X[i]/Y[i] indexing, second result in a temp, long long widening, masks. Next: permuter. */
 #include "symbols.h"
 
 extern int g_39a850[];
@@ -6,6 +6,8 @@ extern int g_39a860[];
 extern float math_cosDeg(int a);
 
 int FUN_0020a680(unsigned char arg0);
+
+#pragma opt_unroll_loops off
 
 /* FUN_0020aa20 0x20AA20, 1536 bytes */
 void FUN_0020aa20(int x, int y, unsigned w, unsigned h, int c0, int id, int u1, int u2, int dx, int dy, int flag, int ang)
@@ -23,6 +25,8 @@ void FUN_0020aa20(int x, int y, unsigned w, unsigned h, int c0, int id, int u1, 
     long long f;
     long long six;
     int t;
+    int u;
+    int v;
     int X[4];
     int Y[4];
     float s;
@@ -36,27 +40,26 @@ void FUN_0020aa20(int x, int y, unsigned w, unsigned h, int c0, int id, int u1, 
     }
     s = math_sinDeg(ang);
     c = math_cosDeg(ang);
+    X[2] = X[3] = x + w;
+    X[0] = X[1] = x;
+    Y[0] = Y[2] = y;
+    Y[1] = Y[3] = y + h;
     cx = x + (w >> 1);
-    X[3] = X[2] = x + w;
-    X[1] = X[0] = x;
     cy = y + (h >> 1);
-    Y[2] = y;
-    Y[0] = y;
-    Y[3] = y + h;
-    Y[1] = y + h;
+    i = 0;
     px = X;
     py = Y;
-    for (i = 0; i < 4; i++) {
+    for (; i < 4; i++, px++, py++) {
         int a;
         int b;
-        px[i] -= cx;
-        py[i] -= cy;
-        b = px[i];
-        a = py[i];
-        px[i] = (unsigned)(0.5 + ((float)b * c - (float)a * s));
-        py[i] = (unsigned)(0.5 + ((float)a * c + (float)b * s));
-        px[i] += cx;
-        py[i] += cy;
+        *px -= cx;
+        *py -= cy;
+        b = *px;
+        a = *py;
+        *px = (unsigned)(0.5 + ((float)b * c - (float)a * s));
+        *py = (unsigned)(0.5 + ((float)b * s + (float)a * c));
+        *px += cx;
+        *py += cy;
     }
     q = (int *)p;
     p[0] = 0x1000000000000004LL;
@@ -66,15 +69,17 @@ void FUN_0020aa20(int x, int y, unsigned w, unsigned h, int c0, int id, int u1, 
     six = 6;
     p[4] = g_39a850[idx] | (0x61310000 | (six << 32)) | ((long long)g_39a860[idx] << 37) | ((long long)0x20000000 << 32);
     p[5] = six;
-    f = g_9cb280 != 0;
+    u = c1 * 16 + 8;
+    v = c2 * 16 + 8;
+    f = (g_9cb280 != 0) & 0xFFFF;
     p[6] = (f << 5) | (f << 6);
     p[7] = 20;
     p[8] = 5;
     p[9] = 8;
     p[10] = (unsigned __int128)0xC0AA400000008001ULL;
     p[11] = 0x0413413413413413LL;
-    q[24] = c1 * 16 + 8;
-    q[25] = c2 * 16 + 8;
+    q[24] = u;
+    q[25] = v;
     q[26] = 0;
     q[27] = 0;
     q[28] = 128;

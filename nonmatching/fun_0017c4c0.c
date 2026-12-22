@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.9%: parked retry 2026-12-15 (3 attempts): declaring 'NameEnt *e' FIRST (e,k,xx,t,i,s) gains 94.6->94.9: a now gets s2 and the entry prologue matches; e still s3 (target s4), so the i*2 temps (target s3) are coloured after e. Order e,s,i,t,xx,k worse (94.1%, a in s1). Dropping e (g_9bb6d0[i].flags inline) much worse (90.8%, +100 bytes, base not CSE'd). Remaining: e vs 1st i*2 colour order, case 0x10 constant regs, k-loop schedule. Untried: other declaration permutations with e first (e.g. e,i,s,k,xx / e,xx,k), permuter */
+/* NON-MATCHING best attempt: best 96.9%: parked retry 2026-12-22 (1 check, variants via explain): two statement swaps gain 94.9->96.9: case 0x10 's->v1e = 30' before 'g_9bb810[i] = 1200', case 0x30 'g_9bda58[i] &= 0xfe' before 's->state = 0x20' (both cases now differ only in e's register). Remaining: (1) e s3 (target s4), k and xx s2 (target s5), the two i*2 temps s5/s4 (target s3/s2): e and k leave simplify one scan after the i*2 temps, target colours both temps first; (2) k-loop gfx_drawString schedule: ours hoists lui 0x4188/0x4400 (t3/t2), target computes the string pointer early and has li a3,1 in the jal slot. No effect on either: calcY() inline in the argument, char *str local, int x local. Worse: k loop as a static inline drawName(e,s,i) (84->166 differing words, s in s2). Untried: order k,xx,e,...,s (e after k), fewer values live across the k loop so e drops below degree 25, permuter */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define scene_NameEntryInsertRecord FUN_0017cff0_shared_h
 #define scene_NameEntryCheckBannedName FUN_0017d260_shared_h
@@ -86,8 +86,8 @@ void FUN_0017c4c0(int a)
         s->ch[3] = 60;
         s->pos = 0;
         s->sel = 0;
-        g_9bb810[i] = 1200;
         s->v1e = 30;
+        g_9bb810[i] = 1200;
         e->flags = 0;
         s->state = 0x11;
         break;
@@ -205,8 +205,8 @@ void FUN_0017c4c0(int a)
     case 0x30:
         s->timer--;
         if (s->timer < 0) {
-            s->state = 0x20;
             g_9bda58[i] &= 0xfe;
+            s->state = 0x20;
             g_9bda58[i] |= 4;
             g_9bda58[i] &= 0xfd;
             g_9bda58[i] |= 8;

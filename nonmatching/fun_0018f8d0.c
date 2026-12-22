@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 93.0%: declaring 'int i' first (before p) fixed the do-loop pointer/counter regs (t0/t1) as colorsolve suggested, 92.8 -> 93.0. Tried zero chain v[8].c=v[9].c=v[10].c=v[11].c=0 (93.2% but 992 bytes: loses move v0,zero and col leaves a0) and zero stores before the col chain (91.6%). Remaining: FP t1 ft5 (ours ft1) / int t0..t3 (ours a4..a7) in the setup block; tail store order (target: 6c, cc/dc/ec via v0=0, 5c/4c/3c, 7c..ac, sw zero bc in jal slot; li a2,1 early) */
+/* NON-MATCHING best attempt: best 93.8%: 93.0 -> 93.8 (52 -> 32 differing words in explain, ours 1 word longer). Tail store block now exact: forward zero copies v[9].c=v[8].c; v[10].c=v[8].c; v[11].c=v[8].c after v[8].c=0 (not a right-to-left chain; idiom from sibling FUN_001900c0). FP prologue now exact (t1 ft5, e ft1): declare floats t1,t0,ex,ey,d,e,y1,x0,z with e after t0/t1. Left, only the block after the side!=0 test up to the z loop: target stores e to v[10].x BEFORE div t0 (ours sinks it past the loads, leaving an extra nop before div), loads v[1].y's table value before reloading v[0].x (ours after), li 1 / lbu g_9cb280 regs swapped (target lbu t0, li a3), lwc1 z before addiu t0,sp,48. No effect: both t/=112 before the v[11].x load; y1 local for g_bc1_4 with v[1].y stored after ex/ey; reusing t0/t1 for ex/ey. Worse: opt_dead_assignments off (80 words: breaks the integer registers; 88 with v first, inline /112.0f and y0/y1 locals), the latter without the pragma 56 words */
 #include "symbols.h"
 #include "scene.h"
 
@@ -30,13 +30,12 @@ extern int challenge_isFlag8000Set(void);
 void FUN_0018f8d0(int side, int idx)
 {
     unsigned int col;
-    float e;
     int i;
     GV *p;
     short sa, sb;
     unsigned char sel;
     unsigned char al;
-    float t0, t1, ex, ey, x0, y0, y1, d, z;
+    float t1, t0, ex, ey, d, e, y1, x0, z;
     GV v[12];
 
     if (challenge_isFlag8000Set() != 0) return;
@@ -59,14 +58,15 @@ void FUN_0018f8d0(int side, int idx)
     }
     v[10].x = e;
     t0 = t0 / 112.0f;
-    v[11].x = g_bc1_9[side][idx].f;
     t1 = t1 / 112.0f;
+    v[11].x = g_bc1_9[side][idx].f;
     v[0].y = g_bc1_1[side][idx].f;
-    v[1].y = g_bc1_4[side][idx].f;
-    ex = v[0].x + d * t0;
-    ey = v[0].x + d * t1;
-    v[2].x = ex; v[3].x = ex; v[4].x = ex; v[5].x = ex;
-    v[6].x = ey; v[7].x = ey; v[8].x = ey; v[9].x = ey;
+    y1 = g_bc1_4[side][idx].f;
+    t0 = v[0].x + d * t0;
+    t1 = v[0].x + d * t1;
+    v[1].y = y1;
+    v[2].x = t0; v[3].x = t0; v[4].x = t0; v[5].x = t0;
+    v[6].x = t1; v[7].x = t1; v[8].x = t1; v[9].x = t1;
     if (g_9cb280 == 1) v[1].y = v[1].y + 1.0f;
     v[2].y = v[0].y; v[3].y = v[1].y; v[4].y = v[0].y; v[5].y = v[1].y;
     v[6].y = v[0].y; v[7].y = v[1].y; v[8].y = v[0].y; v[9].y = v[1].y;
@@ -96,7 +96,7 @@ void FUN_0018f8d0(int side, int idx)
     v[0].c = v[1].c = v[2].c = v[3].c = col | (al << 24);
     v[4].c = (al << 24) | 0xFF0000; v[5].c = (al << 24) | 0xFF0000; v[6].c = (al << 24) | 0xFF0000; v[7].c = (al << 24) | 0xFF0000;
     v[8].c = 0;
-    v[11].c = v[10].c = v[9].c = v[8].c;
+    v[9].c = v[8].c; v[10].c = v[8].c; v[11].c = v[8].c;
     FUN_00304b30(v, 12, 1);
 }
 #pragma pop

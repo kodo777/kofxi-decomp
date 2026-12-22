@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: no gain: unsigned int gv variant for g_1dde8a0 stays 99.0%, same a1/a0 swap. */
+/* NON-MATCHING best attempt: best 99.8% (was 99.0%): only an a0/a1 swap is left (16 words): g_1dde8a0 in a1, g_1dde8a0 & 1 in a0; target the reverse. Gains: plain unsigned short i,j with ++ and no casts (raw increment, andi per use, daddiu for j=1), no opt_unpromotetypes pragma (explain/colorsolve work now), g_1dde8c8 <= t and n > 15 in clamp 2, i < 6 in loop 2b, D_003D3170 label. TRY FIRST (untested, a hook stop came before the check): default case call FUN_0033c460(g_1dde8a0) instead of PORT_ONLY(0): a0 seems to still hold g_1dde8a0 there in the target, which would tie it to a0 (MATCHING-TIPS: allocator avoids a0 = a later call takes it unchanged); the source comment on that call may be wrong. No gain: flag as block/function-level int, assigned in the condition, or a shared multi-def int/ushort (still a temp, n97 before n82 in colorsolve); inline helper with int bits (same swap), with ushort bits (g in a0 but extra andi 0xffff, 98.5%); b as a local too (slot moved, not copied); ushort gv; opt_propagation off, opt_lifetimes off (worse). */
 /* NON-MATCHING best attempt: no further gain beyond 99.0%: local gv as unsigned short/int/uint/register/long (condition chain or all reads) stays 97.8-99.0%; g_1dde8a0 remains a1 vs target a0. */
 /* NON-MATCHING best attempt: best 99.0%: D_ labels for table offsets + inline (g_1dde8a0 & 2) conditions. No gain from removing unused b, inline a, a as uchar/separate assignment, local gv for conditions/all reads, or j as long/unsigned/short; g stays a1 vs target a0 and j addiu vs daddiu. */
 /* NON-MATCHING best attempt: best 99.0% (was 98.8%): use original D_003D317C/31A0/31AC/3260/326C/3278/3284/32D8 symbol names for D_3D30B0+offset expressions, fixing all reloc names. Remaining: g_1dde8a0 in a1 vs target a0 (whole a/b condition chain), daddiu vs addiu for j=1, slti v0 vs at in loop4 and one nop; local gv and j type variants did not improve. */
@@ -8,7 +8,7 @@
 #include "port.h"
 
 extern char D_3D30B0[];
-extern char D_003D317C[], D_003D31A0[], D_003D31AC[], D_003D3260[], D_003D326C[], D_003D3278[], D_003D3284[], D_003D32D8[];
+extern char D_003D3170[], D_003D317C[], D_003D31A0[], D_003D31AC[], D_003D3260[], D_003D326C[], D_003D3278[], D_003D3284[], D_003D32D8[];
 extern unsigned short g_1dde8a0;
 extern unsigned char g_1dde888;
 extern int g_1dde8c0;
@@ -24,8 +24,6 @@ extern void FUN_0033c460(); /* old-style on purpose: one call passes nothing (po
 
 /* FUN_0033bb40 0x33BB40, 1728 bytes */
 struct L33 { unsigned short a, cnt, e[1]; };
-#pragma push
-#pragma opt_unpromotetypes on
 static inline void drawBtn(unsigned short i)
 {
     int x = D_3D3410[i * 4];
@@ -39,9 +37,10 @@ static inline void drawBtn(unsigned short i)
 }
 void FUN_0033bb40(struct L33 *p, unsigned char flag)
 {
+    int a;
     unsigned char pct;
     unsigned short n, x, y;
-    int i, j;
+    unsigned short i, j;
     unsigned int m = (unsigned int)g_9bda70 % 30;
     pct = (m * 255) / 30;
 
@@ -56,7 +55,7 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
         flag = 1;
     } else if ((g_1dde8a0 & 0xff) != 0) {
         unsigned short v;
-        int a = g_1dde8a0 & 1, b = g_1dde8a0 & 2;
+        a = g_1dde8a0 & 1;
         if (a && (g_1dde8a0 & 8)) v = 23;
         else if ((g_1dde8a0 & 2) && (g_1dde8a0 & 8)) v = 25;
         else if ((g_1dde8a0 & 2) && (g_1dde8a0 & 4)) v = 27;
@@ -66,7 +65,7 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
         else if (g_1dde8a0 & 2) v = 26;
         else if (g_1dde8a0 & 4) v = 28;
         else v = 37;
-        gfx_drawUiPart(D_3D30B0 + (v & 0xffff) * 12, 304, 24);
+        gfx_drawUiPart(D_3D30B0 + v * 12, 304, 24);
     } else {
         unsigned short k;
         switch (g_1dde8a0 & 0x3f00) {
@@ -99,30 +98,30 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
         if (g_1dde888 != 0) {
             i = j;
             do {
-                practice_drawInputIcon(g_3d33b8[(&g_1dde890)[(unsigned short)i]], (unsigned short)j * 16 + 352, 48, 1);
-                j = (unsigned short)(j + 1);
-                i = (unsigned short)(i + 1);
+                practice_drawInputIcon(g_3d33b8[(&g_1dde890)[i]], j * 16 + 352, 48, 1);
+                j++;
+                i++;
             } while (i < 6);
         } else {
             i = 0;
             do {
-                int t = g_1dde8a0 & D_3D33A8[(unsigned short)i];
+                int t = g_1dde8a0 & D_3D33A8[i];
                 if (t) {
-                    practice_drawInputIcon(t & 0xffff, (unsigned short)j * 16 + 352, 48, 1);
-                    j = (unsigned short)(j + 1);
+                    practice_drawInputIcon(t & 0xffff, j * 16 + 352, 48, 1);
+                    j++;
                 }
-                i = (unsigned short)(i + 1);
+                i++;
             } while (i < 6);
-            i = (unsigned short)j;
+            i = j;
             if (i < 6) {
                 do {
-                    practice_drawInputIcon(0, (unsigned short)j * 16 + 352, 48, 1);
-                    j = (unsigned short)(j + 1);
-                    i = (unsigned short)(i + 1);
-                } while (i <= 5);
+                    practice_drawInputIcon(0, j * 16 + 352, 48, 1);
+                    j++;
+                    i++;
+                } while (i < 6);
             }
         }
-        gfx_drawUiPart(D_003D31AC, (((unsigned short)j + 1) & 0xffff) * 16 + 336, 48);
+        gfx_drawUiPart(D_003D31AC, ((j + 1) & 0xffff) * 16 + 336, 48);
     }
     gfx_drawUiPart(D_003D3278, 272, 24);
     gfx_drawUiPart(D_003D3284, 336, 24);
@@ -135,26 +134,26 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
     j = 0;
     if (n > 0) {
         do {
-            practice_drawInputIcon(p->e[g_1dde8c8 - 1 - (unsigned short)j], 280 - (unsigned short)j * 16, 32, 0);
-            j = (unsigned short)(j + 1);
+            practice_drawInputIcon(p->e[g_1dde8c8 - 1 - j], 280 - j * 16, 32, 0);
+            j++;
         } while (j < n);
     }
     {
         unsigned short t = p->cnt;
-        if (t >= g_1dde8c8) {
+        if (g_1dde8c8 <= t) {
             n = t - g_1dde8c8;
-            if (n >= 16) n = 15;
+            if (n > 15) n = 15;
         } else n = 0;
     }
     j = 0;
     if (n > 0) {
         do {
-            practice_drawInputIcon(p->e[g_1dde8c8 + (unsigned short)j + 1], (unsigned short)j * 16 + 344, 32, 0);
-            j = (unsigned short)(j + 1);
+            practice_drawInputIcon(p->e[g_1dde8c8 + j + 1], j * 16 + 344, 32, 0);
+            j++;
         } while (j < n);
     }
-    gfx_drawUiPart(D_3D30B0 + 0xc0, 16, 32);
-    gfx_drawUiPart(D_3D30B0 + 0xc0, 32, 32);
+    gfx_drawUiPart(D_003D3170, 16, 32);
+    gfx_drawUiPart(D_003D3170, 32, 32);
     gfx_drawUiPart(D_003D317C, 608, 32);
     gfx_drawUiPart(D_003D317C, 592, 32);
     if (*(unsigned char *)(&g_9e8af0 + g_9e9730 * 12) != 3 && g_1dde888 != 0) {
@@ -162,9 +161,7 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
     }
     j = 0;
     do {
-        drawBtn((unsigned short)j);
-        j = (unsigned short)(j + 1);
+        drawBtn(j);
+        j++;
     } while (j < 10);
 }
-#pragma pop
-
