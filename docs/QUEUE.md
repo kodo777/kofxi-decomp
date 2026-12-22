@@ -1943,7 +1943,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1931 | 0x2fe330 | menu_showChoiceTimeout | 160 | rest | calls2 | menu_loadMcMessageData 002099d0 | matched | src/fun_002fe330.c |
 | 1932 | 0x2ff3d0 | save_readCheckData | 160 | rest | calls4,rodata1 | 0011ed18 0011f028 002099d0 menu_showMessageConfirm | matched | src/fun_002ff3d0.c |
 | 1933 | 0x300d40 | net_kddiCheckFile | 160 | rest | calls4,rodata1 | 0011ed18 0011f028 net_kddiShowMessageConfirm net_kddiShowMes | matched | src/fun_00300d40.c |
-| 1934 | 0x307630 | FUN_00307630 | 160 | rest | calls3 | 00102810 0010cee0 gfx_resetStillPacket | parked | revived: deferred: parked tier 20261121-120507: no gain (94.5% -> 94.5%) on a second opus attempt / was failed: best 94.5%: addiu %lo(g_700000d0) still scheduled before lui 0x1000 (target: after lui hi(g_1d11db0)). Parked retry tried: 192-byte record struct view of g_700000d0 indexed by n (94.5%, same), volatile on both g_700000c0 stores (94.5%, same), n*192 + (int)g_700000d0 operand swap (worse, regs swap). Insensitive to volatility/indexing form; next: permuter |
+| 1934 | 0x307630 | FUN_00307630 | 160 | rest | calls3 | 00102810 0010cee0 gfx_resetStillPacket | matched | src/fun_00307630.c |
 | 1935 | 0x308ad0 | stage_resolveSection8Nodes | 160 | rest | calls3 | stage_findNode stage_findSiblingByName stage_findNodeById | matched | src/fun_00308ad0.c |
 | 1936 | 0x311a40 | FUN_00311a40 | 160 | rest | calls1,rodata1 | file_loadDataSync | matched | src/fun_00311a40.c |
 | 1937 | 0x311eb0 | FUN_00311eb0 | 160 | rest | calls3 | 00102810 0010cee0 pause_resetCommandListPacket | matched | src/fun_00311eb0.c |
