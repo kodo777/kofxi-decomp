@@ -1949,7 +1949,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1937 | 0x311eb0 | FUN_00311eb0 | 160 | rest | calls3 | 00102810 0010cee0 pause_resetCommandListPacket | matched | src/fun_00311eb0.c |
 | 1938 | 0x3121b0 | pause_prevCommandListPage | 160 | rest | calls1 | pause_hasCommandListPage | matched | src/fun_003121b0.c |
 | 1939 | 0x314da0 | gfx_drawSpriteList | 160 | rest | calls1,fpu | 00314ab0 | matched | src/fun_00314da0.c |
-| 1940 | 0x31ea90 | FUN_0031ea90 | 160 | rest | calls2 | 00102810 0010cee0 | parked | revived: deferred: parked tier 20261127-132501: no gain (94.3% -> 94.3%) on a second opus attempt / was failed: best 94.3%: unchanged, only diff is addiu a1,%lo(g_1da2ab0) right after sq (ours) vs after lui a3/lui v0 (target). Parked phase 2 tries: FUN_0010cee0(0) one-arg call (identical 94.3%, a1 still holds p, so a1 is not tied to an arg), shared n=i*3 with n*4/n*0x40 and constant-first operands (identical 94.3%), p computed before the g_1da2aa0 stores (worse, the stores get rescheduled). Scheduling of this addiu does not respond to expression shape; untried: typed extern Q128 g_1da2ab0[] in symbols.h, permuter |
+| 1940 | 0x31ea90 | FUN_0031ea90 | 160 | rest | calls2 | 00102810 0010cee0 | matched | src/fun_0031ea90.c |
 | 1941 | 0x322b60 | director_resetSlots | 160 | rest | calls2,fpu | director_clearControlSlot director_clearSpriteSlot | matched | src/fun_00322b60.c |
 | 1942 | 0x323780 | director_killCtrlSprites | 160 | rest | calls1 | director_clearSpriteSlot | matched | src/fun_00323780.c |
 | 1943 | 0x328d00 | FUN_00328d00 | 160 | rest | calls3 | scene_change pad_isAnyActiveButtonPressed side_setReady | matched | src/fun_00328d00.c |
