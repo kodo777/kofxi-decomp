@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 94.9% (saved ushort-param attempt kept). Parked tier 2026-12-15, 3 tries: (a) 'int a' param + '(unsigned short)a & 0xF0' test fixes the whole prologue (andi v1,s1 / andi a0,v1,0xf0 / andi s1,a0 after 0xff0f; first diff moves to word 51) but 'if (a) acc |= a; else acc = a;' then hoists an andi a0,s1,0xffff above the g_9b48a0 loop (CSE of (ushort)a) -> 93.2; 'acc = acc | a' same hoist, 92.3; 'acc = a ? acc | a : a' kills the hoist (only t0/a4 reg naming in the loop left) but emits the int-temp ternary shape (b / or a1,a0,s1 / move a1,s1 delay) instead of target's or+andi a3 / else andi a3,s1 -> 94.1. Next: int a + if/else acc with something that stops the (ushort)a CSE (e.g. else acc = (unsigned short)a via a different expr, or m not a variable); clamp n>64 (beqzl/li 64, j=0 in blez delay) and e[head] addu operand order still untried. */
 #define g_padSlots g_padSlots_symbols_h
 #define FUN_00173330 FUN_00173330_funcs_h
 #include "symbols.h"
@@ -35,20 +34,16 @@ extern void pad_slotAccessStub(void);
 int FUN_00173330(int i, unsigned short a, int b)
 {
     unsigned short m;
-    int acc2;
     Slot173330 *p;
-    unsigned short *x;
-    unsigned short *y;
     unsigned short acc;
-    unsigned short r;
     unsigned short h;
     struct { unsigned short a, b; } *q;
-    int n;
     int j;
+    int n;
 
     pad_slotAccessStub();
     p = &g_padSlots[i];
-    if ((unsigned short)a & 0xF0) a = (unsigned short)(a & 0xFF0F);
+    if (a & 0xF0) a &= 0xFF0F;
     m = a;
     if (m & 0x100) p->v[0] = b; else p->v[0] = 0;
     if (m & 0x200) p->v[1] = b; else p->v[1] = 0;
@@ -77,14 +72,14 @@ int FUN_00173330(int i, unsigned short a, int b)
     h = p->head;
     if (p->prev ^ p->cur) {
         p->head = (unsigned short)(h + 1) % 64;
-        q = (void *)&p->e[p->head];
-        q->b = a;
-        q->a = b;
+        h = p->head;
+        p->e[h].b = a;
+        p->e[h].a = b;
     } else {
         p->e[h].a++;
     }
     n = (unsigned short)b;
-    if (n > 64) n = 64;
+    n = n <= 64 ? n : 64;
     for (j = 0; j < n; j++) {
         p->head2 = (unsigned short)(p->head2 + 1) % 64;
         q = (void *)&p->e2[p->head2];
