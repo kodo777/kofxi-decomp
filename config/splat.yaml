@@ -406,7 +406,7 @@ segments:
       - [0x4AAB0, c, fun_0014a9b0]   # game
       - [0x4AAC0, c, fun_0014a9c0]   # game
       - [0x4AB00, c, fun_0014aa00]   # game
-      - [0x4ABF0, asm, game_14aaf0]   # game
+      - [0x4ABF0, c, fun_0014aaf0]   # game
       - [0x4AC80, c, fun_0014ab80]   # game
       - [0x4AD40, c, fun_0014ac40]   # game
       - [0x4AD70, c, fun_0014ac70]   # game
