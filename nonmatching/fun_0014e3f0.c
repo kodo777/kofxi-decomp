@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 97.2% (was 97.0%): rewrite rand-loop bit test from bit=(mask&(1<<k))!=0; if(!bit) continue to nested if (mask & (1<<k)) { switch(k){...} break; } (negated-continue same); 97.18/7884B. Remaining schedule/size diffs. */
+/* NON-MATCHING best attempt: best 99.5% (was 97.2%), size exact (7844), 44 words left, all one register-colouring cause in case 1/7 (target start s2, slot offset s2, @586=&slot.f4 s3, n s4; ours start s4, n s2, offset s3, @586 s4). What gave it: 'start = X; end = start;' BEFORE lo/hi and 'end += N' in every switch arm (webs are numbered by first definition; removes the extra andi and the lo/end swaps); switch (stageFlag) { case 1: default: }; bit = !(mask & (1 << k)); i = i + 2; cnt > 6; one 4-way || on f4144; one shared return -1; snd_checkSeSlotFree with u8 prototype. Tried, no change on the 44 words: 3 declaration orders of n/start/lo/hi/end/j, unused label and goto label before the case 1/7 fill. NEXT (untested, from replaying simplify by hand on the diag log): case 1/7's n is the first web of n so it keeps the low variable number (n50) and is visited before @586 (n85); if it were a later web (@8xx, numbered between 85 and 598) the order comes out as in the target. Give n an earlier definition/use in the function (e.g. reuse n for an earlier value, or n = 0 at the top if it survives), not a new declaration order. explain --keep + grep the COLOR/IGRAPH lines of build/explain/fun_0014e3f0/diag.log; colorsolve takes > 2 min on this function. */
 /* called here with the full code / three arguments: hide the narrower funcs.h prototypes */
 #define snd_checkSeSlotFree snd_checkSeSlotFree_proto
 #define snd_playBgmFromMemory snd_playBgmFromMemory_proto
@@ -6,7 +6,7 @@
 #include "slot.h"
 #undef snd_checkSeSlotFree
 #undef snd_playBgmFromMemory
-extern int snd_checkSeSlotFree();
+extern unsigned char snd_checkSeSlotFree(unsigned char, unsigned char, unsigned char);
 extern void snd_playBgmFromMemory();
 
 /* One 8-byte sound table entry, indexed by the low byte of the code. */
@@ -84,20 +84,19 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
     unsigned int mask;
     float f;
     unsigned char chr;
-    unsigned char start;
-    unsigned char end;
-    unsigned char lo;
-    unsigned char hi;
-    unsigned char n;
     unsigned short j;
     int k;
     int cnt;
     int bit;
+    unsigned char lo;
+    unsigned char hi;
+    unsigned char end;
+    unsigned char start;
+    unsigned char n;
 
     stageFlag = 0;
     sub = 0;
-    obj = actor;
-    t = (code >> 8) & 0xF;
+    t =(code >> 8) & 0xF;
     if (!(t == 4 || t == 1 || t == 2 || t == 3 || t == 5 || t == 6 || t == 7)) {
         return -1;
     }
@@ -120,7 +119,7 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
                     code = (code & 0xFF) | 0x30000100;
                 }
             } else {
-                for (i = 0;; i += 2) {
+                for (i = 0;; i = i + 2) {
                     if (g_3997e0[i] == 0xFFFF) {
                         break;
                     }
@@ -134,7 +133,7 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
                     }
                 }
                 if (actor->charId == 47) {
-                    for (i = 0;; i += 2) {
+                    for (i = 0;; i = i + 2) {
                         if (g_3997d0[i] == 0xFFFF) {
                             break;
                         }
@@ -176,7 +175,7 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
                 }
             }
             FUN_001284a8(s_3dcfd0, cnt);
-            if (cnt >= 7) {
+            if (cnt > 6) {
                 g_415d18 = 0xCD;
                 for (k = 8; k < 13; k++) {
                     if (k != 0 && k != 4) {
@@ -258,23 +257,25 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
     if (mask) {
         f = 0.0f;
         for (k = 0; k < 4; k++) {
-            if (mask & (1 << k)) {
-                switch (k) {
-                case 0:
-                    f = f + 2.0f * rand_gameUnitFloat();
-                    break;
-                case 1:
-                    f = f + 4.0f * rand_gameUnitFloat();
-                    break;
-                case 2:
-                    f = f + 8.0f * rand_gameUnitFloat();
-                    break;
-                case 3:
-                    f = f + 16.0f * rand_gameUnitFloat();
-                    break;
-                }
+            bit = !(mask & (1 << k));
+            if (bit) {
+                continue;
+            }
+            switch (k) {
+            case 0:
+                f = f + 2.0f * rand_gameUnitFloat();
+                break;
+            case 1:
+                f = f + 4.0f * rand_gameUnitFloat();
+                break;
+            case 2:
+                f = f + 8.0f * rand_gameUnitFloat();
+                break;
+            case 3:
+                f = f + 16.0f * rand_gameUnitFloat();
                 break;
             }
+            break;
         }
         if ((short)f != 0) {
             return -1;
@@ -301,12 +302,12 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
 
     case 1:
     case 7:
+        start = 8;
+        end = start;
         lo = e->b5 & 0x1F;
         hi = (e->b5 >> 5) & 7;
-        start = 8;
         switch (hi) {
         case 0:
-            end = start;
             end += 4;
             break;
         case 1:
@@ -314,11 +315,9 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
             end = start;
             break;
         case 2:
-            end = start;
             end += 4;
             break;
         default:
-            end = start;
             end += 4;
             break;
         }
@@ -363,20 +362,23 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
         FUN_001bc260(g_slots[n].f4, FUN_0044f2c0, sid);
         g_slots[n].f4140 = (int)obj;
         if (obj != 0) {
-            if (stageFlag == 1) {
+            switch (stageFlag) {
+            case 1:
                 if (code & 0x20000000) {
                     g_slots[n].f415c = (int)actor;
                 }
                 if (code & 0x40000000) {
                     g_slots[n].f415c = (int)actor;
                 }
-            } else {
+                break;
+            default:
                 if (code & 0x20000000) {
                     g_slots[n].f4148 = obj->animId;
                 }
                 if (code & 0x40000000) {
                     g_slots[n].f4148 = obj->animId;
                 }
+                break;
             }
         }
         g_slots[n].f0 = 0xAB;
@@ -408,24 +410,21 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
             return -1;
         }
     range2:
+        start = 8;
+        end = start;
         lo = e->b5 & 0x1F;
         hi = (e->b5 >> 5) & 7;
-        start = 8;
         switch (hi) {
         case 0:
-            end = start;
             end += 4;
             break;
         case 1:
-            end = start;
             end += 4;
             break;
         case 2:
-            end = start;
             end += 4;
             break;
         default:
-            end = start;
             end += 4;
             break;
         }
@@ -450,14 +449,10 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
         if (n == 0xFF) {
             if (code == 271 || code == 272 || code == 274 || code == 275) {
                 FUN_001284a8(s_3dd040);
-                return -1;
             }
             return -1;
         }
-        if (g_slots[n].f4144 == 271) {
-            return -1;
-        }
-        if (g_slots[n].f4144 == 272 || g_slots[n].f4144 == 274 || g_slots[n].f4144 == 275) {
+        if (g_slots[n].f4144 == 271 || g_slots[n].f4144 == 272 || g_slots[n].f4144 == 274 || g_slots[n].f4144 == 275) {
             return -1;
         }
     fill2:
@@ -489,24 +484,21 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
         return (signed char)n;
 
     case 9:
+        start = (obj->id & 0xC) + 1;
+        end = start;
         lo = e->b5 & 0x1F;
         hi = (e->b5 >> 5) & 7;
-        start = (obj->id & 0xC) + 1;
         switch (hi) {
         case 0:
-            end = start;
             end += 2;
             break;
         case 1:
-            end = start;
             end += 2;
             break;
         case 2:
-            end = start;
             end += 2;
             break;
         default:
-            end = start;
             end += 2;
             break;
         }
@@ -565,24 +557,21 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
         return (signed char)n;
 
     case 10:
+        start = (obj->id & 0xC) + 1;
+        end = start;
         lo = e->b5 & 0x1F;
         hi = (e->b5 >> 5) & 7;
-        start = (obj->id & 0xC) + 1;
         switch (hi) {
         case 0:
-            end = start;
             end += 2;
             break;
         case 1:
-            end = start;
             end += 2;
             break;
         case 2:
-            end = start;
             end += 2;
             break;
         default:
-            end = start;
             end += 2;
             break;
         }
@@ -641,24 +630,21 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
         return (signed char)n;
 
     case 4:
+        start = (obj->id & 0xC) + 1;
+        end = start;
         lo = e->b5 & 0x1F;
         hi = (e->b5 >> 5) & 7;
-        start = (obj->id & 0xC) + 1;
         switch (hi) {
         case 0:
-            end = start;
             end += 2;
             break;
         case 1:
-            end = start;
             end += 2;
             break;
         case 2:
-            end = start;
             end += 2;
             break;
         default:
-            end = start;
             end += 2;
             break;
         }
@@ -736,10 +722,10 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
         return (signed char)n;
 
     case 8:
-        lo = e->b5 & 0x1F;
-        hi = (e->b5 >> 5) & 7;
         start = 0;
         end = 0;
+        lo = e->b5 & 0x1F;
+        hi = (e->b5 >> 5) & 7;
         switch (hi) {
         case 0:
             end += 5;
