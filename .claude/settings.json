@@ -22,5 +22,18 @@
       "Bash(git stash drop *)",
       "Bash(git update-ref *)"
     ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"$CLAUDE_PROJECT_DIR\"/scripts/turnguard.py pre"
+          }
+        ]
+      }
+    ]
   }
 }

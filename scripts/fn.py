@@ -5,7 +5,7 @@
   check UNIT                build the unit (gap.sh), link the whole image, `make verify`, objdiff of the unit's function(s)
   done UNIT                 requires a byte-identical image (make verify); marks the queue row `matched`; prints the commit message
   fail UNIT "reason"        moves src/<unit>.c to nonmatching/<unit>.c, drops the unit, re-splits, marks the row `failed`
-  draft ADDR                m2c draft (also printed by next/info)
+  draft ADDR                m2c draft (also printed by next/info, unless the row has a nonmatching/ attempt)
   rename ADDR NAME confirmed|likely|guess [--no-split]   symbol + all references (src, calib, queue), then runs `make split` itself
                             (not with --no-split); refuses while a batch is running (except batch.sh's naming step, scripts/naming.py)
   donepending               units `done` marked matched but never committed (interrupted before the commit): batch.sh pre-flight re-checks and commits them
@@ -30,7 +30,7 @@
                             config/parked_groups.tsv) and the row's own notes
   colorsolve ADDR [--src FILE]  register swaps: which value must be created first, or whose use count must change, so the colouring
                             order flips (scripts/colorsolve.py replays the compiler's simplify from the logging native)
-  explain ADDR [--all] [--src FILE]  what the compiler decided, word by word, for the working copy (src/<unit>.c after `start`, else the
+  explain ADDR [--full] [--all] [--src FILE]  what the compiler decided (brief: one entry per root cause, per-word output in build/explain/<unit>.txt; --full prints it), word by word, for the working copy (src/<unit>.c after `start`, else the
                             saved attempt in nonmatching/): scripts/explain.py with the logging native (patches/mwcc-diag); a few seconds
   parked-attempt ADDR BEFORE AFTER RESULT   record a parked-tier attempt (batch.sh); parked-phase [new]  print / start the next phase
   inflight save ADDR [TIER] | restore | clear | tier ADDR   every tier: keep the row's queue line and % while an agent works on it
@@ -104,8 +104,12 @@ def info(addr):
     if r.returncode == 0 and r.stdout.strip():
         print('similar matched functions (scripts/similar.py: opcode-sequence similarity, >= 0.45 is usually the same helper family; their C in src/ is byte-identical, '
               'a reference for types, idioms and declaration order; `fn.py similar %s --c 2` prints it):\n' % hex(addr) + r.stdout.rstrip())
-    d = sh([PY, '-I', 'scripts/draft.py', hex(addr)])
-    print('--- m2c draft (a starting point only; it does not match CodeWarrior output as is) ---\n' + (d.stdout or d.stderr).strip() + '\n---')
+    att = next((f for f in ('nonmatching/fun_%08x.c' % addr, 'nonmatching/%s.c' % uname(addr).lower()) if os.path.exists(f)), None)
+    if att:   # the saved attempt is a better start than m2c, and the draft is the largest part of this output
+        print('--- m2c draft skipped: an attempt exists (%s, seeded into src/ by fn.py start); `fn.py draft %s` prints the draft ---' % (att, hex(addr)))
+    else:
+        d = sh([PY, '-I', 'scripts/draft.py', hex(addr)])
+        print('--- m2c draft (a starting point only; it does not match CodeWarrior output as is) ---\n' + (d.stdout or d.stderr).strip() + '\n---')
     print('stub: src/%s.c  #include "symbols.h"   (shared externs live in src/symbols.h; addresses of new names go to calib/symbols.tsv)' % uname(addr).lower())
 NEXT_CLAIM = re.compile(r"next step|should be a (?:full|complete) match|CODE MATCHES|code matches|\bunverified\b|\[claimcheck |attempt limit hit", re.I)
 def next_step(note):   # the newest part of a queue note names a concrete, untried source change (or an unverified claim): the parked tier takes it first
@@ -242,8 +246,10 @@ elif cmd == 'check':
     def img_same(n, size):
         a = SA.get(n, int(n[4:], 16) if re.match(r'FUN_[0-9a-fA-F]{8}$', n) else None)
         return a is not None and size and img[a - 0xFFF00:a - 0xFFF00 + int(size)] == org[a - 0xFFF00:a - 0xFFF00 + int(size)]
+    pcts = []   # per function of the unit, for the batch item's progress record (scripts/turnguard.py)
     for n, s in L.items():
         m = Rt.get(n, {}).get('match_percent')
+        pcts.append(100.0 if m is not None and img_same(n, s.get('size')) else float(s.get('match_percent', 0) or 0) if m is not None else 0.0)
         if m is not None and img_same(n, s.get('size')):
             note = '' if s.get('match_percent') == 100.0 else '; objdiff %.1f%% from symbol names/offsets only' % s.get('match_percent', 0)
             print('%-18s match 100.0%%  (target %s bytes, ours %s bytes; image bytes identical%s)' % (n, s.get('size'), Rt.get(n, {}).get('size'), note)); continue
@@ -254,6 +260,9 @@ elif cmd == 'check':
         for k in range(max(len(li), len(ri))):
             a = fmt(li[k]) if k < len(li) else ''; b = fmt(ri[k]) if k < len(ri) else ''
             if a != b or 'DIFF' in a + b: print('  %3d  target: %-34s ours: %s' % (k, a, b))
+    if os.environ.get('KOFXI_ITEM') and pcts:   # a batch item: the hard stop counts tool calls since the last better check
+        os.makedirs('build/turnguard', exist_ok=True)
+        with open('build/turnguard/progress.tsv', 'a') as f: f.write('%s\t%.2f\t%d\n' % (u, sum(pcts) / len(pcts), v.returncode == 0))
     sys.exit(0 if v.returncode == 0 else 2)
 elif cmd == 'done':
     structguard('fn.py done')
@@ -385,10 +394,13 @@ elif cmd == 'revive':   # revive ADDR : deferred -> parked (the parked tier can 
 elif cmd == 'deferred':
     D = [c for _, c in rows()[1] if c[8] == 'deferred']; print('%d deferred' % len(D))
     for c in D: print('0x%s %-14s %4sB  %s' % (c[2][2:], c[3], c[4], c[9]))
-elif cmd == 'explain':   # explain ADDR [--all] [--src FILE] : scripts/explain.py on the working copy (agents may run fn.py only)
+elif cmd == 'explain':   # explain ADDR [--full] [--all] [--src FILE] : scripts/explain.py on the working copy (agents may run fn.py only)
     a = int(sys.argv[2], 0); c = next((c for _, c in rows()[1] if int(c[2], 16) == a), None)
     if c is None: sys.exit('0x%X is not in the queue' % a)
     ex = sys.argv[3:]
+    # brief by default (one entry per root cause, the per-word output in build/explain/<unit>.txt); --full or --all: every word
+    if '--full' in ex: ex.remove('--full')
+    elif '--all' not in ex and '--brief' not in ex: ex.append('--brief')
     if '--src' not in ex:
         u = uname(a)
         src = next((f for f in ('src/%s.c' % u, 'src/%s.c' % u.lower(), 'nonmatching/fun_%08x.c' % a, 'nonmatching/%s.c' % u.lower())
@@ -424,7 +436,7 @@ elif cmd == 'brief':    # brief ADDR : parked-tier prompt context (group notes +
     if os.path.exists('config/parked_order.txt'):   # this phase's reason for picking the row (scripts/parked_rescore.py --order)
         o = next((l.rstrip('\n').split('\t') for l in open('config/parked_order.txt') if l.startswith('0x') and int(l.split()[0], 16) == a), None)
         if o and len(o) > 3: print('Why this row now: ' + o[3])
-    print(sec or 'No group notes; read docs/MATCHING-TIPS.md for the difference kind you see.')
+    print(sec or 'No group notes; see docs/MWCC-LEARNINGS.md for the difference kind you see (and grep docs/MATCHING-TIPS.md for evidence).')
     if os.path.exists('config/parked_diag.tsv'):   # scripts/explain_all.py: what the compiler decided, word by word
         d = next((l.rstrip('\n').split('\t') for l in open('config/parked_diag.tsv') if l.startswith('0x') and int(l.split('\t')[0], 16) == a), None)
         if d and len(d) > 4 and d[3] != 'error':

@@ -250,6 +250,7 @@ fi
 LONG=$(LC_ALL=C TZ=Australia/Melbourne date -d '+7 days' '+%b %-d, %-I%P'); SOON=$(LC_ALL=C TZ=Australia/Melbourne date -d '+2 min' '+%-I:%M%P')
 echo "Warning: this sign-in ends between $(date -d '+2 days' +%F) and $(date -d '+5 days' +%F) (in 4 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs."
 act=$(head -n1 "$STUB_ACTIONS"); sed -i 1d "$STUB_ACTIONS"; echo "stub claude: ${act:-none} ($*)" | cut -c1-160
+printf '%s\n' "${KOFXI_ITEM:-}" > "$STUB_ACTIONS.item"   # the turn guard needs batch.sh to pass the item (group guards)
 [ -n "${STUB_ARGS:-}" ] && printf '%s\n' "$*" >> "$STUB_ARGS"
 case "$act" in
   zero)     : > zero-length.txt;;
@@ -993,6 +994,27 @@ out=$(PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHT
 echo '- test' >> docs/LOG.md; git add docs/LOG.md
 git commit -qm "test: commit with a broken .gitignore" >/dev/null 2>&1 && bad "pre-commit hook let a commit through with build/ not ignored" || ok "pre-commit hook: commit aborted (.gitignore guard)"
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp
+# turn guard (scripts/turnguard.py, 2026-12-22): batch.sh gives the agent KOFXI_ITEM (the stub records it); the PreToolUse hook is in
+# .claude/settings.json; the guard denies a non-closing tool call once more than TURNGUARD_MAX calls passed without a better fn.py check,
+# always allows the closing commands, allows TURNGUARD_CHECKS more checks, resets on a gain, and does nothing outside a batch item
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -f "$BASE/actions.item"
+run turnguard-env 1 "none" 0
+[ -s "$BASE/actions.item" ] && grep -qE '^0x[0-9a-f]+$' "$BASE/actions.item" && ok "batch.sh passes KOFXI_ITEM to the agent ($(cat "$BASE/actions.item"))" || bad "agent saw KOFXI_ITEM='$(cat "$BASE/actions.item" 2>/dev/null)'"
+python3 -I -c 'import json,sys; h=json.load(open(".claude/settings.json"))["hooks"]["PreToolUse"]; sys.exit(0 if any("turnguard.py pre" in x["command"] for e in h for x in e["hooks"]) else 1)' && ok "PreToolUse hook registered in .claude/settings.json" || bad "no turnguard PreToolUse hook in .claude/settings.json"
+rm -rf build/turnguard; tg() { printf '{"tool_name":"%s","tool_input":{"command":"%s"}}' "$1" "$2" | KOFXI_ITEM=0x1 TURNGUARD_MAX=5 TURNGUARD_CHECKS=1 python3 -I scripts/turnguard.py pre; }
+o=""; for i in 1 2 3; do o+=$(tg Bash "grep -n x y"); done; mkdir -p build/turnguard; printf 'u\t80.00\t0\n' >> build/turnguard/progress.tsv
+for i in 1 2 3 4 5 6; do o+=$(tg Bash "grep -n x y"); done
+[ -z "$o" ] && ok "turn guard: 5 calls after a gain allowed" || bad "turn guard denied early: $o"
+tg Bash "python3 -I scripts/fn.py explain 0x1" | grep -q '"permissionDecision": "deny"' && ok "turn guard: denies explain past the limit" || bad "turn guard let explain through past the limit"
+[ -z "$(tg Bash "python3 -I scripts/fn.py fail fun_1 best" ; tg Edit ""; tg Bash "git commit -m x")" ] && ok "turn guard: fn.py fail, Edit and git commit still allowed" || bad "turn guard blocked a closing command"
+[ -z "$(tg Bash "python3 -I scripts/fn.py check fun_1")" ] && tg Bash "python3 -I scripts/fn.py check fun_1" | grep -q deny && ok "turn guard: one more check allowed, the next denied" || bad "turn guard: check allowance wrong"
+printf 'u\t85.00\t0\n' >> build/turnguard/progress.tsv; [ -z "$(tg Bash "grep -n x y")" ] && ok "turn guard: a better check lifts the stop" || bad "turn guard still denies after a gain"
+[ -z "$(printf '{"tool_name":"Bash","tool_input":{"command":"grep"}}' | KOFXI_ITEM= TURNGUARD_MAX=0 python3 -I scripts/turnguard.py pre)" ] && ok "turn guard: inactive without KOFXI_ITEM" || bad "turn guard active outside a batch item"
+rm -rf build/turnguard build/turnguard_stops.tsv
+# fn.py info: no m2c draft for a row with a nonmatching/ attempt (the draft is the largest part of its output; the attempt is the start)
+a=$(ls nonmatching/fun_*.c | head -1 | sed -E 's/.*fun_0*([0-9a-f]+)\.c/0x\1/'); i=$(python3 -I scripts/fn.py info "$a" 2>&1)
+echo "$i" | grep -q 'm2c draft skipped: an attempt exists' && ! echo "$i" | grep -q -- '--- m2c draft (a starting' && ok "fn.py info $a: m2c draft skipped (attempt exists)" || bad "fn.py info $a still prints the m2c draft"
+[ -z "$(git status --porcelain)" ] && ok "tree clean after the turn guard checks" || { bad "tree dirty"; git status --short | head -5; }
 fi  # guards
 if tb_group permute; then
 # parked turns: every first turn before any second turn; a second turn only for a row whose one record is a `turn 1` that improved (base > best > 0)

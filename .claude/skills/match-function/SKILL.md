@@ -14,6 +14,11 @@ Without an address take the first `todo` row of docs/QUEUE.md.
 - Use ONLY the commands in `allowed-tools`: `python3 -I scripts/fn.py ...`, `python3 -I scripts/dis.py`, `make`, `git add <paths>`, `git commit`, `grep`, `ls`, and Read/Edit/Write.
   No `cd` (the working directory is the repo root), no `&&`/`;` chains, no `git checkout --`/`restore`/`reset`/`clean`, no pip/curl/wget/downloads, no `rm`.
   If a step seems to need something else, record the reason in the queue note (`fn.py block`/`fail`) and move on; never ask the user.
+- **Keep tool output small** (every turn re-reads the whole conversation): read docs/MWCC-LEARNINGS.md once at the start (short, the
+  CodeWarrior patterns); docs/MATCHING-TIPS.md is the evidence archive: grep it for a keyword (`grep -n -i -m 8 volatile docs/MATCHING-TIPS.md`),
+  never Read it whole. grep with `-m N` (or `-c`/`-l`), name the files, one pattern family per call; look a prototype up by name
+  (`grep -n -m 3 -w FUN_xxxxxxxx include/funcs.h src/symbols.h`). Never Read or cat whole large files (`include/funcs.h`, `src/symbols.h`,
+  `docs/LOG.md`, `build/explain/*.txt`): grep them. `fn.py explain` prints one entry per root cause; grep its per-word file for an offset.
 - Never edit: `analysis/`, `orig/`, `build/`, `asm/`, `config/splat*.yaml`, `config/symbol_addrs.txt` (generated), `docs/QUEUE.md` (use fn.py), the ELF.
 - Edit only: `src/<unit>.c`, `src/symbols.h`, `calib/symbols.tsv`, and one line of `docs/LOG.md` in the match commit. Never `config/gap_pad.tsv`
   (per-unit compiler pad: set only by a human after scripts/padscan.py; batch.sh reverts agent edits).
@@ -26,11 +31,11 @@ Without an address take the first `todo` row of docs/QUEUE.md.
 
 ## Procedure
 1. **Pick**: `python3 -I scripts/fn.py next` (or `info ADDR`). It prints size, queue flags, disassembly, callers. Block rows that cannot be matched from C (see Block below).
-   If the row has a `rodataN` flag read docs/MATCHING-TIPS.md ("rodata") first.
+   If the row has a `rodataN` flag grep docs/MATCHING-TIPS.md for "rodata" first.
 2. **Understand**: read the disassembly. Look at the callees in `src/*.c`, `src/symbols.h`, `calib/symbols.tsv` and `grep -rn FUN_xxxxxxxx src/ docs/` for what is known.
    `fn.py next/info` already prints an m2c draft (`fn.py draft ADDR` to rerun). Start from it, then fix: `&D_xxxx` arguments are function addresses or `extern char s_xxxxxx[]` strings,
-   `u8/s32` temps usually become the global's own type, m2c keeps the asm order of loads/stores (see the scheduler tip in MATCHING-TIPS.md). Do not install anything.
-   CodeWarrior idioms are in docs/MATCHING-TIPS.md (stack frame, `sq`/`lq` of s0, `ld/sd ra`, `move` as `daddu rd,rs,zero`, int vs short globals, etc.).
+   `u8/s32` temps usually become the global's own type, m2c keeps the asm order of loads/stores (see "Scheduling" in MWCC-LEARNINGS.md). Do not install anything.
+   CodeWarrior idioms are in docs/MWCC-LEARNINGS.md (read it now if not yet), with evidence in docs/MATCHING-TIPS.md (grep only) (stack frame, `sq`/`lq` of s0, `ld/sd ra`, `move` as `daddu rd,rs,zero`, int vs short globals, etc.).
    **Similar matched functions**: `fn.py info` lists the 3 matched functions whose target code is most similar (scripts/similar.py, opcode sequence
    with registers/immediates stripped). At a score >= 0.45 they are usually the same family (sibling screens, the same helper, the same struct's
    users): read their C first (`python3 -I scripts/fn.py similar 0xADDR --c 2` prints it) and copy their types, struct access, idioms and local
@@ -47,12 +52,13 @@ Without an address take the first `todo` row of docs/QUEUE.md.
    - Compile error: fix the C. Treat each check as one attempt; stop after N attempts.
    - Target reloads a global that ours keeps in a register (extra `dsll32/dsra32` sign-extend, missing second `lh`/`lw`): make the global `volatile` in `src/symbols.h` (MATCHING-TIPS.md, "volatile"); run `make verify` since all users change.
    - **Ask the compiler first** (if `tools/compilers/mwcps2-3.0.1b198-051011/mwccps2.native` is the diagnostic build, patches/mwcc-diag/README.md):
-     `python3 -I scripts/fn.py explain 0xADDR` compiles your src/ copy with the logging compiler and explains every differing word in a few seconds:
+     `python3 -I scripts/fn.py explain 0xADDR` compiles your src/ copy with the logging compiler and explains the differing words in a few seconds, one entry per root cause with the word offsets it covers (`--full` prints
+     every word; the per-word output is also in build/explain/<unit>.txt):
      which delay-slot fill (move or copy, and the target block's predecessor list), label-alignment nop, scheduler pick and tie-break, or register
      choice (which node held the wanted register, and whether it is a variable or a compiler temporary `@NN`). For register swaps,
      `python3 -I scripts/fn.py colorsolve 0xADDR` replays the colouring and names the value that must be created first or whose use count must
-     change. Follow what they say before trying levers blind; the rules they rest on are in MATCHING-TIPS.md "Measured with the diagnostic compiler".
-   - Register/ordering differences: try the usual levers (see MATCHING-TIPS.md): declaration order of locals, `int` vs `short`/`char`, `if/else` order, `for` vs `while`,
+     change. Follow what they say before trying levers blind; the rules they rest on are in MWCC-LEARNINGS.md "How b198 decides".
+   - Register/ordering differences: try the usual levers (see MWCC-LEARNINGS.md): declaration order of locals, `int` vs `short`/`char`, `if/else` order, `for` vs `while`,
      temporaries, `register`, constant folding order, argument evaluation order, signed vs unsigned compare, putting a call in a condition. A compiler
      temporary that takes your variable's register cannot be fixed by declaration order: make it a variable declared before yours (pad_pollAll 0x1A21D0).
    - Instruction-count differences usually mean a wrong type or a missing/extra local.

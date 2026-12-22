@@ -237,6 +237,35 @@ def btarget(w, at):
     return at + 4 + 4 * off
 
 
+def brief(out, full, unit, maxg):
+    """--brief: group the findings by root cause (their '-> fix' text with the word offset left out, else the category and the
+    explanation's first line), print each group once with the offsets it covers, largest first; the full output to a file"""
+    p = os.path.join(R, 'build', 'explain', unit + '.txt')
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, 'w') as f: f.write('\n'.join(full) + '\n')
+    groups = {}
+    for f in out:
+        lines = [l.strip() for l in (f['text'] or '').split('\n') if l.strip()]
+        fix = next((l for l in lines if l.startswith('-> fix')), None)
+        k = (f['cat'], fix or (lines[0] if lines else ''))
+        m = re.match(r'[-+*~]?\s*([0-9a-f]+)\s', f['head'])
+        g = groups.setdefault(k, {'n': 0, 'offs': [], 'head': f['head'].split('\n')[0], 'why': ([lines[0]] if lines and lines[0] != fix else []) + ([fix] if fix else [])})
+        g['n'] += 1
+        if m: g['offs'].append(m.group(1))
+    cats = {}
+    for f in out: cats[f['cat']] = cats.get(f['cat'], 0) + 1
+    print('%d differing words, %d root causes (%s); full per-word output: %s' %
+          (len(out), len(groups), ', '.join('%s %d' % kv for kv in sorted(cats.items(), key=lambda kv: -kv[1])), os.path.relpath(p, R)))
+    order = sorted(groups.items(), key=lambda kv: -kv[1]['n'])
+    for (cat, _), g in order[:maxg]:
+        offs = g['offs'][:8] + (['...'] if len(g['offs']) > 8 else [])
+        print('[%s] x%d at %s' % (cat, g['n'], ' '.join(offs) or '-'))
+        print('   ' + g['head'].strip())
+        for l in g['why']: print('      ' + l[:400])
+    if len(order) > maxg:
+        print('... %d more root causes (%d words): see the file, or --max-groups N' % (len(order) - maxg, sum(g['n'] for _, g in order[maxg:])))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('addr')
@@ -247,6 +276,9 @@ def main():
     ap.add_argument('--no-residue', action='store_true', help='the native with residue 0, no exe recording')
     ap.add_argument('--json', help='also write the findings to this file (scripts/explain_all.py)')
     ap.add_argument('--quiet', dest='json_only', action='store_true', help='with --json: print nothing')
+    ap.add_argument('--brief', action='store_true', help='one entry per root cause (the same fix over several words once, with '
+                    'their offsets), at most --max-groups; the full output goes to build/explain/<unit>.txt')
+    ap.add_argument('--max-groups', type=int, default=12)
     a = ap.parse_args()
     if a.json_only:
         sys.stdout = open(os.devnull, 'w')
@@ -533,9 +565,14 @@ def main():
 
     out = []   # findings: {cat, t, o, text, head}
 
+    full = []   # --brief: the full per-word output, written to a file instead of stdout
+
     def add(cat, head, text):
         out.append({'cat': cat, 'head': head, 'text': text})
-        if not a.json_only:
+        if a.brief and not a.json_only:
+            full.append(head)
+            full.extend('      ' + l for l in (text or '').split('\n') if l)
+        elif not a.json_only:
             print(head)
             for l in (text or '').split('\n'):
                 if l:
@@ -663,6 +700,8 @@ def main():
         json.dump({'addr': '0x%x' % addr, 'sym': sym, 'size': size, 'src': os.path.relpath(src, R),
                    'replayed': replayed, 'native_is_exe': new == exe, 'words_target': len(tw), 'words_ours': len(ow),
                    'findings': out}, open(a.json, 'w'), indent=1)
+    if a.brief and nshown and not a.json_only:
+        brief(out, full, unit, a.max_groups)
     if not nshown and not a.json_only:
         print('no differences (the native matches the target)')
     if not a.keep:

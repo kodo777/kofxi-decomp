@@ -269,11 +269,17 @@ run_item() {
   sz=$(python3 -I scripts/fn.py size "$addr" 2>/dev/null); kb=$(( (${sz:-0} + 1023) / 1024 )); [ "$kb" -lt 1 ] && kb=1; [ "$kb" -gt "$ITEM_SCALE_MAX" ] && kb=$ITEM_SCALE_MAX
   tmo=$((ITEM_TIMEOUT * kb)); turns=$((120 * kb))
   say "    [$model] $addr -> $log${sz:+ (${sz} bytes: timeout ${tmo}s, $turns turns)}"
-  timeout "$tmo" claude --model "$model" -p "/match-function $addr (attempt limit $limit). Work on this address only, then stop.${PROMPT_EXTRA:+
+  # turn guard (scripts/turnguard.py, a PreToolUse hook in .claude/settings.json): after TURNGUARD_MAX (40) tool calls without a better
+  # fn.py check result the agent may only record its best attempt; KOFXI_ITEM switches it on for this item only, with a fresh state
+  rm -rf build/turnguard
+  KOFXI_ITEM=$addr timeout "$tmo" claude --model "$model" -p "/match-function $addr (attempt limit $limit). Work on this address only, then stop.${PROMPT_EXTRA:+
 
 $PROMPT_EXTRA}" \
     --permission-mode acceptEdits --max-turns "$turns" --allowedTools "${ALLOWED[@]}" > "$log" 2>&1
   rc=$?
+  tg=$(python3 -I -c 'import json;s=json.load(open("build/turnguard/state.json"));print("%d %s %s"%(s.get("denied",0),s["calls"],s["best"]))' 2>/dev/null)
+  if [ -n "$tg" ]; then read -r tg_denied tg_calls tg_best <<< "$tg"
+    [ "$tg_denied" != 0 ] && say "    turn guard: hard stop on $addr after $tg_calls tool calls (best ${tg_best}%; build/turnguard_stops.tsv)"; fi
   if [ $rc -ne 0 ]; then
     reason="claude exited with $rc on $addr (see $log; 124 = per-item timeout, otherwise e.g. usage limit)"
     if [ $rc -eq 124 ]; then code=8; else code=7; fi

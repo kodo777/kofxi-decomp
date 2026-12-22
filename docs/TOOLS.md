@@ -597,3 +597,21 @@ scripts/addrcheck.py --check (attempts referring to a global address the origina
 docs/PORT.md 'Verifying attempts' (2026-12-20).
 `decl-order` (gated, 2026-12-20): a declaration with the definition's integer/float counts in another order (byte-identical on the
 EE, wrong arguments on the port's i686 stack); declarations inside `#ifdef __MWERKS__` are skipped (the port never sees them).
+
+## Item cost cuts (2026-12-22)
+Measured over the 93 headless items of the 2026-12-21 night: Sonnet median 1.4M cache-read tokens per item (36 turns), parked Opus
+8.8M mean (88 turns); every turn re-reads the conversation, so turns and large tool outputs are the cost. Changes:
+- **docs/MWCC-LEARNINGS.md** (< 10 KB, CodeWarrior patterns only: no function names, scores or commits) is what agents read every
+  item; docs/MATCHING-TIPS.md (77 KB) stays the evidence archive, grepped, never read whole. Passes keep both (agents edit neither).
+- **`fn.py explain` is brief by default** (`scripts/explain.py --brief`): one entry per root cause with the word offsets it covers,
+  largest first, at most 12 (`--max-groups`); the per-word output goes to build/explain/<unit>.txt; `fn.py explain ADDR --full`
+  prints it (60k -> 3.4k characters on a 1008-byte row).
+- **`fn.py info` skips the m2c draft** when the row has a nonmatching/ attempt (`fn.py start` seeds src/ from it; `fn.py draft` prints
+  the draft).
+- **Skill output rules**: grep with `-m`/`-c`/`-l`, by name, one pattern family per call; never Read whole large files.
+- **Turn guard** (scripts/turnguard.py, PreToolUse hook in .claude/settings.json): during a batch item (batch.sh sets KOFXI_ITEM and
+  clears build/turnguard/), `fn.py check` appends its unit's mean match % to build/turnguard/progress.tsv; after TURNGUARD_MAX (40) tool
+  calls without a better result the hook denies every call except fn.py fail/done/rename/status, git add/commit/status/diff/log/show
+  and Read/Write/Edit (plus TURNGUARD_CHECKS = 2 more `fn.py check`), with a reason that says to record the best attempt. A match
+  lifts it. batch.sh logs `turn guard: hard stop on ADDR after N tool calls`; every stop is in build/turnguard_stops.tsv. Opus attempt
+  limits are unchanged. Interactive sessions are unaffected (no KOFXI_ITEM). test-batch group `guards`.
