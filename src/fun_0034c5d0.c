@@ -1,11 +1,14 @@
-/* NON-MATCHING best attempt: best 99.2%: only diff is the 2nd arg of FUN_0020e140 (int param): literal 0x3d8700 gives lui/ori, target lui/addiu %lo(s_3d8700) inside the loop. Every pointer->int conversion is hoisted by LICM into an s-reg ((int)&sym, (int)arr, (unsigned)arr, and an inline wrapper taking char* then casting: 92%); function-pointer cast to a char* prototype makes an indirect jalr (97%); s_3d8700 - (char *)0 stays in the loop but adds addiu+move (95.5%). Pointer args (s_3d8a60) are not hoisted, so the original callee param was a pointer: likely fix is changing FUN_0020e140's 2nd param in src/fun_0020e140.c to char * (body a + b[0]*12 unchanged) and regenerating include/funcs.h (scripts/funcs.py), outside an agent's allowed edits */
+/* The 2nd argument is a pointer here (not hoisted out of the loop); funcs.h has the definition's int. */
+#define FUN_0020e140 FUN_0020e140_shared_h
 #include "symbols.h"
+#undef FUN_0020e140
 
 /* FUN_0034c5d0 0x34C5D0, 384 bytes */
 extern unsigned short g_1dfbe92;
 extern char *g_3d4080;
 extern char s_3d7ec0[], s_3d8940[], s_3d89e0[], s_3d8a30[], s_3d8a60[];
 extern char s_3d8700[];
+extern void FUN_0020e140(int, char *, char *, int, int);
 extern void FUN_0020e370(int, int, int, char *, char *);
 extern void FUN_0020de20(int, int, int, char *);
 extern void FUN_0020dda0(int, int, char *);
@@ -28,7 +31,7 @@ void FUN_0034c5d0(void)
         char *p = g_3d4080 + off;
         if (*(int *)(p + 4) != 0) {
             FUN_0020de20(3, 0x40, y, p + 0x48);
-            FUN_0020e140(*(int *)(g_3d4080 + off), 0x3d8700, (unsigned short *)s_3d8a60, 0, j);
+            FUN_0020e140(*(int *)(g_3d4080 + off), s_3d8700, s_3d8a60, 0, j);
             FUN_0020dda0(0xA0, y, g_3d4080 + off + 0x68);
             FUN_0020de20(5, 0x190, y, g_3d4080 + off + 0xA8);
             FUN_0020de20(5, 0x1F0, y, g_3d4080 + off + 0x88);
