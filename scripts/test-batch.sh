@@ -565,7 +565,7 @@ exec(src[src.index('NEXT_CLAIM ='):src.index('def read_pct():')], ns)
 P = {l.split('\t')[0]: float(l.split('\t')[1]) for l in open('config/queue_pct.tsv') if l.startswith('0x')}
 K = {l.split('\t')[0]: l.split('\t')[4] for l in open('docs/PARKED.tsv') if l.startswith('0x')}
 rows = [[x.strip() for x in l.split('|')] for l in open('docs/QUEUE.md')]
-c = [r for r in rows if len(r) > 9 and r[8] == 'parked' and r[2] != sys.argv[1] and not ns['next_step'](r[9]) and K.get(r[2]) == 'structural' and 50 < P.get(r[2], 0) < 90]
+c = [r for r in rows if len(r) > 9 and r[8] == 'parked' and r[2] != sys.argv[1] and not ns['next_step'](r[9]) and K.get(r[2]) == 'structural' and 0 < P.get(r[2], 0) < P.get(sys.argv[1], 100)]   # any row below the current pick (fn.py has no % cap for next-step rows; every parked row is >= 93.8% since 2026-12-23)
 print(min(c, key=lambda r: P.get(r[2], 0))[2] if c else '')
 PY
 )
@@ -579,7 +579,7 @@ for i, l in enumerate(L):
 open('docs/QUEUE.md', 'w').write('\n'.join(L))
 PY
   [ "$(python3 -I scripts/fn.py peek --tier parked)" = "$PLOW" ] && ok "a row whose note names an untried change ($PLOW) goes before closer rows (was $P0)" || bad "peek gave $(python3 -I scripts/fn.py peek --tier parked), expected the next-step row $PLOW"
-else bad "no structural parked row between 50 and 90% to plant a next step on"; fi
+else bad "no structural parked row below $P0's % to plant a next step on"; fi
 git checkout -q -- docs/QUEUE.md config/parked_order.txt
 # fn.py brief warns about a claim in the note
 python3 - "$PROW" <<'PY'

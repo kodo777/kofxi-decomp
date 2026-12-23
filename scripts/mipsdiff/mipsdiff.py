@@ -704,7 +704,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
             print('  recompiled call tree: %s' % ' '.join('0x%X' % t for t in sorted(tree)))
         cand = callsite_args(ram0, opc, len(params))
         snap = argseed.sample_callers(machs, opc, len(params), CODE_LO, CODE_HI, func_start, callsite_args, in_game)
-        fkey = hashlib.sha1(('%s|%s' % (opc, '|'.join(bases))).encode() + b''.join(open(b_, 'rb').read(1 << 16) for b_ in bases)).hexdigest()[:16]
+        fkey = hashlib.sha1(('%s|%s' % (opc, '|'.join(b_ or 'elf' for b_ in bases))).encode() + b''.join(open(b_, 'rb').read(1 << 16) for b_ in bases if b_)).hexdigest()[:16]   # None = the ELF's own image (no base.bin)
         fv, ft, fran = argseed.sample_frames(machs, opc, len(params), sym_addr('sys_updateFrame'),
                                              cache=os.path.join(OUT, 'argseed', '%s-%s.json' % (fname, fkey)))
         print('  snapshot frames: %s frames run per base, %d tuples' % ('/'.join(map(str, fran)), len(ft)))
