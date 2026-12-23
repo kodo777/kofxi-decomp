@@ -462,6 +462,8 @@ class Machine:
         m.cmplog = cmplog; m.prov = {}
         for regs in (m.gpr, m.gprh, m.fpr): regs[:] = [0] * 32      # in place: decoded instructions hold these lists
         m.lo = m.hi = m.lo1 = m.hi1 = m.acc = m.fcc = m.sa = 0
+        m.vf[:] = [[0, 0, 0, 0] for _ in range(32)]; m.vf[0] = [0, 0, 0, 0x3F800000]   # VU0: in place too (decoded COP2 holds m.vf)
+        m.vacc = [0, 0, 0, 0]; m.vq = 0; m.vq_pending = False; m.vu_edge = {}; m.vu_ops = 0
         m.status = 0x70030C13; m.sema_next = 1; m.poll_n = 0; m.poll_fail = (mem or {}).get('poll', 0); m.models = {**MODELS, **self.opaque}; m.steps = 0; m.max_steps = max_steps; m.models_used = set()
         m.cover = cover; m.fn_range = fn_range; m.fn_reads = fn_reads; m.reads = reads
         m.undo = []
@@ -501,6 +503,7 @@ class Machine:
             regs.update({'f%d' % i: m.fpr[i] for i in range(20, 32)})
         r = Result(status, detail, written, regs, m.steps, m.models_used, m.trace, hwpc); r.uninit = m.uninit; r.uninit_pc = m.uninit_pc; r.hwentry = hwentry
         r.mmio = m.mmio['log']; r.mmio_reads = dict(m.mmio['n']); m.mmio = None
+        r.vu_edge = dict(m.vu_edge); r.vu_ops = m.vu_ops
         return r
 
     def byte(self, a, mem):
@@ -662,6 +665,10 @@ def recomp_tree(src, root, ram):
     return sorted(seen)
 
 # ---- check -----------------------------------------------------------------------------------------------------------------
+def vu_edge_text(runs):
+    """'name N runs [tag]' for each VU0 edge case met (ee.VU_EDGE)"""
+    return ', '.join('%s %d runs [%s]' % (k, n, ee.VU_EDGE[k][0]) for k, n in sorted(runs.items()))
+
 def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
     src = src or os.path.join(R, 'nonmatching', unit + '.c')
     if not os.path.exists(src): die('no attempt %s' % src)
@@ -682,7 +689,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
               ' (statics the original keeps elsewhere: differences there are real or need a name)' if w else ''))
     shadow = info['shadow'] + [RODATA]
     rnd = random.Random(seed)
-    total_ok = True; summary = []; uninit_all = []
+    total_ok = True; summary = []; uninit_all = []; vu_by_fn = {}
     ctext = open(src).read()
     asm_only = set(re.findall(r'INCLUDE_ASM\(\s*"[^"]*"\s*,\s*(\w+)\s*\)', ctext))
     cdefs = set(re.findall(r'^[A-Za-z_][\w \t\*]*?\b(\w+)\s*\([^;{]*\)\s*\{', re.sub(r'INCLUDE_ASM\([^)]*\);', '', ctext), re.M))
@@ -793,6 +800,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
             while len(hints) > 20000: hints.popleft()
             del chints[:-2000]
         t0 = time.time(); ok_steps = []; ccov = {}; mmio_rd = set(); mmio_w = set(); mmio_n = 0
+        vu_runs = {}; vu_used = 0                     # VU0: compared runs of the original that met each edge case; runs that ran COP2
         for m_ in machs: m_.m.ccover = ccov
         for k in range(runs):
             if k and k % PROGRESS_EVERY == 0:              # progress (iterations, not compared runs: skipped inputs count here)
@@ -835,6 +843,9 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
             for r, who in stop:
                 print('  not verifiable here (%s): %s (%s)' % (who, r.status, r.detail)); return 3
             outcomes[a.status] = outcomes.get(a.status, 0) + 1
+            if a.status == 'ok':
+                vu_used += bool(a.vu_ops or b.vu_ops)
+                for k_ in a.vu_edge: vu_runs[k_] = vu_runs.get(k_, 0) + 1
             if a.status in ('fault', 'timeout'):            # the original crashes or loops on this input (a wild pointer or a cycle
                 if a.status == 'timeout' and clog: add_hints(inp, clog)   # (its comparisons still point at inputs worth trying)
                 continue                                    # from the mutation, a null): not an input the game gives it; not compared
@@ -886,6 +897,11 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         print('  %d runs in %.0f s (%s; a run where the original faults is not an input: not compared), %d differences; branch directions covered %d/%d (%.1f%%)%s'
               % (sum(outcomes.values()), time.time() - t0, ', '.join('%s %d' % kv for kv in sorted(outcomes.items())), len(diffs), covered, need, pct,
                  '; uncovered: ' + ', '.join(missing[:200]) + (' ...' if len(missing) > 200 else '') if missing else ''))
+        if vu_used:
+            print('  VU0 (COP2) used in %d runs; edge cases met by the original (compared runs; the verification depends on these rules): %s'
+                  % (vu_used, vu_edge_text(vu_runs) or 'none'))
+            if not ee.VU0_VALIDATED: print('  VU0 model not validated yet (ee.VU0_VALIDATED): recorded as pending, not verified')
+        vu_by_fn[fname] = (vu_used, vu_runs)
         usites = []
         for (side, upc), (n_, sa, ins) in sorted(uninit_sites.items()):
             sens = '-'
@@ -905,7 +921,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         if used: print('  modelled library functions: ' + ', '.join(sorted(used)))
         if stats.get('codewords'): print('  %d words held a code address of the function on each side (a saved return address copied into data): equal' % stats['codewords'])
         if stats.get('funcptrs'): print('  %d words held a pointer to one of the unit\'s own functions on each side (original entry / attempt entry): equal' % stats['funcptrs'])
-        ok = not diffs and covered == need and outcomes.get('ok', 0) > 0
+        ok = not diffs and covered == need and outcomes.get('ok', 0) > 0 and not (vu_used and not ee.VU0_VALIDATED)
         total_ok &= ok
         if mmio_w or mmio_rd:
             print('  EE registers (MMIO log): %d writes compared in order over all runs; written %s; read (inputs) %s'
@@ -931,6 +947,8 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
             if hw: notes += '; fnstat pending: hardware behind opaque library calls ' + ', '.join(hw)
             if listed: notes += '; opaque by config/port_opaque.tsv: ' + ', '.join(listed)
             if ns: notes += '; %d uninitialised stack read sites (config/port_uninit.tsv)' % ns
+            vt = '; '.join('%s: %s' % (it[0], vu_edge_text(vu_by_fn[it[0]][1]) or 'none') for it in items if vu_by_fn.get(it[0], (0,))[0])
+            if vt: method += '+vu0'; notes += '; VU0 edge cases met (rules they depend on, docs/PORT.md VU0 macro mode): ' + vt
             if mw or mr: notes += ('; MMIO log: %d register writes compared in order, written %s, read as inputs %s'
                                    % (sum(it[11][2] for it in items), ' '.join('0x%X' % x for x in mw) or '-', ' '.join('0x%X' % x for x in mr) or '-'))
             rows_.append((name, '%s\t%s\t%s\t%s\t%s\t%s\n' % (name, method, time.strftime('%Y-%m-%d'), sha, portstale.stamp_of(name), notes)))
@@ -964,6 +982,17 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         print('recorded as pending in config/port_pending.tsv' + (' (uninitialised reads in config/port_uninit.tsv)' if any(x for _, x in uninit_all) else ''))
     elif record:                                       # a recompiled/host function not verified: no row, but its uninitialised reads
         sha = '+'.join(hashlib.sha1(open(b_, 'rb').read()).hexdigest()[:12] if b_ else 'elf' for b_ in bases)
+        gated = [it for it in summary if vu_by_fn.get(it[0], (0,))[0] and not it[4] and it[2] == it[3]]
+        if gated and not ee.VU0_VALIDATED:          # the VU0 gate: clean checks of COP2-using functions wait as pending rows
+            import fcntl
+            lockf = open(os.path.join(OUT, 'record.lock'), 'w'); fcntl.flock(lockf, fcntl.LOCK_EX)
+            for it in gated:
+                key = ('recomp:' if is_recomp else 'host:') + it[0]
+                portstale.record_pending(key, sha, '%s: %d runs, 0 differences, %d/%d directions; VU0 model not validated yet (edge cases: %s)'
+                                         % (it[0], it[1], it[2], it[3], vu_edge_text(vu_by_fn[it[0]][1]) or 'none'))
+            portstale.save_recipe([('recomp:' if is_recomp else 'host:') + it[0] for it in gated], RECIPE_ARGS)
+            fcntl.flock(lockf, fcntl.LOCK_UN); lockf.close()
+            print('recorded as pending in config/port_pending.tsv (VU0 gate): ' + ', '.join(it[0] for it in gated))
         record_uninit(unit, uninit_all, sha)
     print('VERIFIED' if total_ok else 'NOT VERIFIED')
     return 0 if total_ok else 1

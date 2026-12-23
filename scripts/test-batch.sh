@@ -1176,6 +1176,8 @@ if [ -n "$MK" ] && [ ! -e "$MB" ]; then
   [ $rc != 0 ] && echo "$r" | grep -q "NOT RUN: the recipe needs .*$MB.*not present in this checkout" && ok "recheck $MK without its local base: not run, $MB named" || bad "recheck $MK with $MB missing: exit $rc, $(echo "$r" | tail -1 | cut -c1-120)"
 else ok "no recipe with a missing local base to test (skipped)"; fi
 python3 -I scripts/portstale.py --check 2>/dev/null | grep -P '^STALE' | grep -v 'recheck\|no recipe recorded' && bad "a STALE line without the recheck/no-recipe hint" || ok "STALE lines name recheck or say no recipe"
+# ee.py's VU0 macro-mode model: every edge-case rule hit on purpose, the libvu0 instruction forms decoded (2026-12-23)
+vo=$(python3 -I scripts/mipsdiff/vu0_test.py 2>&1) && ok "VU0 model unit test ($(echo "$vo" | grep -c '^PASS') checks)" || bad "VU0 model unit test: $(echo "$vo" | grep -v '^PASS' | head -3)"
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp
 fi  # portfix
 if tb_group overnight; then

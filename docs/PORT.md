@@ -166,6 +166,47 @@ by CodeWarrior, both run in one R5900 interpreter (scripts/mipsdiff/ee.py), so F
 - `mipsdiff.py snapshot OUT`: the base image, read from a paused PCSX2 over PINE (fnstat's layout: RAM 0x100000-0x2000000, then
   the scratchpad), twice, refused if the reads differ.
 
+## VU0 macro mode in ee.py (2026-12-23; not validated yet)
+Why: the menu backdrop (stage_resetModelState, stage_calcNodeTransforms) calls 9 libvu0 functions (0x103418, 0x1038A8, 0x103A48,
+0x103AC8, 0x103B18, 0x103CC0, 0x103D90, 0x103E80, 0x103F78; 0x103D90/0x103E80/0x103F78 through 0x103D18, a sin/cos polynomial
+with VSQRT). Their host versions are checked as native C against the original MIPS run in ee.py, so ee.py's VU semantics must be
+right. Decision (user, 2026-12-23): documented behaviour first; rules documented only for the EE FPU (COP1) are tagged
+**COP1-assumed** ("documented for COP1, assumed for VU"); where only PCSX2 decides, **PCSX2-reference** (its VU *interpreter*,
+pcsx2/VUops.cpp and VUflags.cpp, read as a behaviour reference; no code taken); Sony's VU manual is not used. The public VU
+documentation (ps2tek's VU pages) covers flags and timing only, not values.
+- **Scope** (`EE.cop2`): lqc2/sqc2 (low 4 address bits ignored, as lq), qmtc2/qmfc2; VADD/VSUB/VMUL/VMADD/VMSUB in the plain,
+  broadcast and Q forms and their accumulator forms (VADDA... VMSUBA); VMOVE, VMR32, VSQRT, VWAITQ, VNOP. VF0 reads (0, 0, 0, 1.0)
+  and ignores writes; a masked lane is left as it was. Anything else raises Unsupported: I forms, VDIV/VRSQRT, VFTOI/VITOF,
+  VMAX/VMINI, VABS, VCLIP, integer ops, cfc2/ctc2 (MAC/status/clip flags and VI registers are not modelled), VCALLMS, bc2.
+- **Rules**, each counted per run when met (`ee.VU_EDGE`; mipsdiff prints the runs of the original that met each one, and the
+  row's note lists them, so it is visible which verifications depend on a tagged rule):
+  - `rz_ne_rn` COP1-assumed: results are rounded toward zero (exact value, then truncated); counted when IEEE round-to-nearest
+    would give a different last bit (ps2tek on COP1: "the least-significant bit may vary ... not well understood"). PCSX2's
+    default VU0 rounding is Chop/Zero too.
+  - `addsub_align` open: add/sub round the exact sum; counted when the smaller operand loses bits in alignment, where hardware
+    without a full sticky bit could differ (FLOAT-AUDIT.md section 3 raises the same question for the soft double).
+  - `exp255_in`, `exp255_out`, `overflow` COP1-assumed: exponent 255 is an ordinary number on input and output; a result at or
+    above 2^129 saturates to +-0x7FFFFFFF. PCSX2 differs here: it clamps exponent-255 operands and results to +-0x7F7FFFFF, so a
+    PCSX2 capture that meets one of these is expected to differ (the validation lists them separately).
+  - `denormal_in`, `denormal_out` COP1-assumed: a denormal operand reads as zero and a result below 2^-126 is flushed to zero;
+    the zero keeps its sign (PCSX2-reference).
+  - `zero_sign` PCSX2-reference: an exact-zero sum is +0, -0 only for -0 + -0 (and -0 - +0); a zero product has the sign of
+    the xor.
+  - `madd_fused` PCSX2-reference: VMADD/VMSUB/VMADDA/VMSUBA round the product before the add (two roundings; PCSX2's
+    interpreter computes ACC + fs*ft as float expressions); counted when a single rounding would differ.
+  - `sqrt_negative` COP1-assumed: VSQRT takes the root of |x| (ps2tek: the I flag is set; flags are not modelled).
+  - Raw-bit moves (PCSX2-reference): VMOVE, VMR32 and qmtc2/qmfc2 copy bits without conversion.
+  - Q: VSQRT writes Q at once and marks it pending; reading Q before VWAITQ raises Unsupported (the value would depend on timing).
+- **Gate**: `ee.VU0_VALIDATED = False`. While false, a check whose functions run any COP2 instruction is NOT VERIFIED; a clean one
+  is recorded in config/port_pending.tsv with "VU0 model not validated yet" and its edge cases. Set it true only after the
+  validation below, in its own commit.
+- **Validation** (before any host version is verified): `mipsdiff.py validate` replays fnstat captures (PCSX2 before/after images)
+  in ee.py: captures of the 9 libvu0 functions and of stage_scaleMatrixAxes (0x309740, the one matched game function with inline
+  COP2). A capture that meets an exponent-255 or overflow case is expected to differ from PCSX2 and is reported, not counted as a
+  failure. Steps for the PCSX2 session: below, once fnstat's capture-only mode (no native side, for library functions) exists.
+- **Unit test**: `scripts/mipsdiff/vu0_test.py` (31 checks, in test-batch's portfix group): each rule hit on purpose with the
+  expected bits, and the instruction forms decoded from words of the original code.
+
 ## Host versions of library functions
 Three kinds, tried in this order:
 - Recompiled (scripts/recomp.py, config/port_recomp.tsv): pure library code (no syscall, no COP0, no hardware register page used

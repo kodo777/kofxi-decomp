@@ -22,6 +22,25 @@ SPR_BASE, SPR_SIZE = 0x70000000, 0x4000
 RETURN = 0x7FFFFFF0          # ra of the call: reaching it ends the run
 FLT_MAX = 0x7FFFFFFF           # EE Fmax: exponent 255 is an ordinary exponent
 
+# VU0 edge cases (EE.vu_edge counts them per run; mipsdiff reports them with the check). Tags: COP1-assumed = documented for the
+# EE FPU (COP1), assumed for VU; PCSX2-reference = only PCSX2's VU interpreter decides (it is the behaviour reference, decision of
+# 2026-12-23); open = no source, the model's choice. docs/PORT.md 'VU0 macro mode' lists the same rules.
+# Gate (user, 2026-12-23): until the VU0 model has been validated against PCSX2 captures (mipsdiff.py validate on fnstat captures
+# of COP2-using functions) no function that runs a COP2 instruction is recorded as verified: mipsdiff records it as pending.
+VU0_VALIDATED = False
+VU_EDGE = {
+    'exp255_in':     ('COP1-assumed', 'operand with exponent 255 read as an ordinary number (PCSX2 clamps it to +-0x7F7FFFFF)'),
+    'denormal_in':   ('COP1-assumed', 'denormal operand read as zero, its sign kept (sign: PCSX2-reference)'),
+    'overflow':      ('COP1-assumed', 'result >= 2^129 saturated to +-0x7FFFFFFF (PCSX2: +-0x7F7FFFFF)'),
+    'exp255_out':    ('COP1-assumed', 'result in [2^128, 2^129) kept with exponent 255 (PCSX2 clamps it to +-0x7F7FFFFF)'),
+    'denormal_out':  ('COP1-assumed', 'nonzero result below 2^-126 flushed to signed zero (sign: PCSX2-reference)'),
+    'rz_ne_rn':      ('COP1-assumed', 'inexact result where round toward zero and IEEE round-to-nearest differ in the last bit'),
+    'addsub_align':  ('open',         'add/sub whose smaller operand loses bits in alignment: exact round-toward-zero here; hardware without a full sticky bit could differ'),
+    'madd_fused':    ('PCSX2-reference', 'MADD/MSUB where one rounding would differ from the two used (product rounded first)'),
+    'zero_sign':     ('PCSX2-reference', 'exact zero sum: +0, -0 only for -0 + -0 (IEEE under round toward zero)'),
+    'sqrt_negative': ('COP1-assumed', 'VSQRT of a negative-signed operand gives sqrt(|x|) (I flag not modelled)'),
+}
+
 
 class Unsupported(Exception): pass
 class Hardware(Exception): pass
@@ -112,6 +131,11 @@ class EE:
         # code are not performed: a write is appended to 'log' (in order), the k-th read of an address returns seq[address][k],
         # then the 'base' bytes (0 where unset: a DMA channel reads idle). Library code still raises Hardware (made opaque).
         self.mmio = None
+        # VU0 macro mode (COP2): 32 VF registers as [x, y, z, w] float bits (VF0 reads (0, 0, 0, 1.0), writes are dropped), the
+        # accumulator, Q and whether a VSQRT's Q is still pending (no VWAITQ yet); vu_edge counts the edge cases met (VU_EDGE)
+        self.vf = [[0, 0, 0, 0] for _ in range(32)]; self.vf[0] = [0, 0, 0, 0x3F800000]
+        self.vacc = [0, 0, 0, 0]; self.vq = 0; self.vq_pending = False
+        self.vu_edge = {}; self.vu_ops = 0
 
     # memory
     def _where(self, a, n):
@@ -300,7 +324,7 @@ class EE:
             if op == 15: return lambda: S(rt, s32(imm << 16))
             if op == 16: return self.cop0(pc, w, rs, rt, rd, fn)
             if op == 17: return self.cop1(pc, w, rs, rt, rd, sa, fn, simm)
-            if op == 18: return self.cop2(pc, w)
+            if op == 18: return self._vu(self.cop2(pc, w))
             if op == 24 or op == 25: return lambda: S(rt, G[rs] + simm)
             if op == 28: return self.mmi(pc, w, rs, rt, rd, sa, fn)
             return self.loadstore(pc, w, op, rs, rt, simm)
@@ -433,7 +457,15 @@ class EE:
         if op in (47, 51): return lambda: None         # cache, pref
         if op in (34, 38, 42, 46, 26, 27, 44, 45):     # unaligned pieces: lwl lwr swl swr ldl ldr sdl sdr
             return self.unaligned(op, rt, ea)
-        if op in (54, 62): raise Unsupported('lqc2/sqc2 (VU0) at 0x%X' % pc)
+        if op == 54:                                    # lqc2: 16 bytes, the low 4 address bits ignored (as lq)
+            def lqc2():
+                v = R(ea() & ~15, 16)
+                if rt: self.vf[rt] = [(v >> (32 * i)) & M32 for i in range(4)]
+            return self._vu(lqc2)
+        if op == 62:
+            def sqc2():
+                W(ea() & ~15, 16, sum(x << (32 * i) for i, x in enumerate(self.vf[rt])))
+            return self._vu(sqc2)
         raise Unsupported('opcode %d (0x%08X) at 0x%X' % (op, w, pc))
 
     def unaligned(self, op, rt, ea):
@@ -675,8 +707,123 @@ class EE:
             return eidi
         raise Hardware('COP0 instruction 0x%08X at 0x%X' % (w, pc))
 
+    # ---- VU0 macro mode (COP2) --------------------------------------------------------------------------------------------
+    # Scope: what the 9 libvu0 functions of the menu backdrop and their callee 0x103D18 use (docs/PORT.md 'VU0 macro mode'):
+    # lqc2/sqc2, qmtc2/qmfc2, VADD/VSUB/VMUL/VMADD/VMSUB in their plain, broadcast (bc) and Q forms and the accumulator (A)
+    # forms, VMOVE, VMR32, VSQRT, VWAITQ, VNOP. Everything else (I forms, DIV/RSQRT, FTOI/ITOF, MAX/MINI, ABS, CLIP, integer
+    # ops, cfc2/ctc2 and the MAC/status/clip flags, VCALLMS, bc2) raises Unsupported. Every rule carries its source in VU_EDGE.
+    def _edge(self, k): self.vu_edge[k] = self.vu_edge.get(k, 0) + 1
+
+    def _vu(self, f):
+        def g():
+            self.vu_ops += 1; return f()
+        return g
+
+    def _vin(self, b):
+        """operand bits -> exact value: exponent 255 ordinary, denormal as zero (the EE FPU's documented rules, assumed for VU)"""
+        e = (b >> 23) & 0xFF
+        if e == 0xFF: self._edge('exp255_in')
+        elif e == 0 and b & 0x7FFFFF: self._edge('denormal_in')
+        return f2q(b)
+
+    def _vround(self, q, neg):
+        """exact value -> bits: round toward zero, overflow saturated at +-0x7FFFFFFF, tiny results flushed to signed zero"""
+        if q == 0: return 0x80000000 if neg else 0
+        sign = 0x80000000 if q < 0 else 0
+        v = -q if q < 0 else q
+        n, d = v.numerator, v.denominator
+        e = n.bit_length() - d.bit_length()
+        if (n << -e if e < 0 else n) < (d << e if e > 0 else d): e -= 1
+        if e > 128: self._edge('overflow'); return sign | FLT_MAX
+        if e < -126: self._edge('denormal_out'); return sign
+        if e == 128: self._edge('exp255_out')
+        sh = 23 - e
+        num, den = (n << sh, d) if sh >= 0 else (n, d << -sh)
+        m, r = divmod(num, den)
+        if r and (2 * r > den or (2 * r == den and m & 1)): self._edge('rz_ne_rn')   # IEEE round-to-nearest would go up
+        return sign | ((e + 127) << 23) | (m & 0x7FFFFF)
+
+    def _vadd(self, a, b, sub):
+        qa, qb = self._vin(a), self._vin(b)
+        sb = (b >> 31) ^ sub
+        if qa and qb:
+            ea, eb = (a >> 23) & 0xFF, (b >> 23) & 0xFF
+            gap = abs(ea - eb); small = ((b if eb < ea else a) & 0x7FFFFF) | 0x800000
+            if gap and small & ((1 << min(gap, 24)) - 1): self._edge('addsub_align')
+        r = qa - qb if sub else qa + qb
+        if r == 0:
+            self._edge('zero_sign')
+            return self._vround(r, bool(qa == 0 and qb == 0 and a >> 31 and sb))   # IEEE under round toward zero: -0 only for -0 + -0
+        return self._vround(r, False)
+
+    def _vmul(self, a, b): return self._vround(self._vin(a) * self._vin(b), bool((a ^ b) >> 31))
+
+    def _vmadd(self, acc, a, b, sub):
+        """ACC +- fs*ft in two roundings: the product is rounded first (PCSX2's interpreter: one float expression, product
+        rounded to float before the add; the hardware's order is undocumented)"""
+        pe = self._vin(a) * self._vin(b); neg = bool((a ^ b) >> 31)
+        p = self._vround(pe, neg)
+        r = self._vadd(acc, p, sub)
+        qa = f2q(acc); fused = q2f(qa - pe if sub else qa + pe)
+        if pe and (fused & 0x7FFFFFFF or r & 0x7FFFFFFF) and fused != r: self._edge('madd_fused')
+        return r
+
     def cop2(self, pc, w):
-        raise Unsupported('COP2 (VU0 macro) instruction 0x%08X at 0x%X' % (w, pc))
+        G = self.gpr; H = self.gprh; VF = self.vf
+        fmt = (w >> 21) & 31
+        if not (w >> 25) & 1:
+            rt, rd = (w >> 16) & 31, (w >> 11) & 31
+            if fmt == 5:                                # qmtc2 (the interlock bit is timing only)
+                def qmtc2():
+                    if rd: v = G[rt] & M64 | (H[rt] & M64) << 64; VF[rd] = [(v >> (32 * i)) & M32 for i in range(4)]
+                return qmtc2
+            if fmt == 1:                                # qmfc2
+                def qmfc2():
+                    if rt: v = sum(x << (32 * i) for i, x in enumerate(VF[rd])); G[rt] = v & M64; H[rt] = v >> 64
+                return qmfc2
+            raise Unsupported('COP2 move/branch 0x%08X at 0x%X (cfc2/ctc2/bc2: VU0 flags and VI registers not modelled)' % (w, pc))
+        dest = [(w >> (24 - i)) & 1 for i in range(4)]       # x y z w
+        ft, fs, fd, fn = (w >> 16) & 31, (w >> 11) & 31, (w >> 6) & 31, w & 63
+        if fn < 0x3C: idx, acc_dst = fn, False
+        else: idx, acc_dst = ((w >> 6) & 31) << 2 | (fn & 3), True
+        if acc_dst:
+            if idx == 0x2F: return lambda: None                                       # vnop
+            if idx in (0x30, 0x31):                                                   # vmove, vmr32: raw bits (PCSX2-reference: no conversion)
+                def move():
+                    src = VF[fs] if idx == 0x30 else VF[fs][1:] + VF[fs][:1]
+                    if ft: VF[ft] = [s_ if m else o for s_, o, m in zip(src, VF[ft], dest)]
+                return move
+            if idx == 0x39:                                                           # vsqrt Q, ft.ftf
+                ftf = (w >> 23) & 3
+                def vsqrt():
+                    x = VF[ft][ftf]; self._vin(x)
+                    if x >> 31: self._edge('sqrt_negative')
+                    self.vq = fsqrt(x); self.vq_pending = True
+                return vsqrt
+            if idx == 0x3B:
+                def vwaitq(): self.vq_pending = False
+                return vwaitq
+        fam = {0: 'add', 1: 'sub', 2: 'madd', 3: 'msub', 6: 'mul'}
+        if idx < 0x1C and idx >> 2 in fam: kind, src = fam[idx >> 2], ('bc', idx & 3)
+        elif idx in (0x1C, 0x20, 0x21, 0x24, 0x25): kind, src = {0x1C: 'mul', 0x20: 'add', 0x21: 'madd', 0x24: 'sub', 0x25: 'msub'}[idx], ('q', 0)
+        elif idx in (0x28, 0x29, 0x2A, 0x2C, 0x2D): kind, src = {0x28: 'add', 0x29: 'madd', 0x2A: 'mul', 0x2C: 'sub', 0x2D: 'msub'}[idx], ('v', 0)
+        else: raise Unsupported('COP2 (VU0 macro) %s 0x%02X (0x%08X) at 0x%X: not modelled' % ('special2' if acc_dst else 'special1', idx, w, pc))
+        def fmac():
+            a = VF[fs]
+            if src[0] == 'q':
+                if self.vq_pending: raise Unsupported('Q read before VWAITQ at 0x%X (the value depends on timing)' % pc)
+                b = [self.vq] * 4
+            elif src[0] == 'bc': b = [VF[ft][src[1]]] * 4
+            else: b = VF[ft]
+            out = []
+            for i in range(4):
+                if not dest[i]: out.append(None); continue
+                if kind == 'mul': out.append(self._vmul(a[i], b[i]))
+                elif kind in ('add', 'sub'): out.append(self._vadd(a[i], b[i], kind == 'sub'))
+                else: out.append(self._vmadd(self.vacc[i], a[i], b[i], kind == 'msub'))
+            if acc_dst: self.vacc = [o if o is not None else x for o, x in zip(out, self.vacc)]
+            elif fd: VF[fd] = [o if o is not None else x for o, x in zip(out, VF[fd])]
+        return fmac
 
 
 def divide(a, b, sign):
