@@ -72,5 +72,6 @@ try: m.cop2(0, 0x4be0012b)(); check('unmodelled op raises (vmax)', 'no', 'raised
 except ee.Unsupported: check('unmodelled op raises (vmax)', 'raised', 'raised')
 try: m.cop2(0, 0x48420000); check('cfc2 raises', 'no', 'raised')
 except ee.Unsupported: check('cfc2 raises', 'raised', 'raised')
+check('gate level is one of None/pcsx2/hardware', ee.VU0_VALIDATED in ee.VU0_LEVELS, True)
 print('ALL PASS' if not bad else '%d FAILED' % bad)
 sys.exit(1 if bad else 0)

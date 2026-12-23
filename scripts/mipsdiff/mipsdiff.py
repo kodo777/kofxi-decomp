@@ -900,7 +900,8 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         if vu_used:
             print('  VU0 (COP2) used in %d runs; edge cases met by the original (compared runs; the verification depends on these rules): %s'
                   % (vu_used, vu_edge_text(vu_runs) or 'none'))
-            if not ee.VU0_VALIDATED: print('  VU0 model not validated yet (ee.VU0_VALIDATED): recorded as pending, not verified')
+            if not ee.VU0_VALIDATED: print('  VU0 model not validated yet (ee.VU0_VALIDATED is None): recorded as pending, not verified')
+            else: print('  VU0 model validated against: %s (recorded in the row: method +vu0-%s)' % (ee.VU0_VALIDATED, ee.VU0_VALIDATED))
         vu_by_fn[fname] = (vu_used, vu_runs)
         usites = []
         for (side, upc), (n_, sa, ins) in sorted(uninit_sites.items()):
@@ -948,7 +949,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
             if listed: notes += '; opaque by config/port_opaque.tsv: ' + ', '.join(listed)
             if ns: notes += '; %d uninitialised stack read sites (config/port_uninit.tsv)' % ns
             vt = '; '.join('%s: %s' % (it[0], vu_edge_text(vu_by_fn[it[0]][1]) or 'none') for it in items if vu_by_fn.get(it[0], (0,))[0])
-            if vt: method += '+vu0'; notes += '; VU0 edge cases met (rules they depend on, docs/PORT.md VU0 macro mode): ' + vt
+            if vt: method += '+vu0-%s' % ee.VU0_VALIDATED; notes += '; VU0 model validated against %s; edge cases met (rules they depend on, docs/PORT.md VU0 macro mode): %s' % (ee.VU0_VALIDATED, vt)
             if mw or mr: notes += ('; MMIO log: %d register writes compared in order, written %s, read as inputs %s'
                                    % (sum(it[11][2] for it in items), ' '.join('0x%X' % x for x in mw) or '-', ' '.join('0x%X' % x for x in mr) or '-'))
             rows_.append((name, '%s\t%s\t%s\t%s\t%s\t%s\n' % (name, method, time.strftime('%Y-%m-%d'), sha, portstale.stamp_of(name), notes)))

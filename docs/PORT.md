@@ -197,26 +197,42 @@ documentation (ps2tek's VU pages) covers flags and timing only, not values.
   - `sqrt_negative` COP1-assumed: VSQRT takes the root of |x| (ps2tek: the I flag is set; flags are not modelled).
   - Raw-bit moves (PCSX2-reference): VMOVE, VMR32 and qmtc2/qmfc2 copy bits without conversion.
   - Q: VSQRT writes Q at once and marks it pending; reading Q before VWAITQ raises Unsupported (the value would depend on timing).
-- **Gate**: `ee.VU0_VALIDATED = False`. While false, a check whose functions run any COP2 instruction is NOT VERIFIED; a clean one
-  is recorded in config/port_pending.tsv with "VU0 model not validated yet" and its edge cases. Set it true only after the
-  validation below, in its own commit.
+- **Gate**: `ee.VU0_VALIDATED`, the level the model has been validated against: `None` (now), `'pcsx2'` (fnstat captures from
+  PCSX2's VU interpreter path, replayed by `mipsdiff.py validate`), `'hardware'` (the real-PS2 harness, later item below). While
+  None, a check whose functions run any COP2 instruction is NOT VERIFIED; a clean one is recorded in config/port_pending.tsv with
+  "VU0 model not validated yet" and its edge cases. A verified COP2 user records the level in its method (`+vu0-pcsx2`,
+  `+vu0-hardware`) and note. When the level rises, `portstale.py --check` (the census) lists every row verified at a lower level
+  as `VU0-UPGRADE ... re-check: mipsdiff.py recheck KEY` (informational, not a failure). Each level change is its own commit.
 - **Validation** (before any host version is verified): `mipsdiff.py validate` replays fnstat captures (PCSX2 before/after images)
   in ee.py: captures of the 9 libvu0 functions and of stage_scaleMatrixAxes (0x309740, the one matched game function with inline
   COP2). A capture that meets an exponent-255 or overflow case is expected to differ from PCSX2 and is reported, not counted as a
   failure (`validate` prints each capture's COP2 count and edge cases).
 - **PCSX2 session** (targets: scripts/fnstat/targets-vu0.tsv, 3 captures each; hooks from `fnstat.py build NAME --capture-only`,
   which needs no C):
-  1. PCSX2 settings: Advanced > Vector Units: untick "Enable VU0 Recompiler (Micro Mode)" so VU0 macro instructions go through the
-     interpreter, the reference chosen (with it ticked they run in microVU, whose clamping can differ; untested inference from
-     PCSX2's settings UI); "VU0 Rounding Mode" Chop/Zero and "VU0 Clamping Mode" Normal (the defaults). EE settings as for the
-     other fnstat sessions (PINE on, slot 28011; EE rounding Chop).
+  1. PCSX2 settings (checked in PCSX2's source, 2026-12-23; behaviour reference only):
+     - Settings > Advanced > EmotionEngine (MIPS-IV): untick **Enable Recompiler** (the EE interpreter). Only then do macro-mode
+       COP2 instructions run through the VU interpreter (pcsx2/VU0.cpp -> VUops.cpp: vuDouble, VU_MACx_UPDATE), the chosen
+       reference. With the EE recompiler on, microVU's op generators compile them inline into the EE block
+       (microVU_Macro.inl, `REC_COP2_mVU0`), whatever "Enable VU0 Recompiler (Micro Mode)" says: that box only decides how VU0
+       microprograms run (VCALLMS), which these functions do not use. Leave it as it is.
+     - Rounding: macro-mode ops run under the EE's FP control register on both paths (FPUFPCR; nothing loads VU0FPCR around them,
+       only the microprogram dispatcher does), so **EmotionEngine Rounding Mode: Chop/Zero** (default; DAZ and FTZ on) is the one
+       that applies. "VU0 Rounding Mode" does not apply to macro mode.
+     - Clamping: the interpreter's vuDouble/VU_MACx_UPDATE use the VU0 overflow setting: **VU0 Clamping Mode: Normal** (default:
+       exponent-255 operands and results clamped to +-0x7F7FFFFF, the expected differences listed by validate).
+     - The EE interpreter is slow: get to the fight or the main menu with the recompiler on, make a save state, untick it, and load
+       the state again (restart the game first if PCSX2 does not apply the change while running).
+     - PINE on, slot 28011, as for the other fnstat sessions.
+     - Optional second pass with the EE recompiler on (microVU macro path) into a separate batch: where it differs from the
+       interpreter pass, PCSX2's two paths disagree; those captures are informational only.
   2. Host: `python3 -I scripts/fnstat/batch.py build scripts/fnstat/targets-vu0.tsv`
   3. Get to a screen with a 3D stage: a fight (any stage) or the main menu after START (its backdrop runs the same stage code).
   4. Sandbox: `flatpak enter $(flatpak ps --columns=instance,application | awk '/PCSX2/{print $1}') python3 -I
      /home/z/re/kofxi-decomp/scripts/fnstat/batch.py run /home/z/re/kofxi-decomp/scripts/fnstat/targets-vu0.tsv --no-compare`
      (each call parks the EE a few seconds while RAM is read; ~10 x 3 captures).
   5. Host: `python3 -I scripts/mipsdiff/mipsdiff.py validate`. All captures MATCH (or differ only where an exponent-255 case is
-     listed as expected) -> set `ee.VU0_VALIDATED = True` in its own commit, with the capture list in LOG.md. Any other difference
+     listed as expected) -> set `ee.VU0_VALIDATED = 'pcsx2'` in its own commit, with the capture list, PCSX2 version and settings in
+     LOG.md. Any other difference
      -> the rule is fixed first (and tagged), then captured again.
 - **Unit test**: `scripts/mipsdiff/vu0_test.py` (31 checks, in test-batch's portfix group): each rule hit on purpose with the
   expected bits, and the instruction forms decoded from words of the original code.

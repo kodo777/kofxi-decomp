@@ -190,6 +190,17 @@ def check(quiet=False):
             lines.append('%s\t%s\t%s%s: %s (%s)' % (st, table, unit, ' ' + extra if extra else '', d, hint))
         elif st in ('re-check', 'matched', 'missing'):
             lines.append('%s\t%s\t%s%s: %s' % (st, table, unit, ' ' + extra if extra else '', d))
+    # VU0 model level (scripts/mipsdiff/ee.py VU0_VALIDATED): a verified COP2 user recorded at a lower level than the model has now
+    # (method +vu0-pcsx2 once the hardware harness has run) is listed for a re-check; informational, not a failure
+    try:
+        sys.path.insert(0, os.path.join(R, 'scripts', 'mipsdiff')); import ee as _ee
+        cur = _ee.VU0_LEVELS.index(_ee.VU0_VALIDATED)
+        for c in _rows(VERIFIED):
+            lv = next((x[len('vu0-'):] for x in c[1].split('+') if x.startswith('vu0-')), None) if len(c) > 1 else None
+            if lv and lv in _ee.VU0_LEVELS and _ee.VU0_LEVELS.index(lv) < cur:   # rows without +vu0- never ran COP2
+                lines.append('VU0-UPGRADE\tverified\t%s: verified with the VU0 model at %s, now %s (re-check: scripts/mipsdiff/mipsdiff.py recheck %s)'
+                             % (c[0], lv, _ee.VU0_VALIDATED, c[0]))
+    except (ImportError, ValueError): pass
     lines.append('# port sources: %d row%s stale or without a hash' % (bad, '' if bad == 1 else 's'))
     return lines, bad > 0
 

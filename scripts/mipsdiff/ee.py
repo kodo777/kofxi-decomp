@@ -25,9 +25,12 @@ FLT_MAX = 0x7FFFFFFF           # EE Fmax: exponent 255 is an ordinary exponent
 # VU0 edge cases (EE.vu_edge counts them per run; mipsdiff reports them with the check). Tags: COP1-assumed = documented for the
 # EE FPU (COP1), assumed for VU; PCSX2-reference = only PCSX2's VU interpreter decides (it is the behaviour reference, decision of
 # 2026-12-23); open = no source, the model's choice. docs/PORT.md 'VU0 macro mode' lists the same rules.
-# Gate (user, 2026-12-23): until the VU0 model has been validated against PCSX2 captures (mipsdiff.py validate on fnstat captures
-# of COP2-using functions) no function that runs a COP2 instruction is recorded as verified: mipsdiff records it as pending.
-VU0_VALIDATED = False
+# Gate (user, 2026-12-23): what the VU0 model has been validated against. None: nothing yet, so no function that runs a COP2
+# instruction is recorded as verified (mipsdiff records it as pending). 'pcsx2': fnstat captures replayed by mipsdiff.py validate
+# (PCSX2's VU interpreter path). 'hardware': the real-PS2 harness (docs/PORT.md, later item). A verified row of a COP2 user records
+# the level it was verified at (method +vu0-pcsx2 / +vu0-hardware), so rows can be upgraded when the level rises.
+VU0_LEVELS = (None, 'pcsx2', 'hardware')
+VU0_VALIDATED = None
 VU_EDGE = {
     'exp255_in':     ('COP1-assumed', 'operand with exponent 255 read as an ordinary number (PCSX2 clamps it to +-0x7F7FFFFF)'),
     'denormal_in':   ('COP1-assumed', 'denormal operand read as zero, its sign kept (sign: PCSX2-reference)'),
