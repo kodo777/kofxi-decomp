@@ -123,8 +123,32 @@ def next_step(note):   # the newest part of a queue note names a concrete, untri
 def read_pct():
     return {int(l.split('\t')[0], 0): float(l.split('\t')[1]) for l in open('config/queue_pct.tsv').read().split('\n') if l.strip()} if os.path.exists('config/queue_pct.tsv') else {}
 def write_pct(P): open('config/queue_pct.tsv', 'w').write(''.join('0x%x\t%s\n' % (a, P[a]) for a in sorted(P)))
-def parked_phase():   # current parked-tier phase (config/parked_phase.txt; one Opus attempt per row per phase)
-    return open('config/parked_phase.txt').read().strip() if os.path.exists('config/parked_phase.txt') else '1'
+def phase_info():   # (phase, mode, start date) from config/parked_phase.txt: `N [manual|auto DATE]`; an old one-number file is manual, dated by git
+    t = open('config/parked_phase.txt').read().split() if os.path.exists('config/parked_phase.txt') else ['1']
+    mode = t[1] if len(t) > 1 else 'manual'
+    date = t[2] if len(t) > 2 else subprocess.run(['git', 'log', '-1', '--format=%cs', '--', 'config/parked_phase.txt'], capture_output=True, text=True).stdout.strip() or '1970-01-01'
+    return t[0], mode, date
+def parked_phase():   # current parked-tier phase number (config/parked_phase.txt; one Opus attempt per row per phase)
+    return phase_info()[0]
+SIB_MIN = float(os.environ.get('SIBLING_MIN', 0.45))
+def sibling_reopen():   # re-eligibility rule 1 (2026-12-23): {addr: (ref addr, score, match date)} for open rows with a parked attempt older than
+    # the match of a function of similar target code (build/similar_open.tsv, score >= SIBLING_MIN): one more attempt per new sibling, since
+    # that attempt is then newer than the match. Match dates: the newest `match:` commit naming the address (a merge or rename keeps it).
+    last = {}
+    for a, ph, d, *_ in parked_attempts(): last[a] = max(last.get(a, ''), d)
+    if not last or not os.path.exists('build/similar_open.tsv'): return {}
+    md = {}
+    for l in subprocess.run(['git', 'log', '--format=%cs %s', '--grep=^match:'], capture_output=True, text=True).stdout.splitlines():
+        m = re.search(r'\((0x[0-9A-Fa-f]+)\)', l)
+        if m: md.setdefault(int(m.group(1), 16), l[:10])   # newest first: the first one seen is the latest match
+    out = {}
+    for l in open('build/similar_open.tsv'):
+        p_ = l.rstrip('\n').split('\t')
+        if len(p_) < 4 or not p_[0].startswith('0x'): continue
+        try: a, sc, ref = int(p_[0], 16), float(p_[2]), int(p_[3], 16)
+        except ValueError: continue
+        if sc >= SIB_MIN and a in last and md.get(ref, '') > last[a] and (a not in out or sc > out[a][1]): out[a] = (ref, sc, md[ref])
+    return out
 def parked_attempts():   # [(addr, phase, date, before, after, result)] from config/parked_attempts.tsv
     if not os.path.exists('config/parked_attempts.tsv'): return []
     out = []
@@ -159,7 +183,12 @@ elif cmd == 'peek':
     if '--tier' in sys.argv:    # peek --tier retry : only that status
         t = sys.argv[sys.argv.index('--tier') + 1]
         if t == 'parked':
-            P = read_pct(); done = {a for a, ph, *_ in parked_attempts() if ph == parked_phase()}
+            P = read_pct(); ph_, mode_, _ = phase_info(); reopen = sibling_reopen()
+            done = {a for a, ph, *_ in parked_attempts() if ph == ph_} - set(reopen)   # rule 1: a new matched sibling reopens a row once
+            if mode_ == 'auto':   # rule 3: an automatic phase is for rows whose last parked attempt was a gain (and rows never tried, rule 1 rows)
+                lastres = {}
+                for a, ph, d, b_, af, res in parked_attempts(): lastres[a] = res
+                done |= {a for a, r in lastres.items() if r != 'gain' and a not in reopen}
             # register-only rows (docs/PARKED.tsv kind) go to the parked permuter first; Opus gets them once it has run them (build/permuter/parked_tried.tsv)
             kind = {int(l.split('\t')[0], 16): l.split('\t')[4] for l in open('docs/PARKED.tsv') if l.startswith('0x')} if os.path.exists('docs/PARKED.tsv') else {}
             ptried = {int(l.split('\t')[0], 16) for l in open('build/permuter/parked_tried.tsv') if l.strip()} if os.path.exists('build/permuter/parked_tried.tsv') else set()
@@ -460,8 +489,24 @@ elif cmd == 'parked-attempt':   # parked-attempt ADDR BEFORE AFTER RESULT : reco
         f.write('0x%x\t%s\t%s\t%s\t%s\t%s\n' % (a, parked_phase(), __import__('datetime').date.today().isoformat(), sys.argv[3] or '-', sys.argv[4] or '-', sys.argv[5]))
 elif cmd == 'parked-phase':   # parked-phase [new] : print the current phase / start the next one (every parked row gets one more attempt)
     if sys.argv[2:3] == ['new']:   # read before opening for write: open(..., 'w') truncates, and the old one-liner then read an empty file
-        nxt = int(parked_phase()) + 1; open('config/parked_phase.txt', 'w').write('%d\n' % nxt)
+        nxt = int(parked_phase()) + 1; open('config/parked_phase.txt', 'w').write('%d manual %s\n' % (nxt, __import__('datetime').date.today().isoformat()))
+    elif sys.argv[2:3] == ['auto']:   # parked-phase auto [DAYS] : rule 3 (overnight.sh, every tier empty): a new `auto` phase if the current one is
+        # at least DAYS (PARKED_PHASE_DAYS, 7) old; it reopens only rows whose last parked attempt was a gain. Exit 1 (file unchanged) if too young.
+        import datetime as dt_
+        days = int(sys.argv[3]) if len(sys.argv) > 3 else int(os.environ.get('PARKED_PHASE_DAYS', 7)); ph_, mode_, d_ = phase_info()
+        age = (dt_.date.today() - dt_.date.fromisoformat(d_)).days
+        if age < days: print('phase %s is %d day(s) old (< %d): no automatic phase' % (ph_, age, days)); sys.exit(1)
+        open('config/parked_phase.txt', 'w').write('%d auto %s\n' % (int(ph_) + 1, dt_.date.today().isoformat()))
     print(parked_phase())
+elif cmd == 'reopen':   # reopen [--apply] : rule 1 rows (a matched sibling >= SIBLING_MIN newer than the last parked attempt); --apply revives the
+    # deferred ones (batch.sh pre-flight), parked ones need nothing (peek --tier parked counts them as not done in this phase)
+    R = {int(c[2], 16): c for _, c in rows()[1]}
+    for a, (ref, sc, d) in sorted(sibling_reopen().items()):
+        c = R.get(a)
+        if c is None or c[8] not in ('parked', 'deferred'): continue
+        print('0x%X\t%s\tsibling 0x%X (%.2f) matched %s' % (a, c[8], ref, sc, d))
+        if '--apply' in sys.argv and c[8] == 'deferred':
+            setrow(a, 'parked', 'revived (new matched sibling 0x%X, %.2f, %s): %s' % (ref, sc, d, c[9]))
 elif cmd == 'inflight':   # inflight save ADDR [TIER] | restore | clear | tier ADDR   (every tier; build/inflight.txt)
     # an item cut off by a usage limit, timeout or signal leaves the row exactly as it was at the item's start (status and note), never
     # `failed: interrupted run`: `restore` puts back the saved queue line and the recorded % (config/queue_pct.tsv), and the saved attempt

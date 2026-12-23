@@ -145,6 +145,7 @@ if [ -n "${TB_LOCKTEST:-}" ]; then   # test hook (scenario "guards"): the outer 
 fi
 export MERGE_TIER=0   # the merge tier (pre-flight) is tested in scenario "merge" only (a real filemerge is a split + verify)
 export COLOR_TIER_MIN=0   # the colouring tier (pre-flight, minutes of real compiles) is tested in group "parked" only, with a stub and on one row
+export REOPEN=0   # rule-1 revivals in pre-flight (a commit) are tested in group "parked" only (re-eligibility), with REOPEN=1
 bp=$(cut -d' ' -f1 build/batch.lock 2>/dev/null)
 if [ -n "$bp" ] && kill -0 "$bp" 2>/dev/null && tr '\0' ' ' < "/proc/$bp/cmdline" 2>/dev/null | grep -q 'scripts/batch\.sh'; then echo "a real batch is running, refusing"; exit 9; fi
 BASE=$ROOT/build/test-batch; WT=$BASE/wt; mkdir -p "$BASE"
@@ -790,6 +791,62 @@ git diff --quiet HEAD -- docs/MATCHING-TIPS.md && ok "MATCHING-TIPS.md reverted 
 [ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty:"; git status --short | head -4; }
 make -s verify 2>&1 | tail -1 | grep -q MATCH && ok "image byte-identical" || bad "make verify failed"
 
+# re-eligibility rules (2026-12-23). Rule 1: a row whose last parked attempt is older than the match of a sibling (similar.py >= 0.45) gets one more:
+# a phase-done parked row is picked again, a deferred one is revived by pre-flight (committed). Rule 3: `fn.py parked-phase auto` starts an `auto`
+# phase only when the current one is old enough, and it reopens only rows whose last parked attempt was a gain. Real similarities, back-dated attempts.
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv
+python3 -I scripts/similar.py --open >/dev/null 2>&1
+read -r RX RZ < <(python3 -I - <<'PY3'
+import re, subprocess
+st = {}; kind = {}
+for l in open('docs/QUEUE.md'):
+    c = [x.strip() for x in l.split('|')]
+    if len(c) > 9 and c[1].isdigit(): st[int(c[2], 16)] = c[8]
+for l in open('docs/PARKED.tsv'):
+    if l.startswith('0x'): kind[int(l.split('\t')[0], 16)] = l.split('\t')[4]
+md = set()
+for l in subprocess.run(['git', 'log', '--format=%s', '--grep=^match:'], capture_output=True, text=True).stdout.splitlines():
+    m = re.search(r'\((0x[0-9A-Fa-f]+)\)', l); md.add(int(m.group(1), 16)) if m else None
+q = {l.split()[0].upper() for l in open('build/permuter_queue.tsv') if l.strip()} if __import__('os').path.exists('build/permuter_queue.tsv') else set()
+sib = set()
+for l in open('build/similar_open.tsv'):
+    p = l.rstrip('\n').split('\t')
+    if len(p) > 3 and p[0].startswith('0x') and float(p[2]) >= 0.45 and int(p[3], 16) in md: sib.add(int(p[0], 16))
+x = next((a for a in sorted(sib) if st.get(a) == 'deferred'), None)
+z = next((a for a in sorted(sib) if st.get(a) == 'parked' and kind.get(a) not in (None, 'register') and 'FUN_%08X' % a not in q), None)
+print('0x%x 0x%x' % (x, z) if x and z else 'none none')
+PY3
+)
+if [ "$RX" != none ]; then
+  PH=$(python3 -I scripts/fn.py parked-phase)
+  # every parked attempt of RX and RZ back-dated to 2000-01-01 (older than any match), plus one attempt of RZ in the current phase (phase done)
+  sed -i -E "s/^($RX|$RZ)\t([^\t]*)\t[0-9-]+\t/\1\t\2\t2000-01-01\t/" config/parked_attempts.tsv
+  printf '%s\t%s\t2000-01-01\t90\t90\tpermuter\n' "$RZ" "$PH" >> config/parked_attempts.tsv
+  printf '# test: rule 1 row only\n%s\nonly\n' "$RZ" > config/parked_order.txt
+  git add config/parked_attempts.tsv config/parked_order.txt; git commit -qm "test: back-dated parked attempts of $RX and $RZ, order file only $RZ"
+  RO=$(python3 -I scripts/fn.py reopen)
+  echo "$RO" | grep -qiP "^${RX}\tdeferred\t" && ok "reopen lists deferred $RX (sibling matched after its last attempt)" || bad "reopen: $(echo "$RO" | head -3 | tr '\n' '|')"
+  [ "$(python3 -I scripts/fn.py peek --tier parked)" = "$(printf '0x%x' "$RZ")" ] && ok "rule 1: phase-done parked $RZ picked again" || bad "rule 1: peek --tier parked gives $(python3 -I scripts/fn.py peek --tier parked), not $RZ"
+  [ "$(SIBLING_MIN=1.01 python3 -I scripts/fn.py peek --tier parked)" = none ] && ok "without the sibling: $RZ done in this phase" || bad "SIBLING_MIN=1.01: $RZ still picked"
+  # rule 3: too young -> exit 1, file unchanged; an old phase -> `N+1 auto DATE`, which skips RZ (last result permuter) until it was a gain
+  printf '%s manual %s\n' "$PH" "$(date +%F)" > config/parked_phase.txt; cp config/parked_phase.txt "$BASE/pp1"
+  python3 -I scripts/fn.py parked-phase auto >/dev/null 2>&1; rc=$?
+  [ $rc = 1 ] && cmp -s config/parked_phase.txt "$BASE/pp1" && ok "rule 3: a phase started today: no automatic phase (exit 1)" || bad "rule 3 young phase: exit $rc, $(cat config/parked_phase.txt)"
+  printf '%s manual 2000-01-01\n' "$PH" > config/parked_phase.txt
+  python3 -I scripts/fn.py parked-phase auto >/dev/null 2>&1 && grep -qx "$((PH + 1)) auto $(date +%F)" config/parked_phase.txt && ok "rule 3: old phase -> phase $((PH + 1)) auto" || bad "rule 3: $(cat config/parked_phase.txt)"
+  [ "$(SIBLING_MIN=1.01 python3 -I scripts/fn.py peek --tier parked)" = none ] && ok "auto phase skips $RZ (last attempt: permuter)" || bad "auto phase picked $RZ (last result permuter)"
+  sed -i -E "\$s/\tpermuter\$/\tgain/" config/parked_attempts.tsv
+  [ "$(SIBLING_MIN=1.01 python3 -I scripts/fn.py peek --tier parked)" = "$(printf '0x%x' "$RZ")" ] && ok "auto phase reopens $RZ (last attempt: gain)" || bad "auto phase: $RZ with a gain not picked"
+  git checkout -q -- config/parked_phase.txt config/parked_attempts.tsv
+  # pre-flight revives RX and commits it
+  printf 'none\n' > "$BASE/actions"
+  out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 COLOR_TIER_MIN=0 MERGE_TIER=0 REOPEN=1 KOFXI_NIGHTLY= T scripts/batch.sh 0 2>&1); rc=$?
+  echo "$out" | grep -qi "pre-flight: reopen: revived $RX" && ok "pre-flight revives $RX" || bad "no 'pre-flight: reopen: revived $RX' line (exit $rc)"
+  [ "$(python3 -I scripts/fn.py status "$RX")" = parked ] && ok "$RX is parked again" || bad "$RX: $(python3 -I scripts/fn.py status "$RX")"
+  git log -1 --format=%s | grep -q "^queue: revive" && ok "revival committed" || bad "last commit: $(git log -1 --format=%s | cut -c1-80)"
+  [ -z "$(git status --porcelain)" ] && ok "tree clean after the revival" || { bad "tree dirty:"; git status --short | head -4; }
+else bad "re-eligibility: no deferred and structural parked rows with a matched sibling >= 0.45 to test with"; fi
+
 fi  # parked
 if tb_group overnight; then
 # overnight.sh: each round runs the retry tier first, then the rest of N on the todo rows (one retry row kept, the others parked for the test)
@@ -1032,6 +1089,37 @@ if [ ${#PC[@]} = 4 ]; then
   PERM_MIN=95 PARKED_H2=0 python3 -I scripts/parked_perm.py --list | grep -q 'turn 2' && bad "PARKED_H2=0 still lists second turns" || ok "PARKED_H2=0: no second turns"
   if [ -f "$BASE/pt.bak" ]; then mv "$BASE/pt.bak" $PT; else rm -f $PT; fi
 else bad "parked turns: fewer than 4 parked_perm candidates"; fi
+# a finished queue run (build/permuter/runs.tsv, tier queue) is a row's first turn (0x18E400/0x330970, 2026-12-23): improved -> second turn,
+# no gain or no score -> done; a row still in build/permuter_queue.tsv is no parked candidate; a pick prints NAME UNIT SEED|- TURN
+mapfile -t PC < <(PERM_MIN=95 python3 -I scripts/parked_perm.py --list | grep -v 'turn 2' | cut -f1 | head -3)
+if [ ${#PC[@]} = 3 ]; then
+  RT=build/permuter/runs.tsv; rm -f "$BASE/rt.bak" "$BASE/pq.bak"; [ -f $RT ] && cp $RT "$BASE/rt.bak"; cp build/permuter_queue.tsv "$BASE/pq.bak" 2>/dev/null
+  [ -s $RT ] || printf 'start\tend\tsecs\tname\ttier\tturn\thours\tjobs\tbase\tbest\n' > $RT
+  q() { printf '2026-12-15 00:51:30\t2026-12-15 02:51:30\t7200\tFUN_%08x\tqueue\t-\t2\t3\t%s\t%s\n' "$1" "$2" "$3"; }
+  { q "${PC[0]}" 245 10; q "${PC[1]}" 100 none; } >> $RT
+  printf 'FUN_%08x\tfun_%08x\n' "${PC[2]}" "${PC[2]}" >> build/permuter_queue.tsv
+  L=$(PERM_MIN=95 PARKED_H2=2 python3 -I scripts/parked_perm.py --list)
+  echo "$L" | grep "^${PC[0]}	" | grep -q 'turn 2 (turn 1: base 245, best 10 (2h, queue))' && ok "queue run 245 -> 10 is ${PC[0]}'s first turn: second turn due" || bad "queue run as first turn: $(echo "$L" | grep "^${PC[0]}	" | cut -c1-120)"
+  echo "$L" | grep -q "^${PC[1]}	" && bad "${PC[1]} (queue run, no score) listed again" || ok "${PC[1]}: a queue run without a score counts as done"
+  echo "$L" | grep -q "^${PC[2]}	" && bad "${PC[2]} listed while still in the queue" || ok "${PC[2]}: no parked candidate while it is in the queue"
+  set -- $(PERM_MIN=95 PARKED_H2=2 python3 -I scripts/parked_perm.py)
+  [ $# = 4 ] && { [ "$4" = 1 ] || [ "$4" = 2 ]; } && ok "a pick prints NAME UNIT SEED TURN ($1 ... turn $4)" || bad "pick output: $*"
+  rm -rf build/permuter_seeds
+  if [ -f "$BASE/rt.bak" ]; then mv "$BASE/rt.bak" $RT; else rm -f $RT; fi
+  if [ -f "$BASE/pq.bak" ]; then mv "$BASE/pq.bak" build/permuter_queue.tsv; else : > build/permuter_queue.tsv; fi
+else bad "queue-run turns: fewer than 3 parked_perm candidates"; fi
+# PARK_EVERY=2: after two queue items the worker takes one parked item before the third (2026-12-23: the queue never emptied from 12-16 on and
+# the parked tier had no turn for 12 days); queue lines for matched functions are instant, the parked item gets PARKED_H 0.001 h
+mapfile -t MUS < <(ls src/fun_*.c | while read -r f; do b=$(basename "$f" .c); [ -f "nonmatching/$b.c" ] || echo "$b"; done | head -3)
+cp build/permuter_queue.tsv "$BASE/pq.save" 2>/dev/null; for m in "${MUS[@]}"; do printf 'FUN_%s\t%s\n' "${m#fun_}" "$m"; done > build/permuter_queue.tsv
+PT=build/permuter/parked_tried.tsv; rm -f "$BASE/pt.bak"; [ -f $PT ] && cp $PT "$BASE/pt.bak"
+sl0=$(wc -l < build/permuter/summary.txt 2>/dev/null || echo 0)
+PERMUTE_ONLY_END=$(( $(date +%s) + 25 )) PARK_EVERY=2 PARKED_H=0.001 PARKED_H2=0 PERM_MIN=95 T scripts/permute_all.sh 0.01 1 >/dev/null 2>&1; rc=$?
+new_=$(tail -n +$((sl0 + 1)) build/permuter/summary.txt 2>/dev/null | cut -d' ' -f3-)
+order=$(echo "$new_" | sed -E 's/^(FUN_[0-9a-f]+) skipped.*/Q/; s/^(FUN_[0-9a-f]+) (done|setup failed).*between queue items.*/P/; t; s/^FUN_[0-9a-f]+ .*/x/' | head -4 | tr -d '\n')
+[ "${order:0:4}" = QQPQ ] && ok "PARK_EVERY=2: queue, queue, parked, queue ($order)" || bad "PARK_EVERY=2 order: $order (rc $rc; $(echo "$new_" | head -4 | cut -c1-80 | tr '\n' '|'))"
+if [ -f "$BASE/pq.save" ]; then mv "$BASE/pq.save" build/permuter_queue.tsv; else : > build/permuter_queue.tsv; fi
+if [ -f "$BASE/pt.bak" ]; then mv "$BASE/pt.bak" $PT; else rm -f $PT; fi
 fi  # permute
 if tb_group overnight; then
 # overnight.sh: every tier empty (no todo/retry rows, parked phase done: an `only` order file listing no row, naming and member bundles done)
@@ -1049,7 +1137,11 @@ printf '# test: phase done\nonly\n' > config/parked_order.txt; git add config/pa
 printf 'zero\nzero\n' > "$BASE/actions"; echo "scenario overnight all tiers empty (stub worker, 20 s permuter-only)"; t0=$(date +%s)
 EMP="$(python3 -I scripts/fn.py peek) $(python3 -I scripts/fn.py peek --tier retry) $(python3 -I scripts/fn.py peek --tier parked) $(python3 -I scripts/naming.py peek) $(python3 -I scripts/membername.py peek)"
 [ "$EMP" = "none none none none none" ] || bad "all-empty setup: peeks are '$EMP' (todo retry parked naming members), not all none"
-out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 PERMUTE_ONLY_MAX=20 PERMUTE_WORKER="$BASE/bin/fakeworker" T scripts/overnight.sh 3 2>&1); rc=$?
+PPH0=$(cat config/parked_phase.txt)
+out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 PERMUTE_ONLY_MAX=20 PERMUTE_WORKER="$BASE/bin/fakeworker" PARKED_PHASE_DAYS=0 T scripts/overnight.sh 3 2>&1); rc=$?
+# rule 3 with PARKED_PHASE_DAYS=0: an automatic phase is tried once, opens no row (the `only` order file lists none) and is put back
+echo "$out" | grep -q 'automatic parked phase: no row would be reopened' && [ "$(cat config/parked_phase.txt)" = "$PPH0" ] && [ -z "$(git status --porcelain -- config/parked_phase.txt)" ] \
+  && ok "automatic phase tried, no row to reopen: phase file put back" || bad "automatic phase: $(echo "$out" | grep -i 'automatic parked phase' | head -1 | cut -c1-120); phase file '$(cat config/parked_phase.txt)'"
 el=$(( $(date +%s) - t0 )); echo "$out" | grep -E 'every tier|permuter only|stopping' | sed 's/^/    | /' | cut -c1-200 | head -4
 [ "$rc" = 0 ] && ok "exit 0" || bad "exit $rc, expected 0"
 echo "$out" | grep -q 'every tier empty .* with time left on the cap: permuter only' && ok "all tiers empty: permuter only instead of stopping" || bad "no 'every tier empty ... permuter only' line"

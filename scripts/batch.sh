@@ -221,6 +221,17 @@ if [ "${MERGE_TIER:-1}" = 1 ]; then
 fi
 # references for the parked pick order: matched functions with similar target code (scripts/similar.py --open -> build/similar_open.tsv, < 1 s)
 python3 -I scripts/similar.py --open > /dev/null 2>&1 || say "pre-flight: similar.py --open failed (the parked pick order goes without references)"
+# re-eligibility rule 1 (2026-12-23): a deferred row whose matched sibling (similar.py >= 0.45) is newer than its last parked attempt is revived
+# (one more parked attempt; a phase-done parked row with one is reopened by fn.py peek itself). REOPEN=0 skips.
+if [ "${REOPEN:-1}" = 1 ] && [ -z "$(git status --porcelain -- docs/QUEUE.md)" ]; then
+  rv=$(python3 -I scripts/fn.py reopen --apply 2>&1 | grep -P '^0x[0-9A-F]+\tdeferred\t')
+  if [ -n "$rv" ]; then
+    echo "$rv" | sed 's/^/pre-flight: reopen: revived /; s/\tdeferred\t/ /' | tee -a "$SUMMARY"
+    git add docs/QUEUE.md && git commit -q -m "queue: revive $(echo "$rv" | cut -f1 | tr '\n' ' ')(new matched sibling since the last parked attempt)
+
+$(echo "$rv" | tr '\t' ' ')" || say "pre-flight: reopen: commit failed"
+  fi
+fi
 # claims in notes ("CODE MATCHES", "should be a full match", "unverified") are built: a match is committed, else the note says what the build gave
 # (scripts/claimcheck.py; once per version of an attempt). CLAIMCHECK replaces the command (test-batch.sh).
 ${CLAIMCHECK:-python3 -I scripts/claimcheck.py} --all 2>&1 | sed 's/^/pre-flight: claimcheck: /' | tee -a "$SUMMARY"

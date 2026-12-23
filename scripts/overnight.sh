@@ -98,6 +98,18 @@ while :; do
     run_batch --tier members "$left"; log "batch.sh --tier members exited $code"
   fi
   if [ "$code" -eq 10 ]; then log "!!!!!! STOPPING: claude sign-in/auth failure (batch.sh exit 10; see the batch log above). Not a usage limit, so no sleep or restart. Run \`claude auth login\` or set up the long-lived token (docs/TOOLS.md 'Sign-in for the nightly unit'), then start again !!!!!!"; break; fi
+  # re-eligibility rule 3 (2026-12-23): every tier empty with time left -> once per run a new `auto` parked phase if the current one is at least
+  # PARKED_PHASE_DAYS (7) old; it reopens rows whose last parked attempt was a gain. If it opens no row, the phase file is put back.
+  if [ "$code" -eq 0 ] && [ "${auto_phase:-0}" = 0 ] && [ $(( $(date +%s) - START )) -lt "$MAX_RUNTIME" ] && all_empty; then
+    auto_phase=1; old=$(python3 -I scripts/fn.py parked-phase)
+    if am=$(python3 -I scripts/fn.py parked-phase auto 2>&1); then
+      if [ "$(python3 -I scripts/fn.py peek --tier parked)" != none ]; then
+        git add config/parked_phase.txt && git commit -q -m "parked: phase $am (automatic: every tier empty, phase $old was at least ${PARKED_PHASE_DAYS:-7} days old; reopens rows whose last parked attempt was a gain)" \
+          && { log "every tier empty: automatic parked phase $am (rows whose last attempt was a gain)"; continue; }
+        log "automatic parked phase: commit failed"; git checkout -q -- config/parked_phase.txt
+      else git checkout -q -- config/parked_phase.txt; log "automatic parked phase: no row would be reopened (none with a gain), phase $old kept"; fi
+    else log "automatic parked phase: $am"; fi
+  fi
   if [ "$code" -eq 0 ] && [ $(( $(date +%s) - START )) -lt "$MAX_RUNTIME" ] && all_empty; then permute_rest "every tier empty (todo, retry, parked phase $(python3 -I scripts/fn.py parked-phase), naming, members) with time left on the cap"; break; fi
   [ "$code" -eq 7 ] || { log "stopping: exit $code (0 = done; anything but 7 needs a look)"; break; }
   if [ "$restarts" -ge "$MAX_RESTARTS" ]; then log "stopping: $MAX_RESTARTS restarts used"; break; fi
