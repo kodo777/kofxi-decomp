@@ -33,7 +33,7 @@ VU0_LEVELS = (None, 'pcsx2', 'hardware')
 VU0_VALIDATED = 'pcsx2'     # 2026-12-23: 30 fnstat captures at the main menu (PCSX2, EE interpreter), all MATCH (docs/LOG.md)
 # The VU_EDGE rules those captures exercised and confirmed. A check whose original meets any other rule (user, 2026-12-23) is
 # recorded pending "depends on unvalidated VU0 rule X", not verified; add a rule here only with captures that exercise it.
-VU0_VALIDATED_RULES = {'rz_ne_rn', 'zero_sign', 'addsub_align'}
+VU0_VALIDATED_RULES = {'rz_ne_rn', 'zero_sign', 'addsub_align', 'madd_fused'}   # madd_fused: 3D stage batch 20261223-193538 (docs/LOG.md)
 VU_EDGE = {
     'exp255_in':     ('COP1-assumed', 'operand with exponent 255 read as an ordinary number (PCSX2 clamps it to +-0x7F7FFFFF)'),
     'denormal_in':   ('COP1-assumed', 'denormal operand read as zero, its sign kept (sign: PCSX2-reference)'),

@@ -210,8 +210,8 @@ documentation (ps2tek's VU pages) covers flags and timing only, not values.
   the EE recompiler off, EE rounding Chop/Zero, VU0 clamping Normal): all MATCH in `mipsdiff.py validate` (43 captures with the
   earlier 13, 0 bad). Confirmed rules: `rz_ne_rn` (9-11 cases per rotation capture: PCSX2 agreed with round toward zero each
   time), `zero_sign`, `addsub_align`; plus every instruction form of the 9 functions and the VSQRT/VWAITQ/Q path. Not exercised
-  (checks meeting them stay pending): `exp255_in`, `exp255_out`, `overflow`, `denormal_in`, `denormal_out`, `madd_fused`,
-  `sqrt_negative`. The menu backdrop is static: several captures recompute the values already in memory (still compared byte for
+  (checks meeting them stay pending): `exp255_in`, `exp255_out`, `overflow`, `denormal_in`, `denormal_out`, `sqrt_negative`.
+  `madd_fused` added from the 3D stage batch (ESAKA 2, build/fnstat/batch-20261223-193538, 30/30 MATCH; one case). The menu backdrop is static: several captures recompute the values already in memory (still compared byte for
   byte), and inputs vary little; a moving 3D stage (stage IDs >= 9, below) would add variety.
 - **Where the stage code runs**: `stage_drawFrame` (from sys_main) works only when a task calls `stage_requestDraw`:
   stage_ModelDrawTask, created by `stage_createTasks` (0x150CC0) only for stage IDs >= 9 (IDs 0-8 are 2D panel/object stages
