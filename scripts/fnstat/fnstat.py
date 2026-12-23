@@ -515,10 +515,21 @@ def cop1_counts():
         for r in rows[1:]: out[int(r[0], 16)] = int(r[k])
     return out
 
-def cmd_build(name, cave=CAVE, stubs_forced=(), nonmatching=()):
+def cmd_build(name, cave=CAVE, stubs_forced=(), nonmatching=(), capture_only=False):
     syms = symbols()
     if name not in syms or not syms[name][1]: die('%s is not a function in config/symbol_addrs.txt' % name)
     faddr = syms[name][0]
+    if capture_only:                                 # the hook alone: no C, no native side (library functions; mipsdiff.py validate
+        d = os.path.join(OUT, name); os.makedirs(d, exist_ok=True)   # replays such captures in ee.py, docs/PORT.md VU0 macro mode)
+        w0, w1 = read_elf_words(faddr, 2)
+        if not (relocatable(w0) and relocatable(w1)): die('the first two instructions of %s cannot be relocated' % name)
+        code = assemble(hook_source(name, faddr, w0, w1, cave), cave + 0x100, d)
+        jw = (0x02 << 26) | (((cave + 0x100) >> 2) & 0x03FFFFFF)
+        json.dump({'name': name, 'addr': faddr, 'cave': cave, 'code': code, 'entry_orig': [w0, w1], 'entry_hook': [jw, 0], 'hook_filter': NFILT,
+                   'params': [], 'capture_only': True}, open(os.path.join(d, 'hook.json'), 'w'), indent=1)
+        print('%s (0x%X): capture-only hook (no native side; check captures with scripts/mipsdiff/mipsdiff.py validate)' % (name, faddr))
+        print('  hook: %d words at 0x%X, mailbox 0x%X; entry 0x%08X 0x%08X -> 0x%08X 0' % (len(code), cave + 0x100, cave, w0, w1, jw))
+        return
     unit = defining_unit(name)
     if not unit: die('%s has no matched C in src/' % name)
     d = os.path.join(OUT, name); ov = os.path.join(d, 'src')
@@ -989,6 +1000,7 @@ def ranges(offs):
 def cmd_compare(d):
     d = os.path.abspath(d); cap = json.load(open(os.path.join(d, 'capture.json'))); name = cap['name']
     meta = load_meta(name); harness = os.path.join(OUT, name, 'harness'); regs = cap['regs']
+    if meta.get('capture_only'): die('%s was built --capture-only (no native side): check the capture with scripts/mipsdiff/mipsdiff.py validate' % name)
     before = open(os.path.join(d, 'before.bin'), 'rb').read(); ps2 = open(os.path.join(d, 'after.bin'), 'rb').read()
     noise = open(os.path.join(d, 'noise.bin'), 'rb').read() if os.path.exists(os.path.join(d, 'noise.bin')) else bytes(IMG)
     syms = symbols(); datasyms = sorted(((s, a) for s, (a, f) in syms.items() if not f), key=lambda x: x[1]); members = actor_members()
@@ -1282,7 +1294,7 @@ def main(argv):
     c = argv[1]
     if c == 'build' and len(argv) >= 3:
         cmd_build(argv[2], int(opt(argv, '--cave', hex(CAVE)), 0), tuple(x for x in opt(argv, '--stub', '').split(',') if x),
-                  tuple(x for x in opt(argv, '--nonmatching', '').split(',') if x)); return 0
+                  tuple(x for x in opt(argv, '--nonmatching', '').split(',') if x), '--capture-only' in argv); return 0
     if c == 'install' and len(argv) >= 3: cmd_install(argv[2], argv); return 0
     if c == 'pnach' and len(argv) == 3: cmd_pnach(argv[2]); return 0
     if c == 'uninstall' and len(argv) >= 3: cmd_uninstall(argv[2], argv); return 0

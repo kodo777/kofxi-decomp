@@ -203,7 +203,21 @@ documentation (ps2tek's VU pages) covers flags and timing only, not values.
 - **Validation** (before any host version is verified): `mipsdiff.py validate` replays fnstat captures (PCSX2 before/after images)
   in ee.py: captures of the 9 libvu0 functions and of stage_scaleMatrixAxes (0x309740, the one matched game function with inline
   COP2). A capture that meets an exponent-255 or overflow case is expected to differ from PCSX2 and is reported, not counted as a
-  failure. Steps for the PCSX2 session: below, once fnstat's capture-only mode (no native side, for library functions) exists.
+  failure (`validate` prints each capture's COP2 count and edge cases).
+- **PCSX2 session** (targets: scripts/fnstat/targets-vu0.tsv, 3 captures each; hooks from `fnstat.py build NAME --capture-only`,
+  which needs no C):
+  1. PCSX2 settings: Advanced > Vector Units: untick "Enable VU0 Recompiler (Micro Mode)" so VU0 macro instructions go through the
+     interpreter, the reference chosen (with it ticked they run in microVU, whose clamping can differ; untested inference from
+     PCSX2's settings UI); "VU0 Rounding Mode" Chop/Zero and "VU0 Clamping Mode" Normal (the defaults). EE settings as for the
+     other fnstat sessions (PINE on, slot 28011; EE rounding Chop).
+  2. Host: `python3 -I scripts/fnstat/batch.py build scripts/fnstat/targets-vu0.tsv`
+  3. Get to a screen with a 3D stage: a fight (any stage) or the main menu after START (its backdrop runs the same stage code).
+  4. Sandbox: `flatpak enter $(flatpak ps --columns=instance,application | awk '/PCSX2/{print $1}') python3 -I
+     /home/z/re/kofxi-decomp/scripts/fnstat/batch.py run /home/z/re/kofxi-decomp/scripts/fnstat/targets-vu0.tsv --no-compare`
+     (each call parks the EE a few seconds while RAM is read; ~10 x 3 captures).
+  5. Host: `python3 -I scripts/mipsdiff/mipsdiff.py validate`. All captures MATCH (or differ only where an exponent-255 case is
+     listed as expected) -> set `ee.VU0_VALIDATED = True` in its own commit, with the capture list in LOG.md. Any other difference
+     -> the rule is fixed first (and tagged), then captured again.
 - **Unit test**: `scripts/mipsdiff/vu0_test.py` (31 checks, in test-batch's portfix group): each rule hit on purpose with the
   expected bits, and the instruction forms decoded from words of the original code.
 

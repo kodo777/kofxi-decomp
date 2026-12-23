@@ -1006,7 +1006,7 @@ def validate_captures():
             c = json.load(open(os.path.join(dp, 'capture.json')))
             if not c.get('title', '').startswith('THE KING OF FIGHTERS'): continue     # the selftest's fake server
             caps.append((dp, c))
-    bad = 0
+    bad = 0; vu_expected = 0
     for dp, c in sorted(caps):
         name = c['name']; pc = sym_addr(name)
         regs = struct.unpack('<14I', open(os.path.join(dp, 'args.bin'), 'rb').read()[:56])
@@ -1038,14 +1038,18 @@ def validate_captures():
         rt = sig[0] if sig else 'i'
         retbad = (rt == 'i' and v0 != c['v0'] & M32) or (rt == 'f' and f0 != c['f0'] & M32)
         ok = not wrong and not retbad
-        bad += not ok
+        clamp = sorted(set(m.vu_edge) & {'exp255_in', 'exp255_out', 'overflow'})
+        expected = not ok and bool(clamp)              # PCSX2 clamps exponent 255 to 0x7F7FFFFF, ee.py does not (docs/PORT.md VU0)
+        bad += not ok and not expected; vu_expected += expected
         print('%-28s %s  %s: wrote %d bytes, %d differ from PCSX2; returns %s %s; PCSX2 also changed %d bytes outside the call (background)'
               % (name, os.path.basename(dp), 'MATCH' if ok else 'DIFFERENT', len(wrote), len(wrong), rt,
                  ('0x%X' % (v0 if rt == 'i' else f0)) + ('' if not retbad else ' (PCSX2 0x%X)' % ((c['v0'] if rt == 'i' else c['f0']) & M32)), len(missed)))
+        if m.vu_ops: print('    VU0: %d COP2 instructions; edge cases met: %s%s' % (m.vu_ops, ', '.join('%s %d [%s]' % (k, n_, ee.VU_EDGE[k][0])
+                                for k, n_ in sorted(m.vu_edge.items())) or 'none', '; difference EXPECTED (PCSX2 clamps exponent 255: %s), not counted' % ', '.join(clamp) if expected else ''))
         for i in wrong[:5]:
             a = 0x100000 + i if i < 0x1F00000 else SPR_BASE + i - 0x1F00000
             print('    0x%08X: interpreter %02X, PCSX2 %02X (before %02X)' % (a, img[i], after[i], before[i]))
-    print('%d captures, %d bad' % (len(caps), bad))
+    print('%d captures, %d bad%s' % (len(caps), bad, ', %d with the expected exponent-255 difference' % vu_expected if vu_expected else ''))
     return bad
 
 def validate_matched(n, seed):

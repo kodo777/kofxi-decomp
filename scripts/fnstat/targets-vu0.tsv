@@ -1,0 +1,13 @@
+# fnstat targets for validating ee.py's VU0 macro-mode model (docs/PORT.md 'VU0 macro mode in ee.py'): the 9 libvu0 functions of the stage
+# node transforms and stage_scaleMatrixAxes (the matched game function with inline COP2). Capture-only hooks (no C for the library
+# functions): batch.py run ... --no-compare, then scripts/mipsdiff/mipsdiff.py validate on the host. All are called every frame on a 3D stage.
+FUN_00103418	vu0	3		--capture-only	matrix x matrix (vmula/vmadda/vmadd)
+FUN_001038a8	vu0	3		--capture-only	libvu0 (lqc2/sqc2, vmove)
+FUN_00103a48	vu0	3		--capture-only	libvu0 (vadd/vmove)
+FUN_00103ac8	vu0	3		--capture-only	libvu0
+FUN_00103b18	vu0	3		--capture-only	libvu0
+FUN_00103cc0	vu0	3		--capture-only	unit matrix (vsub/vadd/vmr32)
+FUN_00103d90	vu0	3		--capture-only	rotation (0x103D18 sin/cos: vsqrt, vwaitq, Q)
+FUN_00103e80	vu0	3		--capture-only	rotation (0x103D18)
+FUN_00103f78	vu0	3		--capture-only	rotation (0x103D18)
+stage_scaleMatrixAxes	vu0	3		--capture-only	matched; vmulbc
