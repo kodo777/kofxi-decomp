@@ -7,7 +7,10 @@
 # disables the tier) at nice 10 with the same JOBS, and records it in build/permuter/parked_tried.tsv with its base score and `turn 1`. Once every
 # candidate has had its first turn, rows whose turn lowered the score without reaching 0 get one second turn of PARKED_H2 hours (default 2;
 # 0: no second turns), seeded from their best output (`turn 2`; never run again after that; delete the lines to retry). The queue is checked
-# again before every parked item, so batch routes go first. Exits when both are empty or no nightly run is active.
+# again before every parked item, so batch routes go first, except that after every PARK_EVERY (default 2; 0: never) queue items in a row
+# one parked item is taken first if there is one (2026-12-23: from 12-16 on, 5-9 rows routed each night at 2 h each never let the queue
+# empty, and the parked tier got no turn for 12 days). parked_perm.py counts a finished queue run as the row's first turn and skips rows
+# still in the queue. Exits when both are empty or no nightly run is active.
 # Results: build/permuter/<name>/output-*/ and build/permuter/<name>.log, one line per item in build/permuter/summary.txt and one row per finished
 # run in build/permuter/runs.tsv (start, end, seconds, tier, turn, hour cap, jobs, base, best: scripts/permstats.py prints finds per hour by setting;
 # a run cut off by a deadline or stop is not recorded). Never touches src/ or git.
@@ -15,9 +18,9 @@
 # losses do not (the row is already parked).
 # Several workers may run at once (scripts/permute_only.sh, PERM_PAR): each picks under build/permuter/pick.lock and claims its function in
 # build/permuter/inflight/<NAME> (its PID; a claim whose PID is gone is stale), so no two take the same queue line or parked row.
-# Usage: scripts/permute_all.sh [HOURS] [JOBS]   (setup: docs/TOOLS.md). Environment: PARKED_H (0.5), PARKED_H2 (2).
+# Usage: scripts/permute_all.sh [HOURS] [JOBS]   (setup: docs/TOOLS.md). Environment: PARKED_H (0.5), PARKED_H2 (2), PARK_EVERY (2).
 cd "$(dirname "$0")/.." || exit 1
-H=${1:-2}; J=${2:-4}; PH=${PARKED_H:-0.5}; export PARKED_H2=${PARKED_H2:-2}; Q=build/permuter_queue.tsv; R=build/permuter/runs.tsv; mkdir -p build/permuter/inflight; touch $Q
+H=${1:-2}; J=${2:-4}; PH=${PARKED_H:-0.5}; PE=${PARK_EVERY:-2}; qn=0; export PARKED_H2=${PARKED_H2:-2}; Q=build/permuter_queue.tsv; R=build/permuter/runs.tsv; mkdir -p build/permuter/inflight; touch $Q
 claimed() { local f=build/permuter/inflight/$1; [ -f "$f" ] && kill -0 "$(cat "$f")" 2>/dev/null; }
 trap 'rm -f build/permuter/inflight/${n:-none}' EXIT
 nightly_active() {
@@ -26,19 +29,23 @@ nightly_active() {
 }
 while :; do
   exec 7>build/permuter/pick.lock; flock 7   # one pick at a time: the queue line or parked row, then its claim
-  line=$(flock $Q sh -c "head -n1 $Q; sed -i 1d $Q"); tier=queue; tag=; hours=$H; nice=0
-  if [ -n "$line" ] && claimed "${line%%[[:space:]]*}"; then
+  line=; tier=queue; tag=; hours=$H; nice=0
+  if [ "$PE" -gt 0 ] && [ "$qn" -ge "$PE" ] && [ -s $Q ] && awk -v h="$PH" 'BEGIN{exit !(h+0 > 0)}' && nightly_active; then
+    qn=0; line=$(python3 -I scripts/parked_perm.py); [ -n "$line" ] && { tier=parked; tag=" (parked tier, between queue items)"; hours=$PH; nice=10; }
+  fi
+  [ -z "$line" ] && line=$(flock $Q sh -c "head -n1 $Q; sed -i 1d $Q")
+  if [ -n "$line" ] && [ $tier = queue ] && claimed "${line%%[[:space:]]*}"; then
     echo "$(date +%F\ %T) ${line%%[[:space:]]*} skipped: another worker is permuting it" >> build/permuter/summary.txt; exec 7>&-; continue
   fi
-  if [ -z "$line" ]; then
+  if [ -z "$line" ]; then qn=0
     awk -v h="$PH" 'BEGIN{exit !(h+0 > 0)}' && nightly_active || { exec 7>&-; break; }
     line=$(python3 -I scripts/parked_perm.py); [ -z "$line" ] && { exec 7>&-; break; }
     tier=parked; tag=" (parked tier)"; hours=$PH; nice=10
   fi
-  set -- $line; n=$1; u=$2; seed=${3:-}; turn=-
-  if [ $tier = parked ]; then turn=1   # parked_perm.py returns a row with a `turn 1` record only when it is due its second turn
-    grep -q "^0x${n#FUN_}	.*	turn 1\$" build/permuter/parked_tried.tsv 2>/dev/null && { turn=2; hours=$PARKED_H2; tag=" (parked tier, turn 2)"; }
-  fi
+  set -- $line; n=$1; u=$2; seed=${3:-}; [ "$seed" = - ] && seed=; turn=-
+  if [ $tier = parked ]; then turn=${4:-1}   # parked_perm.py prints the turn: 2 for a row due its second turn (turn 1 here or a queue run)
+    [ "$turn" = 2 ] && { hours=$PARKED_H2; tag="${tag%)}, turn 2)"; }
+  else qn=$((qn + 1)); fi
   if [ ! -f "nonmatching/$u.c" ]; then   # matched since it was queued (a stale line, e.g. from a PR replay): nothing to permute
     if [ -f "src/$u.c" ]; then why="skipped: already matched (src/$u.c, no nonmatching/$u.c)"; else why="setup failed ($tier): no nonmatching/$u.c and no src/$u.c"; fi
     echo "$(date +%F\ %T) $n $why" >> build/permuter/summary.txt
