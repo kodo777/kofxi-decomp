@@ -203,6 +203,19 @@ documentation (ps2tek's VU pages) covers flags and timing only, not values.
   "VU0 model not validated yet" and its edge cases. A verified COP2 user records the level in its method (`+vu0-pcsx2`,
   `+vu0-hardware`) and note. When the level rises, `portstale.py --check` (the census) lists every row verified at a lower level
   as `VU0-UPGRADE ... re-check: mipsdiff.py recheck KEY` (informational, not a failure). Each level change is its own commit.
+  Rule gate (user, 2026-12-23): `ee.VU0_VALIDATED_RULES` lists the `VU_EDGE` rules the validating captures exercised. A check
+  whose original meets any other rule is recorded pending "depends on unvalidated VU0 rule X" (mipsdiff `vu_block`), not
+  verified, whatever the level. A rule is added only with captures that exercise it.
+- **Status (2026-12-23): level `'pcsx2'`.** 30 fnstat captures at the main menu (build/fnstat/batch-20261223-185804, PCSX2 with
+  the EE recompiler off, EE rounding Chop/Zero, VU0 clamping Normal): all MATCH in `mipsdiff.py validate` (43 captures with the
+  earlier 13, 0 bad). Confirmed rules: `rz_ne_rn` (9-11 cases per rotation capture: PCSX2 agreed with round toward zero each
+  time), `zero_sign`, `addsub_align`; plus every instruction form of the 9 functions and the VSQRT/VWAITQ/Q path. Not exercised
+  (checks meeting them stay pending): `exp255_in`, `exp255_out`, `overflow`, `denormal_in`, `denormal_out`, `madd_fused`,
+  `sqrt_negative`. The menu backdrop is static: several captures recompute the values already in memory (still compared byte for
+  byte), and inputs vary little; a moving 3D stage (stage IDs >= 9, below) would add variety.
+- **Where the stage code runs**: `stage_drawFrame` (from sys_main) works only when a task calls `stage_requestDraw`:
+  stage_ModelDrawTask, created by `stage_createTasks` (0x150CC0) only for stage IDs >= 9 (IDs 0-8 are 2D panel/object stages
+  and never reach libvu0; a fight capture on one gets NO CALL), net_stageDrawTask (network screens), and the menu backdrop.
 - **Validation** (before any host version is verified): `mipsdiff.py validate` replays fnstat captures (PCSX2 before/after images)
   in ee.py: captures of the 9 libvu0 functions and of stage_scaleMatrixAxes (0x309740, the one matched game function with inline
   COP2). A capture that meets an exponent-255 or overflow case is expected to differ from PCSX2 and is reported, not counted as a
