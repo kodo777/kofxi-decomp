@@ -1,0 +1,187 @@
+/* libvu0 functions of the stage node transforms (VU0 macro mode in the original), in portable C: the port compiles this file as
+   host code, and scripts/mipsdiff checks each function against the original library code by compiling it with CodeWarrior
+   (`mipsdiff.py check host --src port/sdk/pure/libvu0.c --record`; docs/PORT.md 'VU0 macro mode in ee.py').
+   Every VU0 operation is one helper call, in the original's order, so each product and each sum is rounded where the VU rounds it
+   (ACC + fs*ft: the product first, then the sum; docs/PORT.md, rule madd_fused). The FPU and the host round the same way (toward
+   zero, denormals as zero, the port's MXCSR); the one VU0 rule the FPU does not follow is the sign of a zero sum (-0 + -0 = -0),
+   so add/sub decide it explicitly when both operands are zero. Pointers are aligned down to 16 bytes as lq/lqc2 do.
+   The originals bracket the work with the library's interrupt guard (0x116EA0/0x116EF0: DI, then EI if it was enabled); a host
+   build has no interrupts, so there is none here. No host headers, no plain `long`. */
+
+typedef union { float f; unsigned int u; } vu_bits;
+
+static float fb(unsigned int u) { vu_bits b; b.u = u; return b.f; }
+static unsigned int bf(float f) { vu_bits b; b.f = f; return b.u; }
+
+/* VADD lane: an exact zero sum is +0, -0 only when both operands are -0 (zero and denormal operands count as zero) */
+static float vadd(float a, float b)
+{
+    if (a == 0.0f && b == 0.0f) return fb(bf(a) & bf(b) & 0x80000000u);
+    return a + b;
+}
+
+/* VSUB lane: a - b; both zero: -0 only for -0 - +0 */
+static float vsub(float a, float b)
+{
+    if (a == 0.0f && b == 0.0f) return fb(bf(a) & ~bf(b) & 0x80000000u);
+    return a - b;
+}
+
+static float vmul(float a, float b) { return a * b; }
+
+extern float sqrtf(float);
+
+/* VSQRT: the root of |x|; zero (and denormal) gives +0 */
+static float vsqrt(float x)
+{
+    if (x == 0.0f) return 0.0f;
+    return sqrtf(x < 0.0f ? -x : x);
+}
+
+#define ALIGN16(p) ((unsigned int *)((unsigned int)(p) & ~15u))
+
+/* out = in * R, one row at a time (VMULAx, VMADDAy, VMADDAz, VMADDw): out[l] = R0[l]*x + R1[l]*y + R2[l]*z + R3[l]*w, the
+   sum built left to right with every product rounded first. A row is read before it is written (in-place calls work). */
+static void vu_apply(unsigned int *out, const float R[4][4], const unsigned int *in)
+{
+    int i, l;
+    for (i = 0; i < 4; i++) {
+        float x = fb(in[4 * i]), y = fb(in[4 * i + 1]), z = fb(in[4 * i + 2]), w = fb(in[4 * i + 3]);
+        float r[4];
+        for (l = 0; l < 4; l++) {
+            float acc = vmul(R[0][l], x);
+            acc = vadd(acc, vmul(R[1][l], y));
+            acc = vadd(acc, vmul(R[2][l], z));
+            r[l] = vadd(acc, vmul(R[3][l], w));
+        }
+        for (l = 0; l < 4; l++) out[4 * i + l] = bf(r[l]);
+    }
+}
+
+/* sceVu0MulMatrix(m0, m1, m2) (0x103418): m0 = m2 x m1 in the VU's row-vector order: row i of the result is
+   m1[0]*m2[i].x + m1[1]*m2[i].y + m1[2]*m2[i].z + m1[3]*m2[i].w. m1 is read whole first. */
+void FUN_00103418(float *m0, float *m1, float *m2)
+{
+    unsigned int *a = ALIGN16(m1);
+    float R[4][4];
+    int i;
+    for (i = 0; i < 16; i++) R[i >> 2][i & 3] = fb(a[i]);
+    vu_apply(ALIGN16(m0), R, ALIGN16(m2));
+}
+
+/* sceVu0AddVector(v0, v1, v2) (0x1038A8): v0 = v1 + v2, four lanes */
+void FUN_001038a8(float *v0, float *v1, float *v2)
+{
+    unsigned int *d = ALIGN16(v0), *a = ALIGN16(v1), *b = ALIGN16(v2);
+    float r[4];
+    int l;
+    for (l = 0; l < 4; l++) r[l] = vadd(fb(a[l]), fb(b[l]));
+    for (l = 0; l < 4; l++) d[l] = bf(r[l]);
+}
+
+/* sceVu0TransMatrix(m0, m1, tv) (0x103A48): m0 = m1 with tv.xyz added to row 3's xyz (row 3's w and rows 0-2 copied as bits) */
+void FUN_00103a48(float *m0, float *m1, float *tv)
+{
+    unsigned int *d = ALIGN16(m0), *s = ALIGN16(m1), *t = ALIGN16(tv);
+    unsigned int c[16];
+    int i;
+    for (i = 0; i < 16; i++) c[i] = s[i];
+    for (i = 0; i < 3; i++) c[12 + i] = bf(vadd(fb(c[12 + i]), fb(t[i])));
+    for (i = 0; i < 16; i++) d[i] = c[i];
+}
+
+/* sceVu0CopyVector(v0, v1) (0x103AC8): 16 bytes */
+void FUN_00103ac8(float *v0, float *v1)
+{
+    unsigned int *d = ALIGN16(v0), *s = ALIGN16(v1);
+    unsigned int c0 = s[0], c1 = s[1], c2 = s[2], c3 = s[3];
+    d[0] = c0; d[1] = c1; d[2] = c2; d[3] = c3;
+}
+
+/* sceVu0CopyMatrix(m0, m1) (0x103B18): 64 bytes, read whole before writing */
+void FUN_00103b18(float *m0, float *m1)
+{
+    unsigned int *d = ALIGN16(m0), *s = ALIGN16(m1);
+    /* scalars, not a stack buffer: the snapshot seeds pass callers' stack matrices, which can lie where a buffer would */
+    unsigned int c0 = s[0], c1 = s[1], c2 = s[2], c3 = s[3], c4 = s[4], c5 = s[5], c6 = s[6], c7 = s[7];
+    unsigned int c8 = s[8], c9 = s[9], c10 = s[10], c11 = s[11], c12 = s[12], c13 = s[13], c14 = s[14], c15 = s[15];
+    d[0] = c0; d[1] = c1; d[2] = c2; d[3] = c3; d[4] = c4; d[5] = c5; d[6] = c6; d[7] = c7;
+    d[8] = c8; d[9] = c9; d[10] = c10; d[11] = c11; d[12] = c12; d[13] = c13; d[14] = c14; d[15] = c15;
+}
+
+/* sceVu0UnitMatrix(m0) (0x103CC0): the identity (+0 elsewhere); rows written 3, 2, 1, 0 */
+void FUN_00103cc0(float *m0)
+{
+    unsigned int *d = ALIGN16(m0);
+    int i;
+    for (i = 15; i >= 0; i--) d[i] = (i % 5 == 0) ? 0x3F800000u : 0;
+}
+
+/* 0x103D18 (library-internal): sin and cos of the angle from the caller's a = pi/2 -+ angle. s = a + c3*a^3 + c2*a^5 + c1*a^7
+   + c0*a^9 (the coefficients at 0x3584A0, each term built as c*a*(a*a)^k in the VU's order), then cos-like c = sqrt(1 - s*s)
+   (VSQRT), negated when the angle was negative. *ps gets the signed root (vf4.x), *pc the polynomial (vf4.y). */
+static void vu_sincos(float a, int neg, float *ps, float *pc)
+{
+    float c0 = fb(0x362E9C14u), c1 = fb(0xB94FB21Fu), c2 = fb(0x3C08873Eu), c3 = fb(0xBE2AAAA4u);
+    float a2 = vmul(a, a);
+    float t0 = vmul(vmul(vmul(vmul(vmul(c0, a), a2), a2), a2), a2);
+    float t1 = vmul(vmul(vmul(vmul(c1, a), a2), a2), a2);
+    float t2 = vmul(vmul(vmul(c2, a), a2), a2);
+    float t3 = vmul(vmul(c3, a), a2);
+    float x = vadd(0.0f, a);
+    float s, q;
+    x = vadd(x, t3);
+    x = vadd(x, t2);
+    x = vadd(x, t1);
+    x = vadd(x, t0);
+    s = vadd(0.0f, x);
+    q = vadd(0.0f, vsqrt(vsub(1.0f, vmul(s, s))));
+    *ps = neg ? vsub(0.0f, q) : vadd(0.0f, q);
+    *pc = s;
+}
+
+/* the angle step the three rotations share (FPU, as in the original): a = pi/2 + angle for a negative angle, else pi/2 - angle */
+static void vu_rot_sincos(float angle, float *ps, float *pc)
+{
+    float h = fb(0x3FC90FDBu);
+    if (angle < 0.0f) vu_sincos(h + angle, 1, ps, pc);
+    else vu_sincos(h - angle, 0, ps, pc);
+}
+
+/* sceVu0RotMatrixZ(m0, m1, rz) (0x103D90): m0 = m1 x Rz, Rz rows (c, s, 0, 0), (-s, c, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1) */
+void FUN_00103d90(float *m0, float *m1, float rz)
+{
+    float s, c, R[4][4];
+    int i;
+    vu_rot_sincos(rz, &s, &c);
+    for (i = 0; i < 16; i++) R[i >> 2][i & 3] = fb(i == 10 || i == 15 ? 0x3F800000u : 0);
+    R[0][1] = vadd(0.0f, s); R[0][0] = vadd(0.0f, c);
+    R[1][0] = vsub(0.0f, s); R[1][1] = vadd(0.0f, c);
+    vu_apply(ALIGN16(m0), (const float (*)[4])R, ALIGN16(m1));
+}
+
+/* sceVu0RotMatrixX(m0, m1, rx) (0x103E80): rows (1, 0, 0, 0), (0, c, s, 0), (0, -s, c, 0), (0, 0, 0, 1) */
+void FUN_00103e80(float *m0, float *m1, float rx)
+{
+    float s, c, R[4][4];
+    int i;
+    vu_rot_sincos(rx, &s, &c);
+    for (i = 0; i < 16; i++) R[i >> 2][i & 3] = 0.0f;
+    R[0][0] = vadd(0.0f, 1.0f); R[3][3] = vadd(0.0f, 1.0f);
+    R[1][2] = vadd(0.0f, s); R[1][1] = vadd(0.0f, c);
+    R[2][1] = vsub(0.0f, s); R[2][2] = vadd(0.0f, c);
+    vu_apply(ALIGN16(m0), (const float (*)[4])R, ALIGN16(m1));
+}
+
+/* sceVu0RotMatrixY(m0, m1, ry) (0x103F78): rows (c, 0, -s, 0), (0, 1, 0, 0), (s, 0, c, 0), (0, 0, 0, 1) */
+void FUN_00103f78(float *m0, float *m1, float ry)
+{
+    float s, c, R[4][4];
+    int i;
+    vu_rot_sincos(ry, &s, &c);
+    for (i = 0; i < 16; i++) R[i >> 2][i & 3] = 0.0f;
+    R[1][1] = vadd(0.0f, 1.0f); R[3][3] = vadd(0.0f, 1.0f);
+    R[0][2] = vsub(0.0f, s); R[0][0] = vadd(0.0f, c);
+    R[2][0] = vadd(0.0f, s); R[2][2] = vadd(0.0f, c);
+    vu_apply(ALIGN16(m0), (const float (*)[4])R, ALIGN16(m1));
+}

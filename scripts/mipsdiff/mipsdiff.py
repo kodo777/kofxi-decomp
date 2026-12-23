@@ -482,7 +482,11 @@ class Machine:
         m.trace = []; m.rets = (mem or {}).get('rets', ()); m.nret = 0; m.nret_f = {}; m.cd_err = 0
         m.stack_win = (STACK_SP - STACK_WINDOW, STACK_SP); m.stack_written = set(); m.uninit = 0
         try:
-            m.call(pc, args, fargs, sp=STACK_SP)
+            sp0 = STACK_SP                                # a pointer argument into the stack window (a caller's stack buffer, from a
+            for v in args:                                # snapshot seed) lies in the caller's frame, so above the entry sp, as in a real
+                v &= 0xFFFFFFFF                           # call: otherwise the callee's own frame would overlap it
+                if STACK_SP - STACK_WINDOW + 0x4000 <= v < STACK_SP: sp0 = min(sp0, v & ~15)
+            m.call(pc, args, fargs, sp=sp0)
         except ee.Hardware as e: status, detail = 'hardware', str(e); hwpc = m.cur_pc; hwentry = m.lib_entry
         except ee.Unsupported as e: status, detail = 'unsupported', str(e)
         except ee.Fault as e: status, detail = 'fault', re.sub(r' at 0x[0-9A-F]+$', '', str(e)) if 'unaligned' in str(e) else str(e)
@@ -939,6 +943,18 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
     if not summary: die('%s defines no function with a known original address' % unit, 3)
     is_recomp = 'scripts/recomp.py' in open(src).read(600)
     is_pure = os.path.abspath(src).startswith(os.path.join(R, 'port/sdk/pure') + os.sep)
+    def record_gated(sha):                         # VU0 gate: clean host/recomp checks held back by vu_block() wait as pending rows
+        gated = [it for it in summary if vu_block(*vu_by_fn.get(it[0], (0, {}))) and not it[4] and it[2] == it[3]]
+        if gated:          # the VU0 gate: clean checks of COP2-using functions wait as pending rows
+            import fcntl
+            lockf = open(os.path.join(OUT, 'record.lock'), 'w'); fcntl.flock(lockf, fcntl.LOCK_EX)
+            for it in gated:
+                key = ('recomp:' if is_recomp else 'host:') + it[0]
+                portstale.record_pending(key, sha, '%s: %d runs, 0 differences, %d/%d directions; %s (edge cases: %s)'
+                                         % (it[0], it[1], it[2], it[3], vu_block(*vu_by_fn[it[0]]), vu_edge_text(vu_by_fn[it[0]][1]) or 'none'))
+            portstale.save_recipe([('recomp:' if is_recomp else 'host:') + it[0] for it in gated], RECIPE_ARGS)
+            fcntl.flock(lockf, fcntl.LOCK_UN); lockf.close()
+            print('recorded as pending in config/port_pending.tsv (VU0 gate): ' + ', '.join(it[0] for it in gated))
     if record and (total_ok or is_recomp or is_pure) and any(it[7] for it in summary):
         sha = '+'.join(hashlib.sha1(open(b_, 'rb').read()).hexdigest()[:12] if b_ else 'elf' for b_ in bases)
         vp = os.path.join(R, 'config/port_verified.tsv')
@@ -978,6 +994,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         fcntl.flock(lockf, fcntl.LOCK_UN); lockf.close()
         portstale.save_recipe(names_, RECIPE_ARGS)
         print('recorded in config/port_verified.tsv')
+        if is_recomp or is_pure: record_gated(sha)
     elif record and not total_ok and not (is_recomp or is_pure):    # checked, not verified: what is left, with the source hash
         sha = '+'.join(hashlib.sha1(open(b_, 'rb').read()).hexdigest()[:12] if b_ else 'elf' for b_ in bases)
         left = '; '.join('%s: %d runs, %d differences, %d/%d directions (%.1f%%)%s' % (it[0], it[1], it[4], it[2], it[3], 100.0 * it[2] / it[3] if it[3] else 100,
@@ -990,17 +1007,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         print('recorded as pending in config/port_pending.tsv' + (' (uninitialised reads in config/port_uninit.tsv)' if any(x for _, x in uninit_all) else ''))
     elif record:                                       # a recompiled/host function not verified: no row, but its uninitialised reads
         sha = '+'.join(hashlib.sha1(open(b_, 'rb').read()).hexdigest()[:12] if b_ else 'elf' for b_ in bases)
-        gated = [it for it in summary if vu_block(*vu_by_fn.get(it[0], (0, {}))) and not it[4] and it[2] == it[3]]
-        if gated:          # the VU0 gate: clean checks of COP2-using functions wait as pending rows
-            import fcntl
-            lockf = open(os.path.join(OUT, 'record.lock'), 'w'); fcntl.flock(lockf, fcntl.LOCK_EX)
-            for it in gated:
-                key = ('recomp:' if is_recomp else 'host:') + it[0]
-                portstale.record_pending(key, sha, '%s: %d runs, 0 differences, %d/%d directions; %s (edge cases: %s)'
-                                         % (it[0], it[1], it[2], it[3], vu_block(*vu_by_fn[it[0]]), vu_edge_text(vu_by_fn[it[0]][1]) or 'none'))
-            portstale.save_recipe([('recomp:' if is_recomp else 'host:') + it[0] for it in gated], RECIPE_ARGS)
-            fcntl.flock(lockf, fcntl.LOCK_UN); lockf.close()
-            print('recorded as pending in config/port_pending.tsv (VU0 gate): ' + ', '.join(it[0] for it in gated))
+        record_gated(sha)
         record_uninit(unit, uninit_all, sha)
     print('VERIFIED' if total_ok else 'NOT VERIFIED')
     return 0 if total_ok else 1

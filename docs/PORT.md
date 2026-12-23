@@ -72,7 +72,9 @@ by CodeWarrior, both run in one R5900 interpreter (scripts/mipsdiff/ee.py), so F
   arguments from the original's call sites and the function's own constants, and mutated bytes among those read during the
   call (callees included; never code, .rodata 0x3D4700-0x405700 or the stack window). A run is kept when it reaches a new branch
   direction of the original. Compared after each run: every byte written outside the stack window, v0 or f0 by the prototype,
-  callee-saved registers. A run where the original faults or loops (a wild pointer from the mutation) is not an input and is
+  callee-saved registers. A pointer argument into the stack window (a caller's stack buffer from a snapshot seed) puts the entry
+  sp at or below it (2026-12-23), as in a real call; before, the callee's own frame could overlap the buffer, so a function
+  saving more registers than the original (a host version) clobbered its saved s0. A run where the original faults or loops (a wild pointer from the mutation) is not an input and is
   not compared; an attempt that faults where the original returns is a difference. Differences go to build/mipsdiff/diffs/.
 - Verified = no difference and every branch direction of the original covered; --record appends the unit with its runs,
   coverage and modelled library functions to config/port_verified.tsv. An uncovered direction leaves it unverified (it needs a
@@ -256,6 +258,17 @@ documentation (ps2tek's VU pages) covers flags and timing only, not values.
      listed as expected) -> set `ee.VU0_VALIDATED = 'pcsx2'` in its own commit, with the capture list, PCSX2 version and settings in
      LOG.md. Any other difference
      -> the rule is fixed first (and tagged), then captured again.
+- **Host versions** (2026-12-23): port/sdk/pure/libvu0.c, the 9 functions as portable C (one helper call per VU operation in
+  the original's order: products rounded before the sum, as `madd_fused`; add/sub decide the sign of a zero sum explicitly
+  (`zero_sign`), the only VU0 rule the FPU and the host do not follow by themselves; the 0x103D18 polynomial and VSQRT as
+  `vu_sincos`; raw copies as 32-bit words). `mipsdiff.py check host --src port/sdk/pure/libvu0.c --runs 20000 --record`: all 9
+  with 0 differences and every branch direction covered (the 9 interrupt-guard directions are justified in
+  config/port_unreachable.tsv: they only skip re-enabling interrupts). Verified: 0x103AC8 and 0x103B18 (no COP2: raw lq/sq), and
+  0x103CC0 (`+vu0-pcsx2`, rules met: zero_sign). Pending, by the rule gate: 0x103418, 0x1038A8, 0x103A48, 0x103D90, 0x103E80,
+  0x103F78, whose originals meet `denormal_in` and `exp255_in` (all six), `exp255_out` (five), `overflow` and `sqrt_negative`
+  (the rotations) and `denormal_out` (two rotations). The snapshot seeds give these through uninitialised and garbage matrices
+  in the callers' frames; the game's own transforms (the captures) never met them. Recheck them with `mipsdiff.py recheck
+  host:FUN_xxx` after a capture or the hardware harness validates those rules.
 - **Unit test**: `scripts/mipsdiff/vu0_test.py` (31 checks, in test-batch's portfix group): each rule hit on purpose with the
   expected bits, and the instruction forms decoded from words of the original code.
 
