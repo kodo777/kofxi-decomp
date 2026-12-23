@@ -94,6 +94,18 @@ def state(unit, recorded):
     return 'ok', recorded
 
 
+_host_src = None
+def host_source(fn):
+    """the port/sdk/pure file that defines host function fn, or None"""
+    global _host_src
+    if _host_src is None:
+        import glob, re as _re
+        _host_src = {}
+        for f in sorted(glob.glob(os.path.join(R, 'port/sdk/pure/*.c'))):
+            for m in _re.finditer(r'^\w[\w \*]*?\b(FUN_[0-9a-f]{8})\s*\(', open(f).read(), _re.M):
+                _host_src.setdefault(m.group(1), os.path.relpath(f, R))
+    return _host_src.get(fn)
+
 def report():
     """[(table, unit, extra, state, detail)]"""
     out = []
@@ -106,6 +118,8 @@ def report():
         c += [''] * 7
         if c[2] != 'attempt': continue
         unit = unit_of_function(c[0])
+        if not unit and host_source(c[0]):                 # a host version's read (port/sdk/pure): its check row carries the source hash
+            out.append(('port_uninit', 'host:' + c[0], '%s %s' % (c[0], c[1]), 'ok', 'host version in ' + host_source(c[0]))); continue
         out.append(('port_uninit', unit or c[0], '%s %s' % (c[0], c[1]), *(state(unit, c[6]) if unit else ('missing', 'no unit defines ' + c[0]))))
     return out
 
