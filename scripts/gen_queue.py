@@ -91,7 +91,7 @@ for a in [None] + order:
         st, nt = old.get(a, ('matched', 'done before the queue existed') if a in done else ('todo', ''))
         if a in done and st == 'todo': st = 'matched'
         cs = ' '.join(names.get(c, 'FUN_%08x' % c)[4:] if names.get(c, 'FUN_').startswith('FUN_') else names[c] for c in sorted(calls[a]))
-        lines.append(['0x%x' % a, oldname.get(a, names.get(a, 'FUN_%08x' % a)), str(end[a] - a), tier[a], flags(a), cs[:60], st, nt])
+        lines.append(['0x%x' % a, oldname.get(a, names.get(a, 'FUN_%08x' % a)), str(end[a] - a), tier[a], flags(a), cs[:60].rstrip(), st, nt])
     for c in kept.get(a, ()): lines.append(c[2:10]); print('kept (not generated, status %s): %s %s' % (c[8], c[2], c[3]))
 with open('docs/QUEUE.md', 'w') as o:
     if header: o.write(header)
