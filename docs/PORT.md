@@ -216,6 +216,15 @@ documentation (ps2tek's VU pages) covers flags and timing only, not values.
 - **Where the stage code runs**: `stage_drawFrame` (from sys_main) works only when a task calls `stage_requestDraw`:
   stage_ModelDrawTask, created by `stage_createTasks` (0x150CC0) only for stage IDs >= 9 (IDs 0-8 are 2D panel/object stages
   and never reach libvu0; a fight capture on one gets NO CALL), net_stageDrawTask (network screens), and the menu backdrop.
+  Stage IDs (2026-12-23, from the ELF): the Practice menu's stage option is `g_practice.o9`, stepped 0-17 with LEFT/RIGHT
+  (fun_003383d0.c, `menu_moveCursorLeftRight(o9, 18)`), shown with the label `g_3d2c40[o9]` (20-byte entries) and loaded as
+  stage `g_3d2db0[o9]` = o9 (an identity table). Debug names from `g_392150` (snd_pollStageBankLoad's print):
+  0 CAMBODIA (Ruins), 1 JAPAN (Temple), 2 AMERICA (Alley), 3 RUSSIAN (Ice Festival), 4 SOUTH (Beach), 5 ITALY (White Town),
+  6 SPAIN (Aqueduct), 7 BOSS1 (The Final Hall), 8 BOSS2 (The Different Space): 2D. **3D (model stages, libvu0):** 9 SHUTTLE 1,
+  10 SHUTTLE 2, 11 ESAKA 1, 12 ESAKA 2, 13 WHEEL 1, 14 WHEEL 2, 15 CONCERT 1, 16 CONCERT 2 ("3D STAGE 1-8", files
+  `\DATA\BG_BIN\KOF_01-08.BIN`, loaded by stage_loadModelData as id - 8); 17 RANDOM (0-16). Arcade picks from 0-6 and 9-16.
+  To capture a moving 3D stage: Practice, stage SHUTTLE 1..CONCERT 2 (press RIGHT 9+ times from CAMBODIA, if the menu shows these
+  labels), then run the targets-vu0 batch during the fight.
 - **Validation** (before any host version is verified): `mipsdiff.py validate` replays fnstat captures (PCSX2 before/after images)
   in ee.py: captures of the 9 libvu0 functions and of stage_scaleMatrixAxes (0x309740, the one matched game function with inline
   COP2). A capture that meets an exponent-255 or overflow case is expected to differ from PCSX2 and is reported, not counted as a
