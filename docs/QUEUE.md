@@ -2921,7 +2921,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2909 | 0x19c130 | FUN_0019c130 | 720 | rest | calls9 | 001230a0 gfx_loadImagePalette gfx_bindTextureStub gfx_setTex | matched | src/fun_0019c130.c |
 | 2910 | 0x205960 | FUN_00205960 | 720 | rest | calls3 | 00123140 00205c30 002076f0 | matched | src/fun_00205960.c |
 | 2911 | 0x309ec0 | stage_drawMeshCulled48 | 720 | rest | calls8 | 00102810 00103418 0010cee0 stage_uploadMeshTexture stage_isB | matched | src/fun_00309ec0.c |
-| 2912 | 0x31b310 | FUN_0031b310 | 720 | rest | calls1,fpu | 00127120 | todo |  |
+| 2912 | 0x31b310 | FUN_0031b310 | 720 | rest | calls1,fpu | 00127120 | matched | src/fun_0031b310.c |
 | 2913 | 0x33c9c0 | practice_menuOverlayTask | 720 | rest | calls6,rodata6 | task_destroy gfx_drawUiPart gfx_drawUiPartAlpha 003396f0 men | matched | src/fun_0033c9c0.c |
 | 2914 | 0x349680 | net_nameListDrawSecond | 720 | rest | calls8,rodata22 | 0020a460 0020a660 0020dda0 0020e310 0020e370 0020e440 0020e4 | matched | src/fun_00349390.c |
 | 2915 | 0x157f40 | fx_cmdSpawnSideSlotEffect | 736 | rest | calls3,rodata1 | 0014e3f0 actor_requestSpriteAnim fx_createEffectTask | matched | src/fun_00157f40.c |
