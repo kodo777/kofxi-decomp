@@ -324,7 +324,7 @@ Steps (status 2026-12-19):
 5. Done (2026-12-20): iterate on traps until the frame loop:
    - done: libc, SIF/IOP (reboot, module loads; network adapter and HDD absent), libgraph GParam/ResetGraph/SetDefDrawEnv/
      SyncV/SyncVCallback, DMA reset/GetChan/PutDrawEnv, libpad (port 0 DualShock 2 analog, port 1 empty), libcdvd (sector
-     reads by LSN through the game's own disc table; ReadClock, pinned with `PORT_CLOCK=YYYY-MM-DDTHH:MM:SS`), libsdr
+     reads by LSN through the game's own disc table; ReadClock, pinned by default to 2006-07-27 12:00:00, `PORT_CLOCK=YYYY-MM-DDTHH:MM:SS` or `PORT_CLOCK=now`: 'Determinism'), libsdr
      (accepted silently), CRI ADX (ADXF partitions over KOFXIBGM.AFS, the only AFS; silent ADXT players), malloc;
    - 2026-12-19, exploration mode (`PORT_STUBS=log PORT_ATTEMPTS=explore`): 1200 frames without a trap; the frame loop
      (scene_dispatch) runs from frame 153. Reached on the way: 27 stubs and 14 unverified non-matching attempts (the report
@@ -490,6 +490,32 @@ M1 status (2026-12-20):
     every PSM size and odd areas; not yet seen in a run: the title path never reads back (frames 2219-3000 byte-identical
     with and without it, 0 local-to-host transfers) and the attract sequence loads no stage. Next: a stage run through a
     scripted --pad route into Practice.
+  - 2026-12-24 read-back on a stage: the main menu's backdrop is a stage file (\DATA\MENU\KOF_BG01.BIN), and since the
+    __int128 fix its load reaches stage_initTextureDescriptors: two read-backs at frame 3402 (SBP 0x3480 SBW 4 PSMCT32,
+    256x64 = 65536 bytes and 256x32 = 32768 bytes, i.e. one type-8 and one type-4 texture). host sceGsExecStoreImage now logs
+    each read-back and checks its round trip on the real data (`read-back:` lines: the area re-uploaded from dst in the same
+    format with the GS state saved and restored; local memory must not change): both identical. Route: `--pad 180:LEFT
+    --pad 200:CIRCLE --pad 2500:START --pad 3400:START` (main menu at 3404). What this does not show: that the PSMT8/PSMT4 ->
+    PSMCT32 layouts match the hardware (our GS is consistent with itself by construction); that needs check 1 on a PCSX2 GS
+    dump of the menu or a stage (the backdrop is black here behind 8 stubs: 0x30C060/0x30C2A0/0x30C700, libvu0
+    0x104320/0x104148/0x103740/0x1039E0, 0x309D70).
+    Practice route (to reach a fight stage): add `--pad 3500+3:DOWN` x5 (every 20 frames to 3580), `3620+3:CIRCLE`, then
+    CIRCLE every 40 frames from 3900: character select (3640, PS.GRC), order select (4179, ORDER.GRC, small portraits at
+    ~4440), then from 4580 a white screen that ignores every input (START, CROSS, RIGHT runs draw identical pixel counts). No
+    stage loads by 6000. The unverified attempt that starts there, 0x139D50 (director control task), is mipsdiff-checked from
+    at-call bases (argdump FUN_00139d50-1/2 + base-fight): 3000 runs, 0 differences, 49/50 directions, so most likely not
+    the cause; the select screens draw through stubs 0x3250E0, 0x31AD50 (115662 calls, returns 0), 0x319010, 0x3177C0 (on the
+    2026-12-24 nightly's todo tier), and a stubbed result the scene waits on is the next suspect. Retry the route once those
+    have verified attempts.
+    2026-12-24 night (master merged in, 12 of the 19 draw-queue/0x3250E0 rows matched, the rest run as explore attempts): the
+    'white screen' is gone: from 4580 the order select draws ('Select 1st Character'), and it was waiting for input, not hung.
+    Order select takes one button per character (light punch / light kick / strong punch: SQUARE, CROSS, TRIANGLE...), so
+    CIRCLE or SQUARE pressed over and over leaves it waiting (frames 4900-8000 pixel-identical, GS memory unchanged, game memory
+    still changing). With every button cycled every 40 frames from 4700 (build/scratch/practice3.pads, kept in this entry's
+    commit as config/port_routes/practice.pads; attract.pads is the attract-demo route; use as build/port/kofxi ... $(cat config/port_routes/practice.pads)) the fight loads: LOAD.GRC and BG\BG00.BCC (Cambodia) at 5172, PACK\FIGHTA.BCC,
+    the practice menu over the stage at 5600, the fight on the stage background at 8000. The attract demo draws its stage
+    (BG01.BCC at 3581, the fight from 4048) and runs to the ranking screen and back to OPENING.GRC by 7200. Neither stage
+    reads GS memory back (only the menu backdrop, 2 areas at 3402).
 
 ### Temporary port arrangements
 Each goes when its function matches (or its definition is settled); `scripts/passthrough_census.py` lists them (kind dual-decl; 0x324E30 as a known type-used finding).
@@ -587,3 +613,57 @@ is validated (fnstat captures first, this harness later), the 9 libvu0 host vers
 - **Target (user, 2026-12-23):** SCPH-50000, homebrew booted from FMCB (Free McBoot). The ELF is started from FMCB's launcher
   (uLaunchELF) off USB or the memory card, so results go to mass:/ (USB, preferred) with mc0:/ as fallback. The model is recorded
   in every result file's header, since results may differ between hardware revisions.
+
+## Speed
+
+Measured 2026-12-24, headless (no window, no pacing), demo fight frames 3961-4320 of the attract run:
+- Flags: game C `-O2 -g -msse2 -mfpmath=sse` (GAMECC), runtime `-O2 -g` (HOSTFLAGS), gs/gs.c and gsreplay `-O3` (GSOPT).
+- gprof of one fight stretch (two `-pg` runs to 3960 and 4320, flat profiles subtracted): the rasterizer in gs/gs.c is ~98%
+  (pixel 43%, draw_triangle 27%, px_read 18%, vertex 5%, texel 3%); game logic, GIF unpacking and the platform are each under 2%.
+  GS changes are checked on a recording (the game run was not deterministic when this was measured; it is now, see
+  'Determinism', and a recording still isolates the GS):
+- `PORT_GSREC=DIR[:FROM[:N]]` (default 3960:360) writes DIR/state.bin (the whole GS state at vsync FROM) and DIR/stream.bin (every
+  GS input after it); `build/port/gsreplay DIR OUT` replays it deterministically and prints its CPU time (vsyncs/s);
+  `GSREPLAY_EVERY=N` writes every N-th frame (0: none), `GSREPLAY_VRAM_OUT=PATH` the final local memory. A speed change must
+  leave every frame and the final memory byte-identical.
+- `PORT_FPS=N` logs the frame rate every N frames.
+- Results (best of 3 replays / game runs): baseline 43.1 vsyncs/s replayed, 42.6-44.7 fps in the game; `static inline`
+  px_read/px_write, |area| hoisted, log2f skipped for q = 1: 43.6; `-O3` on gs.c: 49.7 replayed, 47.0-50.9 fps in the game
+  (output identical). Not taken: `-march=native -ffp-contract=off` (51.8, ties the binary to the build machine). What is left
+  is spread over texel fetch (one switch per texel), px_write (1.8 calls per pixel: Z and colour) and the bounding-box edge
+  tests; anything further is a renderer change (spans instead of the bounding box, per-format pixel functions).
+
+## Determinism
+
+Identical inputs (--pad, --key, --frames, the disc image, the binary) give identical runs: arena, scratchpad and GS local memory
+equal at every vsync. Checked 2026-12-24 with `PORT_HASHLOG=FILE` (per frame: a 64-bit hash of each MB of the arena, the
+scratchpad, and each MB of GS local memory; first differing frame and chunk, then `--dump-at N` from two runs and a diff of the
+dumps to find the writer). Two causes, both fixed:
+- The RTC: sceCdReadClock returned the host's local time unless PORT_CLOCK was set, and sys_main seeds rand from it, so runs
+  started in different seconds differed from frame 0 (rand state at 0x300000-0x3FFFFF; runs started in the same second
+  agreed, which hid it). Now pinned by default to 2006-07-27 12:00:00; `PORT_CLOCK=now` takes the host time.
+- The host stack: game code stores addresses of its locals in game memory (14 words in the 0x118-byte entries of g_1da4df0
+  from frame 3727 of the attract run: 0xFFC03470 in one run, 0xFFA29840 in the other), and the host stack moves with ASLR and
+  with the size of the environment and argv. sys_main now runs on its own 8 MB stack mapped at 0x6F000000 (ps2rt.c,
+  makecontext/swapcontext).
+- Also: Timer 0 (T0_COUNT) was the host's monotonic clock; it is now a function of the frame number and the reads in the
+  frame (the game's only read, at the end of sys_main's loop, discards the value).
+Not covered: --window input (the keyboard and gamepad) and its pacing, which are real time by nature.
+Stack addresses in comparisons: the EE stack is the top 512 KB of RAM (0x1F80000-0x2000000, crt0's SetupThread with stack -1
+and size 0x80000), the port's game stack 0x6F000000-0x6F800000; frames differ in size, so a stored stack address never
+equals its PS2 counterpart. scripts/bootcmp.py classifies a differing word as `stack` when the port word is in the port stack
+and the PS2 word in the EE stack (both sides: a value test on one side alone is useless, since the range holds thousands of
+data words per dump, ASCII text with 'o' = 0x6F among them). For mipsdiff bases, `PORT_STACK_AT=0x5F000000` moves the game
+stack: a second dump of the same run with it (same arguments and frame) differs from the first in exactly the stack-address
+words, by 0x10000000 (runs are deterministic), and `scripts/portsnap.py PORT.bin OUT.bin --stack2 PORT2.bin` translates
+those to the EE stack address at the same distance from the top (dangling addresses of finished frames, as on the PS2);
+without --stack2 it only counts the candidates. Checked at frame 3728 of the attract run: 14 stack addresses (the
+g_1da4df0 entries, 0x6F7FFEF0 -> 0x1FFFEF0), 4189 data words in the range left alone; bootcmp on a synthetic PS2 image puts
+the 14 in `stack` and still flags a changed game word. Dumps from before the fixed stack (fb07c0053) hold 0xF... host
+stack addresses instead and need a new dump.
+Check: `scripts/portdet.sh [FRAMES]` (default 600, ~35 s; run by scripts/test-batch.sh on every pass): builds the port if out of
+date, runs it twice one after the other (the second with a 5000-byte larger environment and a longer argv) and compares the
+hash logs; exit 1 names the first differing frame and memory. Negative control: `PORTDET_RUN2_ENV=PORT_CLOCK=now
+scripts/portdet.sh 60` fails at frame 0. Confirmed 2026-12-24 on two sequential 7200-frame attract runs and two Practice-route
+runs to 4700 (see docs/LOG.md).
+

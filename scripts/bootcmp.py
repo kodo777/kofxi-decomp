@@ -7,6 +7,10 @@ usage: python3 -I scripts/bootcmp.py PCSX2.bin PORT.bin [-v]
 Both images: RAM 0x100000-0x2000000, then the 16 KB scratchpad. Each differing aligned word is classified:
   translated  the port holds a host function whose MIPS address (FUN_xxxxxxxx, or config/symbol_addrs.txt) is the PS2 word:
               a relocated code pointer or a callback the game stored
+  stack       the port holds an address in its game stack (0x6F000000-0x6F800000, port/ps2rt/ps2rt.c GAME_STACK) and the PS2 an
+              address in the EE stack (0x1F80000-0x2000000: crt0's SetupThread, stack -1, size 0x80000): game code stored the
+              address of a local; frames differ in size between the two, so the words cannot be compared (docs/PORT.md
+              'Determinism'). Dumps made before the fixed stack (fb07c0053, 2026-12-24) hold host stack addresses (0xF...) instead.
   masked      inside a range of config/port_bootmask.tsv (kind and reason listed; human-reviewed)
   library     the enclosing object (the nearest address code refers to, lui + offset) is referenced only by library code
               (outside the game ranges): a library work area the port does not emulate; listed per owning function
@@ -19,6 +23,8 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAM_LO, RAM_HI, SPR = 0x100000, 0x2000000, 0x70000000
 GAME = ((0x12E830, 0x1A8250), (0x2FDFF0, 0x358400))      # game code (scripts/actorcensus.py); the rest is library code
 CODE_HI = 0x358400
+PORT_STACK = (0x6F000000, 0x6F800000)   # the port's game stack (port/ps2rt/ps2rt.c GAME_STACK_LO/SZ)
+EE_STACK = (0x1F80000, 0x2000000)       # crt0: SetupThread(stack -1, size 0x80000): the top 512 KB of RAM
 
 def die(m, c=2): print(m, file=sys.stderr); sys.exit(c)
 
@@ -92,6 +98,7 @@ def main(argv):
             x = addr_of(o)
             n = host.get(b_)
             if n is not None and mips(n) == a_: cnt['translated'] += 1; continue
+            if PORT_STACK[0] <= b_ < PORT_STACK[1] and EE_STACK[0] <= a_ < EE_STACK[1]: cnt['stack'] += 1; continue
             m = next((m for m in mk if m[0] <= x < m[1]), None)
             if m: masked[m] += 1; cnt['masked'] += 1; continue
             i = bisect.bisect_right(ks, x) - 1
@@ -100,8 +107,8 @@ def main(argv):
                 lib[k].append(x); cnt['library'] += 1; continue
             game.append((x, a_, b_, k)); cnt['GAME'] += 1
     print('boot-state comparison: %s (PCSX2) vs %s (port)' % (argv[0], argv[1]))
-    print('  differing words: %d translated code pointers, %d masked, %d library work areas, %d GAME'
-          % (cnt['translated'], cnt['masked'], cnt['library'], cnt['GAME']))
+    print('  differing words: %d translated code pointers, %d stack addresses, %d masked, %d library work areas, %d GAME'
+          % (cnt['translated'], cnt['stack'], cnt['masked'], cnt['library'], cnt['GAME']))
     print('  masked (config/port_bootmask.tsv):')
     for (lo, hi, kind, why), n in sorted(masked.items()): print('    0x%07X-0x%07X %-8s %5d words  %s' % (lo, hi, kind, n, why))
     fnames = dict((v, k) for k, v in sy.items() if RAM_LO <= v < CODE_HI); fnames.update(libnames); fs = sorted(fnames)
