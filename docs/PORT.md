@@ -490,6 +490,23 @@ M1 status (2026-12-20):
     every PSM size and odd areas; not yet seen in a run: the title path never reads back (frames 2219-3000 byte-identical
     with and without it, 0 local-to-host transfers) and the attract sequence loads no stage. Next: a stage run through a
     scripted --pad route into Practice.
+  - 2026-12-24 read-back on a stage: the main menu's backdrop is a stage file (\DATA\MENU\KOF_BG01.BIN), and since the
+    __int128 fix its load reaches stage_initTextureDescriptors: two read-backs at frame 3402 (SBP 0x3480 SBW 4 PSMCT32,
+    256x64 = 65536 bytes and 256x32 = 32768 bytes, i.e. one type-8 and one type-4 texture). host sceGsExecStoreImage now logs
+    each read-back and checks its round trip on the real data (`read-back:` lines: the area re-uploaded from dst in the same
+    format with the GS state saved and restored; local memory must not change): both identical. Route: `--pad 180:LEFT
+    --pad 200:CIRCLE --pad 2500:START --pad 3400:START` (main menu at 3404). What this does not show: that the PSMT8/PSMT4 ->
+    PSMCT32 layouts match the hardware (our GS is consistent with itself by construction); that needs check 1 on a PCSX2 GS
+    dump of the menu or a stage (the backdrop is black here behind 8 stubs: 0x30C060/0x30C2A0/0x30C700, libvu0
+    0x104320/0x104148/0x103740/0x1039E0, 0x309D70).
+    Practice route (to reach a fight stage): add `--pad 3500+3:DOWN` x5 (every 20 frames to 3580), `3620+3:CIRCLE`, then
+    CIRCLE every 40 frames from 3900: character select (3640, PS.GRC), order select (4179, ORDER.GRC, small portraits at
+    ~4440), then from 4580 a white screen that ignores every input (START, CROSS, RIGHT runs draw identical pixel counts). No
+    stage loads by 6000. The unverified attempt that starts there, 0x139D50 (director control task), is mipsdiff-checked from
+    at-call bases (argdump FUN_00139d50-1/2 + base-fight): 3000 runs, 0 differences, 49/50 directions, so most likely not
+    the cause; the select screens draw through stubs 0x3250E0, 0x31AD50 (115662 calls, returns 0), 0x319010, 0x3177C0 (on the
+    2026-12-24 nightly's todo tier), and a stubbed result the scene waits on is the next suspect. Retry the route once those
+    have verified attempts.
 
 ### Temporary port arrangements
 Each goes when its function matches (or its definition is settled); `scripts/passthrough_census.py` lists them (kind dual-decl; 0x324E30 as a known type-used finding).

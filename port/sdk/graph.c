@@ -5,6 +5,7 @@
 #include "ps2rt.h"
 #include "../gs/gs.h"
 #include <stdlib.h>
+#include <string.h>
 
 typedef unsigned long long u64;
 typedef struct { short inter, omode, ffmode, rev; int (*vsync_cb)(int); int intc_id; } GParam;   /* 0x358410 */
@@ -130,6 +131,37 @@ int FUN_001017f0(void *li, void *image)
    a hardware timeout (here: the GS handing out fewer bytes than the transfer needs, which the synchronous GS cannot do for a
    well-formed packet). A PSM outside the table reads nothing (the MIPS's default case). Game-visible effects: dst, the TRXREG
    rewrite and the result. */
+/* The read-back round trip (docs/PORT.md 'Read-back'): every sceGsExecStoreImage is logged and checked. The area just read
+   is uploaded again from dst in the same format to the same place (a host-to-local transfer with the source fields as
+   destination); on the hardware that leaves local memory unchanged, so any changed word is a GS layout or packing error.
+   The GS state (registers, local memory, transfer state) is saved first and restored after. Areas whose byte count is not
+   whole qwords are logged but not checked (the upload would need the dropped tail). */
+static void rb_check(const u64 *sp, const unsigned char *dst, int bytes, int psm, int w, int h)
+{
+    u64 bb = sp[4], pos = sp[6];
+    u32 sbp = (u32)bb & 0x3FFF, sbw = (u32)(bb >> 16) & 63;
+    port_log("read-back: SBP 0x%X SBW %u SPSM 0x%X at (%u,%u) %dx%d, %d bytes", sbp, sbw, psm, (u32)pos & 0x7FF, (u32)(pos >> 16) & 0x7FF, w, h, bytes);
+    if (bytes & 15 || !bytes) { port_log("read-back: not whole qwords, round trip not checked"); return; }
+    size_t n = gs_state_size(); void *saved = malloc(n); u32 *before = malloc(4 << 20);
+    gs_state_save(saved); memcpy(before, gs_vram(), 4 << 20);
+    u32 q = (u32)bytes / 16;
+    u64 *pk = aligned_alloc(16, (size_t)(q + 6) * 16);
+    pk[0] = 4 | (u64)1 << 60; pk[1] = 0xE;                                         /* PACKED, NREG 1: A+D, 4 loops */
+    pk[2] = (bb & 0x3F3FFFull) << 32; pk[3] = 0x50;                                 /* BITBLTBUF: the source as destination */
+    pk[4] = (pos & 0x07FF07FFull) << 32; pk[5] = 0x51;                              /* TRXPOS: SSA as DSA */
+    pk[6] = (u64)(u32)w | (u64)(u32)h << 32; pk[7] = 0x52;                          /* TRXREG */
+    pk[8] = 0; pk[9] = 0x53;                                                        /* TRXDIR 0: host to local */
+    pk[10] = q | (u64)1 << 15 | (u64)2 << 58; pk[11] = 0;                            /* IMAGE, EOP */
+    memcpy(pk + 12, dst, (size_t)bytes);
+    gs_gif((u32)(unsigned long)pk, q + 6);
+    u32 *after = gs_vram(); int diff = 0, first = -1;
+    for (int i = 0; i < 1 << 20; i++) if (after[i] != before[i]) { if (first < 0) first = i; diff++; }
+    if (diff) port_log("read-back: ROUND TRIP FAILED: %d words of local memory changed (first at word 0x%X: 0x%08X -> 0x%08X)", diff, first, before[first], after[first]);
+    else port_log("read-back: round trip identical (%u qwords re-uploaded, local memory unchanged)", q);
+    gs_state_load(saved);
+    free(pk); free(before); free(saved);
+}
+
 int FUN_00101970(void *sp_, int dst_)
 {
     u64 *sp = (u64 *)sp_;
@@ -153,6 +185,7 @@ int FUN_00101970(void *sp_, int dst_)
     }
     for (int i = 0; i < rest; i++) dst[whole * 16 + i] = tail[i];
     for (int i = 0; i < extra; i++) gs_read(tail, 16);
+    rb_check(sp, dst, bytes, psm, w, h);
     return 0;
 }
 
