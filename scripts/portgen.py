@@ -39,7 +39,7 @@ def symtab():
     sys.path.insert(0, os.path.join(R, 'scripts')); import cstarts
     for a, n in cstarts.c_functions().items():        # entry points the C units define (scripts/cstarts.py)
         labels.setdefault(a, 'game')
-        if n not in func and n not in data: func[n] = a
+        if n not in func: func[n] = a; data.pop(n, None)   # (a C definition at a code address is a function, typed or not)
     return data, func, labels
 
 def nm(paths, args):

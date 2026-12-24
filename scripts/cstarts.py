@@ -6,13 +6,13 @@ them as function starts with the C name, or a pointer to one stays a MIPS addres
 result_runScript into func_0017AEC0 of src/fun_0017ae90.c).
 
 c_functions() -> {address: name} for every function definition in src/*.c, nonmatching/*.c and port/game/fix/*.c whose
-address is known: by config/symbol_addrs.txt (type:func) or by an address-carrying name (func_XXXXXXXX, FUN_XXXXXXXX).
+address is known: by config/symbol_addrs.txt (type:func, or any name at a code-range address) or by an address-carrying name (func_XXXXXXXX, FUN_XXXXXXXX).
 Usage: python3 -I scripts/cstarts.py [--missing]   (--missing: only those not in build/labels.json)"""
 import glob, json, os, re, sys
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CODE_LO, CODE_HI = 0x100000, 0x358400
-DEF = re.compile(r'^[A-Za-z_][\w \t\*]*?\b(\w+)\s*\([^;{)]*\)\s*\{', re.M)
+DEF = re.compile(r'^[A-Za-z_][\w \t\*]*?\b(\w+)\s*\((?:[^;{()]|\([^;{()]*\))*\)\s*\{', re.M)   # (one nesting: PORT_REGW(long) a)
 COMMENT = re.compile(r'/\*.*?\*/|//[^\n]*', re.S)
 ADDRNAME = re.compile(r'(?:func|FUN)_([0-9A-Fa-f]{8})')
 
@@ -21,8 +21,9 @@ def _funcs():
     f = {}
     for l in open(os.path.join(R, 'config/symbol_addrs.txt')):
         m = re.match(r'\s*(\w+)\s*=\s*0x([0-9A-Fa-f]+);(.*)', l)
-        if m and 'type:func' in m.group(3): f[m.group(1)] = int(m.group(2), 16)
-    return f
+        if m and ('type:func' in m.group(3) or CODE_LO <= int(m.group(2), 16) < CODE_HI): f[m.group(1)] = int(m.group(2), 16)
+    return f   # a name in the code range without type:func is a renamed entry point (func_00141980 -> com_checkEndOpDone, the
+               # attract-demo trap of 2026-12-24): the C definition with that name is still the function at that address
 
 
 def c_functions():
