@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 89.6%: near-sibling of FUN_00314e40 (GS sprite drawn as a rows x cols tile loop). Gains: int w,h with local FUN_001014c8 prototype having short args 7/8 and no casts (79.1->89.6% together with ternary screen-Y and tw/th locals). Left: ours hoists tw/th=w*16,h*16 as sq temps (target stores them sw early, like user vars); ours folds (y*16+0x7100)-0x8000 to -0xf00 (target keeps addiu -0x8000 on the hoisted y*16+0x7100); early t->w/t->h load order; s-reg order data s3/xx s1/i s5 not yet tried. Tried: short w,h; static inline for Y (same); separate top/mid/adj statements (76.4%, not hoisted); opt_propagation off (67.4%). */
+/* NON-MATCHING best attempt: best 99.1%: same length and same instruction order; left (1) tw/th (w*16, h*16) spill as sq temps, target sw user-var slots 0x220/0x210 above j (this alone shifts all other slots by 0x20): a second real definition makes them sw (th=h*16 repeated in the inner loop did, but adds code), (2) xx/strength-reduced xx*16+0x6c00 have s2/s1, target s1/s2, (3) hoisted y1 temps: target creates the *448/480 value (0x180) before (y+ys)*16+0x7100 (0x170), ours after. Gains 89.6->99.1: Tex w/h are short at 0x10/0x12 (were int, shifting all later fields); Y uses (int)(y*16+0x7100-0x8000u) as in FUN_0031d8f0 (no fold); x1/y1 are expressions xx+xs / y+ys, not variables; data before size; y += i30 before ys = -ys; declaration order tw,th,j,x,y,ys,w,h,size,i,xs,data,...,p late (earlier declared = higher slot). No effect on tw/th: <<4, =0 init, register, tw=w;tw*=16, reuse of tw for w*h; worse: tw=t->w*16, th=0;th+=h*16, th=h*16 repeated after the flag block. No effect on (2)/(3): for-init or block-scope xx, inline scrX/scrY */
 #define g_1dc0370 g_1dc0370_symbols_h
 #define FUN_001014c8 FUN_001014c8_symbols_h
 #include "symbols.h"
@@ -17,8 +17,8 @@ typedef struct {
 typedef struct {
     char pad0[0xc];
     int ofs;
-    int h;
-    int w;
+    short w;
+    short h;
     unsigned char cols;
     unsigned char rows;
     unsigned short trap;
@@ -46,33 +46,40 @@ typedef struct {
 void FUN_001017f0(void *, void *);
 void FUN_00101150(int, int);
 
+static inline int scrX(int x)
+{
+    return x * 16 + 0x6c00;
+}
+
+static inline int scrY(int y)
+{
+    return g_9cb280 ? ((int)(y * 16 + 0x7100 - 0x8000u) * 448 / 480 + 0x8000) & ~0xf : y * 16 + 0x7100;
+}
+
 /* FUN_0031a090 0x31A090, 2368 bytes */
 void FUN_0031a090(void *arg)
 {
+    int tw;
+    int th;
+    unsigned j;
+    int x;
+    int y;
+    int ys;
+    int w;
+    int h;
+    int size;
+    unsigned i;
+    int xs;
+    char *data;
     SprP *p = (SprP *)arg;
     Tex *t;
     unsigned cols;
     unsigned rows;
-    int h;
-    int w;
-    int size;
-    char *data;
-    int xs;
-    int ys;
-    int xx;
-    int yy;
-    int x1;
-    int y1;
-    int x;
-    int y;
     int a;
     unsigned r, gg, b;
     int ca;
     int s8;
-    unsigned i;
-    unsigned j;
     int vis;
-    int tw, th;
     long *d;
     long *q;
     long tex;
@@ -83,10 +90,11 @@ void FUN_0031a090(void *arg)
     rows = t->rows;
     w = t->w;
     h = t->h;
-    size = w * h * 2;
     data = (char *)t + t->ofs;
+    tw = w * h;
+    size = tw * 2;
     if (t->fmt == 2) {
-        size = w * h * 4;
+        size = tw * 4;
     }
     if (t->trap) {
         ((Unal *)0)->v = 1;
@@ -102,8 +110,8 @@ void FUN_0031a090(void *arg)
     th = h * 16;
     y = p->y;
     if (p->flags & 2) {
-        ys = -ys;
         y += p->i30;
+        ys = -ys;
     }
     a = (unsigned)(p->pk8 & 0xff000000) >> 24;
     r = (p->pk8 & 0xff0000) >> 16;
@@ -121,12 +129,11 @@ void FUN_0031a090(void *arg)
     }
 
     for (j = 0; j < rows; j++) {
-        xx = x;
+        int xx = x;
         for (i = 0; i < cols; i++) {
             vis = 1;
             if (!(p->flags & 1)) {
-                x1 = xx + xs;
-                if (x1 < 0) {
+                if (xx + xs < 0) {
                     vis = 0;
                 }
                 if (xx > 640) {
@@ -136,14 +143,12 @@ void FUN_0031a090(void *arg)
                 if (xx < 0) {
                     vis = 0;
                 }
-                x1 = xx + xs;
-                if (x1 > 640) {
+                if (xx + xs > 640) {
                     vis = 0;
                 }
             }
-            y1 = y + ys;
             if (!(p->flags & 2)) {
-                if (y1 < 0) {
+                if (y + ys < 0) {
                     vis = 0;
                 }
                 if (y > 480) {
@@ -153,7 +158,7 @@ void FUN_0031a090(void *arg)
                 if (y < 0) {
                     vis = 0;
                 }
-                if (y1 > 480) {
+                if (y + ys > 480) {
                     vis = 0;
                 }
             }
@@ -207,8 +212,8 @@ void FUN_0031a090(void *arg)
                 g_1dc0370[3] = a;
                 bp = g_1dc0370;
                 g_1dc0370 = bp + 4;
-                bp[4] = xx * 16 + 0x6c00;
-                g_1dc0370[1] = g_9cb280 ? (((y * 16 + 0x7100) - 0x8000) * 448 / 480 + 0x8000) & ~0xf : y * 16 + 0x7100;
+                bp[4] = scrX(xx);
+                g_1dc0370[1] = scrY(y);
                 g_1dc0370[2] = -22477;
                 g_1dc0370[3] = 0;
                 bp = g_1dc0370;
@@ -225,8 +230,8 @@ void FUN_0031a090(void *arg)
                 g_1dc0370[3] = a;
                 bp = g_1dc0370;
                 g_1dc0370 = bp + 4;
-                bp[4] = x1 * 16 + 0x6c00;
-                g_1dc0370[1] = g_9cb280 ? (((y1 * 16 + 0x7100) - 0x8000) * 448 / 480 + 0x8000) & ~0xf : y1 * 16 + 0x7100;
+                bp[4] = scrX(xx + xs);
+                g_1dc0370[1] = scrY(y + ys);
                 g_1dc0370[2] = -22477;
                 g_1dc0370[3] = 0;
                 g_1dc0370 += 4;
