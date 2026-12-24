@@ -103,6 +103,12 @@ The 19 parked/deferred rows at >= 99% are marked (2026-12-24, each region with a
 0x147C80, 0x330970, 0x32F6E0, 0x302F50, 0x301600, 0x190F30; each still scores its best % and its base.c compiles in the
 permuter. The approved re-eligibility rule 2 (>= 99% + PERM region) can now be implemented.
 
+## Permuter cleanup worklist (scripts/permclean.py)
+`python3 -I scripts/permclean.py [--check]` regenerates docs/PERM-CLEANUP.md: every function matched `via permuter` (plus noted rows,
+e.g. 0x14E3F0's variable reuse) with the permuter artifacts left in its source, scored, worst first. A rewrite must stay
+byte-identical (`fn.py check UNIT` 100%, `make verify` MATCH); the function then gets a `/* permclean: what went, what stayed and
+why */` comment right above it and is listed as done. Generate only: nothing runs it automatically.
+
 ## Permuter results are ported by pre-flight (scripts/permport.py)
 batch.sh pre-flight runs `scripts/permport.py` after the clean-tree/`make verify` check. For every `build/permuter/FUN_x/output-0-*/source.c` whose unit is still a `nonmatching/` attempt it substitutes the permuted function (the permuter re-prints the whole file, so a textual diff of base.c does not apply) into `nonmatching/<unit>.c`, then `fn.py start`, `fn.py check` (every function 100%), `make verify`, `fn.py done`, and commits `match: FUN_x (0xADDR) via permuter`. A failure is rolled back (tree and image restored, `make split`/`verify` re-run) and left pending: `build/permuter/<name>/port.txt` holds the output's sha1 and the reason, and it is not retried until a different output appears; batch.sh prints these lines in the summary. By hand: `python3 -I scripts/permport.py` (no batch running, clean tree). `park-pending` (permuter losses) is unchanged.
 Rename history (2026-12-09): a permuter dir keeps the names of the day it was made, so a match found after a rename used to fail the

@@ -15,14 +15,14 @@ extern Grp g_unk9B9E60[];
 
 /* side_pushDamageRecord 0x1761C0, 304 bytes */
 /* desc: Appends a hit record to a side's 16-entry history and updates its running sum and maximum count. */
+/* permclean: the loop aliases (new_var = g, new_var2 = i) were not load-bearing; the byte arithmetic for d is:
+   d = &g->r[n] gives addu a2,v1,a2 for the target's addu a2,a2,v1 */
 void side_pushDamageRecord(int idx, Rec *s)
 {
   Grp *g = &g_unk9B9E60[idx];
   int i;
   int n;
-  Grp *new_var;
   Rec *d;
-  int new_var2;
   n = g->n;
   if (n >= 16)
   {
@@ -32,14 +32,12 @@ void side_pushDamageRecord(int idx, Rec *s)
     {
       g->r[i - 1].a = g->r[i].a;
       g->r[i - 1].b = g->r[i].b;
-      new_var2 = i;
       g->r[i - 1].p = g->r[i].p;
-      g->r[i - 1].q = g->r[new_var2].q;
-      new_var = g;
-      g->r[i - 1].c = new_var->r[new_var2].c;
+      g->r[i - 1].q = g->r[i].q;
+      g->r[i - 1].c = g->r[i].c;
       g->r[i - 1].r = g->r[i].r;
-      g->r[new_var2 - 1].d = g->r[new_var2].d;
-      g->r[new_var2 - 1].e = g->r[i].e;
+      g->r[i - 1].d = g->r[i].d;
+      g->r[i - 1].e = g->r[i].e;
     }
 
   }
