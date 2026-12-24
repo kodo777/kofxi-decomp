@@ -15,7 +15,14 @@ name = sys.argv[1]; unit = sys.argv[2] if len(sys.argv) > 2 else name.lower()
 root = os.getcwd(); d = f'build/permuter/{name}'; shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
 src = f'nonmatching/{unit}.c'
 seed = sys.argv[3] if len(sys.argv) > 3 else None
-pp = open(seed).read() if seed else subprocess.run(['gcc', '-E', '-P', '-Isrc', '-Iinclude', '-x', 'c', src], capture_output=True, text=True, check=True).stdout
+# gcc -E as CodeWarrior's preprocessor: __MWERKS__ selects the CodeWarrior side of include/port.h, ee_hw.h and the units' own
+# #ifdefs (without it 0x33BB40 and 0x32F6E0's base.c had port.h's host declarations, which mwcc refuses: 2026-12-24).
+# PERM regions (include/perm.h): an attempt with PERM_RANDOMIZE marks is preprocessed with PERM_KEEP so the marks reach base.c, and
+# a seed (an earlier run's whole-function output, which has no marks) is not used for it: the regions are the point of the run
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import permregions
+if seed and permregions.has_marks(open(src).read()):
+    print('%s has PERM regions: seed %s not used' % (src, seed), file=sys.stderr); seed = None
+pp = open(seed).read() if seed else subprocess.run(['gcc', '-E', '-P', '-D__MWERKS__', '-DPERM_KEEP', '-Isrc', '-Iinclude', '-x', 'c', src], capture_output=True, text=True, check=True).stdout
 # a seed is an earlier run's output and may use names renamed since (0x141340, 2026-12-10: the seed still said FUN_00141340, settings.toml
 # the new com_checkInputOpDone, so the permuter exited at once with "Function ... not found"): the renames made after it (calib/rename_log.tsv,
 # its age in <seed>.since from parked_perm.py; 0 or none = unknown, the whole history) and the address-based names are brought up to date

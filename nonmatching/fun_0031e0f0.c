@@ -1,5 +1,6 @@
 /* NON-MATCHING best attempt: best 99.1% (992 vs 1000 bytes), 89.9% -> 99.1%: ONE cause left, the constant fold in e31e_scrY: target addiu +0x7100 then addiu -0x8000, ours folds both to addiu -0xf00 (2 words wrong + 2 missing, offsets 154/15c and 244/24c); other listed diffs are only branch offsets and a4-a7 vs t0-t3 register names. What fixed the rest: (1) static inline size helper, switch with case 0: return 1 / case 1,2: return 2 / default: return 1 LAST (the emptied default block after case 2 keeps the target's b with li v1,2 in its slot; default first or a dead return after the switch lost it); no default at all = v live over the loop, worse; (2) static inline scrY with a TERNARY on g_9cb280 (if/else puts an aligned label nop at the else head, so beqz+nop; the ternary gives beqzl with the moved sll); (3) int x, y, v order, n++ after the g_1dc0370 += 4, no opt_rebuildconditionals pragma. Fold still there with, inside the ternary: plain ((y-0x8000)*448)/480; (s=y, ((s-0x8000)...)); (s=y, s=((s-0x8000)...)); (s=y, s=s-0x8000, ...). y -= 0x8000 on the parameter stops the argument substitution (133 words). No fold in if/else statement form (s=E; s=f(s); return s). Untried: assignment embedded in both arms as a macro, CONV(s = y*16+0x7100) as in nonmatching/fun_0032e5e0.c; ((s=y)-0x8000); (int)((unsigned)y-0x8000); nested inline sc(y) with statements called in the ternary arm; s = g ? .. : ..; store s after */
 #include "symbols.h"
+#include "perm.h"
 #include "ee_hw.h"
 
 extern void FUN_0010cee0();
@@ -23,8 +24,11 @@ static inline int e31e_size(E31e *e)
 
 static inline int e31e_scrY(int y)
 {
+    /* PERM region: constant fold: target keeps addiu +0x7100 then -0x8000, ours folds to -0xf00 */
+    PERM_RANDOMIZE(
     int s;
     return g_9cb280 != 0 ? (s = y, s = s - 0x8000, (s * 448) / 480 + 0x8000) : y;
+    )
 }
 
 /* FUN_0031e0f0 0x31E0F0, 1008 bytes */

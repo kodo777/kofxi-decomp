@@ -1,5 +1,6 @@
 /* NON-MATCHING best attempt: best 99.2%: no gain; only the tail a2/a3 swap (13 register words + lui a3 order) is left, both loops exact. From the pcode log: the f18 user variable's dmove is gone in the first logged pass (all uses read load temp n230), while the g_menuCtx temp @169 keeps its number because its f40 use is not propagated; n230 > @169 so f18 is coloured first and takes a2. Needed: one f18 use that copy propagation leaves alone, so f18 coalesces into its (lower-numbered) user variable. Unproven leads: the f40 operand carries residue 2b (bit 3 set: possible stack-residue case, ubprobe.py/padscan.py NOT run, agents cannot; human should run them), or copies stop propagating in a block after a variable with a live copy is redefined (seen for x and y). Tried, all 99.2% with the same diff: reuse loop variable h for f18; h=(int)(char *)f18; x=f14; x*=64; the same with (int)(char *) on f14. opt_propagation off is worse (335 words vs 325, n still a temp). */
 #include "symbols.h"
+#include "perm.h"
 #include "menuctx.h"
 
 extern char s_399e84[];
@@ -105,6 +106,8 @@ void FUN_00207750(void)
         }
     }
     if (g_menuCtx->f1C == 0) {
+        /* PERM region: tail a2/a3 swap: f18's uses must not all be propagated from the load temp */
+        PERM_RANDOMIZE(
         ti = g_menuCtx->f18;
         if (ti == 6) {
             FUN_00204480(480, 388, s_399ea8);
@@ -117,6 +120,7 @@ void FUN_00207750(void)
             FUN_00204b10(x + 32, y + 24, (unsigned char)g_menuCtx->f40);
             FUN_00204b00(480, 388, 64, s_399e90);
         }
+        )
     } else {
         if (g_menuCtx->f20 != 0) {
             FUN_00204480(352, 388, s_399f14);

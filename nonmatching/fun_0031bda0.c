@@ -1,6 +1,7 @@
 /* NON-MATCHING best attempt: best 99.6%: 477 words against 476; the whole function has the right code except one extra move in the fade block (move s0,v0 after dpsub; then lui v0/move a1,s0 where the target has lui v1/move a1,v0); all branch-target diffs follow from it. Block 1 solved (96 -> 99.6): a0/a1 are out of block 1 because they stay live into the first call, written as void f(void *arg, int n) with fptodp(arg, n, x) called explicitly (int n is a guess, only the register liveness is evidenced), plus statement order w = tbl[o->idx]; tex; a,r,g,b; p. Sibling 0x31b5e0 has the same a0/a1 residue: try it there. The explicit call moves the 1.0 after it (one_ - call(): 475 words, no s0); double k = one_; k = k - call(); 128.0 * k puts the 1.0 back early in s0 but k then stays in s0 (the extra move). k with a single assignment (128.0 * (k - call())) is propagated and is late again. Not tried: k assigned twice with the difference in another variable (e = k - call()), explicit dpsub(one_, call()), static inline sub(x, y), 1.0 as a long constant with long prototypes. Use fn.py start with --rodata 0x3D0930 0x3D0944 (table template; the unit builds and links with it). Next: these with fn.py explain --src, then permuter */
 #define g_1dc0370 g_1dc0370_symbols_h
 #include "symbols.h"
+#include "perm.h"
 #include "ee_hw.h"
 #undef g_1dc0370
 extern int *g_1dc0370;   /* not volatile here, as in FUN_00316370 */
@@ -57,10 +58,13 @@ void FUN_0031bda0(void *arg, int n)
     b = ((COL & 0xff) + 1) >> 1;
     p = &o->p;
     if (g_9bd9c8 & 2) {
+        /* PERM region: fade block: one extra move s0,v0 after dpsub (target keeps the result in v0) */
+        PERM_RANDOMIZE(
         double k = one_;
 
         k = k - fptodp(arg, n, *(float *)&g_9bd9c0);
         r = g = b = (unsigned int)(128.0 * k);
+        )
     }
     FUN_003034b0(&c1, &c2, &d);
     if (d < 0.999f) {

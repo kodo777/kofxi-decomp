@@ -1,5 +1,6 @@
 /* NON-MATCHING best attempt: best 99.9% (was 92.3%): 5 words left, all in the loop tail: the *px += cx / *py += cy value is in a2 in the target, a0 in ours (0x168-0x188); needs a0 and a1 busy there. Gains: pointer loop px++/py++ with #pragma opt_unroll_loops off (px, py declared before p) 92.3->96.2; cx/cy computed after the X/Y stores, chains X[2]=X[3]=..., i=0 before px=X, u/v computed before f, f = (g_9cb280 != 0) & 0xFFFF as in FUN_0020a6f0 -> 99.9. No effect on the tail (same 5 words): separate or reordered increments, compound temp t, local pointer copies, inline helper for the adds or the rounding; worse: Y before X, X[i]/Y[i] indexing, second result in a temp, long long widening, masks. Next: permuter. */
 #include "symbols.h"
+#include "perm.h"
 
 extern int g_39a850[];
 extern int g_39a860[];
@@ -52,6 +53,8 @@ void FUN_0020aa20(int x, int y, unsigned w, unsigned h, int c0, int id, int u1, 
     for (; i < 4; i++, px++, py++) {
         int a;
         int b;
+        /* PERM region: loop tail: *px += cx / *py += cy temp in a2 in the target, a0 here (a0/a1 busy there) */
+        PERM_RANDOMIZE(
         *px -= cx;
         *py -= cy;
         b = *px;
@@ -60,6 +63,7 @@ void FUN_0020aa20(int x, int y, unsigned w, unsigned h, int c0, int id, int u1, 
         *py = (unsigned)(0.5 + ((float)b * s + (float)a * c));
         *px += cx;
         *py += cy;
+        )
     }
     q = (int *)p;
     p[0] = 0x1000000000000004LL;

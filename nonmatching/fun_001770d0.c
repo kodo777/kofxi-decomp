@@ -3,6 +3,7 @@
 #define result_isTimeBudgetSpent FUN_00178040_shared_h
 #define FUN_0019f390 FUN_0019f390_shared_h
 #include "symbols.h"
+#include "perm.h"
 #undef result_isTimeBudgetSpent
 #undef FUN_0019f390
 
@@ -35,6 +36,8 @@ void FUN_001770d0(void)
     int cnt;
     unsigned char *f;
     unsigned *e;
+    /* PERM region: prologue: lui g_9ba7c0 must be created before lui g_9baf68 (colorsolve) */
+    PERM_RANDOMIZE(
     cnt = *(unsigned short *)((char *)g_9baf68 + 4);
     arg = g_9ba7d8;
     s3 = 0;
@@ -45,6 +48,7 @@ void FUN_001770d0(void)
     if (i < cnt) {
     f = &g_9bac60[i];
     e = (unsigned *)(g_9baf70 + i * 12);
+    )
     do {
         if ((*f & 0x40) && (*f & 0xa) && (*f & 0x80)) {
             if (!(*f & 8)) {

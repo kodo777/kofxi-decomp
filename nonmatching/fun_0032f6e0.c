@@ -1,5 +1,6 @@
 /* NON-MATCHING best attempt: best 99.0%: only 3 words left (scheduling, prologue block): lbu flags 112(a0) is scheduled before the two sll (e<<3, c<<3), target has it after both, so c gets a2 instead of a1 (c and flags interfere only because of that order). Case float registers solved 2026-12-23: no float locals, g_9b4534 written twice, (float)dy inline in the 2nd statement and 'fl = p->flags' LAST in each case (17 differing words -> 3; with fl first the xori/sw becomes the case head, beql). Tried for the 3 words: int flags local (no change), e<<3 inline (no change), sibling-style int initialisers as in gfx_drawSpriteCell 0x32F4B0 with the old case bodies (no change), py before px (worse, length changes). Next: sibling 0x32F4B0 has the wanted order (sll, sll, lbu): find what lowers the lbu's priority or raises the slls' in the pre-colouring pass; untested: unsigned char flags local, w/h kept unscaled */
 #include "symbols.h"
+#include "perm.h"
 #include "port.h"
 #include "camera.h"
 
@@ -43,6 +44,8 @@ void FUN_0032f6e0(S32f6e0 *p)
     int fl PORT_UNINIT(0);
     int dy;
 
+    /* PERM region: prologue: lbu flags scheduled before both sll (target after), c gets a2 not a1 */
+    PERM_RANDOMIZE(
     cw = p->c << 3;
     px = 0.0f + (float)x + p->f68 * (float)cw;
     py = 0.0f + (float)y + p->f6c * (float)(p->e << 3);
@@ -53,6 +56,7 @@ void FUN_0032f6e0(S32f6e0 *p)
         s6 = cw << 4;
         s1 = 8;
     }
+    )
     if (p->f5a) {
         d = g_cam.viewTop;
         dy = py - y;

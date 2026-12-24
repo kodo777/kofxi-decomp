@@ -1,5 +1,6 @@
 /* NON-MATCHING best attempt: best 99.1%: same 3-cycle v0/v2/o (ours s4/s7/s0, target s7/s0/s4); target regs follow pure creation order v0>v1>f>o>r>one>m>v2 (s7..s0) but ours is spill-cost driven (o cost 45). Tried 2026-12-15: all decls uninitialised in order v0,v1,f,o,r,one,m,v2 97.2% (o got s3); same with r/one/m initialised 97.2%; (unsigned short) cast on v2 call arg no change; v2 declared last (after o, assigned v2=p[2] after decls) 99.1% and colorsolve then says v2 cost +1 suffices (instead of o cost -43) -> find a free extra use/def of v2; dead init v2=0 no effect (removed before costing). Untested: opt_dead_assignments off with v2 last, extra v2 use in a hotter block, struct copy of p. */
 #include "symbols.h"
+#include "perm.h"
 
 extern char *actor_getOwnerActor(int a);
 extern void actor_requestScriptJump(char *a, unsigned short b);
@@ -16,9 +17,12 @@ int FUN_00147c80(unsigned short *p, int b)
     char *o;
     unsigned short v2;
 
+    /* PERM region: s-register 3-cycle v0/v2/o (ours s4/s7/s0, target s7/s0/s4): creation order */
+    PERM_RANDOMIZE(
     v2 = p[2];
     f = p[3];
     o = actor_getOwnerActor(b);
+    )
 
     if (f < 2u) {
         r = 1;

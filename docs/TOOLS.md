@@ -86,6 +86,23 @@ Source list: github.com/decompme/compilers `values.yaml`. Archive sha256 is of t
 ## Pre-flight bookkeeping commit
 batch.sh pre-flight commits what it (or the interrupted attempt it recovers) leaves behind: docs/QUEUE.md, config/queue_pct.tsv, nonmatching/*.c and the symbol declarations calib/symbols.tsv, config/symbol_addrs.txt, src/symbols.h, but only if `make verify` still MATCHes and nothing else is dirty. Anything else (src/*.c, strays) is not committed and the clean-tree check exits 3. `scripts/progress.py` counts one-line functions (`int f(void) { return 0; }`) as matched, so the headline equals the queue's matched count.
 
+## PERM regions (2026-12-24)
+A parked attempt can confine the permuter to the statements that hold its remaining difference: `#include "perm.h"` and
+`PERM_RANDOMIZE( ... )` around complete statements in nonmatching/<unit>.c (decomp-permuter: with a PERM macro present it
+randomizes only inside the marked regions; several regions are allowed; no preprocessor lines inside one). include/perm.h makes
+the mark the identity for every compiler that builds the attempt (CodeWarrior via fn.py/gap.sh: variadic macros work in b198;
+the port; fnstat), so fn.py check scores the marked file exactly as before. scripts/permute_setup.py preprocesses with
+`-DPERM_KEEP` so the marks reach base.c, and does not use a seed for a marked attempt (a seed is a whole-function output with no
+marks); scripts/permport.py strips the marks and the include from a ported result (scripts/permregions.py: has_marks, strip,
+`--test`). A matched src/ unit carries no marks. Test: `scripts/test-perm-regions.sh` (throwaway worktree: the marked attempt
+compiles to the same code, base.c keeps the mark, the seed is ignored, a score-0 port commits with no mark left).
+Both scripts now preprocess with `-D__MWERKS__` (the CodeWarrior side of include/port.h and ee_hw.h; before, an attempt using
+PORT_ONLY/PORT_UNINIT got port.h's host declarations in base.c and the permuter could not compile it: 0x33BB40, 0x32F6E0).
+The 19 parked/deferred rows at >= 99% are marked (2026-12-24, each region with a one-line reason from its queue note): 0x20AA20,
+0x1770D0, 0x33BB40, 0x352B30, 0x324E30, 0x31BDA0, 0x3034B0, 0x206DF0, 0x12E930, 0x3046E0, 0x304290, 0x207750, 0x31E0F0,
+0x147C80, 0x330970, 0x32F6E0, 0x302F50, 0x301600, 0x190F30; each still scores its best % and its base.c compiles in the
+permuter. The approved re-eligibility rule 2 (>= 99% + PERM region) can now be implemented.
+
 ## Permuter results are ported by pre-flight (scripts/permport.py)
 batch.sh pre-flight runs `scripts/permport.py` after the clean-tree/`make verify` check. For every `build/permuter/FUN_x/output-0-*/source.c` whose unit is still a `nonmatching/` attempt it substitutes the permuted function (the permuter re-prints the whole file, so a textual diff of base.c does not apply) into `nonmatching/<unit>.c`, then `fn.py start`, `fn.py check` (every function 100%), `make verify`, `fn.py done`, and commits `match: FUN_x (0xADDR) via permuter`. A failure is rolled back (tree and image restored, `make split`/`verify` re-run) and left pending: `build/permuter/<name>/port.txt` holds the output's sha1 and the reason, and it is not retried until a different output appears; batch.sh prints these lines in the summary. By hand: `python3 -I scripts/permport.py` (no batch running, clean tree). `park-pending` (permuter losses) is unchanged.
 Rename history (2026-12-09): a permuter dir keeps the names of the day it was made, so a match found after a rename used to fail the

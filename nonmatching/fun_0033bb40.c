@@ -5,6 +5,7 @@
 /* NON-MATCHING best attempt: best 98.8% (was 98.2%): inline (g_1dde8a0 & 2) at the second/third b conditions and final else-if instead of reusing local b; fixes b CSE branch offsets (98.2->98.8). Left: g_1dde8a0 in a1 vs target a0, D_003D3260.. reloc symbol names vs D_3D30B0+off, daddiu vs addiu for j=1, loop4 slt at/v0 swap and one nop. */
 /* NON-MATCHING best attempt: best 98.2%: int i,j counters with (unsigned short) casts at every use and j=(unsigned short)(j+1) (94.2 -> 95.3%: target keeps raw j/i in s3/s2, andi at each use), i=j init in loop 1, a separate unsigned short k for the switch draw index plus j++ before i++ in loops 1/2b (95.3 -> 98.2%). Left: g_1dde8a0 sits in a1 (target a0) in the a/b condition chain and target has one extra 'andi v1,a0,2' there (b recomputed, not CSE'd: try g_1dde8a0 & 2 inline at its second use, which also fixes all the +4 branch offsets); loop 1 j=1 is daddiu in target (addiu ours); one extra nop at word 218 (loop 2b entry); loop 4 bound compares t-g_1dde8c8 with regs swapped (slt at,v1,v0). */
 #include "symbols.h"
+#include "perm.h"
 #include "port.h"
 
 extern char D_3D30B0[];
@@ -55,6 +56,8 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
         flag = 1;
     } else if ((g_1dde8a0 & 0xff) != 0) {
         unsigned short v;
+        /* PERM region: a0/a1 swap: g_1dde8a0 in a1 and g_1dde8a0 & 1 in a0, target the reverse */
+        PERM_RANDOMIZE(
         a = g_1dde8a0 & 1;
         if (a && (g_1dde8a0 & 8)) v = 23;
         else if ((g_1dde8a0 & 2) && (g_1dde8a0 & 8)) v = 25;
@@ -66,6 +69,7 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
         else if (g_1dde8a0 & 4) v = 28;
         else v = 37;
         gfx_drawUiPart(D_3D30B0 + v * 12, 304, 24);
+        )
     } else {
         unsigned short k;
         switch (g_1dde8a0 & 0x3f00) {

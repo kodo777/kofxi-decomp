@@ -1,5 +1,6 @@
 /* NON-MATCHING best attempt: best 99.0%: only the s-register rotation differs (target p=s3,c=s2,sext c=s1,b=s0; ours p=s1,c=s3,sext c=s2). Cause per colorsolve: p is replaced by its load temp (n41, numbered after c n34 and the sext temp @83 n40), it must be numbered before c. Tried this round, by explain, all with the same 41 differing words: opt_propagation off (p still a temp, n45); opt_returnloopdepthinstatementvalue on (the pragma of the next function 0x330D40) with locals declared b,sy,c,p. Worse: short b,c with c passed directly and p = (Slot *)a[4] (c dead across calls, goes to v1, 240 words not 242; p still a temp n40). Not tried: a source form giving p a second definition so its variable survives; reading the kept pcode log build/explain/fun_00330970/diag.log for the pass that replaces p. A full match will also need --rodata for the jump table at 0x404670 (18 entries, so probably 0x404670 0x4046B8, unverified) */
 #include "symbols.h"
+#include "perm.h"
 
 extern char s_3d189c[], s_3d18a8[], s_3d18b4[], s_3d18c0[], s_3d18cc[], s_3d18d8[], s_3d18e4[];
 extern void gfx_drawUiPartZ(void *, int, int, int);
@@ -25,9 +26,12 @@ void FUN_00330970(Arg *a)
     int c;
     Slot *p;
 
+    /* PERM region: s-register rotation p/c/b: p's load temp must be numbered before c */
+    PERM_RANDOMIZE(
     p = a->p;
     b = p->b;
     c = p->c;
+    )
     switch (p->st) {
     case 0:
         if (g_1dde818 == 1) {
