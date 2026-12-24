@@ -437,6 +437,26 @@ M1 status (2026-12-20):
     (result_* loaders, 1178-1182), 0x31D8F0/0x312CB0/0x314180/0x313590/0x3145A0 (draw-queue handlers, 1187-1919). Each needs a
     mipsdiff check (port-state bases where no snapshot drives it). Until then the title runs in explore mode only.
   - g_1000a000 (D2_CHCR by symbol spelling, 9 units) reads through the platform layer in the port (port/include/port_prelude.h).
+  - 2026-12-24 attract demo (no input after the card prompt; the title times out into a CPU fight). Four classes fixed, each
+    with a check so it cannot come back:
+    - EE hardware access: 0x32E0F0 polled `*(volatile unsigned int *)0x1000A000` (frame 3768). scripts/hwcensus.py lists every
+      game function whose original forms an EE register/VU/GS address and how its C spells it; only EE_HW_R32/W32 and
+      g_1000a000 reach the platform layer. 4 raw literals converted (0x32E0F0/0x32E360/0x32E5E0/0x32EA10); now 34 ok, 0 raw,
+      0 computed, 5 functions without C (0x316BB0, 0x3177C0, 0x318350, 0x319010, 0x31A090: stubs or asm). test-batch runs `--check` each pass.
+    - `L` literals: LONGFIX rewrote the `long` keyword but not `4L`/`0x20000000L`, so `(4L << 32)` was 0 on i686: TEX0.TCC and
+      CLD lost in 0x313590/0x314E40/0x315700, transparent card padding drawn opaque green on the card-fan title (GS_TRACE: TCC 0,
+      PSMCT32, alpha test off; TEXA not involved). LONGFIX now rewrites integer-literal L suffixes; -Werror=shift-count-overflow.
+    - 8-byte parameters: a `long` parameter is one EE register but two i686 stack slots. Census kind decl-width (gated) finds
+      such functions reached through `int f();`, a 32-bit prototype or a function-pointer table: 18 findings, all fixed on the
+      5 definitions with PORT_REGW(long) (include/port.h: int natively, CodeWarrior unchanged; each uses the low 32 bits):
+      snd_resolveSeByActorFlags (table in 0x14E3F0, frame 4058), FUN_0015c870 (13 callers), FUN_001775a0,
+      gfx_queueSpriteWithOverlay, net_awaitStatusChangeFrom.
+    - K&R definitions were invisible to the census: FUN_00169cd0(o) called as FUN_00169cd0() from 0x188000 (short-call, frame
+      4063); 0x188000 passes p now.
+    - Renamed entry points: com_checkEndOpDone (0x141980, second function of src/fun_00141910.c) had a data-typed symbol, so its
+      table pointer stayed a MIPS address (frame 4121); cstarts/portgen take any C definition at a code address as a function.
+    Result: 7200 frames in explore mode without a trap (title, demo fight from ~3900, back to the title); 4 stubs on the way
+    (0x31AD50, 0x3250E0, 0x3177C0, 0x31B310: stage/background drawing, the fight has no stage background yet).
   - The port's title differs from the PCSX2 title dump (XI logo on a red radial burst): the port shows a diamond pattern after
     the character art, and from frame 2219 the game reads the frame buffer back (local-to-host transfers, not implemented in
     port/gs: nothing is read back), after which the frame breaks up. Next renderer items: local-to-host transfers, then the
