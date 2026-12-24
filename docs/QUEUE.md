@@ -2036,7 +2036,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2024 | 0x302280 | gfx_uploadUiEntryTexture | 176 | rest | calls4 | 00101150 001017f0 00102810 0010cee0 | matched | src/fun_00302280.c |
 | 2025 | 0x30bb90 | FUN_0030bb90 | 176 | rest | calls1,fpu | 00103ac8 | matched | src/fun_0030bb90.c |
 | 2026 | 0x30c060 | FUN_0030c060 | 176 | rest | calls1 | 0030bf50 | matched | src/fun_0030c060.c |
-| 2027 | 0x30c2a0 | FUN_0030c2a0 | 176 | rest | calls1 | 0030c110 | todo |  |
+| 2027 | 0x30c2a0 | FUN_0030c2a0 | 176 | rest | calls1 | 0030c110 | matched | src/fun_0030c2a0.c |
 | 2028 | 0x30d3f0 | stage_updateAnimStopTimers | 176 | rest | calls2 | stage_stopAnimNode stage_stopAnimEntry | matched | src/fun_0030c780.c |
 | 2029 | 0x310630 | scene_GamePlayRecordMembers | 176 | rest | calls1 | unlock_queueForChara | matched | src/fun_00310630.c |
 | 2030 | 0x312630 | net_authErrorInit | 176 | rest | calls6 | net_loadDnasMessageData 002099d0 task_setOrCreate 00273a80 0 | matched | src/fun_003122f0.c |
