@@ -4,11 +4,10 @@ Functions matched by the permuter (or noted below) whose C still has permuter ar
 byte-identical (`fn.py check UNIT`, `make verify` MATCH), worst first; an artifact the compiler needs stays with a comment
 saying why, and the function gets a `/* permclean: what was tried, what stayed */` comment so it is listed as done.
 
-84 functions: 49 with artifacts, 2 done, 33 with none found.
+84 functions: 48 with artifacts, 3 done, 33 with none found.
 
 | addr | function | unit | matched | score | artifacts (kind: source lines) |
 |---|---|---|---|---|---|
-| 0x1761C0 | side_pushDamageRecord | fun_001761c0 | permuter ba42fdb1d 2026-11-03 | 30 | alias name: 23,25,35,37,38,39,39,41,41,42 |
 | 0x205250 | FUN_00205250 | fun_00205250 | permuter b14d75292 2026-11-13 | 29 | alias name: 13,14,20,33,36,37,37,38,40; do/while(0): 32 |
 | 0x14B730 | FUN_0014b730 | fun_0014b730 | permuter f9b600d9d 2026-12-15 | 24 | alias name: 15,24,25,30,31,38,39,43 |
 | 0x18A630 | side_getShiftMember | fun_0018a630 | permuter d2be0f165 2026-11-13 | 24 | alias name: 12,14,19,22,33,34,43,44 |
@@ -64,6 +63,7 @@ saying why, and the function gets a `/* permclean: what was tried, what stayed *
 |---|---|---|---|
 | 0x147040 | bullet_cmdJumpIfOwnerXCrossed | fun_00147040 | the permuter aliases (new_var = obj, obj + (new_var2 = 4)) were not load-bearing: plain C, byte-identical |
 | 0x155A10 | task_initPool | fun_00155a10 | the loop alias was not load-bearing; the two copies of b (q = p = b) and the unused result of mem_setWords are: without them the stores fold back to absolute g_92f7c0 addresses and b leaves s0 (86.8-88.0%) |
+| 0x1761C0 | side_pushDamageRecord | fun_001761c0 | the loop aliases (new_var = g, new_var2 = i) were not load-bearing; the byte arithmetic for d is: d = &g->r[n] gives addu a2,v1,a2 for the target's addu a2,a2,v1 |
 
 ## No artifact found
 
