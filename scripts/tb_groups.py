@@ -27,6 +27,7 @@ MAP = {
     'scripts/hooks/pre-commit': ['guards'],
     'scripts/renamelog.py': ['stray', 'naming', 'members'],   # permport (pre-flight), fn.py rename (naming), membername.py (members)
     'scripts/test-permport-rename.sh': [],     # its own worktree test, no batch scenario
+    'scripts/mipsdiff/fixup.py': [],           # its self-test and check run in every pass
     'scripts/tb_groups.py': ['guards'],
     'scripts/portfixes.py': ['portfix', 'overnight'],   # batch.sh's post-commit step (overnight: permute_only.sh's colortier)
     'scripts/portunit.py': ['portfix', 'overnight'],    # its port checks of committed units
