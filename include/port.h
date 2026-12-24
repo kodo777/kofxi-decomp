@@ -25,6 +25,10 @@
                      declaration the port cannot use (census kind decl-order). Expands to nothing in both builds. TEMPORARY:
                      each use is listed in docs/PORT.md 'Temporary port arrangements' and goes when the function matches or
                      the definition is settled; the census skips a CodeWarrior-only declaration only in a file carrying it.
+     PORT_REGW(t)    a parameter type t (long, long long) under CodeWarrior, int in the native build: for a definition whose
+                     callers pass a 32-bit value through `int f();`, a 32-bit prototype or a function-pointer table (one 64-bit
+                     register on the EE either way; two i686 stack slots in the port misread every later parameter). Only where
+                     the function uses the low 32 bits (census kind decl-width, scripts/passthrough_census.py).
      port_regT0      native stand-in for t0 where an uninitialized local lives in it: set by the functions whose t0 on
                      return is read that way (each says so), read through PORT_UNINIT. Weak, so every unit may define it. */
 #ifndef PORT_H
@@ -37,6 +41,7 @@
 #define PORT_TYPE(t) void
 #define PORT_UNINIT(x)
 #define PORT_UNINIT_MEM(...)
+#define PORT_REGW(t) t
 #define PORT_VA_PTR(last) ((char *)__builtin_next_arg(last) - (__builtin_args_info(2) >= 8 ? 0 : (8 - __builtin_args_info(2)) * 8))
 #else
 #define PORT_RETURN(x) return (x);
@@ -44,6 +49,7 @@
 #define PORT_ONLY(x) x
 #define PORT_TYPE(t) t
 #define PORT_UNINIT(x) = (x)
+#define PORT_REGW(t) int
 #define PORT_UNINIT_MEM(...) __VA_ARGS__
 #include <stdarg.h>
 char *port_va_slots(va_list v);   /* port/ps2rt: copies the arguments into the next of a ring of 8-byte-slot buffers */

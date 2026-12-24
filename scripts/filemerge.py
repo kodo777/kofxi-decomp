@@ -138,7 +138,7 @@ for s, lit in lits.items(): text = re.sub(r'\b%s\b' % s, lambda m, lit=lit: lit,
 # functions defined in the merged file: their own signature replaces every unit's extern for them (an extern may disagree
 # with the definition in another unit, e.g. `unsigned char f(void *)` vs `int f(char *a)`); verify decides if the calls still match
 defs = {}
-for m in re.finditer(r'^((?:static\s+)?(?:inline\s+)?[A-Za-z_][\w \*]*?\b(\w+)\s*\([^;{)]*\))\s*\{', text, re.M):
+for m in re.finditer(r'^((?:static\s+)?(?:inline\s+)?[A-Za-z_][\w \*]*?\b(\w+)\s*\((?:[^;{()]|\([^;{()]*\))*\))\s*\{', text, re.M):   # (one nesting: PORT_REGW(long) a)
     defs.setdefault(m.group(2), re.sub(r'\s+', ' ', m.group(1)) + ';')
 heads = [h for h in heads if ident(h)[0] not in defs]
 _late = set(re.findall(r'\}\s*(\w+)\s*;', text)) | set(re.findall(r'\btypedef\s+[^;{}]*?\b(\w+)\s*;', text))   # types defined between functions

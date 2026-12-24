@@ -34,6 +34,10 @@ counted recursively; no control flow, so these are candidates to read, not proof
              reads the wrong ones. Gated by --check (frame 1186: gfx_drawString's declaration of gfx_queueStringQuad, 2026-12-20).
              Fix: the definition's prototype at the caller (a shared header), arguments in its order; make verify
   (float registers count everywhere: f12..f19 are the float arguments, numbered apart from a0..t3; f0 the float result)
+  decl-width     a function with an 8-byte integer parameter (long, long long) declared without a prototype or with another
+             8-byte layout where it is called, or reached through a function-pointer table: one 64-bit register on the EE, two
+             i686 stack slots in the port, so later parameters are misread. Gated (frame 4058: snd_resolveSeByActorFlags).
+             Fix: the definition's prototype at the caller; for a table, PORT_LONG (include/port.h) on the definition
   short-call a C call passes fewer arguments than the callee reads on entry, and the caller has not written that register before
              the call: the callee gets whatever the caller left there (usually the caller's own argument)
 Port checklist (what each kind asks of the C; include/port.h):
@@ -53,10 +57,12 @@ import fnstat as F
 
 ROOT = F.ROOT
 DEF = re.compile(r'^([A-Za-z_][\w \t\*]*?)\s*\b(\w+)\s*\(([^;{)]*)\)\s*\{', re.M)
+KR = re.compile(r'^([A-Za-z_][\w \t\*]*?)\s*\b(\w+)\s*\(\s*([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*\)\s*\n((?:[^;{}\n]*;\s*\n)+)\{', re.M)
 
 def defs_in(path):
     """[(name, ret, params, body text)] for the function definitions of a unit (top-level: the body ends at a '}' in column 0)"""
     t = re.sub(r'\bPORT_TYPE\((\w[\w \*]*)\)', r'\1', open(path, errors='replace').read())   # (port.h: the port's return type)
+    t = re.sub(r'\bPORT_REGW\([\w ]*\)', 'int', t)                                               # (port.h: the port's parameter type)
     out = []
     for m in DEF.finditer(t):
         if m.group(1).strip() in ('if', 'while', 'for', 'switch', 'return', 'else') or m.group(2) in ('if', 'while', 'for', 'switch'):
@@ -64,6 +70,21 @@ def defs_in(path):
         end = t.find('\n}', m.end())
         params = [p.strip() for p in m.group(3).split(',') if p.strip() and p.strip() != 'void']
         out.append((m.group(2), m.group(1).strip(), params, t[m.end():end if end > 0 else len(t)]))
+    for m in KR.finditer(t):                      # K&R definitions (`int f(o) char *o; {`): parameters typed from the declarations
+        if m.group(2) in ('if', 'while', 'for', 'switch'): continue      # between ')' and '{' (an undeclared one is int)
+        decl = {}
+        for d in m.group(4).split(';'):
+            d = d.strip()
+            if not d: continue
+            base = re.match(r'([A-Za-z_][\w ]*?)\s*(?=[\*\w]+\s*(?:,|$))', d)
+            head = re.match(r'((?:const |volatile |unsigned |signed |struct |union )*\w+)\s*', d)
+            if not head: continue
+            for v in d[head.end():].split(','):
+                v = v.strip(); nm_ = re.sub(r'[\s\*\[\]0-9]', '', v)
+                if nm_: decl[nm_] = '%s %s' % (head.group(1), v)
+        names_ = [x.strip() for x in m.group(3).split(',')]
+        end = t.find('\n}', m.end())
+        out.append((m.group(2), m.group(1).strip(), [decl.get(x, 'int ' + x) for x in names_], t[m.end():end if end > 0 else len(t)]))
     return out
 
 def call_arg_counts(body, callee):
@@ -154,6 +175,12 @@ def main(argv):
         ds = defs_in(os.path.join(ROOT, d, f)); perunit[(d, f)] = ds
         for n, ret, params, _ in ds:
             if d == 'src' or n not in alldefs: alldefs[n] = (ret, params)
+    for hd in ('port/sdk/pure', 'port/game/fix'):  # host versions the port links in place of library/game functions: declarations in
+        hp = os.path.join(ROOT, hd)               # src/nonmatching are checked against them too (decl-order: 0x103D90's (float,
+        for f in sorted(os.listdir(hp)) if os.path.isdir(hp) else ():   # ptr, ptr) callers against a (ptr, ptr, float) host
+            if f.endswith('.c'):                  # version crashed the port, 2026-12-24); not scanned as callers
+                for n, ret, params, _ in defs_in(os.path.join(hp, f)):
+                    if n not in alldefs: alldefs[n] = (ret, params)
     for n in alldefs:                             # local functions named by address (func_00346050): boundaries and checks too
         m = re.match(r'(?:func|FUN)_([0-9A-Fa-f]{8})$', n)
         if m and n not in syms: syms[n] = (int(m.group(1), 16), True)
@@ -266,6 +293,7 @@ def main(argv):
                 sig = lambda qs: ''.join('f' if F.is_float(F.ptype(q)) else 'i' for q in qs)
                 found.append((d, f, c, 'decl-order', 'declares %s with integer/float parameters in the order %s, the definition %s: '
                               'the same EE registers, other i686 stack slots' % (c, sig(mine), sig(dps))))
+    found += decl_width(perunit, alldefs, syms, dirs, only)
     found += uninit_stack(only)
     lines = ['%s/%s\t%s\t%s\t%s' % x for x in sorted(found)]
     if '--check' not in argv and '--keys' not in argv:
@@ -305,6 +333,56 @@ def main(argv):
     for d, _, _, k, _ in found: kinds[(d, k)] = kinds.get((d, k), 0) + 1
     print('# ' + ', '.join('%s %s: %d' % (d, k, v) for (d, k), v in sorted(kinds.items())) if found else '# no findings')
     return 0
+
+WIDE = re.compile(r'\blong\b|__int128')
+def wide(p):
+    """an integer parameter 8 bytes wide in the port (long/long long: LONGFIX makes plain long 64-bit, as on the EE)"""
+    return '*' not in p and '(' not in p and bool(WIDE.search(p))
+
+def decl_width(perunit, alldefs, syms, dirs, only):
+    """decl-width: a function with an 8-byte integer parameter (long, long long) reached with a 4-byte one. The EE passes both in one
+    64-bit register, so matched code calls it through `int f();`, a prototype saying int, or a function-pointer table typed int; on
+    the port's i686 stack the 8-byte parameter takes two slots and every later parameter is read from the wrong one (frame 4058 of
+    the attract demo: snd_resolveSeByActorFlags(long, F48C **) from 0x14E3F0's table typed (unsigned int, Actor **), 2026-12-24).
+    Checked: each unit calling one (its own declaration, else the headers'), and data words equal to its address (tables)."""
+    out = []
+    widef = {n: (r, ps) for n, (r, ps) in alldefs.items() if any(wide(q) for q in ps if '...' not in q)}
+    if not widef: return out
+    hdr = {}
+    for hp in [os.path.join(ROOT, 'src', 'symbols.h')] + sorted(os.path.join(ROOT, 'include', h) for h in os.listdir(os.path.join(ROOT, 'include')) if h.endswith('.h')):
+        t = re.sub(r'/\*.*?\*/', '', open(hp, errors='replace').read(), flags=re.S)
+        for m in PROTO.finditer(t): hdr.setdefault(m.group(2), m.group(3).strip())
+    sig = lambda qs: [wide(q) for q in qs if '...' not in q and q.strip() not in ('void', '')]
+    for (d, f), ds in perunit.items():
+        if d not in dirs or only and f[:-2] not in only and f not in only: continue
+        t = re.sub(r'/\*.*?\*/|//[^\n]*', '', open(os.path.join(ROOT, d, f), errors='replace').read(), flags=re.S)
+        t = re.sub(r'#ifdef\s+__MWERKS__\b.*?(?=#else|#endif)', '', t, flags=re.S)
+        own = {n for n, *_ in ds}
+        mine = {m.group(2): m.group(3).strip() for m in PROTO.finditer(t)}
+        for c, (_, dps) in widef.items():
+            if c in own or not re.search(r'\b%s\s*\(' % c, t): continue
+            ps = mine.get(c, hdr.get(c))
+            if ps is None or ps == '':
+                out.append((d, f, c, 'decl-width', 'declares %s without a prototype (%s), the definition (%s) has an 8-byte parameter: '
+                            'the port passes 4 bytes there' % (c, 'none' if ps is None else '()', ', '.join(dps))))
+            elif sig([q.strip() for q in ps.split(',')]) != sig(dps):
+                out.append((d, f, c, 'decl-width', 'declares %s (%s), the definition (%s): another 8-byte parameter layout on the i686 '
+                            'stack' % (c, ps, ', '.join(dps))))
+    # function-pointer tables: data words equal to the address of such a function (the call site's pointer type is not tracked:
+    # every table target with an 8-byte parameter is reported, to be read once and listed in config/passthrough_known.tsv)
+    import struct
+    try: E = open(os.path.join(ROOT, 'orig', 'SLPS_256.60'), 'rb').read()
+    except OSError: return out
+    addr = {syms[c][0]: c for c in widef if c in syms and syms[c][1]}
+    defu = {n: (d, f) for (d, f), ds in perunit.items() for n, *_ in ds}
+    for o in range(0x358400 - 0xFFF00, min(len(E), 0x3D4700 - 0xFFF00) - 3, 4):
+        v = struct.unpack_from('<I', E, o)[0]
+        if v in addr and addr[v] in defu:
+            c = addr[v]; d, f = defu[c]
+            if d in dirs and not (only and f[:-2] not in only and f not in only):
+                out.append((d, f, c, 'decl-width', 'declares %s (%s) with an 8-byte parameter and is reached through the table word at '
+                            '0x%X: callers through a 4-byte-typed pointer read the later parameters from the wrong slots' % (c, ', '.join(alldefs[c][1]), o + 0xFFF00)))
+    return out
 
 def uninit_stack(only):
     """findings from config/port_uninit.tsv (scripts/mipsdiff --record): (dir, file, function, kind, detail)"""

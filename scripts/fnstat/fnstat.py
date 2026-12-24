@@ -69,8 +69,8 @@ def symbols():
     return out
 
 def port_types(t):
-    """include/port.h PORT_TYPE(t) return types read as t (what the native build compiles)"""
-    return re.sub(r'\bPORT_TYPE\((\w[\w \*]*)\)', r'\1', t)
+    """include/port.h PORT_TYPE(t) return types read as t, PORT_REGW(t) parameters as int (what the native build compiles)"""
+    return re.sub(r'\bPORT_REGW\([\w ]*\)', 'int', re.sub(r'\bPORT_TYPE\((\w[\w \*]*)\)', r'\1', t))
 
 def defining_unit(name, where='src'):
     """the <where>/*.c (src: matched code; nonmatching: a saved attempt) that defines function `name`, as 'dir/file.c', or None"""

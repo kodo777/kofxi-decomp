@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "port.h"
 
 #pragma pack(1)
 typedef struct { char pad; int v; } Unal;
@@ -28,9 +29,10 @@ extern void gfx_drawSpriteOverlayCallback(void);
 
 /* gfx_queueSpriteWithOverlay 0x31C510, 880 bytes */
 /* desc: Appends a sprite draw entry to the depth-keyed queue, plus a second overlay entry when the source requests it. */
+/* port: a20 is stored as int; callers pass int */
 void gfx_queueSpriteWithOverlay(float fx, float fy, float depth, int x, int y, void *p,
                   int w, int h, unsigned char c, int a10, int a1c, int a18,
-                  Src31c *src, int a60, long long a20, int s14, int a64)
+                  Src31c *src, int a60, PORT_REGW(long long) a20, int s14, int a64)
 {
     Ent31c *e;
     int t;

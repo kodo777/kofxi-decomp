@@ -9,7 +9,7 @@ short FUN_00188000(char *p)
     if (*(unsigned int *)(p + 0x49c) & 0x08000100) {
         return -1;
     }
-    r = FUN_00169cd0();
+    r = FUN_00169cd0(p);
     if (r == 0xffff) {
         return -1;
     }

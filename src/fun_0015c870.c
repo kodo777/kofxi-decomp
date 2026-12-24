@@ -15,7 +15,8 @@ extern HandlerFn *g_360c50[];
 extern Ret *FUN_0015c7c0();
 
 /* FUN_0015c870 0x15C870, 464 bytes */
-Ret *FUN_0015c870(long a0, Ret *a1, ...)
+/* port: callers pass a 32-bit event code through `int f();` */
+Ret *FUN_0015c870(PORT_REGW(long) a0, Ret *a1, ...)
 {
     Ret *r = 0;
     unsigned short op = (unsigned short)((unsigned short)a0 & 0xff00);
