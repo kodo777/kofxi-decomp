@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.1%: same length and same instruction order; left (1) tw/th (w*16, h*16) spill as sq temps, target sw user-var slots 0x220/0x210 above j (this alone shifts all other slots by 0x20): a second real definition makes them sw (th=h*16 repeated in the inner loop did, but adds code), (2) xx/strength-reduced xx*16+0x6c00 have s2/s1, target s1/s2, (3) hoisted y1 temps: target creates the *448/480 value (0x180) before (y+ys)*16+0x7100 (0x170), ours after. Gains 89.6->99.1: Tex w/h are short at 0x10/0x12 (were int, shifting all later fields); Y uses (int)(y*16+0x7100-0x8000u) as in FUN_0031d8f0 (no fold); x1/y1 are expressions xx+xs / y+ys, not variables; data before size; y += i30 before ys = -ys; declaration order tw,th,j,x,y,ys,w,h,size,i,xs,data,...,p late (earlier declared = higher slot). No effect on tw/th: <<4, =0 init, register, tw=w;tw*=16, reuse of tw for w*h; worse: tw=t->w*16, th=0;th+=h*16, th=h*16 repeated after the flag block. No effect on (2)/(3): for-init or block-scope xx, inline scrX/scrY */
 #define g_1dc0370 g_1dc0370_symbols_h
 #define FUN_001014c8 FUN_001014c8_symbols_h
 #include "symbols.h"
@@ -59,8 +58,8 @@ static inline int scrY(int y)
 /* FUN_0031a090 0x31A090, 2368 bytes */
 void FUN_0031a090(void *arg)
 {
-    int tw;
-    int th;
+    unsigned tw;
+    unsigned th;
     unsigned j;
     int x;
     int y;
@@ -84,6 +83,7 @@ void FUN_0031a090(void *arg)
     long *q;
     long tex;
     int *bp;
+    int xx;
 
     t = p->t;
     cols = t->cols;
@@ -91,10 +91,10 @@ void FUN_0031a090(void *arg)
     w = t->w;
     h = t->h;
     data = (char *)t + t->ofs;
-    tw = w * h;
-    size = tw * 2;
+    xx = w * h;
+    size = xx * 2;
     if (t->fmt == 2) {
-        size = tw * 4;
+        size = xx * 4;
     }
     if (t->trap) {
         ((Unal *)0)->v = 1;
@@ -129,7 +129,7 @@ void FUN_0031a090(void *arg)
     }
 
     for (j = 0; j < rows; j++) {
-        int xx = x;
+        xx = x;
         for (i = 0; i < cols; i++) {
             vis = 1;
             if (!(p->flags & 1)) {
@@ -231,7 +231,7 @@ void FUN_0031a090(void *arg)
                 bp = g_1dc0370;
                 g_1dc0370 = bp + 4;
                 bp[4] = scrX(xx + xs);
-                g_1dc0370[1] = scrY(y + ys);
+                g_1dc0370[1] = g_9cb280 ? ((int)((y + ys) * 16 + 0x7100 - 0x8000u) * 448 / 480 + 0x8000) & ~0xf : (y + ys) * 16 + 0x7100u;
                 g_1dc0370[2] = -22477;
                 g_1dc0370[3] = 0;
                 g_1dc0370 += 4;
