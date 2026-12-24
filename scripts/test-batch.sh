@@ -68,6 +68,8 @@ if [ -z "${TB_INNER:-}" ]; then
     if [ "$TB_GROUPS" = none ]; then   # still run the ~3 s census: src/ prototype changes are exactly what it checks
       pt=$(python3 -I scripts/passthrough_census.py --check 2>&1); prc=$?; rg=$(scripts/regen_check.sh 2>&1); rrc=$?
       sc=$(python3 -I scripts/standin_check.py 2>&1); src=$?
+      hw=$(python3 -I scripts/hwcensus.py --check 2>&1); hrc=$?
+      [ $hrc = 0 ] || { echo "FAIL: hw census: raw or computed EE hardware accesses in game C:"; echo "$hw" | grep -v '^#' | head -10 | sed 's/^/    /'; src=1; }
       [ $src = 0 ] || { echo "FAIL: stand-in check: a stand-in reaches shared gameplay state:"; echo "$sc" | grep '^FAIL' | head -10 | sed 's/^/    /'; }
       [ $rrc = 0 ] || { echo "FAIL: regen check (generated files stale):"; echo "$rg" | sed 's/^/    /' | head -12; }
       [ $prc = 0 ] && [ $rrc = 0 ] && [ $src = 0 ] && { echo "ok: passthrough census: ${pt##*# passthrough census: }"; echo "ok: ${rg##*# }"; echo "ok: ${sc##*# }"; echo "quick: no scenario needed for the files changed (test-batch.sh --full runs everything)"; exit 0; }
@@ -1304,6 +1306,9 @@ touched=$(find tools orig/ $([ -e analysis ] && echo analysis/) -follow -newer "
 # ---- every run (quick and full, ~3 s): register pass-through census of the real tree (build/ only; docs/PORT-STATCHECK.md) ----
 pt=$(python3 -I scripts/passthrough_census.py --check 2>&1); rc=$?
 [ $rc = 0 ] && ok "passthrough census: ${pt##*# passthrough census: }" || { bad "passthrough census: new findings, not in config/passthrough_known.tsv (exit $rc):"; echo "$pt" | grep -v '^#' | head -20 | sed 's/^/    /'; }
+# ---- every run: EE hardware accesses of game C go through the platform layer (scripts/hwcensus.py: a raw literal or symbol at a register address faults in the port) ----
+hw=$(python3 -I scripts/hwcensus.py --check 2>&1); rc=$?
+[ $rc = 0 ] && ok "hw census: ${hw##*# hw census: }" || { bad "hw census: raw or computed EE hardware accesses in game C (exit $rc):"; echo "$hw" | grep -v '^#' | head -20 | sed 's/^/    /'; }
 # ---- every run: generated files of the real tree against their inputs (scripts/regen_check.sh: splat.yaml, symbol_addrs.txt; a merge must regenerate them) ----
 rg=$(scripts/regen_check.sh 2>&1); rc=$?
 [ $rc = 0 ] && ok "regen check: ${rg##*# regen check: }" || { bad "regen check (exit $rc): generated files stale:"; echo "$rg" | head -12 | sed 's/^/    /'; }

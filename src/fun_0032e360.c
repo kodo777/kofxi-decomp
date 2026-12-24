@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "ee_hw.h"
 
 typedef struct Pkt1dde510 {
     unsigned long long q[14]; /* 0x00 */
@@ -75,7 +76,7 @@ void FUN_0032e360(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7
     *(int *)&g_1dde5e0 = 0x70000000;
     FUN_0010cee0(0);
     FUN_00102810(g_9be688, &g_1dde500);
-    while (*(volatile unsigned int *)0x1000A000 & 0x100) {
+    while (EE_HW_R32(D2_CHCR) & 0x100) {
     }
 }
 #pragma pop
