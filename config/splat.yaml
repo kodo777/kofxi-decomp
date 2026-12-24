@@ -2153,6 +2153,8 @@ segments:
       - [0x20C160, asm, game_30c060]   # game
       - [0x20C210, c, fun_0030c110]   # game
       - [0x20C3A0, asm, game_30c2a0]   # game
+      - [0x20C450, c, fun_0030c350]   # game
+      - [0x20C4F0, asm, game_30c3f0]   # game
       - [0x20C590, c, fun_0030c490]   # game
       - [0x20C620, c, fun_0030c520]   # game
       - [0x20C6B0, asm, game_30c5b0]   # game
