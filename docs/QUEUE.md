@@ -963,7 +963,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 951 | 0x14cc60 | slots_resetGlobals | 80 | scene-d1 | calls2 | 001ba088 001bb010 | matched | src/fun_0014cc60.c |
 | 952 | 0x301fd0 | file_invalidateLoadCache | 80 | scene-d1 | - |  | matched | src/fun_00301fd0.c |
 | 953 | 0x301ae0 | FUN_00301ae0 | 1264 | scene-d1 | calls6,rodata16 | 00127120 001297c8 stage_loadMenuBg file_loadDataFile gfx_loa | matched | src/fun_00301ae0.c |
-| 954 | 0x14e3f0 | FUN_0014e3f0 | 7856 | scene-d1 | calls23,fpu,rodata6 | 001284a8 0014aa00 0014aaf0 0014ab80 slots_clearEntry snd_pla | failed | 99.6% size exact: slot number shares lo |
+| 954 | 0x14e3f0 | FUN_0014e3f0 | 7856 | scene-d1 | calls23,fpu,rodata6 | 001284a8 0014aa00 0014aaf0 0014ab80 slots_clearEntry snd_pla | matched | src/fun_0014e3f0.c |
 | 955 | 0x342e60 | net_getMatchRule | 48 | scene-d1 | - |  | matched | src/fun_00342e60.c |
 | 956 | 0x130800 | menu_resetSelectTimers | 64 | scene-d1 | - |  | matched | src/fun_00130800.c |
 | 957 | 0x1347f0 | menu_shouldSkipLeaderSelect | 96 | scene-d1 | - |  | matched | src/scene_attractleadersel.c |
