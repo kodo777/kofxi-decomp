@@ -2035,7 +2035,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2023 | 0x3021d0 | gfx_uploadUiSharedTexture | 176 | rest | calls4 | 00101150 001017f0 00102810 0010cee0 | matched | src/fun_003021d0.c |
 | 2024 | 0x302280 | gfx_uploadUiEntryTexture | 176 | rest | calls4 | 00101150 001017f0 00102810 0010cee0 | matched | src/fun_00302280.c |
 | 2025 | 0x30bb90 | FUN_0030bb90 | 176 | rest | calls1,fpu | 00103ac8 | matched | src/fun_0030bb90.c |
-| 2026 | 0x30c060 | FUN_0030c060 | 176 | rest | calls1 | 0030bf50 | todo |  |
+| 2026 | 0x30c060 | FUN_0030c060 | 176 | rest | calls1 | 0030bf50 | matched | src/fun_0030c060.c |
 | 2027 | 0x30c2a0 | FUN_0030c2a0 | 176 | rest | calls1 | 0030c110 | todo |  |
 | 2028 | 0x30d3f0 | stage_updateAnimStopTimers | 176 | rest | calls2 | stage_stopAnimNode stage_stopAnimEntry | matched | src/fun_0030c780.c |
 | 2029 | 0x310630 | scene_GamePlayRecordMembers | 176 | rest | calls1 | unlock_queueForChara | matched | src/fun_00310630.c |
