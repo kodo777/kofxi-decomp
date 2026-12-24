@@ -2153,6 +2153,8 @@ segments:
       - [0x20C160, asm, game_30c060]   # game
       - [0x20C210, c, fun_0030c110]   # game
       - [0x20C3A0, asm, game_30c2a0]   # game
+      - [0x20C590, c, fun_0030c490]   # game
+      - [0x20C620, asm, game_30c520]   # game
       - [0x20C800, c, fun_0030c700]   # game
       - [0x20C880, c, fun_0030c780]   # game
       - [0x20D7C0, c, scene_attractdemofight]   # game
