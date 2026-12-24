@@ -1724,3 +1724,4 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
 - 2026-12-24: matched FUN_0030c3f0 (inverse of FUN_0030c350: rotates each 0x100-byte row left by `shift` bytes via D_01D11E00) first try, reusing the sibling's declaration order.
 - 2026-12-24: matched FUN_0030c060 (steps each node's frame timer, calls FUN_0030bf50 when timer / ctrl->unk28 changes, wraps at unk24 * unk28); `divcheck.h` for the `break 7` took 93.1% to 100%.
 - 2026-12-24: matched FUN_0030c2a0 (twin of FUN_0030c060 for owners with the list at +0x10: passes ctrl->0x20 and the byte table entry ctrl->0x2C[frame] to FUN_0030c110) first try.
+- 2026-12-24: matched FUN_0030c5b0 (applies the row shift of kind 1-4 to the image at ctrl+0x10, records it in g_1d339a0[ctrl->0xC] and sets up its 256x256 descriptor in g_1d32da0) first try.
