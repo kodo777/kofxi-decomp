@@ -5,6 +5,7 @@
 #define gfx_drawPolygonVertsStub FUN_0019f440_shared_h
 #define gfx_drawPolygonVerts2dStub FUN_0019f460_shared_h
 #include "symbols.h"
+#include "perm.h"
 #undef gfx_beginPrimStub
 #undef gfx_endPrimStub
 #undef gfx_drawPolygonVertsStub
@@ -35,11 +36,14 @@ void FUN_00304290(int a, int b, float *pts, int n, float f, float z)
         gfx_drawPolygonVertsStub(buf2, n);
     } else {
         register int j;
+        /* PERM region: else loop: target j a3, limit a2, walker t0 (a0/a1 busy there) */
+        PERM_RANDOMIZE(
         for (j = 0; j < n; j++, pts += 2) {
             buf[j][0] = pts[0] - g_cam.viewLeft;
             buf[j][1] = pts[1] - g_cam.viewTop;
         }
         gfx_drawPolygonVerts2dStub(buf[0], fptodp(z), n);
+        )
     }
     gfx_endPrimStub();
 }

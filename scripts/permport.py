@@ -9,6 +9,7 @@ Helper functions the permuter added (e.g. `inline T inline_fn(...)`) and the fun
 """
 import glob, hashlib, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import renamelog   # rename history (calib/rename_log.tsv)
+import permregions   # PERM regions: marks stripped from a ported result
 PY = sys.executable
 def sh(cmd, **kw): return subprocess.run(cmd, capture_output=True, text=True, **kw)
 def fn(*a): return sh([PY, '-I', 'scripts/fn.py', *a])
@@ -95,10 +96,10 @@ for d in sorted(glob.glob('build/permuter/FUN_*')):
     except (OSError, ValueError, IndexError): since0 = int(os.path.getmtime(d + '/base.c'))
     # helpers are judged against the unit itself, preprocessed as permute_setup.py does without a seed: a seeded base.c already holds
     # the permuter's helpers (inline_fn), which then were not carried along (0x32C490)
-    ref = sh(['gcc', '-E', '-P', '-Isrc', '-Iinclude', '-x', 'c', 'nonmatching/%s.c' % u]).stdout
+    ref = sh(['gcc', '-E', '-P', '-D__MWERKS__', '-Isrc', '-Iinclude', '-x', 'c', 'nonmatching/%s.c' % u]).stdout
     for since in ([since0, 0] if since0 > 0 else [0]):
         out_t = renamelog.apply(open(outs[0]).read(), since); base_t = renamelog.apply(open(d + '/base.c').read(), since)
-        try: new = nm[:span(nm, fname)[0]] + with_helpers(out_t, ref or base_t, nm, fname) + nm[span(nm, fname)[1]:]
+        try: new = permregions.strip(nm[:span(nm, fname)[0]] + with_helpers(out_t, ref or base_t, nm, fname) + nm[span(nm, fname)[1]:])
         except ValueError as e: why = 'cannot substitute the function: %s; port by hand' % e; good = None; break
         open('nonmatching/%s.c' % u, 'w').write(new)
         r = fn('start', hex(addr)); ok = os.path.exists('src/%s.c' % u)

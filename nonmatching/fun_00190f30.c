@@ -5,6 +5,7 @@
  * gives bnezl+copied lb (target beqzl to join with move in slot; ternary folds to sltu);
  * clamp a0=0 scheduled before lh g_9bd9b8; 0x40/0x80 arg-store order in calls 2/3. */
 #include "symbols.h"
+#include "perm.h"
 
 typedef struct { char pad0[0x10]; short f10; char pad12[4]; short f16; char pad18[0xa0]; unsigned char fb8; char padb9; signed char fba; } Hud;
 typedef struct { char pad[0x10]; Hud *h; } HudOwner;
@@ -55,12 +56,15 @@ void FUN_00190f30(HudOwner *owner)
                 Memb *m = side_getMemberField10(i, j);
                 if (m) {
                     short v = m->s4ec;
+                    /* PERM region: clamp g_9bd9b8 += v: lui v0 vs v1, move a0,zero before the lh; h s2 vs s1 */
+                    PERM_RANDOMIZE(
                     if (v) {
                         if (i) g_9bd9b8 -= v;
                         else g_9bd9b8 += v;
                     }
                     if (g_9bd9b8 < -89) g_9bd9b8 = -90;
                     if (g_9bd9b8 >= 90) g_9bd9b8 = 90;
+                    )
                     if (s3 < m->s4ee) s3 = m->s4ee;
                     m->s4ec = 0;
                     m->s4ee = 0;

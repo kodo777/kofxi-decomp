@@ -1,5 +1,6 @@
 /* NON-MATCHING best attempt: best 99.2%: no gain; tail a2/a3 swap only (13 register words + lui a3 order). colorsolve: n69 (@169 g_menuCtx ptr temp) must colour before n230 (f18 load codegen value); creation order only, no cost change helps. f18 user var ti is always copy-propagated to n230. Tried this round, all 99.2% same diff: ti=ti%2 redefinition; no ti (repeat g_menuCtx->f18, still a codegen value n231); register int ti; y=ti; y=(y/2)*96 (copy-then-redefine lead); switch(ti) case 6/default is worse (98.4%, extra b/nop). Remaining: ubprobe/padscan (human), or a construct that keeps ti a user var. Earlier rounds (also 99.2%, same diff): reuse loop variable h for f18; h=(int)(char *)f18; x=f14; x*=64; the same with (int)(char *) on f14; opt_propagation off is worse (335 words vs 325). Unproven lead from before: the f40 operand carries residue 2b (bit 3 set: possible stack-residue case). */
 #include "symbols.h"
+#include "perm.h"
 #include "menuctx.h"
 
 extern char s_399e84[];
@@ -105,6 +106,8 @@ void FUN_00207750(void)
         }
     }
     if (g_menuCtx->f1C == 0) {
+        /* PERM region: tail a2/a3 swap: f18's uses must not all be propagated from the load temp */
+        PERM_RANDOMIZE(
         ti = g_menuCtx->f18;
         if (ti == 6) {
             FUN_00204480(480, 388, s_399ea8);
@@ -117,6 +120,7 @@ void FUN_00207750(void)
             FUN_00204b10(x + 32, y + 24, (unsigned char)g_menuCtx->f40);
             FUN_00204b00(480, 388, 64, s_399e90);
         }
+        )
     } else {
         if (g_menuCtx->f20 != 0) {
             FUN_00204480(352, 388, s_399f14);

@@ -1,5 +1,6 @@
 /* NON-MATCHING best attempt: best 99.9%: same 5 words (tail temps n98/n99/n101 get a0, target a2: explain reg-lowerfree, colorsolve has no pair to swap, so the target has an extra value in a0 (and maybe a1) during colouring that leaves no instruction). No effect (same node numbers, removed before colouring): *px++ += cx / *py++ += cy; explicit nx=px+1/ny=py+1 temps assigned at the end; r = conversion result then *py = r; *py += cy. Worse 98.3% (v0+s7 scheduled early): *py = r; *px += cx; *py = r + cy, also chained *py = r = .... Next: find a source form whose temp is copy-propagated only after colouring (reg-postcolour), or try the pragma sweep on the tail. */
 #include "symbols.h"
+#include "perm.h"
 
 extern int g_39a850[];
 extern int g_39a860[];
@@ -52,6 +53,8 @@ void FUN_0020aa20(int x, int y, unsigned w, unsigned h, int c0, int id, int u1, 
     for (; i < 4; i++, px++, py++) {
         int a;
         int b;
+        /* PERM region: loop tail: *px += cx / *py += cy temp in a2 in the target, a0 here (a0/a1 busy there) */
+        PERM_RANDOMIZE(
         *px -= cx;
         *py -= cy;
         b = *px;
@@ -60,6 +63,7 @@ void FUN_0020aa20(int x, int y, unsigned w, unsigned h, int c0, int id, int u1, 
         *py = (unsigned)(0.5 + ((float)b * s + (float)a * c));
         *px += cx;
         *py += cy;
+        )
     }
     q = (int *)p;
     p[0] = 0x1000000000000004LL;

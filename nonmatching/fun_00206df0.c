@@ -11,6 +11,7 @@
 #define FUN_00206b30 FUN_00206b30_shared_h
 #define gfx_resetDrawTextureCache FUN_0031e550_shared_h
 #include "symbols.h"
+#include "perm.h"
 #undef actor_selectColorEffect
 #undef gfx_nextLayerDepth
 #undef actor_getCharSpriteTable
@@ -216,6 +217,8 @@ void FUN_00206df0(MenuObj *o)
                 FUN_00127120(g_menuCtx->f6E, &D_9BF240[D_3998A0[g_menuCtx->f0]][g_menuCtx->f20 * 256 + s->pal * 16], 32);
             }
             pal = g_menuCtx->f6E;
+            /* PERM region: alpha block: the b after it has a nop where the target copies lw v0,0x30(a0) (+2 alignment nops) */
+            PERM_RANDOMIZE(
             alpha = s->ramp.b5;
             switch (alpha) {
             case 255:
@@ -225,6 +228,7 @@ void FUN_00206df0(MenuObj *o)
             if (g_menuCtx->f30) {
                 alpha = 255;
             }
+            )
             if (!(o->f270 & 0x49200) && !(o->f270 & 0x200000)) {
                 gfx_stepAlphaRamp(&s->ramp);
             }

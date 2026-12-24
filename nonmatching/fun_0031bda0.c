@@ -1,6 +1,7 @@
 /* NON-MATCHING best attempt: best 99.6%: unchanged code, 477 words against 476: one extra move in the fade block (move s0,v0 after dpsub; then lui v0/move a1,s0 where the target has lui v1/move a1,v0). Tried this time, none better: 128.0 * (k = k - call()) and 128.0 * (k -= call()) (the store to k is dead, the 1.0 is propagated and late: 475 words, 99.2%); single-assignment k with the use in do { } while (0) (475); explicit dpsub(one_, call()) (475); opt_propagation off with single-assignment k (451 words, rest of the function breaks); static inline sub(1.0, call()) and 1.0 - inline(call()) (476 words but 7 differ: 128.0 goes early into s0 and the 1.0 late); r/g/b as long with long prototypes, 1.0 held in r (493 words). Pattern seen: a constant left operand is loaded early only when its right operand is a soft-float op without an explicit call in it, so 1.0 early + 128.0 late fits the implicit conversion one_ - *(float *)&g (as in 0x31b5e0), and a0/a1 must then be kept out of block 1 by something other than the explicit fptodp(arg, n, x). Next: find another source of the a0/a1 liveness with the implicit conversion, solving 0x31b5e0 together; then permuter. Use fn.py start with --rodata 0x3D0930 0x3D0944 */
 #define g_1dc0370 g_1dc0370_symbols_h
 #include "symbols.h"
+#include "perm.h"
 #include "ee_hw.h"
 #undef g_1dc0370
 extern int *g_1dc0370;   /* not volatile here, as in FUN_00316370 */
@@ -57,10 +58,13 @@ void FUN_0031bda0(void *arg, int n)
     b = ((COL & 0xff) + 1) >> 1;
     p = &o->p;
     if (g_9bd9c8 & 2) {
+        /* PERM region: fade block: one extra move s0,v0 after dpsub (target keeps the result in v0) */
+        PERM_RANDOMIZE(
         double k = one_;
 
         k = k - fptodp(arg, n, *(float *)&g_9bd9c0);
         r = g = b = (unsigned int)(128.0 * k);
+        )
     }
     FUN_003034b0(&c1, &c2, &d);
     if (d < 0.999f) {

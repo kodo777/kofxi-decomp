@@ -5,6 +5,7 @@
 #define gfx_endPrimStub FUN_0019f3d0_shared_h
 #define gfx_drawPrimVertsStub FUN_0019f410_shared_h
 #include "symbols.h"
+#include "perm.h"
 #undef gfx_beginPrimStub
 #undef gfx_drawPrimVerts2dStub
 #undef gfx_endPrimStub
@@ -59,12 +60,15 @@ void FUN_003046e0(int a, int b, P2 *pts, int n, float f, float z)
         }
         gfx_drawPrimVertsStub((float *)buf2, n);
     } else {
+        /* PERM region: else loop: target i a3, limit a2, pointer t0 (a0/a1 busy there) */
+        PERM_RANDOMIZE(
         for (j = 0; j < n; j++) {
             buf[j].x = pts->x - g_cam.viewLeft;
             buf[j].y = pts->y - g_cam.viewTop;
             pts++;
         }
         gfx_drawPrimVerts2dStub((float *)buf, fptodp(z), n);
+        )
     }
     gfx_endPrimStub();
 }
