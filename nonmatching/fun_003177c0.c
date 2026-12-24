@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 90.6%: tiled 256x256 sprite draw (sibling FUN_00316370). Structure and size ok (2960 vs 2952); left: frame 0x210 vs 0x200 (one extra spill; target keeps v+h, u+w as sq temps 120/130 and &g_1da4790[i] at d0, ours materializes it with lui), slot order of color/flag locals. Levers found: tile load as static inline loadTile(i,tex); d[4] table read through char* offset in an inline (stops strength reduction of g_4037b0, 77.5->89.9); read hdr->type into a local early; inline visible(u,ue,v,ve,i*256,j*256) returning 0/1; x CEIL in the flags&1 branch compares (float)x0 not x1. int i/j worse, opt_strength_reduction off worse (85.4). Not tried: py/px or ue/ve declared differently, explain/colorsolve on the spill set */
+/* NON-MATCHING best attempt: best 91.5% (size 2952 and frame 0x200 exact, 2 checks plus explain runs). FIXED: (1) visible(u,v,ow,oh,i,j) with r = 1 cleared by if/else-if and (i+1)*256, (j+1)*256 shared with the later tests, as in 0x318350; (2) no ue/ve variables: int ow,oh and (u + ow), (v + oh) written at every use makes both sums sq/lq temporaries as in the target and fixes the frame (187 -> 143 differing words in explain); (3) colours extracted first, then halved in place, gives all the sw slots (143 -> 127); (4) unsigned w,h gives srl for nx/ny (91.3 -> 91.5). LEFT: the target computes u+w and v+h right after loading u,v (block before the col2 test, slots 0x130/0x120, before ny 0x110); ours hoists them to the loop preheader, after ny (ny 0x130, sums 0x120/0x110); s0-s2 rotation (target nx s0, i*256 s1, j*256 s2); packet header temps and the store order at the loop end. NO HELP: early dead sums (u + ow or (u + ow) * 16) are removed before CSE; early sums kept in variables and used by the later tests while visible recomputes them turn back into sw variables (129 words). Not tried: unsigned ow/oh with int casts (edit made, never measured), BUMP macro and volatile reload of the packet pointer from 0x319010, colorsolve on this version (needs --size 2952, over 2 min). (2) likely applies to 0x318350, 0x319010, 0x316bb0 */
 #define FUN_001014c8 FUN_001014c8_symbols_h
 #define g_1da4790 g_1da4790_symbols_h
 #include "symbols.h"
@@ -33,13 +33,15 @@ typedef struct {
 #define CEIL(d, c, e) { float t_ = (e); d = (int)t_; if ((float)c != t_) d++; }
 #define GSY(y) ((int)((y) * 16 + 0x7100 - 0x8000u) * 448 / 480 + 0x8000)
 
-static inline int visible(int u0, int u1, int v0, int v1, int x, int y)
+static inline int visible(int u, int v, int w, int h, unsigned int i, unsigned int j)
 {
-    if (u1 < x || u0 >= x + 256)
-        return 0;
-    if (v1 < y || v0 >= y + 256)
-        return 0;
-    return 1;
+    int r = 1;
+
+    if (u + w < (int)(i * 256) || u >= (int)((i + 1) * 256))
+        r = 0;
+    else if (v + h < (int)(j * 256) || v >= (int)((j + 1) * 256))
+        r = 0;
+    return r;
 }
 
 static inline void loadTile(int n, char *tex)
@@ -69,14 +71,14 @@ void FUN_003177c0(O3177 *o)
     Hdr3177 *hdr = o->hdr;
     float cx = (float)o->cx;
     float cy = (float)o->cy;
-    int w, h;
+    unsigned int w, h;
     int v, u;
     unsigned int i;
     int step;
     char *tex;
     int nx;
     unsigned int ny;
-    int ue, ve;
+    int ow, oh;
     int type;
     int ca;
     long *d;
@@ -102,12 +104,16 @@ void FUN_003177c0(O3177 *o)
     }
     v = o->v;
     u = o->u;
-    ve = v + o->h;
-    ue = u + o->w;
-    a = (int)(((unsigned)(o->col & 0xff000000) >> 24) + 1) >> 1;
-    r = (((o->col & 0xff0000) >> 16) + 1) >> 1;
-    g = (((o->col & 0xff00) >> 8) + 1) >> 1;
-    b = ((o->col & 0xff) + 1) >> 1;
+    ow = o->w;
+    oh = o->h;
+    a = (unsigned)(o->col & 0xff000000) >> 24;
+    r = (o->col & 0xff0000) >> 16;
+    g = (o->col & 0xff00) >> 8;
+    b = o->col & 0xff;
+    a = (a + 1) >> 1;
+    r = (int)(r + 1) >> 1;
+    g = (int)(g + 1) >> 1;
+    b = (int)(b + 1) >> 1;
     k = 0;
     if (o->col2 & 0xffffff) {
         k = 3;
@@ -121,19 +127,19 @@ void FUN_003177c0(O3177 *o)
         step = 0x40000;
     for (j = 0; j < ny; j++) {
         for (i = 0; i < nx; i++, tex += step) {
-            if (visible(u, ue, v, ve, i * 256, j * 256)) {
+            if (visible(u, v, ow, oh, i, j)) {
                 int a0, c, a3;
                 int sx0, sx1, sy0, sy1;
 
                 loadTile(i, tex);
                 a0 = (int)(i * 256) > u ? 0 : u - i * 256;
                 c = (int)(j * 256) > v ? 0 : v - j * 256;
-                a3 = (int)((i + 1) * 256) < ue ? 256 : ue - i * 256;
-                if ((int)((j + 1) * 256) < ve) {
+                a3 = (int)((i + 1) * 256) < u + ow ? 256 : u + ow - i * 256;
+                if ((int)((j + 1) * 256) < v + oh) {
                     f = 0;
                     t2 = 256;
                 } else {
-                    t2 = ve - j * 256;
+                    t2 = v + oh - j * 256;
                     f = 1;
                 }
                 if (!(o->flags & 1)) {
