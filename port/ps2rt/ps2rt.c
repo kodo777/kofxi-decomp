@@ -47,8 +47,11 @@ extern const unsigned int port_nattempts;
 extern const unsigned int port_nrecomp_stopgaps;   /* scripts/recomp.py */
 extern unsigned char port_attempt_ok[];
 extern void sys_main(int argc, char **argv);
-#define GAME_STACK_LO 0x6F000000u   /* the game's stack (8 MB, below the scratchpad mapping): fixed, for deterministic runs */
+#define GAME_STACK_AT 0x6F000000u   /* the game's stack (8 MB, below the scratchpad mapping): fixed, for deterministic runs */
 #define GAME_STACK_SZ 0x00800000u
+/* PORT_STACK_AT=ADDR moves it (scripts/portsnap.py --stack2: a second dump from a run with the stack at 0x5F000000 shows which
+   words are stack addresses: exactly those differ, by the shift; docs/PORT.md 'Determinism') */
+static unsigned int GAME_STACK_LO = GAME_STACK_AT;
 static ucontext_t main_uc, game_uc;
 static void game_entry(void)
 {
@@ -356,6 +359,7 @@ int main(int argc, char **argv)
     /* the game runs on its own stack at a fixed address: game code stores addresses of its locals in game memory (e.g. the
        0x118-byte entries of g_1da4df0 from frame ~3727), and the host stack moves with ASLR, the environment and argv, so
        identical inputs gave different arena contents (docs/PORT.md 'Determinism') */
+    { const char *e = getenv("PORT_STACK_AT"); if (e) GAME_STACK_LO = (unsigned int)strtoul(e, 0, 0) & ~0xFFFu; }
     map_fixed(GAME_STACK_LO, GAME_STACK_SZ);
     getcontext(&game_uc);
     game_uc.uc_stack.ss_sp = (void *)GAME_STACK_LO; game_uc.uc_stack.ss_size = GAME_STACK_SZ; game_uc.uc_link = &main_uc;

@@ -640,6 +640,18 @@ dumps to find the writer). Two causes, both fixed:
 - Also: Timer 0 (T0_COUNT) was the host's monotonic clock; it is now a function of the frame number and the reads in the
   frame (the game's only read, at the end of sys_main's loop, discards the value).
 Not covered: --window input (the keyboard and gamepad) and its pacing, which are real time by nature.
+Stack addresses in comparisons: the EE stack is the top 512 KB of RAM (0x1F80000-0x2000000, crt0's SetupThread with stack -1
+and size 0x80000), the port's game stack 0x6F000000-0x6F800000; frames differ in size, so a stored stack address never
+equals its PS2 counterpart. scripts/bootcmp.py classifies a differing word as `stack` when the port word is in the port stack
+and the PS2 word in the EE stack (both sides: a value test on one side alone is useless, since the range holds thousands of
+data words per dump, ASCII text with 'o' = 0x6F among them). For mipsdiff bases, `PORT_STACK_AT=0x5F000000` moves the game
+stack: a second dump of the same run with it (same arguments and frame) differs from the first in exactly the stack-address
+words, by 0x10000000 (runs are deterministic), and `scripts/portsnap.py PORT.bin OUT.bin --stack2 PORT2.bin` translates
+those to the EE stack address at the same distance from the top (dangling addresses of finished frames, as on the PS2);
+without --stack2 it only counts the candidates. Checked at frame 3728 of the attract run: 14 stack addresses (the
+g_1da4df0 entries, 0x6F7FFEF0 -> 0x1FFFEF0), 4189 data words in the range left alone; bootcmp on a synthetic PS2 image puts
+the 14 in `stack` and still flags a changed game word. Dumps from before the fixed stack (fb07c0053) hold 0xF... host
+stack addresses instead and need a new dump.
 Check: `scripts/portdet.sh [FRAMES]` (default 600, ~35 s; run by scripts/test-batch.sh on every pass): builds the port if out of
 date, runs it twice one after the other (the second with a 5000-byte larger environment and a longer argv) and compares the
 hash logs; exit 1 names the first differing frame and memory. Negative control: `PORTDET_RUN2_ENV=PORT_CLOCK=now
