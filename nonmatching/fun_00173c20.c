@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.1%: (93.3->94.1; explain 60->39 words before the s5 fix) sy declared before sx fixes all s-regs; body wrapped in if (!(flags & 4)) {...} instead of return gives the plain bnez to the epilogue; s5 as if (e[0x1d] != 255) s5 = e[0x1d]; else s5 = e[0x1c]; gives the target's beql; (char *) base fixes the addu order at 594; chained a240 = e[0x16] = w >> 16 drops the extra andi. Left: sb 0x14 sinks after sb 0x16/0x17 (target srl8, srl16->a2, sb14, srl24, sb16, andi, sb17); two in-loop if/else on out.b30 (670, 6f4) get beqzl + moved lh where target has beqz+nop and an aligned else label; last call computes sy arg before sx and stores p+4 early; sw s6 vs jal slot at 260; jtbl name. Tried without gain: switch(s5) (beq+b), ternary s5, reading e[0x16]/e[0x17] back (74 words). Tried together, 93.1%: sx/sy as ternaries (s-regs shift), uchar temps b2/b3 (sb order same), short px/py locals (call order same), int x,y prototype (call order same) */
+/* NON-MATCHING best attempt: best 99.9%: code words all match (objdiff prints 100.0%, 2508/2508 bytes), image NOT identical: only the jump table reference is left (jtbl_003DD5E0 vs our own @177), because the unit was started without --rodata. NEXT STEP: fn.py start 0x173c20 --rodata 0x3DD5E0 0x3DD5FC (7 entries, end from sltiu 7, not checked against the bytes), then fn.py check. What decided it (94.1->99.9): e is a pointer to a volatile struct (0x28-byte sprite layer): orders the byte stores, keeps the two lh out of the branch slots (beqz+nop, aligned else); a (volatile T *) cast at the access is ignored by CW, the declared pointer type must be volatile. Bytes 0x1c/0x1d are read through a non-volatile cast (beql + lbu in slot); sx/sy -= g_cam as statements before the call; out.a = s6 stored last (jal slot); hi = w >> 16 computed before the b14 store (srl order, a2) */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define actor_selectColorEffect FUN_0012eef0_shared_h
 #define gfx_nextLayerDepth FUN_0012fb50_shared_h
@@ -31,6 +31,27 @@ typedef struct Out {
     float f38;
 } Out;
 
+typedef struct SpriteLayer {
+    int w0;
+    char pad04[4];
+    unsigned short frame;
+    char pad0a[2];
+    short dx;
+    short dy;
+    unsigned char b10;
+    unsigned char b11;
+    unsigned char b12;
+    unsigned char b13;
+    unsigned char b14;
+    unsigned char b15;
+    unsigned char b16;
+    unsigned char b17;
+    unsigned char ramp[4];
+    unsigned char b1c;
+    unsigned char b1d;
+    char pad1e[0x28 - 0x1e];
+} SpriteLayer;
+
 extern int *actor_getCharSpriteTable(unsigned short a);
 extern int *charRes_get(unsigned short a);
 /* CodeWarrior keeps the attempt's argument order (93.3%; the definition's order gives 93.0%): the same EE registers, but the
@@ -59,7 +80,7 @@ void FUN_00173c20(unsigned char *o)
     short x = *(short *)o;
     float fy = *(float *)(o + 0x94);
     short y = *(short *)(o + 2);
-    unsigned char *e;
+    volatile SpriteLayer *e;
     int sy, sx;
     unsigned char *s6;
     long i;
@@ -88,11 +109,11 @@ void FUN_00173c20(unsigned char *o)
         y -= *(int *)(o + 0x604) * fy;
 
     s6 = o + 0x9c;
-    e = o + 0x29c;
-    out.a = s6;
+    e = (volatile SpriteLayer *)(o + 0x29c);
     out.b = buf;
     out.f28 = fx;
     out.f2c = fy;
+    out.a = s6;
     actor_selectColorEffect(o);
     if (!(*(int *)(o + 0x270) & 4)) {
         FUN_0019f2c0(0x18000);
@@ -107,13 +128,14 @@ void FUN_00173c20(unsigned char *o)
             unsigned short a240, a224;
             int s5;
             int i288;
-            unsigned int w;
+            unsigned int w, hi;
             int cr;
             if ((*(int *)(o + 0xdc) & 0x180000) && i)
                 continue;
-            if (e[0x11] && e[0x10]) {
-                mode = e[0x12] & 3;
-                switch ((e[0x12] >> 4) & 0xf) {
+            if (e->b11 && e->b10) {
+                int b12 = e->b12;
+                mode = b12 & 3;
+                switch ((b12 >> 4) & 0xf) {
                 case 0: fsel = *(float *)(o + 4) = LAYER(*(int *)(o + 0xdc), *(float *)(o + 4), o[8]); break;
                 case 1: fsel = LAYER(*(int *)(o + 0xdc), *(float *)(o + 4), 1); break;
                 case 2: fsel = LAYER(*(int *)(o + 0xdc), *(float *)(o + 4), 2); break;
@@ -147,11 +169,11 @@ void FUN_00173c20(unsigned char *o)
                     break;
                 }
                 tbl = actor_getCharSpriteTable(*(unsigned short *)(o + 0xea));
-                if ((unsigned int)*tbl <= *(unsigned short *)(e + 8))
-                    *(unsigned short *)(e + 8) = 0;
-                idx = tbl[*(unsigned short *)(e + 8) + 1];
+                if ((unsigned int)*tbl <= e->frame)
+                    e->frame = 0;
+                idx = tbl[e->frame + 1];
                 p = (char *)actor_getCharSpriteTable(*(unsigned short *)(o + 0xea)) + idx;
-                *(int *)e = g_9b9e00;
+                e->w0 = g_9b9e00;
                 if (s6[0x3d]) {
                     out.w14 = 0;
                     out.w18 = -1;
@@ -159,32 +181,35 @@ void FUN_00173c20(unsigned char *o)
                         out.w18 = *(int *)(*(char **)((char *)side_getMemberTask(*(int *)(o + 0xdc)) + 16) + (int)i * 0x28 + 0x29c);
                 }
                 w = *(unsigned int *)p;
-                e[0x13] = w;
-                e[0x14] = w >> 8;
-                a240 = e[0x16] = w >> 16;
-                a224 = e[0x17] = w >> 24;
-                r316 = FUN_0012efd0(o, e, o[0x298], *(unsigned short *)(o + 0x292));
+                e->b13 = w;
+                hi = w >> 16;
+                e->b14 = w >> 8;
+                e->b16 = hi;
+                e->b17 = w >> 24;
+                a240 = (unsigned char)hi;
+                a224 = (unsigned char)(w >> 24);
+                r316 = FUN_0012efd0(o, (unsigned char *)e, o[0x298], *(unsigned short *)(o + 0x292));
                 i288 = *(int *)(s6 + 0x28);
-                if (e[0x1d] != 255)
-                    s5 = e[0x1d];
+                if (((unsigned char *)e)[0x1d] != 255)
+                    s5 = ((unsigned char *)e)[0x1d];
                 else
-                    s5 = e[0x1c];
+                    s5 = ((unsigned char *)e)[0x1c];
                 if (!(*(int *)(o + 0x270) & 0x49200) && !(*(int *)(o + 0x270) & 0x200000))
-                    gfx_stepAlphaRamp(e + 0x18);
+                    gfx_stepAlphaRamp((unsigned char *)e->ramp);
                 if (*(int *)(o + 0xdc) & 0x70000) {
                     s5 = 255;
                     i288 = 0;
                 }
-                out.h8 = *(unsigned short *)(e + 8);
-                out.b30 = e[0x15] ^ o[0x8c];
+                out.h8 = e->frame;
+                out.b30 = e->b15 ^ o[0x8c];
                 if (out.b30 & 2)
-                    sx = (short)(x - (short)(*(short *)(e + 0xc) * fx));
+                    sx = (short)(x - (short)(e->dx * fx));
                 else
-                    sx = (short)(x + (short)(*(short *)(e + 0xc) * fx));
+                    sx = (short)(x + (short)(e->dx * fx));
                 if (out.b30 & 1)
-                    sy = (short)(y - (short)(*(short *)(e + 0xe) * fy));
+                    sy = (short)(y - (short)(e->dy * fy));
                 else
-                    sy = (short)(y + (short)(*(short *)(e + 0xe) * fy));
+                    sy = (short)(y + (short)(e->dy * fy));
                 out.b36 = 1;
                 out.x = *(short *)o;
                 out.y = *(short *)(o + 2);
@@ -197,7 +222,7 @@ void FUN_00173c20(unsigned char *o)
                     out.b36 = 0;
                 else if (i)
                     out.b36 = 0;
-                else if (!e[0x1c])
+                else if (!e->b1c)
                     out.b36 = 0;
                 else if (*(short *)(o + 2) != 672)
                     out.b36 = 0;
@@ -208,9 +233,11 @@ void FUN_00173c20(unsigned char *o)
                     sx = (short)(sx - fx * (a240 << 3));
                 if (out.b30 & 1)
                     sy = (short)(sy - fy * (a224 << 3));
-                gfx_queueSpriteWithOverlay(fx, fy, fsel, (short)(sx - g_cam.viewLeft), (short)(sy - g_cam.viewTop), (unsigned char)e[0x14], a240, a224, out.b30, r316, cr, p + 4, &out, s7, s6[0x3d], s5, i288);
+                sx = sx - g_cam.viewLeft;
+                sy = sy - g_cam.viewTop;
+                gfx_queueSpriteWithOverlay(fx, fy, fsel, sx, sy, e->b14, a240, a224, out.b30, r316, cr, p + 4, &out, s7, s6[0x3d], s5, i288);
             }
-            e += 0x28;
+            e++;
         }
     }
 }
