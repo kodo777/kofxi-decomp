@@ -153,6 +153,9 @@ by CodeWarrior, both run in one R5900 interpreter (scripts/mipsdiff/ee.py), so F
   function's own code is verified, the hardware behind the opaque call is not; they stay flagged for the M1 fnstat check of
   the platform layer.
   `+opaque-listed` marks config/port_opaque.tsv use. `--record` replaces the unit's earlier row.
+- Interrupt-guard directions (the library DI helper 0x116EA0 returned 0: the function was called with interrupts disabled) are
+  justified by callers, not by runs: `python3 -I scripts/irqreach.py ADDR...` (direct callers, interrupt handlers and their reach,
+  where address-taken callers go, DI sections; verdict `unreachable` or `check by hand`).
 - Branch directions no valid input reaches are listed with their reason in config/port_unreachable.tsv; they are reported as
   justified and not required.
 - A word holding a code address of the function on each side (a saved return address a library copied into data) counts as
@@ -263,7 +266,7 @@ documentation (ps2tek's VU pages) covers flags and timing only, not values.
   (`zero_sign`), the only VU0 rule the FPU and the host do not follow by themselves; the 0x103D18 polynomial and VSQRT as
   `vu_sincos`; raw copies as 32-bit words). `mipsdiff.py check host --src port/sdk/pure/libvu0.c --runs 20000 --record`: all 9
   with 0 differences and every branch direction covered (the 9 interrupt-guard directions are justified in
-  config/port_unreachable.tsv: they only skip re-enabling interrupts). Verified: 0x103AC8 and 0x103B18 (no COP2: raw lq/sq), and
+  config/port_unreachable.tsv, justified by callers with scripts/irqreach.py: no caller runs with interrupts disabled). Verified: 0x103AC8 and 0x103B18 (no COP2: raw lq/sq), and
   0x103CC0 (`+vu0-pcsx2`, rules met: zero_sign). Pending, by the rule gate: 0x103418, 0x1038A8, 0x103A48, 0x103D90, 0x103E80,
   0x103F78, whose originals meet `denormal_in` and `exp255_in` (all six), `exp255_out` (five), `overflow` and `sqrt_negative`
   (the rotations) and `denormal_out` (two rotations). The snapshot seeds give these through uninitialised and garbage matrices
