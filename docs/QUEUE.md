@@ -874,7 +874,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 862 | 0x3555c0 | challenge_judgeSideFlag100x5 | 384 | leaf | - |  | matched | src/fun_003555c0.c |
 | 863 | 0x12f9c0 | gfx_nextObjDepth | 400 | leaf | fpu |  | matched | src/fun_0012f9c0.c |
 | 864 | 0x1503e0 | result_initScoreRankings | 400 | leaf | - |  | matched | src/fun_001503e0.c |
-| 865 | 0x30c110 | FUN_0030c110 | 400 | leaf | - |  | todo |  |
+| 865 | 0x30c110 | FUN_0030c110 | 400 | leaf | - |  | matched | src/fun_0030c110.c |
 | 866 | 0x183930 | actor_findMaxSideLevel | 416 | leaf | - |  | matched | src/fun_00183930.c |
 | 867 | 0x18a2f0 | sides_getB06Mask | 416 | leaf | - |  | matched | src/fun_0018a2f0.c |
 | 868 | 0x17abb0 | result_cmdSetupObjType1 | 432 | leaf | fpu |  | matched | src/fun_0017abb0.c |
