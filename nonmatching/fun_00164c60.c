@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.7%: 'n <= j' (slt at) and 'for (i = 0, tp = t; ...)' (addiu s8 order) fixed 3 words; 8 words left, all spill slots: p/base spilled sw/lw @0xc0 in target but sq/lq in ours (x3), n/tbl slots swapped (target n@0xa0 tbl@0xb0; 5 words). No effect: base as int, as unsigned int, or dropped (p advanced in place); tbl as unsigned short *. Worse (explain): base as int[1] with t[4] (still spilled sq, 143 words); volatile base (17+ words, real memory local lands after t at 0xdc, so 0xc0 is a spill slot, not a local). Untried: find what makes b198 choose a 4-byte spill (sw) over sq, n as unsigned/unsigned short, permuter on spill slots only */
+/* NON-MATCHING best attempt: best 98.7%: no gain, same 8 words, all spill slots (base sw/lw @0xc0 in target, sq/lq in ours; n/tbl slots 0xa0/0xb0 swapped). Tried via explain: base volatile with t[4] (base lands at 0xdc, t at 0xc0, 29 words); base[4] plain with t[3] (scalarised, same 8 words); volatile base[4] with t[3] (gives sw/lw at 0xc0, but other registers and reload placement move, n/tbl still swapped, 19 words); int base = unsigned expr and unsigned base = int expr, one definition (same 8 words); base assigned in both if/else arms (still lq, 4 extra words). LOG 2026-12-25 FUN_0031a090 lever 1 (signedness conversion keeps the variable, sw spill) did not carry over here. Untried: static inline helper returning the table base, opt_propagation off, base declared first among the locals */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define actor_getCancelCondition FUN_00164ea0_shared_h
 #define actor_getSlotCancelCondition FUN_001651b0_shared_h
@@ -16,6 +16,7 @@ unsigned short FUN_00164c60(unsigned char *a, unsigned short b, int c)
     int j = *(unsigned short *)(a + 0xec) + 0x50;
     int k = b + 0x50;
     unsigned short *p;
+    unsigned base;
     unsigned char *s0;
     unsigned short lo, hi;
     unsigned short *tbl;
@@ -26,17 +27,17 @@ unsigned short FUN_00164c60(unsigned char *a, unsigned short b, int c)
 
     p = actor_getCharAnimAttrTable(*(unsigned short *)(a + 0xea));
     {
-        unsigned off = p[a[0xf7]];
+        int off = p[a[0xf7]];
         if (off == 0xffff) {
             off = p[0];
         }
-        p = (unsigned short *)((unsigned char *)p + off);
+        base = (int)p + off;
     }
-    lo = p[0];
-    hi = p[1];
-    s0 = (unsigned char *)p + lo;
+    lo = ((unsigned short *)base)[0];
+    hi = ((unsigned short *)base)[1];
+    s0 = (unsigned char *)(base + lo);
     n = hi - lo;
-    tbl = (unsigned short *)((unsigned char *)p + hi);
+    tbl = (unsigned short *)(base + hi);
     if (n <= j) {
         return 0;
     }
@@ -53,7 +54,7 @@ unsigned short FUN_00164c60(unsigned char *a, unsigned short b, int c)
             if (!(*tp < n)) {
                 return 0x8000;
             }
-            q = (unsigned short *)((unsigned char *)p + tbl[*tp]);
+            q = (unsigned short *)(base + tbl[*tp]);
             for (;;) {
                 unsigned short e = q[0];
                 unsigned short arg;
