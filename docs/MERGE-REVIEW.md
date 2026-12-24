@@ -35,7 +35,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x14D2A0-0x14D700 | 4 | snd | snd_getCharaSeOffset .. snd_calcStagePan | - | - |
 | 0x14D7D0-0x14DDF0 | 9 | snd | snd_calcPanGain .. snd_resolveSeCharaGroup1 | - | - |
 | 0x14DEA0-0x14E3F0 | 10 | snd | snd_resolveSeRandomGroup1 .. snd_stepBgmFadeOut | - | - |
-| 0x1502A0-0x1507A0 | 4 | result | result_commitRecordStub .. result_initStreakRankings | 0x14E3F0-0x150940 not all matched | - |
+| 0x1502A0-0x1507A0 | 4 | result | result_commitRecordStub .. result_initStreakRankings | 0x14E3F0-0x150940 all matched | - |
 | 0x150CC0-0x1520E0 | 4 | stage | stage_createTasks .. stage_drawPanelQuad | 0x150CC0-0x151A70 all matched | - |
 | 0x1520E0-0x152220 | 3 | obj | obj_updateAnimMoveDraw .. obj_clearPartState | - | - |
 | 0x1522E0-0x152810 | 4 | stage | stage_drawObjectQueue .. stage_setEnabled | - | - |
