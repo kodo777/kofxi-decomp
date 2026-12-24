@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 91.1% (4200 vs 4216 bytes; 6 builds): tiled 256x256 sprite draw, sibling of matched 0x315700 and parked 0x3177c0. SAVED code is the last variant, 89.7%, exact size 4216 (volatile int r,gg,b gives sw/lw color slots; GSY with -0x8000u keeps addiu -32768 separate). Levers: float decl order sn,cs,fx,fy gives f23..f20; int fmt (no andi); inline visible(u,ue,v,ve,i*256,(i+1)*256,j*256,(j+1)*256). The 91.1% variant had non-volatile int r,gg,b assigned then '(int)(x+1)>>1', arrays and vertex loop index inside the tile loop, plain ternary with -0x8000. Left: param slot 0x22c vs 0x1fc and x0/x1/y0/y1/j/step slots 0x40 low (volatile r,gg,b allocate above them; non-volatile ones become sq temps after ve); color compute order; tex s3 vs s4. Not tried: colorsolve, pragmas (opt_propagation off), declaring r,gg,b after step with p as a non-propagated local */
+/* NON-MATCHING best attempt: best 97.4% (size 4216, frame 0x280 and instruction sequence shape exact, 3 checks, 137 differing words in explain). FIXED: (1) void *arg with p declared after step gives slot 0x1fc; (2) r,gg,b unsigned, extracted first then halved in place, give the sw color slots; (3) tile test inline with int r = 1 cleared by if/else-if, args i,j; (4) bumps as bp = g; g = bp + 4; bp[4] = x clear the register rotation of the packet's second half (first bump stays *(g += 24)); (5) q reloaded through *(int *volatile *)&g_1dc0370 (or no q local) gives the length and header order; (6) v < j*256 and ve > (j+1)*256 operand order; (7) GIF tag stored as *(unsigned long *)&q[10] = (unsigned __int128)0x..UL keeps pcpyld (plain q[10] = folds it). LEFT: u,ue,v,ve spill as sw/lw, target sq/lq in slots 0x160..0x130 after fmt (that moves the other slots by 0x40), and temps get a0/a1 where the target has a2/a3 in the loop head and the sx/sy block. Only d = g_700000d0; g = d; with a plain q = g gave sq for u..ve, but then p loses its local slot, r,gg,b turn sq too and the reload is lost. No effect on u..ve: unsigned, register, inner-scope initialised, declared last or reversed, open-coded or early-return tile test, signed i*256, p as the parameter; long gives sq but adds 64 words; __int128 does not compile. Not tried: colorsolve, permuter on this version, pragmas, drawing body as an inline taking u,ue,v,ve */
 #define g_1dc0370 g_1dc0370_symbols_h
 #include "symbols.h"
 #undef g_1dc0370
@@ -39,17 +39,22 @@ void FUN_00101150(int, int);
 
 #define GSY(y) ((int)((y) * 16 + 0x7100 - 0x8000u) * 448 / 480 + 0x8000)
 
-static inline int visible(int u0, int u1, int v0, int v1, int x0, int x1, int y0, int y1)
+/* the value is computed before the pointer is bumped (as in FUN_00314e40) */
+#define BUMP(n, x) (bp = g_1dc0370, g_1dc0370 = bp + (n), bp[n] = (x))
+
+static inline int visible(int u0, int u1, int v0, int v1, unsigned i, unsigned j)
 {
-    if (u1 < x0 || x1 < u0)
-        return 0;
-    if (v1 < y0 || y1 < v0)
-        return 0;
-    return 1;
+    int r = 1;
+
+    if (u1 < (int)(i * 256) || u0 > (int)((i + 1) * 256))
+        r = 0;
+    else if (v1 < (int)(j * 256) || v0 > (int)((j + 1) * 256))
+        r = 0;
+    return r;
 }
 
 /* FUN_00319010 0x319010, 4224 bytes */
-void FUN_00319010(Spr319 *p)
+void FUN_00319010(void *arg)
 {
     int xs[4];
     int ys[4];
@@ -57,8 +62,9 @@ void FUN_00319010(Spr319 *p)
     int y0, y1;
     unsigned j;
     unsigned step;
+    Spr319 *p = (Spr319 *)arg;
     int a;
-    volatile int r, gg, b;
+    unsigned r, gg, b;
     float sn, cs;
     float fx, fy;
     float f;
@@ -116,10 +122,13 @@ void FUN_00319010(Spr319 *p)
     v = p->i28;
     ve = v + p->i30;
     a = (unsigned)(p->pk8 & 0xff000000) >> 24;
+    r = (p->pk8 & 0xff0000) >> 16;
+    gg = (p->pk8 & 0xff00) >> 8;
+    b = p->pk8 & 0xff;
     a = (a + 1) >> 1;
-    r = (((p->pk8 & 0xff0000) >> 16) + 1) >> 1;
-    b = ((p->pk8 & 0xff) + 1) >> 1;
-    gg = (((p->pk8 & 0xff00) >> 8) + 1) >> 1;
+    r = (int)(r + 1) >> 1;
+    gg = (int)(gg + 1) >> 1;
+    b = (int)(b + 1) >> 1;
     k = 0;
     if (p->pkC & 0xffffff) {
         k = 3;
@@ -136,13 +145,13 @@ void FUN_00319010(Spr319 *p)
         step = 0x40000;
     for (j = 0; j < ny; j++) {
         for (i = 0; i < nx; i++, tex += step) {
-            if (visible(u, ue, v, ve, i * 256, (i + 1) * 256, j * 256, (j + 1) * 256)) {
+            if (visible(u, ue, v, ve, i, j)) {
                 int a0, c, a3, t2;
                 int sx0, sx1, sy0, sy1;
                 int dx, dy;
-                int yy;
                 long *d;
                 long *q;
+                int *bp;
 
                 if ((unsigned short *)tex != g_1da4790) {
                     if (fmt != 2) {
@@ -162,9 +171,9 @@ void FUN_00319010(Spr319 *p)
                     g_1da479c = 0;
                 }
                 a0 = (int)(i * 256) > u ? 0 : u - i * 256;
-                c = (int)(j * 256) > v ? 0 : v - j * 256;
+                c = v < (int)(j * 256) ? 0 : v - j * 256;
                 a3 = (int)((i + 1) * 256) < ue ? 256 : ue - i * 256;
-                t2 = (int)((j + 1) * 256) < ve ? 256 : ve - j * 256;
+                t2 = ve > (int)((j + 1) * 256) ? 256 : ve - j * 256;
                 if (!(p->flags & 1)) {
                     sx0 = (float)x0 + p->f34 * (float)(int)(a0 + i * 256 - u);
                     sx1 = (float)x0 + p->f34 * (float)(int)(a3 + i * 256 - u);
@@ -194,8 +203,8 @@ void FUN_00319010(Spr319 *p)
                     ys[n] += fy;
                 }
 
-                d = (long *)g_700000d0;
-                g_1dc0370 = (int *)d;
+                g_1dc0370 = (int *)g_700000d0;
+                d = (long *)g_1dc0370;
                 d[0] = 0x1000000000000004L;
                 d[1] = 0xe;
                 d[2] = 0;
@@ -205,67 +214,67 @@ void FUN_00319010(Spr319 *p)
                 } else {
                     d[4] = ((long)k << 35) | 0x2000000620013480L;
                 }
-                q = (long *)g_1dc0370;
+                q = (long *)(*(int *volatile *)&g_1dc0370);
                 q[5] = 6;
                 q[6] = 0;
                 q[7] = 0x14;
                 q[8] = 5;
                 q[9] = 8;
-                q[10] = (unsigned __int128)0xc0aa400000008001UL;
+                *(unsigned long *)&q[10] = (unsigned __int128)0xc0aa400000008001UL;
                 q[11] = 0x513513513513L;
                 *(g_1dc0370 += 24) = a0 * 16 + 8;
                 g_1dc0370[1] = c * 16 + 8;
                 g_1dc0370[2] = 0;
                 g_1dc0370[3] = 0;
-                *(g_1dc0370 += 4) = r;
+                BUMP(4, r);
                 g_1dc0370[1] = gg;
                 g_1dc0370[2] = b;
                 g_1dc0370[3] = a;
-                *(g_1dc0370 += 4) = xs[0] * 16 + 0x6c00;
+                BUMP(4, xs[0] * 16 + 0x6c00);
                 g_1dc0370[1] = g_9cb280 ? GSY(ys[0]) & ~0xf : ys[0] * 16 + 0x7100;
                 g_1dc0370[2] = -22477;
                 g_1dc0370[3] = 0;
-                *(g_1dc0370 += 4) = a3 * 16;
+                BUMP(4, a3 * 16);
                 g_1dc0370[1] = c * 16;
                 g_1dc0370[2] = 0;
                 g_1dc0370[3] = 0;
-                *(g_1dc0370 += 4) = r;
+                BUMP(4, r);
                 g_1dc0370[1] = gg;
                 g_1dc0370[2] = b;
                 g_1dc0370[3] = a;
-                *(g_1dc0370 += 4) = xs[1] * 16 + 0x6c00;
+                BUMP(4, xs[1] * 16 + 0x6c00);
                 g_1dc0370[1] = g_9cb280 ? GSY(ys[1]) & ~0xf : ys[1] * 16 + 0x7100;
                 g_1dc0370[2] = -22477;
                 g_1dc0370[3] = 0;
-                *(g_1dc0370 += 4) = a0 * 16;
+                BUMP(4, a0 * 16);
                 g_1dc0370[1] = t2 * 16;
                 g_1dc0370[2] = 0;
                 g_1dc0370[3] = 0;
-                *(g_1dc0370 += 4) = r;
+                BUMP(4, r);
                 g_1dc0370[1] = gg;
                 g_1dc0370[2] = b;
                 g_1dc0370[3] = a;
-                *(g_1dc0370 += 4) = xs[2] * 16 + 0x6c00;
+                BUMP(4, xs[2] * 16 + 0x6c00);
                 g_1dc0370[1] = g_9cb280 ? GSY(ys[2]) & ~0xf : ys[2] * 16 + 0x7100;
                 g_1dc0370[2] = -22477;
                 g_1dc0370[3] = 0;
-                *(g_1dc0370 += 4) = a3 * 16;
+                BUMP(4, a3 * 16);
                 g_1dc0370[1] = t2 * 16;
                 g_1dc0370[2] = 0;
                 g_1dc0370[3] = 0;
-                *(g_1dc0370 += 4) = r;
+                BUMP(4, r);
                 g_1dc0370[1] = gg;
                 g_1dc0370[2] = b;
                 g_1dc0370[3] = a;
-                *(g_1dc0370 += 4) = xs[3] * 16 + 0x6c00;
+                BUMP(4, xs[3] * 16 + 0x6c00);
                 g_1dc0370[1] = g_9cb280 ? GSY(ys[3]) & ~0xf : ys[3] * 16 + 0x7100;
                 g_1dc0370[2] = -22477;
                 g_1dc0370[3] = 0;
                 g_1dc0370 += 4;
-                g_700001f0 = 0;
-                *(int *)&g_700001f0 = 0x70000000;
                 g_700000c0 = 0;
                 *(int *)&g_700000c0 = 0x10000012;
+                g_700001f0 = 0;
+                *(int *)&g_700001f0 = 0x70000000;
                 FUN_0010cee0(0);
                 FUN_00102810(g_9be688, &g_700000c0);
                 while (g_1000a000 & 0x100) {
