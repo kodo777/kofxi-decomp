@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 91.3% (size exact 3256): tiled 256x256 sprite draw, sibling of 0x3177c0 (adapted from its nonmatching) and matched 0x314e40; tile n = int g_3d08f0[i][j] (0x3D08F0, add to calib), loads 256x512 when next row is n+1. Fixed: param as void* with local o declared after f puts it at 0x1bc; unsigned w,h; int u,v order. Left: ue=u+w, ve=v+h are both sq temps in target (0x130,0x120), ours keeps one as sw variable (whichever is assigned first); frame slots and registers follow. Tried (int) casts, o->v forms, declaration order, ny/nx in loop cond (worse). Not tried: inline wrapper for ue/ve, colorsolve. Attempt limit 6 was exceeded (about 10 builds) */
+/* NON-MATCHING best attempt: best 92.5% (size 3256 and frame 0x220 exact, 3 builds): FIXED three misreadings: t2 in the else branch is ve - j*256 (target lw t2,384(sp) is a stack slot, not li 384); the tile test compares with (i+1)*256 / (j+1)*256 shared with the later tests (not x+256, which cost 16 bytes of frame); its result is r=1, cleared by if/else-if. Int locals ow,oh plus visible(u,v,ow,oh,i,j) give the target slots 0x120/0x130 for ve/ue. Left: ue,ve are spilled with sw/lw (variables), target sq/lq (compiler temporaries); color/flag slots, s0-s2 rotation (nx s0, g_3d08f0 pointer s1, i*256 s2) differ too. ow/oh alone (without the inline change) did not help. Not tried: drop the ue/ve variables and write (u + ow) / (v + oh) at every use; unsigned ue/ve; colorsolve (needs --size 3264, over 2 min). Likely applies to siblings 0x3177c0, 0x316bb0 */
 #define FUN_001014c8 FUN_001014c8_symbols_h
 #define g_1da4790 g_1da4790_symbols_h
 #include "symbols.h"
@@ -34,13 +34,15 @@ typedef struct {
 #define CEIL(d, c, e) { float t_ = (e); d = (int)t_; if ((float)c != t_) d++; }
 #define GSY(y) ((int)((y) * 16 + 0x7100 - 0x8000u) * 448 / 480 + 0x8000)
 
-static inline int visible(int u0, int u1, int v0, int v1, int x, int y)
+static inline int visible(int u, int v, int w, int h, unsigned int i, unsigned int j)
 {
-    if (u1 < x || u0 >= x + 256)
-        return 0;
-    if (v1 < y || v0 >= y + 256)
-        return 0;
-    return 1;
+    int r = 1;
+
+    if (u + w < (int)(i * 256) || u >= (int)((i + 1) * 256))
+        r = 0;
+    else if (v + h < (int)(j * 256) || v >= (int)((j + 1) * 256))
+        r = 0;
+    return r;
 }
 
 static inline long clutTag(int n)
@@ -69,6 +71,7 @@ void FUN_00318350(void *arg)
     char *tex;
     int nx;
     unsigned int ny;
+    int ow, oh;
     int ue, ve;
     int type;
     int ca;
@@ -96,8 +99,10 @@ void FUN_00318350(void *arg)
     }
     v = o->v;
     u = o->u;
-    ue = u + o->w;
-    ve = v + o->h;
+    ow = o->w;
+    oh = o->h;
+    ue = u + ow;
+    ve = v + oh;
     a = (int)(((unsigned)(o->col & 0xff000000) >> 24) + 1) >> 1;
     r = (((o->col & 0xff0000) >> 16) + 1) >> 1;
     g = (((o->col & 0xff00) >> 8) + 1) >> 1;
@@ -115,7 +120,7 @@ void FUN_00318350(void *arg)
         step = 0x40000;
     for (j = 0; j < ny; j++) {
         for (i = 0; i < nx; i++, tex += step) {
-            if (visible(u, ue, v, ve, i * 256, j * 256)) {
+            if (visible(u, v, ow, oh, i, j)) {
                 int a0, c, a3;
                 int sx0, sx1, sy0, sy1;
                 int n;
@@ -144,7 +149,7 @@ void FUN_00318350(void *arg)
                     f = 0;
                     t2 = 256;
                 } else {
-                    t2 = 384;
+                    t2 = ve - j * 256;
                     f = 1;
                 }
                 if (!(o->flags & 1)) {
