@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.0% (size 3080 and frame 0x200 exact, 1 build confirmed by a second check, plus explain runs: 246 -> 101 -> about 45 differing words). FIXED: (1) recipe of 0x3177c0/0x318350: tile test inline with r = 1 cleared by if/else-if, (i+1)*256 and (j+1)*256 shared with the later tests, unsigned w,h; (2) unsigned nx (was int) gives the s0-s2 rotation (nx s0, i*256 s1, j*256 s2); (3) g_700000c0 stores written BEFORE g_70000190 give the loop-end store order; (4) BUMP macro (bp = g; g = bp + n; bp[n] = x) and q reloaded through *(int *volatile *)&g_1dc0370 give the packet body; (5) (v + oh) > (j+1)*256 operand order; (6) locals ow,oh and ue = u + ow, ve = v + oh right after loading v,u put the sums in the entry block and fix the head registers. (2) (3) (6) likely apply to 0x3177c0 and 0x318350. LEFT: ue,ve spill as sw variables (slots 0x170/0x160), target sq/lq compiler temporaries at 0x120/0x110 between type (0x130) and ny (0x100), which shifts the type and colour slots by 0x20, plus the order of the u/col loads and a few temps in the entry block; one swapped pair at the inner loop end. No ue/ve variables at all gives sq but the sums move to the loop preheader (101 words). ue/ve used everywhere is a little worse than ue/ve in the tile test and (u + ow), (v + oh) later. Not measured (attempt stopped by the tool-call limit): long or char * ue/ve with (int) casts at the uses, sums returned by an inline add(), sums as struct members, colorsolve, permuter on this version */
+/* NON-MATCHING best attempt: best 99.3% (size/frame exact, confirmed by a second check): NEW: no ow/oh locals; ve = v + o->h; ue = u + o->w right after v = o->v; u = o->u (the o->w/o->h loads are CSE'd from the CEIL branches as in the target) with ue/ve used at every use (tile test written inline with vis = 1 / if / else-if, a3, the ve > (j+1)*256 test, t2 = ve - j*256): 98.0 -> 98.8%. unsigned ue/ve turns their spills from sw (0x180/0x190) into the target's sq temps at 0x110/0x120 and fixes every type/colour slot: 99.3%, LEFT: the four ue/ve compares become sltu (target slt, words 265 277 355 361) and the loop-end swap (addu s3,s3,s4 / addiu s1,s1,0x100 at 747-749). (int)ue casts at the compares give slt again but back to sw spills (98.8%); long ue/ve 94.4% (dsll32/dsrl32, dsubu); dead entry sums (ve = (v+oh)*16 unused) are removed before CSE, sums land in the preheader (95.7%). Spill kind seems to follow the value's type at its uses (int -> sw, unsigned -> sq). Not tried: char * / enum / register ue,ve, signed compare by another spelling (ue - i*256 < 0 is not the target), u/v load order (target loads v s7 first: v = o->v before ...), permuter on this version */
 #define FUN_001014c8 FUN_001014c8_symbols_h
 #define g_1da4790 g_1da4790_symbols_h
 #define g_1dc0370 g_1dc0370_symbols_h
@@ -68,9 +68,9 @@ void FUN_00316bb0(O316b *o)
     char *tex;
     unsigned int nx;
     unsigned int ny;
-    int ow, oh;
-    int ue, ve;
+    unsigned int ue, ve;
     int type;
+    int vis;
     int ca;
     long *d;
     long *q;
@@ -96,10 +96,8 @@ void FUN_00316bb0(O316b *o)
     }
     v = o->v;
     u = o->u;
-    ow = o->w;
-    oh = o->h;
-    ue = u + ow;
-    ve = v + oh;
+    ve = v + o->h;
+    ue = u + o->w;
     a = (unsigned)(o->col & 0xff000000) >> 24;
     r = (o->col & 0xff0000) >> 16;
     g = (o->col & 0xff00) >> 8;
@@ -121,7 +119,12 @@ void FUN_00316bb0(O316b *o)
         step = 0x40000;
     for (j = 0; j < ny; j++) {
         for (i = 0; i < nx; i++, tex += step) {
-            if (visible(u, v, ue, ve, i, j)) {
+            vis = 1;
+            if (ue < (int)(i * 256) || u >= (int)((i + 1) * 256))
+                vis = 0;
+            else if (ve < (int)(j * 256) || v >= (int)((j + 1) * 256))
+                vis = 0;
+            if (vis) {
                 int a0, c, a3;
                 int sx0, sx1, sy0, sy1;
 
@@ -144,12 +147,12 @@ void FUN_00316bb0(O316b *o)
                 }
                 a0 = (int)(i * 256) > u ? 0 : u - i * 256;
                 c = (int)(j * 256) > v ? 0 : v - j * 256;
-                a3 = (int)((i + 1) * 256) < (u + ow) ? 256 : (u + ow) - i * 256;
-                if ((v + oh) > (int)((j + 1) * 256)) {
+                a3 = (int)((i + 1) * 256) < ue ? 256 : ue - i * 256;
+                if (ve > (int)((j + 1) * 256)) {
                     f = 0;
                     t2 = 256;
                 } else {
-                    t2 = (v + oh) - j * 256;
+                    t2 = ve - j * 256;
                     f = 1;
                 }
                 if (!(o->flags & 1)) {
