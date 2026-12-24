@@ -457,6 +457,15 @@ M1 status (2026-12-20):
       table pointer stayed a MIPS address (frame 4121); cstarts/portgen take any C definition at a code address as a function.
     Result: 7200 frames in explore mode without a trap (title, demo fight from ~3900, back to the title); 4 stubs on the way
     (0x31AD50, 0x3250E0, 0x3177C0, 0x31B310: stage/background drawing, the fight has no stage background yet).
+  - 2026-12-24 main menu (START at 2500 and 3400): the frame-3404 trap in sceVu0CopyVector (stage_applyColorAnim reading a
+    garbage table pointer) was port/include/port_prelude.h's `#define __int128 _BitInt(128) __attribute__((aligned(16)))`:
+    in `__int128 *b4;` the attribute aligned the pointer member, so 0x308B70's node struct grew from 0xC0 to 0xE0 and node 0's
+    packet pointers landed on entry 1 of g_nodes307c60 (found by bracketing PORT_ARGDUMP dumps, then simulating
+    stage_parseObjectTree on KOF_BG01.BIN read in place from the ISO). The alignment is now on typedefs (port_i128/port_u128);
+    0x308B70's struct was the only one with __int128 pointer members. The attempts that run on the way were checked from
+    at-call bases (PORT_ARGDUMP + scripts/portsnap.py) and verified: 0x152B10 (with base-fight for the stage path),
+    0x301600, 0x330970, 0x302F50. The menu now runs to frame 4100 without a trap; its 3D backdrop is black behind 8 stubs
+    (0x30C700, libvu0 0x104320/0x104148/0x103740/0x1039E0, 0x309D70, ...).
   - The port's title differs from the PCSX2 title dump (XI logo on a red radial burst): the port shows a diamond pattern after
     the character art, and from frame 2219 the game reads the frame buffer back (local-to-host transfers, not implemented in
     port/gs: nothing is read back), after which the frame breaks up. Next renderer items: local-to-host transfers, then the
