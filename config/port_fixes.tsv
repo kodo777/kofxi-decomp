@@ -2,3 +2,4 @@
 2026-12-22	0x307630	4b1a8639f	src/fun_00307630.c	-	port-verified-replaced	fun_00307630	config/port_verified.tsv still has the attempt row fun_00307630: the matched C replaces the attempt, drop the row	fixed
 2026-12-23	0x178cf0	9ca0af3de	src/fun_00178cf0.c	-	port-verified-replaced	fun_00178cf0	config/port_verified.tsv still has the attempt row fun_00178cf0: the matched C replaces the attempt, drop the row	fixed
 2026-12-23	0x31d8f0	8866ff981	src/fun_0031d8f0.c	-	port-verified-replaced	fun_0031d8f0	config/port_verified.tsv still has the attempt row fun_0031d8f0: the matched C replaces the attempt, drop the row	fixed
+2026-12-24	match 0x14E3F0	d638bb86f	src/fun_0014e3f0.c	-	port-verified-replaced	fun_0014e3f0	config/port_verified.tsv still has the attempt row fun_0014e3f0: the matched C replaces the attempt, drop the row	open
