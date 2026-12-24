@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 90.6% (3056 vs 3080 bytes, frame 0x1e0 vs 0x200): tiled 256x256 sprite draw, sibling of nonmatching 0x3177c0 (which it was adapted from) and matched 0x314e40. Got the colour extraction right with the two-step form (a = col>>24; ...; a = (a+1)>>1, unsigned r/g/b with (int) casts; 87.9->88.5) and the tile test via inline visible() taking both tile edges (88.5->90.6). Left: g/b still spill as sq (target sw); v - j*256 not hoisted to a stack slot; (i+1)*256 is strength-reduced to i*256+256 (target keeps s5+1 then sll 8; writing <<8 and swapping u/v declaration changed nothing); store order of g_70000190/g_700000c0 at loop end; registers follow. Not tried: colorsolve, pragmas */
+/* NON-MATCHING best attempt: best 98.0% (size 3080 and frame 0x200 exact, 1 build confirmed by a second check, plus explain runs: 246 -> 101 -> about 45 differing words). FIXED: (1) recipe of 0x3177c0/0x318350: tile test inline with r = 1 cleared by if/else-if, (i+1)*256 and (j+1)*256 shared with the later tests, unsigned w,h; (2) unsigned nx (was int) gives the s0-s2 rotation (nx s0, i*256 s1, j*256 s2); (3) g_700000c0 stores written BEFORE g_70000190 give the loop-end store order; (4) BUMP macro (bp = g; g = bp + n; bp[n] = x) and q reloaded through *(int *volatile *)&g_1dc0370 give the packet body; (5) (v + oh) > (j+1)*256 operand order; (6) locals ow,oh and ue = u + ow, ve = v + oh right after loading v,u put the sums in the entry block and fix the head registers. (2) (3) (6) likely apply to 0x3177c0 and 0x318350. LEFT: ue,ve spill as sw variables (slots 0x170/0x160), target sq/lq compiler temporaries at 0x120/0x110 between type (0x130) and ny (0x100), which shifts the type and colour slots by 0x20, plus the order of the u/col loads and a few temps in the entry block; one swapped pair at the inner loop end. No ue/ve variables at all gives sq but the sums move to the loop preheader (101 words). ue/ve used everywhere is a little worse than ue/ve in the tile test and (u + ow), (v + oh) later. Not measured (attempt stopped by the tool-call limit): long or char * ue/ve with (int) casts at the uses, sums returned by an inline add(), sums as struct members, colorsolve, permuter on this version */
 #define FUN_001014c8 FUN_001014c8_symbols_h
 #define g_1da4790 g_1da4790_symbols_h
 #define g_1dc0370 g_1dc0370_symbols_h
@@ -35,13 +35,18 @@ typedef struct {
 #define CEIL(d, c, e) { float t_ = (e); d = (int)t_; if ((float)c != t_) d++; }
 #define GSY(y) ((int)((y) * 16 + 0x7100 - 0x8000u) * 448 / 480 + 0x8000)
 
-static inline int visible(int u0, int u1, int v0, int v1, int x, int x2, int y, int y2)
+/* the value is computed before the pointer is bumped (as in FUN_00314e40) */
+#define BUMP(n, x) (bp = g_1dc0370, g_1dc0370 = bp + (n), bp[n] = (x))
+
+static inline int visible(int u, int v, int ue, int ve, unsigned int i, unsigned int j)
 {
-    if (u1 < x || u0 >= x2)
-        return 0;
-    if (v1 < y || v0 >= y2)
-        return 0;
-    return 1;
+    int r = 1;
+
+    if (ue < (int)(i * 256) || u >= (int)((i + 1) * 256))
+        r = 0;
+    else if (ve < (int)(j * 256) || v >= (int)((j + 1) * 256))
+        r = 0;
+    return r;
 }
 
 /* FUN_00316bb0 0x316BB0, 3088 bytes */
@@ -56,18 +61,20 @@ void FUN_00316bb0(O316b *o)
     Hdr316b *hdr = o->hdr;
     float cx = (float)o->cx;
     float cy = (float)o->cy;
-    int w, h;
-    int u, v;
+    unsigned int w, h;
+    int v, u;
     unsigned int i;
     int step;
     char *tex;
-    int nx;
+    unsigned int nx;
     unsigned int ny;
+    int ow, oh;
     int ue, ve;
     int type;
     int ca;
     long *d;
-    int *t;
+    long *q;
+    int *bp;
 
     w = hdr->w;
     h = hdr->h;
@@ -89,8 +96,10 @@ void FUN_00316bb0(O316b *o)
     }
     v = o->v;
     u = o->u;
-    ve = v + o->h;
-    ue = u + o->w;
+    ow = o->w;
+    oh = o->h;
+    ue = u + ow;
+    ve = v + oh;
     a = (unsigned)(o->col & 0xff000000) >> 24;
     r = (o->col & 0xff0000) >> 16;
     g = (o->col & 0xff00) >> 8;
@@ -112,7 +121,7 @@ void FUN_00316bb0(O316b *o)
         step = 0x40000;
     for (j = 0; j < ny; j++) {
         for (i = 0; i < nx; i++, tex += step) {
-            if (visible(u, ue, v, ve, i * 256, (i + 1) << 8, j * 256, (j + 1) << 8)) {
+            if (visible(u, v, ue, ve, i, j)) {
                 int a0, c, a3;
                 int sx0, sx1, sy0, sy1;
 
@@ -135,12 +144,12 @@ void FUN_00316bb0(O316b *o)
                 }
                 a0 = (int)(i * 256) > u ? 0 : u - i * 256;
                 c = (int)(j * 256) > v ? 0 : v - j * 256;
-                a3 = (int)((i + 1) << 8) < ue ? 256 : ue - i * 256;
-                if ((int)((j + 1) << 8) < ve) {
+                a3 = (int)((i + 1) * 256) < (u + ow) ? 256 : (u + ow) - i * 256;
+                if ((v + oh) > (int)((j + 1) * 256)) {
                     f = 0;
                     t2 = 256;
                 } else {
-                    t2 = ve - j * 256;
+                    t2 = (v + oh) - j * 256;
                     f = 1;
                 }
                 if (!(o->flags & 1)) {
@@ -157,8 +166,8 @@ void FUN_00316bb0(O316b *o)
                     sy0 = (int)((float)y1 - o->sy * (float)(int)(c + j * 256 - v));
                     sy1 = (int)((float)y1 - o->sy * (float)(int)(t2 + j * 256 - v));
                 }
-                d = (long *)g_700000d0;
-                g_1dc0370 = (int *)d;
+                g_1dc0370 = (int *)g_700000d0;
+                d = (long *)g_1dc0370;
                 d[0] = 0x1000000000000004L;
                 d[1] = 0xe;
                 d[2] = 0;
@@ -167,47 +176,35 @@ void FUN_00316bb0(O316b *o)
                     d[4] = ((long)k << 35) | 0x2000000620213480L;
                 else
                     d[4] = ((long)k << 35) | 0x2000000620013480L;
-                d = (long *)g_1dc0370;
-                d[5] = 6;
-                d[6] = 0;
-                d[7] = 0x14;
-                d[8] = 5;
-                d[9] = 8;
-                d[10] = 0x60ab400000008001L;
-                d[11] = 0x513513;
-                t = g_1dc0370;
-                g_1dc0370 = t + 24;
-                t[24] = a0 * 16 + 8;
+                q = (long *)(*(int *volatile *)&g_1dc0370);
+                q[5] = 6;
+                q[6] = 0;
+                q[7] = 0x14;
+                q[8] = 5;
+                q[9] = 8;
+                q[10] = 0x60ab400000008001L;
+                q[11] = 0x513513;
+                BUMP(24, a0 * 16 + 8);
                 g_1dc0370[1] = c * 16 + 8;
                 g_1dc0370[2] = 0;
                 g_1dc0370[3] = 0;
-                t = g_1dc0370;
-                g_1dc0370 = t + 4;
-                t[4] = r;
+                BUMP(4, r);
                 g_1dc0370[1] = g;
                 g_1dc0370[2] = b;
                 g_1dc0370[3] = a;
-                t = g_1dc0370;
-                g_1dc0370 = t + 4;
-                t[4] = sx0 * 16 + 0x6c00;
+                BUMP(4, sx0 * 16 + 0x6c00);
                 g_1dc0370[1] = g_9cb280 ? GSY(sy0) & ~15 : sy0 * 16 + 0x7100;
                 g_1dc0370[2] = -0x57cd;
                 g_1dc0370[3] = 0;
-                t = g_1dc0370;
-                g_1dc0370 = t + 4;
-                t[4] = a3 * 16;
+                BUMP(4, a3 * 16);
                 g_1dc0370[1] = t2 * 16;
                 g_1dc0370[2] = 0;
                 g_1dc0370[3] = 0;
-                t = g_1dc0370;
-                g_1dc0370 = t + 4;
-                t[4] = r;
+                BUMP(4, r);
                 g_1dc0370[1] = g;
                 g_1dc0370[2] = b;
                 g_1dc0370[3] = a;
-                t = g_1dc0370;
-                g_1dc0370 = t + 4;
-                t[4] = sx1 * 16 + 0x6c00;
+                BUMP(4, sx1 * 16 + 0x6c00);
                 if (f)
                     g_1dc0370[1] = g_9cb280 ? GSY(sy1) : sy1 * 16 + 0x7100;
                 else
@@ -215,10 +212,10 @@ void FUN_00316bb0(O316b *o)
                 g_1dc0370[2] = -0x57cd;
                 g_1dc0370[3] = 0;
                 g_1dc0370 += 4;
-                g_70000190 = 0;
-                *(int *)&g_70000190 = 0x70000000;
                 g_700000c0 = 0;
                 *(int *)&g_700000c0 = 0x1000000c;
+                g_70000190 = 0;
+                *(int *)&g_70000190 = 0x70000000;
                 FUN_0010cee0(0);
                 FUN_00102810(g_9be688, &g_700000c0);
                 while (EE_HW_R32(D2_CHCR) & 0x100)
