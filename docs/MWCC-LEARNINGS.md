@@ -84,6 +84,9 @@ Operand order (`addu a,b` vs `b,a`) usually follows the other register differenc
   `*(T *)(base + i*4 + c)` gives `addu base,idx`.
 - `x += c` puts the variable first in `add.s`; `y = x + c` puts the constant first.
 - Remove single-use locals before reordering them; give a reused variable its own local when two loop registers swap.
+- Permuter copies (`new_var = p`) inside a loop are noise: drop them. A pointer to a global that must stay in a saved register
+  across a call needs copies (`q = p = &g; p = f(p, ...);`, result unused): without them the stores fold to absolute `%lo(g)`
+  addresses (0x155A10; docs/PERM-CLEANUP.md).
 
 ## Pragmas (per function: `#pragma push` / setting / `#pragma pop`)
 - Unknown pragmas are silently ignored: a pragma counts only after it changes code.
