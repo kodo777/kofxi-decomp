@@ -9,7 +9,9 @@ compiler, which also saves with `sq` (no SN/ProDG strings in the ELF; docs/CLASS
                                             --check runs it, so scripts/test-batch.sh does on every pass)
 
 Function ranges: build/labels.json starts minus config/false_starts.tsv, each to the next start (code ends at 0x358400).
-config/sq_lib_known.tsv: addr, reason (a reviewed exception: the function stays library)."""
+config/sq_lib_known.tsv: addr, reason (a reviewed exception: the function stays library).
+Also the queue coverage: every game-labelled function is a docs/QUEUE.md row (any status) or inside a config/cfiles.tsv unit
+(UNQUEUED lines; --check fails on any)."""
 import json, os, struct, sys
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -40,7 +42,28 @@ def run():
             else: bad += 1; lines.append('NEW\t0x%X\t%d sq save(s) in a library-labelled function: game code? (relabel in config/label_overrides.tsv, or list it in config/sq_lib_known.tsv with the reason)' % (a, n))
     for a in sorted(known - hits): lines.append('GONE\t0x%X\t(no sq save or no longer library: remove it from config/sq_lib_known.tsv)' % a)
     lines.append('# sq census: %d library function%s with sq saves, %d known, %d new' % (len(hits), '' if len(hits) == 1 else 's', len(hits & known), bad))
-    return lines, bad
+    # queue coverage: every game-labelled function is a docs/QUEUE.md row (any status: todo, matched, parked, deferred, failed,
+    # blocked, asm-only, skip, gcc-unit, ...) or lies inside a unit of config/cfiles.tsv. A game function in neither is never
+    # matched and never ported: the two UNCERTAIN runs 0x30C060/0x316BB0 (18 functions) were left out that way until 2026-12-24
+    queued = set()
+    qp = os.path.join(R, 'docs/QUEUE.md')
+    for l in open(qp) if os.path.exists(qp) else ():
+        c = [x.strip() for x in l.split('|')]
+        if len(c) > 2 and c[2].startswith('0x'): queued.add(int(c[2], 16))
+    units = []
+    for l in open(os.path.join(R, 'config/cfiles.tsv')):
+        c = l.rstrip('\n').split('\t')
+        if len(c) >= 3 and c[1].startswith('0x'): units.append((int(c[1], 0), int(c[2], 0)))
+    units.sort(); ulo = [u[0] for u in units]
+    import bisect
+    def in_unit(a):
+        i = bisect.bisect_right(ulo, a) - 1
+        return i >= 0 and units[i][0] <= a < units[i][1]
+    lost = [a for a in A if lab[hex(a)] == 'game' and a not in queued and not in_unit(a)]
+    for a in lost: lines.append('UNQUEUED\t0x%X\tgame-labelled but neither a docs/QUEUE.md row nor inside a config/cfiles.tsv unit '
+                                '(scripts/gen_queue.py excluded it? give it a row: todo, or asm-only/skip/blocked with a reason)' % a)
+    lines.append('# queue coverage: %d game functions, %d outside the queue and the units' % (sum(1 for a in A if lab[hex(a)] == 'game'), len(lost)))
+    return lines, bad + len(lost)
 
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] not in ('--check',): sys.exit(__doc__)

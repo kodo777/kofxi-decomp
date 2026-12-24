@@ -97,3 +97,22 @@
 0x31b5e0	game	game code (2026-12-21 library-label audit, sq saves): run 0x31B5E0-0x31C510: pilot 0x31BDA0 shape 87.4%; same packet code as game 0x312CB0, game globals, calls game FUN_003034b0
 0x31bda0	game	game code (2026-12-21 library-label audit, sq saves): run 0x31B5E0-0x31C510: pilot 0x31BDA0 shape 87.4%; same packet code as game 0x312CB0, game globals, calls game FUN_003034b0
 0x1a7b70	game	game code (2026-12-21 library-label audit, sq saves): pilot shape 91.1%; only caller sys_main; user decision: queue it, it matches if it is ours
+0x3250e0	game	game code (2026-12-24): only caller FUN_00327240 (game), calls math_getDecimalDigit (game), 283-case switch on a short; with 0x325F6C a false start one function 0x3250E0-0x327240
+0x30c060	game	UNCERTAIN game run 0x30C060 reviewed 2026-12-24: CodeWarrior sq saves, called only by game code (stage_updateAnims and the run itself)
+0x30c110	game	UNCERTAIN game run 0x30C060 reviewed 2026-12-24: CodeWarrior sq saves, called only by game code (stage_updateAnims and the run itself)
+0x30c2a0	game	UNCERTAIN game run 0x30C060 reviewed 2026-12-24: CodeWarrior sq saves, called only by game code (stage_updateAnims and the run itself)
+0x30c350	game	UNCERTAIN game run 0x30C060 reviewed 2026-12-24: CodeWarrior sq saves, called only by game code (stage_updateAnims and the run itself)
+0x30c3f0	game	UNCERTAIN game run 0x30C060 reviewed 2026-12-24: CodeWarrior sq saves, called only by game code (stage_updateAnims and the run itself)
+0x30c490	game	UNCERTAIN game run 0x30C060 reviewed 2026-12-24: CodeWarrior sq saves, called only by game code (stage_updateAnims and the run itself)
+0x30c520	game	UNCERTAIN game run 0x30C060 reviewed 2026-12-24: CodeWarrior sq saves, called only by game code (stage_updateAnims and the run itself)
+0x30c5b0	game	UNCERTAIN game run 0x30C060 reviewed 2026-12-24: CodeWarrior sq saves, called only by game code (stage_updateAnims and the run itself)
+0x30c700	game	UNCERTAIN game run 0x30C060 reviewed 2026-12-24: CodeWarrior sq saves, called only by game code (stage_updateAnims and the run itself)
+0x316bb0	game	UNCERTAIN game run 0x316BB0 reviewed 2026-12-24: draw-queue handlers of the 0x312CB0-0x316370 family (address stored by 0x314AB0) and helpers called by game code; CodeWarrior sq saves
+0x3177c0	game	UNCERTAIN game run 0x316BB0 reviewed 2026-12-24: draw-queue handlers of the 0x312CB0-0x316370 family (address stored by 0x314AB0) and helpers called by game code; CodeWarrior sq saves
+0x318350	game	UNCERTAIN game run 0x316BB0 reviewed 2026-12-24: draw-queue handlers of the 0x312CB0-0x316370 family (address stored by 0x314AB0) and helpers called by game code; CodeWarrior sq saves
+0x319010	game	UNCERTAIN game run 0x316BB0 reviewed 2026-12-24: draw-queue handlers of the 0x312CB0-0x316370 family (address stored by 0x314AB0) and helpers called by game code; CodeWarrior sq saves
+0x31a090	game	UNCERTAIN game run 0x316BB0 reviewed 2026-12-24: draw-queue handlers of the 0x312CB0-0x316370 family (address stored by 0x314AB0) and helpers called by game code; CodeWarrior sq saves
+0x31a9d0	game	UNCERTAIN game run 0x316BB0 reviewed 2026-12-24: draw-queue handlers of the 0x312CB0-0x316370 family (address stored by 0x314AB0) and helpers called by game code; CodeWarrior sq saves
+0x31ad50	game	UNCERTAIN game run 0x316BB0 reviewed 2026-12-24: draw-queue handlers of the 0x312CB0-0x316370 family (address stored by 0x314AB0) and helpers called by game code; CodeWarrior sq saves
+0x31b0d0	game	UNCERTAIN game run 0x316BB0 reviewed 2026-12-24: draw-queue handlers of the 0x312CB0-0x316370 family (address stored by 0x314AB0) and helpers called by game code; CodeWarrior sq saves
+0x31b310	game	UNCERTAIN game run 0x316BB0 reviewed 2026-12-24: draw-queue handlers of the 0x312CB0-0x316370 family (address stored by 0x314AB0) and helpers called by game code; CodeWarrior sq saves

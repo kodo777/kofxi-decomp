@@ -1,3 +1,4 @@
 0x3328a4	mid-function in FUN_00332800 (jal at 0x3328a4 follows the lhu run of the same sequence); Ghidra false start, never a library function
 0x17ae9c	mid-function: lui v1,0x9c at 0x17ae98 / addiu at 0x17ae9c are one pair inside the callback at 0x17ae90; Ghidra false start
 0x15afac	mid-function: 0x15AF80 is its prologue (one function 0x15AF80-0x15B060, pilot 96.4% compiled as one); false start found by the 2026-12-21 library-label audit
+0x325f6c	mid-function: inside the 283-case switch of 0x3250E0 (cases 0x32511C-0x327228; 0x325F6C is a branch target 12 bytes after a b); one game function 0x3250E0-0x327240 (2026-12-24 port review)

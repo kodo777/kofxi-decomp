@@ -9443,7 +9443,6 @@ director_setQuadAlpha = 0x324230; // type:func
 director_drawShape = 0x324260; // type:func
 FUN_00324e30 = 0x324E30; // type:func
 FUN_003250e0 = 0x3250E0; // type:func
-FUN_00325f6c = 0x325F6C; // type:func
 FUN_00327240 = 0x327240; // type:func
 director_ctrlOpUnused = 0x327C80; // type:func
 director_spriteOpUnused = 0x327C90; // type:func
