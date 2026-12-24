@@ -904,7 +904,7 @@ extern unsigned short FUN_003250e0(int, unsigned short);
 extern void FUN_00323c60(float *, float, short, short, short, short, unsigned short, unsigned short, int, unsigned short);
 extern void FUN_00324000(float *, short, short, short, short, short, short, unsigned short, float, unsigned short, int);
 extern void director_setQuadAlpha(unsigned int *, unsigned char);
-extern void FUN_0031ad50(int, float, float, float, int, int, int, int, int, int, int, int, int, int, int, int);
+extern void FUN_0031ad50(int, float, float, float, int, int, int, int, int, int, int, int, int, int, unsigned short, int);
 extern void FUN_0031b0d0(int, float, float, float, int, int, int, int, int, int, int, int, int, int);
 extern void FUN_0031b310(void *, int, int, int);
 extern void FUN_0031f4c0(void);
