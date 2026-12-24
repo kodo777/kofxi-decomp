@@ -366,7 +366,7 @@ for ((i = 1; i <= N; i++)); do
     prior_opus=$(awk -F'\t' -v a="$addr" '$2 == a && $4 == "opus"' docs/MODELS.tsv 2>/dev/null | wc -l)
     prior_nogain=$(awk -F'\t' -v a="$(printf '0x%x' "$addr")" '$1 == a && $6 == "no-gain"' config/parked_attempts.tsv 2>/dev/null | wc -l)
     lim=$(tier_limit "$addr"); opus_used=$((opus_used + 1)); say "    parked tier: $OPUS_MODEL (best ${pbefore:-none}%, attempt limit $lim, earlier Opus attempts $prior_opus, no-gain parked attempts $prior_nogain)"
-    ITEM_TIER=parked PROMPT_EXTRA="This is a parked row (the queue gave up on it once). Context:
+    ITEM_TIER=parked PROMPT_EXTRA="This is a parked row (the queue gave up on it once). When local variants stop gaining, change the kind of transformation (docs/MWCC-LEARNINGS.md \"Structural levers\"). Context:
 $(python3 -I scripts/fn.py brief "$addr")" run_item "$OPUS_MODEL" "$addr" "$lim" "-opus" || break
     model=$OPUS_MODEL; st=$(python3 -I scripts/fn.py status "$addr")
     if [ "$st" != matched ]; then
