@@ -4,7 +4,7 @@ Functions matched by the permuter (or noted below) whose C still has permuter ar
 byte-identical (`fn.py check UNIT`, `make verify` MATCH), worst first; an artifact the compiler needs stays with a comment
 saying why, and the function gets a `/* permclean: what was tried, what stayed */` comment so it is listed as done.
 
-84 functions: 50 with artifacts, 0 done, 34 with none found.
+84 functions: 50 with artifacts, 1 done, 33 with none found.
 
 | addr | function | unit | matched | score | artifacts (kind: source lines) |
 |---|---|---|---|---|---|
@@ -59,6 +59,12 @@ saying why, and the function gets a `/* permclean: what was tried, what stayed *
 | 0x194EC0 | actor_boxCheckFlag08 | fun_00194950 | permuter 53d81dfb1 2026-11-18 | 1 | goto: 184 |
 | 0x20D380 | FUN_0020d380 | fun_0020d380 | permuter 51388a6b1 2026-11-20 | 1 | empty statement: 13 |
 
+## Done
+
+| addr | function | unit | note |
+|---|---|---|---|
+| 0x147040 | bullet_cmdJumpIfOwnerXCrossed | fun_00147040 | the permuter aliases (new_var = obj, obj + (new_var2 = 4)) were not load-bearing: plain C, byte-identical |
+
 ## No artifact found
 
-0x141280 com_checkJumpOpDone, 0x1462A0 bullet_cmdUpdateHomingToActor, 0x147040 bullet_cmdJumpIfOwnerXCrossed, 0x147F90 bullet_cmdJumpIfActorMemberValue, 0x1491E0 FUN_001491e0, 0x14D900 snd_resolveSeRandomGroup2From3, 0x1645E0 bullet_transferToSide, 0x16A220 pad_feedSlotCommand, 0x171810 FUN_00171810, 0x17D830 side_collectMemberStateRequests, 0x17F2D0 FUN_0017f2d0, 0x187E30 FUN_00187e30, 0x188A00 actor_checkAirJump, 0x18B7C0 side_updateTeamId, 0x18C4D0 actor_calcAttackParam9Loss, 0x18E810 FUN_0018e810, 0x194E70 actor_boxCheckFlag10, 0x194F10 actor_boxCheckFlag04, 0x1963B0 actor_boxCheckParam4On, 0x196F10 actor_recordHitPoint, 0x19D050 actor_setEntry100Type40Dur0, 0x1A44B0 file_decompressLzChunk, 0x2076F0 FUN_002076f0, 0x20A6F0 FUN_0020a6f0, 0x20BA90 FUN_0020ba90, 0x308520 stage_allocTextureBuffers, 0x30B260 stage_buildViewMatrices, 0x30BCC0 FUN_0030bcc0, 0x311090 scene_GamePlayStartBgm, 0x31E590 gfx_flushDrawQueue, 0x32A250 FUN_0032a250, 0x32C610 obj_scriptOpJumpIfPlayerCrossedX, 0x351510 net_resolveColorClash, 0x352F40 scene_ChallengeSelectDetailTask
+0x141280 com_checkJumpOpDone, 0x1462A0 bullet_cmdUpdateHomingToActor, 0x147F90 bullet_cmdJumpIfActorMemberValue, 0x1491E0 FUN_001491e0, 0x14D900 snd_resolveSeRandomGroup2From3, 0x1645E0 bullet_transferToSide, 0x16A220 pad_feedSlotCommand, 0x171810 FUN_00171810, 0x17D830 side_collectMemberStateRequests, 0x17F2D0 FUN_0017f2d0, 0x187E30 FUN_00187e30, 0x188A00 actor_checkAirJump, 0x18B7C0 side_updateTeamId, 0x18C4D0 actor_calcAttackParam9Loss, 0x18E810 FUN_0018e810, 0x194E70 actor_boxCheckFlag10, 0x194F10 actor_boxCheckFlag04, 0x1963B0 actor_boxCheckParam4On, 0x196F10 actor_recordHitPoint, 0x19D050 actor_setEntry100Type40Dur0, 0x1A44B0 file_decompressLzChunk, 0x2076F0 FUN_002076f0, 0x20A6F0 FUN_0020a6f0, 0x20BA90 FUN_0020ba90, 0x308520 stage_allocTextureBuffers, 0x30B260 stage_buildViewMatrices, 0x30BCC0 FUN_0030bcc0, 0x311090 scene_GamePlayStartBgm, 0x31E590 gfx_flushDrawQueue, 0x32A250 FUN_0032a250, 0x32C610 obj_scriptOpJumpIfPlayerCrossedX, 0x351510 net_resolveColorClash, 0x352F40 scene_ChallengeSelectDetailTask

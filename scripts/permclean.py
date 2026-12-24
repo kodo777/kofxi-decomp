@@ -97,7 +97,8 @@ def gen():
             hits = [line0 + bl.count('\n', 0, m.start()) for m in rx.finditer(bl)]
             if hits: found.append((kind, score, hits))
         if a in NOTES: found.append(('noted: ' + NOTES[a], 3, []))
-        done = re.search(r'/\*\s*permclean:\s*(.*?)\*/', text, re.S)
+        pre = re.search(r'/\*\s*permclean:\s*((?:[^*]|\*(?!/))*)\*/\s*$', src[:bb[0]])   # the marker right above the definition, or inside it
+        done = pre or re.search(r'/\*\s*permclean:\s*(.*?)\*/', text, re.S)
         score = sum(s * max(1, len(h)) for _, s, h in found)
         how = 'permuter %s %s' % perm[a] if a in perm else 'noted'
         rows.append((done is not None, -score, a, name, unit, how, found, done.group(1).strip() if done else ''))
