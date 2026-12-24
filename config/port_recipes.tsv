@@ -19,15 +19,15 @@ fun_003145a0	2026-12-24	fun_003145a0 --base build/mipsdiff/argdump/FUN_003145a0-
 fun_0031e820	2026-12-24	fun_0031e820 --base build/mipsdiff/base.bin --base build/mipsdiff/base-fight.bin
 host:FUN_001016b0	2026-12-24	host --src port/sdk/pure/libgraph.c --base build/mipsdiff/base.bin
 host:FUN_00102280	2026-12-24	host --src port/sdk/pure/libgraph.c --base build/mipsdiff/base.bin
-host:FUN_00103418	2026-12-23	host --src port/sdk/pure/libvu0.c --runs 20000
-host:FUN_001038a8	2026-12-23	host --src port/sdk/pure/libvu0.c --runs 20000
-host:FUN_00103a48	2026-12-23	host --src port/sdk/pure/libvu0.c --runs 20000
-host:FUN_00103ac8	2026-12-23	host --src port/sdk/pure/libvu0.c --runs 20000
-host:FUN_00103b18	2026-12-23	host --src port/sdk/pure/libvu0.c --runs 20000
-host:FUN_00103cc0	2026-12-23	host --src port/sdk/pure/libvu0.c --runs 20000
-host:FUN_00103d90	2026-12-23	host --src port/sdk/pure/libvu0.c --runs 20000
-host:FUN_00103e80	2026-12-23	host --src port/sdk/pure/libvu0.c --runs 20000
-host:FUN_00103f78	2026-12-23	host --src port/sdk/pure/libvu0.c --runs 20000
+host:FUN_00103418	2026-12-24	host --src port/sdk/pure/libvu0.c --runs 20000
+host:FUN_001038a8	2026-12-24	host --src port/sdk/pure/libvu0.c --runs 20000
+host:FUN_00103a48	2026-12-24	host --src port/sdk/pure/libvu0.c --runs 20000
+host:FUN_00103ac8	2026-12-24	host --src port/sdk/pure/libvu0.c --runs 20000
+host:FUN_00103b18	2026-12-24	host --src port/sdk/pure/libvu0.c --runs 20000
+host:FUN_00103cc0	2026-12-24	host --src port/sdk/pure/libvu0.c --runs 20000
+host:FUN_00103d90	2026-12-24	host --src port/sdk/pure/libvu0.c --runs 20000
+host:FUN_00103e80	2026-12-24	host --src port/sdk/pure/libvu0.c --runs 20000
+host:FUN_00103f78	2026-12-24	host --src port/sdk/pure/libvu0.c --runs 20000
 host:FUN_00128ee0	2026-12-24	host --src port/sdk/pure/libc.c --base build/mipsdiff/base.bin --base build/mipsdiff/base-fight.bin --base build/mipsdiff/boot-vsync1.bin --argseed config/mipsdiff/arglog/strncpy-aligned.log
 host:FUN_00128ef8	2026-12-24	host --src port/sdk/pure/libc.c --base build/mipsdiff/base.bin --base build/mipsdiff/base-fight.bin --base build/mipsdiff/boot-vsync1.bin --argseed config/mipsdiff/arglog/strncpy-aligned.log
 host:FUN_0012a598	2026-12-24	host --src port/sdk/pure/libc.c --base build/mipsdiff/base.bin --base build/mipsdiff/base-fight.bin --base build/mipsdiff/boot-vsync1.bin --argseed config/mipsdiff/arglog/strncpy-aligned.log

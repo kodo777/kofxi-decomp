@@ -700,7 +700,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
               ' (statics the original keeps elsewhere: differences there are real or need a name)' if w else ''))
     shadow = info['shadow'] + [RODATA]
     rnd = random.Random(seed)
-    total_ok = True; summary = []; uninit_all = []; vu_by_fn = {}
+    total_ok = True; summary = []; uninit_all = []; vu_by_fn = {}; vri_by_fn = {}   # vri: verified on validated-rule inputs (VU0 gate)
     ctext = open(src).read()
     asm_only = set(re.findall(r'INCLUDE_ASM\(\s*"[^"]*"\s*,\s*(\w+)\s*\)', ctext))
     cdefs = set(re.findall(r'^[A-Za-z_][\w \t\*]*?\b(\w+)\s*\([^;{]*\)\s*\{', re.sub(r'INCLUDE_ASM\([^)]*\);', '', ctext), re.M))
@@ -812,6 +812,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
             del chints[:-2000]
         t0 = time.time(); ok_steps = []; ccov = {}; mmio_rd = set(); mmio_w = set(); mmio_n = 0
         vu_runs = {}; vu_used = 0                     # VU0: compared runs of the original that met each edge case; runs that ran COP2
+        vcover = {}; excl = 0; excl_rules = {}         # coverage of the runs whose original met only validated VU0 rules; the others
         for m_ in machs: m_.m.ccover = ccov
         for k in range(runs):
             if k and k % PROGRESS_EVERY == 0:              # progress (iterations, not compared runs: skipped inputs count here)
@@ -891,10 +892,18 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
                     if c[t] and not e[t]: new = True
                     e[t] += c[t]
             if new and a.status == 'ok': corpus.append(inp)
+            inval = sorted(set(a.vu_edge) - set(ee.VU0_VALIDATED_RULES)) if a.status == 'ok' else []
+            if inval:                                       # excluded from the validated-rule coverage (user, 2026-12-24)
+                excl += 1
+                for r_ in inval: excl_rules[r_] = excl_rules.get(r_, 0) + 1
+            else:
+                for pc, c in cov.items():
+                    e = vcover.setdefault(pc, [0, 0]); e[0] += c[0]; e[1] += c[1]
             # stop at the first compared run at or past the floor with every direction covered or justified (was: only at k == floor
             # exactly, or on new coverage after it; a faulted or timed-out iteration `continue`s before this line, so a run whose
             # floor iteration faulted never stopped early: 0x312CB0 / 0x313590 ran to 200000, 2026-12-22)
-            if k >= floor and all(cover.get(pc, [0, 0])[t] or (pc, t) in just0 for pc in brs for t in (0, 1)): break
+            if (k >= floor and all(cover.get(pc, [0, 0])[t] or (pc, t) in just0 for pc in brs for t in (0, 1))
+                    and (not excl or all(vcover.get(pc, [0, 0])[t] or (pc, t) in just0 for pc in brs for t in (0, 1)))): break
             if a.status == 'ok': add_hints(inp, clog)
             if verbose and k % 500 == 0: print('  run %d: %d/%d directions, corpus %d, %d bytes read, %.0fs' % (k, sum((cover.get(pc, [0, 0])[0] > 0) + (cover.get(pc, [0, 0])[1] > 0) for pc in brs), 2 * len(brs), len(corpus), len(fn_reads), time.time() - t0))
         just = unreachable()
@@ -911,7 +920,17 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         if vu_used:
             print('  VU0 (COP2) used in %d runs; edge cases met by the original (compared runs; the verification depends on these rules): %s'
                   % (vu_used, vu_edge_text(vu_runs) or 'none'))
-            if vu_block(vu_used, vu_runs): print('  %s: recorded as pending, not verified' % vu_block(vu_used, vu_runs))
+            vcov = sum(1 for pc, t in dirs if vcover.get(pc, [0, 0])[t])
+            if vu_block(vu_used, vu_runs) and ee.VU0_VALIDATED and not diffs and vcov == need and outcomes.get('ok', 0) > excl:
+                # the gate on validated-rule inputs (user, 2026-12-24): every direction covered by runs whose original stays within
+                # VU0_VALIDATED_RULES; the runs that met another rule are compared but not counted, and listed in the row
+                vri_by_fn[fname] = (excl, dict(excl_rules))
+                print('  verified (validated-rule inputs): every direction covered by the %d runs within the validated VU0 rules; %d runs '
+                      'excluded (%s), compared but not counted (method +vu0-%s+validated-inputs)'
+                      % (outcomes.get('ok', 0) - excl, excl, ', '.join('%s %d' % kv for kv in sorted(excl_rules.items())), ee.VU0_VALIDATED))
+            elif vu_block(vu_used, vu_runs):
+                print('  %s: recorded as pending, not verified (validated-rule inputs cover %d/%d directions%s)'
+                      % (vu_block(vu_used, vu_runs), vcov, need, '; %d differences' % len(diffs) if diffs else ''))
             else: print('  VU0 model validated against: %s (recorded in the row: method +vu0-%s)' % (ee.VU0_VALIDATED, ee.VU0_VALIDATED))
         vu_by_fn[fname] = (vu_used, vu_runs)
         usites = []
@@ -933,7 +952,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         if used: print('  modelled library functions: ' + ', '.join(sorted(used)))
         if stats.get('codewords'): print('  %d words held a code address of the function on each side (a saved return address copied into data): equal' % stats['codewords'])
         if stats.get('funcptrs'): print('  %d words held a pointer to one of the unit\'s own functions on each side (original entry / attempt entry): equal' % stats['funcptrs'])
-        ok = not diffs and covered == need and outcomes.get('ok', 0) > 0 and not vu_block(vu_used, vu_runs)
+        ok = not diffs and covered == need and outcomes.get('ok', 0) > 0 and (not vu_block(vu_used, vu_runs) or fname in vri_by_fn)
         total_ok &= ok
         if mmio_w or mmio_rd:
             print('  EE registers (MMIO log): %d writes compared in order over all runs; written %s; read (inputs) %s'
@@ -944,7 +963,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
     is_recomp = 'scripts/recomp.py' in open(src).read(600)
     is_pure = os.path.abspath(src).startswith(os.path.join(R, 'port/sdk/pure') + os.sep)
     def record_gated(sha):                         # VU0 gate: clean host/recomp checks held back by vu_block() wait as pending rows
-        gated = [it for it in summary if vu_block(*vu_by_fn.get(it[0], (0, {}))) and not it[4] and it[2] == it[3]]
+        gated = [it for it in summary if vu_block(*vu_by_fn.get(it[0], (0, {}))) and not it[4] and it[2] == it[3] and it[0] not in vri_by_fn]
         if gated:          # the VU0 gate: clean checks of COP2-using functions wait as pending rows
             import fcntl
             lockf = open(os.path.join(OUT, 'record.lock'), 'w'); fcntl.flock(lockf, fcntl.LOCK_EX)
@@ -973,6 +992,11 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
             if ns: notes += '; %d uninitialised stack read sites (config/port_uninit.tsv)' % ns
             vt = '; '.join('%s: %s' % (it[0], vu_edge_text(vu_by_fn[it[0]][1]) or 'none') for it in items if vu_by_fn.get(it[0], (0,))[0])
             if vt: method += '+vu0-%s' % ee.VU0_VALIDATED; notes += '; VU0 model validated against %s; edge cases met (rules they depend on, docs/PORT.md VU0 macro mode): %s' % (ee.VU0_VALIDATED, vt)
+            vri = [(it[0], vri_by_fn[it[0]]) for it in items if it[0] in vri_by_fn]
+            if vri:
+                method += '+validated-inputs'
+                notes += '; verified (validated-rule inputs): ' + '; '.join('%s: %d runs excluded, excluded rules: %s' % (
+                    f_, n_, ','.join('%s=%d' % kv for kv in sorted(rr.items()))) for f_, (n_, rr) in vri)
             if mw or mr: notes += ('; MMIO log: %d register writes compared in order, written %s, read as inputs %s'
                                    % (sum(it[11][2] for it in items), ' '.join('0x%X' % x for x in mw) or '-', ' '.join('0x%X' % x for x in mr) or '-'))
             rows_.append((name, '%s\t%s\t%s\t%s\t%s\t%s\n' % (name, method, time.strftime('%Y-%m-%d'), sha, portstale.stamp_of(name), notes)))

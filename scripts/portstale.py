@@ -214,6 +214,11 @@ def check(quiet=False):
             if lv and lv in _ee.VU0_LEVELS and _ee.VU0_LEVELS.index(lv) < cur:   # rows without +vu0- never ran COP2
                 lines.append('VU0-UPGRADE\tverified\t%s: verified with the VU0 model at %s, now %s (re-check: scripts/mipsdiff/mipsdiff.py recheck %s)'
                              % (c[0], lv, _ee.VU0_VALIDATED, c[0]))
+            if len(c) > 5 and 'validated-inputs' in c[1].split('+'):    # verified on validated-rule inputs: once every excluded
+                ex = set(re.findall(r'(\w+)=\d+', ' '.join(re.findall(r'excluded rules: ([\w=,]+)', c[5]))))   # rule is validated,
+                if ex and ex <= set(_ee.VU0_VALIDATED_RULES):                   # a re-check counts every run
+                    lines.append('VU0-RULES\tverified\t%s: verified on validated-rule inputs; its excluded rules (%s) are validated now '
+                                 '(re-check: scripts/mipsdiff/mipsdiff.py recheck %s)' % (c[0], ', '.join(sorted(ex)), c[0]))
     except (ImportError, ValueError): pass
     lines.append('# port sources: %d row%s stale or without a hash' % (bad, '' if bad == 1 else 's'))
     return lines, bad > 0

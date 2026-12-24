@@ -211,6 +211,12 @@ documentation (ps2tek's VU pages) covers flags and timing only, not values.
   Rule gate (user, 2026-12-23): `ee.VU0_VALIDATED_RULES` lists the `VU_EDGE` rules the validating captures exercised. A check
   whose original meets any other rule is recorded pending "depends on unvalidated VU0 rule X" (mipsdiff `vu_block`), not
   verified, whatever the level. A rule is added only with captures that exercise it.
+  Validated-rule inputs (user, 2026-12-24): such a check still verifies when the runs whose original stays within
+  `VU0_VALIDATED_RULES` alone cover every branch direction, with 0 differences over all runs (a difference on an excluded run
+  blocks too). The excluded runs are compared but not counted; the row's method gets `+validated-inputs` and its note "verified
+  (validated-rule inputs): N runs excluded, excluded rules: rule=n,...". If coverage needs an excluded run, the row stays pending
+  (the pending note gives the validated-input coverage). Once every excluded rule of a row is in `VU0_VALIDATED_RULES`,
+  `portstale.py --check` lists it as `VU0-RULES ... re-check` (informational).
 - **Status (2026-12-23): level `'pcsx2'`.** 30 fnstat captures at the main menu (build/fnstat/batch-20261223-185804, PCSX2 with
   the EE recompiler off, EE rounding Chop/Zero, VU0 clamping Normal): all MATCH in `mipsdiff.py validate` (43 captures with the
   earlier 13, 0 bad). Confirmed rules: `rz_ne_rn` (9-11 cases per rotation capture: PCSX2 agreed with round toward zero each
@@ -267,8 +273,8 @@ documentation (ps2tek's VU pages) covers flags and timing only, not values.
   `vu_sincos`; raw copies as 32-bit words). `mipsdiff.py check host --src port/sdk/pure/libvu0.c --runs 20000 --record`: all 9
   with 0 differences and every branch direction covered (the 9 interrupt-guard directions are justified in
   config/port_unreachable.tsv, justified by callers with scripts/irqreach.py: no caller runs with interrupts disabled). Verified: 0x103AC8 and 0x103B18 (no COP2: raw lq/sq), and
-  0x103CC0 (`+vu0-pcsx2`, rules met: zero_sign). Pending, by the rule gate: 0x103418, 0x1038A8, 0x103A48, 0x103D90, 0x103E80,
-  0x103F78, whose originals meet `denormal_in` and `exp255_in` (all six), `exp255_out` (five), `overflow` and `sqrt_negative`
+  0x103CC0 (`+vu0-pcsx2`, rules met: zero_sign). 2026-12-24, on validated-rule inputs (`+vu0-pcsx2+validated-inputs`): 0x103418,
+  0x1038A8, 0x103A48, 0x103D90, 0x103E80, 0x103F78 (436 to 1170 counted runs each; before, pending by the rule gate), whose originals meet `denormal_in` and `exp255_in` (all six), `exp255_out` (five), `overflow` and `sqrt_negative`
   (the rotations) and `denormal_out` (two rotations). The snapshot seeds give these through uninitialised and garbage matrices
   in the callers' frames; the game's own transforms (the captures) never met them. Recheck them with `mipsdiff.py recheck
   host:FUN_xxx` after a capture or the hardware harness validates those rules.
