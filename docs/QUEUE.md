@@ -1781,7 +1781,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1769 | 0x3009e0 | net_kddiShowMessageTimed | 128 | rest | calls2 | menu_loadMcMessageData 002099d0 | matched | src/fun_003009e0.c |
 | 1770 | 0x300eb0 | FUN_00300eb0 | 128 | rest | calls6 | task_initPool sys_setMemoryLayout task_setOrCreate menu_show | matched | src/fun_00300eb0.c |
 | 1771 | 0x30bc40 | FUN_0030bc40 | 128 | rest | calls2 | 0030bb90 0030bc40 | matched | src/fun_0030bc40.c |
-| 1772 | 0x30c700 | FUN_0030c700 | 128 | rest | calls1 | 0030c5b0 | todo |  |
+| 1772 | 0x30c700 | FUN_0030c700 | 128 | rest | calls1 | 0030c5b0 | matched | src/fun_0030c700.c |
 | 1773 | 0x30d300 | stage_stopAnimTree | 128 | rest | calls1 | stage_stopAnimTree | matched | src/fun_0030c780.c |
 | 1774 | 0x311270 | side_releaseMemberCharRes | 128 | rest | calls1 | 0018f1f0 | matched | src/fun_00311270.c |
 | 1775 | 0x312410 | net_authBootInit | 128 | rest | calls6 | 0011c188 001272d8 002099d0 002741e8 net_authInitLibrary net_ | matched | src/fun_003122f0.c |
