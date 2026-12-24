@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.0%: declaring s4 before s3s fixes the s3/s4 swap once (g_9bc8b0-g_9bc8a4)/2 has its own short (half, not the reused switch var s2) and h is declared last: 46 -> 35 differing words, 98.8->99.0. Left: h s2 vs target s1, with switch var s2/half/y s1 vs target s2 (one swap); clamp g_9bd9b8 += a1: lui v0 vs v1 and move a0,zero scheduled before the lh. Tried and worse: opt_propagation off (131 words, 8 too long, extra f21 save; h stays a codegen temp), short s2 = s3s + s2 (59 words, addu into v0), short half += s3s (95.3%, 4 words short: no re-extension before addu, so y must stay int). colorsolve: h temp n58 (degree 213) must be coloured before y addu n273 (degree 27, k 25) and half n237. Untried: lower the degree of y below 25 so it leaves simplify earlier; a0=0 after g_9bd9b8 += a1; permuter from this source */
+/* NON-MATCHING best attempt: best 99.7%: 32 differing words, all one s1/s2 swap (h ours s2, target s1; switch s2, half and y ours s1, target s2). Fixed: a0 = 0 placed after g_9bd9b8 += a1 matches the clamp block (35 -> 32 words). No effect on the swap (explain, each still 32 words): y sharing one int with half; s3s + half written inline in both calls; one int s2 for switch, half and y, also with opt_lifetimes off (half and y are still codegen temps n232/n269, above h n56). opt_propagation off with the shared int: 128 words, 8 too long. colorsolve: colour order now is y n273, half n237, h n58, s2 n42; the target needs h before y and half. Untried: raise the residual degree of h so it leaves simplify one scan after half, y and s2 (col still later); make half and y keep user-variable numbers; permuter from this source */
 /* 95.5%: gfx_addSpriteEntryEx a2 is short (unsigned short added andi zero-extends),
  * second/third call y-arg is an int temp (target addu s2 then sign-extends per call).
  * Left: h s1/s2 colouring vs switch var; flag in v0 not a1; `if (!(fba&4)) flag=0`
@@ -100,8 +100,8 @@ void FUN_00190f30(HudOwner *owner)
         a1 = s2 - g_9bd9b8;
         if (a1 >= 4) a1 = 4;
         else if (a1 < -3) a1 = -4;
-        a0 = 0;
         g_9bd9b8 += a1;
+        a0 = 0;
     }
     h->f10 = g_9bd9b8 + a0;
     g_9bda66 = g_9bda60;
