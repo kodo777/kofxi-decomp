@@ -720,10 +720,10 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         if len(tree) > 1:
             lo, hi = min(tree), max(func_end(t) for t in tree)
             print('  recompiled call tree: %s' % ' '.join('0x%X' % t for t in sorted(tree)))
-        cand = callsite_args(ram0, opc, len(params))
-        snap = argseed.sample_callers(machs, opc, len(params), CODE_LO, CODE_HI, func_start, callsite_args, in_game)
-        fkey = hashlib.sha1(('%s|%s' % (opc, '|'.join(b_ or 'elf' for b_ in bases))).encode() + b''.join(open(b_, 'rb').read(1 << 16) for b_ in bases if b_)).hexdigest()[:16]   # None = the ELF's own image (no base.bin)
-        fv, ft, fran = argseed.sample_frames(machs, opc, len(params), sym_addr('sys_updateFrame'),
+        cand = argseed.by_position(params, callsite_args(ram0, opc, sum(1 for p_ in params if p_ != 'f')))   # by parameter position
+        snap = argseed.sample_callers(machs, opc, params, CODE_LO, CODE_HI, func_start, callsite_args, in_game)
+        fkey = hashlib.sha1(('%s|%s|%s' % (opc, '|'.join(b_ or 'elf' for b_ in bases), params)).encode() + b''.join(open(b_, 'rb').read(1 << 16) for b_ in bases if b_)).hexdigest()[:16]   # None = the ELF's own image (no base.bin)
+        fv, ft, fran = argseed.sample_frames(machs, opc, params, sym_addr('sys_updateFrame'),
                                              cache=os.path.join(OUT, 'argseed', '%s-%s.json' % (fname, fkey)))
         print('  snapshot frames: %s frames run per base, %d tuples' % ('/'.join(map(str, fran)), len(ft)))
         snap = ([snap[0][i] | fv[i] for i in range(len(params))], ft + [t for t in snap[1] if t not in ft], snap[2])

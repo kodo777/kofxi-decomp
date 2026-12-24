@@ -149,7 +149,7 @@ static void vu_rot_sincos(float angle, float *ps, float *pc)
 }
 
 /* sceVu0RotMatrixZ(m0, m1, rz) (0x103D90): m0 = m1 x Rz, Rz rows (c, s, 0, 0), (-s, c, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1) */
-void FUN_00103d90(float *m0, float *m1, float rz)
+void FUN_00103d90(float rz, float *m0, float *m1)
 {
     float s, c, R[4][4];
     int i;
@@ -161,7 +161,7 @@ void FUN_00103d90(float *m0, float *m1, float rz)
 }
 
 /* sceVu0RotMatrixX(m0, m1, rx) (0x103E80): rows (1, 0, 0, 0), (0, c, s, 0), (0, -s, c, 0), (0, 0, 0, 1) */
-void FUN_00103e80(float *m0, float *m1, float rx)
+void FUN_00103e80(float rx, float *m0, float *m1)
 {
     float s, c, R[4][4];
     int i;
@@ -174,7 +174,7 @@ void FUN_00103e80(float *m0, float *m1, float rx)
 }
 
 /* sceVu0RotMatrixY(m0, m1, ry) (0x103F78): rows (c, 0, -s, 0), (0, 1, 0, 0), (s, 0, c, 0), (0, 0, 0, 1) */
-void FUN_00103f78(float *m0, float *m1, float ry)
+void FUN_00103f78(float ry, float *m0, float *m1)
 {
     float s, c, R[4][4];
     int i;

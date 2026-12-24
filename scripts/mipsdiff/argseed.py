@@ -18,6 +18,28 @@ FULL = None
 
 
 def _w(ram, pc): return int.from_bytes(ram[pc:pc + 4], 'little')
+
+
+def regmap(params):
+    """[(kind, register)] per parameter position, as the EE ABI passes them: integers and pointers in a0..t3 (GPR 4..11) and
+    floats in f12..f19, each class numbered on its own (a (float, ptr, ptr) function takes f12, a0, a1). params: the prototype
+    string ('p', 'i', 'f' per parameter) or a count (all integers). Every per-parameter list here is indexed by position."""
+    if isinstance(params, int): params = 'p' * params
+    out = []; ni = nf = 0
+    for p in params:                       # past the eighth of a class the argument is on the stack: ('s', None), no register
+        if p == 'f': out.append(('f', 12 + nf) if nf < 8 else ('s', None)); nf += 1
+        else: out.append(('g', 4 + ni) if ni < 8 else ('s', None)); ni += 1
+    return out
+
+
+def by_position(params, per_reg):
+    """per-integer-register lists (a0, a1, ...) placed at their parameter positions (float positions get empty sets)"""
+    return [set(per_reg[r - 4]) if k == 'g' and r - 4 < len(per_reg) else set() for k, r in regmap(params)]
+
+
+def record(m, params):
+    """the argument registers of each parameter position at a call (the snapshot recorders)"""
+    return tuple((m.gpr[r] if k == 'g' else m.fpr[r] if k == 'f' else 0) & M32 for k, r in regmap(params)) or (m.gpr[4] & M32,)
 def _sx(v): return v - 0x10000 if v & 0x8000 else v
 
 
@@ -157,9 +179,10 @@ def _step(ram, pc, regs, consts, on_cmp=None):
         else: kill(rt)
 
 
-def field_cases(ram, lo, hi, nparams):
-    """{param: set((shift, mask, value))} from the function's comparisons on its parameters"""
-    out = {i: set() for i in range(nparams)}
+def field_cases(ram, lo, hi, params):
+    """{param position: set((shift, mask, value))} from the function's comparisons on its integer parameters"""
+    rm = regmap(params)
+    out = {i: set() for i in range(len(rm))}
     def on_cmp(p, s, m, kind, v):
         if p not in out: return
         if kind == 'lt':
@@ -171,15 +194,16 @@ def field_cases(ram, lo, hi, nparams):
             if m is not None and 1 < bin(m).count('1') <= 4 and (m // (m & -m)) & (m // (m & -m) + 1) == 0:   # contiguous
                 for x in range(0, m + 1, m & -m): out[p].add((s, m, x))       # a small field (up to 16 values): all of them
             if m is not None and m & (m - 1) == 0 and v == 0: out[p].add((s, m, m))   # a flag test: set and clear
-    track(ram, lo, hi, {4 + i: (i, 0, None, 0) for i in range(min(nparams, 4))}, on_cmp)
+    track(ram, lo, hi, {r: (i, 0, None, 0) for i, (k, r) in enumerate(rm) if k == 'g' and r < 8}, on_cmp)
     return out
 
 
-def callsite_values(ram, target, nparams, code_lo, code_hi, func_start, callsite_args, depth=2, seen=None):
-    """[set()] per parameter: call-site constants, plus wrappers' call sites when the parameter is the wrapper's own parameter"""
+def callsite_values(ram, target, params, code_lo, code_hi, func_start, callsite_args, depth=2, seen=None):
+    """[set()] per parameter position: call-site constants, plus wrappers' call sites when the parameter is the wrapper's own
+    parameter (wrappers are followed through a0..a3 as all-integer functions)"""
     seen = seen if seen is not None else set()
-    out = [set(v) for v in callsite_args(ram, target, nparams)] + [set() for _ in range(max(0, nparams - 4))]
-    out = out[:nparams]
+    rm = regmap(params)
+    out = by_position(params, callsite_args(ram, target, sum(1 for k, _ in rm if k == 'g')))
     if depth == 0 or target in seen: return out
     seen.add(target)
     jal = 0x0C000000 | (target >> 2)
@@ -189,8 +213,8 @@ def callsite_values(ram, target, nparams, code_lo, code_hi, func_start, callsite
         if f is None or f in seen: continue
         regs, consts = track(ram, f, pc + 4, {4 + i: (i, 0, None, 0) for i in range(4)}, stop=pc)
         regs, consts = dict(regs), dict(consts); _step(ram, pc + 4, regs, consts)          # the jal's delay slot
-        for i in range(min(nparams, 4)):
-            v = regs.get(4 + i)
+        for i, (k_, r_) in enumerate(rm):
+            v = regs.get(r_) if k_ == 'g' and r_ < 8 else None
             if not v: continue
             p, s, m, d = v                                                 # the wrapper's parameter p, shifted and masked, plus d
             up = callsite_values(ram, f, p + 1, code_lo, code_hi, func_start, callsite_args, depth - 1, seen)
@@ -198,23 +222,29 @@ def callsite_values(ram, target, nparams, code_lo, code_hi, func_start, callsite
     return out
 
 
-def runtime_values(path, name, nparams):
-    out = [set() for _ in range(nparams)]
+def runtime_values(path, name, params):
+    """[set()] per parameter position from the port's arglog lines (`arglog: NAME a0 a1 a2 a3`: integer registers)"""
+    rm = regmap(params); out = [set() for _ in rm]
     if not path: return out
     for line in open(path, errors='replace'):
         m_ = re.search(r'arglog: (\S+) ((?:0x[0-9A-Fa-f]+ ?)+)', line)
         if not m_ or m_.group(1) != name: continue
-        for i, x in enumerate(m_.group(2).split()[:nparams]): out[i].add(int(x, 16))
+        xs = m_.group(2).split()
+        for i, (k, r) in enumerate(rm):
+            if k == 'g' and r - 4 < len(xs): out[i].add(int(xs[r - 4], 16))
     return out
 
 
-def runtime_tuples(path, name, nparams):
-    """the --argseed tuples whole, in file order (a call's arguments together: e.g. aligned dst + aligned src + a long n)"""
-    out = []
+def runtime_tuples(path, name, params):
+    """the --argseed tuples whole, in file order (a call's arguments together: e.g. aligned dst + aligned src + a long n), at their
+    parameter positions (the log holds integer registers; float positions get 0)"""
+    rm = regmap(params); out = []
     if not path: return out
     for line in open(path, errors='replace'):
         m_ = re.search(r'arglog: (\S+) ((?:0x[0-9A-Fa-f]+ ?)+)', line)
-        if m_ and m_.group(1) == name: out.append(tuple(([int(x, 16) for x in m_.group(2).split()] + [0] * nparams)[:nparams]))
+        if m_ and m_.group(1) == name:
+            xs = [int(x, 16) for x in m_.group(2).split()] + [0] * 8
+            out.append(tuple(xs[r - 4] if k == 'g' else 0 for k, r in rm))
     return out
 
 
@@ -228,16 +258,16 @@ def seeds(ram, opc, lo, hi, params, code_lo, code_hi, func_start, callsite_args,
     """(argument tuples to run first, {param: cases} for field-aware mutation, per-parameter base values, report lines)"""
     n = len(params)
     ints = [i for i, p in enumerate(params) if p != 'f']
-    cs = callsite_values(ram, opc, n, code_lo, code_hi, func_start, callsite_args)
-    rt = runtime_values(arglog, name, n)
+    cs = callsite_values(ram, opc, params, code_lo, code_hi, func_start, callsite_args)
+    rt = runtime_values(arglog, name, params)
     sv, stuples, nf = snap if snap else ([set() for _ in range(n)], [], 0)
-    cases = field_cases(ram, lo, hi, n)
+    cases = field_cases(ram, lo, hi, params)
     bases = [sorted(cs[i] | rt[i] | sv[i] | {0}) for i in range(n)]
     out = []; seen = set()
     def add(t):
         if t not in seen and len(out) < cap: seen.add(t); out.append(t)
     for t in stuples: add(tuple((list(t) + [0] * n)[:n]))             # the snapshot tuples whole, as the game passed them
-    for t in runtime_tuples(arglog, name, n): add(t)                    # the runtime tuples whole (as the comment below says)
+    for t in runtime_tuples(arglog, name, params): add(t)                    # the runtime tuples whole (as the comment below says)
     # the runtime tuples whole (the parameters together, as the game passed them), then each parameter's values over the
     # first value of the others, then every case written into every base value of its parameter
     first = [bases[i][0] if i in ints else 0 for i in range(n)]
@@ -254,12 +284,13 @@ def seeds(ram, opc, lo, hi, params, code_lo, code_hi, func_start, callsite_args,
             for c in sorted(cases.get(i, ()), key=lambda c: (c[0], c[1] or 0, c[2])):
                 t = list(first); t[i] = apply_case(b, c); add(tuple(t))
     rep = ['argument seeds: %d tuples; per parameter: %s' % (len(out), ', '.join(
-        'a%d %d call-site + %d runtime + %d snapshot values, %d field cases' % (i, len(cs[i]), len(rt[i]), len(sv[i]), len(cases.get(i, ())))
+        '%s %d call-site + %d runtime + %d snapshot values, %d field cases' % (
+            'a%d' % (regmap(params)[i][1] - 4) if regmap(params)[i][0] == 'g' else 'stack%d' % i, len(cs[i]), len(rt[i]), len(sv[i]), len(cases.get(i, ())))
         for i in ints)) + ('; %d snapshot tuples from %d callers' % (len(stuples), nf) if snap else '')]
     return out, cases, bases, rep
 
 
-def sample_callers(machs, target, nparams, code_lo, code_hi, func_start, callsite_args, in_game, steps=200_000, per=24, seed=7):
+def sample_callers(machs, target, params, code_lo, code_hi, func_start, callsite_args, in_game, steps=200_000, per=24, seed=7):
     """values the game passes in the snapshots: every game caller of target (and the callers of those, two levels) runs on each
     base image with its own call-site values (and 0) as arguments, target's entry replaced by a recorder that logs a0..a3 and
     returns -1. [set()] per parameter, and the distinct tuples in the order found"""
@@ -277,8 +308,9 @@ def sample_callers(machs, target, nparams, code_lo, code_hi, func_start, callsit
     for f in lvl1: lvl2 |= callers(f)
     funcs = sorted(lvl1) + sorted(lvl2 - lvl1 - {target})
     log = []; seen = set()
+    nparams = len(regmap(params))
     def rec(m):
-        t = tuple(m.gpr[4 + i] & M32 for i in range(4))[:max(nparams, 1)]
+        t = record(m, params)
         if t not in seen: seen.add(t); log.append(t)
         m.gpr[2] = M32 | (0xFFFFFFFF << 32)
     for mach in machs:
@@ -309,17 +341,18 @@ PAD_FRAMES = (0x9BEB40, 0x9BEBC0)
 FRAME_RESETS = (0x1DA2A10, 0x1DA29E0)
 
 
-def sample_frames(machs, target, nparams, root, frames=600, hold=8, seed=3, cache=None):
+def sample_frames(machs, target, params, root, frames=600, hold=8, seed=3, cache=None):
     """values the game passes in the snapshots' own state: `frames` frames of root (sys_updateFrame) on each base image, each
     frame's writes kept (stack aside), random buttons held for hold/2 frames out of every hold, target's entry replaced by a
     recorder (logs a0..a3, returns -1). Returns ([set()] per parameter, tuples in order, frames run per base)"""
     import random, json, os
+    nparams = len(regmap(params))
     if cache and os.path.exists(cache):
         j = json.load(open(cache)); log = [tuple(t) for t in j['tuples']]; ran = j['frames']
     else:
         log = []; seen = set(); ran = []
         def rec(m):
-            t = tuple(m.gpr[4 + i] & M32 for i in range(4))[:max(nparams, 1)]
+            t = record(m, params)
             if t not in seen: seen.add(t); log.append(t)
             m.gpr[2] = (1 << 64) - 1
         for mach in machs:

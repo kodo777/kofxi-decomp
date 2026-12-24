@@ -1,11 +1,11 @@
 # key (port_verified/port_pending unit)	date	mipsdiff check arguments (written by --record; `mipsdiff.py recheck KEY` re-runs them)
-fun_0014b8a0	2026-12-23	fun_0014b8a0 --base build/mipsdiff/base.bin
+fun_0014b8a0	2026-12-24	fun_0014b8a0 --base build/mipsdiff/base.bin
 fun_0014e3f0	2026-12-23	fun_0014e3f0 --base build/mipsdiff/base.bin --base build/mipsdiff/base-fight.bin --base build/mipsdiff/base-proj.bin --argseed config/mipsdiff/arglog/14e3f0-hand.log --runs 300000
-fun_00154700	2026-12-23	fun_00154700 --base build/mipsdiff/base.bin --base build/mipsdiff/base-fight.bin
-fun_001549b0	2026-12-23	fun_001549b0 --base build/mipsdiff/base.bin
-fun_00154ab0	2026-12-23	fun_00154ab0 --base build/mipsdiff/base.bin --base build/mipsdiff/base-fight.bin
-fun_00172740	2026-12-23	fun_00172740 --base build/mipsdiff/base.bin --base build/mipsdiff/base-fight.bin
-fun_00174750	2026-12-23	fun_00174750 --base build/mipsdiff/base.bin
+fun_00154700	2026-12-24	fun_00154700 --base build/mipsdiff/base.bin --base build/mipsdiff/base-fight.bin
+fun_001549b0	2026-12-24	fun_001549b0 --base build/mipsdiff/base.bin
+fun_00154ab0	2026-12-24	fun_00154ab0 --base build/mipsdiff/base.bin --base build/mipsdiff/base-fight.bin
+fun_00172740	2026-12-24	fun_00172740 --base build/mipsdiff/base.bin --base build/mipsdiff/base-fight.bin
+fun_00174750	2026-12-24	fun_00174750 --base build/mipsdiff/base.bin
 fun_00176db0	2026-12-24	fun_00176db0 --base build/mipsdiff/argdump/FUN_00176db0-1.bin --base build/mipsdiff/base-title.bin
 fun_001775a0	2026-12-24	fun_001775a0 --base build/mipsdiff/port-title1712.bin --base build/mipsdiff/port-title1918.bin --base build/mipsdiff/port-title.bin
 fun_001a2570	2026-12-24	fun_001a2570 --base build/mipsdiff/base.bin
@@ -33,3 +33,8 @@ host:FUN_00128ef8	2026-12-24	host --src port/sdk/pure/libc.c --base build/mipsdi
 host:FUN_0012a598	2026-12-24	host --src port/sdk/pure/libc.c --base build/mipsdiff/base.bin --base build/mipsdiff/base-fight.bin --base build/mipsdiff/boot-vsync1.bin --argseed config/mipsdiff/arglog/strncpy-aligned.log
 host:FUN_001a7740	2026-12-24	host --src port/sdk/pure/libtimer.c --base build/mipsdiff/base.bin
 host:FUN_00225fd8	2026-12-24	host --src port/sdk/pure/gss.c --base build/mipsdiff/base.bin
+recomp:FUN_001009e8	2026-12-24	recomp --src build/port/gen/recomp.c
+recomp:FUN_00100dc0	2026-12-24	recomp --src build/port/gen/recomp.c
+recomp:FUN_00101058	2026-12-24	recomp --src build/port/gen/recomp.c
+recomp:FUN_001014c8	2026-12-24	recomp --src build/port/gen/recomp.c
+recomp:FUN_001a77f0	2026-12-24	recomp --src build/port/gen/recomp.c

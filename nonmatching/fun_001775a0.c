@@ -3,6 +3,7 @@
 #define result_onUnpackDone FUN_001774e0_shared_h
 #define file_isUnpackDone FUN_00198390_shared_h
 #include "symbols.h"
+#include "port.h"
 #undef result_onUnpackDone
 #undef file_isUnpackDone
 
@@ -18,7 +19,8 @@ extern int FUN_001985d0(int a, void *b, void *c, void *d);
 extern void result_onUnpackDone(void);
 
 /* FUN_001775a0 0x1775A0, 432 bytes */
-void FUN_001775a0(long arg)
+/* port: result_* callers declare it (int) */
+void FUN_001775a0(PORT_REGW(long) arg)
 {
     short idx = arg;
     int n = *(unsigned short *)(g_9baf68 + 4);
