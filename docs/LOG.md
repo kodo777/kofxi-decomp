@@ -1721,3 +1721,4 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
 - 2026-12-24: matched FUN_0030c490 (rotates a 0x10000-byte block of 256 rows of 0x100 bytes by `row` rows, via the buffer D_01D11E00 and three FUN_00127120 copies) first try.
 - 2026-12-24: matched FUN_0030c520 (twin of FUN_0030c490, same block rotated by `row` rows the opposite way) first try.
 - 2026-12-24: matched FUN_0030c350 (rotates each 0x100-byte row of a 0x10000-byte block right by `shift` bytes via D_01D11E00); declaring the loop counter before the `0x100 - shift` local took 99.1% to 100%.
+- 2026-12-24: matched FUN_0030c3f0 (inverse of FUN_0030c350: rotates each 0x100-byte row left by `shift` bytes via D_01D11E00) first try, reusing the sibling's declaration order.

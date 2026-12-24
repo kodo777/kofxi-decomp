@@ -1953,7 +1953,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1941 | 0x307630 | FUN_00307630 | 160 | rest | calls3 | 00102810 0010cee0 gfx_resetStillPacket | matched | src/fun_00307630.c |
 | 1942 | 0x308ad0 | stage_resolveSection8Nodes | 160 | rest | calls3 | stage_findNode stage_findSiblingByName stage_findNodeById | matched | src/fun_00308ad0.c |
 | 1943 | 0x30c350 | FUN_0030c350 | 160 | rest | calls1 | 00127120 | matched | src/fun_0030c350.c |
-| 1944 | 0x30c3f0 | FUN_0030c3f0 | 160 | rest | calls1 | 00127120 | todo |  |
+| 1944 | 0x30c3f0 | FUN_0030c3f0 | 160 | rest | calls1 | 00127120 | matched | src/fun_0030c3f0.c |
 | 1945 | 0x311a40 | FUN_00311a40 | 160 | rest | calls1,rodata1 | file_loadDataSync | matched | src/fun_00311a40.c |
 | 1946 | 0x311eb0 | FUN_00311eb0 | 160 | rest | calls3 | 00102810 0010cee0 pause_resetCommandListPacket | matched | src/fun_00311eb0.c |
 | 1947 | 0x3121b0 | pause_prevCommandListPage | 160 | rest | calls1 | pause_hasCommandListPage | matched | src/fun_003121b0.c |
