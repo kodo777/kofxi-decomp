@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.8%: size equal (3056), only registers and one schedule left. (1) corner loop tail: target has px reload in a2 and slti v1 scheduled before the two addu; ours px v1, slti v0 after the stores; (2) DMA poll and the x/y/i/j reloads after it: target a2, ours a0; (3) s0/s1 swap of literal 8 vs g_1dc0370 pointer at 0x313C94-0x313D30. Fixed (91.9 -> 98.8): FUN_00316370 recipe (non-volatile g_1dc0370, unsigned r/g/b and w16/h16, void *arg cast to a local declared after stride, slot order = declaration order), tx*fc + ty*fs order, two-step colour maths (raw values first, then +1 >> 1), tag held in an unsigned __int128 local = pcpyld plus pointer reload (97.3 -> 98.8; the cast alone is folded). Untried: px += before py +=, EE_HW_R32 poll on this shape, per-corner locals, permuter (register-only). */
+/* NON-MATCHING best attempt: best 99.8%: 16 register-only words left (a2 in target vs a0 ours: px reload in corner loop +0x330/344/34c, DMA poll and x/i, y/j reloads +0xb38..0xba4; reg-lowerfree, a0/a1 busy in the target). Fixed 98.8->99.8: px[n] += cx before py[n] += cy (slti schedule), UV(8,h16) as 'g_1dc0370 += 4; *g_1dc0370 = 8;' (s0/s1 swap: 8 created after the pointer load), EE_HW_R32(D2_CHCR) poll (neutral, reloc-free like the target). Worse: literal 0x700000c0/1f0 pointers (-16 bytes), py -= before px -=. No effect: tx/ty before cx/cy. Next: permuter (register-only). */
 /* Rotated sprite-tile drawer; layout follows FUN_00312cb0 (nonmatching sibling) plus a 4-corner rotation. */
 #define FUN_001014c8 FUN_001014c8_symbols_h
 #define g_1dc0370 g_1dc0370_symbols_h
@@ -63,9 +63,13 @@ float math_cosDeg(int a);
     g_1dc0370[2] = -0x57cd; \
     g_1dc0370[3] = 0;
 
-/* 98.8%. Declaration order w16..stride, a (cast from void *arg), x, al, r, g, b gives the target's spill slots.
+/* 99.8% (16 words). Declaration order w16..stride, a (cast from void *arg), x, al, r, g, b gives the target's spill slots.
  * The 128-bit local `tag` gives the pcpyld and the g_1dc0370 reload after it (97.3 -> 98.8); a cast alone is folded here.
- * Left, registers only: a2 vs v1/a0 (px reload in the corner loop, DMA poll, x/y/i/j reloads), s0/s1 swap at 0x313C94. */
+ * px[n] += cx before py[n] += cy fixed the corner-loop slti schedule (98.8 -> 99.8); `g_1dc0370 += 4; *g_1dc0370 = 8;`
+ * for UV(8, h16) fixed the s0/s1 swap (8 created after the pointer load). EE_HW_R32(D2_CHCR) poll: same, matches the target's
+ * reloc-free lui. Left, registers only: target a2 where ours a0 (px reload at +0x330, DMA poll and x/i, y/j reloads at
+ * +0xb38..0xba4): a0/a1 busy in the target. Worse: literal 0x700000c0/1f0 pointers (constant CSE, -16 bytes), py -= before px -=.
+ * No effect: tx/ty declared before cx/cy. */
 /* FUN_00313590 0x313590, 3056 bytes */
 void FUN_00313590(void *arg)
 {
@@ -150,8 +154,8 @@ void FUN_00313590(void *arg)
                 ty = py[n];
                 px[n] = (unsigned)(tx * fs - ty * fc + 0.5);
                 py[n] = (unsigned)(tx * fc + ty * fs + 0.5);
-                py[n] += cy;
                 px[n] += cx;
+                py[n] += cy;
             }
             if (src != (char *)g_1da4790) {
                 if (hdr->type != 2) {
@@ -200,7 +204,11 @@ void FUN_00313590(void *arg)
             UV(w16, 8)
             RGBA
             XY(1)
-            UV(8, h16)
+            g_1dc0370 += 4;
+            *g_1dc0370 = 8;
+            g_1dc0370[1] = h16;
+            g_1dc0370[2] = 0;
+            g_1dc0370[3] = 0;
             RGBA
             XY(2)
             UV(w16, h16)
@@ -213,7 +221,7 @@ void FUN_00313590(void *arg)
             *(int *)&g_700001f0 = 0x70000000;
             FUN_0010cee0(0);
             FUN_00102810(g_9be688, &g_700000c0);
-            while (g_1000a000 & 0x100) {
+            while (EE_HW_R32(D2_CHCR) & 0x100) {
             }
             x += stepX;
         }
