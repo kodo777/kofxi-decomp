@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 91.5% (size 2952 and frame 0x200 exact, 2 checks plus explain runs). FIXED: (1) visible(u,v,ow,oh,i,j) with r = 1 cleared by if/else-if and (i+1)*256, (j+1)*256 shared with the later tests, as in 0x318350; (2) no ue/ve variables: int ow,oh and (u + ow), (v + oh) written at every use makes both sums sq/lq temporaries as in the target and fixes the frame (187 -> 143 differing words in explain); (3) colours extracted first, then halved in place, gives all the sw slots (143 -> 127); (4) unsigned w,h gives srl for nx/ny (91.3 -> 91.5). LEFT: the target computes u+w and v+h right after loading u,v (block before the col2 test, slots 0x130/0x120, before ny 0x110); ours hoists them to the loop preheader, after ny (ny 0x130, sums 0x120/0x110); s0-s2 rotation (target nx s0, i*256 s1, j*256 s2); packet header temps and the store order at the loop end. NO HELP: early dead sums (u + ow or (u + ow) * 16) are removed before CSE; early sums kept in variables and used by the later tests while visible recomputes them turn back into sw variables (129 words). Not tried: unsigned ow/oh with int casts (edit made, never measured), BUMP macro and volatile reload of the packet pointer from 0x319010, colorsolve on this version (needs --size 2952, over 2 min). (2) likely applies to 0x318350, 0x319010, 0x316bb0 */
+/* NON-MATCHING best attempt: best 94.4% (size 2952 exact, 2 checks plus explain runs; was 91.5%). FIXED: (1) the 0x318350 form: unsigned ue, ve; unsigned nx; tile test inline with vis = 1 / if / else-if; ve > (j+1)*256: s0-s2 rotation and all slots (126 -> 96 words in explain); (2) u = o->u; v = o->v; ue = u + o->w; ve = v + o->h in this order with int u, v: u/v registers and the 0x120/0x130 slots, entry block exact; (3) loop-end swap: for (...; tex += step, i++) instead of i++, tex += step gives addu s3 then addiu s1 in the slot; try (3) on 0x316bb0 and 0x318350, which list the same swap. LEFT: four ue/ve compares sltu, target slt (words 251 263 319 325); packet header d[0]-d[11]: target base t3 and stores strictly in order, ours base v1 and zero stores early; order of the 0x70000190 / 0x700000c0 tag stores (target sq 190, sw 190, sq c0, sw c0). NO HELP: volatile long *d (same code); *d++ stores (same out-of-order header); g_1dc0370 = g_700000d0 then d = (long *)g_1dc0370 (94 vs 96 words, before fixes 2 and 3, global volatile; no real change); g_1dc0370 redeclared non-volatile (270 words, 8 words short, frame 0x20 small). NOT TRIED: unsigned ue/ve passed to int parameters of an inline visible(), volatile casts on the tag stores, header split with q = d + 4, permuter on this version */
 #define FUN_001014c8 FUN_001014c8_symbols_h
 #define g_1da4790 g_1da4790_symbols_h
 #include "symbols.h"
@@ -33,17 +33,6 @@ typedef struct {
 #define CEIL(d, c, e) { float t_ = (e); d = (int)t_; if ((float)c != t_) d++; }
 #define GSY(y) ((int)((y) * 16 + 0x7100 - 0x8000u) * 448 / 480 + 0x8000)
 
-static inline int visible(int u, int v, int w, int h, unsigned int i, unsigned int j)
-{
-    int r = 1;
-
-    if (u + w < (int)(i * 256) || u >= (int)((i + 1) * 256))
-        r = 0;
-    else if (v + h < (int)(j * 256) || v >= (int)((j + 1) * 256))
-        r = 0;
-    return r;
-}
-
 static inline void loadTile(int n, char *tex)
 {
     if (tex != g_1da4790[n]) {
@@ -72,14 +61,15 @@ void FUN_003177c0(O3177 *o)
     float cx = (float)o->cx;
     float cy = (float)o->cy;
     unsigned int w, h;
-    int v, u;
+    int u, v;
     unsigned int i;
     int step;
     char *tex;
-    int nx;
+    unsigned int nx;
     unsigned int ny;
-    int ow, oh;
+    unsigned int ue, ve;
     int type;
+    int vis;
     int ca;
     long *d;
     int *t;
@@ -102,10 +92,10 @@ void FUN_003177c0(O3177 *o)
         y0 = (int)(cy - (float)o->y * o->sy);
         CEIL(y1, y1, cy + (float)(o->h - o->y) * o->sy);
     }
-    v = o->v;
     u = o->u;
-    ow = o->w;
-    oh = o->h;
+    v = o->v;
+    ue = u + o->w;
+    ve = v + o->h;
     a = (unsigned)(o->col & 0xff000000) >> 24;
     r = (o->col & 0xff0000) >> 16;
     g = (o->col & 0xff00) >> 8;
@@ -126,20 +116,25 @@ void FUN_003177c0(O3177 *o)
     if (type == 2)
         step = 0x40000;
     for (j = 0; j < ny; j++) {
-        for (i = 0; i < nx; i++, tex += step) {
-            if (visible(u, v, ow, oh, i, j)) {
+        for (i = 0; i < nx; tex += step, i++) {
+            vis = 1;
+            if (ue < (int)(i * 256) || u >= (int)((i + 1) * 256))
+                vis = 0;
+            else if (ve < (int)(j * 256) || v >= (int)((j + 1) * 256))
+                vis = 0;
+            if (vis) {
                 int a0, c, a3;
                 int sx0, sx1, sy0, sy1;
 
                 loadTile(i, tex);
                 a0 = (int)(i * 256) > u ? 0 : u - i * 256;
                 c = (int)(j * 256) > v ? 0 : v - j * 256;
-                a3 = (int)((i + 1) * 256) < u + ow ? 256 : u + ow - i * 256;
-                if ((int)((j + 1) * 256) < v + oh) {
+                a3 = (int)((i + 1) * 256) < ue ? 256 : ue - i * 256;
+                if (ve > (int)((j + 1) * 256)) {
                     f = 0;
                     t2 = 256;
                 } else {
-                    t2 = v + oh - j * 256;
+                    t2 = ve - j * 256;
                     f = 1;
                 }
                 if (!(o->flags & 1)) {
@@ -158,18 +153,18 @@ void FUN_003177c0(O3177 *o)
                 }
                 d = (long *)g_700000d0;
                 g_1dc0370 = (int *)d;
-                d[0] = 0x1000000000000004L;
-                d[1] = 0xe;
-                d[2] = 0;
-                d[3] = 0x3f;
-                d[4] = ((long)k << 35) | clutTag(i) |0x2000000000000000L;
-                d[5] = 6;
-                d[6] = 0;
-                d[7] = 0x14;
-                d[8] = 5;
-                d[9] = 8;
-                d[10] = 0x60ab400000008001L;
-                d[11] = 0x513513;
+                *d++ = 0x1000000000000004L;
+                *d++ = 0xe;
+                *d++ = 0;
+                *d++ = 0x3f;
+                *d++ = ((long)k << 35) | clutTag(i) | 0x2000000000000000L;
+                *d++ = 6;
+                *d++ = 0;
+                *d++ = 0x14;
+                *d++ = 5;
+                *d++ = 8;
+                *d++ = 0x60ab400000008001L;
+                *d++ = 0x513513;
                 t = g_1dc0370;
                 g_1dc0370 = t + 24;
                 t[24] = a0 * 16 + 8;
