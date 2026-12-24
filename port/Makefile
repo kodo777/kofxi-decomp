@@ -12,10 +12,12 @@ PY     := python3 -I
 # already `long long`) becomes `long long` in the preprocessed text, then compiled (-malign-double gives it the EE's 8-byte
 # struct alignment). Game units include no system header but the compiler's <stdarg.h>. docs/PORT.md 'Rules'.
 GAMECC    := -std=gnu99 -m32 -fno-pie -fno-pic -O2 -g -msse2 -mfpmath=sse -malign-double -fno-strict-aliasing -fwrapv \
-             -frounding-math -ffp-contract=off -fno-builtin -fcommon -Werror=return-type -Wno-error=int-conversion \
+             -frounding-math -ffp-contract=off -fno-builtin -fcommon -Werror=return-type -Werror=shift-count-overflow -Wno-error=int-conversion \
              -Wno-error=incompatible-pointer-types
 GAMECPP   := -std=gnu99 -m32 -include $(R)/port/include/port_prelude.h -include $(R)/port/include/port_protos.h -I$(R)/src -I$(R)/include -MMD -MP
-LONGFIX   := perl -pi -e 'next if /^\#/; s/\blong(\s+long)?\b/long long/g'
+# integer literals with an L suffix (4L, 0x20000000L, 1UL) are rewritten to LL the same way: `4L << 32` is 0 with a 32-bit long
+# (TEX0.TCC/CLD lost in 0x313590/0x314E40/0x315700: opaque transparent texels, 2026-12-24); float suffixes (1.0L) are left alone
+LONGFIX   := perl -pi -e 'next if /^\#/; s/\blong(\s+long)?\b/long long/g; s/(?<![\w.])(0[xX][0-9A-Fa-f]+|[0-9]+)([uU]?)[lL]([uU]?)\b/$$1$$2LL$$3/g'
 HOSTFLAGS := -std=gnu11 -m32 -D_FILE_OFFSET_BITS=64 -D_TIME_BITS=64 -fno-pie -O2 -g -msse2 -mfpmath=sse -Wall -Wno-unused-function -I$(R)/port/ps2rt -I$(R)/include \
              -DPORT_ROOT='"$(R)"' -MMD -MP
 LDFLAGS   := -m32 -no-pie -rdynamic -Wl,-Ttext-segment=0x40000000
