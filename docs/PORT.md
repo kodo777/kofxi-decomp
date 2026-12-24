@@ -158,6 +158,17 @@ by CodeWarrior, both run in one R5900 interpreter (scripts/mipsdiff/ee.py), so F
   where address-taken callers go, DI sections; verdict `unreachable` or `check by hand`).
 - Branch directions no valid input reaches are listed with their reason in config/port_unreachable.tsv; they are reported as
   justified and not required.
+  Fix-up rows (the taken direction of CodeWarrior's u32->float `bltz[l] R` and float->u32 `c.le.s 2^31, x; bc1t[l]` fix-ups,
+  reachable only by a value >= 2^31) are proved by `python3 -I scripts/mipsdiff/fixup.py scan ADDR [--tsv]`: reaching
+  definitions of the tested register over the function's CFG (delay and likely slots as executed, dead likely-slot copies left
+  out, calls clobbering the caller-saved registers, jump-table targets from the dispatch), then an interval per definition
+  through its sources, integer and float (the EE accumulator of mula.s/madd.s included). Justified only if every definition is
+  below 2^31; never for full-width loads, arguments, call results, loop-carried values, possibly negative differences, sums
+  reaching 2^31, divisions by an interval holding 0, lwc1 outside .rodata. `--tsv` writes rows for the justified sites;
+  `fixup.py check` re-derives every fix-up row of the table (a row not at a fix-up site, or a u32->float row claiming a
+  reaching-definition check the tool cannot prove, fails); `fixup.py --test` is the self-test (31 synthetic cases, 20 of them
+  must be refused). Both run in every test-batch pass. Rows the tool cannot prove keep a human reason (the 24 FUN_00178CF0
+  float rows: a quotient int16 / (int16 + int16) whose divisor is never 0 for reasons outside the interval analysis).
 - A word holding a code address of the function on each side (a saved return address a library copied into data) counts as
   equal; the count is reported. So does a word holding one of the unit's own functions, its original entry on one side and
   its attempt entry on the other (a callback the unit passes, e.g. net_findRoomInit storing FUN_0034f360 through

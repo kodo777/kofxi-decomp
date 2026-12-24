@@ -72,6 +72,7 @@ if [ -z "${TB_INNER:-}" ]; then
       [ $hrc = 0 ] || { echo "FAIL: hw census: raw or computed EE hardware accesses in game C:"; echo "$hw" | grep -v '^#' | head -10 | sed 's/^/    /'; src=1; }
       pd=$(scripts/portdet.sh 2>&1); pdc=$?
       case $pdc in 0) echo "ok: ${pd##*# }"; pdc=0;; 3) echo "note: ${pd##*# }"; pdc=0;; *) echo "FAIL: ${pd##*# }"; pdc=1;; esac
+      fx=$({ python3 -I scripts/mipsdiff/fixup.py --test && python3 -I scripts/mipsdiff/fixup.py check; } 2>&1) || { echo "FAIL: fixup.py (self-test or config/port_unreachable.tsv fix-up rows):"; echo "$fx" | grep -E 'FAIL|NOT A|CLAIMED|rror' | head -10 | sed 's/^/    /'; src=1; }
       [ $src = 0 ] || { echo "FAIL: stand-in check: a stand-in reaches shared gameplay state:"; echo "$sc" | grep '^FAIL' | head -10 | sed 's/^/    /'; }
       [ $rrc = 0 ] || { echo "FAIL: regen check (generated files stale):"; echo "$rg" | sed 's/^/    /' | head -12; }
       [ $prc = 0 ] && [ $rrc = 0 ] && [ $src = 0 ] && [ $pdc = 0 ] && { echo "ok: passthrough census: ${pt##*# passthrough census: }"; echo "ok: ${rg##*# }"; echo "ok: ${sc##*# }"; echo "quick: no scenario needed for the files changed (test-batch.sh --full runs everything)"; exit 0; }
@@ -207,24 +208,13 @@ fi
 cd "$WT" || exit 2; WTHEAD=$(git rev-parse HEAD)
 echo "pre-building (make verify) ..."; make -s verify 2>&1 | tail -1 | sed 's/^/  /'
 [ -z "$(git status --porcelain)" ] || { echo "worktree not clean after the build:"; git status --short; exit 3; }
-# the scenarios need todo rows (the stub items). A queue with fewer than 4 (the todo tier ran empty) gets its 4 lowest-% parked rows turned todo in a
-# test commit in the worktree (the lowest, so the parked tier's closest-first order is unchanged); WTHEAD is that commit
-if [ "$(grep -c '| todo |' docs/QUEUE.md)" -lt 4 ]; then
-  python3 -I - <<'PY2'
-P = {}
-for l in open('config/queue_pct.tsv'):
-    f = l.split()
-    if f and f[0].startswith('0x'): P[int(f[0], 16)] = float(f[1])
-L = open('docs/QUEUE.md').read().split('\n'); par = []
-for i, l in enumerate(L):
-    c = [x.strip() for x in l.split('|')]
-    if len(c) > 9 and c[1].isdigit() and c[8] == 'parked': par.append((P.get(int(c[2], 16), 0.0), i))
-for _, i in sorted(par)[:4]:
-    c = [x.strip() for x in L[i].split('|')]; c[8] = 'todo'; L[i] = ' | '.join(c).strip()
-open('docs/QUEUE.md', 'w').write('\n'.join(L))
-PY2
-  git commit -qam "test: 4 parked rows -> todo (the queue has fewer than 4 todo rows)"; WTHEAD=$(git rev-parse HEAD); echo "queue had < 4 todo rows: 4 lowest-% parked rows made todo (test commit)"
-fi
+# the fixture queue (scripts/tb_fixture.py): fixed states for a fixed set of rows (4 todo, 4 structural parked at 50/70/85/92%, 3
+# register-only parked at 96/99.2/99.6%, 1 deferred row with a matched sibling; every other open row skip; no parked attempts, no
+# listed rows), chosen by property, so matching progress in the live queue cannot fail a scenario (a test commit; WTHEAD is it)
+python3 -I scripts/tb_fixture.py; frc=$?
+[ $frc = 0 ] || { echo "test-batch: the fixture queue cannot be built (exit $frc, see above): a setup error, no scenario ran"; exit 3; }
+git add docs/QUEUE.md docs/PARKED.tsv config/queue_pct.tsv config/parked_attempts.tsv config/parked_order.txt
+git commit -qm "test: fixture queue (scripts/tb_fixture.py)"; WTHEAD=$(git rev-parse HEAD)
 # a targeted phase (`only` line in config/parked_order.txt, scripts/parked_rescore.py --order) limits the pick to its listed rows: the parked
 # scenarios below choose their own rows, so drop the line here (test commit); the `order` scenario tests `only` itself
 if [ -f config/parked_order.txt ] && grep -qx only config/parked_order.txt; then
@@ -1315,6 +1305,9 @@ hw=$(python3 -I scripts/hwcensus.py --check 2>&1); rc=$?
 #      skipped without port/local.cfg) ----
 pd=$(scripts/portdet.sh 2>&1); rc=$?
 case $rc in 0) ok "port determinism: ${pd##*# port determinism: }";; 3) echo "  note: ${pd##*# }";; *) bad "port determinism: ${pd##*# port determinism: }";; esac
+# ---- every run: fix-up range proofs (scripts/mipsdiff/fixup.py: its positive/negative self-test, and every fix-up row of config/port_unreachable.tsv re-derived) ----
+fx=$({ python3 -I scripts/mipsdiff/fixup.py --test && python3 -I scripts/mipsdiff/fixup.py check; } 2>&1); rc=$?
+[ $rc = 0 ] && ok "fixup: $(echo "$fx" | grep 'self-test:' | sed 's/.*: //') self-test cases, $(echo "$fx" | tail -1)" || { bad "fixup.py (exit $rc):"; echo "$fx" | grep -E 'FAIL|NOT A|CLAIMED|rror' | head -12 | sed 's/^/    /'; }
 # ---- every run: generated files of the real tree against their inputs (scripts/regen_check.sh: splat.yaml, symbol_addrs.txt; a merge must regenerate them) ----
 rg=$(scripts/regen_check.sh 2>&1); rc=$?
 [ $rc = 0 ] && ok "regen check: ${rg##*# regen check: }" || { bad "regen check (exit $rc): generated files stale:"; echo "$rg" | head -12 | sed 's/^/    /'; }
