@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.4% (size 2952 exact, 2 checks plus explain runs; was 91.5%). FIXED: (1) the 0x318350 form: unsigned ue, ve; unsigned nx; tile test inline with vis = 1 / if / else-if; ve > (j+1)*256: s0-s2 rotation and all slots (126 -> 96 words in explain); (2) u = o->u; v = o->v; ue = u + o->w; ve = v + o->h in this order with int u, v: u/v registers and the 0x120/0x130 slots, entry block exact; (3) loop-end swap: for (...; tex += step, i++) instead of i++, tex += step gives addu s3 then addiu s1 in the slot; try (3) on 0x316bb0 and 0x318350, which list the same swap. LEFT: four ue/ve compares sltu, target slt (words 251 263 319 325); packet header d[0]-d[11]: target base t3 and stores strictly in order, ours base v1 and zero stores early; order of the 0x70000190 / 0x700000c0 tag stores (target sq 190, sw 190, sq c0, sw c0). NO HELP: volatile long *d (same code); *d++ stores (same out-of-order header); g_1dc0370 = g_700000d0 then d = (long *)g_1dc0370 (94 vs 96 words, before fixes 2 and 3, global volatile; no real change); g_1dc0370 redeclared non-volatile (270 words, 8 words short, frame 0x20 small). NOT TRIED: unsigned ue/ve passed to int parameters of an inline visible(), volatile casts on the tag stores, header split with q = d + 4, permuter on this version */
+/* NON-MATCHING best attempt: best 93.5% (2026-12-25: the 94.4% version compared ue/ve unsigned, sltu where the target has slt, and drew tiles the original skips (mipsdiff: 9 differences); the tile test is now an inline tileVisible() with int ue/ve parameters: signed compares, ue/ve stay unsigned in the caller; mipsdiff VERIFIED 66/66). Earlier note, 94.4% (size 2952 exact, 2 checks plus explain runs; was 91.5%). FIXED: (1) the 0x318350 form: unsigned ue, ve; unsigned nx; tile test inline with vis = 1 / if / else-if; ve > (j+1)*256: s0-s2 rotation and all slots (126 -> 96 words in explain); (2) u = o->u; v = o->v; ue = u + o->w; ve = v + o->h in this order with int u, v: u/v registers and the 0x120/0x130 slots, entry block exact; (3) loop-end swap: for (...; tex += step, i++) instead of i++, tex += step gives addu s3 then addiu s1 in the slot; try (3) on 0x316bb0 and 0x318350, which list the same swap. LEFT: four ue/ve compares sltu, target slt (words 251 263 319 325); packet header d[0]-d[11]: target base t3 and stores strictly in order, ours base v1 and zero stores early; order of the 0x70000190 / 0x700000c0 tag stores (target sq 190, sw 190, sq c0, sw c0). NO HELP: volatile long *d (same code); *d++ stores (same out-of-order header); g_1dc0370 = g_700000d0 then d = (long *)g_1dc0370 (94 vs 96 words, before fixes 2 and 3, global volatile; no real change); g_1dc0370 redeclared non-volatile (270 words, 8 words short, frame 0x20 small). NOT TRIED: unsigned ue/ve passed to int parameters of an inline visible(), volatile casts on the tag stores, header split with q = d + 4, permuter on this version */
 #define FUN_001014c8 FUN_001014c8_symbols_h
 #define g_1da4790 g_1da4790_symbols_h
 #include "symbols.h"
@@ -32,6 +32,17 @@ typedef struct {
 
 #define CEIL(d, c, e) { float t_ = (e); d = (int)t_; if ((float)c != t_) d++; }
 #define GSY(y) ((int)((y) * 16 + 0x7100 - 0x8000u) * 448 / 480 + 0x8000)
+
+static inline int tileVisible(int ue, int u, int ve, int v, unsigned int i, unsigned int j)
+{
+    int vis = 1;
+
+    if (ue < (int)(i * 256) || u >= (int)((i + 1) * 256))
+        vis = 0;
+    else if (ve < (int)(j * 256) || v >= (int)((j + 1) * 256))
+        vis = 0;
+    return vis;
+}
 
 static inline void loadTile(int n, char *tex)
 {
@@ -117,12 +128,7 @@ void FUN_003177c0(O3177 *o)
         step = 0x40000;
     for (j = 0; j < ny; j++) {
         for (i = 0; i < nx; tex += step, i++) {
-            vis = 1;
-            if (ue < (int)(i * 256) || u >= (int)((i + 1) * 256))
-                vis = 0;
-            else if (ve < (int)(j * 256) || v >= (int)((j + 1) * 256))
-                vis = 0;
-            if (vis) {
+            if (tileVisible(ue, u, ve, v, i, j)) {
                 int a0, c, a3;
                 int sx0, sx1, sy0, sy1;
 
