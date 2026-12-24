@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 94.3%: control flow matches (cull = x0,x1,y0,y1 locals; x=(float)cx+hw before y; two ifs 'if (x0>640||x1<0) return; if (y0>480||y1<0) return;', as in sibling gfx_queueScaledSprite 0x31D590; one 4-term || gave bltz, nested ifs 88.7%). Left (568 target vs 560 bytes): target reloads stack params w,h from sp+8/sp+16 for the stores and keeps them in v1 at the u32->float conversions, ours keeps one copy in t5/t4; the other diffs look like register follow-ons. #pragma opt_common_subs off fixes the first loads but adds extra reloads (92.7%). Untried: volatile view of w/h at chosen uses, e->w stored before e->hw, unsigned w/h in the prototype. */
 #include "symbols.h"
 
 #pragma pack(1)
@@ -34,8 +33,8 @@ void FUN_0031b0d0(int a0, float depth, float fx, float fy, int a1, int a2, int a
 {
     Ent31b *e;
     int x, y;
-    int hw = (unsigned int)w * fx / 2.0f;
-    int hh = (unsigned int)h * fy / 2.0f;
+    int hw = *(volatile unsigned int *)&w * fx / 2.0f;
+    int hh = *(volatile unsigned int *)&h * fy / 2.0f;
     int x0, x1, y0, y1;
 
     x = (float)cx + hw;
