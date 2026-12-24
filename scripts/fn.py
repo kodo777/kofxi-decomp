@@ -256,6 +256,9 @@ elif cmd == 'start':
 elif cmd == 'check':
     u = sys.argv[2]
     structguard('fn.py %s' % cmd)
+    if not any(r[0] == u for r in cfile_rows()):   # no unit: the image holds the original asm there and build/src/<u>.c.o (if any)
+        sys.exit('%s is not a unit in config/cfiles.tsv: nothing of it is compiled or linked (a deferred/parked attempt lives in '
+                 'nonmatching/; fn.py start ADDR first). Refusing to compare.' % u)   # is stale: 0x1775A0's false 100%, 2026-12-24
     if not os.path.exists('build/split.stamp') or max(os.path.getmtime(f) for f in ('config/cfiles.tsv', 'calib/symbols.tsv')) > os.path.getmtime('build/split.stamp'):
         r = make('split'); 
         if r.returncode: print(r.stdout[-800:], r.stderr[-800:]); sys.exit('split failed')
@@ -272,9 +275,16 @@ elif cmd == 'check':
     # multi-function object (a merged file, docs/FILE-SPLITS.md); objdiff's own % and diff lines are shown only for real differences
     SA = {m.group(1): int(m.group(2), 16) for m in (re.match(r'(\w+) = (0x[0-9A-Fa-f]+);', l) for l in open('config/symbol_addrs.txt')) if m}
     img = open('build/slps.bin', 'rb').read() if os.path.exists('build/slps.bin') else b''; org = open(os.environ.get('ORIG', 'orig/SLPS_256.60'), 'rb').read()
+    # the image comparison counts only for bytes the unit's own C object provides (build/slps.map): elsewhere the image holds the
+    # original's asm and is identical by construction
+    own = []
+    for l in open('build/slps.map') if os.path.exists('build/slps.map') else ():
+        m = re.match(r'^ \.text\s+0x([0-9a-f]+)\s+0x([0-9a-f]+)\s+build/src/%s\.c\.o$' % re.escape(u), l.rstrip())
+        if m: own.append((int(m.group(1), 16), int(m.group(1), 16) + int(m.group(2), 16)))
     def img_same(n, size):
         a = SA.get(n, int(n[4:], 16) if re.match(r'FUN_[0-9a-fA-F]{8}$', n) else None)
-        return a is not None and size and img[a - 0xFFF00:a - 0xFFF00 + int(size)] == org[a - 0xFFF00:a - 0xFFF00 + int(size)]
+        if a is None or not size or not any(lo <= a and a + int(size) <= hi for lo, hi in own): return False
+        return img[a - 0xFFF00:a - 0xFFF00 + int(size)] == org[a - 0xFFF00:a - 0xFFF00 + int(size)]
     pcts = []   # per function of the unit, for the batch item's progress record (scripts/turnguard.py)
     for n, s in L.items():
         m = Rt.get(n, {}).get('match_percent')
@@ -298,7 +308,22 @@ elif cmd == 'done':
     u = sys.argv[2]
     v = sh(['make', '-s', 'verify'])
     if v.returncode: sys.exit('make verify FAILED: image is not byte-identical, not marking matched\n' + v.stdout[-300:])
-    row = next(r for r in cfile_rows() if r[0] == u); addr = int(row[1], 0)
+    row = next((r for r in cfile_rows() if r[0] == u), None)
+    if row is None: sys.exit('%s is not a unit in config/cfiles.tsv: not marking matched' % u)
+    addr = int(row[1], 0); uend = int(row[2], 0)
+    # every byte of the unit's range must come from its own C object (build/slps.map; linker fill between its functions aside), and
+    # the queue function must not be INCLUDE_ASM: otherwise make verify compares the original's asm with itself
+    cov = []
+    for l in open('build/slps.map'):
+        m = re.match(r'^ (?:\.text\s+0x([0-9a-f]+)\s+0x([0-9a-f]+)\s+build/src/%s\.c\.o|\*fill\*\s+0x([0-9a-f]+)\s+0x([0-9a-f]+))' % re.escape(u), l)
+        if m: lo = int(m.group(1) or m.group(3), 16); cov.append((lo, lo + int(m.group(2) or m.group(4), 16)))
+    cov.sort(); p_ = addr
+    for lo, hi in cov:
+        if lo <= p_ < hi: p_ = hi
+    t_ = open('src/%s.c' % u).read() if os.path.exists('src/%s.c' % u) else ''
+    if p_ < uend or re.search(r'INCLUDE_ASM\(\s*"[^"]*"\s*,\s*%s\s*\)' % re.escape(symname(addr)), t_):
+        sys.exit('%s: 0x%X-0x%X is not all compiled from src/%s.c (first byte not from it: 0x%X), or the function is INCLUDE_ASM: not marking matched'
+                 % (u, addr, uend, u, p_))
     pr = sh([PY, '-I', 'scripts/progress.py']); print(pr.stdout.strip().split('\n')[0])
     if os.path.exists('nonmatching/%s.c' % u):   # a retry matched: drop the stale attempt (staged deletion goes into the match commit)
         if sh(['git', 'rm', '-q', '-f', 'nonmatching/%s.c' % u]).returncode: os.remove('nonmatching/%s.c' % u)
