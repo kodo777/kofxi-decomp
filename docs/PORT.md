@@ -507,6 +507,15 @@ M1 status (2026-12-20):
     the cause; the select screens draw through stubs 0x3250E0, 0x31AD50 (115662 calls, returns 0), 0x319010, 0x3177C0 (on the
     2026-12-24 nightly's todo tier), and a stubbed result the scene waits on is the next suspect. Retry the route once those
     have verified attempts.
+    2026-12-24 night (master merged in, 12 of the 19 draw-queue/0x3250E0 rows matched, the rest run as explore attempts): the
+    'white screen' is gone: from 4580 the order select draws ('Select 1st Character'), and it was waiting for input, not hung.
+    Order select takes one button per character (light punch / light kick / strong punch: SQUARE, CROSS, TRIANGLE...), so
+    CIRCLE or SQUARE pressed over and over leaves it waiting (frames 4900-8000 pixel-identical, GS memory unchanged, game memory
+    still changing). With every button cycled every 40 frames from 4700 (build/scratch/practice3.pads, kept in this entry's
+    commit as config/port_routes/practice.pads; attract.pads is the attract-demo route; use as build/port/kofxi ... $(cat config/port_routes/practice.pads)) the fight loads: LOAD.GRC and BG\BG00.BCC (Cambodia) at 5172, PACK\FIGHTA.BCC,
+    the practice menu over the stage at 5600, the fight on the stage background at 8000. The attract demo draws its stage
+    (BG01.BCC at 3581, the fight from 4048) and runs to the ranking screen and back to OPENING.GRC by 7200. Neither stage
+    reads GS memory back (only the menu backdrop, 2 areas at 3402).
 
 ### Temporary port arrangements
 Each goes when its function matches (or its definition is settled); `scripts/passthrough_census.py` lists them (kind dual-decl; 0x324E30 as a known type-used finding).
