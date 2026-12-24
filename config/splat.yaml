@@ -1376,7 +1376,7 @@ segments:
       - [0x8DB90, c, fun_0018da90]   # game
       - [0x8DBD0, c, fun_0018dad0]   # game
       - [0x8DC40, c, fun_0018db40]   # game
-      - [0x8E500, asm, game_18e400]   # game
+      - [0x8E500, c, fun_0018e400]   # game
       - [0x8E850, c, fun_0018e750]   # game
       - [0x8E8A0, c, fun_0018e7a0]   # game
       - [0x8E910, c, fun_0018e810]   # game
