@@ -1859,7 +1859,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1847 | 0x307a00 | stage_findChildByName | 144 | rest | calls1 | 00129e28 | matched | src/fun_00307a00.c |
 | 1848 | 0x308730 | stage_findNodeInTree | 144 | rest | calls2 | 00129e28 stage_findNodeInTree | matched | src/fun_00307a00.c |
 | 1849 | 0x30c490 | FUN_0030c490 | 144 | rest | calls1 | 00127120 | matched | src/fun_0030c490.c |
-| 1850 | 0x30c520 | FUN_0030c520 | 144 | rest | calls1 | 00127120 | todo |  |
+| 1850 | 0x30c520 | FUN_0030c520 | 144 | rest | calls1 | 00127120 | matched | src/fun_0030c520.c |
 | 1851 | 0x312790 | net_authErrorConfirmLoop | 144 | rest | calls6 | 0014e3f0 pad_readButtons net_loadDnasMessageData 002099d0 ta | matched | src/fun_003122f0.c |
 | 1852 | 0x31f300 | sys_resetToTitle | 144 | rest | calls12 | pad_resetButtonConfig 00154700 task_initPool scene_setInitia | matched | src/fun_0031f300.c |
 | 1853 | 0x329840 | scene_HowTo | 144 | rest | calls7,rodata1 | slots_releaseAll sys_resetForScene task_initPool task_create | matched | src/fun_00329840.c |
