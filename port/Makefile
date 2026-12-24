@@ -50,6 +50,10 @@ $(RECOMP): $(GEN)/recomp.c
 $(B)/obj/port/%.o: %.c
 	@mkdir -p $(dir $@)
 	$(CC) $(HOSTFLAGS) -c $< -o $@
+# the rasterizer is ~98% of a demo-fight second (gprof, 2026-12-24); -O3 is +15% there with output identical to -O2
+# (PORT_GSREC replay of frames 3960-4320 through gsreplay: every 10th frame and the final local memory; docs/PORT.md 'Speed')
+GSOPT := -O3
+$(B)/obj/port/gs/gs.o: HOSTFLAGS += $(GSOPT)
 
 # the C units' own entry points count as function starts (scripts/cstarts.py), so the census follows the sources
 $(GEN)/codeptrs.tsv: $(R)/scripts/portcensus.py $(R)/scripts/cstarts.py $(R)/config/port_relocs_review.tsv $(R)/build/labels.json $(R)/config/symbol_addrs.txt $(wildcard $(R)/src/*.c $(R)/nonmatching/*.c $(R)/port/game/fix/*.c)
@@ -80,7 +84,7 @@ clean:
 gsreplay: $(B)/gsreplay
 $(B)/gsreplay: tools/gsreplay.c gs/gs.c gs/gs.h
 	@mkdir -p $(B)
-	$(CC) $(HOSTFLAGS) -Igs tools/gsreplay.c gs/gs.c -o $@ -m32 -no-pie $(LDLIBS)
+	$(CC) $(HOSTFLAGS) $(GSOPT) -Igs tools/gsreplay.c gs/gs.c -o $@ -m32 -no-pie $(LDLIBS)
 .PHONY: gsreplay
 
 # GS read-back test: host-to-local, then local-to-host through the port's sceGsSetDefStoreImage/sceGsExecStoreImage; no game code

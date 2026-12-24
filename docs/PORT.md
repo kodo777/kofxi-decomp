@@ -587,3 +587,23 @@ is validated (fnstat captures first, this harness later), the 9 libvu0 host vers
 - **Target (user, 2026-12-23):** SCPH-50000, homebrew booted from FMCB (Free McBoot). The ELF is started from FMCB's launcher
   (uLaunchELF) off USB or the memory card, so results go to mass:/ (USB, preferred) with mc0:/ as fallback. The model is recorded
   in every result file's header, since results may differ between hardware revisions.
+
+## Speed
+
+Measured 2026-12-24, headless (no window, no pacing), demo fight frames 3961-4320 of the attract run:
+- Flags: game C `-O2 -g -msse2 -mfpmath=sse` (GAMECC), runtime `-O2 -g` (HOSTFLAGS), gs/gs.c and gsreplay `-O3` (GSOPT).
+- gprof of one fight stretch (two `-pg` runs to 3960 and 4320, flat profiles subtracted): the rasterizer in gs/gs.c is ~98%
+  (pixel 43%, draw_triangle 27%, px_read 18%, vertex 5%, texel 3%); game logic, GIF unpacking and the platform are each under 2%.
+  The game run is not deterministic from ~3360 (two runs of one binary give different frames), so changes to the GS are checked
+  on a recording instead:
+- `PORT_GSREC=DIR[:FROM[:N]]` (default 3960:360) writes DIR/state.bin (the whole GS state at vsync FROM) and DIR/stream.bin (every
+  GS input after it); `build/port/gsreplay DIR OUT` replays it deterministically and prints its CPU time (vsyncs/s);
+  `GSREPLAY_EVERY=N` writes every N-th frame (0: none), `GSREPLAY_VRAM_OUT=PATH` the final local memory. A speed change must
+  leave every frame and the final memory byte-identical.
+- `PORT_FPS=N` logs the frame rate every N frames.
+- Results (best of 3 replays / game runs): baseline 43.1 vsyncs/s replayed, 42.6-44.7 fps in the game; `static inline`
+  px_read/px_write, |area| hoisted, log2f skipped for q = 1: 43.6; `-O3` on gs.c: 49.7 replayed, 47.0-50.9 fps in the game
+  (output identical). Not taken: `-march=native -ffp-contract=off` (51.8, ties the binary to the build machine). What is left
+  is spread over texel fetch (one switch per texel), px_write (1.8 calls per pixel: Z and colour) and the bounding-box edge
+  tests; anything further is a renderer change (spans instead of the bounding box, per-format pixel functions).
+

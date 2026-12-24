@@ -127,10 +127,23 @@ static void dump_arena(void)
     port_log("dump: arena at sceGsSyncV call %u written to %s", port_frames + 1, port_dump_out);
 }
 
+/* PORT_FPS=N: every N frames, log the frames per second of wall time since the previous line (profiling, docs/PORT.md) */
+static void fps_log(void)
+{
+    static int every = -1; static double last;
+    if (every < 0) { const char *e = getenv("PORT_FPS"); every = e ? atoi(e) : 0; }
+    if (every <= 0 || port_frames % (unsigned)every) return;
+    struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts);
+    double now = ts.tv_sec + ts.tv_nsec * 1e-9;
+    if (last > 0) port_log("fps: %.1f over frames %u-%u", every / (now - last), port_frames - every + 1, port_frames);
+    last = now;
+}
+
 void port_frame(void)
 {
     if (port_dump_out && port_frames + 1 == port_dump_at) { dump_arena(); port_report(); exit(0); }
     port_frames++;
+    fps_log();
     gs_vsync();
     port_window_frame();
     port_vsync_callback();

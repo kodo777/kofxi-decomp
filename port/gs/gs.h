@@ -18,4 +18,8 @@ int gs_display(u32 *rgba, int *w, int *h);  /* the merged display output, 32-bit
 int gs_png_write(const char *path, const u32 *rgba, int w, int h);
 void gs_png_at(unsigned frame, const char *path);   /* --png N OUT: write the display at sceGsSyncV call N */
 void gs_report(void);                       /* end-of-run statistics (primitive and register counts, unsupported features) */
+#include <stddef.h>
+size_t gs_state_size(void);                 /* the whole GS state as bytes (PORT_GSREC's state.bin, gsreplay's replay start) */
+void gs_state_save(void *buf);
+void gs_state_load(const void *buf);
 #endif

@@ -10,6 +10,8 @@
 /* ---------------------------------------------------------------- local memory: 4 MB, 1M words */
 static u32 vram[1 << 20];
 #define VWORDS (1u << 20)
+static FILE *rec; static unsigned rec_end;   /* PORT_GSREC (below, before gs_gif) */
+static void rec_put(unsigned type, const void *p, u32 n);
 
 enum { CT32 = 0x00, CT24 = 0x01, CT16 = 0x02, CT16S = 0x0A, T8 = 0x13, T4 = 0x14, T8H = 0x1B, T4HL = 0x24, T4HH = 0x2C,
        Z32 = 0x30, Z24 = 0x31, Z16 = 0x32, Z16S = 0x3A };
@@ -59,7 +61,7 @@ static inline u32 a4(u32 bp, u32 bw, u32 x, u32 y)
     return ((blk * 64 + c * 16) * 8 + n) & (8 * VWORDS - 1);
 }
 
-static u32 px_read(u32 psm, u32 bp, u32 bw, u32 x, u32 y)
+static inline u32 px_read(u32 psm, u32 bp, u32 bw, u32 x, u32 y)
 {
     x &= 2047; y &= 2047;
     switch (psm) {
@@ -73,7 +75,7 @@ static u32 px_read(u32 psm, u32 bp, u32 bw, u32 x, u32 y)
     }
     return 0;
 }
-static void px_write(u32 psm, u32 bp, u32 bw, u32 x, u32 y, u32 v, u32 keep)   /* keep: bits of the old value to keep */
+static inline void px_write(u32 psm, u32 bp, u32 bw, u32 x, u32 y, u32 v, u32 keep)   /* keep: bits of the old value to keep */
 {
     x &= 2047; y &= 2047;
     switch (psm) {
@@ -178,6 +180,7 @@ static void xfer_start(void)
    fewer than n once the area is exhausted (the hardware would leave the EE waiting on an empty FIFO). */
 u32 gs_read(void *dst, u32 n)
 {
+    if (rec) rec_put(4, &n, 4);
     u8 *d = (u8 *)dst; u32 k = 0, bits = psm_bits(xr.psm);
     while (k < n) {
         if (rn == 0) {                                /* the next pixel (two for 4-bit formats) into rbuf */
@@ -301,7 +304,7 @@ static float pix_q = 1.0f;
 static int filter_linear(const Draw *d)
 {
     float lod = (float)d->lodk / 16.0f;
-    if (!d->lcm) { float q = pix_q < 0 ? -pix_q : pix_q; if (q > 0) lod += -log2f(q) * (float)(1 << d->lodl); }
+    if (!d->lcm) { float q = pix_q < 0 ? -pix_q : pix_q; if (q > 0 && q != 1.0f) lod += -log2f(q) * (float)(1 << d->lodl); }
     if (lod <= 0.0f) return (int)d->mmag;
     return d->mmin == 1 || d->mmin == 4 || d->mmin == 5;
 }
@@ -466,7 +469,7 @@ static void draw_triangle(const Vtx *a, const Vtx *b, const Vtx *c)
     if (maxx > d.sx1) maxx = d.sx1;
     if (miny < d.sy0) miny = d.sy0;
     if (maxy > d.sy1) maxy = d.sy1;
-    float S[3], T[3], Q[3];
+    float S[3], T[3], Q[3], aabs = fabsf(area);
     for (int i = 0; i < 3; i++) {
         if (d.fst) { U[i] = (float)v[i]->u; W[i] = (float)v[i]->v; }
         S[i] = v[i]->s; T[i] = v[i]->t; Q[i] = v[i]->q;
@@ -485,7 +488,7 @@ static void draw_triangle(const Vtx *a, const Vtx *b, const Vtx *c)
                 if (area < 0) { ex = -ex; ey = -ey; }
                 if (!((ey == 0 && ex < 0) || ey > 0)) { inside = 0; break; }
             }
-            l[i] = e / fabsf(area);
+            l[i] = e / aabs;
         }
         if (!inside) continue;
         int r, g, bb, al, f; u32 z;
@@ -643,8 +646,57 @@ static void gif_qword(u64 lo, u64 hi)
     }
 }
 
+/* PORT_GSREC=DIR[:FROM[:N]] (profiling and rasterizer regression checks, docs/PORT.md 'Speed'): from sceGsSyncV call FROM
+   (default 3960) for N vsyncs (default 360), DIR/state.bin gets the whole GS state (every static of this file that a replay
+   reads: local memory, registers, CLUT, transfer and GIF unpacker state) and DIR/stream.bin the inputs in gsreplay's record
+   format: 0 transfer, 1 vsync, 2 privileged register write (u32 offset, u64 value), 4 local-to-host read (u32 byte count).
+   `gsreplay DIR OUT` then runs the same GS work without the game, deterministically (the game run is not: timing). */
+#define STATE_PARTS(X) X(vram) X(gs) X(clut) X(cbp0) X(cbp1) X(xf) X(xr) X(rbuf) X(rn) X(xbuf) X(xn) X(xnib) X(vq) X(nv) X(pix_q) X(gif)
+static void rec_put(unsigned type, const void *p, u32 n)
+{
+    unsigned char t = (unsigned char)type;
+    if (fwrite(&t, 1, 1, rec) != 1 || fwrite(&n, 4, 1, rec) != 1 || (n && fwrite(p, 1, n, rec) != n)) { port_log("gs: PORT_GSREC write failed"); exit(2); }
+}
+size_t gs_state_size(void)
+{
+    size_t n = 0;
+#define SZ(v) n += sizeof v;
+    STATE_PARTS(SZ)
+    return n;
+}
+void gs_state_save(void *buf) { unsigned char *b = buf;
+#define SV(v) memcpy(b, &v, sizeof v); b += sizeof v;
+    STATE_PARTS(SV) }
+void gs_state_load(const void *buf) { const unsigned char *b = buf;
+#define LD(v) memcpy(&v, b, sizeof v); b += sizeof v;
+    STATE_PARTS(LD) }
+static void rec_vsync(void)
+{
+    static int on = -1; static unsigned from = 3960, cnt = 360; static char dir[512];
+    if (on < 0) {
+        const char *e = getenv("PORT_GSREC"); on = 0;
+        if (e) { snprintf(dir, sizeof dir, "%s", e); char *c = strchr(dir, ':'); if (c) { *c = 0; sscanf(c + 1, "%u:%u", &from, &cnt); } on = 1; }
+    }
+    if (on != 1) return;
+    if (rec) {
+        rec_put(1, NULL, 0);
+        if (port_frames >= rec_end) { fclose(rec); rec = NULL; on = 0; port_log("gs: PORT_GSREC: %u vsyncs recorded in %s", cnt, dir); }
+        return;
+    }
+    if (port_frames != from) return;
+    char p[600]; size_t n = gs_state_size(); void *b = malloc(n); gs_state_save(b);
+    snprintf(p, sizeof p, "%s/state.bin", dir); FILE *f = fopen(p, "wb");
+    if (!f || fwrite(b, 1, n, f) != n || fclose(f)) { port_log("gs: cannot write %s", p); exit(2); }
+    free(b);
+    snprintf(p, sizeof p, "%s/stream.bin", dir); rec = fopen(p, "wb");
+    if (!rec) { port_log("gs: cannot write %s", p); exit(2); }
+    rec_end = from + cnt;
+    port_log("gs: PORT_GSREC: state at vsync %u written to %s (%zu bytes)", from, dir, n);
+}
+
 void gs_gif(u32 addr, u32 qwc)
 {
+    if (rec) rec_put(0, (const void *)(unsigned long)addr, qwc * 16);
     const u64 *q = (const u64 *)(unsigned long)addr;
     /* a send that starts inside an unfinished PACKED/REGLIST tag: the producer's NLOOP/NREG did not match its data (an IMAGE tag
        continued by the next send is normal: sceGsExecLoadImage sends the tag, then the image). Reported once, with the caller. */
@@ -659,7 +711,11 @@ void gs_gif(u32 addr, u32 qwc)
 /* PMODE..BGCOLOR (0x0000-0x00E0) at their offset >> 4; CSR, IMR, BUSDIR, SIGLBLID (0x1000-0x1080) from slot 0x80 (they used
    to share slots 0..8 with PMODE..DISPLAY1: a CSR write cleared PMODE; the game never wrote them, a dump replay does) */
 static u32 priv_slot(u32 reg_) { return reg_ < 0x1000 ? (reg_ >> 4) & 0x7F : 0x80 | ((reg_ >> 4) & 0x7F); }
-void gs_priv_write(u32 reg_, u64 v) { gs.priv[priv_slot(reg_)] = v; }
+void gs_priv_write(u32 reg_, u64 v)
+{
+    if (rec) { unsigned char b[12]; memcpy(b, &reg_, 4); memcpy(b + 4, &v, 8); rec_put(2, b, 12); }
+    gs.priv[priv_slot(reg_)] = v;
+}
 u64 gs_priv_read(u32 reg_) { return gs.priv[priv_slot(reg_)]; }
 u32 *gs_vram(void) { return vram; }               /* the 4 MB local memory, hardware-addressed (scripts/check1.py loads a dump's) */
 
@@ -747,6 +803,7 @@ void gs_png_at(unsigned frame, const char *path) { if (npngs < 64) { pngs[npngs]
 void gs_vsync(void)
 {
     st.frames++;
+    rec_vsync();
     {   /* GS_VRAM_AT=N:PATH (debugging, check 1): the 4 MB local memory at sceGsSyncV call N, in GS address order */
         static int vat = -2; static unsigned vframe; static char vpath[512];
         if (vat == -2) { const char *e = getenv("GS_VRAM_AT"); vat = -1; if (e && sscanf(e, "%u:%511s", &vframe, vpath) == 2) vat = 1; }
