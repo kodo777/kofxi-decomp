@@ -914,7 +914,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 902 | 0x3411b0 | scene_GalleryViewerBuildTilePacket | 752 | leaf | - |  | matched | done before the queue existed |
 | 903 | 0x3231a0 | director_setBattleDepthRamp | 848 | leaf | fpu |  | matched | src/fun_003231a0.c |
 | 904 | 0x18ec60 | file_parseCharResSections | 864 | leaf | rodata1 |  | matched | src/fun_0018ec60.c |
-| 905 | 0x31a9d0 | FUN_0031a9d0 | 896 | leaf | fpu |  | todo |  |
+| 905 | 0x31a9d0 | FUN_0031a9d0 | 896 | leaf | fpu |  | failed | best 95.7% (884/884 bytes, 6 attempts): only registers and x/y int-to-float order left. Found: (u32 w,h; u16 angle; rot=angle*360/36000u; crash via pack(1) struct); clip as two ifs '(left>640//right<0)' and '(top>480//bottom<0)' gives the bgezl/copied-slot shape (one 4-term // does not); reassigning param x=(float)x+hw AFTER cy/top/bottom gives the mfc1+nop placement. Left: target converts x before y (try separate cx variable in that order, or x/y as a different statement shape), then hh/cx share a4 and e sits in a5 (ours a4). |
 | 906 | 0x31ad50 | FUN_0031ad50 | 896 | leaf | fpu |  | todo |  |
 | 907 | 0x31eb30 | FUN_0031eb30 | 896 | leaf | - |  | matched | src/fun_0031eb30.c |
 | 908 | 0x20b020 | FUN_0020b020 | 976 | leaf | - |  | matched | src/fun_0020b020.c |
