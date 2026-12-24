@@ -324,7 +324,7 @@ Steps (status 2026-12-19):
 5. Done (2026-12-20): iterate on traps until the frame loop:
    - done: libc, SIF/IOP (reboot, module loads; network adapter and HDD absent), libgraph GParam/ResetGraph/SetDefDrawEnv/
      SyncV/SyncVCallback, DMA reset/GetChan/PutDrawEnv, libpad (port 0 DualShock 2 analog, port 1 empty), libcdvd (sector
-     reads by LSN through the game's own disc table; ReadClock, pinned with `PORT_CLOCK=YYYY-MM-DDTHH:MM:SS`), libsdr
+     reads by LSN through the game's own disc table; ReadClock, pinned by default to 2006-07-27 12:00:00, `PORT_CLOCK=YYYY-MM-DDTHH:MM:SS` or `PORT_CLOCK=now`: 'Determinism'), libsdr
      (accepted silently), CRI ADX (ADXF partitions over KOFXIBGM.AFS, the only AFS; silent ADXT players), malloc;
    - 2026-12-19, exploration mode (`PORT_STUBS=log PORT_ATTEMPTS=explore`): 1200 frames without a trap; the frame loop
      (scene_dispatch) runs from frame 153. Reached on the way: 27 stubs and 14 unverified non-matching attempts (the report
@@ -611,8 +611,8 @@ Measured 2026-12-24, headless (no window, no pacing), demo fight frames 3961-432
 - Flags: game C `-O2 -g -msse2 -mfpmath=sse` (GAMECC), runtime `-O2 -g` (HOSTFLAGS), gs/gs.c and gsreplay `-O3` (GSOPT).
 - gprof of one fight stretch (two `-pg` runs to 3960 and 4320, flat profiles subtracted): the rasterizer in gs/gs.c is ~98%
   (pixel 43%, draw_triangle 27%, px_read 18%, vertex 5%, texel 3%); game logic, GIF unpacking and the platform are each under 2%.
-  The game run is not deterministic from ~3360 (two runs of one binary give different frames), so changes to the GS are checked
-  on a recording instead:
+  GS changes are checked on a recording (the game run was not deterministic when this was measured; it is now, see
+  'Determinism', and a recording still isolates the GS):
 - `PORT_GSREC=DIR[:FROM[:N]]` (default 3960:360) writes DIR/state.bin (the whole GS state at vsync FROM) and DIR/stream.bin (every
   GS input after it); `build/port/gsreplay DIR OUT` replays it deterministically and prints its CPU time (vsyncs/s);
   `GSREPLAY_EVERY=N` writes every N-th frame (0: none), `GSREPLAY_VRAM_OUT=PATH` the final local memory. A speed change must
@@ -623,4 +623,26 @@ Measured 2026-12-24, headless (no window, no pacing), demo fight frames 3961-432
   (output identical). Not taken: `-march=native -ffp-contract=off` (51.8, ties the binary to the build machine). What is left
   is spread over texel fetch (one switch per texel), px_write (1.8 calls per pixel: Z and colour) and the bounding-box edge
   tests; anything further is a renderer change (spans instead of the bounding box, per-format pixel functions).
+
+## Determinism
+
+Identical inputs (--pad, --key, --frames, the disc image, the binary) give identical runs: arena, scratchpad and GS local memory
+equal at every vsync. Checked 2026-12-24 with `PORT_HASHLOG=FILE` (per frame: a 64-bit hash of each MB of the arena, the
+scratchpad, and each MB of GS local memory; first differing frame and chunk, then `--dump-at N` from two runs and a diff of the
+dumps to find the writer). Two causes, both fixed:
+- The RTC: sceCdReadClock returned the host's local time unless PORT_CLOCK was set, and sys_main seeds rand from it, so runs
+  started in different seconds differed from frame 0 (rand state at 0x300000-0x3FFFFF; runs started in the same second
+  agreed, which hid it). Now pinned by default to 2006-07-27 12:00:00; `PORT_CLOCK=now` takes the host time.
+- The host stack: game code stores addresses of its locals in game memory (14 words in the 0x118-byte entries of g_1da4df0
+  from frame 3727 of the attract run: 0xFFC03470 in one run, 0xFFA29840 in the other), and the host stack moves with ASLR and
+  with the size of the environment and argv. sys_main now runs on its own 8 MB stack mapped at 0x6F000000 (ps2rt.c,
+  makecontext/swapcontext).
+- Also: Timer 0 (T0_COUNT) was the host's monotonic clock; it is now a function of the frame number and the reads in the
+  frame (the game's only read, at the end of sys_main's loop, discards the value).
+Not covered: --window input (the keyboard and gamepad) and its pacing, which are real time by nature.
+Check: `scripts/portdet.sh [FRAMES]` (default 600, ~35 s; run by scripts/test-batch.sh on every pass): builds the port if out of
+date, runs it twice one after the other (the second with a 5000-byte larger environment and a longer argv) and compares the
+hash logs; exit 1 names the first differing frame and memory. Negative control: `PORTDET_RUN2_ENV=PORT_CLOCK=now
+scripts/portdet.sh 60` fails at frame 0. Confirmed 2026-12-24 on two sequential 7200-frame attract runs and two Practice-route
+runs to 4700 (see docs/LOG.md).
 

@@ -7,16 +7,15 @@
 #include "../gs/gs.h"
 
 static FILE *iso;
-static struct timespec t0;
 
 void port_platform_init(const char *path)
 {
     if (!(iso = fopen(path, "rb"))) { fprintf(stderr, "port: cannot open the disc image %s\n", path); exit(2); }
-    clock_gettime(CLOCK_MONOTONIC, &t0);
 }
 
-/* Timer 0 counts BUSCLK/256 (576 kHz) in 16 bits (sys_main sets T0_MODE = 0x83). M0: the wall clock; a statcheck build will
-   make it a function of the frame number (docs/PORT-DESIGN.md section 3). */
+/* Timer 0 counts BUSCLK/256 (576 kHz) in 16 bits (sys_main sets T0_MODE = 0x83). A function of the frame number (9600
+   counts per 60 Hz frame) and of the reads within the frame, not the wall clock: runs are deterministic (docs/PORT.md
+   'Determinism'). The game's only read (sys_main, end of the frame loop) discards the value. */
 int port_disc_read(unsigned int lsn, unsigned int nsect, void *buf)
 {
     if (fseeko(iso, (off_t)lsn * 2048, SEEK_SET) || fread(buf, 2048, nsect, iso) != nsect) return 0;
@@ -66,9 +65,9 @@ int port_disc_find(const char *path, unsigned int *lsn, unsigned int *size)
 
 static unsigned int timer0(void)
 {
-    struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t);
-    unsigned long long ns = (unsigned long long)(t.tv_sec - t0.tv_sec) * 1000000000ull + (unsigned long long)(t.tv_nsec - t0.tv_nsec);
-    return (unsigned int)(ns * 576 / 1000000) & 0xFFFF;
+    static unsigned int frame, reads;
+    if (frame != port_frames) { frame = port_frames; reads = 0; }
+    return (frame * 9600u + ++reads) & 0xFFFF;
 }
 
 unsigned int ee_hw_read32(unsigned int addr)
@@ -139,8 +138,34 @@ static void fps_log(void)
     last = now;
 }
 
+/* PORT_HASHLOG=FILE (determinism checks, docs/PORT.md 'Determinism'): one line per frame, the frame number and a 64-bit hash of
+   each 1 MB of the arena (0x100000-0x2000000, 31 chunks) and of the scratchpad, then of GS local memory (4 x 1 MB), taken at the vsync before anything else runs */
+static void hash_log(void)
+{
+    static FILE *f; static int on = -1;
+    if (on < 0) { const char *e = getenv("PORT_HASHLOG"); on = 0; if (e) { f = fopen(e, "w"); if (!f) { port_log("cannot write %s", e); exit(2); } on = 1; } }
+    if (!on) return;
+    fprintf(f, "%u", port_frames);
+    for (unsigned c = 0; c <= 31; c++) {
+        const unsigned long long *w = (const unsigned long long *)(c < 31 ? 0x100000 + c * 0x100000ul : 0x70000000ul);
+        unsigned n = (c < 31 ? 0x100000 : 0x4000) / 8; unsigned long long h = 0x9E3779B97F4A7C15ull;
+        for (unsigned i = 0; i < n; i++) h = (h ^ w[i]) * 0x100000001B3ull + i;
+        fprintf(f, " %016llx", h);
+    }
+    {   /* GS local memory: 4 MB in 4 chunks */
+        const unsigned long long *w = (const unsigned long long *)gs_vram();
+        for (unsigned c = 0; c < 4; c++) {
+            unsigned long long h = 0x9E3779B97F4A7C15ull;
+            for (unsigned i = 0; i < 0x100000 / 8; i++) h = (h ^ w[c * 0x20000 + i]) * 0x100000001B3ull + i;
+            fprintf(f, " %016llx", h);
+        }
+    }
+    fputc('\n', f); fflush(f);
+}
+
 void port_frame(void)
 {
+    hash_log();
     if (port_dump_out && port_frames + 1 == port_dump_at) { dump_arena(); port_report(); exit(0); }
     port_frames++;
     fps_log();

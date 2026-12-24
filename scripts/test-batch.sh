@@ -70,9 +70,11 @@ if [ -z "${TB_INNER:-}" ]; then
       sc=$(python3 -I scripts/standin_check.py 2>&1); src=$?
       hw=$(python3 -I scripts/hwcensus.py --check 2>&1); hrc=$?
       [ $hrc = 0 ] || { echo "FAIL: hw census: raw or computed EE hardware accesses in game C:"; echo "$hw" | grep -v '^#' | head -10 | sed 's/^/    /'; src=1; }
+      pd=$(scripts/portdet.sh 2>&1); pdc=$?
+      case $pdc in 0) echo "ok: ${pd##*# }"; pdc=0;; 3) echo "note: ${pd##*# }"; pdc=0;; *) echo "FAIL: ${pd##*# }"; pdc=1;; esac
       [ $src = 0 ] || { echo "FAIL: stand-in check: a stand-in reaches shared gameplay state:"; echo "$sc" | grep '^FAIL' | head -10 | sed 's/^/    /'; }
       [ $rrc = 0 ] || { echo "FAIL: regen check (generated files stale):"; echo "$rg" | sed 's/^/    /' | head -12; }
-      [ $prc = 0 ] && [ $rrc = 0 ] && [ $src = 0 ] && { echo "ok: passthrough census: ${pt##*# passthrough census: }"; echo "ok: ${rg##*# }"; echo "ok: ${sc##*# }"; echo "quick: no scenario needed for the files changed (test-batch.sh --full runs everything)"; exit 0; }
+      [ $prc = 0 ] && [ $rrc = 0 ] && [ $src = 0 ] && [ $pdc = 0 ] && { echo "ok: passthrough census: ${pt##*# passthrough census: }"; echo "ok: ${rg##*# }"; echo "ok: ${sc##*# }"; echo "quick: no scenario needed for the files changed (test-batch.sh --full runs everything)"; exit 0; }
       [ $prc = 0 ] || { echo "FAIL: passthrough census: new findings, not in config/passthrough_known.tsv:"; echo "$pt" | grep -v '^#' | head -20 | sed 's/^/    /'; }
       echo "SOME FAILED (quick: none)"; exit 1
     fi
@@ -1309,6 +1311,10 @@ pt=$(python3 -I scripts/passthrough_census.py --check 2>&1); rc=$?
 # ---- every run: EE hardware accesses of game C go through the platform layer (scripts/hwcensus.py: a raw literal or symbol at a register address faults in the port) ----
 hw=$(python3 -I scripts/hwcensus.py --check 2>&1); rc=$?
 [ $rc = 0 ] && ok "hw census: ${hw##*# hw census: }" || { bad "hw census: raw or computed EE hardware accesses in game C (exit $rc):"; echo "$hw" | grep -v '^#' | head -20 | sed 's/^/    /'; }
+# ---- every run (~35 s): the port is deterministic (scripts/portdet.sh: two runs of 600 frames, identical arena/GS hashes every frame;
+#      skipped without port/local.cfg) ----
+pd=$(scripts/portdet.sh 2>&1); rc=$?
+case $rc in 0) ok "port determinism: ${pd##*# port determinism: }";; 3) echo "  note: ${pd##*# }";; *) bad "port determinism: ${pd##*# port determinism: }";; esac
 # ---- every run: generated files of the real tree against their inputs (scripts/regen_check.sh: splat.yaml, symbol_addrs.txt; a merge must regenerate them) ----
 rg=$(scripts/regen_check.sh 2>&1); rc=$?
 [ $rc = 0 ] && ok "regen check: ${rg##*# regen check: }" || { bad "regen check (exit $rc): generated files stale:"; echo "$rg" | head -12 | sed 's/^/    /'; }

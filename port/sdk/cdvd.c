@@ -26,14 +26,17 @@ int FUN_0011c3a8(unsigned int lsn, unsigned int nsect, unsigned int buf, void *m
 }
 
 /* sceCdReadClock(clock): stat, second, minute, hour, pad, day, month, year in BCD (the PS2 keeps local time; this disc is
-   Japanese). sys_main seeds rand from it. PORT_CLOCK=YYYY-MM-DDTHH:MM:SS pins it (reproducible runs, the capture comparison). */
+   Japanese). sys_main seeds rand from it, so it decides every random choice of a run: it is pinned by default to
+   2006-07-27 12:00:00 (docs/PORT.md 'Determinism': identical inputs give identical runs). PORT_CLOCK=YYYY-MM-DDTHH:MM:SS
+   pins another time (the capture comparison), PORT_CLOCK=now takes the host's local time. */
 static unsigned char bcd(int v) { return (unsigned char)((v / 10) << 4 | v % 10); }
 int FUN_0011ca10(unsigned char *c)
 {
     struct tm tm; time_t now = time(0);
     const char *pin = getenv("PORT_CLOCK");
+    if (!pin) pin = "2006-07-27T12:00:00";
     localtime_r(&now, &tm);
-    if (pin) {
+    if (strcmp(pin, "now")) {
         memset(&tm, 0, sizeof tm);
         if (sscanf(pin, "%d-%d-%dT%d:%d:%d", &tm.tm_year, &tm.tm_mon, &tm.tm_mday, &tm.tm_hour, &tm.tm_min, &tm.tm_sec) != 6) {
             fprintf(stderr, "port: PORT_CLOCK must be YYYY-MM-DDTHH:MM:SS\n"); exit(2);
