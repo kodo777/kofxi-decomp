@@ -1,11 +1,4 @@
-/* NON-MATCHING best attempt: best 99.8% (was 99.0%): only an a0/a1 swap is left (16 words): g_1dde8a0 in a1, g_1dde8a0 & 1 in a0; target the reverse. Gains: plain unsigned short i,j with ++ and no casts (raw increment, andi per use, daddiu for j=1), no opt_unpromotetypes pragma (explain/colorsolve work now), g_1dde8c8 <= t and n > 15 in clamp 2, i < 6 in loop 2b, D_003D3170 label. TRY FIRST (untested, a hook stop came before the check): default case call FUN_0033c460(g_1dde8a0) instead of PORT_ONLY(0): a0 seems to still hold g_1dde8a0 there in the target, which would tie it to a0 (MATCHING-TIPS: allocator avoids a0 = a later call takes it unchanged); the source comment on that call may be wrong. No gain: flag as block/function-level int, assigned in the condition, or a shared multi-def int/ushort (still a temp, n97 before n82 in colorsolve); inline helper with int bits (same swap), with ushort bits (g in a0 but extra andi 0xffff, 98.5%); b as a local too (slot moved, not copied); ushort gv; opt_propagation off, opt_lifetimes off (worse). */
-/* NON-MATCHING best attempt: no further gain beyond 99.0%: local gv as unsigned short/int/uint/register/long (condition chain or all reads) stays 97.8-99.0%; g_1dde8a0 remains a1 vs target a0. */
-/* NON-MATCHING best attempt: best 99.0%: D_ labels for table offsets + inline (g_1dde8a0 & 2) conditions. No gain from removing unused b, inline a, a as uchar/separate assignment, local gv for conditions/all reads, or j as long/unsigned/short; g stays a1 vs target a0 and j addiu vs daddiu. */
-/* NON-MATCHING best attempt: best 99.0% (was 98.8%): use original D_003D317C/31A0/31AC/3260/326C/3278/3284/32D8 symbol names for D_3D30B0+offset expressions, fixing all reloc names. Remaining: g_1dde8a0 in a1 vs target a0 (whole a/b condition chain), daddiu vs addiu for j=1, slti v0 vs at in loop4 and one nop; local gv and j type variants did not improve. */
-/* NON-MATCHING best attempt: best 98.8% (was 98.2%): inline (g_1dde8a0 & 2) at the second/third b conditions and final else-if instead of reusing local b; fixes b CSE branch offsets (98.2->98.8). Left: g_1dde8a0 in a1 vs target a0, D_003D3260.. reloc symbol names vs D_3D30B0+off, daddiu vs addiu for j=1, loop4 slt at/v0 swap and one nop. */
-/* NON-MATCHING best attempt: best 98.2%: int i,j counters with (unsigned short) casts at every use and j=(unsigned short)(j+1) (94.2 -> 95.3%: target keeps raw j/i in s3/s2, andi at each use), i=j init in loop 1, a separate unsigned short k for the switch draw index plus j++ before i++ in loops 1/2b (95.3 -> 98.2%). Left: g_1dde8a0 sits in a1 (target a0) in the a/b condition chain and target has one extra 'andi v1,a0,2' there (b recomputed, not CSE'd: try g_1dde8a0 & 2 inline at its second use, which also fixes all the +4 branch offsets); loop 1 j=1 is daddiu in target (addiu ours); one extra nop at word 218 (loop 2b entry); loop 4 bound compares t-g_1dde8c8 with regs swapped (slt at,v1,v0). */
 #include "symbols.h"
-#include "port.h"
 
 extern char D_3D30B0[];
 extern char D_003D3170[], D_003D317C[], D_003D31A0[], D_003D31AC[], D_003D3260[], D_003D326C[], D_003D3278[], D_003D3284[], D_003D32D8[];
@@ -20,7 +13,7 @@ extern char D_3D3480[];
 extern char D_3D35C0[];
 extern void gfx_drawUiPart(void *, int, int);
 extern void gfx_drawUiPartAlpha(void *, int, int, unsigned char);
-extern void FUN_0033c460(); /* old-style on purpose: one call passes nothing (port.h PORT_ONLY) */
+extern void FUN_0033c460(int);
 
 /* FUN_0033bb40 0x33BB40, 1728 bytes */
 struct L33 { unsigned short a, cnt, e[1]; };
@@ -78,9 +71,7 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
         default:
             k = 36;
             if (!(flag & 0xff)) {
-                /* the original passes no argument: FUN_0033c460 gets whatever gfx_drawUiPart left in a0 (it compares the low
-                   byte with a table); the port passes 0, as FUN_0033d070's default case does */
-                FUN_0033c460(PORT_ONLY(0));
+                FUN_0033c460(g_1dde8a0);
             }
             flag = 1;
         draw:
