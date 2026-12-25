@@ -159,28 +159,14 @@ BASE=$ROOT/build/test-batch; WT=$BASE/wt; mkdir -p "$BASE"
 GX=$(git config --get core.excludesFile 2>/dev/null || echo "${XDG_CONFIG_HOME:-$HOME/.config}/git/ignore"); GX=${GX/#\~/$HOME}
 { printf '.venv\nanalysis\norig\ntools/bin\ntools/dl\ntools/mwccgap\ntools/wibo\n'; [ -f "$GX" ] && cat "$GX"; } > "$BASE/excludes"; export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.excludesFile GIT_CONFIG_VALUE_0="$BASE/excludes"
 
-# provision SRC DST: give checkout DST the ignored build inputs of checkout SRC (each step only if DST lacks it, so it is safe to repeat):
-# analysis, .venv and tools/ entries symlinked (read-only use), build outputs (not permuter/test/stray/scratch dirs or nested worktrees), asm,
-# assets and include/macro.inc copied (reflink where possible; copied build outputs get fresh mtimes, so make does not rebuild them)
-provision() {
-  local S=$1 D=$2 d c f b
-  [ -e "$D/orig" ] || ln -s "$S/orig" "$D/orig"; [ -e "$S/analysis" ] && { [ -e "$D/analysis" ] || ln -s "$S/analysis" "$D/analysis"; }; [ -e "$D/.venv" ] || ln -s "$S/.venv" "$D/.venv"
-  for d in bin dl mwccgap; do [ -e "$D/tools/$d" ] || ln -s "$S/tools/$d" "$D/tools/$d"; done
-  for c in "$S"/tools/compilers/*; do b=$(basename "$c"); [ "$b" = .gitkeep ] || [ -e "$D/tools/compilers/$b" ] || ln -s "$c" "$D/tools/compilers/$b"; done
-  [ -d "$S/tools/wibo" ] && { [ -e "$D/tools/wibo" ] || ln -s "$S/tools/wibo" "$D/tools/wibo"; }
-  mkdir -p "$D/build"
-  for f in "$S"/build/*; do b=$(basename "$f")
-    case "$b" in permuter|permuter_seeds|permuter_queue.tsv|test-batch|stray|scratch|batch.lock) continue;; esac
-    [ -e "$f/.git" ] && continue                      # a nested worktree (e.g. build/wt-*)
-    [ -e "$D/build/$b" ] || cp -r --reflink=auto "$f" "$D/build/"
-  done
-  for d in asm assets; do [ -e "$D/$d" ] || cp -r --reflink=auto "$S/$d" "$D/$d"; done
-  [ -e "$D/include/macro.inc" ] || cp --reflink=auto "$S/include/macro.inc" "$D/include/macro.inc"
-}
+# provision SRC DST: set up checkout DST with scripts/wt_setup.sh (tools and inputs symlinked from SRC, the shared read-only data
+# (build/fnstat, build/mipsdiff images and argument dumps) symlinked from SRC, everything else built from scratch: make split + verify).
+# Before 2026-12-25 it copied SRC's build/ (12-35 GB per checkout on this filesystem).
+provision() { "$ROOT/scripts/wt_setup.sh" "$2" --src "$1" | sed 's/^/  /'; return "${PIPESTATUS[0]}"; }
 # run from a linked worktree (git worktree add): it has none of those inputs, so take them from the main checkout first
 MAIN=$(cd "$(git rev-parse --path-format=absolute --git-common-dir)/.." && pwd)
 if [ "$MAIN" != "$ROOT" ] && { [ ! -e "$ROOT/orig" ] || [ ! -e "$ROOT/build/labels.json" ] || [ ! -e "$ROOT/asm" ]; }; then
-  echo "linked worktree: provisioning build inputs from $MAIN ..."; provision "$MAIN" "$ROOT"
+  echo "linked worktree: setting up from $MAIN (scripts/wt_setup.sh) ..."; provision "$MAIN" "$ROOT" || { echo "wt_setup.sh failed for $ROOT"; exit 2; }
 fi
 [ -z "$(git status --porcelain)" ] || { echo "main working tree not clean: the worktree is built from HEAD, commit first"; git status --short | head -5; exit 3; }
 MARK=$BASE/mark; : > "$MARK"; export PYTHONDONTWRITEBYTECODE=1
@@ -203,7 +189,7 @@ if [ $REUSE = 1 ] && [ -d "$WT/.git" -o -f "$WT/.git" ]; then
 else
   [ -e "$WT" ] && { git worktree remove --force "$WT" 2>/dev/null || rm -rf "$WT"; }; git worktree prune
   git worktree add -q --detach "$WT" HEAD || exit 2
-  echo "copying build/ (first run) ..."; provision "$ROOT" "$WT"
+  echo "setting up the test worktree (first run, scripts/wt_setup.sh: built from scratch) ..."; provision "$MAIN" "$WT" || { echo "wt_setup.sh failed for $WT"; exit 2; }
 fi
 cd "$WT" || exit 2; WTHEAD=$(git rev-parse HEAD)
 echo "pre-building (make verify) ..."; make -s verify 2>&1 | tail -1 | sed 's/^/  /'
