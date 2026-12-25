@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 93.9% (size 3256 exact, 2 checks plus explain runs): the 0x316bb0 form carries over: no ow/oh locals; unsigned ue, ve; ve = v + o->h before ue = u + o->w; tile test inline with vis = 1 / if / else-if; ve > (j+1)*256; colours extracted first, then halved in place; unsigned nx. FIXED: the ue/ve sums are sq/lq at 0x130/0x120, all colour/flag slots, the s0-s2 rotation. LEFT: (1) five ue/ve compares are sltu, target slt (words 265 277 300 377 383); (2) packet header d[0]-d[11]: registers and store order (target base t3, words 512-586); (3) order of the 0x70000190 / 0x700000c0 stores at the loop end (763-783); (4) loop-end swap addu s3 / addiu s1 (804-808). NO HELP: signed w,h fields with (unsigned) casts at the float conversions plus int ue/ve (percentage not captured, sums still sw variables, slots 0x20 low); unsigned ow/oh with (int)(u + ow) recomputed at the compares (sw again, 111 words in explain, baseline 134). NOT TRIED: g_1dc0370 = g_700000d0 first, then d = (long *)g_1dc0370 and the volatile reload q as in 0x316bb0; swapped order of the two loop-end DMA tag pairs; permuter on this version */
+/* NON-MATCHING best attempt: best 93.6% (2026-12-25: the 93.9% version compared ue/ve unsigned in the tile test, sltu where the target has slt (mipsdiff: 40 differences, 4 on unmutated seeds); the tile test is now an inline tileVisible() with int ue/ve parameters; mipsdiff VERIFIED 70/70). Earlier note, 93.9% (size 3256 exact, 2 checks plus explain runs): the 0x316bb0 form carries over: no ow/oh locals; unsigned ue, ve; ve = v + o->h before ue = u + o->w; tile test inline with vis = 1 / if / else-if; ve > (j+1)*256; colours extracted first, then halved in place; unsigned nx. FIXED: the ue/ve sums are sq/lq at 0x130/0x120, all colour/flag slots, the s0-s2 rotation. LEFT: (1) five ue/ve compares are sltu, target slt (words 265 277 300 377 383); (2) packet header d[0]-d[11]: registers and store order (target base t3, words 512-586); (3) order of the 0x70000190 / 0x700000c0 stores at the loop end (763-783); (4) loop-end swap addu s3 / addiu s1 (804-808). NO HELP: signed w,h fields with (unsigned) casts at the float conversions plus int ue/ve (percentage not captured, sums still sw variables, slots 0x20 low); unsigned ow/oh with (int)(u + ow) recomputed at the compares (sw again, 111 words in explain, baseline 134). NOT TRIED: g_1dc0370 = g_700000d0 first, then d = (long *)g_1dc0370 and the volatile reload q as in 0x316bb0; swapped order of the two loop-end DMA tag pairs; permuter on this version */
 #define FUN_001014c8 FUN_001014c8_symbols_h
 #define g_1da4790 g_1da4790_symbols_h
 #include "symbols.h"
@@ -33,6 +33,17 @@ typedef struct {
 
 #define CEIL(d, c, e) { float t_ = (e); d = (int)t_; if ((float)c != t_) d++; }
 #define GSY(y) ((int)((y) * 16 + 0x7100 - 0x8000u) * 448 / 480 + 0x8000)
+
+static inline int tileVisible(int ue, int u, int ve, int v, unsigned int i, unsigned int j)
+{
+    int vis = 1;
+
+    if (ue < (int)(i * 256) || u >= (int)((i + 1) * 256))
+        vis = 0;
+    else if (ve < (int)(j * 256) || v >= (int)((j + 1) * 256))
+        vis = 0;
+    return vis;
+}
 
 static inline long clutTag(int n)
 {
@@ -111,11 +122,7 @@ void FUN_00318350(void *arg)
         step = 0x40000;
     for (j = 0; j < ny; j++) {
         for (i = 0; i < nx; i++, tex += step) {
-            vis = 1;
-            if (ue < (int)(i * 256) || u >= (int)((i + 1) * 256))
-                vis = 0;
-            else if (ve < (int)(j * 256) || v >= (int)((j + 1) * 256))
-                vis = 0;
+            vis = tileVisible(ue, u, ve, v, i, j);
             if (vis) {
                 int a0, c, a3;
                 int sx0, sx1, sy0, sy1;

@@ -1,5 +1,3 @@
 # unit	date	base image	source (path@sha1-12)	result: what is left before it can be verified (scripts/mipsdiff/mipsdiff.py --record on a NOT VERIFIED run)
 fun_001770d0	2026-12-21	40aa63456398+bd0c84072d5d+0d55107d26b4	nonmatching/fun_001770d0.c@08fc1766f77a	FUN_001770d0: 200000 runs, 0 differences, 14/30 directions (46.7%)
 fun_00316bb0	2026-12-25	47a18629e173+c334740c2308	nonmatching/fun_00316bb0.c@500dacdc1901	FUN_00316bb0: 5997 runs, 0 differences, 66/70 directions (94.3%)
-fun_003177c0	2026-12-25	40944515cf37+fd970344dc65	nonmatching/fun_003177c0.c@e22145405cd3	FUN_003177c0: 19997 runs, 9 differences, 66/66 directions (100.0%)
-fun_00318350	2026-12-25	33c028451264+f508f335b3d0	nonmatching/fun_00318350.c@df19214b0ca3	FUN_00318350: 19997 runs, 40 differences, 70/70 directions (100.0%)

@@ -88,6 +88,17 @@ Operand order (`addu a,b` vs `b,a`) usually follows the other register differenc
   across a call needs copies (`q = p = &g; p = f(p, ...);`, result unused): without them the stores fold to absolute `%lo(g)`
   addresses (0x155A10; docs/PERM-CLEANUP.md).
 
+## Structural levers (when local variants stop gaining, change the kind of transformation)
+- global <-> local copy; inlined helper or macro <-> call (a `static inline` with `int` parameters converts unsigned arguments:
+  signed compares inside while the caller's variables stay unsigned); struct field <-> array index; switch <-> if-chain;
+  loop form (for / while / do-while, pointer walk vs index, `i++` position); early return <-> single exit; split a statement
+  into temporaries or merge temporaries into one expression.
+- Kept variable vs temporary: a local with one definition is propagated away and spills as a 128-bit `sq`/`lq` temporary;
+  a type conversion at its definition keeps it a variable, spilled with 32-bit `sw`/`lw` in declaration order.
+- Struct members alias each other: stores to one member force reloads of the others; separate globals do not (no reload).
+  The target reloading a neighbour after a store means one struct; a struct grouping alone does not reorder stores.
+- Signedness that fixes registers but turns `slt` into `sltu` is not a gain: the attempt then behaves differently (port).
+
 ## Pragmas (per function: `#pragma push` / setting / `#pragma pop`)
 - Unknown pragmas are silently ignored: a pragma counts only after it changes code.
 - Useful: `opt_propagation off` (= `opt_dead_assignments off` where both help), `opt_unroll_loops off`, `opt_common_subs off`,
