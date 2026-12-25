@@ -7,15 +7,15 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 
 | Range | Units | Prefix | First .. last | filesplit overlap | Reviewed |
 |---|---|---|---|---|---|
-| 0x12E8C0-0x12E930 | 3 | actor | actor_getColorSlotBase .. actor_resetColorEffectIndex | 0x12E830-0x12E9C0 not all matched | - |
+| 0x12E8C0-0x12E930 | 3 | actor | actor_getColorSlotBase .. actor_resetColorEffectIndex | - | - |
 | 0x12E9C0-0x12EEF0 | 5 | gfx | gfx_loadCharaPalettePair .. gfx_cyclePalettes | - | - |
 | 0x12F960-0x12FDF0 | 3 | gfx | gfx_resetDepthCounters .. gfx_nextLayerDepth | - | - |
 | 0x130000-0x130800 | 7 | scene | scene_AttractRanking .. scene_setRankingPages | - | - |
 | 0x130800-0x130B80 | 3 | menu | menu_resetSelectTimers .. menu_buildRandomTeams | - | - |
 | 0x130B80-0x131170 | 6 | scene | scene_ModeSetup .. scene_CharaSelectExit | - | - |
-| 0x131CD0-0x132290 | 3 | menu | menu_hasAnyCharaUnlock .. menu_clearRandomTeamWork | 0x131170-0x1334A0 all matched | - |
-| 0x132290-0x134660 | 5 | scene | scene_CharaSelectMoveCursor .. scene_CharaSelectPickedTeamTask | 0x131170-0x1334A0 all matched | - |
-| 0x137710-0x139D50 | 10 | scene | scene_LeaderSelectCursorTask .. scene_OrderSelectDirectorTask | 0x137260-0x13B890 conflict | - |
+| 0x131CD0-0x132290 | 3 | menu | menu_hasAnyCharaUnlock .. menu_clearRandomTeamWork | 0x131170-0x1325D0 all matched | - |
+| 0x132290-0x134660 | 5 | scene | scene_CharaSelectMoveCursor .. scene_CharaSelectPickedTeamTask | 0x131170-0x1325D0 all matched | - |
+| 0x137710-0x139D50 | 10 | scene | scene_LeaderSelectCursorTask .. scene_OrderSelectDirectorTask | - | - |
 | 0x13B890-0x13D8C0 | 38 | com | com_resetState .. com_getTimeRank | 0x13C980-0x13DA20 not all matched | - |
 | 0x13DA20-0x1419A0 | 53 | com | com_updateRangeZone .. com_checkCondOpDone | 0x13E1D0-0x13E6C0 all matched | - |
 | 0x1427D0-0x142BB0 | 4 | math | math_vectorAngleDeg .. math_wrapDegrees | - | - |
@@ -28,14 +28,14 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x1482E0-0x1491E0 | 21 | bullet | bullet_cmdJumpIfActorSideMemberValue .. bullet_cmdSetBranch200 | - | - |
 | 0x149290-0x149DF0 | 19 | bullet | bullet_cmdClearHoming .. bullet_cmdSetFlag8cBit10 | - | - |
 | 0x14AC40-0x14B730 | 15 | snd | snd_vsyncCallback .. snd_pollMemberBankLoad | 0x14AD20-0x14AF50 all matched; 0x14B090-0x14BA70 not all matched | - |
-| 0x14BA70-0x14C760 | 11 | snd | snd_pollStageBankStub .. snd_updateFrame | 0x14BA80-0x14D080 not all matched | - |
-| 0x14CAF0-0x14CC60 | 3 | snd | snd_playBgmByListIndex .. snd_playBgm | 0x14BA80-0x14D080 not all matched | - |
-| 0x14CCB0-0x14CF30 | 3 | snd | snd_getStageTeamBgmId .. snd_checkSeSlotFree | 0x14BA80-0x14D080 not all matched | - |
+| 0x14BA70-0x14C760 | 11 | snd | snd_pollStageBankStub .. snd_updateFrame | 0x14BA80-0x14BD10 all matched | - |
+| 0x14CAF0-0x14CC60 | 3 | snd | snd_playBgmByListIndex .. snd_playBgm | 0x14CAF0-0x14CC60 all matched | - |
+| 0x14CCB0-0x14CF30 | 3 | snd | snd_getStageTeamBgmId .. snd_checkSeSlotFree | - | - |
 | 0x14D080-0x14D2A0 | 4 | slots | slots_releaseIndex .. slots_releaseAll | - | - |
 | 0x14D2A0-0x14D700 | 4 | snd | snd_getCharaSeOffset .. snd_calcStagePan | - | - |
 | 0x14D7D0-0x14DDF0 | 9 | snd | snd_calcPanGain .. snd_resolveSeCharaGroup1 | - | - |
 | 0x14DEA0-0x14E3F0 | 10 | snd | snd_resolveSeRandomGroup1 .. snd_stepBgmFadeOut | - | - |
-| 0x1502A0-0x1507A0 | 4 | result | result_commitRecordStub .. result_initStreakRankings | 0x14E3F0-0x150940 all matched | - |
+| 0x1502A0-0x1507A0 | 4 | result | result_commitRecordStub .. result_initStreakRankings | - | - |
 | 0x150CC0-0x1520E0 | 4 | stage | stage_createTasks .. stage_drawPanelQuad | 0x150CC0-0x151A70 all matched | - |
 | 0x1520E0-0x152220 | 3 | obj | obj_updateAnimMoveDraw .. obj_clearPartState | - | - |
 | 0x1522E0-0x152810 | 4 | stage | stage_drawObjectQueue .. stage_setEnabled | - | - |
@@ -83,7 +83,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x1731C0-0x173330 | 3 | pad | pad_clearUnflaggedHoldTimes .. pad_clearSlotFlags | - | - |
 | 0x1738A0-0x173C20 | 6 | actor | actor_resetDrawQueue .. actor_copySpriteLayer | - | - |
 | 0x174C70-0x175160 | 3 | hud | hud_drawEntryPrompts .. hud_drawGameEntryPrompts | - | - |
-| 0x1754E0-0x175E70 | 4 | hud | hud_stepEntryCountdown .. hud_drawCredits | 0x175160-0x175E70 all matched | - |
+| 0x1754E0-0x175E70 | 4 | hud | hud_stepEntryCountdown .. hud_drawCredits | - | - |
 | 0x1762F0-0x176930 | 13 | result | result_resetState .. result_createTask | - | - |
 | 0x1769B0-0x176DB0 | 7 | result | result_freeHeapPtr .. result_checkUsesClearMesData | 0x1769F0-0x176AB0 all matched | - |
 | 0x177350-0x1775A0 | 3 | result | result_getNextReadIndex .. result_onUnpackDone | 0x176DB0-0x178560 not all matched | - |
@@ -93,18 +93,18 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x17B4E0-0x17B920 | 7 | scene | scene_Id200 .. scene_Id307_C | - | - |
 | 0x17BB20-0x17BDB0 | 4 | scene | scene_AttractTitle .. scene_Id307_D | - | - |
 | 0x17BF20-0x17C330 | 5 | scene | scene_NameEntry .. scene_NameEntryStepSides | - | - |
-| 0x17D4F0-0x17D790 | 15 | actor | actor_enterMemberState0 .. actor_enterMemberState14 | 0x17C4C0-0x17DAC0 not all matched | - |
-| 0x17D790-0x17DBA0 | 5 | side | side_initDirectorWork .. side_applyPendingTaskStates | 0x17C4C0-0x17DAC0 not all matched | - |
+| 0x17D4F0-0x17D790 | 15 | actor | actor_enterMemberState0 .. actor_enterMemberState14 | - | - |
+| 0x17D790-0x17DBA0 | 5 | side | side_initDirectorWork .. side_applyPendingTaskStates | - | - |
 | 0x17E2D0-0x17E6E0 | 3 | side | side_directorResultPose .. side_directorIdle | - | - |
 | 0x17E790-0x17E940 | 4 | actor | actor_stepAnimAndMove .. actor_clearLinkedPairs | - | - |
 | 0x17E980-0x17F2D0 | 5 | actor | actor_clearBranchCallbacks .. actor_updateLinkedPairs | - | - |
 | 0x17FE30-0x1800D0 | 3 | actor | actor_applyAttackEntry .. actor_resetContactState | - | - |
 | 0x180130-0x181E10 | 21 | actor | actor_applyGuardStunFlags .. actor_branchCondLanded | - | - |
 | 0x181E70-0x1829D0 | 9 | actor | actor_branchCondHitCamEdge .. actor_startBranchScript | - | - |
-| 0x183570-0x1837B0 | 4 | com | com_isMemberAttackInRange .. com_isAnyAttackInRange | 0x1829D0-0x185EB0 not all matched | - |
-| 0x1837B0-0x1847B0 | 6 | actor | actor_getIncomingGuardClass .. actor_resetFlagHandlers | 0x1829D0-0x185EB0 not all matched | - |
-| 0x184DA0-0x1854F0 | 7 | side | side_ageH12Flags .. side_getPartnerCallMember | 0x1829D0-0x185EB0 not all matched | - |
-| 0x185720-0x1859F0 | 5 | side | side_checkShiftRequest .. side_startShiftShortHanded | 0x1829D0-0x185EB0 not all matched | no (2026-12-08): filesplit conflict: inside candidate 0x1829D0-0x185EB0, the real file is larger |
+| 0x183570-0x1837B0 | 4 | com | com_isMemberAttackInRange .. com_isAnyAttackInRange | - | - |
+| 0x1837B0-0x1847B0 | 6 | actor | actor_getIncomingGuardClass .. actor_resetFlagHandlers | - | - |
+| 0x184DA0-0x1854F0 | 7 | side | side_ageH12Flags .. side_getPartnerCallMember | - | - |
+| 0x185720-0x1859F0 | 5 | side | side_checkShiftRequest .. side_startShiftShortHanded | - | no (2026-12-08): filesplit conflict: inside candidate 0x1829D0-0x185EB0, the real file is larger |
 | 0x186450-0x187E30 | 27 | actor | actor_runMemberState7 .. actor_updateGaugesStub | - | - |
 | 0x1884C0-0x189E10 | 36 | actor | actor_checkRunStop .. actor_startAfterimage | - | no (2026-12-08): mixed topic: move checks, then colour effect / anim sub-script / gauge init (maybe two files) |
 | 0x189E60-0x18A160 | 14 | side | side_getSlot1Task .. side_getCharaId | - | - |
@@ -117,18 +117,18 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x18D710-0x18D740 | 3 | snd | snd_getGroup0SeTable .. snd_getGroup4SeTable | - | - |
 | 0x18D740-0x18DA90 | 8 | actor | actor_getCharFrameAttrTable .. actor_getCharAnimAttrTable | - | - |
 | 0x18F460-0x18F5F0 | 3 | file | file_clearLoadBuffers .. file_freeLoadSlots | - | - |
-| 0x1905B0-0x190D20 | 3 | hud | hud_stockCtrlTask .. hud_sideGaugeBarsTask | 0x18FCC0-0x1944E0 not all matched | - |
-| 0x1918C0-0x192DA0 | 15 | hud | hud_sideMessageTask .. hud_isVersusMode | 0x18FCC0-0x1944E0 not all matched | - |
-| 0x193A30-0x193D60 | 5 | scene | scene_Id30ALoop .. scene_Id30ARelease | 0x18FCC0-0x1944E0 not all matched | - |
-| 0x193D60-0x194560 | 15 | actor | actor_resetCollisionQueue .. actor_resolveMutualCatch | 0x18FCC0-0x1944E0 not all matched | - |
+| 0x1905B0-0x190D20 | 3 | hud | hud_stockCtrlTask .. hud_sideGaugeBarsTask | 0x18FCC0-0x193970 not all matched | - |
+| 0x1918C0-0x192DA0 | 15 | hud | hud_sideMessageTask .. hud_isVersusMode | 0x18FCC0-0x193970 not all matched | - |
+| 0x193A30-0x193D60 | 5 | scene | scene_Id30ALoop .. scene_Id30ARelease | - | - |
+| 0x193D60-0x194560 | 15 | actor | actor_resetCollisionQueue .. actor_resolveMutualCatch | - | - |
 | 0x195770-0x195A70 | 4 | actor | actor_boxCheckBit2000OrAttr3To6Flag80Off .. actor_boxCheckStateC00Off | - | - |
 | 0x195BF0-0x196000 | 6 | actor | actor_boxCheckParam4OffAttrBit20 .. actor_boxCheckParam4OnAttrBit20Flag80Off | - | - |
 | 0x1960C0-0x196410 | 5 | actor | actor_boxCheckParam4OnAttrBit20 .. actor_boxCheckParam4On | - | - |
 | 0x196680-0x196750 | 13 | actor | actor_clashCheckRanked .. actor_clashCheckThreshold_4 | - | - |
 | 0x1978B0-0x197F80 | 6 | actor | actor_applyAllPushes .. actor_swapLinkRoles | - | - |
 | 0x197FF0-0x1983B0 | 6 | file | file_resetLoadStatus .. file_isUnpackDone | 0x198140-0x1982C0 all matched | - |
-| 0x19B760-0x19B970 | 5 | gfx | gfx_loadResidentImagesCall .. gfx_drawStringf | 0x19B790-0x19C4D0 not all matched | - |
-| 0x19BE10-0x19C060 | 3 | file | file_createMesDataLoadTask .. file_stepLoadMesFile | 0x19B790-0x19C4D0 not all matched | - |
+| 0x19B760-0x19B970 | 5 | gfx | gfx_loadResidentImagesCall .. gfx_drawStringf | 0x19B790-0x19C4D0 all matched | - |
+| 0x19BE10-0x19C060 | 3 | file | file_createMesDataLoadTask .. file_stepLoadMesFile | 0x19B790-0x19C4D0 all matched | - |
 | 0x19C530-0x19C850 | 14 | actor | actor_setEntry100Type243Visible .. actor_setFlagFCBit0 | - | - |
 | 0x19C960-0x19CCE0 | 14 | actor | actor_setEntry100Type203Dur300_3 .. actor_clearBytes2D4And2FC | - | - |
 | 0x19CD40-0x19CE00 | 4 | actor | actor_setEntry100Type2C0 .. actor_tickEntry100Count | - | - |
@@ -136,9 +136,8 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x19D250-0x19EAE0 | 3 | scene | scene_getBattleOutcome .. scene_dispatchNext | - | - |
 | 0x19EAE0-0x19F060 | 8 | side | side_keepWinnerStub .. side_pickRouteEvent | - | - |
 | 0x19F2D0-0x19F300 | 3 | gfx | gfx_beginOverlayDrawStub .. gfx_setDrawOffsetStub | - | - |
-| 0x19F320-0x19F370 | 5 | gfx | gfx_uploadPaletteStub .. gfx_loadTextureStub | - | - |
-| 0x19F3A0-0x19F3F0 | 5 | gfx | gfx_drawScreenVertsStub .. gfx_submitWorldVertsStub | - | - |
-| 0x19F440-0x19F470 | 3 | gfx | gfx_drawPolygonVertsStub .. gfx_drawPolygonVerts2dStub | - | - |
+| 0x19F310-0x19F380 | 7 | gfx | gfx_setPaletteBankStub .. gfx_setTextureNumStub | - | - |
+| 0x19F3A0-0x19F470 | 13 | gfx | gfx_drawScreenVertsStub .. gfx_drawPolygonVerts2dStub | - | - |
 | 0x19F4E0-0x19F510 | 3 | gfx | gfx_setDarkenLevelStub .. gfx_beginDarkenStub | - | - |
 | 0x19F580-0x19F5D0 | 5 | mem | mem_copy .. mem_setBlocks32 | - | - |
 | 0x19F690-0x19F6C0 | 3 | snd | snd_startSeStub .. snd_setVolumeStub | - | - |
@@ -181,17 +180,17 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x31E4E0-0x31E820 | 4 | gfx | gfx_queueStillDraw .. gfx_setFadeColors | - | - |
 | 0x31EEB0-0x31F1F0 | 3 | gfx | gfx_flushPrintQueue .. gfx_drawBlackOverlay | - | - |
 | 0x31F1F0-0x31F460 | 3 | sys | sys_initGame .. sys_updateFrame | - | - |
-| 0x31FB40-0x31FF90 | 7 | cam | cam_getScrollStepY .. cam_getScrollYModePriority | 0x31F4C0-0x3211F0 not all matched | - |
-| 0x3208D0-0x321890 | 8 | scene | scene_GamePlayResetLoadStep .. scene_GamePlayLoadCommonSpriteStep | 0x31F4C0-0x3211F0 not all matched; 0x321490-0x321890 all matched | - |
+| 0x31FB40-0x31FF90 | 7 | cam | cam_getScrollStepY .. cam_getScrollYModePriority | - | - |
+| 0x3208D0-0x321890 | 8 | scene | scene_GamePlayResetLoadStep .. scene_GamePlayLoadCommonSpriteStep | 0x321490-0x321890 all matched | - |
 | 0x321890-0x321EC0 | 8 | obj | obj_paramLoadVelScale .. obj_paramStep | - | - |
 | 0x322AE0-0x322C00 | 4 | director | director_getBankSpriteBase .. director_resetSlots | - | - |
 | 0x322E60-0x323C60 | 18 | director | director_getSpriteDepth .. director_setQuadUv | - | - |
 | 0x327C80-0x3282B0 | 6 | director | director_ctrlOpUnused .. director_spriteStopChild | - | - |
 | 0x328300-0x328760 | 12 | director | director_ctrlOpWait .. director_spriteOpSetPos | - | - |
 | 0x3287E0-0x328C50 | 12 | director | director_spriteOpSetSize .. director_spriteOpStartScriptTask | - | - |
-| 0x328E10-0x329270 | 7 | scene | scene_GameOver .. scene_Id307_F | 0x328F50-0x32A740 all matched | - |
-| 0x329670-0x329FF0 | 9 | scene | scene_TitleToDemo .. scene_HowToRelease | 0x328F50-0x32A740 all matched | - |
-| 0x329FF0-0x32A250 | 6 | obj | obj_animResetFrame .. obj_animStep | 0x328F50-0x32A740 all matched | - |
+| 0x328E10-0x329270 | 7 | scene | scene_GameOver .. scene_Id307_F | - | - |
+| 0x329670-0x329FF0 | 9 | scene | scene_TitleToDemo .. scene_HowToRelease | - | - |
+| 0x329FF0-0x32A250 | 6 | obj | obj_animResetFrame .. obj_animStep | - | - |
 | 0x32A740-0x32C490 | 61 | obj | obj_animIsLastFrameDone .. obj_scriptOpStartDirectorCtrl | - | - |
 | 0x32C610-0x32C790 | 3 | obj | obj_scriptOpJumpIfPlayerCrossedX .. obj_scriptOpJumpIfDirectorDone | - | - |
 | 0x32C790-0x32D0A0 | 10 | file | file_resetPackSlots .. file_buildCharaUniPath | 0x32C930-0x32CDD0 all matched | - |
@@ -199,19 +198,19 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x32FAF0-0x32FCD0 | 3 | scene | scene_MainMenu_C .. scene_MainMenu_E | - | - |
 | 0x32FCD0-0x3300B0 | 6 | menu | menu_createBackdropTask .. menu_createLastItemTask | - | - |
 | 0x330180-0x330330 | 3 | menu | menu_slideItemOut .. menu_resetItemAnimState | - | - |
-| 0x331460-0x333300 | 9 | scene | scene_MainMenuStartMode .. scene_KeyConfigCursorTask | 0x330970-0x334E00 not all matched | - |
-| 0x333930-0x334C10 | 5 | scene | scene_SoundSettings .. scene_DisplaySettingsItemTask | 0x330970-0x334E00 not all matched | - |
+| 0x331460-0x333300 | 9 | scene | scene_MainMenuStartMode .. scene_KeyConfigCursorTask | 0x331760-0x334E00 not all matched | - |
+| 0x333930-0x334C10 | 5 | scene | scene_SoundSettings .. scene_DisplaySettingsItemTask | 0x331760-0x334E00 not all matched | - |
 | 0x334E00-0x3356C0 | 3 | scene | scene_DisplaySettingsCursorTask .. scene_Records | 0x334F60-0x335420 all matched | - |
 | 0x335B20-0x336500 | 5 | scene | scene_RecordsDrawInitials .. scene_SaveDataMenuCursorTask | 0x3356C0-0x335D40 not all matched | - |
 | 0x336500-0x336880 | 5 | menu | menu_enterCsetScreen .. menu_stepSelectionHorizontal | - | - |
 | 0x3369A0-0x336C10 | 3 | menu | menu_isButtonPressed .. menu_checkButtonWithSound | - | - |
 | 0x336CA0-0x336E10 | 3 | opts | opts_resetDisplay .. opts_resetAllDefaults | - | - |
 | 0x336FE0-0x337E70 | 3 | practice | practice_updateDummy .. practice_updateDummyJump | - | - |
-| 0x339A90-0x339E90 | 3 | pause | pause_practiceSettingsConfirmCharaSelect .. pause_drawPracticeConfirm | 0x3383D0-0x339F20 all matched | - |
+| 0x339A90-0x339E90 | 3 | pause | pause_practiceSettingsConfirmCharaSelect .. pause_drawPracticeConfirm | 0x3392E0-0x339F20 all matched | - |
 | 0x339FF0-0x33A5F0 | 5 | practice | practice_clampOpts .. practice_quitToModeSetup | - | - |
-| 0x33A6F0-0x33AE30 | 11 | practice | practice_reloadFight .. practice_pickRandomStage | 0x33AD30-0x33DDA0 not all matched | - |
-| 0x33B4E0-0x33BA50 | 4 | practice | practice_pauseMenuStub .. practice_applySettingsStub | 0x33AD30-0x33DDA0 not all matched | - |
-| 0x33CFC0-0x33DDA0 | 3 | practice | practice_deleteInputAtCursor .. practice_updateInputComposer | 0x33AD30-0x33DDA0 not all matched | - |
+| 0x33A6F0-0x33AE30 | 11 | practice | practice_reloadFight .. practice_pickRandomStage | - | - |
+| 0x33B4E0-0x33BA50 | 4 | practice | practice_pauseMenuStub .. practice_applySettingsStub | - | - |
+| 0x33CFC0-0x33DDA0 | 3 | practice | practice_deleteInputAtCursor .. practice_updateInputComposer | 0x33BA50-0x33DDA0 not all matched | - |
 | 0x33DF10-0x33E330 | 4 | practice | practice_releaseUnsharedMemberRes .. practice_applyRandomTeams | - | - |
 | 0x33E790-0x3404D0 | 5 | scene | scene_GalleryItemTask .. scene_GalleryPulseValue | 0x33F940-0x340FB0 conflict | - |
 | 0x340680-0x340FB0 | 3 | scene | scene_GalleryDrawThumbSlot .. scene_GalleryViewer | 0x33F940-0x340FB0 conflict | - |
@@ -221,25 +220,25 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x342D00-0x342EE0 | 6 | net | net_resetPingPongBar .. net_isCountedLobbyType | - | - |
 | 0x3430A0-0x343330 | 5 | net | net_isInterfaceUp .. net_initState | - | - |
 | 0x3433F0-0x3437A0 | 9 | net | net_stageDrawTask .. net_sendRequest1140 | - | - |
-| 0x3440D0-0x3443F0 | 5 | net | net_exchangeInputFrame .. net_bootMenuReturnInit | 0x343980-0x344840 all matched | - |
-| 0x344530-0x345850 | 29 | net | net_kddiBootEnter .. net_netcnfDeleteConfirmInit | 0x343980-0x344840 all matched | - |
+| 0x3440D0-0x3443F0 | 5 | net | net_exchangeInputFrame .. net_bootMenuReturnInit | - | - |
+| 0x344530-0x345850 | 29 | net | net_kddiBootEnter .. net_netcnfDeleteConfirmInit | - | - |
 | 0x345A40-0x3465E0 | 19 | net | net_netcnfDeleteWaitLoop .. net_shutdownExit | - | - |
-| 0x3466F0-0x347AA0 | 29 | net | net_errorConfirmLoop .. net_nameEntryInit | 0x346C20-0x349200 not all matched | - |
-| 0x347DD0-0x348960 | 15 | net | net_serverSelectStoreAddr .. net_categorySelectInit | 0x346C20-0x349200 not all matched | - |
-| 0x348BB0-0x34AA00 | 31 | net | net_optionMenuDraw .. net_requestRecentList | 0x346C20-0x349200 not all matched; 0x349390-0x349950 all matched | - |
+| 0x3466F0-0x347AA0 | 29 | net | net_errorConfirmLoop .. net_nameEntryInit | 0x3476E0-0x348250 all matched | - |
+| 0x347DD0-0x348960 | 15 | net | net_serverSelectStoreAddr .. net_categorySelectInit | 0x3476E0-0x348250 all matched | - |
+| 0x348BB0-0x34AA00 | 31 | net | net_optionMenuDraw .. net_requestRecentList | 0x349390-0x349950 all matched | - |
 | 0x34ABB0-0x34BAA0 | 18 | net | net_recentListSelectInit .. net_drawInfoPanel | - | - |
-| 0x34E0E0-0x34E2B0 | 3 | net | net_requestRoomList .. net_drawRoomRowFrame | 0x34D390-0x34ECB0 not all matched | - |
+| 0x34E0E0-0x34E2B0 | 3 | net | net_requestRoomList .. net_drawRoomRowFrame | 0x34E1E0-0x34ECB0 all matched | - |
 | 0x34F340-0x34F790 | 8 | net | net_findRoomInit .. net_autoMatchRequestPage | - | - |
-| 0x350150-0x3503F0 | 3 | net | net_createRoomReply .. net_startMatchModeSetup | 0x350250-0x350BA0 not all matched | - |
-| 0x350470-0x3515D0 | 24 | net | net_roomCreatedInit .. net_resolveColorClash | 0x350250-0x350BA0 not all matched; 0x350E10-0x3561A0 not all matched | - |
-| 0x351940-0x352210 | 17 | net | net_startFightSync .. net_bootNf25Exit | 0x350E10-0x3561A0 not all matched | - |
-| 0x3532A0-0x353890 | 4 | challenge | challenge_updateFight .. challenge_resetForRetry | 0x350E10-0x3561A0 not all matched | - |
-| 0x353C00-0x353F20 | 4 | challenge | challenge_isAllCleared .. challenge_setActorClearFlags | 0x350E10-0x3561A0 not all matched | - |
-| 0x3543F0-0x3551E0 | 7 | challenge | challenge_updateDummy .. challenge_judgeEvent04x10 | 0x350E10-0x3561A0 not all matched | - |
-| 0x3552C0-0x356000 | 10 | challenge | challenge_judgeSurvive30Unlock0100 .. challenge_judgeFoeSideFlag100 | 0x350E10-0x3561A0 not all matched | - |
+| 0x350150-0x3503F0 | 3 | net | net_createRoomReply .. net_startMatchModeSetup | - | - |
+| 0x350470-0x3515D0 | 24 | net | net_roomCreatedInit .. net_resolveColorClash | - | - |
+| 0x351940-0x352210 | 17 | net | net_startFightSync .. net_bootNf25Exit | 0x352030-0x352210 all matched | - |
+| 0x3532A0-0x353890 | 4 | challenge | challenge_updateFight .. challenge_resetForRetry | 0x352240-0x353890 not all matched | - |
+| 0x353C00-0x353F20 | 4 | challenge | challenge_isAllCleared .. challenge_setActorClearFlags | - | - |
+| 0x3543F0-0x3551E0 | 7 | challenge | challenge_updateDummy .. challenge_judgeEvent04x10 | - | - |
+| 0x3552C0-0x356000 | 10 | challenge | challenge_judgeSurvive30Unlock0100 .. challenge_judgeFoeSideFlag100 | - | - |
 | 0x3565F0-0x356EC0 | 7 | challenge | challenge_judgeCombo15 .. challenge_judgeWinActorFlag80 | - | no (2026-12-08): table-only: Challenge struct and one table, no calls or shared data (nearby challenge runs suggest a larger file) |
 | 0x357030-0x357EC0 | 10 | challenge | challenge_judgeComboKoHp38 .. challenge_judgeWinUnlock0400 | - | - |
 | 0x357EC0-0x358030 | 4 | unlock | unlock_queueFlag .. unlock_queueByGameCount | - | - |
 | 0x358030-0x358350 | 3 | scene | scene_NewChallenger .. scene_NewChallengerAllUnlockedWait | 0x358030-0x3581E0 all matched | - |
 
-234 runs, 1932 units; 6 reviewed (config/merge_review.tsv).
+233 runs, 1939 units; 6 reviewed (config/merge_review.tsv).
