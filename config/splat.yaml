@@ -2839,7 +2839,7 @@ segments:
       - [0x24D3A0, c, fun_0034d2a0]   # game
       - [0x24D490, asm, game_34d390]   # game
       - [0x24D590, c, fun_0034d490]   # game
-      - [0x24D5D0, asm, game_34d4d0]   # game
+      - [0x24D5D0, c, fun_0034d4d0]   # game
       - [0x24D690, c, fun_0034d590]   # game
       - [0x24D6E0, c, fun_0034d5e0]   # game
       - [0x24D750, c, fun_0034d650]   # game

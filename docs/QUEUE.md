@@ -2152,7 +2152,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2140 | 0x348af0 | FUN_00348af0 | 192 | rest | calls4,rodata1 | 001272d8 00129f70 0020fe58 net_setAwaitReplyNext | matched | src/fun_00348af0.c |
 | 2141 | 0x34a710 | net_findNameListIndex | 192 | rest | calls1 | net_compareWideStrings | matched | src/fun_0034a710.c |
 | 2142 | 0x34b170 | net_categoryQuitConfirmLoop | 192 | rest | calls4 | 0014e3f0 scene_setCurrentAndNext pad_readButtons 002099d0 | matched | src/fun_0034b170.c |
-| 2143 | 0x34d4d0 | FUN_0034d4d0 | 192 | rest | calls11,rodata1 | 0010f948 slots_resetGlobals slots_releaseAll 00154700 task_i | todo |  |
+| 2143 | 0x34d4d0 | FUN_0034d4d0 | 192 | rest | calls11,rodata1 | 0010f948 slots_resetGlobals slots_releaseAll 00154700 task_i | matched | src/fun_0034d4d0.c |
 | 2144 | 0x3506e0 | net_beginCloseSession | 192 | rest | calls6,rodata1 | 0010f948 001272d8 scene_setCurrentAndNext 002099d0 0020fe58 | matched | src/fun_003506e0.c |
 | 2145 | 0x352030 | net_bootNtguiExit | 192 | rest | calls5,rodata5 | 0010fec8 00114a18 00117510 0011cd60 snd_shutdown | matched | src/fun_00352030.c |
 | 2146 | 0x352150 | net_bootNf25Exit | 192 | rest | calls5,rodata5 | 0010fec8 00114a18 00117510 0011cd60 snd_shutdown | matched | src/fun_00352150.c |
