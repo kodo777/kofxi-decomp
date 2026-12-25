@@ -1,5 +1,5 @@
 """Create a decomp-permuter work dir for a nonmatching function: build/permuter/<name>/{base.c,target.o,compile.sh,settings.toml}.
-Needs tools/dl/permuter/{src,venv} (see docs/TOOLS.md), build/target/<unit>.o from gen_target_objs.py.
+Needs tools/dl/permuter/{src,venv} (see docs/TOOLS.md); build/target/<unit>.o from gen_target_objs.py (built with --extra if missing).
 Usage: python3 -I scripts/permute_setup.py FUN_0019ffc0 [unit=fun_0019ffc0] [seed.c]
 seed.c = an already preprocessed source (a permuter output-N/source.c kept in build/permuter_seeds/) to start from instead of nonmatching/<unit>.c
 Run: tools/dl/permuter/venv/bin/python tools/dl/permuter/src/permuter.py build/permuter/FUN_0019ffc0 -j8 --best-only"""
@@ -35,6 +35,20 @@ if seed:
     if not re.search(r'\b%s\s*\(' % re.escape(csym(name)), pp): sys.exit('seed %s has no function %s (after the rename history)' % (seed, csym(name)))
 open(f'{d}/base.c', 'w').write(pp)
 open(f'{d}/since', 'w').write('%d\n' % int(time.time()))   # the age of base.c's names, for scripts/permport.py
+if not os.path.exists(f'build/target/{unit}.o'):   # an open row is not a C unit, so gen_target_objs.py has no object for it (a fresh
+    # tree: 2026-12-25; the main tree only had leftovers of earlier fn.py start/check runs): built as fn.py check would, the row cut as a
+    # one-function unit from its address to the next 16-aligned start (fn.py unit_end), in a private work dir
+    import json
+    a = int(re.search(r'([0-9a-fA-F]{8})$', unit).group(1), 16)
+    fs = {int(l.split('\t')[0], 0) for l in open('config/false_starts.tsv') if l.strip()} if os.path.exists('config/false_starts.tsv') else set()
+    st = sorted(x for x in (int(k, 16) for k in json.load(open('build/labels.json'))) if x not in fs)
+    e = next((x for x in st if x > a and x % 16 == 0), 0x358400)
+    if e >= 0x358400:
+        b = open(os.environ.get('ORIG', 'orig/SLPS_256.60'), 'rb').read(); e = 0x358400
+        while e > a and b[e - 4 - 0xFFF00:e - 0xFFF00] == bytes(4): e -= 4
+        e = (e + 15) & ~15
+    r = subprocess.run([sys.executable, '-I', 'scripts/gen_target_objs.py', '--extra', unit, hex(a), hex(e)], capture_output=True, text=True)
+    if not os.path.exists(f'build/target/{unit}.o'): sys.exit('no target object for %s: gen_target_objs.py --extra failed: %s' % (unit, (r.stdout + r.stderr)[-400:]))
 shutil.copy(f'build/target/{unit}.o', f'{d}/target.o')
 cc = 'tools/compilers/mwcps2-3.0.1b198-051011'
 open(f'{d}/compile.sh', 'w').write(f'''#!/bin/bash

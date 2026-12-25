@@ -1782,3 +1782,9 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   port/). Fixed: the three funcs.h lines dropped, port_protos.h renamed, fn.py rename and naming.py's commit paths now include port/.
   Consolidation step 2 needs the same: a function made static leaves include/funcs.h. (2) wt_setup.sh did not build
   build/target/*.o (permuter setup, objdiff): now runs gen_target_objs.py after dataref.py.
+- 2026-12-25 second integration full run: one FAIL (PARK_EVERY=2 order): permuter setup of parked rows needs build/target/<unit>.o,
+  which gen_target_objs.py only makes for C units; the main tree had them only as leftovers of earlier fn.py start/check runs, so any
+  fresh tree failed. gen_target_objs.py --extra NAME LO HI cuts the row as a temporary unit in a private work dir (no tracked file
+  changes, safe during a batch, ~14 s) and permute_setup.py calls it when the object is missing (0x1770D0: same code as the main
+  tree's leftover). portdet.sh now builds the port before the local.cfg skip, so every test-batch pass compiles the port on any
+  checkout (negative test: a stale funcs.h prototype fails it without local.cfg).
