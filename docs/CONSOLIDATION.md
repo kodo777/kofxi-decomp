@@ -12,9 +12,15 @@ byte-identical. Linking stays with GNU ld (no overlays; no need for mwldps2).
 ## Inputs
 1. Proven same-file runs (docs/FILE-SPLITS.md 'Verified files', scripts/filesplit.py): shared strong rodata literals, inverted
    single-owner data order. 59 runs covering 705 of 2985 functions (2026-12-25); the merge tier already joins fully matched ones.
+   An inverted edge counts only when no item between its two items belongs to code far away (filesplit.py, 2026-12-25: 49 runs).
 2. Other file-boundary evidence (LOG 2026-12-25, item 9b): duplicate literals (1 exact boundary, 13 narrowed); a static callee
    defined earlier in a file lets CodeWarrior keep argument registers live across the call (item 8), so a target that does this is
    positive same-file evidence and a target that does not rules it out (see the pilot).
+3. An external file list: file names, with the functions of each file in order, mapped onto our addresses by shared strings,
+   constants, callees and function shape (local working table, build/; not in git). Each file maps to one contiguous block of our
+   functions, so it gives names and likely boundaries for runs the layout cannot prove. It is a cross-check, not proof: a boundary
+   is used only where layout evidence agrees or nothing contradicts it, and a disagreement sends the layout evidence back for review
+   (it found the unsound inverted edges of item 1). Names of files come from it only after review.
 
 ## Method (per candidate file)
 1. Merge tier (scripts/mergetier.py / filemerge.py): all units of the run joined in address order, string literals owned by the file,
