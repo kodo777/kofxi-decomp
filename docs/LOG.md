@@ -1813,7 +1813,13 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
     The old scan's missing lui write could only add registers (false differences), never drop one.
   - Verified tonight (attempt units): 0x1770D0 (+clock-input; one logically impossible direction justified), 0x171FF0,
     0x172A10, 0x3020A0, 0x13D8C0 (switch default justified), 0x33AE30 (memory presets for the pad loop and the mode-7 flag,
-    PCSX2 base added: the port-dump bases fault on a host-only pointer behind the pad path). Pending: 0x1684E0 (109/118:
-    flag bits of 24-byte script records), 0x309CA0 (0 differences, 6/6; depends on the open VU0 rules incl. vu_flags).
-  - Verified-only route runs: attract now runs to frame 3081 (first trap 0x13B010, matched on pass-tooling), Practice to
-    frame 3404 (first trap: the stage camera's libvu0 host C, pending on the open VU0 rules). GIF totals unchanged.
+    PCSX2 base added: the port-dump bases fault on a host-only pointer behind the pad path), 0x1983B0 (switch default: the
+    constant g_lzLenTbl), 0x323C60, 0x31F660, 0x30F970 (ADXT_Stop opaque: the port's host ADX handle holds host pointers),
+    0x192DA0 (debug-HUD presets). Pending: 0x1684E0 (109/118: flag bits of 24-byte script records), 0x314AB0 (2
+    directions need o->i58 != 0 in an argument record), 0x3221B0/0x3225E0 (23/34: CodeWarrior's unrolled-loop overflow
+    guards, reachable only with indices near INT_MAX/INT_MIN; 0x3221B0 also differs when g_1dcf010 >= 256 overflows the
+    256-entry g_1dcd810 into its own counter: decision needed), 0x309CA0 (0 differences, 6/6; open VU0 rules incl.
+    vu_flags). 0x197620 cannot be checked (INCLUDE_ASM labels in the attempt).
+  - Verified-only route runs: attract runs to frame 3081 (first trap 0x13B010, matched on pass-tooling), Practice to frame
+    3404 (first trap: the stage camera's libvu0 host C, pending on the open VU0 rules). Unverified attempts on attract 15 -> 8
+    (5 after the morning merges). GIF totals unchanged.
