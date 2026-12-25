@@ -1,3 +1,4 @@
 # function	library address	reason (docs/PORT.md "Verifying attempts")
 fun_0014b8a0	0x1B1328	ADXF_GetStat: snd_pollAfsRead branches on a finished AFS read (stat 3). Not reached from either snapshot without this listing: base.bin (main menu) 12/14, base-fight.bin (Practice) 13/14 with 0 differences (2026-12-19); 0x14BA28 not taken needs it
 fun_00176db0	0x1284A8	printf ("back up released\n", g_3de670) just before the 12-15 MB allocation: its syscall 119/120 ends a run as hardware, so every run past it lost its coverage (0x176FCC/0x177028 not taken) unless an early run happened to make it opaque
+fun_0030f970	0x1B9280	ADXT_Stop (host version in port/cri/adx.c): on port-dump bases the ADX handle holds host pointers (the port allocates it), so the original faults at 0x1B92F8 on every run past the flag-2 reset path (0x1D4D918 bit 1); opaque at the API boundary, as the port runs its host version

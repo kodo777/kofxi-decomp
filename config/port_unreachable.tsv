@@ -188,3 +188,9 @@
 0x1771D0	taken	FUN_001770d0: logically impossible: reached only with (flag & 0xA) != 0 and (flag & 8) == 0 (0x1771A8, 0x1771C0), so bit 1 is set and beqz (flag & 2) cannot be taken (the same byte, no store between)
 0x13D918	not taken	com_pickClassScript: switch default, logically impossible: k is 0, 1 or 2 (0x13D8E8-0x13D8FC) and 0x13D904/0x13D910 took 2 and 1, so k == 0 here
 0x198450	taken	FUN_001983b0: switch default (len > 16): len comes from g_lzLenTbl 0x3DE930, whose 16 entries are 16,1..15 in the ELF and in every route dump; no game code writes it (readers only: 0x1983B0, 0x1986E0, 0x199510)
+0x31F8E8	not taken	FUN_0031f660: switch default inside if (out & 0xF), logically impossible: each low bit of out implies 0x10 or 0x20 for the same member (bits 1/4 need a <= viewLeft+160, bits 2/8 need a >= viewRight-160; no call or store between the tests)
+0x323EAC	taken	FUN_00323c60: u32->float fix-up of a zero-extended halfword: a0 is lhu angle (352(sp), 0x323E04; no write before 0x323EAC), so bltz a0 is never taken
+0x314B40	not taken	FUN_00314ab0: draw queue full (g_1da29e0 >= 400) leads only to the deliberate crash ((Unal *)0)->v = 1: the original faults, so no valid input takes it
+0x314D40	taken	FUN_00314ab0: (sp->a18 & 0xff00) == 0x700 with sp->s1c >= 257 leads only to the deliberate null store: the original faults
+0x314D50	not taken	FUN_00314ab0: as 0x314D40 with sp->s1e > 256: the original faults
+0x193198	taken	FUN_00192da0: repeated g_gameMode == 13 test: a1 is the lbu of g_gameMode at 0x192E1C, mode 13 already left at 0x192E20, and no path from there to 0x193198 writes a1
