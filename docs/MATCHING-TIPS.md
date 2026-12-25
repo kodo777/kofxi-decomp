@@ -316,6 +316,11 @@ code, not from trial and error. `python3 -I scripts/fn.py explain ADDR` explains
   start). A target `nop` right before an 8-aligned address, not after a branch or load, means the target starts a block at a label
   there and ours falls through: make that point a label the way the original did (pad_pollAll: `switch (v) { default: ...;
   break; case 4: case 7: ... }` with `default` first instead of `if (v != 4 && v != 7)`).
+  The reverse (target has NO pad before a loop label, ours does): only statement labels are aligned; labels the back end creates
+  inside an expression (`?:`, `&&`, `||`) never are. An if/else whose arms each assign one local becomes such an ECOND when
+  `opt_rebuildconditionals` is on (the default), so a `#pragma opt_rebuildconditionals off` in the attempt is the first suspect.
+  To keep another if/else of the same function from being rebuilt, give its variable a later use under a modify op
+  (`px -= d;` instead of `px = px - d;`, same code). FUN_00206DF0 99.5% -> 100% (docs/LOG.md 2026-12-25).
 - **Operand order** (`addu v0,v1,v0` vs `addu v0,v0,v1`) with no other register difference is the C operand order; with other
   register differences around it, fix those first: it usually follows them.
 

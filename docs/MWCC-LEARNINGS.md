@@ -14,6 +14,7 @@ docs/MATCHING-TIPS.md (grep it for a keyword; do not read it whole). Kept short 
   predecessor count: return vs break, a shared tail, an explicit `return;`, an empty then-block after a call.
 - **Label alignment**: a label in a loop block is aligned to 8 (relative to the function start). A lone target `nop` before an
   8-aligned address = the target starts a block at a label there (case/else/goto); ours falls through.
+  Labels made inside an expression (`?:`/`&&`/`||`, incl. if/else rebuilt by opt_rebuildconditionals) are never aligned.
 - **Stack residue**: some register-only near misses depend on the process layout, not the C (`scripts/ubprobe.py`).
 
 ## Order of attack
