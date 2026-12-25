@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 85.9% (saved attempt, declsweep swap2 kept): the remaining difference is register allocation and spills, not group-E scheduling. The scheduler order matches except one: in the flags&2 block the target loads a->dy before negating stepY (rule 3, height). The rest: frame 0x240 vs 0x230 (one extra slot); target keeps nx in s0 and spills hdr (sq 0x110) right after the nx load (register class full); ours keeps nx in a2. Spill width: target spills w16, h16, r, g, b with sw, ours with sq (0x110-0x150); in both, only hdr, ny and compiler temps (k<<35, stepY*16, y+stepY) are sq, so ours treats w16/h16/r/g/b like temps. Tried 2026-12-13: prologue in target load order nx,ny,w,h 85.6%; single-expression r/g/b/al 84.5% (still sq); #pragma opt_propagation off on this shape 71.0%, frame 0x2c0. Next: find what makes CW spill a single-def arithmetic named var with sw instead of sq (h, a load, is sw in both); permuter on register allocation */
+/* NON-MATCHING best attempt: best 89.0% (2026-12-25 drawq pass, was 85.9%): the propagation rule of 0x316BB0 read the other way: values the target spills with sw are variables kept by a conversion. unsigned r, g, b with r = (int)(r + 1) >> 1 (as 0x314E40; 87.6%); unsigned w16, h16 (88.3%); unsigned nx, ny = hdr->nx/ny (hdr and ny now sq temps as in the target, 89.0%); declarations reordered (hdr, nx, w, ny, src, stride, stepX, w16, h16, x0, y, stepY, h; assignments after) so the sw slots follow the target's order. LEFT: frame 0x240 vs 0x230: the parameter slot is at the top (0x23c) in ours, packed below h (0x1bc) in the target; every sw slot is 0x10 off because of it; then registers. No help: void *arg + SprArg *a first or last (89.0%), other declaration blocks (86.0-88.9%). */
 #define FUN_001014c8 FUN_001014c8_symbols_h
 #include "symbols.h"
 #include "ee_hw.h"
@@ -42,25 +42,33 @@ int gfx_texSizeLog2(int a);
 /* FUN_00312cb0 0x312CB0, 2272 bytes */
 void FUN_00312cb0(SprArg *a)
 {
-    SprHdr *hdr = a->hdr;
-    unsigned char nx = hdr->nx;
-    int w = hdr->w;
-    unsigned char ny = hdr->ny;
-    int h = hdr->h;
-    char *src = (char *)hdr + hdr->ofs;
+    SprHdr *hdr;
+    unsigned nx;
+    int w;
+    unsigned ny;
+    char *src;
     int stride;
+    int stepX;
+    unsigned w16, h16;
     int x0, y;
-    int stepX, stepY;
-    int w16, h16;
+    int stepY;
+    int h;
     int col;
     int f8;
-    int r, g, b, al;
+    unsigned r, g, b;
+    int al;
     int k;
     unsigned int i, j;
     int x;
     int vis;
     int *t;
 
+    hdr = a->hdr;
+    nx = hdr->nx;
+    w = hdr->w;
+    ny = hdr->ny;
+    h = hdr->h;
+    src = (char *)hdr + hdr->ofs;
     stride = w * h * 2;
     if (hdr->type == 2) {
         stride = w * h * 4;
@@ -89,9 +97,9 @@ void FUN_00312cb0(SprArg *a)
     g = (col & 0xff00) >> 8;
     b = col & 0xff;
     al = (al + 1) >> 1;
-    r = (r + 1) >> 1;
-    b = (b + 1) >> 1;
-    g = (g + 1) >> 1;
+    r = (int)(r + 1) >> 1;
+    b = (int)(b + 1) >> 1;
+    g = (int)(g + 1) >> 1;
     k = 0;
     if (f8 & 0xffffff) {
         int fa = (f8 & 0xff0000) >> 16;
