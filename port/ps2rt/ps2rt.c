@@ -169,8 +169,34 @@ static int arglog_wanted(unsigned int idx)   /* NAME in the comma-separated PORT
     }
     return 0;
 }
+/* PORT_ARGDUMP_FRAMES=F[,F...] (with PORT_ARGDUMP): also the arena at the first call of NAME at or after each frame F, as
+   DIR/NAME-fFRAME.raw, whatever the arguments: a function called with one tuple (a void(void) one) gets bases from later
+   game states too (frames already passed by then share that dump). */
+static void arglog_frames(unsigned int idx, const char *dir)
+{
+    static int init, nfr, nf; static unsigned int fr[32], fidx[64], fmask[64];
+    int i, j, s;
+    if (!init) {
+        const char *p = getenv("PORT_ARGDUMP_FRAMES"); char *q;
+        init = 1;
+        while (p && *p && nfr < 32) { fr[nfr++] = (unsigned int)strtoul(p, &q, 0); if (*q != ',') break; p = q + 1; }
+    }
+    if (!nfr || !dir) return;
+    for (s = 0; s < nf && fidx[s] != idx; s++) {}
+    if (s == nf) { if (nf == 64) return; fidx[nf] = idx; fmask[nf++] = 0; }
+    for (i = 0; i < nfr; i++) {
+        char path[512];
+        if ((fmask[s] & 1u << i) || port_frames < fr[i]) continue;
+        for (j = 0; j < nfr; j++) if (port_frames >= fr[j]) fmask[s] |= 1u << j;
+        snprintf(path, sizeof path, "%s/%s-f%u.raw", dir, port_attempts[idx].name, port_frames);
+        port_dump_arena(path);
+        port_log("arglog: %s frame dump (PORT_ARGDUMP_FRAMES): %s", port_attempts[idx].name, path);
+        return;
+    }
+}
 static void arglog(unsigned int idx, const unsigned int *args)
 {
+    arglog_frames(idx, getenv("PORT_ARGDUMP"));
     unsigned int i, k = 0, t[5];
     static const char *dir; static int ndump = -1;
     t[0] = idx; memcpy(t + 1, args, 16);

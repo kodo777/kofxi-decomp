@@ -118,6 +118,8 @@ by CodeWarrior, both run in one R5900 interpreter (scripts/mipsdiff/ee.py), so F
   base. Use these rather than a `--dump-at` image of another frame: arguments logged at frames 1714-1930 point into heap
   memory that the frame-2000 image had reused, so 0x314180 ran on a loop count of 0x012BA800 and read 0xFFFFFFFF as a float.
   On its call-time state the original never sees that operand. Dumps: build/mipsdiff/argdump/.
+  `PORT_ARGDUMP_FRAMES=F[,F...]` (2026-12-25) adds the arena at the first call at or after each frame F, as DIR/NAME-fFRAME.raw,
+  whatever the arguments: later game states for a function with one tuple (0x1770D0: argdumpM1af).
 - EE floats in ee.py (2026-12-22): exponent 255 is an ordinary number (no NaN or infinity), Fmax is 0x7FFFFFFF, overflow and
   x/0 clamp to +-Fmax, denormals read as zero and tiny results flush to zero, rounding toward zero. Before this an exponent-255
   operand made the function unverifiable. The port's x86 floats do not share this: a site where real game state carries an
