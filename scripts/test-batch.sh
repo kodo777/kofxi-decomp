@@ -73,9 +73,10 @@ if [ -z "${TB_INNER:-}" ]; then
       pd=$(scripts/portdet.sh 2>&1); pdc=$?
       case $pdc in 0) echo "ok: ${pd##*# }"; pdc=0;; 3) echo "note: ${pd##*# }"; pdc=0;; *) echo "FAIL: ${pd##*# }"; pdc=1;; esac
       fx=$({ python3 -I scripts/mipsdiff/fixup.py --test && python3 -I scripts/mipsdiff/fixup.py check; } 2>&1) || { echo "FAIL: fixup.py (self-test or config/port_unreachable.tsv fix-up rows):"; echo "$fx" | grep -E 'FAIL|NOT A|CLAIMED|rror' | head -10 | sed 's/^/    /'; src=1; }
+      pg=$(scripts/test-portguard.sh 2>&1); pgc=$?; case $pgc in 0|3) pgc=0;; *) echo "FAIL: port guard:"; echo "$pg" | grep FAIL | head -8 | sed 's/^/    /'; pgc=1;; esac
       [ $src = 0 ] || { echo "FAIL: stand-in check: a stand-in reaches shared gameplay state:"; echo "$sc" | grep '^FAIL' | head -10 | sed 's/^/    /'; }
       [ $rrc = 0 ] || { echo "FAIL: regen check (generated files stale):"; echo "$rg" | sed 's/^/    /' | head -12; }
-      [ $prc = 0 ] && [ $rrc = 0 ] && [ $src = 0 ] && [ $pdc = 0 ] && { echo "ok: passthrough census: ${pt##*# passthrough census: }"; echo "ok: ${rg##*# }"; echo "ok: ${sc##*# }"; echo "quick: no scenario needed for the files changed (test-batch.sh --full runs everything)"; exit 0; }
+      [ $prc = 0 ] && [ $rrc = 0 ] && [ $src = 0 ] && [ $pdc = 0 ] && [ $pgc = 0 ] && { echo "ok: passthrough census: ${pt##*# passthrough census: }"; echo "ok: ${rg##*# }"; echo "ok: ${sc##*# }"; echo "quick: no scenario needed for the files changed (test-batch.sh --full runs everything)"; exit 0; }
       [ $prc = 0 ] || { echo "FAIL: passthrough census: new findings, not in config/passthrough_known.tsv:"; echo "$pt" | grep -v '^#' | head -20 | sed 's/^/    /'; }
       echo "SOME FAILED (quick: none)"; exit 1
     fi
@@ -1310,6 +1311,10 @@ case $rc in 0) ok "port determinism: ${pd##*# port determinism: }";; 3) echo "  
 # ---- every run: fix-up range proofs (scripts/mipsdiff/fixup.py: its positive/negative self-test, and every fix-up row of config/port_unreachable.tsv re-derived) ----
 fx=$({ python3 -I scripts/mipsdiff/fixup.py --test && python3 -I scripts/mipsdiff/fixup.py check; } 2>&1); rc=$?
 [ $rc = 0 ] && ok "fixup: $(echo "$fx" | grep 'self-test:' | sed 's/.*: //') self-test cases, $(echo "$fx" | tail -1)" || { bad "fixup.py (exit $rc):"; echo "$fx" | grep -E 'FAIL|NOT A|CLAIMED|rror' | head -12 | sed 's/^/    /'; }
+# ---- every run (~3 min): the port-row guard (scripts/test-portguard.sh: a behaviour change of an attempt with a port row is rejected,
+# a harmless one stands, an unchanged one does nothing) ----
+pg=$(scripts/test-portguard.sh 2>&1); rc=$?
+case $rc in 0) ok "port guard: $(echo "$pg" | grep -c 'PASS:') checks";; 3) echo "  note: ${pg##*# }";; *) bad "port guard (exit $rc):"; echo "$pg" | grep FAIL | head -8 | sed 's/^/    /';; esac
 # ---- every run: generated files of the real tree against their inputs (scripts/regen_check.sh: splat.yaml, symbol_addrs.txt; a merge must regenerate them) ----
 rg=$(scripts/regen_check.sh 2>&1); rc=$?
 [ $rc = 0 ] && ok "regen check: ${rg##*# regen check: }" || { bad "regen check (exit $rc): generated files stale:"; echo "$rg" | head -12 | sed 's/^/    /'; }

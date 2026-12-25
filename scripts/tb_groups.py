@@ -31,7 +31,9 @@ MAP = {
     'scripts/permregions.py': ['stray'],       # imported by permport.py (every pre-flight)
     'scripts/mipsdiff/fixup.py': [],           # its self-test and check run in every pass
     'scripts/tb_groups.py': ['guards'],
-    'scripts/portfixes.py': ['portfix', 'overnight'],   # batch.sh's post-commit step (overnight: permute_only.sh's colortier)
+    'scripts/portfixes.py': ['portfix', 'overnight'],
+    'scripts/portguard.py': [],               # scripts/test-portguard.sh, run by every test-batch pass
+    'scripts/test-portguard.sh': [],   # batch.sh's post-commit step (overnight: permute_only.sh's colortier)
     'scripts/portunit.py': ['portfix', 'overnight'],    # its port checks of committed units
     'scripts/turnguard.py': ['guards'], '.claude/settings.json': ['guards'],   # the turn guard hook
     'scripts/regen_check.sh': [],   # run by test-batch.sh itself on every pass

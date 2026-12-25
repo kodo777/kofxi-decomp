@@ -40,6 +40,10 @@ Operand order (`addu a,b` vs `b,a`) usually follows the other register differenc
 - `<` and `>=` give `slt(i) $vN` when the branch is `bnez`; `<=` and `>` go through `$at`. Lone `$at`/`$vN` difference: respell that
   one comparison (`x >= K` vs `x > K-1`, `a < 0` vs `a <= -1`). `a < b` == `b > a`; `a >= b` != `b <= a`.
 - Flipping operand order of a compare (`g + c >= *a` vs `*a <= g + c`) changes register allocation, not only `slt` operands.
+- A signedness change that raises the score is suspect: verify it (port rows: the mipsdiff recheck). Unsigned `ue`/`ve` gave
+  0x3177C0/0x318350/0x316BB0 the target's sq spills (+0.5 to +1.3%) but `sltu` where the target has `slt`: tiles the original skips were
+  drawn, 0x316BB0 looped on real inputs. Check the compare opcodes (`slt`/`sltu`, `sra`/`srl`, `div`/`divu`, `lb`/`lbu`) of every
+  changed use; batch.sh rejects such a change of an attempt with a port row (scripts/portguard.py).
 
 ## Types
 - Load/store opcode is the type: `lb` signed char, `lbu` unsigned char, `lh/lhu` short/ushort, `sw` int. Ghidra types are often wrong.

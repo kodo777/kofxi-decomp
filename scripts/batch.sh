@@ -316,6 +316,10 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
   fi
   python3 -I scripts/fn.py inflight clear   # the item ran to its end: its outcome stands
   if ! make -s verify > "$log.verify" 2>&1; then reason="make verify FAILED after $addr, stopped (see $log.verify)"; code=5; return 1; fi
+  # port-row guard (scripts/portguard.py): a changed attempt of a unit with a port_verified/port_pending row is kept only if its mipsdiff
+  # recheck (stored recipe) finds the original's behaviour; otherwise the previous attempt is restored and the new one saved in build/rejected/
+  python3 -I scripts/portguard.py "$pre" "$addr" 2>&1 | sed 's/^/    /' | tee -a "$SUMMARY"
+  if [ "${PIPESTATUS[0]}" -ne 0 ]; then reason="portguard.py could not restore the attempt of $addr (git status below)"; code=4; git status --short | tee -a "$SUMMARY"; return 1; fi
   if [ $strays_in_row -ge "$STRAY_MAX" ]; then reason="stray files after $STRAY_MAX items in a row (moved to build/stray/$STAMP/); the agent is ignoring the scratch rule (build/scratch/)"; code=4; return 1; fi
   return 0
 }

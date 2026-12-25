@@ -587,6 +587,17 @@ of every open row to build/similar_open.tsv in under a second.
   IRO_LocateFather_Cut_And_Paste_Without_Nopping becomes a Nop (expr NULL, IROLF_Reffed cleared); an int constant gets
   `u.node->rtype = unk18`. The mark pass and the CP type checker are the bulk.
 
+## Port-row guard (scripts/portguard.py; 2026-12-25)
+batch.sh run_item, after the item's make verify: when the item changed nonmatching/<unit>.c of a unit with a config/port_verified.tsv or
+config/port_pending.tsv row (a match needs nothing: byte-identical), the row's mipsdiff recheck (stored recipe, PORTGUARD_TIMEOUT 3600 s)
+runs. 0 differences: the change stands and the rechecked rows are committed (`port: recheck after ADDR`). Differences, or a recheck that
+did not run or finish (e.g. the checkout lacks the base images under build/mipsdiff/, local and never in git): the previous attempt, its
+config/queue_pct.tsv value and the port tables are restored, the rejected attempt goes to build/rejected/<stamp>-<unit>.c with the recheck
+summary and the diff in .txt, the row note starts "higher score rejected: behaviour differs (...)", commit `port: ADDR change rejected:
+behaviour differs from the original (mipsdiff)`. A tree it cannot put back stops the batch (exit 4). Origin: the parked tier's unsigned
+ue/ve attempts of 0x3177C0/0x318350/0x316BB0 (higher %, sltu where the target has slt). Test: scripts/test-portguard.sh (~3 min, its own
+worktree; skipped without build/mipsdiff/argdump), run by every test-batch pass.
+
 ## Port-fixes list (scripts/portfixes.py, config/port_fixes.tsv; 2026-12-21)
 Every path that commits code runs one post-commit step: `scripts/portfixes.py baseline` before, `scripts/portfixes.py record LABEL` after.
 batch.sh: baseline at pre-flight start, record `pre-flight` after its hooks (finish_done, permport, merge tier, claimcheck, colortier),
