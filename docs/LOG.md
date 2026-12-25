@@ -1823,3 +1823,8 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   - Verified-only route runs: attract runs to frame 3081 (first trap 0x13B010, matched on pass-tooling), Practice to frame
     3404 (first trap: the stage camera's libvu0 host C, pending on the open VU0 rules). Unverified attempts on attract 15 -> 8
     (5 after the morning merges). GIF totals unchanged.
+  - libvu0 recheck (8000 runs per function): 11 host functions verified, 6 pending on open VU0 rules with 0 differences.
+    host:FUN_00103f78 (sceVu0RotMatrixY) withdrawn by the new rule: verified 2026-12-24 with 0 differences, every recheck
+    since found differences (97); they come from mutated bytes of the constant data after the code (0x358418..) that the
+    original reads and the host C holds as literals. Practice's first trap is now 0x103F78 (frame 3402). Decision needed:
+    keep mutating constant data (then the host C must read the same table) or exclude it from mutation.
