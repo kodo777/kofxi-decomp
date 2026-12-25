@@ -4,7 +4,8 @@ A CodeWarrior object file puts its .text, .rodata and .data in the same link ord
 everything A defines in a section comes before everything B defines there. That gives two "same file" (join) signals:
   shared   a constant or string referenced by two functions not far apart (<= SPAN functions) -> one literal pool, one file
            (strong for the rodata/string region; for .data it may be a global shared across files, so only `weak`)
-  inverted function j after i references a data item that only j uses, placed before an item that only i uses
+  inverted function j after i references a data item that only j uses, placed before an item that only i uses (weak when an item
+           between the two is referenced by a function far from i..j: then the 'only i' item is another file's)
            (both items single-function, so very likely defined in that file) -> no file boundary between i and j
 and these "different file" (split) signals:
   divcheck one function has the divide-by-zero trap (`break 0,7`, include/divcheck.h), a neighbour divides by a non-constant
@@ -60,6 +61,7 @@ for a, s in refs.items():
     if len(s) == 1 and sec(a):
         i = next(iter(s))
         if game(F[i][0]): single[sec(a)][i].append(a)
+RK = sorted(refs)
 for sc, own in single.items():
     idx = sorted(own)
     for p in range(1, len(idx)):
@@ -67,7 +69,13 @@ for sc, own in single.items():
             i, j = idx[q], idx[p]
             if j - i > SPAN * 2: continue
             if min(own[j]) < max(own[i]):
-                E.append((i, j, 'inverted', 'strong', '%s: 0x%X (only 0x%X) placed before 0x%X (only 0x%X)' % (sc, min(own[j]), F[j][0], max(own[i]), F[i][0])))
+                # sound only if both items lie in one file's data: an item between them that a function far from i..j references
+                # means the "only i" item is not i's file's own (an element of another file's table, or a global defined elsewhere)
+                lo_, hi_ = min(own[j]), max(own[i])
+                far = [x for x in RK[bisect.bisect_right(RK, lo_):bisect.bisect_left(RK, hi_)] if any(f < i - 2 * SPAN or f > j + 2 * SPAN for f in refs[x])]
+                d = '%s: 0x%X (only 0x%X) placed before 0x%X (only 0x%X)' % (sc, lo_, F[j][0], hi_, F[i][0])
+                if far: E.append((i, j, 'inverted', 'weak', d + '; foreign item 0x%X between (referenced far away)' % far[0]))
+                else: E.append((i, j, 'inverted', 'strong', d))
 
 # split evidence
 def words(i): return [W(F[i][0] + 4 * k) for k in range(F[i][1] // 4)]
