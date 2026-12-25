@@ -1340,7 +1340,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1328 | 0x34b090 | net_categoryEnterFailConfirmInit | 64 | rest | calls3 | net_loadMessageFile 002099d0 task_setOrCreate | matched | src/fun_0034b090.c |
 | 1329 | 0x34b3a0 | net_lobbyMenuInit | 64 | rest | calls2 | task_setOrCreate net_startScreenEnter | matched | src/fun_0034b3a0.c |
 | 1330 | 0x34b3e0 | net_lobbyMenuInitTop | 64 | rest | calls2 | task_setOrCreate net_startScreenEnter | matched | src/fun_0034b3e0.c |
-| 1331 | 0x34d490 | FUN_0034d490 | 64 | rest | calls1 | 002099d0 | todo |  |
+| 1331 | 0x34d490 | FUN_0034d490 | 64 | rest | calls1 | 002099d0 | matched | src/fun_0034d490.c |
 | 1332 | 0x34f560 | net_searchFoundInit | 64 | rest | calls3 | net_loadMessageFile 002099d0 task_setOrCreate | matched | src/fun_0034f560.c |
 | 1333 | 0x34f5a0 | net_roomUnavailableInit | 64 | rest | calls3 | net_loadMessageFile 002099d0 task_setOrCreate | matched | src/fun_0034f5a0.c |
 | 1334 | 0x34f5e0 | net_searchNotFoundInit | 64 | rest | calls3 | net_loadMessageFile 002099d0 task_setOrCreate | matched | src/fun_0034f5e0.c |
