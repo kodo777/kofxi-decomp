@@ -1800,3 +1800,20 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   VU0-only game function FUN_00309d70; scePadSetActAlign 0x11DA08 in port/sdk/pad.c. ee.py models VDIV and VOPMULA/VOPMSUB (open
   rules op_vdiv/op_vopm, so their checks stay pending until PCSX2 captures exist). Five uncalled libvu0 functions after 0x104320
   were folded into it by the start scan (now in config/extra_starts.tsv).
+- 2026-12-26 night (port M1, branch port-m1-night, continued):
+  - Recompiled stopgaps replaced by hand C in port/sdk/pure (libgraph.c: sceGsSetDefDispEnv 0x1004E8, SetDefDrawEnv 0x1009E8,
+    SetDefClear 0x100BD0, SetDefDBuff 0x100DC0, SwapDBuff 0x101058, SetDefAlphaEnv 0x101468, SetDefLoadImage 0x1014C8 and
+    the blend switches 0x1A77F0/0x1A79B0); config/port_recomp.tsv is empty. All 11 libgraph host functions verified by mipsdiff.
+    The five recomp: rows in port_verified.tsv verify code the port no longer builds (retire on review).
+  - Unverified host C is gated like an attempt (portgen NAME__host, trap outside PORT_ATTEMPTS=explore).
+  - mipsdiff: clock-input mode (decision of 2026-12-26; a library clock reader such as GetTimerSystemTime 0x1A6A40 is made
+    opaque with varied returns), the argument scan of opaque calls made path-aware (PORT.md 'Verifying attempts'; recomputed
+    for every verified/pending row against the scan it was recorded with: no row's argument set grew, so nothing needed a
+    recheck), a failing recorded check withdraws the stale verified row, and the VU0 flags/cfc2/ctc2/VFTOI/VMFIR (open rules).
+    The old scan's missing lui write could only add registers (false differences), never drop one.
+  - Verified tonight (attempt units): 0x1770D0 (+clock-input; one logically impossible direction justified), 0x171FF0,
+    0x172A10, 0x3020A0, 0x13D8C0 (switch default justified), 0x33AE30 (memory presets for the pad loop and the mode-7 flag,
+    PCSX2 base added: the port-dump bases fault on a host-only pointer behind the pad path). Pending: 0x1684E0 (109/118:
+    flag bits of 24-byte script records), 0x309CA0 (0 differences, 6/6; depends on the open VU0 rules incl. vu_flags).
+  - Verified-only route runs: attract now runs to frame 3081 (first trap 0x13B010, matched on pass-tooling), Practice to
+    frame 3404 (first trap: the stage camera's libvu0 host C, pending on the open VU0 rules). GIF totals unchanged.
