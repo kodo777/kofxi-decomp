@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 65.2% (this session 62.3-62.5% with the optsweep pragma opt_dead_code off; same size 6044). TOOLING: no earlier attempt owned the 8 jump tables; next start must use --rodata 0x3dec20 0x3dee94 (17 words each, 16-aligned, 0x50 stride; strings from 0x3dee98 are another unit's). Found: prologue tail matches with p=alloc(); s=(char*)(g_lzCtx+1); *out=p; g_lzDst=p; g_lzSrc=s; (lw g_lzCtx hoisted above sw *out). Target stores g_lzCtx before g_lzRem but g_lzCtx=ctx; g_lzRem=*ctx; loads *ctx later than target. Literal path: target has beqz+nop, ours beqzl with rem-- in delay slot; moving g_lzRem-- after PUT grows code 96 bytes (worse). unsigned char b at function scope: no change. Still differs: copy-path temps t0-t2 (target) vs a3/a4 (ours), target sra before sw src. Untried: src as int global, local char *src copy per block, from via int offset temp, register keyword on b/len */
+/* NON-MATCHING best attempt: best 67.1%: start with --rodata 0x3dec20 0x3dee94 (the 8 jump tables; owned now, data region byte-identical, only code differs). Data layout is not the blocker: with the tables owned the old attempt (pragma opt_dead_code off) is 62.5% at the exact size 6044, every diff a register/scheduling word. Found 2026-12-25: the target keeps g_lzSrc in a0 across all 8 steps and sign-extends it (dsll32/dsra32 a0,0) at each step after a path merge = CW forwarding the stored global into the next read (MATCHING-TIPS 'extra dsll32/dsra32 after a sw'); ours reloads g_lzSrc after the copy path's sb stores. A local char *s (s = g_lzSrc; flags = *s++; g_lzSrc = s; b = *s++; g_lzSrc = s; literal *d = *s++; g_lzSrc = s) keeps it in a register: 67.1% but 5868 bytes (no sign-extends, beqzl rem-- remains). Literal path order in target: d = g_lzDst; rem-1; *d = *s; stores rem, dst, src, then a nop (label alignment). int g_lzSrc global: no gain (62.5%). Untried: what lets CW forward g_lzSrc past the sb stores (dst/from as unsigned char*, a restrict-like local for dst) */
 #include "symbols.h"
 
 extern unsigned char g_lzLenTbl[];
@@ -32,14 +32,14 @@ extern int g_lzRem;
 #define STEP(k) \
     if (g_lzRem > 0) { \
         if ((unsigned char)(flags << k) & 0x80) { \
-            b = *g_lzSrc++; \
+            b = *s++; g_lzSrc = s; \
             from = g_lzDst - (16 - ((b >> 4) & 0xf)); \
             len = g_lzLenTbl[b & 0xf]; \
             g_lzRem -= len; \
             COPY16(from) \
         } else { \
             g_lzRem--; \
-            PUT(g_lzSrc) \
+            { char *d = g_lzDst; *d = *s++; g_lzDst = d + 1; g_lzSrc = s; } \
         } \
     }
 
@@ -68,7 +68,7 @@ int FUN_00199510(int *ctx, char **out, unsigned limit)
     if (*out == 0)
         return 0;
     do {
-        flags = *g_lzSrc++;
+        s = g_lzSrc; flags = *s++; g_lzSrc = s;
         STEP(0)
         STEP(1)
         STEP(2)
