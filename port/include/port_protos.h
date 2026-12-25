@@ -6,7 +6,7 @@
 #ifndef PORT_PROTOS_H
 #define PORT_PROTOS_H
 #if defined(PORT_UNIT_fun_00329960)
-void FUN_0019f310();   /* defined in src/fun_0019f310.c (void) */
+void gfx_setPaletteBankStub();   /* defined in src/fun_0019f310.c (void) */
 #endif
 #if defined(PORT_UNIT_fun_00184840)
 void array_setS16();   /* defined in src/fun_0012efa0.c (short *arr, int idx, short val) */

@@ -301,7 +301,7 @@ def apply(bid, path):
         seen.add(name); good.append((a, name, conf, f[3].strip() if len(f) > 3 else ''))
     env = dict(os.environ, BATCH_RUNNING='1')
     def restore():
-        sh(['git', 'restore', '--source=HEAD', '--staged', '--worktree', '--', 'src', 'include', 'nonmatching', 'calib', 'docs/QUEUE.md', 'config/symbol_addrs.txt', 'config/funcs_exclude.txt', DESC])
+        sh(['git', 'restore', '--source=HEAD', '--staged', '--worktree', '--', 'src', 'include', 'nonmatching', 'calib', 'port', 'docs/QUEUE.md', 'config/symbol_addrs.txt', 'config/funcs_exclude.txt', DESC])
         sh(['make', '-s', 'split'], env=env)
     done = []
     for a, name, conf, why in good:
@@ -335,7 +335,7 @@ def apply(bid, path):
         for x in bad: f.write('rejected %s\n' % x)
         for x in notes: f.write(x + '\n')
         if msg: f.write(msg + '\n')
-    paths = ['src', 'include', 'nonmatching', 'calib', 'docs/QUEUE.md', 'config/symbol_addrs.txt', 'config/funcs_exclude.txt', DESC, BUN]
+    paths = ['src', 'include', 'nonmatching', 'calib', 'port', 'docs/QUEUE.md', 'config/symbol_addrs.txt', 'config/funcs_exclude.txt', DESC, BUN]
     sh(['git', 'add', '--'] + [p for p in paths if os.path.exists(p)])
     body = '\n'.join('0x%x %s (%s)' % (a, n, c) for a, n, c, _ in done)
     sh(['git', 'commit', '-q', '-m', 'naming: bundle %s (%s): %d renamed, %d rejected%s\n\n%s\n\nCo-Authored-By: Claude %s 5.5 <noreply@anthropic.com>' % (

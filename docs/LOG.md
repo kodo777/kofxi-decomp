@@ -1776,3 +1776,9 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
 - 2026-12-25 declaration sweep on 10 open rows (parameter and local signedness, char/short widths, Task * vs int parameters,
   plain vs signed char): 13 variants, none gains (0x13B010 82.6 -> 81.1/78.5, 0x15B250 97.6 -> 92.1, 0x1983B0 92.1 -> 85.7,
   0x12E930 99.4 -> 97.6, 0x1775A0 short param 93.1 -> 87.8, the rest equal); nothing kept.
+- 2026-12-25 integration full run (integ-2026-12-25b) failed, 3 FAILs, two causes: (1) the port build: the pilot made three
+  functions of src/fun_00150cc0.c static, but include/funcs.h (scripts/funcs.py leaves statics out) still declared them global:
+  CodeWarrior accepts that, gcc does not; and the stub rename missed port/include/port_protos.h (fn.py rename did not rewrite
+  port/). Fixed: the three funcs.h lines dropped, port_protos.h renamed, fn.py rename and naming.py's commit paths now include port/.
+  Consolidation step 2 needs the same: a function made static leaves include/funcs.h. (2) wt_setup.sh did not build
+  build/target/*.o (permuter setup, objdiff): now runs gen_target_objs.py after dataref.py.

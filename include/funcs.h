@@ -292,9 +292,6 @@ void pad_resetButtonConfig(void);                                               
 void stage_buildRandomOrder(void);                                                                   /* 0x1507E0 */
 void stage_selectForFight(void);                                                                   /* 0x150940 */
 void stage_createTasks(void);                                                                   /* 0x150CC0 */
-void stage_createPanelTasks(Task *);                                                                 /* 0x151110 */
-void stage_PanelTask(void *);                                                                 /* 0x1516D0 */
-void stage_createObjectTasks(void *);                                                                 /* 0x151820 */
 void stage_updateEffects(void);                                                                   /* 0x151A70 */
 void obj_updateAnimMoveDraw(char *);                                                                 /* 0x1520E0 */
 void gfx_clearSpriteGroupQueue(void);                                                                   /* 0x152290 */

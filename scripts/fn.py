@@ -350,7 +350,7 @@ elif cmd == 'fail':
     P = read_pct(); P[addr] = max(P.get(addr, 0.0), pv); write_pct(P)
     setrow(addr, 'failed', why); print('unit dropped; best attempt kept in nonmatching/%s.c' % u)
 elif cmd == 'rename':
-    # rename ADDR NEWNAME CONFIDENCE : calib/symbols.tsv (addr, name, confidence), every reference in src/, nonmatching/, calib/, docs/QUEUE.md,
+    # rename ADDR NEWNAME CONFIDENCE : calib/symbols.tsv (addr, name, confidence), every reference in src/, nonmatching/, calib/, port/, docs/QUEUE.md,
     # config/funcs_exclude.txt
     # batch.sh's own naming step (scripts/naming.py apply, KOFXI_NAMING_APPLY=1 on its command line; agents cannot set it) may rename
     if batch_running() and os.environ.get('KOFXI_NAMING_APPLY') != '1': sys.exit('a batch is running (build/batch.lock); rename rewrites src/, calib/ and re-splits, refusing')
@@ -365,7 +365,7 @@ elif cmd == 'rename':
     if old is None: old = 'FUN_%08x' % addr; L.append([hex(addr), new, conf])
     open('calib/symbols.tsv', 'w').write(''.join('\t'.join(r) + '\n' for r in L))
     import glob
-    files = glob.glob('src/*.c') + glob.glob('src/*.h') + glob.glob('include/*.h') + glob.glob('nonmatching/*.c') + glob.glob('calib/*.c') + glob.glob('calib/gap/*.c') + glob.glob('calib/gap/*.h')
+    files = glob.glob('src/*.c') + glob.glob('src/*.h') + glob.glob('include/*.h') + glob.glob('nonmatching/*.c') + glob.glob('calib/*.c') + glob.glob('calib/gap/*.c') + glob.glob('calib/gap/*.h') + glob.glob('port/**/*.[ch]', recursive=True)   # port/include/port_protos.h names game functions too
     for f in files:
         t = open(f).read(); u = re.sub(r'\b%s\b' % re.escape(old), new, t)
         if u != t: open(f, 'w').write(u)

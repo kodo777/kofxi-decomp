@@ -26,7 +26,7 @@ byte-identical. Linking stays with GNU ld (no overlays; no need for mwldps2).
 1. Merge tier (scripts/mergetier.py / filemerge.py): all units of the run joined in address order, string literals owned by the file,
    `make verify` MATCH. This is the mechanical step and it already runs nightly.
 2. File-local functions `static`: only where every call and every address reference (lui/addiu pair or data word) is inside the
-   file. Each one verified on its own: static knowledge can change the caller's code (pilot: 1 of 4 changed it).
+   file. Its prototype leaves include/funcs.h (gcc, in the port build, rejects a static after a global declaration). Each one verified on its own: static knowledge can change the caller's code (pilot: 1 of 4 changed it).
 3. One declaration per function: every extern takes the definition's signature (return and scalar parameter types exactly; pointer
    parameters the definition's struct types once they are shared). These go into shared headers by subsystem (include/stage.h,
    include/obj.h, ...) instead of per-file extern lines.
