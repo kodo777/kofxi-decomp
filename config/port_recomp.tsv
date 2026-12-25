@@ -3,6 +3,3 @@
 # is checked against the original with `scripts/mipsdiff/mipsdiff.py check recomp --src build/port/gen/recomp.c`.
 0x100dc0	int FUN_00100dc0(void *db, int psm, int w, int h, int ztest, int zpsm, int clear)
 0x1a77f0	void FUN_001a77f0(void)
-0x101058	int FUN_00101058(void *db, int id)
-0x1009e8	int FUN_001009e8(void *env, int psm, int w, int h, int ztest, int zpsm)
-0x1014c8	int FUN_001014c8(void *li, int dbp, int dbw, int dpsm, int x, int y, int w, int h)

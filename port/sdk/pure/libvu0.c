@@ -327,3 +327,45 @@ void FUN_00309d70(float *out, void *m, int in, int n)
         n--; in += 16; out += 4;
     } while (n != 0);
 }
+
+/* VFTOI4 lane: x * 16 to int, toward zero, saturated (an exponent field of 255 is a large number on the VU, not inf/NaN) */
+static int vftoi4(float x)
+{
+    unsigned int u = bf(x), e = (u >> 23) & 0xFF;
+    if (e == 0) return 0;
+    if (e + 4 >= 158) return (u >> 31) ? (int)0x80000000u : 0x7FFFFFFF;
+    return (int)(x * 16.0f);
+}
+
+/* FUN_00309ca0(out, m, in, n) (0x309CA0): game code in VU0 macro mode like 0x309D70 (QUEUE.md `skip`), the screen-space
+   version: each of n vectors is transformed and divided by w as there, then clipped: VSUB x - 0, y - 0, w - 0 and 4096 - x,
+   4096 - y, and if any of them is zero or negative (the sticky sign/zero status bits, 0xC0) the out qword is the constant at
+   0x3C0710 (0, 0, 0, 0x08000000: an ADC-flagged XYZ word); otherwise VFTOI4 of (x, y, z, 0) (w replaced by vi0). */
+void FUN_00309ca0(void *out, void *m, int in, int n)
+{
+    unsigned int *M = ALIGN16(m), *K = ALIGN16(0x3C0710);
+    unsigned int k0 = K[0], k1 = K[1], k2 = K[2], k3 = K[3];
+    unsigned int o_ = (unsigned int)out, i_ = (unsigned int)in;
+    float R[4][4];
+    int i;
+    for (i = 0; i < 16; i++) R[i >> 2][i & 3] = fb(M[i]);
+    do {
+        unsigned int *v = ALIGN16(i_), *o = ALIGN16(o_);
+        float x = fb(v[0]), y = fb(v[1]), z = fb(v[2]), w = fb(v[3]), r[4], Q, t[5];
+        int l, clip = 0;
+        for (l = 0; l < 4; l++) {
+            float acc = vmul(R[0][l], x);
+            acc = vadd(acc, vmul(R[1][l], y));
+            acc = vadd(acc, vmul(R[2][l], z));
+            r[l] = vadd(acc, vmul(R[3][l], w));
+        }
+        Q = 1.0f / r[3];
+        for (l = 0; l < 3; l++) r[l] = vmul(r[l], Q);
+        t[0] = vsub(r[0], 0.0f); t[1] = vsub(r[1], 0.0f); t[2] = vsub(r[3], 0.0f);
+        t[3] = vsub(4096.0f, r[0]); t[4] = vsub(4096.0f, r[1]);
+        for (l = 0; l < 5; l++) if (t[l] == 0.0f || (bf(t[l]) >> 31)) clip = 1;
+        if (clip) { o[0] = k0; o[1] = k1; o[2] = k2; o[3] = k3; }
+        else { o[0] = (unsigned int)vftoi4(r[0]); o[1] = (unsigned int)vftoi4(r[1]); o[2] = (unsigned int)vftoi4(r[2]); o[3] = 0; }
+        n--; i_ += 16; o_ += 16;
+    } while (n != 0);
+}
