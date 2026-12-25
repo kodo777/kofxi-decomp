@@ -2362,7 +2362,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2350 | 0x344ad0 | net_netcnfRequestNetList | 256 | rest | calls2,rodata1 | scene_setCurrentAndNext 001a8250 | matched | src/fun_00344ad0.c |
 | 2351 | 0x345690 | net_netcnfCardErrorInit | 256 | rest | calls5 | 0011ed18 0011ee38 scene_setCurrentAndNext net_loadMessageFil | matched | src/fun_00345690.c |
 | 2352 | 0x34c350 | FUN_0034c350 | 256 | rest | calls4,rodata1 | 0020fe58 net_setAwaitReplyNext 0034bc30 0034bde0 | matched | src/fun_0034c2c0.c |
-| 2353 | 0x34d390 | FUN_0034d390 | 256 | rest | calls7,rodata6 | 0020a460 0020a660 0020dda0 0020de20 0020e310 0020e370 0020e9 | todo | split 2026-12-25: the other 8 functions are own rows now (config/extra_starts.tsv manual); this row ends 0x34d484 |
+| 2353 | 0x34d390 | FUN_0034d390 | 256 | rest | calls7,rodata6 | 0020a460 0020a660 0020dda0 0020de20 0020e310 0020e370 0020e9 | matched | src/fun_0034d390.c |
 | 2354 | 0x350150 | net_createRoomReply | 256 | rest | calls5,rodata3 | 0010f948 001272d8 00129f70 0020fe58 net_setAwaitReplyNext | matched | src/fun_00350150.c |
 | 2355 | 0x3507e0 | net_roomInfoAwaitAfterFade | 256 | rest | calls5,rodata1 | 0010f948 00129f70 scene_setCurrentAndNext 002099d0 net_setAw | matched | src/fun_003507e0.c |
 | 2356 | 0x355b40 | challenge_judgeWinByTimeOver | 256 | rest | calls1 | side_judgeMatchWinner | matched | src/fun_00355b40.c |
