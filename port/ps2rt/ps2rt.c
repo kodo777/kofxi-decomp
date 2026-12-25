@@ -151,24 +151,36 @@ void port_stub(unsigned int mips, const char *name, void *caller)
 /* an attempt reached without permission. PORT_ATTEMPTS=explore (exploration only, like PORT_STUBS=log: nothing after it counts)
    lets it run once logged; the report lists it. */
 static int attempt_explore = -1;
-/* PORT_ARGLOG=NAME (with PORT_ATTEMPTS=explore): every distinct argument tuple NAME is called with is logged as
+/* PORT_ARGLOG=NAME[,NAME...] (with PORT_ATTEMPTS=explore): every distinct argument tuple NAME is called with is logged as
    `arglog: NAME a0 a1 a2 a3` (the first four stack words; seeds for mipsdiff --argseed, scripts/mipsdiff/argseed.py). The
    gate stays closed for NAME so each call comes through here.
    PORT_ARGDUMP=DIR in addition: the arena at the call (before NAME runs) for each of the first PORT_ARGDUMP_N (default 4)
    distinct tuples, as DIR/NAME-K.raw (snapshot layout; scripts/portsnap.py makes the mipsdiff base): the tuple's own state,
    where arguments logged at one frame and a --dump-at image of another may not belong together (heap memory is reused). */
 static const char *arglog_name; static int arglog_init;
-static unsigned int arglog_seen[8192][4]; static unsigned int arglog_n;
+static unsigned int arglog_seen[8192][5]; static unsigned int arglog_n;   /* (attempt index, a0..a3): tuples are per function */
+static int arglog_wanted(unsigned int idx)   /* NAME in the comma-separated PORT_ARGLOG list */
+{
+    const char *n = port_attempts[idx].name, *p = arglog_name; size_t l = strlen(n);
+    if (!p) return 0;
+    while ((p = strstr(p, n)) != NULL) {
+        if ((p == arglog_name || p[-1] == ',') && (p[l] == ',' || p[l] == 0)) return 1;
+        p += l;
+    }
+    return 0;
+}
 static void arglog(unsigned int idx, const unsigned int *args)
 {
-    unsigned int i;
+    unsigned int i, k = 0, t[5];
     static const char *dir; static int ndump = -1;
-    for (i = 0; i < arglog_n; i++) if (!memcmp(arglog_seen[i], args, 16)) return;
-    if (arglog_n < 8192) memcpy(arglog_seen[arglog_n++], args, 16);
+    t[0] = idx; memcpy(t + 1, args, 16);
+    for (i = 0; i < arglog_n; i++) { if (!memcmp(arglog_seen[i], t, 20)) return; if (arglog_seen[i][0] == idx) k++; }
+    if (arglog_n < 8192) memcpy(arglog_seen[arglog_n++], t, 20);
+    k++;                                      /* this function's tuple number */
     if (ndump < 0) { const char *e = getenv("PORT_ARGDUMP_N"); dir = getenv("PORT_ARGDUMP"); ndump = e ? atoi(e) : 4; }
-    if (dir && arglog_n <= (unsigned)ndump) {
+    if (dir && k <= (unsigned)ndump) {
         char path[512];
-        snprintf(path, sizeof path, "%s/%s-%u.raw", dir, port_attempts[idx].name, arglog_n);
+        snprintf(path, sizeof path, "%s/%s-%u.raw", dir, port_attempts[idx].name, k);
         port_dump_arena(path);
         port_log("arglog: %s 0x%X 0x%X 0x%X 0x%X (arena at the call: %s)", port_attempts[idx].name, args[0], args[1], args[2], args[3], path);
         return;
@@ -179,7 +191,7 @@ int port_attempt_trap(unsigned int idx, void *caller, unsigned int *args)
 {
     char b[160];
     if (!arglog_init) { arglog_name = getenv("PORT_ARGLOG"); arglog_init = 1; }
-    if (arglog_name && !strcmp(arglog_name, port_attempts[idx].name)) {
+    if (arglog_wanted(idx)) {
         arglog(idx, args);
         if (port_attempt_ok[idx] == 2) return 0;
     }
@@ -189,7 +201,7 @@ int port_attempt_trap(unsigned int idx, void *caller, unsigned int *args)
         port_log("attempt (unverified, explore): %s (nonmatching/%s.c) from %s", port_attempts[idx].name, port_attempts[idx].unit, b);
         attempts_run[nattempts_run].idx = idx; attempts_run[nattempts_run].frame = port_frames;
         memcpy(attempts_run[nattempts_run].caller, b, sizeof attempts_run[0].caller - 1); nattempts_run++;
-        port_attempt_ok[idx] = arglog_name && !strcmp(arglog_name, port_attempts[idx].name) ? 2 : 1;   /* 2: logged, gate kept */
+        port_attempt_ok[idx] = arglog_wanted(idx) ? 2 : 1;   /* 2: logged, gate kept */
         return 0;
     }
     if (port_attempts[idx].standin) {          /* skipped: the gate returns 0 without running the attempt */

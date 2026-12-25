@@ -113,7 +113,7 @@ by CodeWarrior, both run in one R5900 interpreter (scripts/mipsdiff/ee.py), so F
   are tracked in config/mipsdiff/arglog/ (the `arglog:` lines only, argument values; user decision 2026-12-23; capture them there with
   PORT_ARGLOG and keep only those lines); memory images stay local under build/mipsdiff/ (game RAM, never in git). A recipe whose base or
   log is not present in the checkout is not run: recheck and the STALE line name the missing files.
-- Call-time bases (2026-12-22): `PORT_ARGDUMP=DIR` (with `PORT_ARGLOG=NAME`, `PORT_ATTEMPTS=explore`) writes the arena at the
+- Call-time bases (2026-12-22): `PORT_ARGDUMP=DIR` (with `PORT_ARGLOG=NAME[,NAME...]` (a list since 2026-12-25: one route run captures every function, tuples counted per function), `PORT_ATTEMPTS=explore`) writes the arena at the
   call for each of the first `PORT_ARGDUMP_N` (default 4) distinct argument tuples, as DIR/NAME-K.raw; portsnap.py makes the
   base. Use these rather than a `--dump-at` image of another frame: arguments logged at frames 1714-1930 point into heap
   memory that the frame-2000 image had reused, so 0x314180 ran on a loop count of 0x012BA800 and read 0xFFFFFFFF as a float.
