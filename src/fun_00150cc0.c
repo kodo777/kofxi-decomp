@@ -21,7 +21,6 @@ typedef struct ObjRec {
     unsigned char flags, bd, be;
 } ObjRec;
 typedef struct P78 { unsigned char f; char pad; short x, y; } P78;
-typedef struct P70 { unsigned char f; char pad; short x, y; } P70;
 typedef struct T151820 {
     short x, y;
     float f4;
@@ -45,27 +44,27 @@ typedef struct T151820 {
     char pad117[0x1ad];
     unsigned char b2c4;
 } T151820;
-extern void FUN_00152e00(void);
+extern int FUN_00152e00(void);
 extern void FUN_00153930(void);
-extern void stage_WeatherParticleInit(int);
+extern void stage_WeatherParticleInit(void *e);
 extern float FUN_00150ba0(int, int);
-extern void stage_getPanelRecord(PanelRec *r, int idx);
-extern void stage_getColorPanelRecord(void *out, unsigned short a);
-extern void stage_getPartRecord(void *out, unsigned short a);
-extern void stage_getTextureSize(void *out, short a);
+extern int stage_getPanelRecord(void *dst, int idx);
+extern int stage_getColorPanelRecord(void *dst, int idx);
+extern int stage_getPartRecord(void *dst, int idx);
+extern int stage_getTextureSize(void *dst, int idx);
 extern void stage_drawPanelQuad(short *a, void *b, unsigned char c, int d, float f1, float f2);
-extern short FUN_00153370(int);
-extern void obj_paramClear(T151820 *);
+extern unsigned short FUN_00153370(unsigned short idx);
+extern void obj_paramClear(void *p);
 extern void obj_animInit(void *);
-extern void obj_clearPartState(void *);
-extern void stage_getObjectRecord(ObjRec *, int);
+extern int obj_clearPartState(void *p);
+extern int stage_getObjectRecord(void *dst, int idx);
 void stage_createTasks(void);
 void stage_setQuadUvs(float *p, float a, float b, float c, float d, float e, float f);
 void stage_setQuadColors(int *p, int a, int b, int c, int d, unsigned int e);
 void stage_calcParallaxPos(int idx, unsigned char *p, short *b, short *out);
-void stage_createPanelTasks(Task *arg);
-void stage_PanelTask(void *arg0);
-void stage_createObjectTasks(void *arg);
+static void stage_createPanelTasks(Task *arg);
+static void stage_PanelTask(void *arg0);
+static void stage_createObjectTasks(void *arg);
 
 /* stage_createTasks 0x150CC0, 432 bytes */
 /* desc: stage setup: camera home, fade colors, background tasks including "Snow" and "LensFlare" */
@@ -86,7 +85,7 @@ void stage_createTasks(void)
         stage_createObjectTasks(t);
         if (g_stageId == 3) {
             t = task_create(stage_WeatherParticleTask, "Snow", 39, 2008, 0);
-            if (t) stage_WeatherParticleInit((int)t->work);
+            if (t) stage_WeatherParticleInit((void *)t->work);
         }
         if (g_stageId == 4) {
             task_create(FUN_00153930, "LensFlare", 39, 0, 0);
@@ -167,7 +166,7 @@ void stage_calcParallaxPos(int idx, unsigned char *p, short *b, short *out) {
 }
 /* stage_createPanelTasks 0x151110, 1472 bytes */
 /* desc: creates the "STAGE COLOR" and "STAGE PANEL" tasks from the stage records */
-void stage_createPanelTasks(Task *arg)
+static void stage_createPanelTasks(Task *arg)
 {
     int i;
     unsigned char n;
@@ -267,7 +266,7 @@ void stage_createPanelTasks(Task *arg)
     }
 }
 /* desc: Task created as STAGE PANEL or STAGE COLOR that applies per-stage fixups and draws its panel each frame. */
-void stage_PanelTask(void *arg0) {
+static void stage_PanelTask(void *arg0) {
     Obj1516 *o;
     if (!(g_92f348 & 2)) {
         o = *(Obj1516 **)((char *)arg0 + 0x10);
@@ -288,12 +287,12 @@ void stage_PanelTask(void *arg0) {
 }
 /* stage_createObjectTasks 0x151820, 592 bytes */
 /* desc: creates one stage object task per record in stage data chunk 11 */
-void stage_createObjectTasks(void *arg)
+static void stage_createObjectTasks(void *arg)
 {
     int n = (unsigned char)stage_getObjectCount();
     ObjRec r, q;
     P78 a;
-    P70 b;
+    P78 b;
     T151820 *t;
     unsigned short i;
     for (i = 0; i < n; i++) {
