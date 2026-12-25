@@ -1031,7 +1031,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1019 | 0x13b150 | menu_colorFromButtons | 160 | scene-d2 | - |  | matched | src/fun_0013b150.c |
 | 1020 | 0x14af50 | snd_resetMemberBanks | 192 | scene-d2 | calls2 | snd_resetSideCharaBanks 001b04a0 | matched | src/fun_0014af50.c |
 | 1021 | 0x137130 | side_resetTeamWithChara | 304 | scene-d2 | calls2 | 0013b010 menu_colorFromButtons | matched | src/fun_00137130.c |
-| 1022 | 0x13b010 | FUN_0013b010 | 320 | scene-d2 | - |  | blocked | splat has no support for owned local-const data (tbl[48] template at 0x35dc90, data0 region); needs a splat/gen_splat_yaml feature, not a source change / was failed: local const char tbl[48] template at 0x35dc90 (data0 region, not rodata): body shape matches with a real initialiser (82%), but compiler emits its own @8 template and --rodata at 0x35dc90 breaks splat segment order (rodata0 at 0x2D4800 precedes). Needs splat support for owned data inside data0. |
+| 1022 | 0x13b010 | FUN_0013b010 | 320 | scene-d2 | - |  | matched | src/fun_0013b010.c |
 | 1023 | 0x131e40 | menu_isCharaUnavailable | 1024 | scene-d2 | rodata1 |  | matched | src/fun_00131e40.c |
 | 1024 | 0x17c410 | menu_findStreakRank | 176 | scene-d2 | - |  | matched | src/fun_0017c410.c |
 | 1025 | 0x17c330 | menu_findScoreRank | 224 | scene-d2 | - |  | matched | src/fun_0017c330.c |
