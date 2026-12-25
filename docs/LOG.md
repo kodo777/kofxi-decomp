@@ -1788,3 +1788,4 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   changes, safe during a batch, ~14 s) and permute_setup.py calls it when the object is missing (0x1770D0: same code as the main
   tree's leftover). portdet.sh now builds the port before the local.cfg skip, so every test-batch pass compiles the port on any
   checkout (negative test: a stale funcs.h prototype fails it without local.cfg).
+- 2026-12-25 starts: 0x34D390 (net lobby, 1056 bytes) split into 9 rows: 8 manual starts in config/extra_starts.tsv (0x34D490 0x34D4D0 0x34D590 0x34D5E0 0x34D650 0x34D670 0x34D6C0 0x34D730, reached only via screen-handler pointers built in code); parent row requeued as todo (256 bytes).
