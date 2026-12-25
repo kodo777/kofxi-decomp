@@ -746,7 +746,7 @@ segments:
       - [0x64BA0, c, fun_00164aa0]   # game
       - [0x64C80, c, fun_00164b80]   # game
       - [0x64C90, c, fun_00164b90]   # game
-      - [0x64D60, asm, game_164c60]   # game
+      - [0x64D60, c, fun_00164c60]   # game
       - [0x64FA0, c, fun_00164ea0]   # game
       - [0x652B0, c, fun_001651b0]   # game
       - [0x655D0, c, fun_001654d0]   # game
