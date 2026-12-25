@@ -1788,3 +1788,14 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   changes, safe during a batch, ~14 s) and permute_setup.py calls it when the object is missing (0x1770D0: same code as the main
   tree's leftover). portdet.sh now builds the port before the local.cfg skip, so every test-batch pass compiles the port on any
   checkout (negative test: a stale funcs.h prototype fails it without local.cfg).
+- 2026-12-25 struct pass pilot (branch struct-pilot): three matched files switched from raw offsets to Actor fields, byte-identical
+  after each (make verify MATCH): actor_checkKoDizzyGuardCrush 0x180740 (51 casts), bullet_handleContact 0x163E80 and
+  FUN_00141b90 (49). What worked: retyping only the function definition to `Actor *` and rewriting `*(T *)(p + 0xNN)` as
+  `p->field` (or `*(T *)&p->field` where the access type differs from the member's); the code does not change, CW sees the same
+  address arithmetic. What it needed: an explicit cast at every call that passes the pointer on to a callee still declared
+  `char *` (MW C refuses the implicit Actor* <-> char* conversion; 12 such casts), the shared funcs.h prototype edited with the
+  definition (bullet_handleContact(Actor *); its one caller casts), and seven new Actor fields carved from padding
+  (s37c s37e b381 s4bc s4c4 b521 i528, census-style names, meaning unknown). Left raw: a second actor reached through
+  `*(char **)(p + 0x518)` (0x163E80: its own fields at 0x59C/0x5A4/0xDC: the next retype), g_sides member arithmetic, and
+  `(char *)a + 0x520/0x268` addresses passed to callees. Tool: build/scratch/structpass.py (local; parses include/*.h offset
+  comments, idempotent).
