@@ -17,14 +17,8 @@ cleanup; mkdir -p build/scratch
 git worktree add -q -b "$BR" "$WT" HEAD || exit 2
 cd "$WT" || exit 2
 [ "$(git rev-parse --show-toplevel)" = "$WT" ] || { echo "not in the test worktree"; exit 2; }
-# build inputs from the main checkout (read-only symlinks; build outputs, asm, assets copied), as test-batch.sh provision() does
-ln -s "$ROOT/orig" orig; [ -e "$ROOT/analysis" ] && ln -s "$ROOT/analysis" analysis; ln -s "$ROOT/.venv" .venv
-for d in bin dl mwccgap wibo; do [ -e "$ROOT/tools/$d" ] && ln -s "$ROOT/tools/$d" "tools/$d"; done
-for c in "$ROOT"/tools/compilers/*; do b=$(basename "$c"); [ "$b" = .gitkeep ] || [ -e "tools/compilers/$b" ] || ln -s "$c" "tools/compilers/$b"; done
-mkdir -p build; for f in "$ROOT"/build/*; do b=$(basename "$f")
-  case "$b" in permuter|permuter_seeds|permuter_queue.tsv|test-batch|stray|scratch|batch.lock) continue;; esac
-  [ -e "$f/.git" ] && continue; cp -r --reflink=auto "$f" build/; done
-for d in asm assets; do cp -r --reflink=auto "$ROOT/$d" "$d"; done; cp "$ROOT/include/macro.inc" include/
+# build inputs: scripts/wt_setup.sh (symlinked tools and shared data, built from scratch; no copy of build/)
+"$ROOT/scripts/wt_setup.sh" "$WT" --src "$ROOT" | sed 's/^/  /'; [ "${PIPESTATUS[0]}" = 0 ] || { echo "wt_setup.sh failed"; exit 2; }
 printf '.venv\nanalysis\norig\ntools/bin\ntools/dl\ntools/mwccgap\ntools/wibo\ntools/compilers/*\n!tools/compilers/.gitkeep\n' > "$WT.excl"
 export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.excludesFile GIT_CONFIG_VALUE_0="$WT.excl"
 for f in scripts/permregions.py scripts/permport.py scripts/permute_setup.py include/perm.h; do cp "$ROOT/$f" "$f"; done
