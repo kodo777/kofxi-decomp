@@ -153,7 +153,7 @@ A unit ends at the next 16-aligned function start, so 8-aligned library function
 Every pass (quick and full) also runs `scripts/portdet.sh`: two sequential 600-frame port runs must give identical arena/scratchpad/GS hashes every frame (docs/PORT.md 'Determinism'; skipped with a note when there is no port/local.cfg; builds the port first when it is out of date).
 Fixture queue (2026-12-24, scripts/tb_fixture.py): after the pre-build the worktree's queue is rewritten to fixed states for a
 fixed set of rows, chosen by property among the open rows with an attempt (by address): 4 todo, 4 structural parked at
-50/70/85/92% (matched siblings preferred), 3 register-only parked at 96/99.2/99.6%, 1 deferred row with a matched sibling (the
+50/70/85/92% (matched siblings preferred), 4 register-only parked at 96/98/99.2/99.6%, 1 deferred row with a matched sibling (the
 rule-1 reopen scenario); every other open row `skip`, the fixture rows' notes 'test fixture: ROLE', their % in queue_pct.tsv and
 PARKED.tsv, parked_attempts.tsv and parked_order.txt emptied (a test commit; build/test-batch/fixture.txt lists the rows).
 Scenarios no longer depend on what the live queue holds (the cause of the 50-90% parked-row and PR #2 failures); a role that

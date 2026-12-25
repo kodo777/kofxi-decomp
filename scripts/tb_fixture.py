@@ -11,7 +11,7 @@ a register-only row at >= 99%, a todo row, a row matched by a merged PR). This s
   todo          4     any                                           status todo
   structural    4     docs/PARKED.tsv kind structural, the first    status parked, best % 50, 70, 85, 92
                       one with a matched sibling (similar.py >= 0.45, a `match:` commit) when any has one
-  register      3     docs/PARKED.tsv kind register                 status parked, best % 96, 99.2, 99.6
+  register      4     docs/PARKED.tsv kind register                 status parked, best % 96, 98, 99.2, 99.6 (4: the permute group's parked-turn check needs 4 candidates)
   sibling       1     a matched sibling, any kind                   status deferred (the rule-1 reopen scenario)
   every other open row                                              status skip (no tier picks it; pre-flight revives no skip row)
 
@@ -24,7 +24,7 @@ scenario failure). The chosen rows go to build/test-batch/fixture.txt. Exit 0 wr
 role cannot be filled."""
 import os, re, subprocess, sys
 
-PCT = {'structural': [50.0, 70.0, 85.0, 92.0], 'register': [96.0, 99.2, 99.6]}
+PCT = {'structural': [50.0, 70.0, 85.0, 92.0], 'register': [96.0, 98.0, 99.2, 99.6]}
 NTODO = 4
 
 
@@ -69,7 +69,8 @@ def main(a):
     for a in take('sibling', 1, lambda a: a in sib): roles.append((a, 'sibling', 'deferred', None))
     for a, p in zip(take('structural', 4, lambda a: kind.get(a) == 'structural', lambda a: a in sib), PCT['structural']):
         roles.append((a, 'structural', 'parked', p))
-    for a, p in zip(take('register', 3, lambda a: kind.get(a) == 'register'), PCT['register']): roles.append((a, 'register', 'parked', p))
+    # 0x3034B0 first when open: the colortier scenario's checks are about that row (its 3 prologue argument moves, a parameter pair)
+    for a, p in zip(take('register', 4, lambda a: kind.get(a) == 'register', lambda a: a == 0x3034B0), PCT['register']): roles.append((a, 'register', 'parked', p))
     for a in take('todo', NTODO, lambda a: True): roles.append((a, 'todo', 'todo', None))
     if missing:
         print('tb_fixture: cannot fill the fixture (%d open rows with an attempt):' % len(opened), file=sys.stderr)

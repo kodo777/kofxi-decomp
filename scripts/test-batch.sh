@@ -209,7 +209,7 @@ cd "$WT" || exit 2; WTHEAD=$(git rev-parse HEAD)
 echo "pre-building (make verify) ..."; make -s verify 2>&1 | tail -1 | sed 's/^/  /'
 [ -z "$(git status --porcelain)" ] || { echo "worktree not clean after the build:"; git status --short; exit 3; }
 # the fixture queue (scripts/tb_fixture.py): fixed states for a fixed set of rows (4 todo, 4 structural parked at 50/70/85/92%, 3
-# register-only parked at 96/99.2/99.6%, 1 deferred row with a matched sibling; every other open row skip; no parked attempts, no
+# register-only parked at 96/98/99.2/99.6%, 1 deferred row with a matched sibling; every other open row skip; no parked attempts, no
 # listed rows), chosen by property, so matching progress in the live queue cannot fail a scenario (a test commit; WTHEAD is it)
 python3 -I scripts/tb_fixture.py; frc=$?
 [ $frc = 0 ] || { echo "test-batch: the fixture queue cannot be built (exit $frc, see above): a setup error, no scenario ran"; exit 3; }
@@ -815,6 +815,8 @@ if [ "$RX" != none ]; then
   PH=$(python3 -I scripts/fn.py parked-phase)
   # every parked attempt of RX and RZ back-dated to 2000-01-01 (older than any match), plus one attempt of RZ in the current phase (phase done)
   sed -i -E "s/^($RX|$RZ)\t([^\t]*)\t[0-9-]+\t/\1\t\2\t2000-01-01\t/" config/parked_attempts.tsv
+  # the fixture queue empties parked_attempts.tsv: give RX a back-dated attempt of its own (rule 1 needs a last attempt to compare)
+  grep -q "^$RX	" config/parked_attempts.tsv || printf '%s\t%s\t2000-01-01\t90\t90\tno-gain\n' "$RX" "$((PH - 1))" >> config/parked_attempts.tsv
   printf '%s\t%s\t2000-01-01\t90\t90\tpermuter\n' "$RZ" "$PH" >> config/parked_attempts.tsv
   printf '# test: rule 1 row only\n%s\nonly\n' "$RZ" > config/parked_order.txt
   git add config/parked_attempts.tsv config/parked_order.txt; git commit -qm "test: back-dated parked attempts of $RX and $RZ, order file only $RZ"
