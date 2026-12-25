@@ -1122,7 +1122,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1110 | 0x343080 | clearBuf_1de4380 | 32 | rest | calls1 | 001272d8 | matched | src/fun_00343080.c |
 | 1111 | 0x3436e0 | net_startScreenExitSlowFade | 32 | rest | calls1 | scene_setCurrentAndNext | matched | src/fun_003436e0.c |
 | 1112 | 0x343720 | net_gotoPendingScene | 32 | rest | calls1 | scene_setCurrentAndNext | matched | done before the queue existed |
-| 1113 | 0x34d650 | FUN_0034d650 | 32 | rest | calls1 | 002099d0 | todo |  |
+| 1113 | 0x34d650 | FUN_0034d650 | 32 | rest | calls1 | 002099d0 | matched | src/fun_0034d650.c |
 | 1114 | 0x134930 | scene_LeaderSelectLoop | 48 | rest | calls1 | scene_change | matched | src/fun_00134930.c |
 | 1115 | 0x13e6c0 | com_getLostMemberCount | 48 | rest | calls1 | side_countRemainingMembers | matched | src/fun_0013e6c0.c |
 | 1116 | 0x143c10 | stage_cmdSetSideFlag | 48 | rest | calls1 | stage_setSideFlag | matched | src/fun_00143c10.c |
