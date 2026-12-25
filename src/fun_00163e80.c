@@ -16,7 +16,7 @@ extern void bullet_transferToSide(int a, int b, int c);
 
 /* bullet_handleContact 0x163E80, 816 bytes */
 /* desc: Processes a command-controlled bullet's pending contact requests, including transfer to the other side. */
-void bullet_handleContact(char *p)
+void bullet_handleContact(Actor *p)
 {
     unsigned short sp;
     short r;
@@ -25,51 +25,51 @@ void bullet_handleContact(char *p)
     unsigned short v;
 
     sp = 0;
-    if (*(unsigned char *)(p + 0x35c) == 1)
-        side_setContactClass(p);
-    if (*(unsigned char *)(p + 0x36c) == 1) {
-        actor_resetContactState(p);
-        *(int *)(p + 0x518) = *(int *)(p + 0x374);
-        actor_applyGuardStunFlags(p);
-        *(unsigned char *)(p + 0x5f0) -= 1;
-        *(int *)(p + 0x494) |= 1;
-        *(int *)(p + 0x530) |= 1;
-        actor_clearContactRequests(p);
-        *(unsigned short *)(p + 0x534) = sp;
+    if (p->dealtContactRequest == 1)
+        side_setContactClass((char *)p);
+    if (p->takenContactRequest == 1) {
+        actor_resetContactState((char *)p);
+        p->contactActor = p->takenContactSource;
+        actor_applyGuardStunFlags((char *)p);
+        p->hitsLeft -= 1;
+        *(int *)&p->flags494 |= 1;
+        *(int *)&p->contactResultBits |= 1;
+        actor_clearContactRequests((char *)p);
+        p->contactEffectBits = sp;
         return;
     }
-    if (*(unsigned char *)(p + 0x35c) == 1) {
-        actor_resetContactState(p);
-        *(int *)(p + 0x518) = *(int *)(p + 0x364);
-        FUN_0012fe90(*(unsigned *)(p + 0xdc), 0);
-        *(unsigned char *)(p + 0x28a) = 0;
-        v = *(unsigned char *)(p + 0x35d) & 0x7f;
-        s0 = *(char **)(p + 0x518);
-        if (*(unsigned char *)(p + 0x368) >= 0x70) {
-            *(int *)(p + 0x51c) = *(int *)(p + 0x364);
-            switch (FUN_0017fdd0(p, *(unsigned char *)(p + 0x35d))) {
+    if (p->dealtContactRequest == 1) {
+        actor_resetContactState((char *)p);
+        p->contactActor = p->dealtContactTarget;
+        FUN_0012fe90(p->id, 0);
+        p->prevFrameFlags = 0;
+        v = p->dealtContactKind & 0x7f;
+        s0 = *(char **)((char *)p + 0x518);
+        if (p->dealtContactAttackId >= 0x70) {
+            p->linkedHitActor = p->dealtContactTarget;
+            switch (FUN_0017fdd0((char *)p, p->dealtContactKind)) {
             case 0:
-                r = actor_applyAttackEntry(p, 0, *(unsigned char *)(p + 0x368) - 0x70, &sp);
+                r = actor_applyAttackEntry((char *)p, 0, p->dealtContactAttackId - 0x70, &sp);
                 if (r != -1) {
                     k = (sp & 0xc000) >> 14;
                     switch (k) {
                     case 0: {
-                        unsigned id = *(unsigned *)(p + 0xdc);
+                        unsigned id = p->id;
                         char *t = *(char **)((char *)g_sides[(id & 0xc) >> 2].memberPtr[(id & 0x30) >> 4] + 16);
                         *(short *)(t + 0xf0) = r;
                         actor_startPartnerAnim(t);
                         break;
                     }
                     case 1:
-                        *(short *)(p + 0xf0) = r;
-                        bullet_startPendingAttackAnim(p);
+                        *(short *)&p->pendingAnimId = r;
+                        bullet_startPendingAttackAnim((char *)p);
                         break;
                     case 2:
-                        *(short *)(p + 0xf0) = r;
-                        bullet_startPendingAttackAnim(p);
+                        *(short *)&p->pendingAnimId = r;
+                        bullet_startPendingAttackAnim((char *)p);
                         break;
                     case 3:
-                        *(short *)(p + 0xf0) = r;
+                        *(short *)&p->pendingAnimId = r;
                         actor_startExtraAnim((Actor *)(p));
                         break;
                     }
@@ -78,32 +78,32 @@ void bullet_handleContact(char *p)
             }
         } else {
             if (v >= 0x18 && v < 0x1c) {
-                if (*(unsigned char *)(p + 0x8c) & 2)
-                    *(unsigned char *)(p + 0x8c) &= 0xfd;
+                if (p->flipFlags & 2)
+                    p->flipFlags &= 0xfd;
                 else
-                    *(unsigned char *)(p + 0x8c) |= 2;
-                if (*(unsigned short *)(p + 0x5e2) == 0) {
-                    *(unsigned short *)(p + 0x5e2) = *(unsigned *)(p + 0xdc) & 0x3f;
-                    *(unsigned short *)(p + 0x5e2) |= 0x8000;
+                    p->flipFlags |= 2;
+                if (p->originalOwnerId == 0) {
+                    p->originalOwnerId = p->id & 0x3f;
+                    p->originalOwnerId |= 0x8000;
                 }
                 if (*(unsigned char *)(s0 + 0x59c) & 2) {
                     FUN_0014e3f0(*(int *)(s0 + 0x5a4), s0);
                     *(unsigned char *)(s0 + 0x59c) &= 0xe7;
                 }
-                bullet_transferToSide(*(int *)(p + 0xdc), *(unsigned char *)(p + 0x5e4), *(int *)(s0 + 0xdc));
+                bullet_transferToSide(*(int *)&p->id, p->slot5e4, *(int *)(s0 + 0xdc));
                 actor_markAttackContact((Actor *)p);
-                *(int *)(p + 0x494) |= 0x200000;
-                actor_clearContactRequests(p);
+                *(int *)&p->flags494 |= 0x200000;
+                actor_clearContactRequests((char *)p);
                 return;
             }
         }
-        *(unsigned char *)(p + 0x5f0) -= 1;
+        p->hitsLeft -= 1;
         actor_markAttackContact((Actor *)p);
-        if ((*(unsigned *)(s0 + 0xdc) & 0x8300) && (*(unsigned char *)(p + 0x35d) < 15 || *(unsigned char *)(p + 0x35d) >= 28)) {
-            if (actor_guardHolds(*(unsigned *)(p + 0x364), p, *(unsigned char *)(p + 0x35d)) == 0)
-                *(int *)(p + 0x494) |= 0x80000;
+        if ((*(unsigned *)(s0 + 0xdc) & 0x8300) && (p->dealtContactKind < 15 || p->dealtContactKind >= 28)) {
+            if (actor_guardHolds(*(unsigned *)&p->dealtContactTarget, (char *)p, p->dealtContactKind) == 0)
+                *(int *)&p->flags494 |= 0x80000;
         } else
-            *(int *)(p + 0x494) |= 0x100000;
-        actor_clearContactRequests(p);
+            *(int *)&p->flags494 |= 0x100000;
+        actor_clearContactRequests((char *)p);
     }
 }

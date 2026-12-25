@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 /* FUN_00141b90 0x141B90, 224 bytes */
-void FUN_00141b90(char *p)
+void FUN_00141b90(Actor *p)
 {
     int i;
     unsigned short c = 0xFFFF;
@@ -9,16 +9,16 @@ void FUN_00141b90(char *p)
     short *s;
 
     i = 0;
-    *(unsigned short *)(p + 0xF2) = c;
-    *(char *)(p + 0x438) = 3;
-    *(int *)(p + 0x3F8) = 0;
-    *(int *)(p + 0x3FC) = 0;
-    *(short *)(p + 0x42E) = 0;
-    *(short *)(p + 0x430) = 0;
-    *(short *)(p + 0x432) = 0;
-    *(short *)(p + 0x434) = 0;
-    *(short *)(p + 0x436) = 0;
-    p += 0x3F0;
+    p->jumpAnimId = c;
+    *(char *)&p->scriptCtrlFlags = 3;
+    p->cmdScriptPtr = 0;
+    p->cmdScriptNextPtr = 0;
+    *(short *)&p->outcodeIgnoreMask = 0;
+    p->rangeOffsetX = 0;
+    p->rangeOffsetY = 0;
+    p->rangeBaseX = 0;
+    p->rangeBaseY = 0;
+    (char *)p += 0x3F0;
     s = (short *)p;
     for (; i < 13; i++) {
         s[i + 18] = 0;

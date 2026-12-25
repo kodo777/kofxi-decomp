@@ -400,7 +400,7 @@ void file_clearLoadHeap(void);                                                  
 signed char FUN_00163de0(void);                                                            /* 0x163DE0 */
 int file_getLoadTarget(void);                                                                    /* 0x163DF0 */
 void file_resetAsyncLoad(void);                                                                   /* 0x163E00 */
-void bullet_handleContact(char *);                                                                 /* 0x163E80 */
+void bullet_handleContact(Actor *);                                                                  /* 0x163E80 */
 short bullet_countFreeSlots(unsigned int);                                                          /* 0x1644C0 */
 short bullet_findFreeSlot(unsigned int);                                                          /* 0x164550 */
 void bullet_deleteControlTask(char *);                                                                 /* 0x1649D0 */
