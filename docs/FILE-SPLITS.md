@@ -13,6 +13,11 @@ merged where the evidence forces it.
     their own copy). For `.data` this counts as weak, because a global can be shared across files.
   - **inverted** (strong): function j after function i uses an item that only j uses, placed before an item that only i uses. A
     file's data comes out in link order, in the same order as its text, so i and j cannot be in different files.
+    Only sound when both items are that file's own data. An item is the exact address the code references, not the object
+    around it, so an element of another file's table looks like a single-use item (0x192DA0 reads entry 14 of `g_3660c0`,
+    0x366130, whose other entries functions at 0x175160 use), and a global used by one function may be defined in
+    another file. So the edge is weak when any item between the two is referenced by a function more than 2 x SPAN
+    functions from i..j (2026-12-25: 59 -> 49 candidate files; no merged file lost its evidence).
   - **divcheck** (split signal, listed as a conflict): one function has the divide-by-zero trap and a neighbour divides without it.
   - **pragma** (weak): the matched units' per-function pragmas, listed for each candidate.
   - A run of functions linked by strong edges, including everything between the two ends, is a candidate file.
