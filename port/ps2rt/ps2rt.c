@@ -46,6 +46,7 @@ extern const struct { const char *name, *unit; char verified, standin; } port_at
 extern const unsigned int port_nattempts;
 extern const unsigned int port_nrecomp_stopgaps;   /* scripts/recomp.py */
 extern unsigned char port_attempt_ok[];
+static const char *attempt_where(unsigned int idx);
 extern void sys_main(int argc, char **argv);
 #define GAME_STACK_AT 0x6F000000u   /* the game's stack (8 MB, below the scratchpad mapping): fixed, for deterministic runs */
 #define GAME_STACK_SZ 0x00800000u
@@ -134,7 +135,7 @@ void port_report(void)
         fprintf(stderr, "    %5u %8u  %-14s 0x%06X  %s\n", stubs_hit[i].frame, stubs_hit[i].calls, stubs_hit[i].name, stubs_hit[i].mips, stubs_hit[i].caller);
     if (nattempts_run) port_log("report: %u unverified attempts run (PORT_ATTEMPTS=explore; first frame, unit, first caller):", nattempts_run);
     for (i = 0; i < nattempts_run; i++)
-        fprintf(stderr, "    %5u  nonmatching/%s.c  %s\n", attempts_run[i].frame, port_attempts[attempts_run[i].idx].unit, attempts_run[i].caller);
+        fprintf(stderr, "    %5u  %s  %s\n", attempts_run[i].frame, attempt_where(attempts_run[i].idx), attempts_run[i].caller);
     if (nstandins_hit) port_log("report: %u stand-ins used (config/port_standins.tsv: skipped, nothing drawn or written; first frame, calls, name, first caller):", nstandins_hit);
     for (i = 0; i < nstandins_hit; i++)
         fprintf(stderr, "    %5u %8u  %-14s %s\n", standins_hit[i].frame, standins_hit[i].calls, port_attempts[standins_hit[i].idx].name, standins_hit[i].caller);
@@ -150,6 +151,14 @@ void port_stub(unsigned int mips, const char *name, void *caller)
 
 /* an attempt reached without permission. PORT_ATTEMPTS=explore (exploration only, like PORT_STUBS=log: nothing after it counts)
    lets it run once logged; the report lists it. */
+/* where a gated function lives: nonmatching/UNIT.c, or the host-C file of an unverified port/sdk/pure/ function (unit host:FILE) */
+static const char *attempt_where(unsigned int idx)
+{
+    static char b[192]; const char *u = port_attempts[idx].unit;
+    if (!strncmp(u, "host:", 5)) snprintf(b, sizeof b, "unverified host C %s, %s", port_attempts[idx].name, u + 5);
+    else snprintf(b, sizeof b, "nonmatching/%s.c", u);
+    return b;
+}
 static int attempt_explore = -1;
 /* PORT_ARGLOG=NAME[,NAME...] (with PORT_ATTEMPTS=explore): every distinct argument tuple NAME is called with is logged as
    `arglog: NAME a0 a1 a2 a3` (the first four stack words; seeds for mipsdiff --argseed, scripts/mipsdiff/argseed.py). The
@@ -224,7 +233,7 @@ int port_attempt_trap(unsigned int idx, void *caller, unsigned int *args)
     host_name(caller, b, sizeof b);
     if (attempt_explore < 0) { const char *e = getenv("PORT_ATTEMPTS"); attempt_explore = e && !strcmp(e, "explore"); }
     if (attempt_explore && nattempts_run < sizeof attempts_run / sizeof *attempts_run) {
-        port_log("attempt (unverified, explore): %s (nonmatching/%s.c) from %s", port_attempts[idx].name, port_attempts[idx].unit, b);
+        port_log("attempt (unverified, explore): %s (%s) from %s", port_attempts[idx].name, attempt_where(idx), b);
         attempts_run[nattempts_run].idx = idx; attempts_run[nattempts_run].frame = port_frames;
         memcpy(attempts_run[nattempts_run].caller, b, sizeof attempts_run[0].caller - 1); nattempts_run++;
         port_attempt_ok[idx] = arglog_wanted(idx) ? 2 : 1;   /* 2: logged, gate kept */
@@ -242,6 +251,10 @@ int port_attempt_trap(unsigned int idx, void *caller, unsigned int *args)
         if (k < nstandins_hit) standins_hit[k].calls++;
         return 1;
     }
+    if (!strncmp(port_attempts[idx].unit, "host:", 5))
+        port_log("TRAP: %s is unverified host C (%s: no host:%s row in config/port_verified.tsv); called from %s", port_attempts[idx].name,
+                 port_attempts[idx].unit + 5, port_attempts[idx].name, b);
+    else
     port_log("TRAP: %s is a non-matching attempt (nonmatching/%s.c) %s; called from %s", port_attempts[idx].name, port_attempts[idx].unit,
              port_attempts[idx].verified ? "and runs only with --attempts" : "not verified (no row in config/port_verified.tsv)", b);
     backtrace_frames();

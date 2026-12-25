@@ -88,8 +88,12 @@ by CodeWarrior, both run in one R5900 interpreter (scripts/mipsdiff/ee.py), so F
   a register returns the k-th value of the input's sequence for it, then the input's base value (0 by default: a DMA channel
   reads idle), so a CHCR poll gets both outcomes. Verified = identical memory and identical ordered register-write logs, with
   every reachable branch direction covered; the row gets method `+mmio-log` and notes the registers written and read.
-  Library code that touches registers is still made opaque (below). Still not verifiable here (check exits 3): the timer
-  registers 0x10000000-0x10001FFF and COP0 Count (clocks: decision A, fnstat), the GS privileged registers 0x12000000, VU
+  Library code that touches registers is still made opaque (below). Clock inputs (decision of 2026-12-26, refining decision
+  A): in attempt-vs-original checks of game code, the timer registers 0x10000000-0x10001FFF and COP0 Count are read the
+  same way, a per-read value sequence varied across runs (writes logged and compared); verified = identical behaviour for
+  all values with full coverage, method `+clock-input`. Decision A still holds for host versions of clock functions (fnstat
+  at M1) and for library code (a library callee that reads a clock is never opaque). Still not verifiable here (check exits
+  3): timer and Count reads outside that mode, the GS privileged registers 0x12000000, VU
   memory, COP0 other than the Status/DI/EI interrupt guard, and an unmodelled syscall on an unmutated input. Modelled
   without running them (listed in the record): SyncDCache (0x10D4B0), syscalls EndOfHeap, FlushCache, Deci2Call (absent on
   retail), Create/Delete/Signal/WaitSema, and PollSema whose success is part of the input.
@@ -311,6 +315,10 @@ Three kinds, tried in this order:
   code. EE frames use a 64 KB stack at 0x01FF0000-0x02000000 (the host malloc stops below it). Checked with
   `mipsdiff.py check recomp --src build/port/gen/recomp.c --record` (the call tree of recompiled callees counts for coverage).
 - Pure hand C (port/sdk/pure/*.c): the same check (`--src port/sdk/pure/X.c --record`, recorded as host:NAME).
+  Gate (2026-12-26): a function a pure file defines with no host:NAME row in config/port_verified.tsv (unchecked, pending
+  or failed) is gated like an attempt: portgen renames it NAME__host and the gate traps ("unverified host C") unless
+  PORT_ATTEMPTS=explore; the explore report lists it with the attempts. Calls inside the same pure file reach the renamed copy
+  directly (a verified caller's check ran them). Hand host versions (port/sdk, port/cri) are not gated.
 - Hand host versions (port/sdk, port/cri): hardware, IOP, files, the clock. Values the PS2 leaves in memory come from the PCSX2
   main-menu snapshot (build/mipsdiff/base.bin) where the code cannot decide them (handler ids, the pad frame, the IOP RPC
   client block); each is cited at its use.
