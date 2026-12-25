@@ -1713,7 +1713,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1701 | 0x34cb90 | FUN_0034cb90 | 112 | rest | calls3 | 0020fe58 net_setAwaitReplyNext 0034bfa0 | matched | src/fun_0034cb90.c |
 | 1702 | 0x34cc00 | FUN_0034cc00 | 112 | rest | calls3 | 0020fe58 net_setAwaitReplyNext 0034bfa0 | matched | src/fun_0034cc00.c |
 | 1703 | 0x34d5e0 | FUN_0034d5e0 | 112 | rest | calls5,rodata1 | 00127120 001272d8 00129f70 0020fe58 net_setAwaitReplyNext | todo |  |
-| 1704 | 0x34d6c0 | FUN_0034d6c0 | 112 | rest | calls1 | 002099d0 | todo |  |
+| 1704 | 0x34d6c0 | FUN_0034d6c0 | 112 | rest | calls1 | 002099d0 | matched | src/fun_0034d6c0.c |
 | 1705 | 0x34d7b0 | FUN_0034d7b0 | 112 | rest | calls3 | net_loadMessageFile 002099d0 task_setOrCreate | matched | src/fun_0034d7b0.c |
 | 1706 | 0x34d910 | FUN_0034d910 | 112 | rest | calls3 | 001272d8 0020fe58 net_setAwaitReplyNext | matched | src/fun_0034d910.c |
 | 1707 | 0x351290 | net_sendLeaderSelect | 112 | rest | calls3,rodata1 | 0010f948 002ed460 net_tickTimeout | matched | src/fun_00351290.c |
