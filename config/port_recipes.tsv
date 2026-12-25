@@ -64,15 +64,22 @@ host:FUN_00101468	2026-12-26	host --src port/sdk/pure/libgraph.c --runs 20000
 host:FUN_001014c8	2026-12-26	host --src port/sdk/pure/libgraph.c --runs 20000
 host:FUN_001016b0	2026-12-26	host --src port/sdk/pure/libgraph.c --runs 20000
 host:FUN_00102280	2026-12-26	host --src port/sdk/pure/libgraph.c --runs 20000
-host:FUN_00103418	2026-12-25	host --src port/sdk/pure/libvu0.c --runs 20000
-host:FUN_001038a8	2026-12-25	host --src port/sdk/pure/libvu0.c --runs 20000
-host:FUN_00103a48	2026-12-25	host --src port/sdk/pure/libvu0.c --runs 20000
-host:FUN_00103ac8	2026-12-25	host --src port/sdk/pure/libvu0.c --runs 20000
-host:FUN_00103b18	2026-12-25	host --src port/sdk/pure/libvu0.c --runs 20000
-host:FUN_00103cc0	2026-12-25	host --src port/sdk/pure/libvu0.c --runs 20000
-host:FUN_00103d90	2026-12-25	host --src port/sdk/pure/libvu0.c --runs 20000
-host:FUN_00103e80	2026-12-25	host --src port/sdk/pure/libvu0.c --runs 20000
-host:FUN_00103f78	2026-12-24	host --src port/sdk/pure/libvu0.c --runs 20000
+host:FUN_00103418	2026-12-26	host --src port/sdk/pure/libvu0.c --runs 8000 --argseed config/mipsdiff/arglog/host-stage-camera.log
+host:FUN_001034a8	2026-12-26	host --src port/sdk/pure/libvu0.c --runs 8000 --argseed config/mipsdiff/arglog/host-stage-camera.log
+host:FUN_00103588	2026-12-26	host --src port/sdk/pure/libvu0.c --runs 8000 --argseed config/mipsdiff/arglog/host-stage-camera.log
+host:FUN_00103690	2026-12-26	host --src port/sdk/pure/libvu0.c --runs 8000 --argseed config/mipsdiff/arglog/host-stage-camera.log
+host:FUN_00103740	2026-12-26	host --src port/sdk/pure/libvu0.c --runs 8000 --argseed config/mipsdiff/arglog/host-stage-camera.log
+host:FUN_001038a8	2026-12-26	host --src port/sdk/pure/libvu0.c --runs 8000 --argseed config/mipsdiff/arglog/host-stage-camera.log
+host:FUN_001039e0	2026-12-26	host --src port/sdk/pure/libvu0.c --runs 8000 --argseed config/mipsdiff/arglog/host-stage-camera.log
+host:FUN_00103a48	2026-12-26	host --src port/sdk/pure/libvu0.c --runs 8000 --argseed config/mipsdiff/arglog/host-stage-camera.log
+host:FUN_00103ac8	2026-12-26	host --src port/sdk/pure/libvu0.c --runs 8000 --argseed config/mipsdiff/arglog/host-stage-camera.log
+host:FUN_00103b18	2026-12-26	host --src port/sdk/pure/libvu0.c --runs 8000 --argseed config/mipsdiff/arglog/host-stage-camera.log
+host:FUN_00103cc0	2026-12-26	host --src port/sdk/pure/libvu0.c --runs 8000 --argseed config/mipsdiff/arglog/host-stage-camera.log
+host:FUN_00103d90	2026-12-26	host --src port/sdk/pure/libvu0.c --runs 8000 --argseed config/mipsdiff/arglog/host-stage-camera.log
+host:FUN_00103e80	2026-12-26	host --src port/sdk/pure/libvu0.c --runs 8000 --argseed config/mipsdiff/arglog/host-stage-camera.log
+host:FUN_00103f78	2026-12-26	host --src port/sdk/pure/libvu0.c --runs 8000 --argseed config/mipsdiff/arglog/host-stage-camera.log
+host:FUN_00104148	2026-12-26	host --src port/sdk/pure/libvu0.c --runs 8000 --argseed config/mipsdiff/arglog/host-stage-camera.log
+host:FUN_00104320	2026-12-26	host --src port/sdk/pure/libvu0.c --runs 8000 --argseed config/mipsdiff/arglog/host-stage-camera.log
 host:FUN_00128ee0	2026-12-24	host --src port/sdk/pure/libc.c --base build/mipsdiff/base.bin --base build/mipsdiff/base-fight.bin --base build/mipsdiff/boot-vsync1.bin --argseed config/mipsdiff/arglog/strncpy-aligned.log
 host:FUN_00128ef8	2026-12-24	host --src port/sdk/pure/libc.c --base build/mipsdiff/base.bin --base build/mipsdiff/base-fight.bin --base build/mipsdiff/boot-vsync1.bin --argseed config/mipsdiff/arglog/strncpy-aligned.log
 host:FUN_0012a598	2026-12-24	host --src port/sdk/pure/libc.c --base build/mipsdiff/base.bin --base build/mipsdiff/base-fight.bin --base build/mipsdiff/boot-vsync1.bin --argseed config/mipsdiff/arglog/strncpy-aligned.log
@@ -80,6 +87,8 @@ host:FUN_001a7740	2026-12-24	host --src port/sdk/pure/libtimer.c --base build/mi
 host:FUN_001a77f0	2026-12-26	host --src port/sdk/pure/libgraph.c --runs 20000
 host:FUN_001a79b0	2026-12-26	host --src port/sdk/pure/libgraph.c --runs 20000
 host:FUN_00225fd8	2026-12-24	host --src port/sdk/pure/gss.c --base build/mipsdiff/base.bin
+host:FUN_00309ca0	2026-12-26	host --src port/sdk/pure/libvu0.c --runs 8000 --argseed config/mipsdiff/arglog/host-stage-camera.log
+host:FUN_00309d70	2026-12-26	host --src port/sdk/pure/libvu0.c --runs 8000 --argseed config/mipsdiff/arglog/host-stage-camera.log
 recomp:FUN_001009e8	2026-12-24	recomp --src build/port/gen/recomp.c
 recomp:FUN_00100dc0	2026-12-24	recomp --src build/port/gen/recomp.c
 recomp:FUN_00101058	2026-12-24	recomp --src build/port/gen/recomp.c

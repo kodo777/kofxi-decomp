@@ -3,28 +3,28 @@ FUN_001004e8	0x1007B8	original	601 runs, fill-sensitive yes, 0 set aside, 48d917
 FUN_001004e8	0x2000A88	attempt	601 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
 FUN_00100dc0	0x1007B8	original	50 runs, fill-sensitive yes, 0 set aside, 48d917a9ca99	?	the value reaches a result: needs what the PS2 leaves there
 FUN_00100dc0	0x2000F4C	attempt	50 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
-FUN_00103418	0x10343C	original	1283 runs, fill-sensitive yes, 0 set aside, 48d917a9ca99	?	the value reaches a result: needs what the PS2 leaves there
-FUN_00103418	0x103450	original	63 runs, fill-sensitive yes, 0 set aside, 48d917a9ca99	?	the value reaches a result: needs what the PS2 leaves there
-FUN_00103418	0x2000178	attempt	63 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
-FUN_00103418	0x200029C	attempt	1283 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
-FUN_00103740	0x103764	original	7597 runs, fill-sensitive no, 0 set aside, 48d917a9ca99	unused (auto)	the 0x00 and 0xFF stack fills give identical results
-FUN_00103740	0x20010CC	attempt	7597 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
-FUN_001039e0	0x103A04	original	9006 runs, fill-sensitive no, 0 set aside, 48d917a9ca99	unused (auto)	the 0x00 and 0xFF stack fills give identical results
-FUN_001039e0	0x2001044	attempt	9006 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
-FUN_00103a48	0x103A6C	original	445 runs, fill-sensitive yes, 0 set aside, 48d917a9ca99	?	the value reaches a result: needs what the PS2 leaves there
-FUN_00103a48	0x103A70	original	111 runs, fill-sensitive no, 0 set aside, 48d917a9ca99	unused (auto)	the 0x00 and 0xFF stack fills give identical results
-FUN_00103a48	0x20003A0	attempt	166 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
-FUN_00103a48	0x2000404	attempt	390 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
+FUN_00103418	0x10343C	original	1249 runs, fill-sensitive yes, 0 set aside, 48d917a9ca99	?	the value reaches a result: needs what the PS2 leaves there
+FUN_00103418	0x103450	original	62 runs, fill-sensitive yes, 0 set aside, 48d917a9ca99	?	the value reaches a result: needs what the PS2 leaves there
+FUN_00103418	0x2000178	attempt	62 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
+FUN_00103418	0x200029C	attempt	1249 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
+FUN_00103740	0x103764	original	3008 runs, fill-sensitive no, 0 set aside, 48d917a9ca99	unused (auto)	the 0x00 and 0xFF stack fills give identical results
+FUN_00103740	0x20010CC	attempt	3008 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
+FUN_001039e0	0x103A04	original	438 runs, fill-sensitive no, 0 set aside, 48d917a9ca99	unused (auto)	the 0x00 and 0xFF stack fills give identical results
+FUN_001039e0	0x2001044	attempt	438 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
+FUN_00103a48	0x103A6C	original	475 runs, fill-sensitive yes, 0 set aside, 48d917a9ca99	?	the value reaches a result: needs what the PS2 leaves there
+FUN_00103a48	0x103A70	original	116 runs, fill-sensitive no, 0 set aside, 48d917a9ca99	unused (auto)	the 0x00 and 0xFF stack fills give identical results
+FUN_00103a48	0x20003A0	attempt	181 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
+FUN_00103a48	0x2000404	attempt	410 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
 FUN_00103ac8	0x103AE4	original	333 runs, fill-sensitive yes, 0 set aside, 48d917a9ca99	?	the value reaches a result: needs what the PS2 leaves there
 FUN_00103ac8	0x20004AC	attempt	333 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
-FUN_00103b18	0x103B34	original	118 runs, fill-sensitive yes, 0 set aside, 48d917a9ca99	?	the value reaches a result: needs what the PS2 leaves there
-FUN_00103b18	0x20004E8	attempt	118 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
-FUN_00103d90	0x103E28	original	2350 runs, fill-sensitive no, 0 set aside, 48d917a9ca99	unused (auto)	the 0x00 and 0xFF stack fills give identical results
-FUN_00103d90	0x2000178	attempt	2350 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
-FUN_00103e80	0x103F1C	original	2330 runs, fill-sensitive no, 0 set aside, 48d917a9ca99	unused (auto)	the 0x00 and 0xFF stack fills give identical results
-FUN_00103e80	0x2000178	attempt	2330 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
-FUN_00103f78	0x104014	original	1329 runs, fill-sensitive no, 0 set aside, 48d917a9ca99	unused (auto)	the 0x00 and 0xFF stack fills give identical results
-FUN_00103f78	0x2000178	attempt	1329 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
+FUN_00103b18	0x103B34	original	113 runs, fill-sensitive yes, 0 set aside, 48d917a9ca99	?	the value reaches a result: needs what the PS2 leaves there
+FUN_00103b18	0x20004E8	attempt	113 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
+FUN_00103d90	0x103E28	original	2338 runs, fill-sensitive no, 0 set aside, 48d917a9ca99	unused (auto)	the 0x00 and 0xFF stack fills give identical results
+FUN_00103d90	0x2000178	attempt	2338 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
+FUN_00103e80	0x103F1C	original	2312 runs, fill-sensitive no, 0 set aside, 48d917a9ca99	unused (auto)	the 0x00 and 0xFF stack fills give identical results
+FUN_00103e80	0x2000178	attempt	2312 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
+FUN_00103f78	0x104014	original	1375 runs, fill-sensitive no, 0 set aside, 48d917a9ca99	unused (auto)	the 0x00 and 0xFF stack fills give identical results
+FUN_00103f78	0x2000178	attempt	1375 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
 FUN_00139d50	0x13A120	original	2 runs, fill-sensitive yes, 0 set aside, 72eb20b26ce9+4402a967655c	?	the value reaches a result: needs what the PS2 leaves there
 FUN_00139d50	0x13A3C8	original	417 runs, fill-sensitive yes, 0 set aside, 72eb20b26ce9+4402a967655c	?	the value reaches a result: needs what the PS2 leaves there
 FUN_00139d50	0x2000400	attempt	2 runs, fill-sensitive -, 0 set aside, 72eb20b26ce9+4402a967655c	?	attempt-only read: the C reads a local the original does not	nonmatching/fun_00139d50.c@a0176ca14e91
