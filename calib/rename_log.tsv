@@ -2854,3 +2854,10 @@
 1797047979	member	activationReqBits	koDizzyCrushBits	hand: hit/guard reaction renames, docs/HIT-GUARD-REACTIONS.md
 1797047979	member	activationFlags	attackHeightFlags	hand: hit/guard reaction renames, docs/HIT-GUARD-REACTIONS.md
 1797047979	member	timedModeTimer	dizzyTimer	hand: hit/guard reaction renames, docs/HIT-GUARD-REACTIONS.md
+1798173291	sym	FUN_0019f310	gfx_setPaletteBankStub	fn.py rename 0x19f310
+1798173291	sym	FUN_0019f370	gfx_setTextureNumStub	fn.py rename 0x19f370
+1798173291	sym	FUN_0019f3f0	gfx_drawPolygonStub	fn.py rename 0x19f3f0
+1798173291	sym	FUN_0019f420	gfx_endPolygonBatchStub	fn.py rename 0x19f420
+1798173291	sym	FUN_0019f430	gfx_beginPolygonBatchStub	fn.py rename 0x19f430
+1798173291	sym	FUN_0019f540	gfx_stopTextureLoadStub	fn.py rename 0x19f540
+1798173291	sym	FUN_0019f730	sys_stopStub	fn.py rename 0x19f730

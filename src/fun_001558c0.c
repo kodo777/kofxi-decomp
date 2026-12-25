@@ -8,7 +8,7 @@ void sys_resetForScene(void)
     slots_resetGlobals();
     slots_releaseAll();
     slots32_release();
-    FUN_0019f540();
+    gfx_stopTextureLoadStub();
     g_9bd9a8 = 0;
     g_9bd3a8 = 0;
     g_3663c0 = -1;

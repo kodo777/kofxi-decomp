@@ -184,7 +184,7 @@
 0x9BDB08	g_9bdb08	-
 0x14cc60	slots_resetGlobals	guess
 0x197f80	slots32_release	guess
-0x19f540	FUN_0019f540	-
+0x19f540	gfx_stopTextureLoadStub	likely
 0x303640	gfx_swapQueue	guess
 0x9bd9a8	g_9bd9a8	-
 0x9bd3a8	g_9bd3a8	-
@@ -2450,7 +2450,7 @@
 0x9bd568	g_9bd568	-
 0x19c060	gfx_stepUploadMesImage	guess
 0x19f340	gfx_bindTextureStub	guess
-0x19f310	FUN_0019f310	-
+0x19f310	gfx_setPaletteBankStub	likely
 0x9bd0a8	g_9bd0a8	-
 0x9bd0a0	g_9bd0a0	-
 0x9bd128	g_9bd128	-
@@ -5312,3 +5312,8 @@
 0x35E9E8	g_35e9e8	-
 0x4037b0	g_4037b0	-
 0x3d08f0	g_3d08f0	-
+0x19f370	gfx_setTextureNumStub	likely
+0x19f3f0	gfx_drawPolygonStub	likely
+0x19f420	gfx_endPolygonBatchStub	likely
+0x19f430	gfx_beginPolygonBatchStub	likely
+0x19f730	sys_stopStub	likely

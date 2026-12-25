@@ -95,7 +95,7 @@ void scene_HowToDirectorTask(int a)
             }
             gfx_bindTextureStub(s_3d16b8);
             for (i = 0; i < 9; i++) {
-                FUN_0019f310(i, tbl9[i]);
+                gfx_setPaletteBankStub(i, tbl9[i]);
             }
             g_1dcf2a8 = 48;
         }

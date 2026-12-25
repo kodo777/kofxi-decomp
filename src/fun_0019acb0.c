@@ -8,7 +8,7 @@ void file_releaseMesData(void)
 {
     int *p;
     slots32_release();
-    FUN_0019f540();
+    gfx_stopTextureLoadStub();
     p = (int *)&g_9bd500;
     if (g_9bd50c != 0) {
         pool_freeBlockCoalesce(p[3]);

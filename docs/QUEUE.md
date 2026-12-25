@@ -144,11 +144,11 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 132 | 0x19f2e0 | gfx_endOverlayDrawStub | 16 | leaf | - |  | matched | src/fun_0019f2e0.c |
 | 133 | 0x19f2f0 | gfx_setDrawOffsetStub | 16 | leaf | - |  | matched | src/fun_0019f2f0.c |
 | 134 | 0x19f300 | debug_nameStub | 16 | leaf | - |  | matched | src/fun_0019f300.c |
-| 135 | 0x19f310 | FUN_0019f310 | 16 | leaf | - |  | matched | src/fun_0019f310.c |
+| 135 | 0x19f310 | gfx_setPaletteBankStub | 16 | leaf | - |  | matched | src/fun_0019f310.c |
 | 136 | 0x19f340 | gfx_bindTextureStub | 16 | leaf | - |  | matched | src/fun_0019f340.c |
 | 137 | 0x19f350 | gfx_setTextureInfoStub | 16 | leaf | - |  | matched | src/fun_0019f350.c |
 | 138 | 0x19f360 | gfx_loadTextureStub | 16 | leaf | - |  | matched | src/fun_0019f360.c |
-| 139 | 0x19f370 | FUN_0019f370 | 16 | leaf | - |  | matched | src/fun_0019f370.c |
+| 139 | 0x19f370 | gfx_setTextureNumStub | 16 | leaf | - |  | matched | src/fun_0019f370.c |
 | 140 | 0x19f380 | FUN_0019f380 | 16 | leaf | - |  | matched | src/fun_0019f380.c |
 | 141 | 0x19f390 | FUN_0019f390 | 16 | leaf | - |  | matched | src/fun_0019f390.c |
 | 142 | 0x19f3a0 | gfx_drawScreenVertsStub | 16 | leaf | - |  | matched | src/fun_0019f3a0.c |
@@ -156,11 +156,11 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 144 | 0x19f3c0 | gfx_drawPrimVerts2dStub | 16 | leaf | - |  | matched | src/fun_0019f3c0.c |
 | 145 | 0x19f3d0 | gfx_endPrimStub | 16 | leaf | - |  | matched | src/fun_0019f3d0.c |
 | 146 | 0x19f3e0 | gfx_submitWorldVertsStub | 16 | leaf | - |  | matched | src/fun_0019f3e0.c |
-| 147 | 0x19f3f0 | FUN_0019f3f0 | 16 | leaf | - |  | matched | src/fun_0019f3f0.c |
+| 147 | 0x19f3f0 | gfx_drawPolygonStub | 16 | leaf | - |  | matched | src/fun_0019f3f0.c |
 | 148 | 0x19f400 | gfx_drawVertexStripStub | 16 | leaf | - |  | matched | src/fun_0019f400.c |
 | 149 | 0x19f410 | gfx_drawPrimVertsStub | 16 | leaf | - |  | matched | src/fun_0019f410.c |
-| 150 | 0x19f420 | FUN_0019f420 | 16 | leaf | - |  | matched | src/fun_0019f420.c |
-| 151 | 0x19f430 | FUN_0019f430 | 16 | leaf | - |  | matched | src/fun_0019f430.c |
+| 150 | 0x19f420 | gfx_endPolygonBatchStub | 16 | leaf | - |  | matched | src/fun_0019f420.c |
+| 151 | 0x19f430 | gfx_beginPolygonBatchStub | 16 | leaf | - |  | matched | src/fun_0019f430.c |
 | 152 | 0x19f440 | gfx_drawPolygonVertsStub | 16 | leaf | - |  | matched | src/fun_0019f440.c |
 | 153 | 0x19f450 | gfx_submitWorldVertsFlippedStub | 16 | leaf | - |  | matched | src/fun_0019f450.c |
 | 154 | 0x19f460 | gfx_drawPolygonVerts2dStub | 16 | leaf | - |  | matched | src/fun_0019f460.c |
@@ -182,7 +182,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 170 | 0x19f700 | FUN_0019f700 | 16 | leaf | - |  | matched | src/fun_0019f700.c |
 | 171 | 0x19f710 | pad_getCoinEventStub | 16 | leaf | - |  | matched | src/fun_0019f710.c |
 | 172 | 0x19f720 | result_writeRecordNull | 16 | leaf | - |  | matched | src/fun_0019f720.c |
-| 173 | 0x19f730 | FUN_0019f730 | 16 | leaf | - |  | matched | src/fun_0019f730.c |
+| 173 | 0x19f730 | sys_stopStub | 16 | leaf | - |  | matched | src/fun_0019f730.c |
 | 174 | 0x19f740 | side_onJoinStub | 16 | leaf | - |  | matched | src/fun_0019f740.c |
 | 175 | 0x19f760 | FUN_0019f760 | 16 | leaf | - |  | matched | src/fun_0019f760.c |
 | 176 | 0x19f770 | sys_softResetStub | 16 | leaf | - |  | matched | src/fun_0019f770.c |
@@ -985,7 +985,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 973 | 0x1785c0 | result_setId | 16 | scene-d2 | - |  | matched | src/fun_001785c0.c |
 | 974 | 0x14adf0 | file_loadAfsSync | 352 | scene-d2 | calls10,rodata1 | 001010b8 00101150 001284a8 001b0348 001b04a0 001b0a60 001b10 | matched | src/fun_0014ad20.c |
 | 975 | 0x19ffc0 | side_resetRecord | 544 | scene-d2 | calls2 | side_clearBonusCounters side_clearDamageHistory | matched | src/fun_0019fdd0.c |
-| 976 | 0x19f540 | FUN_0019f540 | 16 | scene-d2 | - |  | matched | src/fun_0019f540.c |
+| 976 | 0x19f540 | gfx_stopTextureLoadStub | 16 | scene-d2 | - |  | matched | src/fun_0019f540.c |
 | 977 | 0x303640 | gfx_swapQueue | 48 | scene-d2 | - |  | matched | src/fun_00303640.c |
 | 978 | 0x156040 | task_pushFreeSlot | 48 | scene-d2 | - |  | matched | src/fun_00156040.c |
 | 979 | 0x156000 | task_popFreeSlot | 64 | scene-d2 | - |  | matched | src/fun_00156000.c |

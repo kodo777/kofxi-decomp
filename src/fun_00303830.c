@@ -6,7 +6,7 @@ extern int fptodp(float f);
 extern void gfx_setDarkenLevelStub(int a);
 extern void gfx_setDrawFlagsStub(int a);
 extern void gfx_bindTextureStub(int a);
-extern void FUN_0019f370(int a);
+extern void gfx_setTextureNumStub(int a);
 extern void gfx_drawWorldVerts(char *a, int b, int c, int d);
 
 /* gfx_drawPrimQueue 0x303830, 512 bytes */
@@ -29,7 +29,7 @@ void gfx_drawPrimQueue(void)
                     gfx_setDrawFlagsStub(0x2000);
                 }
                 gfx_bindTextureStub(*(int *)(p + 4));
-                FUN_0019f370(*(short *)(p + 0x80));
+                gfx_setTextureNumStub(*(short *)(p + 0x80));
                 gfx_drawWorldVerts(p + 8, 4, *(int *)(p + 0x7c), 0);
                 break;
             case 1: {

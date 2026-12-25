@@ -1,14 +1,14 @@
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_0019f3f0 FUN_0019f3f0_shared_h
+#define gfx_drawPolygonStub FUN_0019f3f0_shared_h
 #define gfx_queuePolygon FUN_00312b40_shared_h
 #include "symbols.h"
-#undef FUN_0019f3f0
+#undef gfx_drawPolygonStub
 #undef gfx_queuePolygon
 #include "camera.h"
 
 typedef struct { float x, y, z; int w; } V4;
 
-extern void FUN_0019f3f0(V4 *v, int n, int c);
+extern void gfx_drawPolygonStub(V4 *v, int n, int c);
 extern void gfx_queuePolygon(V4 *v, int n);
 
 /* FUN_00304b30 0x304B30, 1248 bytes */
@@ -24,7 +24,7 @@ void FUN_00304b30(V4 *src, int n, int c)
             buf[i].z = src->z;
             buf[i].w = src->w;
         }
-        FUN_0019f3f0(buf, n, c);
+        gfx_drawPolygonStub(buf, n, c);
     } else {
         for (i = 0; i < n; i++, src++) {
             buf[i].x = src->x - (float)g_cam.viewLeft;

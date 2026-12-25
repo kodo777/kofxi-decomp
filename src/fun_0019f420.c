@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-/* FUN_0019f420 0x19F420, 16 bytes */
-void FUN_0019f420(void)
+/* gfx_endPolygonBatchStub 0x19F420, 16 bytes */
+void gfx_endPolygonBatchStub(void)
 {
 }

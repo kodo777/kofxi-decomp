@@ -187,7 +187,7 @@ void slots_releaseAll(void);              /* 0x14D1F0 */
 extern unsigned char g_35e060;    /* 0x35E060 */
 extern int g_92ea20;    /* 0x92EA20 */
 void slots32_release(void);              /* 0x197F80 */
-void FUN_0019f540(void);              /* 0x19F540 */
+void gfx_stopTextureLoadStub(void);              /* 0x19F540 */
 void gfx_swapQueue(void);              /* 0x303640 */
 void FUN_003036c0(void);
 void FUN_003036e0(void);

@@ -15,7 +15,7 @@ extern signed char g_9bd4f8;
 extern signed char file_stepLoadMesFile(char *s, int n);
 extern signed char gfx_stepUploadMesImage(char *p, int a, int b, int c);
 extern void gfx_bindTextureStub(char *p);
-extern void FUN_0019f310(int a, int b);
+extern void gfx_setPaletteBankStub(int a, int b);
 extern void pool_freeBlockCoalesce(int p);
 
 #define BODY41 \
@@ -66,7 +66,7 @@ void FUN_0019ba00(void *arg)
             g_9bd520 = g_9bd4e0;
             g_9bd4e0 = 0;
             gfx_bindTextureStub(P530);
-            FUN_0019f310(0, 6);
+            gfx_setPaletteBankStub(0, 6);
             st[1] = 0x40;
         }
         break;
@@ -97,7 +97,7 @@ void FUN_0019ba00(void *arg)
             pool_freeBlockCoalesce(g_9bd520);
             g_9bd520 = 0;
             gfx_bindTextureStub(P530);
-            FUN_0019f310(0, 6);
+            gfx_setPaletteBankStub(0, 6);
             st[1] = 0x50;
         }
         break;

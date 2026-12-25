@@ -4,7 +4,7 @@
 extern unsigned char gfx_stepQuadSideColor();
 extern void gfx_setDrawOffsetStub();
 extern void gfx_drawVertexStripStub();
-extern void FUN_0019f430();
+extern void gfx_beginPolygonBatchStub();
 extern char g_9b4074;
 
 typedef struct Obj {
@@ -48,9 +48,9 @@ void fx_toolBackStripeTask(int *arg)
         }
         gfx_beginOverlayDrawStub();
         gfx_setDrawOffsetStub(0, (g_cam.viewRight + g_cam.viewLeft) / 2, 0, 0);
-        FUN_0019f430(1);
+        gfx_beginPolygonBatchStub(1);
         gfx_drawVertexStripStub(o, 4);
-        FUN_0019f420();
+        gfx_endPolygonBatchStub();
         gfx_endOverlayDrawStub();
         if (o->b49-- < 0) {
             task_destroy(arg);

@@ -25,7 +25,7 @@ extern unsigned char gfx_stepQuadSideColor();
 extern void FUN_0015cde0();
 extern void gfx_setDrawOffsetStub();
 extern void gfx_drawVertexStripStub();
-extern void FUN_0019f430();
+extern void gfx_beginPolygonBatchStub();
 void fx_createToolBackStripeTask(float arg, signed char side);
 void fx_toolBackTask(int *arg);
 void fx_createToolBackTask(Actor *o);
@@ -100,10 +100,10 @@ void fx_toolBackTask(int *arg)
         FUN_0015cde0(m1, o, 1);
         gfx_beginOverlayDrawStub();
         gfx_setDrawOffsetStub(0, (g_cam.viewRight + g_cam.viewLeft) / 2, 0, 0);
-        FUN_0019f430(0);
+        gfx_beginPolygonBatchStub(0);
         gfx_drawVertexStripStub(m0, 4);
         gfx_drawVertexStripStub(m1, 4);
-        FUN_0019f420();
+        gfx_endPolygonBatchStub();
         gfx_endOverlayDrawStub();
         if (o->b49-- < 0) {
             o->b49 = 4;

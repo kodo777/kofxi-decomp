@@ -5,7 +5,7 @@ extern void FUN_00154800(void);
 /* desc: state installed by scene_GameOverExit that does cleanup calls and hands over to the next-scene dispatcher */
 void scene_GameOverExitLoop(int a)
 {
-    FUN_0019f730();
+    sys_stopStub();
     FUN_00154800();
     scene_change(scene_dispatchNext, a);
 }

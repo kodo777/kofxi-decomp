@@ -13,7 +13,7 @@ extern short g_3637d8;
 extern short g_3637e0;
 extern short g_3637e8;
 #define P68 ((int *) g_9baf68)
-extern void FUN_0019f540(void);
+extern void gfx_stopTextureLoadStub(void);
 extern void result_freeHeapPtr(void *);
 extern void heap_arenaClear(void *);
 extern void pool_freeBlockCoalesce(void *);
@@ -32,7 +32,7 @@ void result_clearTask(int *arg)
     switch (st[4]) {
     case 1:
         file_cancelUnpack();
-        FUN_0019f540();
+        gfx_stopTextureLoadStub();
         if (g_9ba788) file_cancelAsyncLoad(&g_9bace0);
         if (g_3dd830[g_9bad70]) file_cancelAsyncLoad(&g_9ba790);
         st[4] = 2;

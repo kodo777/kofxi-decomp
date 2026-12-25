@@ -19,7 +19,7 @@ typedef struct S303B20 {
     unsigned short h92, h94;
 } S303B20;
 
-extern void FUN_0019f370(int);
+extern void gfx_setTextureNumStub(int);
 extern void gfx_drawWorldVerts(void *, int, int, int);
 
 /* FUN_00303b20 0x303B20, 576 bytes */
@@ -59,7 +59,7 @@ void FUN_00303b20(S303B20 *a)
         if (j < a->b8D) {
         x = 0;
         do {
-            FUN_0019f370(id);
+            gfx_setTextureNumStub(id);
             a->f8 = v[0][0] + x;
             a->fC = y0 + y;
             a->f10 = b10 + z;
