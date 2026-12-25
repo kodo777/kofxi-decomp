@@ -321,14 +321,12 @@ STOPGAP in build/port/gen/recomp.c and counted in the port's startup log. Each o
 (portable C in port/sdk/pure/, checked by `mipsdiff.py check host --src ... --record`) and then dropped from
 config/port_recomp.tsv; the recomp row in config/port_verified.tsv goes with it. Current list (config/port_recomp.tsv plus
 the callees it pulls in):
-- 0x1004E8 sceGsSetDefDispEnv: clean C (DISPFB/DISPLAY fields from width/height/psm and GParam; DTV paths trap).
-- 0x1009E8 sceGsSetDefDrawEnv: clean C (FRAME/ZBUF/XYOFFSET/SCISSOR/TEST GS register words into the env).
-- 0x100BD0 (callee of 0x1009E8 and 0x100DC0, name to confirm): clean C, together with 0x1009E8.
-- 0x100DC0 sceGsSetDefDBuff: clean C over the three above plus sceGsSetDefClear (already host C).
-- 0x101058 sceGsSwapDBuff: clean C (the PutDispEnv/PutDrawEnv choice by buffer id).
-- 0x101468 (callee of 0x1014C8, name to confirm) and 0x1014C8 sceGsSetDefLoadImage: clean C (BITBLTBUF/TRXPOS/TRXREG/TRXDIR
-  packet).
-- 0x1A77F0 (boot-time GS/VIF setup reached from sys_main, name to confirm): identify first; clean C. 0x1A7B70 left the list 2026-12-22: matched (src/fun_001a7b70.c, a static GS packet), so the port runs the matched C.
+- 2026-12-25: replaced by host C in port/sdk/pure/libgraph.c (rows dropped from config/port_recomp.tsv; host check queued, the
+  recomp rows of config/port_verified.tsv go when it passes): 0x1004E8 sceGsSetDefDispEnv (the DTV paths still trap through
+  0x100438/0x1004D8), 0x1009E8 sceGsSetDefDrawEnv, 0x100BD0 sceGsSetDefClear (context 1; 0x102280 is the context-2 twin),
+  0x100DC0 sceGsSetDefDBuff, 0x101058 sceGsSwapDBuff, 0x101468 sceGsSetDefAlphaEnv, 0x1014C8 sceGsSetDefLoadImage (it does not
+  call 0x101468). Attract and Practice route GIF totals unchanged after the swap.
+- 0x1A77F0 (boot-time GS/VIF setup reached from sys_main, name to confirm): identify first; clean C. 0x1A7B70 left the list 2026-12-22: matched (src/fun_001a7b70.c, a static GS packet), so the port runs the matched C
 Order: the replacements follow M0 (they change no behaviour); a new stopgap needs a line here when it is added.
 
 ## M0: links and starts (headless to the frame loop) - done 2026-12-20

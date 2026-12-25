@@ -183,3 +183,78 @@ int FUN_00101468(void *ap_, int pabe)
     ap[6] = 0;  ap[7] = 0x4A;
     return 4;
 }
+
+extern void *FUN_001003c0(void);                   /* sceGsGetGParam: short inter, omode, ffmode at 0, 2, 4 */
+extern int FUN_00100438(void);                     /* the ROM date check of the DTV modes (traps in the port) */
+extern int FUN_001004d8(int omode, int *x, int *y, int *a, int *b);   /* syscall 128: DTV H-sync offsets (traps) */
+
+/* sceGsSetDefDispEnv(disp, psm, w, h, dx, dy) (0x1004E8): PMODE 0x66, SMODE2 (2 progressive, 3 field / 1 frame interlaced),
+   DISPFB (FBW rounded up, PSM), DISPLAY and BGCOLOR 0 for the display environment. DISPLAY: NTSC (omode 2) and PAL (3) take
+   MAGH = (w + 2559) / w - 1, DW = MAGH' * w - 1, DX = dx * MAGH' + 636 / 656, DY = dy + 50 / 72 interlaced or 25 / 36 not, DH =
+   h - 1, doubled (2h - 1) for interlaced frame mode; DTV 480p (omode 0x50) MAGH 0 (bit 23 set: MAGH 1), DW 2w - 1, DX
+   (720 - w) / 2 * 2 + 2 dx + 232, DY dy + 35; any other mode prints a message and leaves DISPLAY alone. The four offsets the
+   DTV modes get from syscall 128 are 0 for NTSC/PAL. GParam is read where the original reads it (between the stores). */
+void FUN_001004e8(void *disp_, int psm, int w, int h, int dx, int dy)
+{
+    u64 *d = (u64 *)disp_;
+    int p = (short)psm, ww = (short)w, hh = (short)h, x = (short)dx, y = (short)dy;
+    volatile short *g = (volatile short *)FUN_001003c0();
+    int t[4], mode, inter0, q;
+    unsigned int om = (unsigned short)g[1];
+
+    if (om - 2 < 2) t[0] = t[1] = t[2] = t[3] = 0;
+    else if (FUN_00100438()) { FUN_001004d8(g[1], &t[0], &t[1], &t[2], &t[3]); om = (unsigned short)g[1]; }
+    else { om = (unsigned short)g[1]; t[0] = t[1] = t[2] = t[3] = 0; }
+    inter0 = g[0];
+    d[0] = 102;                                       /* PMODE */
+    d[1] = g[0] == 0 ? 2 : g[2] != 0 ? 3 : 1;         /* SMODE2 */
+    d[2] = (u64)(((ww + 63) >> 6) & 0x3F) << 9 | (u64)(p & 0xF) << 15;   /* DISPFB */
+    mode = (short)om;
+    if (mode == 2 || mode == 3) {
+        int ox = mode == 2 ? 636 : 656, oy, dh;
+        q = (ww + 2559) / ww;
+        if (inter0 == 1) { oy = mode == 2 ? 50 : 72; dh = g[2] != 0 ? hh * 2 - 1 : hh - 1; }
+        else { oy = mode == 2 ? 25 : 36; dh = hh - 1; }
+        d[3] = (u64)(s64)(q - 1) << 23 | (u64)(s64)(q * ww - 1) << 32 | (u64)(s64)dh << 44
+             | (u64)((x * q + t[0] + ox) & 0xFFF) | (u64)((y + t[1] + oy) & 0xFFF) << 12;
+    } else if (mode == 80) {
+        d[3] = (u64)(s64)(hh - 1) << 44 | (u64)(s64)(2 * ww - 1) << 32 | (u64)1 << 23
+             | (u64)(((720 - ww) / 2 * 2 + t[0] + 2 * x + 232) & 0xFFF) | (u64)((y + t[1] + 35) & 0xFFF) << 12;
+    } else {
+        FUN_0010f948("sceGsDefDispEnv:Not support displaymode for 0x%x!!\n", mode);
+    }
+    d[4] = 0;                                         /* BGCOLOR */
+}
+
+/* sceGsSetDefDBuff(db, psm, w, h, ztest, zpsm, clear) (0x100DC0): two display environments (db, db + 40) and two draw
+   environments (db + 96, db + 336, each after its GIF tag at db + 80 / db + 320: NREG 1 A+D, EOP, NLOOP 8, or 14 with the clear
+   sprites at db + 224 / db + 464, centred at (2048 - w / 2, 2048 - h / 2)). Unless the mode is field-interlaced (inter 1,
+   ffmode 0), the second display buffer and the first draw buffer start after the first frame buffer: FBP = pages / 2 in
+   DISPFB of disp[1] (db + 56) and in FRAME_1 of draw[0] (db + 96). */
+void FUN_00100dc0(void *db_, int psm, int w, int h, int ztest, int zpsm, int clear)
+{
+    char *db = (char *)db_;
+    int p = (short)psm, ww = (short)w, hh = (short)h, zt = (short)ztest, zp = (short)zpsm, cl = (short)clear;
+    short *g = (short *)FUN_001003c0();
+    u64 tag = (u64)1 << 60 | 0x8000 | (cl ? 14 : 8);
+    int pages;
+
+    FUN_001004e8(db, p, ww, hh, 0, 0);
+    FUN_001004e8(db + 40, p, ww, hh, 0, 0);
+    FUN_001009e8(db + 96, p, ww, hh, zt, zp);
+    FUN_001009e8(db + 336, p, ww, hh, zt, zp);
+    if (cl) {
+        int x = 2048 - (ww >> 1), y = 2048 - (hh >> 1);
+        FUN_00100bd0(db + 224, zt, x, y, ww, hh, 0, 0, 0, 0, 0);
+        FUN_00100bd0(db + 464, zt, x, y, ww, hh, 0, 0, 0, 0, 0);
+    }
+    ((u64 *)(db + 80))[0] = tag;  ((u64 *)(db + 80))[1] = 0x0E;
+    ((u64 *)(db + 320))[0] = tag; ((u64 *)(db + 320))[1] = 0x0E;
+    pages = FUN_00100920(p, ww, hh);
+    if ((g[0] == 1 && g[2] == 1) || g[0] == 0) {
+        int f = pages >> 1;
+        u64 *dispfb = (u64 *)(db + 56), *frame = (u64 *)(db + 96);
+        *dispfb = (*dispfb & ~(u64)0x1FF) | (u64)(f & 0x1FF);
+        *frame = (*frame & ~(u64)0x1FF) | (u64)(f & 0x1FF);
+    }
+}

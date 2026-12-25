@@ -1,5 +1,4 @@
 # Library functions the port runs as recompiled C (scripts/recomp.py; docs/PORT.md 'Recompiled library functions'): pure code
 # only (no hardware, no syscall). address, the prototype the game calls it with ('-': only recompiled code calls it). Each one
 # is checked against the original with `scripts/mipsdiff/mipsdiff.py check recomp --src build/port/gen/recomp.c`.
-0x100dc0	int FUN_00100dc0(void *db, int psm, int w, int h, int ztest, int zpsm, int clear)
 0x1a77f0	void FUN_001a77f0(void)
