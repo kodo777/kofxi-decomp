@@ -185,3 +185,145 @@ void FUN_00103f78(float ry, float *m0, float *m1)
     R[2][0] = vadd(0.0f, s); R[2][2] = vadd(0.0f, c);
     vu_apply(ALIGN16(m0), (const float (*)[4])R, ALIGN16(m1));
 }
+
+/* ---- 2026-12-25: the stage camera (stage_buildViewMatrices) and the vector helpers it reaches ---- */
+
+/* a 64-byte local matrix aligned to 16 like the original's stack frame (ALIGN16 would move an unaligned host array) */
+#define LOCAL_MATRIX(name) unsigned int name##_buf[20]; float *name = (float *)(((unsigned int)name##_buf + 15u) & ~15u)
+
+/* sceVu0OuterProduct(v0, v1, v2) (0x1034A8): VOPMULA then VOPMSUB, xyz = v1 x v2 with each product rounded before the
+   difference: x = v1.y*v2.z - v2.y*v1.z, y = v1.z*v2.x - v2.z*v1.x, z = v1.x*v2.y - v2.x*v1.y; w = w - w of a register the
+   function never loads, which is +0 for every value (VSUB of equal operands). */
+void FUN_001034a8(float *v0, float *v1, float *v2)
+{
+    unsigned int *d = ALIGN16(v0), *a = ALIGN16(v1), *b = ALIGN16(v2);
+    float ax = fb(a[0]), ay = fb(a[1]), az = fb(a[2]), bx = fb(b[0]), by = fb(b[1]), bz = fb(b[2]);
+    float x = vsub(vmul(ay, bz), vmul(by, az));
+    float y = vsub(vmul(az, bx), vmul(bz, ax));
+    float z = vsub(vmul(ax, by), vmul(bx, ay));
+    d[0] = bf(x); d[1] = bf(y); d[2] = bf(z); d[3] = 0;
+}
+
+/* sceVu0Normalize(v0, v1) (0x103588): s = (x*x + y*y) + z*z (products rounded first), Q = sqrt(s) (VSQRT), then Q = 1 / Q
+   (VDIV of vf0.w by Q moved through a lane), xyz = v1.xyz * Q; w = +0 (the result register is cleared with VSUB vf0 - vf0). */
+void FUN_00103588(float *v0, float *v1)
+{
+    unsigned int *d = ALIGN16(v0), *a = ALIGN16(v1);
+    float x = fb(a[0]), y = fb(a[1]), z = fb(a[2]);
+    float s = vadd(vadd(vmul(x, x), vmul(y, y)), vmul(z, z));
+    float q = vadd(0.0f, vsqrt(s));
+    float r = 1.0f / q;
+    d[0] = bf(vmul(x, r)); d[1] = bf(vmul(y, r)); d[2] = bf(vmul(z, r)); d[3] = 0;
+}
+
+/* sceVu0InversMatrix(m0, m1) (0x103690): the inverse of a rigid transform: rows 0-2 of m0 are the transposed 3x3 of m1 with
+   w = +0, row 3 is -(t . row j) for t = m1[3].xyz with m1[3].w kept: x = 0 - ((r0.x*t.x + r0.y*t.y) + r0.z*t.z), y the same with row 1, and so on
+   (VMULAx, VMADDAy, VMADDz, then VSUB from a zero lane). m1 is read whole first. */
+void FUN_00103690(float *m0, float *m1)
+{
+    unsigned int *d = ALIGN16(m0), *s = ALIGN16(m1);
+    unsigned int c[16];
+    float t[3], r[3];
+    int i, l;
+    for (i = 0; i < 16; i++) c[i] = s[i];
+    for (l = 0; l < 3; l++) t[l] = fb(c[12 + l]);
+    for (l = 0; l < 3; l++) {
+        float acc = vmul(fb(c[4 * l]), t[0]);
+        acc = vadd(acc, vmul(fb(c[4 * l + 1]), t[1]));
+        r[l] = vadd(acc, vmul(fb(c[4 * l + 2]), t[2]));
+    }
+    for (i = 0; i < 3; i++) {
+        for (l = 0; l < 3; l++) d[4 * i + l] = c[4 * l + i];
+        d[4 * i + 3] = 0;
+    }
+    for (l = 0; l < 3; l++) d[12 + l] = bf(vsub(0.0f, r[l]));
+    d[15] = c[15];
+}
+
+/* sceVu0ScaleVector(v0, v1, s) (0x1039E0): v0 = v1 * s, four lanes (VMULx). The game declares the float first. */
+void FUN_001039e0(float s, float *v0, float *v1)
+{
+    unsigned int *d = ALIGN16(v0), *a = ALIGN16(v1);
+    float r[4];
+    int l;
+    for (l = 0; l < 4; l++) r[l] = vmul(fb(a[l]), s);
+    for (l = 0; l < 4; l++) d[l] = bf(r[l]);
+}
+
+/* sceVu0DivVector(v0, v1, q) (0x103740): Q = 1 / q (VDIV of vf0.w by q), v0 = v1 * Q, four lanes */
+void FUN_00103740(float *v0, float *v1, float q)
+{
+    unsigned int *d = ALIGN16(v0), *a = ALIGN16(v1);
+    float Q = 1.0f / q, r[4];
+    int l;
+    for (l = 0; l < 4; l++) r[l] = vmul(fb(a[l]), Q);
+    for (l = 0; l < 4; l++) d[l] = bf(r[l]);
+}
+
+/* sceVu0CameraMatrix(m, p, zd, yd) (0x104148): the libvu0 camera: m0 = unit, xd = yd x zd, m0[0] = normalize(xd),
+   m0[2] = normalize(zd), m0[1] = m0[2] x m0[0], m0 = m0 translated by p, m = inverse(m0). Through the functions above, in the
+   original's call order. */
+void FUN_00104148(float *m, float *p, float *zd, float *yd)
+{
+    LOCAL_MATRIX(m0);
+    unsigned int xd_buf[8]; float *xd = (float *)(((unsigned int)xd_buf + 15u) & ~15u);
+    FUN_00103cc0(m0);
+    FUN_001034a8(xd, yd, zd);
+    FUN_00103588(m0, xd);
+    FUN_00103588(m0 + 8, zd);
+    FUN_001034a8(m0 + 4, m0 + 8, m0);
+    FUN_00103a48(m0, m0, p);
+    FUN_00103690(m, m0);
+}
+
+/* sceVu0ViewScreenMatrix(m, scrz, ax, ay, cx, cy, zmin, zmax, nearz, farz) (0x104320; farz is the ninth float, on the stack in
+   the EE ABI): FPU arithmetic in the original's order, d = -nearz + farz, a = farz * nearz * (-zmin + zmax) / d,
+   c = (-zmax * nearz + zmin * farz) / d; m = unit with m[0][0] = m[1][1] = scrz, m[2][2] = m[3][3] = 0, m[2][3] = m[3][2] = 1;
+   mt = unit with mt[0][0] = ax, mt[1][1] = ay, mt[2][2] = a, mt[3][0] = cx, mt[3][1] = cy, mt[3][2] = c; m = MulMatrix(m, mt, m). */
+void FUN_00104320(float *m, float scrz, float ax, float ay, float cx, float cy, float zmin, float zmax, float nearz, float farz)
+{
+    LOCAL_MATRIX(mt);
+    unsigned int *d = ALIGN16(m);
+    float dz = -zmin + zmax;
+    float a = farz * nearz;
+    float c = -zmax * nearz;
+    float e = zmin * farz;
+    float den;
+    a = a * dz;
+    c = c + e;
+    den = -nearz + farz;
+    a = a / den;
+    c = c / den;
+    FUN_00103cc0(m);
+    d[5] = bf(scrz); d[0] = bf(scrz); d[10] = 0; d[15] = 0; d[11] = 0x3F800000u; d[14] = 0x3F800000u;
+    FUN_00103cc0(mt);
+    mt[0] = ax; mt[5] = ay; mt[10] = a; mt[12] = cx; mt[13] = cy; mt[14] = c;
+    FUN_00103418(m, mt, m);
+}
+
+/* FUN_00309d70(out, m, in, n) (0x309D70): game code, but VU0 macro-mode asm only (no C in the matched build: QUEUE.md `skip`),
+   so it lives here with the library functions it resembles. For each of n vectors (a do-while: n is at least 1 in every call):
+   v = in * m (VMULAx, VMADDAy, VMADDAz, VMADDw over m's rows), then Q = 1 / v.w and v.xyz *= Q (perspective divide, w kept).
+   m is loaded once before the loop; each pointer is aligned down per access as lqc2/sqc2 do. */
+void FUN_00309d70(float *out, void *m, int in, int n)
+{
+    unsigned int *M = ALIGN16(m);
+    float R[4][4];
+    int i;
+    for (i = 0; i < 16; i++) R[i >> 2][i & 3] = fb(M[i]);
+    do {
+        unsigned int *v = ALIGN16(in), *o = ALIGN16(out);
+        float x = fb(v[0]), y = fb(v[1]), z = fb(v[2]), w = fb(v[3]), r[4], Q;
+        int l;
+        for (l = 0; l < 4; l++) {
+            float acc = vmul(R[0][l], x);
+            acc = vadd(acc, vmul(R[1][l], y));
+            acc = vadd(acc, vmul(R[2][l], z));
+            r[l] = vadd(acc, vmul(R[3][l], w));
+        }
+        Q = 1.0f / r[3];
+        for (l = 0; l < 3; l++) o[l] = bf(vmul(r[l], Q));
+        o[3] = bf(r[3]);
+        n--; in += 16; out += 4;
+    } while (n != 0);
+}

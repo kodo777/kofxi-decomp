@@ -192,7 +192,7 @@ pcsx2/VUops.cpp and VUflags.cpp, read as a behaviour reference; no code taken); 
 documentation (ps2tek's VU pages) covers flags and timing only, not values.
 - **Scope** (`EE.cop2`): lqc2/sqc2 (low 4 address bits ignored, as lq), qmtc2/qmfc2; VADD/VSUB/VMUL/VMADD/VMSUB in the plain,
   broadcast and Q forms and their accumulator forms (VADDA... VMSUBA); VMOVE, VMR32, VSQRT, VWAITQ, VNOP. VF0 reads (0, 0, 0, 1.0)
-  and ignores writes; a masked lane is left as it was. Anything else raises Unsupported: I forms, VDIV/VRSQRT, VFTOI/VITOF,
+  and ignores writes; a masked lane is left as it was; VDIV and VOPMULA/VOPMSUB since 2026-12-25 (below). Anything else raises Unsupported: I forms, VRSQRT, VFTOI/VITOF,
   VMAX/VMINI, VABS, VCLIP, integer ops, cfc2/ctc2 (MAC/status/clip flags and VI registers are not modelled), VCALLMS, bc2.
 - **Rules**, each counted per run when met (`ee.VU_EDGE`; mipsdiff prints the runs of the original that met each one, and the
   row's note lists them, so it is visible which verifications depend on a tagged rule):
@@ -212,6 +212,14 @@ documentation (ps2tek's VU pages) covers flags and timing only, not values.
     interpreter computes ACC + fs*ft as float expressions); counted when a single rounding would differ.
   - `sqrt_negative` COP1-assumed: VSQRT takes the root of |x| (ps2tek: the I flag is set; flags are not modelled).
   - Raw-bit moves (PCSX2-reference): VMOVE, VMR32 and qmtc2/qmfc2 copy bits without conversion.
+  - Added 2026-12-25 for the stage camera (sceVu0CameraMatrix 0x104148 and its callees OuterProduct 0x1034A8 / Normalize 0x103588,
+    DivVector 0x103740, FUN_00309d70): VDIV and VOPMULA/VOPMSUB. Each use is counted (`op_vdiv`, `op_vopm`, tag open), so a
+    check that runs them is recorded pending ("depends on unvalidated VU0 rule") until PCSX2 captures of these functions
+    exercise them. VDIV: Q = fs.fsf / ft.ftf, the exact quotient rounded toward zero (as rz_ne_rn); `div_zero` COP1-assumed: a
+    zero or denormal divisor gives +-0x7FFFFFFF with the sign of fs xor ft (the EE FPU's documented x/0 result; the D/I flags are
+    not modelled; PCSX2 gives +-0x7F7FFFFF). VOPMULA.xyz: ACC.x = fs.y*ft.z, ACC.y = fs.z*ft.x, ACC.z = fs.x*ft.y (each product
+    rounded); VOPMSUB.xyz: fd = ACC - (the same rotated products), product rounded first (madd_fused applies). Captures to take
+    (stage camera on the main-menu backdrop): one fnstat capture each of 0x104148, 0x103588, 0x1034A8, 0x103740 and 0x309D70.
   - Q: VSQRT writes Q at once and marks it pending; reading Q before VWAITQ raises Unsupported (the value would depend on timing).
 - **Gate**: `ee.VU0_VALIDATED`, the level the model has been validated against: `None` (now), `'pcsx2'` (fnstat captures from
   PCSX2's VU interpreter path, replayed by `mipsdiff.py validate`), `'hardware'` (the real-PS2 harness, later item below). While

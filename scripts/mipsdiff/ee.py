@@ -45,6 +45,11 @@ VU_EDGE = {
     'madd_fused':    ('PCSX2-reference', 'MADD/MSUB where one rounding would differ from the two used (product rounded first)'),
     'zero_sign':     ('PCSX2-reference', 'exact zero sum: +0, -0 only for -0 + -0 (IEEE under round toward zero)'),
     'sqrt_negative': ('COP1-assumed', 'VSQRT of a negative-signed operand gives sqrt(|x|) (I flag not modelled)'),
+    # 2026-12-25: ops added for the stage camera (sceVu0CameraMatrix/DivVector/Normalize, FUN_00309d70); counted on every use, so a
+    # check that runs them stays pending until PCSX2 captures exercise them (docs/PORT.md 'VU0 macro mode in ee.py')
+    'op_vdiv':       ('open',         'VDIV Q = fs.fsf / ft.ftf, rounded toward zero from the exact quotient (op not in the validating captures yet)'),
+    'div_zero':      ('COP1-assumed', 'VDIV by a zero (or denormal) divisor gives +-0x7FFFFFFF, sign of fs xor ft (D flag not modelled; PCSX2: +-0x7F7FFFFF)'),
+    'op_vopm':       ('open',         'VOPMULA/VOPMSUB (outer product: x = fs.y*ft.z, y = fs.z*ft.x, z = fs.x*ft.y; OPMSUB rounds the product first like MSUB) (op not in the validating captures yet)'),
 }
 
 
@@ -809,6 +814,27 @@ class EE:
             if idx == 0x3B:
                 def vwaitq(): self.vq_pending = False
                 return vwaitq
+            if idx == 0x38:                                                           # vdiv Q, fs.fsf, ft.ftf
+                fsf, ftf = (w >> 21) & 3, (w >> 23) & 3
+                def vdiv():
+                    a, b = VF[fs][fsf], VF[ft][ftf]; self._edge('op_vdiv')
+                    qa, qb = self._vin(a), self._vin(b); sign = (a ^ b) & 0x80000000
+                    if qb == 0: self._edge('div_zero'); self.vq = sign | FLT_MAX
+                    else: self.vq = self._vround(Fraction(qa) / Fraction(qb), bool(sign))
+                    self.vq_pending = True
+                return vdiv
+            if idx == 0x2E:                                                           # vopmula.xyz ACC, fs, ft
+                def vopmula():
+                    a, b = VF[fs], VF[ft]; self._edge('op_vopm')
+                    for i in range(3):
+                        if dest[i]: self.vacc[i] = self._vmul(a[(i + 1) % 3], b[(i + 2) % 3])
+                return vopmula
+        if not acc_dst and idx == 0x2E:                                              # vopmsub.xyz fd, fs, ft
+            def vopmsub():
+                a, b = VF[fs], VF[ft]; self._edge('op_vopm')
+                out = [self._vmadd(self.vacc[i], a[(i + 1) % 3], b[(i + 2) % 3], True) if dest[i] and i < 3 else None for i in range(4)]
+                if fd: VF[fd] = [o if o is not None else x for o, x in zip(out, VF[fd])]
+            return vopmsub
         fam = {0: 'add', 1: 'sub', 2: 'madd', 3: 'msub', 6: 'mul'}
         if idx < 0x1C and idx >> 2 in fam: kind, src = fam[idx >> 2], ('bc', idx & 3)
         elif idx in (0x1C, 0x20, 0x21, 0x24, 0x25): kind, src = {0x1C: 'mul', 0x20: 'add', 0x21: 'madd', 0x24: 'sub', 0x25: 'msub'}[idx], ('q', 0)

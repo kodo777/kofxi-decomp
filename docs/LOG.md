@@ -1788,3 +1788,15 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   changes, safe during a batch, ~14 s) and permute_setup.py calls it when the object is missing (0x1770D0: same code as the main
   tree's leftover). portdet.sh now builds the port before the local.cfg skip, so every test-batch pass compiles the port on any
   checkout (negative test: a stale funcs.h prototype fails it without local.cfg).
+- 2026-12-25 night (port M1, branch port-m1-night): mipsdiff on the 31 route attempts (route arglogs and arena dumps of the attract
+  and Practice runs; units called with game-stack pointers re-captured with PORT_STACK_AT=0x5F000000 and mapped to the EE stack).
+  Verified so far: 0x12E930 0x139D50 0x14CF30 0x150BA0 0x18FCC0 0x190F30 0x197440 0x1A28B0 0x3034B0 0x3112F0 0x31B5E0 0x31F4C0
+  0x3282B0. Behaviour differences found and fixed in the attempts: 0x13B010 (b is an int, callers pass 256: compared and returned
+  as (unsigned char)b except in game mode 13; 82.2% -> 87.1%) and 0x33AE30 (g_sides member index b03 signed, lb; 95.7% -> 95.8%).
+  New port_unreachable rows: signed % 64 fix-ups of andi 0xffff values (0x171FF0, 0x172A10), null tests of stack addresses
+  (0x13B010, 0x14CF30), u32->float fix-ups proved by fixup.py (0x150BA0), a repeated g_gameMode == 8 test (0x33AE30).
+  Practice-route stubs replaced by host C (port/sdk/pure/libvu0.c): sceVu0CameraMatrix 0x104148 and its callees OuterProduct
+  0x1034A8, Normalize 0x103588, InversMatrix 0x103690; DivVector 0x103740, ScaleVector 0x1039E0, ViewScreenMatrix 0x104320, and the
+  VU0-only game function FUN_00309d70; scePadSetActAlign 0x11DA08 in port/sdk/pad.c. ee.py models VDIV and VOPMULA/VOPMSUB (open
+  rules op_vdiv/op_vopm, so their checks stay pending until PCSX2 captures exist). Five uncalled libvu0 functions after 0x104320
+  were folded into it by the start scan (now in config/extra_starts.tsv).

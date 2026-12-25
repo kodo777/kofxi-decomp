@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 95.7%: now with #pragma opt_propagation off + opt_unroll_loops off and a do-while loop (lb of g_sides member index fixed; prop off alone 94.4% with a loop pre-test). Remaining: target keeps the unreachable original of each beql-filled delay slot (li v1,1 after the ternary, move a0,zero x2 and li a0,1 in case 1) plus two lone nops (loop exit, g_9bd590 return), and addu a0,a0,a1 order (swapping source operands: no change). Tried this round: no_branch_likely on (optsweep hint, 91.0%, it removes the beql the target has), opt_dead_code off (no effect), peephole off (far worse). The kept dead copies look like a missing back-end cleanup, not source shape. Next: other back-end pragmas (opt_repositioncode, schedule variants) or permuter on addu order */
+/* NON-MATCHING best attempt: best 95.8% (2026-12-25: the g_sides member index b03 is signed, lb as in the original; mipsdiff found the lbu): now with #pragma opt_propagation off + opt_unroll_loops off and a do-while loop (lb of g_sides member index fixed; prop off alone 94.4% with a loop pre-test). Remaining: target keeps the unreachable original of each beql-filled delay slot (li v1,1 after the ternary, move a0,zero x2 and li a0,1 in case 1) plus two lone nops (loop exit, g_9bd590 return), and addu a0,a0,a1 order (swapping source operands: no change). Tried this round: no_branch_likely on (optsweep hint, 91.0%, it removes the beql the target has), opt_dead_code off (no effect), peephole off (far worse). The kept dead copies look like a missing back-end cleanup, not source shape. Next: other back-end pragmas (opt_repositioncode, schedule variants) or permuter on addu order */
 #include "symbols.h"
 #include "challenge.h"
 
@@ -75,7 +75,7 @@ void FUN_0033ae30(void)
                         *e = 3;
                         *(short *)((char *)&g_9e8af2 + t * 12) = 0;
                         *(int *)((char *)&g_9e8af4 + t * 12) = (int)(g_9cb290 + t * 0xE612)
-                                          + (signed char)g_sides[t].member[g_sides[t].b03].m01 * 0x4B2;
+                                          + (signed char)g_sides[t].member[(signed char)g_sides[t].b03].m01 * 0x4B2;
                     }
                 }
             }
