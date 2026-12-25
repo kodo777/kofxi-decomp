@@ -23,6 +23,7 @@ fun_00316bb0	2026-12-25	fun_00316bb0 --base build/mipsdiff/argdump/FUN_00316bb0-
 fun_003177c0	2026-12-25	fun_003177c0 --base build/mipsdiff/argdump/FUN_003177c0-1.bin --base build/mipsdiff/argdump/FUN_003177c0-2.bin --argseed config/mipsdiff/arglog/3177c0.log --runs 20000
 fun_00318350	2026-12-25	fun_00318350 --base build/mipsdiff/argdump/FUN_00318350-1.bin --base build/mipsdiff/argdump/FUN_00318350-2.bin --argseed config/mipsdiff/arglog/318350.log --runs 20000
 fun_00319010	2026-12-25	fun_00319010 --base build/mipsdiff/argdump/FUN_00319010-1.bin --base build/mipsdiff/argdump/FUN_00319010-2.bin --argseed config/mipsdiff/arglog/319010.log --runs 20000
+fun_0031ad50	2026-12-25	fun_0031ad50 --base build/mipsdiff/argdump/FUN_0031ad50-1.bin --base build/mipsdiff/argdump/FUN_0031ad50-2.bin --argseed config/mipsdiff/arglog/31ad50.log --runs 200000
 fun_0031e820	2026-12-24	fun_0031e820 --base build/mipsdiff/base.bin --base build/mipsdiff/base-fight.bin
 fun_00330970	2026-12-25	fun_00330970 --base build/mipsdiff/argdump/FUN_00330970-1.bin --base build/mipsdiff/base-title.bin --runs 20000
 host:FUN_001016b0	2026-12-24	host --src port/sdk/pure/libgraph.c --base build/mipsdiff/base.bin

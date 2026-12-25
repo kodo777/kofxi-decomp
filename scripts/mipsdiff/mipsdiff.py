@@ -457,7 +457,7 @@ class Machine:
         self.opaque = {}                                 # pc -> (name, model): library functions made opaque (opaque_model)
         self.libmap = None                               # set by check: library code words (1), game code and the function under test (0)
 
-    def run(self, pc, args, fargs, mem=None, cover=None, fn_range=None, fn_reads=None, reads=None, max_steps=2_000_000, cmplog=None):
+    def run(self, pc, args, fargs, mem=None, cover=None, fn_range=None, fn_reads=None, reads=None, max_steps=2_000_000, cmplog=None, stackargs=()):
         m = self.m
         m.cmplog = cmplog; m.prov = {}
         for regs in (m.gpr, m.gprh, m.fpr): regs[:] = [0] * 32      # in place: decoded instructions hold these lists
@@ -477,15 +477,18 @@ class Machine:
         if fill is not None:                                   # the stack window prefilled (uninitialised-read sensitivity), journaled
             bm, bo = m._where(STACK_SP - STACK_WINDOW, 1)
             m.undo.append((bm, bo, bytes(bm[bo:bo + STACK_WINDOW]), STACK_SP - STACK_WINDOW)); bm[bo:bo + STACK_WINDOW] = bytes([fill]) * STACK_WINDOW
+        sp0 = STACK_SP                                # a pointer argument into the stack window (a caller's stack buffer, from a
+        for v in args:                                # snapshot seed) lies in the caller's frame, so above the entry sp, as in a real
+            v &= 0xFFFFFFFF                           # call: otherwise the callee's own frame would overlap it
+            if STACK_SP - STACK_WINDOW + 0x4000 <= v < STACK_SP: sp0 = min(sp0, v & ~15)
+        for k, v in enumerate(stackargs):             # arguments past the 8 integer / 8 float registers (EABI): 8-byte slots at the
+            v &= 0xFFFFFFFF                           # entry sp in parameter order, the word sign-extended (CodeWarrior's callers sw
+            for b_ in range(8): m.wr(sp0 + 8 * k + b_, 1, ((v | (0xFFFFFFFF00000000 if v >> 31 else 0)) >> (8 * b_)) & 255)   # the low word)
         nin = len(m.undo)
         status, detail = 'ok', ''; hwpc = None; hwentry = 0; m.lib_entry = 0; m.libmap = self.libmap
         m.trace = []; m.rets = (mem or {}).get('rets', ()); m.nret = 0; m.nret_f = {}; m.cd_err = 0
         m.stack_win = (STACK_SP - STACK_WINDOW, STACK_SP); m.stack_written = set(); m.uninit = 0
         try:
-            sp0 = STACK_SP                                # a pointer argument into the stack window (a caller's stack buffer, from a
-            for v in args:                                # snapshot seed) lies in the caller's frame, so above the entry sp, as in a real
-                v &= 0xFFFFFFFF                           # call: otherwise the callee's own frame would overlap it
-                if STACK_SP - STACK_WINDOW + 0x4000 <= v < STACK_SP: sp0 = min(sp0, v & ~15)
             m.call(pc, args, fargs, sp=sp0)
         except ee.Hardware as e: status, detail = 'hardware', str(e); hwpc = m.cur_pc; hwentry = m.lib_entry
         except ee.Unsupported as e: status, detail = 'unsupported', str(e)
@@ -750,6 +753,8 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         fn_reads = set()                                   # bytes the function's own instructions read (all runs)
         all_reads = set()                                  # bytes read anywhere in the call, callees included
         ints = [i for i, p in enumerate(params) if p != 'f']; flts = [i for i, p in enumerate(params) if p == 'f']
+        over = sorted(ints[8:] + flts[8:])               # stack arguments (before 2026-12-25 never written: they read the stack's old bytes)
+        if over: print('  stack arguments: %d (parameters %s)' % (len(over), ', '.join(str(i + 1) for i in over)))
         def val(p, i):
             c = cand[i] if i < len(cand) else []
             if p == 'f': return fbits(rnd.choice(FLOATS)) if rnd.random() < .6 else fbits(rnd.uniform(-1000, 1000))
@@ -823,17 +828,17 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
             r_ = rnd.random()
             inp = (seedq.popleft() if seedq else hints.popleft() if hints and r_ < .5 else chints.pop() if chints and r_ < .65 else
                    fresh() if not corpus or rnd.random() < .1 else mutate(rnd.choice(corpus)))
-            iargs = [inp['args'][i] for i in ints][:8]; fargs = [inp['args'][i] for i in flts][:8]
+            iargs = [inp['args'][i] for i in ints][:8]; fargs = [inp['args'][i] for i in flts][:8]; sargs = [inp['args'][i] for i in over]
             mach = machs[inp.get('b', 0)]
             cov = {}; rd = set() if k < 50 or k % 25 == 0 else None; clog = []
             try:
                 # the original's step cap: 2M until 20 runs finished, then 20x the median finished run (at least 50000): runs where
                 # the original does not finish are not inputs, and opaque library calls can leave a wait loop spinning
                 cap = 2_000_000 if len(ok_steps) < 20 else min(2_000_000, max(50_000, 20 * sorted(ok_steps)[len(ok_steps) // 2]))
-                a = mach.run(opc, iargs, fargs, inp['mem'], cover=(lo, hi, cov), fn_range=(lo, hi), fn_reads=fn_reads, reads=rd, cmplog=clog, max_steps=cap)
+                a = mach.run(opc, iargs, fargs, inp['mem'], cover=(lo, hi, cov), fn_range=(lo, hi), fn_reads=fn_reads, reads=rd, cmplog=clog, max_steps=cap, stackargs=sargs)
                 if a.status == 'timeout': b = a
                 else:
-                    b = mach.run(apc, iargs, fargs, inp['mem'])
+                    b = mach.run(apc, iargs, fargs, inp['mem'], stackargs=sargs)
                     if a.status == 'ok' and len(ok_steps) < 1000: ok_steps.append(a.steps)
             except ee.Fault:                                # the input's own byte changes hit a bad address: not an input
                 continue
@@ -939,10 +944,10 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
             if side == 'original' and ins:
                 sens = 'no'
                 for i_ in ins:                              # the same input with the stack window filled 0x00, then 0xFF
-                    ia = [i_['args'][i] for i in ints][:8]; fa = [i_['args'][i] for i in flts][:8]
+                    ia = [i_['args'][i] for i in ints][:8]; fa = [i_['args'][i] for i in flts][:8]; sk = [i_['args'][i] for i in over]
                     mach = machs[i_.get('b', 0)]
-                    r0 = mach.run(opc, ia, fa, dict(i_['mem'], stackfill=0))
-                    r1 = mach.run(opc, ia, fa, dict(i_['mem'], stackfill=0xFF))
+                    r0 = mach.run(opc, ia, fa, dict(i_['mem'], stackfill=0), stackargs=sk)
+                    r1 = mach.run(opc, ia, fa, dict(i_['mem'], stackfill=0xFF), stackargs=sk)
                     if r0.status != r1.status or (r0.status == 'ok' and differences(mach, r0, r1, rtype, i_['mem'], ((lo, hi), (lo, hi)), {})):
                         sens = 'yes'; break
             usites.append((upc, side, n_, sens, sa))
