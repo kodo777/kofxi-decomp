@@ -29,7 +29,7 @@ short actor_checkKoDizzyGuardCrush(Actor *a)
         } else {
             g_1d4d918 |= 0x80;
         }
-        if (*(int *)((char *)a + 0x528) == 0) {
+        if (a->i528 == 0) {
             actor_initDefaultContact(a);
         }
         g_9b4088[actor_getOpponentSide(a->id) & 0xff].v = k;
@@ -48,7 +48,7 @@ short actor_checkKoDizzyGuardCrush(Actor *a)
                 return u;
             }
         }
-        if (*(unsigned char *)((char *)a + 0x521) >= 111) {
+        if (a->b521 >= 111) {
             if (a->branchMoveId < 304) {
                 r = 0x142;
                 a->branchMoveId = r;
@@ -60,7 +60,7 @@ short actor_checkKoDizzyGuardCrush(Actor *a)
         return t;
     }
     if ((a->koDizzyCrushBits & 0x40) && !(a->flags494 & 0x100)) {
-        if (*(int *)((char *)a + 0x528) == 0) {
+        if (a->i528 == 0) {
             actor_initDefaultContact(a);
         }
         {
@@ -68,7 +68,7 @@ short actor_checkKoDizzyGuardCrush(Actor *a)
             *(short *)((char *)p + (((a->id & 0x30) >> 4) << 5)) = 0x70;
         }
         *(short *)&a->gaugeLockTimer = 0xf0;
-        *(short *)((char *)a + 0x4bc) = 0;
+        a->s4bc = 0;
         a->flags494 |= 0x100;
         t = actor_pickHitReactionMove(a, (char *)a + 0x520);
         a->branchMoveId = t;
@@ -95,7 +95,7 @@ short actor_checkKoDizzyGuardCrush(Actor *a)
     if ((a->koDizzyCrushBits & 0x20) && !(a->flags494 & 0x20)) {
         g_sides[(a->id & 0xc) >> 2].flags0c |= 1;
         g_sides[(a->id & 0xc) >> 2].member[(a->id & 0x30) >> 4].guardGauge = 0x70;
-        *(short *)((char *)a + 0x4c4) = 0;
+        a->s4c4 = 0;
         if (a->posY >= 672) {
             t = 0x124;
             a->flags494 |= 0x20;
@@ -104,7 +104,7 @@ short actor_checkKoDizzyGuardCrush(Actor *a)
         }
         a->branchMoveId = t;
         a->koDizzyCrushBits &= 0xdf;
-        FUN_0015c870(0x101, side_getMemberTask(a->id), *(short *)((char *)a + 0x37c), *(short *)((char *)a + 0x37e), *(unsigned char *)((char *)a + 0x381), 1);
+        FUN_0015c870(0x101, side_getMemberTask(a->id), a->s37c, a->s37e, a->b381, 1);
         return t;
     }
     return -1;
