@@ -326,7 +326,10 @@ the callees it pulls in):
   0x100438/0x1004D8), 0x1009E8 sceGsSetDefDrawEnv, 0x100BD0 sceGsSetDefClear (context 1; 0x102280 is the context-2 twin),
   0x100DC0 sceGsSetDefDBuff, 0x101058 sceGsSwapDBuff, 0x101468 sceGsSetDefAlphaEnv, 0x1014C8 sceGsSetDefLoadImage (it does not
   call 0x101468). Attract and Practice route GIF totals unchanged after the swap.
-- 0x1A77F0 (boot-time GS/VIF setup reached from sys_main, name to confirm): identify first; clean C. 0x1A7B70 left the list 2026-12-22: matched (src/fun_001a7b70.c, a static GS packet), so the port runs the matched C
+- 0x1A77F0 and its twin 0x1A79B0 (not a stopgap, it was a stub): game code outside every game unit, the two blend-mode switches
+  (normal (Cs - Cd) * As + Cd / additive Cs * As + Cd: the static packet at 0x1BF31C0 rebuilt and sent); host C in libgraph.c
+  2026-12-25 (names to confirm). config/port_recomp.tsv is now empty: 0 recompiled functions linked; route GIF totals unchanged.
+  0x1A7B70 left the list 2026-12-22: matched (src/fun_001a7b70.c, a static GS packet), so the port runs the matched C.
 Order: the replacements follow M0 (they change no behaviour); a new stopgap needs a line here when it is added.
 
 ## M0: links and starts (headless to the frame loop) - done 2026-12-20

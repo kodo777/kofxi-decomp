@@ -258,3 +258,32 @@ void FUN_00100dc0(void *db_, int psm, int w, int h, int ztest, int zpsm, int cle
         *frame = (*frame & ~(u64)0x1FF) | (u64)(f & 0x1FF);
     }
 }
+
+extern void FUN_0010cee0(int mode);                /* FlushCache */
+extern int FUN_00101150(int mode, int timeout);    /* sceGsSyncPath */
+
+/* The game's two blend-mode switches (0x1A77F0 and 0x1A79B0, game code outside every game unit: called by
+   gfx_setInterlaceMode/gfx_setProgressiveMode and stage_drawBlendedMeshes; names to confirm). Both rebuild the static packet at
+   0x1BF31C0: a GIF tag (NLOOP 4, EOP, NREG 1, A+D) and sceGsSetDefAlphaEnv's four registers, then rewrite them field by field
+   (the original's bitfield stores: ALPHA A = Cs, B = Cd or 0, C = As, D = Cd, FIX 0; PABE 0; TEXA TA0 0, AEM 0, TA1 0x80;
+   FBA 0), flush the cache, send the packet with sceGsPutDrawEnv and wait with sceGsSyncPath(0, 0). Every byte of the five
+   qwords is written before the send, so the packet does not depend on what was there. */
+static void blend_packet(unsigned int b)
+{
+    u64 *P = (u64 *)0x1BF31C0;
+    P[0] = 0; P[1] = 0;
+    P[0] = (u64)1 << 60 | 0x8000 | 4;             /* GIF tag: NREG 1, EOP, NLOOP 4 */
+    P[1] = 0x0E;                                  /* A+D */
+    FUN_00101468(P + 2, 1);
+    P[2] = (P[2] & ~(u64)0xFF000000FF) | (u64)(b << 2 | 0x40);   /* ALPHA_1: A 0, B b, C 0, D 1; FIX 0 */
+    P[4] &= ~(u64)1;                              /* PABE 0 */
+    P[6] = (P[6] & ~(u64)0xFF000080FF) | (u64)0x80 << 32;   /* TEXA: TA0 0, AEM 0, TA1 0x80 */
+    P[8] &= ~(u64)1;                              /* FBA_1 0 */
+    FUN_0010cee0(0);
+    FUN_00100cd8(P);
+    FUN_00101150(0, 0);
+}
+/* (0x1A77F0): normal alpha blending, (Cs - Cd) * As + Cd */
+void FUN_001a77f0(void) { blend_packet(1); }
+/* (0x1A79B0): additive blending, Cs * As + Cd */
+void FUN_001a79b0(void) { blend_packet(2); }
