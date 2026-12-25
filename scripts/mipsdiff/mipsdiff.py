@@ -364,29 +364,216 @@ def opaque_model(addr, name):
         m.nret += 1
     return (name, f)
 
+# argument counts of EE kernel calls by number (the i-versions are -N), from their prototypes; any other number reads a0-a3
+SYSCALL_ARGS = {2: 3, 16: 4, 17: 2, 18: 4, 19: 2, 20: 1, 21: 1, 22: 1, 23: 1, 32: 1, 33: 1, 34: 2, 35: 0, 36: 0, 37: 1, 41: 2,
+                43: 1, 47: 0, 48: 2, 50: 0, 51: 1, 52: 1, 62: 0, 64: 1, 65: 1, 66: 1, 67: 1, 68: 1, 69: 1, 70: 1, 71: 2, 72: 2,
+                100: 1, 124: 2}
+ARG_REGS = range(4, 12)                     # a0-a3, t0-t3 (EABI argument registers)
+CALL_KILL = set(range(2, 16)) | {24, 25}     # registers a callee may leave changed (v0-v1, a0-t7, t8-t9)
+
+def insn_regs(w):
+    """(GPRs read, GPRs written for certain) of one instruction (EE). A conditional write (movz/movn) is a read, not a kill."""
+    op = w >> 26; rs = (w >> 21) & 31; rt = (w >> 16) & 31; rd = (w >> 11) & 31; fn = w & 63
+    if op == 0:
+        if fn == 12: return [4, 5, 6, 7], []                     # syscall reads a0-a3
+        if fn == 8: return [rs], []                              # jr
+        if fn == 9: return [rs], [rd]                            # jalr
+        if fn in (0x0A, 0x0B): return [rs, rt, rd], []           # movz/movn
+        if fn in (0x11, 0x13): return [rs], []                   # mthi/mtlo
+        return [rs, rt], [rd]
+    if op == 1 or op in (6, 7, 22, 23): return [rs], []
+    if op in (2, 3): return [], []
+    if op in (4, 5, 20, 21): return [rs, rt], []
+    if op in (8, 9, 10, 11, 12, 13, 14, 24, 25, 30, 32, 33, 35, 36, 37, 39, 55): return [rs], [rt]
+    if op == 15: return [], [rt]                                 # lui
+    if op in (26, 27, 34, 38): return [rs, rt], [rt]             # ldl/ldr/lwl/lwr merge into rt
+    if op in (31, 40, 41, 42, 43, 44, 45, 46, 63): return [rs, rt], []
+    if op in (47, 49, 51, 53, 54, 57, 61, 62): return [rs], []   # cache, pref, COP1/COP2 loads and stores: the base register
+    if op == 16: return ([rt], []) if rs == 4 else ([], [rt]) if rs == 0 else ([], [])
+    if op in (17, 18):
+        if rs in (4, 5, 6): return [rt], []                      # mtc1/ctc1, qmtc2/ctc2
+        if rs in (0, 1, 2): return [], [rt]                      # mfc1/cfc1, qmfc2/cfc2
+        return [], []
+    if op == 28: return [rs, rt], [rd]                           # MMI
+    return [rs, rt], []
+
+# varargs library functions whose variadic slots a call consumes can be read from a constant argument at the call site
+# (arity: a call inside the scanned function's body); every other varargs function counts all its variadic registers
+VARARGS_RULES = {
+    0x10F948: ('fmt', 4),     # scePrintf(fmt, ...)
+    0x1284A8: ('fmt', 4),     # printf(fmt, ...)
+    0x1297C8: ('fmt', 5),     # sprintf(buf, fmt, ...)
+    0x112170: ('open', 5),    # sceOpen(name, flags, ...): the mode is a slot only with SCE_CREAT (0x200); the EE copies it into
+                              # the RPC packet regardless, and the IOP file server reads it only when creating (modelling claim)
+}
+
+_varargs = {}
+def varargs_regs(f, m):
+    """a varargs function's variadic registers: the a1-t3 it stores to its own frame in its first 24 instructions (the
+    va_list save area), if t3 is among them; else []"""
+    if f not in _varargs:
+        sp_ = []
+        for pc in range(f, min(func_end(f), f + 96), 4):
+            w = int.from_bytes(m.ram[pc:pc + 4], 'little')
+            if (w >> 26) in (31, 43, 63) and (w >> 21) & 31 == 29 and 5 <= (w >> 16) & 31 <= 11: sp_.append((w >> 16) & 31)
+        _varargs[f] = sorted(set(sp_)) if 11 in sp_ else []
+    return _varargs[f]
+
+def fmt_slots(m, a):
+    """the argument slots a printf-style format string at `a` consumes (each conversion one, `*` widths too), None if it
+    is not a readable NUL-terminated string"""
+    try:
+        b = bytes(m.ram[a:a + 1024]); b = b[:b.index(0)]
+    except (ValueError, IndexError): return None
+    n = 0; i = 0
+    while i < len(b):
+        if b[i] == 0x25:
+            i += 1
+            if i < len(b) and b[i] == 0x25: i += 1; continue
+            while i < len(b) and chr(b[i]) not in 'diouxXcsfeEgGpnaA':
+                if b[i] == 0x2A: n += 1
+                i += 1
+            n += 1
+        i += 1
+    return n
+
+def consts_at(f, wd, succ, reg, at):
+    """the constant values register `reg` can hold just after the instruction at `at` (a delay slot) on every path from the
+    entry of f, or None if any path leaves it unknown (more than 8 values: unknown)"""
+    U = 'u'
+    def step(pc, v):
+        w = wd[pc]; op = w >> 26; rs = (w >> 21) & 31; rt = (w >> 16) & 31
+        if op == 15 and rt == reg: return frozenset([(w & 0xFFFF) << 16])
+        if op in (9, 13) and rt == reg:
+            if op == 9 and rs == 0: return frozenset([((w & 0xFFFF) ^ 0x8000) - 0x8000 & M32])   # li
+            if op == 13 and rs == 0: return frozenset([w & 0xFFFF])
+            if rs != reg or v == U: return U
+            imm = ((w & 0xFFFF) ^ 0x8000) - 0x8000 if op == 9 else w & 0xFFFF
+            return frozenset(((x + imm) if op == 9 else (x | imm)) & M32 for x in v)
+        r, d = insn_regs(w)
+        return U if reg in d else v
+    st = {f: U}; work = [f]; out = {}
+    while work:
+        k = work.pop()
+        v = st[k]
+        if isinstance(k, int): o = step(k, v)
+        else: o = U if k[0] == 'call' else v
+        out[k] = o
+        for s_ in succ.get(k, []):
+            old = st.get(s_)
+            nv = o if old is None else (U if U in (old, o) else old | o)
+            if nv != U and len(nv) > 8: nv = U
+            if nv != old: st[s_] = nv; work.append(s_)
+    v = out.get(at)
+    return None if v is None or v == U else sorted(v)
+
+_VA_SPILL_NOREAD = False      # True: the interim scan of 2026-12-26 01:20-02:30 (variadic spills not reads), for comparisons only
 _arity = {}
-def arity(f, m):
-    """the argument registers (a0-t3) the function reads before writing them, in program order over its whole body (a syscall
-    reads a0-a3); registers it never reads are not arguments (the caller leaves anything there)"""
-    if f not in _arity:
-        read, written = [], set()
-        for pc in range(f, func_end(f), 4):
-            w = int.from_bytes(m.ram[pc:pc + 4], 'little'); op = w >> 26; rs = (w >> 21) & 31; rt = (w >> 16) & 31; rd = (w >> 11) & 31
-            srcs = []; dst = None
-            if op == 0:
-                if (w & 63) == 12: srcs = [4, 5, 6, 7]
-                else: srcs = [rs, rt]; dst = rd
-            elif op in (8, 9, 10, 11, 12, 13, 14, 24, 25) or 32 <= op <= 39 or op in (55, 30): srcs = [rs]; dst = rt
-            elif op in (40, 41, 42, 43, 46, 63, 31, 44, 45): srcs = [rs, rt]
-            elif op in (4, 5, 20, 21): srcs = [rs, rt]
-            elif op in (1, 6, 7, 22, 23): srcs = [rs]
-            elif op == 28: srcs = [rs, rt]; dst = rd
-            elif op == 17 and rs == 4: srcs = [rt]                  # mtc1
-            for r in srcs:
-                if 4 <= r <= 11 and r not in written and r not in read: read.append(r)
-            if dst is not None: written.add(dst)
-        _arity[f] = sorted(read)
+def arity(f, m, _busy=None):
+    """the argument registers (a0-t3) the function reads on some path before any write to them: backward liveness over its
+    control flow (delay slots, likely branches, jump tables and other register jumps: any instruction of the function; a jal
+    reads its callee's arguments and leaves the caller-saved registers changed; a j out of the function is a tail call that
+    reads its target's arguments; a syscall reads its SYSCALL_ARGS count, a0-a3 for other numbers). Registers no path reads are not arguments (the caller leaves
+    anything there). A varargs function's spills of a1-t3 to its frame count as reads: an opaque call never runs the body,
+    so the variadic values are compared only as registers (the conservative side: leftovers there show as differences).
+    Inside the scan, a call to a varargs function of VARARGS_RULES with the deciding argument constant on every path
+    (a format string, sceOpen's flags) reads only the slots it consumes (consts_at, fmt_slots).
+    Before 2026-12-26 a linear scan (arity_linear) was used."""
+    if f in _arity: return _arity[f]
+    busy = _busy if _busy is not None else set()
+    if f in busy: return []                       # recursion: the cycle adds nothing new
+    busy.add(f)
+    end = func_end(f); pcs = list(range(f, end, 4))
+    wd = {pc: int.from_bytes(m.ram[pc:pc + 4], 'little') for pc in pcs}
+    use, kill, succ = {}, {}, {}; vcalls = []
+    def bits(rs_): return sum(1 << r for r in rs_ if 4 <= r <= 11)
+    va0 = _VA_SPILL_NOREAD and varargs_regs(f, m)
+    for pc in pcs:
+        w = wd[pc]; r, d = insn_regs(w)
+        if va0 and (w >> 26) in (31, 43, 63) and (w >> 21) & 31 == 29 and (w >> 16) & 31 in va0: r = [29]
+        if w >> 26 == 0 and w & 63 == 12:           # syscall: the number from a `li v1, N` just before it
+            for q in (pc - 4, pc - 8, pc - 12):
+                if q < f: break
+                x = wd[q]
+                if x >> 26 in (9, 13) and (x >> 21) & 31 == 0 and (x >> 16) & 31 == 3:
+                    n = abs(((x & 0xFFFF) ^ 0x8000) - 0x8000) if x >> 26 == 9 else x & 0xFFFF
+                    if n in SYSCALL_ARGS: r = list(range(4, 4 + SYSCALL_ARGS[n]))
+                    break
+        use[pc] = bits(r); kill[pc] = bits(d); succ[pc] = [pc + 4] if pc + 4 < end else []
+    for pc in pcs:
+        w = wd[pc]; op = w >> 26; fn = w & 63; ds = pc + 4
+        if ds >= end and op in (1, 2, 3, 4, 5, 6, 7, 20, 21, 22, 23) or (op == 0 and fn in (8, 9) and ds >= end): continue
+        tgt = pc + 4 + (((w & 0xFFFF) ^ 0x8000) - 0x8000) * 4
+        likely = op in (20, 21, 22, 23) or (op == 1 and ((w >> 16) & 31) in (2, 3, 18, 19))
+        if op in (4, 5, 6, 7, 20, 21, 22, 23) or (op == 1 and ((w >> 16) & 31) in (0, 1, 2, 3, 16, 17, 18, 19)):
+            tl = [tgt] if f <= tgt < end else []
+            if likely: succ[pc] = [ds, pc + 8] if pc + 8 < end else [ds]; succ[ds] = tl
+            else: succ[ds] = tl + ([pc + 8] if pc + 8 < end else [])
+        elif op == 2:
+            t = (pc & 0xF0000000) | (w & 0x3FFFFFF) << 2
+            if f <= t < end: succ[ds] = [t]
+            else: succ[ds] = []; use[('tail', pc)] = bits(arity(t, m, busy)); kill[('tail', pc)] = 0; succ[ds] = [('tail', pc)]; succ[('tail', pc)] = []
+        elif op == 3 or (op == 0 and fn == 9):
+            c = ('call', pc); cal = (pc & 0xF0000000) | (w & 0x3FFFFFF) << 2
+            use[c] = bits(arity(cal, m, busy)) if op == 3 else 0
+            if op == 3 and cal in VARARGS_RULES and varargs_regs(cal, m): vcalls.append((c, cal, pc))
+            kill[c] = bits(CALL_KILL); succ[c] = [pc + 8] if pc + 8 < end else []; succ[ds] = [c]
+        elif op == 0 and fn == 8:
+            succ[ds] = [] if ((w >> 21) & 31) == 31 else list(pcs)     # jr ra: return; another register: a jump table
+        elif op == 0 and fn == 13: succ[pc] = []                       # break
+    # a call to a varargs function: its spills of the variadic registers read only the slots the format consumes, when the
+    # format register (the last fixed one) holds a constant string address on every path to the call (forward constant
+    # propagation of that register: lui, addiu/ori on it; anything else, a call or the entry: unknown); else all of them
+    for c, cal, jpc in vcalls:
+        vr = varargs_regs(cal, m); kind, fr = VARARGS_RULES[cal]
+        vals = consts_at(f, wd, succ, fr, jpc + 4)
+        if vals is None: continue
+        if kind == 'fmt': slots = [fmt_slots(m, a & 0x1FFFFFFF) for a in vals]
+        else: slots = [1 if a & 0x200 else 0 for a in vals]
+        if any(x is None for x in slots): continue
+        keep = set(vr[:max(slots)])
+        use[c] = sum(1 << r for r in range(4, 12) if use[c] >> r & 1 and (r not in vr or r in keep))
+    live = {k: 0 for k in succ}
+    order = sorted(succ, key=lambda k: k if isinstance(k, int) else k[1] + 6, reverse=True)
+    changed = True
+    while changed:
+        changed = False
+        for k in order:
+            out = 0
+            for s_ in succ[k]: out |= live.get(s_, 0)
+            v = use.get(k, 0) | (out & ~kill.get(k, 0))
+            if v != live[k]: live[k] = v; changed = True
+    busy.discard(f)
+    _arity[f] = [r for r in ARG_REGS if live.get(f, 0) >> r & 1]
     return _arity[f]
+
+def arity_linear(f, m, lui=True):
+    """the scan used before 2026-12-26 (program order over the body; lui=False: before the lui fix): for comparisons"""
+    read, written = [], set()
+    for pc in range(f, func_end(f), 4):
+        w = int.from_bytes(m.ram[pc:pc + 4], 'little'); op = w >> 26; rs = (w >> 21) & 31; rt = (w >> 16) & 31; rd = (w >> 11) & 31
+        srcs = []; dst = None
+        if op == 0:
+            if (w & 63) == 12: srcs = [4, 5, 6, 7]
+            else: srcs = [rs, rt]; dst = rd
+        elif op in (8, 9, 10, 11, 12, 13, 14, 24, 25) or 32 <= op <= 39 or op in (55, 30): srcs = [rs]; dst = rt
+        elif op in (40, 41, 42, 43, 46, 63, 31, 44, 45): srcs = [rs, rt]
+        elif op in (4, 5, 20, 21): srcs = [rs, rt]
+        elif op in (1, 6, 7, 22, 23): srcs = [rs]
+        elif op == 28: srcs = [rs, rt]; dst = rd
+        elif op == 15 and lui: dst = rt
+        elif op == 17 and rs == 4: srcs = [rt]
+        for r in srcs:
+            if 4 <= r <= 11 and r not in written and r not in read: read.append(r)
+        if dst is not None: written.add(dst)
+    return sorted(read)
+
+def is_clock_key(x):
+    """an MMIO-log read key that is a clock: a timer register or COP0 Count (clock-input mode)"""
+    return x == ee.COUNT_KEY or ee.CLOCK_LO <= x < ee.CLOCK_HI
+
+def regname(x):
+    return 'COP0-Count' if x == ee.COUNT_KEY else '0x%X' % x
 
 def is_clock(detail):
     """a hardware access that reads a clock: Timer 0-3 registers or COP0 Count (decision A: such functions stay on fnstat)"""
@@ -456,6 +643,7 @@ class Machine:
         self.m = EE(ram, spr, ext); self.m.models = MODELS; self.m.syscalls = SYSCALLS
         self.opaque = {}                                 # pc -> (name, model): library functions made opaque (opaque_model)
         self.libmap = None                               # set by check: library code words (1), game code and the function under test (0)
+        self.clock_input = False                         # set by check: timer/COP0 Count reads in game code are inputs (+clock-input)
 
     def run(self, pc, args, fargs, mem=None, cover=None, fn_range=None, fn_reads=None, reads=None, max_steps=2_000_000, cmplog=None, stackargs=()):
         m = self.m
@@ -463,12 +651,12 @@ class Machine:
         for regs in (m.gpr, m.gprh, m.fpr): regs[:] = [0] * 32      # in place: decoded instructions hold these lists
         m.lo = m.hi = m.lo1 = m.hi1 = m.acc = m.fcc = m.sa = 0
         m.vf[:] = [[0, 0, 0, 0] for _ in range(32)]; m.vf[0] = [0, 0, 0, 0x3F800000]   # VU0: in place too (decoded COP2 holds m.vf)
-        m.vacc = [0, 0, 0, 0]; m.vq = 0; m.vq_pending = False; m.vu_edge = {}; m.vu_ops = 0
+        m.vacc = [0, 0, 0, 0]; m.vq = 0; m.vq_pending = False; m.vstatus = m.vmac = m.vclip = 0; m.vu_edge = {}; m.vu_ops = 0
         m.status = 0x70030C13; m.sema_next = 1; m.poll_n = 0; m.poll_fail = (mem or {}).get('poll', 0); m.models = {**MODELS, **self.opaque}; m.steps = 0; m.max_steps = max_steps; m.models_used = set()
         m.cover = cover; m.fn_range = fn_range; m.fn_reads = fn_reads; m.reads = reads
         m.undo = []
         m.lib_entry = 0
-        m.mmio = {'log': [], 'base': {}, 'seq': (mem or {}).get('io', {}), 'n': {}, 'stack': (STACK_SP - STACK_WINDOW, STACK_SP + 0x400)}
+        m.mmio = {'log': [], 'base': {}, 'seq': (mem or {}).get('io', {}), 'n': {}, 'stack': (STACK_SP - STACK_WINDOW, STACK_SP + 0x400), 'clock': self.clock_input}
         for a, v in (mem or {}).items():
             if not isinstance(a, int): continue
             if ee.MMIO_LO <= ee.phys(a) < ee.MMIO_HI: m.mmio['base'][ee.phys(a)] = v   # an EE register's value as read (MMIO log)
@@ -694,6 +882,8 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         funcs, info_b = link(obj, ext_b, image=ram_b)
         machs.append(Machine(ram_b, spr_b, ext_b))
         if len(machs) == 1: info = info_b
+    clock_input = not ('scripts/recomp.py' in open(src).read(600) or os.path.abspath(src).startswith(os.path.join(R, 'port/sdk/pure') + os.sep))
+    for m_ in machs: m_.clock_input = clock_input        # attempt-vs-original: timer and COP0 Count reads in game code are inputs
     mach = machs[0]; ram0 = mach.m.ram
     fmap = {sym_addr(f): v for f, v in funcs.items() if sym_addr(f) is not None}   # pointers to the unit's own functions
     for n, a, z in info['bound']: print('  %s: bound to the original at 0x%X (%d bytes)' % (n, a, z))
@@ -745,7 +935,9 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         uninit_sites = {}                                # (side, pc) -> [runs, set-aside differences, inputs (up to 10, original side)]
         for f0, why in ({} if NO_OPAQUE_LIST else opaque_listed(fname)).items():
             nm = next((n for n, v in symbols().items() if v == f0), 'FUN_%08x' % f0)
-            mach.opaque[f0] = opaque_model(f0, nm); mach.opaque_listed[f0] = nm; print('  opaque library function: %s (0x%X; listed: %s)' % (nm, f0, why))
+            mach.opaque[f0] = opaque_model(f0, nm); mach.opaque_listed[f0] = nm
+            if fmap.get(f0, f0) != f0: mach.opaque[fmap[f0]] = mach.opaque[f0]
+            print('  opaque library function: %s (0x%X; listed: %s)' % (nm, f0, why))
         print('%s (0x%X, %d bytes; attempt at 0x%X): %d conditional branches, %d parameters %s, returns %s; %d call sites seen'
               % (fname, opc, hi - lo, apc, len(brs), len(params), ''.join(params) or '-', rtype, max([len(c) for c in cand] or [0])))
         cover = {}; corpus = []; diffs = []; outcomes = {}; used = set(); stats = {}; hints = collections.deque(); chints = []; hinted = set();   # own-function hints (FIFO, first), callee hints
@@ -843,13 +1035,17 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
             except ee.Fault:                                # the input's own byte changes hit a bad address: not an input
                 continue
             hw = next((r for r in (a, b) if r.status == 'hardware' and r.hwpc is not None and not (lo <= r.hwpc < hi)
-                       and not (EXT_BASE <= r.hwpc < EXT_BASE + EXT_SIZE) and not is_clock(r.detail)), None)   # a library or game callee (shared code)
+                       and not (EXT_BASE <= r.hwpc < EXT_BASE + EXT_SIZE) and (clock_input or not is_clock(r.detail))), None)
+                                                            # a library or game callee (shared code); in clock-input mode a library
+                                                            # clock read too: its function's return values are then the clock input
             if hw is not None and genuine_hw(mach.m.ram, hw.hwpc, hw.detail, inp):
                                                             # a library callee does hardware I/O: opaque on both sides, run again
                 f0 = hw.hwentry or func_start(hw.hwpc)       # where game code entered the library (the API boundary)
                 if f0 not in mach.opaque:
                     nm = next((n for n, v in symbols().items() if v == f0), 'FUN_%08x' % f0)
                     mach.opaque[f0] = opaque_model(f0, nm); mach.opaque_hw[f0] = '%s (%s)' % (nm, hw.detail)
+                    if fmap.get(f0, f0) != f0: mach.opaque[fmap[f0]] = mach.opaque[f0]   # the checked file's own copy of it
+                                                    # (a sibling in a host file: 0x100DC0 calls its 0x1004E8) is the same boundary
                     print('  opaque %s function: %s (0x%X; %s)' % ('game' if in_game(f0) else 'library', nm, f0, hw.detail))
                     seedq.appendleft(inp)                   # run this input again with the callee opaque: a seed or preset
                     continue                                # tuple runs once, and was lost here (0x176DB0's presets, 2026-12-22)
@@ -961,17 +1157,22 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         total_ok &= ok
         if mmio_w or mmio_rd:
             print('  EE registers (MMIO log): %d writes compared in order over all runs; written %s; read (inputs) %s'
-                  % (mmio_n, ' '.join('0x%X' % x for x in sorted(mmio_w)) or '-', ' '.join('0x%X' % x for x in sorted(mmio_rd)) or '-'))
+                  % (mmio_n, ' '.join('0x%X' % x for x in sorted(mmio_w)) or '-', ' '.join(map(regname, sorted(mmio_rd))) or '-'))
         summary.append((fname, sum(outcomes.values()), covered, need, len(diffs), sorted(used), len(justified), ok,
                         sorted(mach.opaque_hw.values()), sorted(mach.opaque_listed.values()), usites, (sorted(mmio_w), sorted(mmio_rd), mmio_n)))
     if not summary: die('%s defines no function with a known original address' % unit, 3)
     is_recomp = 'scripts/recomp.py' in open(src).read(600)
     is_pure = os.path.abspath(src).startswith(os.path.join(R, 'port/sdk/pure') + os.sep)
+    def is_gated(it): return vu_block(*vu_by_fn.get(it[0], (0, {}))) and not it[4] and it[2] == it[3] and it[0] not in vri_by_fn
     def record_gated(sha):                         # VU0 gate: clean host/recomp checks held back by vu_block() wait as pending rows
-        gated = [it for it in summary if vu_block(*vu_by_fn.get(it[0], (0, {}))) and not it[4] and it[2] == it[3] and it[0] not in vri_by_fn]
+        gated = [it for it in summary if is_gated(it)]
         if gated:          # the VU0 gate: clean checks of COP2-using functions wait as pending rows
             import fcntl
             lockf = open(os.path.join(OUT, 'record.lock'), 'w'); fcntl.flock(lockf, fcntl.LOCK_EX)
+            vp_ = os.path.join(R, 'config/port_verified.tsv'); gk = {('recomp:' if is_recomp else 'host:') + it[0] for it in gated}
+            if os.path.exists(vp_):
+                old_ = open(vp_).read().splitlines(True)
+                open(vp_, 'w').write(''.join(l for l in old_ if l.startswith('#') or l.split('\t', 1)[0] not in gk))
             for it in gated:
                 key = ('recomp:' if is_recomp else 'host:') + it[0]
                 portstale.record_pending(key, sha, '%s: %d runs, 0 differences, %d/%d directions; %s (edge cases: %s)'
@@ -979,15 +1180,33 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
             portstale.save_recipe([('recomp:' if is_recomp else 'host:') + it[0] for it in gated], RECIPE_ARGS)
             fcntl.flock(lockf, fcntl.LOCK_UN); lockf.close()
             print('recorded as pending in config/port_pending.tsv (VU0 gate): ' + ', '.join(it[0] for it in gated))
+    def left_of(items):
+        return '; '.join('%s: %d runs, %d differences, %d/%d directions (%.1f%%)%s' % (it[0], it[1], it[4], it[2], it[3], 100.0 * it[2] / it[3] if it[3] else 100,
+                         '; ' + vu_block(*vu_by_fn[it[0]]) if vu_block(*vu_by_fn.get(it[0], (0, {}))) else '') for it in items)
+    def demote(keys, sha):
+        """keys checked and NOT verified: a verified row from an earlier check no longer stands (2026-12-26: a failing recheck
+        used to leave it in place); each gets a pending row with this run's result (caller holds record.lock)"""
+        vp_ = os.path.join(R, 'config/port_verified.tsv')
+        if os.path.exists(vp_):
+            ks = {k for k, _ in keys}; old_ = open(vp_).read().splitlines(True)
+            gone = [l.split('\t', 1)[0] for l in old_ if not l.startswith('#') and l.split('\t', 1)[0] in ks]
+            if gone:
+                open(vp_, 'w').write(''.join(l for l in old_ if l.startswith('#') or l.split('\t', 1)[0] not in ks))
+                print('  verified row withdrawn (this check did not verify it): ' + ', '.join(gone))
+        for k, items in keys: portstale.record_pending(k, sha, left_of(items))
+        portstale.save_recipe([k for k, _ in keys], RECIPE_ARGS)
+    pfx = 'recomp:' if is_recomp else 'host:' if is_pure else None
     if record and (total_ok or is_recomp or is_pure) and any(it[7] for it in summary):
         sha = '+'.join(hashlib.sha1(open(b_, 'rb').read()).hexdigest()[:12] if b_ else 'elf' for b_ in bases)
         vp = os.path.join(R, 'config/port_verified.tsv')
         rows_ = []
         def row(name, method, items):
-            hw = sorted({h for it in items for h in it[8]}); listed = sorted({h for it in items for h in it[9]})
+            hw = sorted({h for it in items for h in it[8]}); hwck = [h for h in hw if is_clock(h)]; hw = [h for h in hw if h not in hwck]; listed = sorted({h for it in items for h in it[9]})
             ns = sum(len(it[10]) for it in items)
             mw = sorted({x for it in items for x in it[11][0]}); mr = sorted({x for it in items for x in it[11][1]})
             if mw or mr: method += '+mmio-log'
+            ck = [x for x in mr if is_clock_key(x)]
+            if ck or hwck: method += '+clock-input'
             if hw: method += '+opaque-hw'
             if listed: method += '+opaque-listed'
             notes = '; '.join('%s: %d runs, %d/%d (%.0f%%)%s%s' % (it[0], it[1], it[2], it[3], 100.0 * it[2] / it[3] if it[3] else 100,
@@ -1002,8 +1221,10 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
                 method += '+validated-inputs'
                 notes += '; verified (validated-rule inputs): ' + '; '.join('%s: %d runs excluded, excluded rules: %s' % (
                     f_, n_, ','.join('%s=%d' % kv for kv in sorted(rr.items()))) for f_, (n_, rr) in vri)
+            if ck: notes += '; clock inputs (per-read value sequences, varied): ' + ' '.join(map(regname, ck))
+            if hwck: notes += '; clock inputs (opaque library clock functions, return values varied): ' + ', '.join(hwck)
             if mw or mr: notes += ('; MMIO log: %d register writes compared in order, written %s, read as inputs %s'
-                                   % (sum(it[11][2] for it in items), ' '.join('0x%X' % x for x in mw) or '-', ' '.join('0x%X' % x for x in mr) or '-'))
+                                   % (sum(it[11][2] for it in items), ' '.join('0x%X' % x for x in mw) or '-', ' '.join(map(regname, mr)) or '-'))
             rows_.append((name, '%s\t%s\t%s\t%s\t%s\t%s\n' % (name, method, time.strftime('%Y-%m-%d'), sha, portstale.stamp_of(name), notes)))
         if is_recomp:
             for it in summary:
@@ -1020,23 +1241,27 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         open(vp, 'w').write(''.join(keep + [r for _, r in rows_]))
         record_uninit(unit, uninit_all, sha)
         for n in names_: portstale.drop_pending(n)
+        if pfx: demote([(pfx + it[0], [it]) for it in summary if not it[7] and not is_gated(it)], sha)
         fcntl.flock(lockf, fcntl.LOCK_UN); lockf.close()
         portstale.save_recipe(names_, RECIPE_ARGS)
         print('recorded in config/port_verified.tsv')
         if is_recomp or is_pure: record_gated(sha)
     elif record and not total_ok and not (is_recomp or is_pure):    # checked, not verified: what is left, with the source hash
         sha = '+'.join(hashlib.sha1(open(b_, 'rb').read()).hexdigest()[:12] if b_ else 'elf' for b_ in bases)
-        left = '; '.join('%s: %d runs, %d differences, %d/%d directions (%.1f%%)%s' % (it[0], it[1], it[4], it[2], it[3], 100.0 * it[2] / it[3] if it[3] else 100,
-                         '; ' + vu_block(*vu_by_fn[it[0]]) if vu_block(*vu_by_fn.get(it[0], (0, {}))) else '') for it in summary)
         import fcntl
         lockf = open(os.path.join(OUT, 'record.lock'), 'w'); fcntl.flock(lockf, fcntl.LOCK_EX)
-        portstale.record_pending(unit, sha, left); portstale.save_recipe([unit], RECIPE_ARGS)
+        demote([(unit, summary)], sha)
         record_uninit(unit, uninit_all, sha)          # uninitialised reads are recorded on every recorded run, verified or not
         fcntl.flock(lockf, fcntl.LOCK_UN); lockf.close()
         print('recorded as pending in config/port_pending.tsv' + (' (uninitialised reads in config/port_uninit.tsv)' if any(x for _, x in uninit_all) else ''))
-    elif record:                                       # a recompiled/host function not verified: no row, but its uninitialised reads
+    elif record:                                       # no recompiled/host function verified: pending rows, and their uninitialised reads
         sha = '+'.join(hashlib.sha1(open(b_, 'rb').read()).hexdigest()[:12] if b_ else 'elf' for b_ in bases)
         record_gated(sha)
+        if pfx:
+            import fcntl
+            lockf = open(os.path.join(OUT, 'record.lock'), 'w'); fcntl.flock(lockf, fcntl.LOCK_EX)
+            demote([(pfx + it[0], [it]) for it in summary if not it[7] and not is_gated(it)], sha)
+            fcntl.flock(lockf, fcntl.LOCK_UN); lockf.close()
         record_uninit(unit, uninit_all, sha)
     print('VERIFIED' if total_ok else 'NOT VERIFIED')
     return 0 if total_ok else 1

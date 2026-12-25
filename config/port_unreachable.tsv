@@ -185,3 +185,4 @@
 0x173144	not taken	FUN_00172A10 signed % 64 fix-up: a0 = andi v1,0xffff at 0x173138, in [0, 65535], so a0 >= 0 and the bgez at 0x17313C is always taken; the beqzl at 0x173144 is reached only from its not-taken side
 0x173144	taken	FUN_00172A10 signed % 64 fix-up: a0 = andi v1,0xffff at 0x173138, in [0, 65535], so a0 >= 0 and the bgez at 0x17313C is always taken; the beqzl at 0x173144 is reached only from its not-taken side
 0x33AF48	taken	FUN_0033AE30 repeated g_gameMode == 8 test: 0x33AF48 is reached only from the beq a1,v1 at 0x33AEA0 (v1 = 8 at 0x33AE9C, nop slot, a1 not written in between), so bne a1,v1 never branches
+0x1771D0	taken	FUN_001770d0: logically impossible: reached only with (flag & 0xA) != 0 and (flag & 8) == 0 (0x1771A8, 0x1771C0), so bit 1 is set and beqz (flag & 2) cannot be taken (the same byte, no store between)

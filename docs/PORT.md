@@ -100,7 +100,23 @@ by CodeWarrior, both run in one R5900 interpreter (scripts/mipsdiff/ee.py), so F
 - Opaque calls: a callee (library code, or a game function other than the one under test: shared code both sides run) that does hardware I/O itself (a syscall, COP0, or a
   hardware register page it builds) becomes opaque on both sides when a run reaches it: each call is recorded with its
   argument registers (stack addresses normalised: the frames differ) and returns a value that is part of the input. The call
-  sequences must be equal too. A callee that reads a clock (timer registers, COP0 Count) is never opaque: decision A.
+  sequences must be equal too. A callee that reads a clock (timer registers, COP0 Count) is never opaque (decision A), except
+  in clock-input mode (attempt-vs-original checks, 2026-12-26): a library function that reads a clock is made opaque, its
+  return values varied like any opaque return, and the row is tagged +clock-input (first case: GetTimerSystemTime 0x1A6A40,
+  under result_isTimeBudgetSpent, for 0x1770D0).
+- Which registers an opaque call compares (`arity`, 2026-12-26): the argument registers a0-t3 the function reads on some path
+  before writing them, by backward liveness over its control flow (delay and likely-branch slots, jump tables, calls reading
+  their callees' arguments, tail calls, syscalls by number: `SYSCALL_ARGS`). Before, a linear scan in program order: it also
+  ignored `lui` as a write until 2026-12-26 (over-counting only: false differences, e.g. leftover a0/a1 at 0x100438/0x100CD8
+  in the libgraph host check) and a write on one branch arm hid a read on the other (could under-count). A varargs function's
+  spills of its variadic registers count as reads (an opaque call never runs the body). Inside a scanned body, a call to a
+  `VARARGS_RULES` function whose deciding argument is a constant on every path reads only the slots it uses: scePrintf,
+  printf, sprintf (the format string's conversions), sceOpen (the mode only with SCE_CREAT: the EE copies it into the RPC
+  packet, the IOP file server reads it only when creating; a modelling claim). Recomputed for every verified and pending
+  row's opaque functions against the scan each was recorded with: no row's set grew (build/scratch/m1/aritydiff*.py).
+- A recorded check that does not verify a key withdraws the key's verified row and records it pending with the result
+  (2026-12-26; before, a failing recheck of a host/recomp file left the old row, and a failing unit check added a pending row
+  next to the stale verified one).
 - Port-state bases (2026-12-21): `scripts/portsnap.py PORT.bin OUT.bin` turns a port arena dump (`--dump-at N`) into a base
   image by translating the host code pointers back to MIPS addresses (only words that are a host function's start and differ
   from the ELF's load image). It is an input only, for functions no PCSX2 snapshot drives (the title screen): both sides run
@@ -218,6 +234,14 @@ documentation (ps2tek's VU pages) covers flags and timing only, not values.
     interpreter computes ACC + fs*ft as float expressions); counted when a single rounding would differ.
   - `sqrt_negative` COP1-assumed: VSQRT takes the root of |x| (ps2tek: the I flag is set; flags are not modelled).
   - Raw-bit moves (PCSX2-reference): VMOVE, VMR32 and qmtc2/qmfc2 copy bits without conversion.
+  - Added 2026-12-26 for FUN_00309ca0 (screen transform with a clip test, a host version in libvu0.c), all tag open:
+    `vu_flags`: the MAC (vi17), status (vi16) and clip (vi18) flags read or written by cfc2/ctc2. Each FMAC result (add, sub,
+    mul, madd, msub, opmula, opmsub) sets MAC per dest field (Z: magnitude zero; S: sign bit; U: flushed to zero; O:
+    saturated; bit 3 = x .. bit 0 = w; fields outside the mask cleared) and the status Z S U O bits (0-3) with their sticky
+    copies (6-9) OR-ed in; VDIV sets I (0/0) or D (x/0) with sticky bits 10/11; ctc2 vi16 writes only the sticky bits; the
+    hardware's flag pipeline delay is not modelled. `op_vftoi`: VFTOI0/4/12/15, truncation toward zero, saturating.
+    `op_vmfir`: VMFIR from vi0 (VI1-15 are not modelled: Unsupported). Until captures validate them, a check using them is
+    recorded pending with the rule named.
   - Added 2026-12-25 for the stage camera (sceVu0CameraMatrix 0x104148 and its callees OuterProduct 0x1034A8 / Normalize 0x103588,
     DivVector 0x103740, FUN_00309d70): VDIV and VOPMULA/VOPMSUB. Each use is counted (`op_vdiv`, `op_vopm`, tag open), so a
     check that runs them is recorded pending ("depends on unvalidated VU0 rule") until PCSX2 captures of these functions

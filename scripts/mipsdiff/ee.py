@@ -49,6 +49,10 @@ VU_EDGE = {
     # check that runs them stays pending until PCSX2 captures exercise them (docs/PORT.md 'VU0 macro mode in ee.py')
     'op_vdiv':       ('open',         'VDIV Q = fs.fsf / ft.ftf, rounded toward zero from the exact quotient (op not in the validating captures yet)'),
     'div_zero':      ('COP1-assumed', 'VDIV by a zero (or denormal) divisor gives +-0x7FFFFFFF, sign of fs xor ft (D flag not modelled; PCSX2: +-0x7F7FFFFF)'),
+    # 2026-12-26: for FUN_00309ca0 (screen-space transform with a clip test on the status flags)
+    'vu_flags':      ('open',         'MAC/status flags read or written by cfc2/ctc2 (vi16 status, vi17 MAC, vi18 clip): set at once by each FMAC result (Z: magnitude 0, -0 included; S: sign bit; U: flushed to zero; O: saturated; fields outside the dest mask cleared), sticky bits 6-11 OR-ed in, VDIV sets D/I; ctc2 vi16 writes the sticky bits only; the hardware pipeline delay is not modelled (PCSX2 interpreter behaviour, not captured yet)'),
+    'op_vftoi':      ('open',         'VFTOI0/4/12/15: fs * 2^(0/4/12/15) truncated toward zero, saturated to +-0x7FFFFFFF/0x80000000 (op not in the validating captures yet)'),
+    'op_vmfir':      ('open',         'VMFIR from vi0: the dest fields get 0 (VI0 reads 0; VI1-15 not modelled) (op not in the validating captures yet)'),
     'op_vopm':       ('open',         'VOPMULA/VOPMSUB (outer product: x = fs.y*ft.z, y = fs.z*ft.x, z = fs.x*ft.y; OPMSUB rounds the product first like MSUB) (op not in the validating captures yet)'),
 }
 
@@ -58,6 +62,8 @@ class Hardware(Exception): pass
 class Fault(Exception): pass
 
 MMIO_LO, MMIO_HI = 0x10002000, 0x10020000           # EE registers logged in MMIO-log mode (the timers below 0x10002000 are clocks)
+CLOCK_LO, CLOCK_HI = 0x10000000, 0x10002000         # the timers (T0-T3): clock inputs in clock-input mode (mmio['clock'])
+COUNT_KEY = 9                                        # the key of COP0 Count (register 9) in the MMIO-log read sequences
 def phys(a):
     a &= M32; t = a >> 28
     if t in (2, 3): return a & 0x0FFFFFFF
@@ -141,12 +147,15 @@ class EE:
         # [values]}, 'n': {address: reads so far}, 'stack': (lo, hi)}. EE register accesses (MMIO_LO..MMIO_HI) made outside library
         # code are not performed: a write is appended to 'log' (in order), the k-th read of an address returns seq[address][k],
         # then the 'base' bytes (0 where unset: a DMA channel reads idle). Library code still raises Hardware (made opaque).
+        # With 'clock' set (clock-input mode: attempt-vs-original checks of game code), the timers (CLOCK_LO..CLOCK_HI) and COP0
+        # Count (key COUNT_KEY) are read and written the same way: per-read value sequences, varied by the checker.
         self.mmio = None
         # VU0 macro mode (COP2): 32 VF registers as [x, y, z, w] float bits (VF0 reads (0, 0, 0, 1.0), writes are dropped), the
         # accumulator, Q and whether a VSQRT's Q is still pending (no VWAITQ yet); vu_edge counts the edge cases met (VU_EDGE)
         self.vf = [[0, 0, 0, 0] for _ in range(32)]; self.vf[0] = [0, 0, 0, 0x3F800000]
         self.vacc = [0, 0, 0, 0]; self.vq = 0; self.vq_pending = False
         self.vu_edge = {}; self.vu_ops = 0
+        self.vstatus = 0; self.vmac = 0; self.vclip = 0; self._vro = None   # VU0 flags (rule vu_flags); _vro: last rounding's U/O
 
     # memory
     def _where(self, a, n):
@@ -164,7 +173,15 @@ class EE:
         raise Fault('bad address 0x%08X' % a)
 
     def _is_mmio(self, a):
-        return self.mmio is not None and not self.lib_entry and MMIO_LO <= phys(a) < MMIO_HI
+        if self.mmio is None or self.lib_entry: return False
+        p = phys(a)
+        return MMIO_LO <= p < MMIO_HI or (self.mmio.get('clock') and CLOCK_LO <= p < CLOCK_HI)
+
+    def _count_read(self):
+        """COP0 Count in clock-input mode: the k-th read returns seq[COUNT_KEY][k], then 0, like an EE register read"""
+        mm = self.mmio; k = mm['n'].get(COUNT_KEY, 0); mm['n'][COUNT_KEY] = k + 1
+        sq_ = mm['seq'].get(COUNT_KEY)
+        return sq_[k] & M32 if sq_ and k < len(sq_) else 0
 
     def rd(self, a, n):
         if a & (n - 1) and n > 1: raise Fault('unaligned %d-byte read at 0x%08X' % (n, a & M32))
@@ -708,6 +725,12 @@ class EE:
         """only the interrupt guard is modelled: Status (12) read/write and DI/EI, which change no data in a single-threaded run.
         Count (9, the clock) and every other COP0 register or operation is hardware."""
         if rs == 0 and rd == 12: return lambda: self.s(rt, s32(self.status))
+        if rs == 0 and rd == 9:                       # MFC0 Count: an input in clock-input mode (game code only), else hardware
+            def count():
+                if self.mmio is None or not self.mmio.get('clock') or self.lib_entry:
+                    raise Hardware('COP0 instruction 0x%08X at 0x%X' % (w, pc))
+                self.s(rt, s32(self._count_read()))
+            return count
         if rs == 4 and rd == 12:
             def mtc0():
                 self.status = self.gpr[rt] & M32
@@ -739,14 +762,15 @@ class EE:
 
     def _vround(self, q, neg):
         """exact value -> bits: round toward zero, overflow saturated at +-0x7FFFFFFF, tiny results flushed to signed zero"""
+        self._vro = None
         if q == 0: return 0x80000000 if neg else 0
         sign = 0x80000000 if q < 0 else 0
         v = -q if q < 0 else q
         n, d = v.numerator, v.denominator
         e = n.bit_length() - d.bit_length()
         if (n << -e if e < 0 else n) < (d << e if e > 0 else d): e -= 1
-        if e > 128: self._edge('overflow'); return sign | FLT_MAX
-        if e < -126: self._edge('denormal_out'); return sign
+        if e > 128: self._edge('overflow'); self._vro = 'o'; return sign | FLT_MAX
+        if e < -126: self._edge('denormal_out'); self._vro = 'u'; return sign
         if e == 128: self._edge('exp255_out')
         sh = 23 - e
         num, den = (n << sh, d) if sh >= 0 else (n, d << -sh)
@@ -779,6 +803,20 @@ class EE:
         if pe and (fused & 0x7FFFFFFF or r & 0x7FFFFFFF) and fused != r: self._edge('madd_fused')
         return r
 
+    def _vflags(self, out, uo):
+        """MAC and status after an FMAC op: out[i] the result bits of field i (x y z w) or None outside the dest mask, uo[i] its
+        rounding's 'u'/'o'/None. MAC nibbles Z S U O, bit 3 = x .. bit 0 = w; status bits 0-3 Z S U O, sticky 6-9 OR-ed in."""
+        mac = 0
+        for i, r in enumerate(out):
+            if r is None: continue
+            b = 3 - i
+            if not r & 0x7FFFFFFF: mac |= 1 << b
+            if r >> 31: mac |= 1 << (4 + b)
+            if uo[i] == 'u': mac |= 1 << (8 + b)
+            if uo[i] == 'o': mac |= 1 << (12 + b)
+        st = sum(1 << k for k in range(4) if (mac >> (4 * k)) & 15)
+        self.vmac = mac; self.vstatus = (self.vstatus & 0xFF0) | st | st << 6
+
     def cop2(self, pc, w):
         G = self.gpr; H = self.gprh; VF = self.vf
         fmt = (w >> 21) & 31
@@ -792,7 +830,19 @@ class EE:
                 def qmfc2():
                     if rt: v = sum(x << (32 * i) for i, x in enumerate(VF[rd])); G[rt] = v & M64; H[rt] = v >> 64
                 return qmfc2
-            raise Unsupported('COP2 move/branch 0x%08X at 0x%X (cfc2/ctc2/bc2: VU0 flags and VI registers not modelled)' % (w, pc))
+            if fmt in (2, 6) and rd in (16, 17, 18):     # cfc2 / ctc2 of the status, MAC or clip flag (rule vu_flags)
+                if fmt == 2:
+                    def cfc2():
+                        self._edge('vu_flags')
+                        if rt: G[rt] = s32((self.vstatus, self.vmac, self.vclip)[rd - 16]); H[rt] = H[rt]
+                    return cfc2
+                def ctc2():
+                    self._edge('vu_flags'); v = G[rt] & M32
+                    if rd == 16: self.vstatus = (self.vstatus & 0x3F) | (v & 0xFC0)   # only the sticky bits are writable
+                    elif rd == 18: self.vclip = v & 0xFFFFFF
+                    else: raise Unsupported('ctc2 to the MAC flag (vi17) at 0x%X: read-only' % pc)
+                return ctc2
+            raise Unsupported('COP2 move/branch 0x%08X at 0x%X (bc2, VI registers 0-15: not modelled)' % (w, pc))
         dest = [(w >> (24 - i)) & 1 for i in range(4)]       # x y z w
         ft, fs, fd, fn = (w >> 16) & 31, (w >> 11) & 31, (w >> 6) & 31, w & 63
         if fn < 0x3C: idx, acc_dst = fn, False
@@ -819,20 +869,43 @@ class EE:
                 def vdiv():
                     a, b = VF[fs][fsf], VF[ft][ftf]; self._edge('op_vdiv')
                     qa, qb = self._vin(a), self._vin(b); sign = (a ^ b) & 0x80000000
-                    if qb == 0: self._edge('div_zero'); self.vq = sign | FLT_MAX
+                    self.vstatus &= ~0x30
+                    if qb == 0:
+                        self._edge('div_zero'); self.vq = sign | FLT_MAX
+                        self.vstatus |= 0x410 if qa == 0 else 0x820          # 0/0: I (bit 4, sticky 10); else D (bit 5, sticky 11)
                     else: self.vq = self._vround(Fraction(qa) / Fraction(qb), bool(sign))
                     self.vq_pending = True
                 return vdiv
+            if 0x14 <= idx <= 0x17:                                                   # vftoi0/4/12/15 ft, fs (no flags)
+                sh = (0, 4, 12, 15)[idx - 0x14]
+                def vftoi():
+                    self._edge('op_vftoi'); a = VF[fs]; out = []
+                    for i in range(4):
+                        if not dest[i]: out.append(VF[ft][i]); continue
+                        q = self._vin(a[i]) * (1 << sh)
+                        n = int(q) if q >= 0 else -int(-q)                    # toward zero
+                        out.append((0x7FFFFFFF if n > 0x7FFFFFFF else -0x80000000 if n < -0x80000000 else n) & M32)
+                    if ft: VF[ft] = out
+                return vftoi
+            if idx == 0x3D:                                                           # vmfir ft, is
+                if fs != 0: raise Unsupported('VMFIR from vi%d at 0x%X: VI registers not modelled' % (fs, pc))
+                def vmfir():
+                    self._edge('op_vmfir')
+                    if ft: VF[ft] = [0 if m else o for o, m in zip(VF[ft], dest)]
+                return vmfir
             if idx == 0x2E:                                                           # vopmula.xyz ACC, fs, ft
                 def vopmula():
-                    a, b = VF[fs], VF[ft]; self._edge('op_vopm')
+                    a, b = VF[fs], VF[ft]; self._edge('op_vopm'); out = [None] * 4; uo = [None] * 4
                     for i in range(3):
-                        if dest[i]: self.vacc[i] = self._vmul(a[(i + 1) % 3], b[(i + 2) % 3])
+                        if dest[i]: self.vacc[i] = out[i] = self._vmul(a[(i + 1) % 3], b[(i + 2) % 3]); uo[i] = self._vro
+                    self._vflags(out, uo)
                 return vopmula
         if not acc_dst and idx == 0x2E:                                              # vopmsub.xyz fd, fs, ft
             def vopmsub():
-                a, b = VF[fs], VF[ft]; self._edge('op_vopm')
-                out = [self._vmadd(self.vacc[i], a[(i + 1) % 3], b[(i + 2) % 3], True) if dest[i] and i < 3 else None for i in range(4)]
+                a, b = VF[fs], VF[ft]; self._edge('op_vopm'); out = [None] * 4; uo = [None] * 4
+                for i in range(3):
+                    if dest[i]: out[i] = self._vmadd(self.vacc[i], a[(i + 1) % 3], b[(i + 2) % 3], True); uo[i] = self._vro
+                self._vflags(out, uo)
                 if fd: VF[fd] = [o if o is not None else x for o, x in zip(out, VF[fd])]
             return vopmsub
         fam = {0: 'add', 1: 'sub', 2: 'madd', 3: 'msub', 6: 'mul'}
@@ -847,12 +920,14 @@ class EE:
                 b = [self.vq] * 4
             elif src[0] == 'bc': b = [VF[ft][src[1]]] * 4
             else: b = VF[ft]
-            out = []
+            out = []; uo = []
             for i in range(4):
-                if not dest[i]: out.append(None); continue
+                if not dest[i]: out.append(None); uo.append(None); continue
                 if kind == 'mul': out.append(self._vmul(a[i], b[i]))
                 elif kind in ('add', 'sub'): out.append(self._vadd(a[i], b[i], kind == 'sub'))
                 else: out.append(self._vmadd(self.vacc[i], a[i], b[i], kind == 'msub'))
+                uo.append(self._vro)
+            self._vflags(out, uo)
             if acc_dst: self.vacc = [o if o is not None else x for o, x in zip(out, self.vacc)]
             elif fd: VF[fd] = [o if o is not None else x for o, x in zip(out, VF[fd])]
         return fmac
