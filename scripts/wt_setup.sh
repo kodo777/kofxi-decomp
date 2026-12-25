@@ -5,7 +5,7 @@
 #     build/fnstat (the PCSX2 captures), build/mipsdiff/{*.bin,*.raw,argdump*,arglog}            (shared read-only data: one copy, in MAIN)
 #   build/mipsdiff itself is a real directory in DEST, so per-run outputs (argseed/ caches, obj/, diffs/, record.lock) stay in DEST.
 #   copied: include/macro.inc (small). Everything else under build/, asm/ and assets/ is generated: make build/labels.json, make split,
-#   make verify (skipped with --no-build). Each step only if DEST lacks it, so it is safe to repeat.
+#   scripts/dataref.py (build/dataref.tsv: filesplit, mergetier, gen_queue, portcensus), make verify (skipped with --no-build). Each step only if DEST lacks it, so it is safe to repeat.
 # Before 2026-12-25 worktrees copied MAIN's build/ (cp --reflink=auto, a full copy on this filesystem: 12-35 GB per worktree; the disk
 # filled). Built from scratch a worktree is ~100 MB and verifies in ~7 min. Shared data written in DEST goes to MAIN: treat it as read-only.
 set -u
@@ -31,5 +31,6 @@ mkdir -p "$DEST/build/scratch"
 cd "$DEST" || exit 2
 echo "wt_setup: building $DEST from scratch (labels, split, verify) ..."
 make build/labels.json > build/wt_setup.log 2>&1 && make -s split >> build/wt_setup.log 2>&1 || { echo "wt_setup: labels/split failed (build/wt_setup.log)"; tail -5 build/wt_setup.log; exit 1; }
+python3 -I scripts/dataref.py >> build/wt_setup.log 2>&1 || { echo "wt_setup: dataref.py failed (build/wt_setup.log)"; exit 1; }
 v=$(make -s verify 2>&1 | tail -1); echo "wt_setup: $v"
 case "$v" in MATCH*) exit 0;; *) exit 1;; esac
