@@ -1902,7 +1902,7 @@ segments:
       - [0x10C210, c, fun_0020c110]   # game
       - [0x10C280, c, fun_0020c180]   # game
       - [0x10C3E0, c, fun_0020c2e0]   # game
-      - [0x10C540, asm, game_20c440]   # game
+      - [0x10C540, c, fun_0020c440]   # game
       - [0x10C650, c, fun_0020c550]   # game
       - [0x10C700, c, fun_0020c600]   # game
       - [0x10C860, c, fun_0020c760]   # game
