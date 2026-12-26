@@ -1913,3 +1913,9 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   - Not adopted: six rows that need file context: 0x17C4C0 (source size >= 32761 bytes) and five that need an earlier double function
     (docs/TOOLS.md "Double state"); 0x330970 and 0x352B30 (98.99 / 99.54% here, no pad or size helps), the 24 others with register
     differences and 13 that do not compile here: 35 of these 39 rows got a shape hint in their queue note ('Untried (shape hint ...)').
+- 2026-12-26 file-context rows (user decisions): 0x17C4C0 matched with the new large-file pad class (config/size_large.txt,
+  fun_0017c4c0 32768; gap.sh pads like the size floor; batch.sh/commitguard guard the file); the entry stands in for an original
+  file > 32 KB and goes when consolidation makes the real file that large. The five double rows (0x3034B0, 0x302F50, 0x304290,
+  0x3046E0, 0x20AA20): the natural form, a shared header with an unused static inline double helper, does not match (3/6/31/31/5
+  words, as without it); only a real function with a double comparison earlier in the file does, so they stay open and the finding
+  is in docs/MWCC-LEARNINGS.md.

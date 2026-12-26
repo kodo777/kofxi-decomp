@@ -209,12 +209,18 @@ Compiles every `nonmatching/*.c` attempt with the build's CodeWarrior flags (4 i
     changes it) and add it to config/size_small.txt (human-only, like gap_pad.tsv), reason in docs/LOG.md.
   - A small-list unit is still size-sensitive: naming.py's desc_guard keeps comments out of a unit where they change the object.
   - A third boundary, 32760|32761 bytes (2026-12-26): FUN_0017c4c0 (0x17C4C0, deferred) has 40 words of another register allocation
-    below it and matches from 32761 bytes on (bisected with a trailing comment; contents do not matter). No unit of ours is that large;
-    a pad class for it would be a new human-only setting like config/size_small.txt (not added).
+    below it and matches from 32761 bytes on (bisected with a trailing comment; contents do not matter). No unit of ours is that large.
+  - **Large-file pad class** (2026-12-26, user decision): `config/size_large.txt` (`unit size`, `#` comments; human-only like
+    size_small.txt, guarded by batch.sh and commitguard) makes gap.sh pad the unit's source the size-floor way up to `size` bytes. An
+    entry stands in for an original file larger than ours (the original TU > 32 KB) and is dropped when consolidation makes the real
+    file that large. Entries: fun_0017c4c0 32768.
 - **Double state (2026-12-26).** A file that has defined a function using `double` before the target changes the target's register
   allocation even if that function is never called: `static int f(double x) { return x < 0; }` placed earlier in the file makes 0x3034B0,
   0x302F50, 0x304290, 0x3046E0 and 0x20AA20 match (0 register words left; 3-31 without it). No neighbouring function of ours uses double
-  and no soft-float call is near them, so there is no file-boundary evidence for a merge; not used in the tree (open question).
+  and no soft-float call is near them, so there is no file-boundary evidence for a merge. Only a real function definition with a double
+  comparison triggers it (also `(double)f < 0` on a float); a `static inline` double helper in an included header (unused), a prototype,
+  a `static const double`, an extern double or a function that only returns its double argument do not. Not used in the tree: the five
+  rows stay open (user decision 2026-12-26; docs/MWCC-LEARNINGS.md).
 CodeWarrior under wibo can pick different registers depending on the size of its process environment. `scripts/gap.sh` therefore runs the compiler with `env -i`, a fixed PATH/HOME and a fixed pad (`GAP_ENV_PAD`, default 930). The checkout path reaches the compiler through argv as well, so gap.sh compiles through a fixed-length symlink (`/tmp/kg-<hash>`); a clone or worktree at another path then builds the same bytes. FUN_00159030 is the one known sensitive function: it matches only with a pad of 696..1160; a full rebuild without the pin differed in that function alone (12 bytes in an interactive shell, 27 with an empty environment). Before the pin a stale object hid it: `make verify` reused the `.o` the batch had built. The permuter's compile.sh (written by scripts/permute_setup.py) runs scripts/gap.sh, so its scores come from the same pipeline: matched FUN_00159030 and FUN_00148890 score 0, while the old direct-wibo compile.sh scored FUN_00159030 at 60 from an interactive shell. diffkind, check_nonmatching and nmref compile through scripts/gap.sh as well since 2026-11-16 (before, diffkind called 0x32CC50 exact while the build scored it 98.5%); `make verify` remains the authority.
 - **Second sensitive function (2026-11-29): fun_0032cc50 (parked, recorded 98.5%).** Its saved attempt is a full match (0 of 96 words differ)
   with `GAP_ENV_PAD` 0..680 and has the s0/s1 swap from 690 up (the default is 930). The same holds for the argv: compiled from a longer

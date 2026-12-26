@@ -108,6 +108,14 @@ Operand order (`addu a,b` vs `b,a`) usually follows the other register differenc
   The target reloading a neighbour after a store means one struct; a struct grouping alone does not reorder stores.
 - Signedness that fixes registers but turns `slt` into `sltu` is not a gain: the attempt then behaves differently (port).
 
+- Double state: once the file has compiled a function that compares a `double` (even an unreferenced static, even
+  `(double)f < 0`), later functions get another register order. Inline helpers, prototypes, double constants or variables
+  and a double-returning identity do not trigger it. A target that matches only with such a dummy earlier in the file means
+  the original file had double code before it. (0x3034B0, 0x302F50, 0x304290, 0x3046E0, 0x20AA20: 3-31 words without it,
+  0 with it; kept open, no dummies in the tree.)
+- Source size: a third register-allocation boundary at 32760|32761 bytes of source (0x17C4C0; docs/TOOLS.md "Source file
+  size", config/size_large.txt).
+
 ## Pragmas (per function: `#pragma push` / setting / `#pragma pop`)
 - Unknown pragmas are silently ignored: a pragma counts only after it changes code.
 - Useful: `opt_propagation off` (= `opt_dead_assignments off` where both help), `opt_unroll_loops off`, `opt_common_subs off`,
