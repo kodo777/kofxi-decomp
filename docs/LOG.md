@@ -1870,3 +1870,10 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
     the mode on every open; the game's only constant-name opens are rom0:ROMVER read-only and ROMDRV ignores the mode).
   - Permuter: last night had nothing to run because every parked row with PERM regions (added 2026-12-24) had used its
     turns; parked_perm.py now gives a row one more turn when its PERM regions changed after its latest run (11 rows).
+- 2026-12-26 integration (integ-2026-12-26: pass-206df0, pass-164c60, pass-drawq, pass-tooling, struct-pilot, port-m1-night):
+  make verify MATCH. test-batch --full found: FUN_00141b90's `(char *)p += 0x3F0` (struct pilot) refused by the port's gcc
+  (fixed, MATCH, port deterministic); the four draw-queue rows stale after their attempts changed (rechecked: 0x3177C0,
+  0x319010, 0x312CB0, 0x318350 verified; 0x318814 not taken justified unreachable from g_3d08f0's never-written bytes);
+  mipsdiff mutated an EE-register byte (0x312CB0, ee.Hardware; such addresses are now left to the MMIO inputs); three
+  test fixtures that no longer fitted the data (fixed). Open: the register census fails on 39 undecided uninitialised
+  stack reads (port_uninit.tsv '?') of six units verified overnight (139D50, 171FF0, 172A10, 192DA0, 314AB0, 13B010).
