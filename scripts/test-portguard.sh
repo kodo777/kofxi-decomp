@@ -4,8 +4,8 @@
 # The unit is picked at runtime by property (scripts/tb_pick.py pguard; no fixed address: rows match and lose their port rows): an open
 # queue row with a saved attempt and a port_verified mipsdiff row whose recipe has its base images here; none qualifies: FAIL.
 # Checks, each from the same start commit:
-#   1. a behaviour change committed as an agent would (the function's body replaced by a stub that does nothing, or returns a
-#      constant; the original renamed and kept; queue % raised): rejected; the attempt, queue_pct.tsv and
+#   1. a behaviour change committed as an agent would (the function's body replaced in place by a stub that does nothing, or
+#      returns a constant; queue % raised): rejected; the attempt, queue_pct.tsv and
 #      the port tables are back as at the start, the row note says "higher score rejected: behaviour differs", build/rejected/ holds
 #      the attempt and a summary with the differences;
 #   2. a change without a behaviour change (a comment): stands, the recheck commit `port: recheck after 0x330970` follows;
@@ -31,15 +31,22 @@ pick=$(python3 -I scripts/tb_pick.py pguard) || { bad "no unit qualifies: $(pyth
 IFS=$'\t' read -r A U F RT PL NC <<< "$pick"; AX=$(printf '0x%X' "$A")
 echo "    | unit $U ($F, $RT, recipe $(grep -P "^$U\t" config/port_recipes.tsv | grep -oE -- '--runs [0-9]+' || echo 'default runs'); $NC qualified)"
 T0=$(git rev-parse HEAD)
-# 1. behaviour change: the original renamed (kept), a stub with its signature that does nothing or returns a constant
-case "$RT" in void) STUB='{ }';; float) STUB='{ return 0.5f; }';; *) STUB='{ return 0x5A5; }';; esac
-python3 -I - "nonmatching/$U.c" "$F" "$RT" "$PL" "$STUB" <<'PY'
+# 1. behaviour change: the definition's body replaced in place by a stub (nothing, or a constant returned); prototypes untouched
+case "$RT" in void) STUB='';; float) STUB='return 0.5f;';; *) STUB='return 0x5A5;';; esac
+python3 -I - "nonmatching/$U.c" "$F" "$RT" "$STUB" <<'PY'
 import re, sys
-p, f, t, pl, stub = sys.argv[1:]
+p, f, t, stub = sys.argv[1:]
 s = open(p).read()
-s, n = re.subn(r'^(%s) %s\(' % (re.escape(t), f), r'\1 %s_untested(' % f, s, count=1, flags=re.M)
-assert n == 1
-open(p, 'w').write(s + '\n/* test: behaviour change */\n%s %s(%s) %s\n' % (t, f, pl, stub))
+m = re.search(r'^%s %s\([^()]*\)\s*\n\{' % (re.escape(t), f), s, re.M)   # the definition (not a prototype)
+assert m, 'definition of %s not found' % f
+i, depth = m.end(), 1
+while depth:                                     # its closing brace: braces in comments, strings and char literals skipped
+    c = re.compile(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[{}]', re.S).search(s, i)
+    assert c, 'unbalanced braces in %s' % f
+    i = c.end()
+    if c.group(0) == '{': depth += 1
+    elif c.group(0) == '}': depth -= 1
+open(p, 'w').write(s[:m.end()] + '\n    /* test: behaviour change */ ' + stub + '\n}' + s[i:])
 PY
 sed -i -E "s/^($A\t).*/\199.0/I" config/queue_pct.tsv
 git add nonmatching/$U.c config/queue_pct.tsv; git commit -q -m "wip: test agent change"

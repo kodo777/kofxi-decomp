@@ -74,7 +74,7 @@ make -s verify | grep -q MATCH && ok "make verify MATCH after the port" || bad "
 # 5. a stale seed through permute_setup.py
 mkdir -p build/permuter_seeds; S=build/permuter_seeds/$PF.c; old_text > $S; rm -f $S.since; mkdir -p build/target; [ -f build/target/$U.o ] || cp "$ROOT/build/target/$U.o" build/target/ 2>/dev/null
 python3 -I scripts/permute_setup.py $PF $U $S >/dev/null 2>&1
-grep -qE "^\w[\w *]*\b$F\(" $P/base.c && grep -qw "$GN" $P/base.c && ! grep -qwE "$PF|$GOLD|$DL" $P/base.c && grep -q "func_name = \"$F\"" $P/settings.toml \
+grep -qE "^[[:alpha:]_][[:alnum:]_ *]*\b$F\(" $P/base.c && grep -qw "$GN" $P/base.c && ! grep -qwE "$PF|$GOLD|$DL" $P/base.c && grep -q "func_name = \"$F\"" $P/settings.toml \
   && ok "permute_setup: the stale seed's base.c has the current names" || { bad "permute_setup seed names"; grep -nwE "$PF|$GOLD|$DL|$G" $P/base.c | head; }
 [ "$(cat $P/since 2>/dev/null)" -ge "$(( $(date +%s) - 120 ))" ] 2>/dev/null && ok "permute_setup wrote since" || bad "no since file"
 [ "$fail" = 0 ] && echo "ALL PASS (permport rename history)" || echo "FAILED"
