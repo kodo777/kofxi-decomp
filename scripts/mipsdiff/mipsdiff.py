@@ -945,6 +945,24 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         for pn, pm in pre:
             seedq.extend({'args': list(t), 'mem': dict(pm), 'b': b_} for t in seedl for b_ in range(len(machs)))
         if pre: print('  memory presets: %s (each with all %d argument seeds)' % (', '.join(pn for pn, _ in pre), len(seedl)))
+        # inputs that gave a difference in an earlier check of this function (build/mipsdiff/diffs/NAME.jsonl) run first, on their
+        # base (on every base for rows saved before 2026-12-26, which did not record it): a recheck that stops early would
+        # otherwise never meet them again
+        dpath = os.path.join(OUT, 'diffs', '%s.jsonl' % fname); old_d = []
+        if os.path.exists(dpath):
+            for l_ in open(dpath):
+                try: j_ = json.loads(l_)
+                except ValueError: continue
+                mm = {}
+                for k_, v_ in j_.get('mem', {}).items():
+                    if k_.isdigit(): mm[int(k_)] = v_
+                    elif k_ == 'rets': mm[k_] = tuple(v_)
+                    elif k_ == 'io': mm[k_] = {int(a_): list(x_) for a_, x_ in v_.items()}
+                    else: mm[k_] = v_
+                for b_ in ([j_['b']] if 'b' in j_ and j_['b'] < len(machs) else range(len(machs))):
+                    old_d.append({'args': list(j_['args']), 'mem': mm, 'b': b_})
+            seedq.extendleft(reversed(old_d))
+            print('  earlier differences replayed first: %d inputs (%s)' % (len(old_d), os.path.relpath(dpath, R)))
         lm_ = library_map(tree); op_, oh_, ol_ = {}, {}, {}
         for m_ in machs: m_.libmap = lm_; m_.opaque = op_; m_.opaque_hw = oh_; m_.opaque_listed = ol_
         mach = machs[0]
@@ -1100,7 +1118,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
                 if len(diffs) <= 50:
                     os.makedirs(os.path.join(OUT, 'diffs'), exist_ok=True)
                     with open(os.path.join(OUT, 'diffs', '%s.jsonl' % fname), 'a' if len(diffs) > 1 else 'w') as f:
-                        f.write(json.dumps({'run': k, 'args': inp['args'], 'mem': {str(x): v for x, v in inp['mem'].items()}, 'diff': d}) + '\n')
+                        f.write(json.dumps({'run': k, 'args': inp['args'], 'b': inp.get('b', 0), 'mem': {str(x): v for x, v in inp['mem'].items()}, 'diff': d}) + '\n')
                 if len(diffs) <= 5: print('  DIFFERENCE on run %d (args %s, %d bytes changed): %s' % (k, ' '.join('%X' % x for x in inp['args']), len(inp['mem']), '; '.join(d)))
             new = False
             for pc, c in cov.items():

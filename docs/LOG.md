@@ -1828,3 +1828,22 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
     since found differences (97); they come from mutated bytes of the constant data after the code (0x358418..) that the
     original reads and the host C holds as literals. Practice's first trap is now 0x103F78 (frame 3402). Decision needed:
     keep mutating constant data (then the host C must read the same table) or exclude it from mutation.
+- 2026-12-26 morning decisions applied (port-m1-night):
+  - FUN_003221b0: the store-order difference is fixed in the attempt (score 19.7% -> 20.8%). It differed only when the entry
+    aliases its own counter (g_1dcf010 = 256: entry 256 of g_1dcd810 is the counter word): the original stores the counter
+    after the entry's first word, the attempt before it (CW's type-based aliasing lets it hoist the halfword store over
+    the int stores). A local copy of the counter or `CNT++` last gave the same hoist; `volatile` on the counter keeps the
+    store after them (two lhu, both before the stores: the same value). The unrolled-loop guards of FUN_003221b0 and FUN_003225e0 are justified unreachable with
+    a written bound (start/idx constant at every call site; n bounded by the 256-entry table) and two impossible
+    directions each; FUN_003225e0 verified.
+  - mipsdiff now replays the inputs of earlier differences first (build/mipsdiff/diffs/NAME.jsonl, now with the base):
+    the first recheck of FUN_003221b0 stopped at 17001 runs, before the input that had differed (run 27370); on the old
+    attempt the replay shows the difference within 60 runs; it also caught the first fix (a local copy of the counter), which
+    the early-stopped check had recorded as verified.
+  - Data the game never writes is not mutated (scripts/mipsdiff/neverwritten.py; PORT.md); host C literals are checked
+    against it statically (scripts/mipsdiff/hostlit.py: all host rows pass; a changed coefficient fails).
+    host:FUN_00103f78 verified again (0 differences).
+  - The five recomp: rows retired. sceOpen's varargs rule checked in the library code (EE sceOpen and the IOP's FILEIO pass
+    the mode on every open; the game's only constant-name opens are rom0:ROMVER read-only and ROMDRV ignores the mode).
+  - Permuter: last night had nothing to run because every parked row with PERM regions (added 2026-12-24) had used its
+    turns; parked_perm.py now gives a row one more turn when its PERM regions changed after its latest run (11 rows).

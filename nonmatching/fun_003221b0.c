@@ -16,7 +16,7 @@ typedef struct { int p; int a; int pad; int b; int pad2; int c; } T_ent;
 extern T_ent g_1dcd810[];
 extern int g_1dcf040[];
 extern char g_1dcf044[];
-extern unsigned short g_1dcf010;
+extern volatile unsigned short g_1dcf010;   /* volatile: the counter store stays after the entry stores (the entry at index 256 is the counter itself) */
 #define CNT g_1dcf010
 
 typedef struct { int n; int off[1]; } T_hdr;
@@ -35,7 +35,7 @@ void FUN_003221b0(T_hdr *base, int start, int a2, int a3, int a4, int idx, int a
         e->p = (int)base + (base->off[start] & 0xffffff);
         e->c = a4;
         e->a = a2;
-        CNT++;
         e->b = a3;
+        CNT++;
     }
 }
