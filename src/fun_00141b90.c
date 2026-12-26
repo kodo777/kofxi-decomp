@@ -18,7 +18,7 @@ void FUN_00141b90(Actor *p)
     p->rangeOffsetY = 0;
     p->rangeBaseX = 0;
     p->rangeBaseY = 0;
-    (char *)p += 0x3F0;
+    p = (Actor *)((char *)p + 0x3F0);
     s = (short *)p;
     for (; i < 13; i++) {
         s[i + 18] = 0;
