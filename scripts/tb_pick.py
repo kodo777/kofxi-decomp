@@ -4,8 +4,8 @@ lose their port rows or change status, so a fixed address goes stale). Prints on
 exit 1 with the reason on stderr when nothing qualifies (the caller reports a FAIL).
   pguard     scripts/test-portguard.sh: an open queue row with a saved attempt (nonmatching/, no src/) and a port_verified row with a
              mipsdiff method whose stored recipe (config/port_recipes.tsv) has every --base image here; the attempt defines the function
-             once as `TYPE FUN_x(...)` (TYPE void, an integer type or float), so a stub with its signature can replace it; fewest
-             recipe runs first.  -> ADDR UNIT FUNC TYPE PARAMS N
+             once as `TYPE FUN_x(...)` (TYPE void, an integer type or float), so a stub with its signature can replace it; the
+             quickest recorded recheck first (git log 'port: recheck after': 'N runs in S s'), then the fewest recipe runs.  -> ADDR UNIT FUNC TYPE PARAMS N
   colortier  scripts/test-batch.sh (group parked): an open register-only candidate (scripts/colortier.py --list order) whose attempt
              defines its function with a named first parameter.  -> ADDR UNIT PARAM N
   rename     scripts/test-permport-rename.sh: a matched one-function unit whose function was renamed from its address name
@@ -66,8 +66,17 @@ def size(a, u):
     return int(r[0][2], 16) - int(r[0][1], 16) if r else 1 << 30
 
 
+def recheck_secs():   # {addr: seconds} of the latest recorded recheck ('port: recheck after ADDR' commits: 'N runs in S s')
+    out = {}
+    log = subprocess.run(['git', 'log', '--format=%x00%s%n%b', '--grep=^port: recheck after'], capture_output=True, text=True).stdout
+    for e in log.split('\x00'):
+        m = re.match(r'port: recheck after (0x[0-9A-Fa-f]+)', e); t = re.search(r'\b\d+ runs in (\d+) s\b', e)
+        if m and t: out.setdefault(int(m.group(1), 16), int(t.group(1)))
+    return out
+
+
 def pguard():
-    st = queue(); meth = {c[0]: c[1] for c in tsv('config/port_verified.tsv')}; cand = []
+    st = queue(); meth = {c[0]: c[1] for c in tsv('config/port_verified.tsv')}; cand = []; secs = recheck_secs()
     for c in tsv('config/port_recipes.tsv'):
         k, args = c[0], (c + ['', ''])[2]
         m = re.fullmatch(r'fun_([0-9a-f]{8})', k)
@@ -78,11 +87,11 @@ def pguard():
         if not bases or not all(os.path.exists(b) for b in bases): continue
         s = open('nonmatching/%s.c' % k).read(); f = 'FUN_%08x' % a
         d = re.search(r'^(%s) %s\(([^()]*)\)\s*\n\{' % (TYPES, f), s, re.M)
-        if not d or '...' in d.group(2) or len(re.findall(r'^\w[^\n]* %s\(' % f, s, re.M)) != 1: continue
+        if not d or '...' in d.group(2) or len(re.findall(r'^\w[^\n;]* %s\([^()]*\)\s*\n\{' % f, s, re.M)) != 1: continue   # one definition (prototypes are fine)
         runs = int((re.search(r'--runs (\d+)', args) or [0, 10 ** 9])[1])
-        cand.append((runs, a, k, f, d.group(1), d.group(2).strip() or 'void'))
+        cand.append((secs.get(a, 10 ** 9), runs, a, k, f, d.group(1), d.group(2).strip() or 'void'))
     if not cand: sys.exit('pguard: no open row with a saved attempt, a port_verified mipsdiff row and its base images here')
-    r, a, k, f, t, pl = sorted(cand)[0]
+    z, r, a, k, f, t, pl = sorted(cand)[0]
     return [hex(a), k, f, t, pl, len(cand)]
 
 
