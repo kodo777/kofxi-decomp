@@ -902,7 +902,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 890 | 0x149460 | bullet_cmdSetHomingTarget | 640 | leaf | - |  | matched | src/fun_00149460.c |
 | 891 | 0x20bbd0 | FUN_0020bbd0 | 640 | leaf | - |  | matched | src/fun_0020bbd0.c |
 | 892 | 0x307390 | gfx_drawStillTile | 640 | leaf | - |  | matched | src/fun_00307390.c |
-| 893 | 0x197620 | FUN_00197620 | 656 | leaf | fpu |  | deferred | deferred: parked tier 20261215-222501: no gain (96.5% -> 96.5%) on a second opus attempt / was failed: best 96.5%: parked retry 2026-12-15 (6 attempts, no gain): 'if (v != 0)', unsigned v, opt_common_subs off (90.2), m=g_9b4528 before r=-c in the if (95.3), 'r = -r' in the if (copy-propagated to -c, identical 96.5), full if/else for r/m/t (89.4). colorsolve: the -c temps n105/n106 must colour before the late codegen lui n126 (hi g_9b4528); no cost change up to 4096 fixes it, so only creation order (a value for the g_9b4528 address created before -c) can. bnezl v1/move a0,a1 still beqz+nop. Left for permuter. |
+| 893 | 0x197620 | FUN_00197620 | 656 | leaf | fpu |  | matched | src/fun_00197620.c |
 | 894 | 0x311c00 | FUN_00311c00 | 656 | leaf | - |  | matched | src/fun_00311c00.c |
 | 895 | 0x17a650 | result_runScript | 672 | leaf | fpu |  | matched | src/fun_0017a650.c |
 | 896 | 0x1873f0 | actor_refillPracticeHealth | 688 | leaf | - |  | matched | src/fun_001873f0.c |
