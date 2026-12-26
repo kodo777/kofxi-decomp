@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 98.7%: no gain, same 8 words, all spill slots (base sw/lw @0xc0 in target, sq/lq in ours; n/tbl slots 0xa0/0xb0 swapped). Tried via explain: base volatile with t[4] (base lands at 0xdc, t at 0xc0, 29 words); base[4] plain with t[3] (scalarised, same 8 words); volatile base[4] with t[3] (gives sw/lw at 0xc0, but other registers and reload placement move, n/tbl still swapped, 19 words); int base = unsigned expr and unsigned base = int expr, one definition (same 8 words); base assigned in both if/else arms (still lq, 4 extra words). LOG 2026-12-25 FUN_0031a090 lever 1 (signedness conversion keeps the variable, sw spill) did not carry over here. Untried: static inline helper returning the table base, opt_propagation off, base declared first among the locals */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define actor_getCancelCondition FUN_00164ea0_shared_h
 #define actor_getSlotCancelCondition FUN_001651b0_shared_h
@@ -33,11 +32,11 @@ unsigned short FUN_00164c60(unsigned char *a, unsigned short b, int c)
         }
         base = (int)p + off;
     }
-    lo = ((unsigned short *)base)[0];
-    hi = ((unsigned short *)base)[1];
-    s0 = (unsigned char *)(base + lo);
+    lo = ((unsigned short *)((int)base))[0];
+    hi = ((unsigned short *)((int)base))[1];
+    s0 = (unsigned char *)((int)base + lo);
+    tbl = (unsigned short *)((int)base + hi);
     n = hi - lo;
-    tbl = (unsigned short *)(base + hi);
     if (n <= j) {
         return 0;
     }
@@ -54,7 +53,7 @@ unsigned short FUN_00164c60(unsigned char *a, unsigned short b, int c)
             if (!(*tp < n)) {
                 return 0x8000;
             }
-            q = (unsigned short *)(base + tbl[*tp]);
+            q = (unsigned short *)((int)base + tbl[*tp]);
             for (;;) {
                 unsigned short e = q[0];
                 unsigned short arg;
