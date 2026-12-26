@@ -1926,3 +1926,22 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   verify; port compile clean. filemerge keeps one per file (0x304290 + 0x3046E0 merged: both match with one). Merge finding: a later
   unit's rename-out #defines come after the deduplicated #include "symbols.h" in a merged file and no longer take effect (that merge
   failed to compile until they were moved up; filemerge restores, so nothing breaks, but such merges cannot match yet).
+- 2026-12-27 adoption retry (worktree): 14 more rows matched. Of the 13 that did not compile, 0x309D70 and 0x309CA0 are human-only
+  `skip` rows (VU0 macro-mode asm) and were left; 7 of the other 11 match (0x15B250, 0x207F10, 0x1983B0, 0x15A2B0, 0x30F970,
+  0x14CF30, 0x3112F0) after casts the other compiler had accepted, our types (Task, Actor, g_cam, the Challenge view), the original
+  string symbols and .data/.rodata ranges for local array initialisers; Actor gains b008 and b59c (guesses, split from padding).
+  7 of the 26 register-difference rows match (0x197620, 0x152B10, 0x31F4C0, 0x171FF0, 0x174750, 0x139D50, 0x172A10): the step-1
+  scorer had counted t0-t3 against a4-a7 (one register, two ABI names) as differences, so they looked 2-58 words off with none
+  real. Committed matches were unaffected (every one went through the image check). 0x174750 keeps its PORT_UNINIT_MEM mark
+  (config/port_uninit.tsv decision).
+  - Starting attempts (the other shape, in our types, as nonmatching/<unit>.c where it scores higher; status unchanged): 0x186220,
+    0x314180, 0x1859F0, 0x3145A0, 0x312CB0, 0x3177C0, 0x318350, 0x153930, 0x31CFA0, 0x31C9D0, 0x319010, 0x313590; port rows went
+    through the port guard (behaviour unchanged; 0x313590 2260 s, 0x319010 285 s). 0x319010 and 0x313590 were first rejected by the guard: that shape converts to
+    int with dptoli where the original calls dptoul (an (unsigned int) conversion), which mipsdiff could not even link; with the
+    unsigned conversion both call dptoul and score higher. Kept ours: 0x147C80, 0x352B30, 0x330970, 0x207750, 0x31BDA0, 0x31B5E0,
+    0x190F30, 0x19ADF0 (theirs no better); 0x18C780 (a nested view over Actor, about 2.5 points, not worth the conversion yet).
+  - Open findings: 0x153930 matches only with the camera as its own symbol at 0x9BDB20: our g_cam (0x9BDB18, 0x34 bytes) likely
+    merges two original variables (8 bytes at 0x9BDB18, the camera from 0x9BDB20); with g_cam as the base 30-43 words differ,
+    with a view at g_cam + 8 152. 0x199510 matches only with its decoder state as function statics, which our build places in .bss at
+    0x405700 4-byte spaced where the original has them at 0x9BD4B8 8-byte spaced: needs a .bss ownership feature.
+  - Queue % of a starting attempt is truncated (99.97 is 99.9, not 100.0).

@@ -13,7 +13,8 @@ typedef struct Actor {
     short          posX;      /* 0x000 was s000 (confirmed): Integer X position: movement integrates into it and the edge tests compare it with the stage and camera left/right margins. | 11 fns, 1 seeded */
     short          posY;      /* 0x002 was s002 (confirmed): Integer Y position: movement integrates into it and the edge tests compare it with the top and bottom margins. | 16 fns, 8 seeded */
     float          drawDepth;      /* 0x004 was f004 (guess): Float lowered by 0.001 per frame by the ghost tasks, apparently to order the afterimage in drawing. | 4 fns, 4 seeded */
-    char           pad008[0x00a - 0x008];
+    unsigned char  b008;      /* 0x008 (guess): depth layer passed to gfx_nextObjDepth with id (= 9 or 10 by the effect spawners 0x15A2B0/0x15B250). | 2 fns */
+    char           pad009[0x00a - 0x009];
     unsigned short prevPosX;      /* 0x00A was h00a (likely): actor_updatePosition saves posX here before stepping the movement vector. | sign unknown, 2 fns, census-uncertain (only propagated functions) */
     unsigned short prevPosY;      /* 0x00C was h00c (likely): actor_updatePosition saves posY here before stepping the movement vector. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
     unsigned short movedPosX;      /* 0x00E was h00e (guess): Copy of posX taken right after the movement step in actor_updatePosition; also rewritten after the camera offset. | sign unknown, 2 fns, census-uncertain (only propagated functions) */
@@ -290,7 +291,9 @@ typedef struct Actor {
     signed char    hitStopValue;      /* 0x57D was c57d (likely): Receives actor_lookupHitStopValue's result on contact; FUN_001684e0 adds 3 to it to set the 0x39A and 0x39C counters. | 1 fn, 1 seeded */
     char           pad57e[0x582 - 0x57e];
     unsigned short dizzyTimer;          /* 0x582 was timedModeTimer (likely): dizzy duration, set to 300 when dizzy (+0x4F0 bit 0x40) starts, 4 less per button press (mash-out), dizzy cleared when it expires. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
-    char           pad584[0x5a0 - 0x584];
+    char           pad584[0x59c - 0x584];
+    unsigned char  b59c;      /* 0x59C (guess): effect flag bits; 0x15A2B0 tests bit 4 (others set 2, test 8). | 1 fn */
+    char           pad59d[0x5a0 - 0x59d];
     int            pendingIssueCode;      /* 0x5A0 was i5a0 (likely): Code stored by fx_cmdSetPendingCode and later passed to FUN_0014e3f0 by fx_issueCodeTask, with -1 meaning none. | 1 fn, 1 seeded */
     char           pad5a4[0x5dc - 0x5a4];
     int            bulletTask;      /* 0x5DC was i5dc (confirmed): bullet_create stores the BULLET task paired with this work area here. | 1 fn, census-uncertain (only propagated functions) */
