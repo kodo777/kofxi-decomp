@@ -1,0 +1,5 @@
+# Large-file pad class (scripts/gap.sh): `unit size` pads the unit's source with a trailing comment up to size bytes. Human-only (like
+# config/size_small.txt); each entry stands in for an original file larger than ours and is dropped once consolidation makes the real
+# file that large (docs/TOOLS.md "Source file size").
+# fun_0017c4c0: FUN_0017c4c0 has 40 words of another register allocation below 32761 bytes (boundary 32760|32761); original TU > 32 KB.
+fun_0017c4c0 32768

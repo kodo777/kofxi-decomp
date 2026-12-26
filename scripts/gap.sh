@@ -44,6 +44,10 @@ case "$INA" in "$R"/*) INL=$L${INA#"$R"};; *) INL=$INA;; esac; case "$OUTA" in "
 # The copy is reached through a second fixed-length symlink (/tmp/kz-<hash> -> build/szf) at the same relative path, so argv has the same
 # length as for the original; quoted includes still resolve through the -i paths. GAP_SIZE_FLOOR=0 turns it off (scans).
 FL=${GAP_SIZE_FLOOR:-4096}; SZ=$(wc -c < "$INA")
+# Large-file pad class (2026-12-26): a unit listed in config/size_large.txt (`unit size`, human-only like size_small.txt) is padded the same
+# way up to its size (boundary 32760|32761: docs/TOOLS.md "Source file size"); it stands in for an original file larger than ours.
+LG=; [ -f "$R/config/size_large.txt" ] && LG=$(awk -v u="$(basename "$INA" .c)" '$1 == u { print $2 }' "$R/config/size_large.txt")
+[ -n "$LG" ] && [ "$FL" -gt 0 ] && FL=$LG
 if [ "$FL" -gt 0 ] && [ "$SZ" -lt "$FL" ] && ! { [ -f "$R/config/size_small.txt" ] && grep -qx "$(basename "$INA" .c)" "$R/config/size_small.txt"; }; then
   L2=/tmp/kz-$(printf %s "$R" | md5sum | cut -c1-12); mkdir -p "$R/build/szf"; ln -sfn "$R/build/szf" "$L2"
   case "$INA" in "$R"/*) REL=${INA#"$R"/};; *) REL=ext/$(printf %s "$(dirname "$INA")" | md5sum | cut -c1-12)/$(basename "$INA");; esac

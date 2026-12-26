@@ -21,7 +21,7 @@ import hashlib, json, os, re, shlex, subprocess, sys, time
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(R, 'build', 'turnguard')
 INPUTS = ['src', 'include', 'calib', 'config/cfiles.tsv', 'config/splat.yaml', 'config/symbol_addrs.txt', 'config/gap_pad.tsv',
-          'config/size_small.txt']
+          'config/size_small.txt', 'config/size_large.txt']
 COMMIT = re.compile(r'(^|[;&|(]\s*|\s)git\s+(-C\s+\S+\s+)?commit\b')
 
 def git(*a, inp=None):
