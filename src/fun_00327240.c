@@ -157,7 +157,7 @@ void FUN_00327240(Obj327240 *o)
         s->b8c = 0;
     } else {
         director_setQuadUv(p, (short)r->w6, (short)r->w8,(short)r->wa, (short)r->wc, q[0], q[1], o->i138);
-        FUN_00323c60(p, o->f10, o->x, o->y, (short)o->fx, (short)o->fy, o->d4, o->e0, o->e2, o->w28);
+        FUN_00323c60(p, o->x, o->y, o->f10, (short)o->fx, (short)o->fy, o->d4, o->e0, o->e2, o->w28);
         director_setQuadAlpha((unsigned int *)p, o->b1c);
         if (o->w28 != 0)
             s->i78 = 0x2000;
