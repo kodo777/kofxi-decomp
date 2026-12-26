@@ -605,7 +605,7 @@ segments:
       - [0x59FF0, c, fun_00159ef0]   # game
       - [0x5A0A0, c, fun_00159fa0]   # game
       - [0x5A250, c, fun_0015a150]   # game
-      - [0x5A3B0, asm, game_15a2b0]   # game
+      - [0x5A3B0, c, fun_0015a2b0]   # game
       - [0x5A6A0, c, fun_0015a5a0]   # game
       - [0x5A7F0, c, fun_0015a6f0]   # game
       - [0x5A9A0, c, fun_0015a8a0]   # game
