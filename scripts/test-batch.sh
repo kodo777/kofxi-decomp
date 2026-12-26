@@ -69,14 +69,14 @@ if [ -z "${TB_INNER:-}" ]; then
       pt=$(python3 -I scripts/passthrough_census.py --check 2>&1); prc=$?; rg=$(scripts/regen_check.sh 2>&1); rrc=$?
       sc=$(python3 -I scripts/standin_check.py 2>&1); src=$?
       hw=$(python3 -I scripts/hwcensus.py --check 2>&1); hrc=$?
-      [ $hrc = 0 ] || { echo "FAIL: hw census: raw or computed EE hardware accesses in game C:"; echo "$hw" | grep -v '^#' | head -10 | sed 's/^/    /'; src=1; }
+      [ $hrc = 0 ] || { echo "FAIL: hw census: raw or computed EE hardware accesses in game C:"; echo "$hw" | grep -v '^#' | head -10 | sed 's/^/    /'; }
       pd=$(scripts/portdet.sh 2>&1); pdc=$?
       case $pdc in 0) echo "ok: ${pd##*# }"; pdc=0;; 3) echo "note: ${pd##*# }"; pdc=0;; *) echo "FAIL: ${pd##*# }"; pdc=1;; esac
       fx=$({ python3 -I scripts/mipsdiff/fixup.py --test && python3 -I scripts/mipsdiff/fixup.py check; } 2>&1) || { echo "FAIL: fixup.py (self-test or config/port_unreachable.tsv fix-up rows):"; echo "$fx" | grep -E 'FAIL|NOT A|CLAIMED|rror' | head -10 | sed 's/^/    /'; src=1; }
       pg=$(scripts/test-portguard.sh 2>&1); pgc=$?; case $pgc in 0|3) pgc=0;; *) echo "FAIL: port guard:"; echo "$pg" | grep FAIL | head -8 | sed 's/^/    /'; pgc=1;; esac
       [ $src = 0 ] || { echo "FAIL: stand-in check: a stand-in reaches shared gameplay state:"; echo "$sc" | grep '^FAIL' | head -10 | sed 's/^/    /'; }
       [ $rrc = 0 ] || { echo "FAIL: regen check (generated files stale):"; echo "$rg" | sed 's/^/    /' | head -12; }
-      [ $prc = 0 ] && [ $rrc = 0 ] && [ $src = 0 ] && [ $pdc = 0 ] && [ $pgc = 0 ] && { echo "ok: passthrough census: ${pt##*# passthrough census: }"; echo "ok: ${rg##*# }"; echo "ok: ${sc##*# }"; echo "quick: no scenario needed for the files changed (test-batch.sh --full runs everything)"; exit 0; }
+      [ $prc = 0 ] && [ $rrc = 0 ] && [ $src = 0 ] && [ $hrc = 0 ] && [ $pdc = 0 ] && [ $pgc = 0 ] && { echo "ok: passthrough census: ${pt##*# passthrough census: }"; echo "ok: ${rg##*# }"; echo "ok: ${sc##*# }"; echo "quick: no scenario needed for the files changed (test-batch.sh --full runs everything)"; exit 0; }
       [ $prc = 0 ] || { echo "FAIL: passthrough census: new findings, not in config/passthrough_known.tsv:"; echo "$pt" | grep -v '^#' | head -20 | sed 's/^/    /'; }
       echo "SOME FAILED (quick: none)"; exit 1
     fi
@@ -440,7 +440,7 @@ fi  # restart
 if tb_group alias; then
 # struct alias guard (scripts/structguard.py): an uncommitted alias row (interrupted attempt) is dropped and the batch runs; a committed one stops pre-flight
 # the address: inside a struct/array global, picked by property (scripts/tb_pick.py alias)
-ALA=$(python3 -I scripts/tb_pick.py alias | cut -f1); [ -n "$ALA" ] || bad "alias fixture: $(python3 -I scripts/tb_pick.py alias 2>&1 >/dev/null)"
+ALP=$(python3 -I scripts/tb_pick.py alias); ALA=$(echo "$ALP" | cut -f1); ALF=$(echo "$ALP" | cut -f3); [ -n "$ALA" ] || bad "alias fixture: $(python3 -I scripts/tb_pick.py alias 2>&1 >/dev/null)"
 setup_aliasleft() { printf '%s\tg_test_alias\t-\n' "$ALA" >> calib/symbols.tsv; echo 'extern unsigned char g_test_alias;' >> src/symbols.h; }
 setup_aliascommit() { printf '%s\tg_test_alias\t-\n' "$ALA" >> calib/symbols.tsv && git commit -qam "test: alias inside a struct global"; }
 run aliasleft 1 "none" 0 setup_aliasleft
@@ -449,8 +449,8 @@ grep -q g_test_alias calib/symbols.tsv src/symbols.h && bad "alias still in cali
 [ -z "$(git status --porcelain)" ] && ok "tree clean after the batch" || bad "tree dirty after the batch"
 run aliascommit 1 "none" 3 setup_aliascommit
 echo "$LAST_OUT" | grep -q 'SYMBOL INSIDE A STRUCT committed' && ok "committed alias: loud refusal" || bad "no 'SYMBOL INSIDE A STRUCT committed' line"
-echo "$LAST_OUT" | grep -q 'use `g_sides\[0\].member\[0\].m01`' && ok "refusal names the member form" || bad "refusal does not name g_sides[0].member[0].m01"
-[ "$(git log -1 --format=%s)" = "test: alias inside g_sides" ] && ok "nothing committed by pre-flight" || bad "pre-flight committed: $(git log -1 --format=%s)"
+echo "$LAST_OUT" | grep -qF "use \`$ALF\`" && ok "refusal names the member form ($ALF)" || bad "refusal does not name $ALF"
+[ "$(git log -1 --format=%s)" = "test: alias inside a struct global" ] && ok "nothing committed by pre-flight" || bad "pre-flight committed: $(git log -1 --format=%s)"
 u=$(head -1 config/cfiles.tsv | cut -f1); out=$(python3 -I scripts/fn.py check "$u" 2>&1); rc=$?
 [ "$rc" != 0 ] && echo "$out" | grep -q 'fn.py check refused' && ok "fn.py check refuses while the alias exists" || bad "fn.py check did not refuse (exit $rc)"
 

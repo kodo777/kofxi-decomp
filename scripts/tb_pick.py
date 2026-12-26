@@ -17,7 +17,7 @@ exit 1 with the reason on stderr when nothing qualifies (the caller reports a FA
              -> ADDR UNIT STATEMENT N
   alias      scripts/test-batch.sh (group alias): an address inside a struct/array global of include/*.h (scripts/structguard.py's
              ranges), not its start and with no symbol of its own: a symbol there is what the struct alias guard refuses.
-             -> ADDR GLOBAL N
+             -> ADDR GLOBAL FORM N (FORM: the member form structguard's refusal names)
   declorder  scripts/test-batch.sh (group portfix): a function defined in src/ with integer and float parameters (the census's own
              parser), and another matched unit to append a declaration to; PARAMS is the definition's list with its first integer and
              first float parameter swapped (census decl-order).  -> FUNC RET PARAMS TARGET_UNIT N
@@ -153,7 +153,7 @@ def alias():
         if a is not None and e - st > 1: cand.append((st, a, n))
     if not cand: sys.exit('alias: no struct/array global of include/*.h with a free address inside')
     st, a, n = cand[0]
-    return [hex(a), n, len(cand)]
+    return [hex(a), n, SG.find(Rg, M, a)[1], len(cand)]   # the member form structguard's refusal names
 
 
 def declorder():
