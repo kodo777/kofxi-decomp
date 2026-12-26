@@ -605,8 +605,8 @@ out=$(T env COLOR_TIER_MIN=5 COLORTIER="$BASE/ct/stub.sh" CLAIMCHECK=true PATH="
 grep -q "^stub --max-min 5" "$BASE/ct/calls" && [ "$rc" = 0 ] && ok "pre-flight runs the colouring tier (COLOR_TIER_MIN=5)" || bad "colouring tier not run in pre-flight (exit $rc, calls: $(cat "$BASE/ct/calls" 2>/dev/null))"
 out=$(T env COLOR_TIER_MIN=5 COLORTIER="$BASE/ct/stub.sh" STUB_RC=3 CLAIMCHECK=true PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= scripts/batch.sh 0 2>&1); rc=$?
 [ "$rc" = 3 ] && ok "colouring tier exit 3 (not restored) stops the batch (exit 3)" || bad "colouring tier exit 3: batch exit $rc"
-# colortier.py itself on one row, recorded once per version of the attempt. The row is picked by property (no fixed address): the first
-# open register-only candidate (colortier.py --list) whose attempt defines its function with a named parameter; colorsolve is a stand-in
+# colortier.py itself on one row, recorded once per version of the attempt. The row is picked by property (scripts/tb_pick.py colortier;
+# no fixed address): the first open register-only candidate (colortier.py --list) whose function has a named parameter; colorsolve is a stand-in
 # (COLORSOLVE) that reports one pair "that parameter before another name", so the parameter path (reported, no variant compiled) runs
 # whatever the real rows' pairs are
 git reset -q --hard "$WTHEAD"; rm -f build/colortier.tsv
@@ -618,9 +618,7 @@ ps = [re.search(r'(\w+)\s*$', q.strip()).group(1) for q in m.group(1).split(',')
 sg = [{'func': 'FUN_%08x' % addr, 'kind': 'decl-before', 'x': ps[0], 'y': 'stub_y'}] if ps else []
 json.dump({'errors': [], 'suggestions': sg}, open(out, 'w'))
 CSEOF
-CT=$(python3 -I scripts/colortier.py --list | cut -f1 | while read -r x; do
-  u=$(python3 -I scripts/fn.py unitof "$x"); f=$(printf 'FUN_%08x' "$x")
-  grep -qE "^\w[^(]*\b$f\([^()]*\w[^()]*\)\s*$" "nonmatching/$u.c" 2>/dev/null && ! grep -qE "^\w[^(]*\b$f\((void)?\)" "nonmatching/$u.c" && { echo "$x"; break; }; done)
+CTP=$(python3 -I scripts/tb_pick.py colortier 2>&1); CT=$(echo "$CTP" | grep -oE '^0x[0-9a-f]+')
 if [ -n "$CT" ]; then
   CU=$(python3 -I scripts/fn.py unitof "$CT"); CX=$(printf '0x%X' "$CT")
   cout=$(T env COLORSOLVE="$BASE/ct/colorsolve.py" python3 -I scripts/colortier.py "$CT" --rounds 1 2>&1); crc=$?
@@ -628,7 +626,7 @@ if [ -n "$CT" ]; then
   [ "$crc" = 0 ] && echo "$cout" | grep -q "^$CX: no match" && grep -q 'a parameter' "build/colortier/$CU.txt" && ok "colortier ($CX): parameter pair reported, no match, exit 0" || bad "colortier on $CT: exit $crc, $(echo "$cout" | tail -1)"
   grep -q "^$CT	" build/colortier.tsv && ! python3 -I scripts/colortier.py --list | grep -q "^$CT	" && ok "colortier: the tried attempt is not listed again" || bad "colortier: $CT not recorded or still listed"
   [ -z "$(git status --porcelain)" ] && ok "tree clean after colortier" || bad "tree dirty after colortier"
-else bad "colortier: no open register-only candidate (colortier.py --list) with a named parameter"; fi
+else bad "colortier fixture: $CTP"; fi
 
 fi  # parked
 if tb_group merge; then

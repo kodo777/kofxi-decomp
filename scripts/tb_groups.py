@@ -33,6 +33,7 @@ MAP = {
     'scripts/tb_groups.py': ['guards'],
     'scripts/portfixes.py': ['portfix', 'overnight'],
     'scripts/portguard.py': [],               # scripts/test-portguard.sh, run by every test-batch pass
+    'scripts/tb_pick.py': ['parked'],          # test fixtures by property: colortier (group parked); test-portguard.sh runs every pass
     'scripts/test-portguard.sh': [],   # batch.sh's post-commit step (overnight: permute_only.sh's colortier)
     'scripts/portunit.py': ['portfix', 'overnight'],    # its port checks of committed units
     'scripts/turnguard.py': ['guards'], 'scripts/commitguard.py': ['guards'], '.claude/settings.json': ['guards'],   # the turn guard hook
