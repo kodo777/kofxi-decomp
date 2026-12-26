@@ -921,7 +921,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 909 | 0x20b3f0 | FUN_0020b3f0 | 992 | leaf | - |  | matched | src/fun_0020b3f0.c |
 | 910 | 0x20c760 | FUN_0020c760 | 1008 | leaf | - |  | matched | src/fun_0020c760.c |
 | 911 | 0x3221b0 | FUN_003221b0 | 1072 | leaf | - |  | matched | src/fun_003221b0.c |
-| 912 | 0x3225e0 | FUN_003225e0 | 1168 | leaf | - |  | deferred | deferred: parked tier 20261214-003031: no gain (76.3% -> 76.3%) on a second opus attempt / was failed: best 76.3%: parked retry 2026-12-14: restored indexed base->e[i].off (76.3%; the saved q-pointer attempt was the 73.9% one). Tried: e=&g[cnt++] (70.7%, frame grows 0x10, worse); hoisting base+offB+2/base+offA+2 into body temporaries before e (copy-propagated away, identical 76.3%). Still differs: idx+2 scheduled early (ours t6 at word 29 vs target after g_1dcf018 addiu), n in $12 vs $8, preheader hoist order g_1dcd810 first (a5) vs target last (v1) after offB+2(a3)/offA+2(a1), so unrolled body is reallocated; addu operand order idx*4+a0 vs a0+idx*4 for p |
+| 912 | 0x3225e0 | FUN_003225e0 | 1168 | leaf | - |  | matched | src/fun_003225e0.c |
 | 913 | 0x3114d0 | side_judgeMatchWinner | 1392 | leaf | - |  | matched | src/fun_003114d0.c |
 | 914 | 0x1601c0 | actor_runVectorOp | 1424 | leaf | - |  | matched | src/fun_001601c0.c |
 | 915 | 0x302410 | gfx_buildUiQuadPacket | 1744 | leaf | - |  | matched | src/fun_00302410.c |
