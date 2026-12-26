@@ -72,7 +72,9 @@ typedef struct Actor {
     short          comOpTimer;      /* 0x20C was s20c (likely): Computer-player input code loads it with 6, and com_checkJumpOpDone treats zero as the op timer having expired. | lh; == 0 starts the counter b260 in com_checkJumpOpDone (confirmed short) */
     char           pad20e[0x214 - 0x20e];
     int            comOpFirstStep;      /* 0x214 was i214 (guess): Set to 1 when a computer-player op finishes or a script is reset; input ops act while it is nonzero and then clear it. | sw 1 by com_checkJumpOpDone (confirmed int, meaning unknown) */
-    char           pad218[0x25d - 0x218];
+    char           pad218[0x25b - 0x218];
+    unsigned char  comScriptClass;      /* 0x25B (likely): com_pickClassScript keeps the script class it picked, 0x40 rising, 0x80 falling. | 1 fn */
+    char           pad25c[0x25d - 0x25c];
     unsigned char  comShiftTargetId;      /* 0x25D was b25d (likely): com_doShiftChange matches it against the side's member ids to choose which partner to switch to. | 1 fn, 1 seeded */
     char           pad25e[0x260 - 0x25e];
     unsigned char  comOpExpireCount;      /* 0x260 was b260 (likely): com_checkJumpOpDone counts op timer expiries here up to 4 and resets it when the op completes. | counter 0..4, reset to 0 by com_checkJumpOpDone (confirmed u8) */
