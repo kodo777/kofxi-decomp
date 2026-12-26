@@ -399,7 +399,10 @@ int main(int argc, char **argv)
     load_elf();
     apply_relocs();
     unsigned int ok = 0;
-    for (unsigned int i = 0; i < port_nattempts; i++) if ((port_attempt_ok[i] = attempts && port_attempts[i].verified)) ok++;
+    arglog_name = getenv("PORT_ARGLOG"); arglog_init = 1;
+    /* a function in PORT_ARGLOG stays gated even when verified, so each of its calls comes through the trap and is logged
+       (a verified attempt was called directly and never logged: 0x139D50 and others, 2026-12-26) */
+    for (unsigned int i = 0; i < port_nattempts; i++) if ((port_attempt_ok[i] = attempts && port_attempts[i].verified && !arglog_wanted(i))) ok++;
     port_log("%u attempt functions gated, %u allowed%s", port_nattempts, ok, attempts ? "" : " (no --attempts)");
     port_log("%u recompiled stopgap functions linked (build/port/gen/recomp.c; docs/PORT.md 'Recompiled stopgaps')", port_nrecomp_stopgaps);
     port_platform_init(cfg_iso);

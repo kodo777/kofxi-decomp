@@ -1877,3 +1877,24 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   mipsdiff mutated an EE-register byte (0x312CB0, ee.Hardware; such addresses are now left to the MMIO inputs); three
   test fixtures that no longer fitted the data (fixed). Open: the register census fails on 39 undecided uninitialised
   stack reads (port_uninit.tsv '?') of six units verified overnight (139D50, 171FF0, 172A10, 192DA0, 314AB0, 13B010).
+- 2026-12-26 uninitialised stack reads (user decision: decide all 39, no accepted-pending entries): every undecided row of
+  config/port_uninit.tsv decided; the census is clean (0 new) and no verified row needed demoting.
+  - Real calls: the port's argument logger never logged a verified attempt (allowed attempts are called directly), so a
+    PORT_ARGLOG name now keeps its gate closed (port/ps2rt/ps2rt.c). Attract + practice, each twice (game stack at
+    0x6F000000 and 0x5F000000, portsnap --stack2), uninit_real.py on every dumped call x fills none/0x00/0xFF:
+    0x139D50 (4 calls), 0x172A10 (10), 0x192DA0 (8): no real call reaches any of their reads -> unused (real calls);
+    0x171FF0 (24): both reads reached, identical results -> the attempt's 0x2000050 is the original's own read 0x172010
+    (lhu 0x5A($sp), ex) as the attempt makes it: unused (auto). The attempt-side rows of these units are the attempts'
+    copies of reads the original makes of the same local, not reads it lacks, so no C change.
+  - 0x314AB0 (float parameters first: the logged words do not hold o, so uninit_real cannot run it): proof instead. The
+    read is the caller's list entry; its one caller gfx_drawSpriteList (one jal, no pointer) has 7 jal callers that build
+    the list from count 0 with gfx_addSpriteEntry / gfx_addSpriteEntryEx only, which write every offset 0x314AB0 reads.
+  - 0x13B010 (matched): flags[tbl[36 + k]] over 12 zeroed bytes, tbl a copy of g_35dc90, whose bytes 36..47 are 0..3:
+    unused (proof). neverwritten.py had g_35dc90 writable: a register stepped through it and later through g_sides joined
+    past CAP and escaped both; widening now keeps one indexed address per 64 KB cluster (at most CAP), else escapes.
+  - 0x318814 (0x318350): the never-written basis also rules out indirect writers: no image word points into g_3d08f0,
+    and the writable object before it is the online authentication library's 64 KB work area (g_3c08f0), passed with
+    size 0x10000 and ending exactly at the table (that the library keeps to its size is assumed, not reviewed).
+  - Attempt-side rows of 0x312CB0 and 0x318350 for their previous attempts removed: today's rechecks of the current
+    attempts found no uninitialised read.
+  - 0x1B9280 keeps ADXT_Stop (user decision).

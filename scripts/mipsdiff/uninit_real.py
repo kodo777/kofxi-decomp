@@ -9,7 +9,7 @@ sys.path.insert(0, 'scripts/mipsdiff'); import mipsdiff as M
 unit, fname, log, d = sys.argv[1:5]
 src = 'nonmatching/%s.c' % unit; obj = os.path.join(M.OUT, 'obj', '%s_uninitp.o' % unit); M.compile_cw(src, obj)
 calls = []
-for l in open(log):
+for l in open(log, errors='replace'):
     m = re.search(r'\[port +(\d+)\] arglog: %s ((?:0x[0-9A-F]+ ?){4}) \(arena at the call: \S+-(\d+)\.raw\)' % fname, l)
     if m: calls.append((int(m.group(1)), [int(x, 16) for x in m.group(2).split()], int(m.group(3))))
 rtype, params = M.signature(src, fname); nint = sum(1 for p in params if p != 'f'); opc = M.sym_addr(fname)

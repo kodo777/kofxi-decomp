@@ -10,8 +10,8 @@ A static scan of every function of the executable (game and library code, build/
   pointer to a local that aliased a spill slot holding a data address is not modelled);
 - an address escapes when a register holding it is used in any other way than as the base of a load or store or in addiu/ori/move:
   stored as a value, passed in a0-t3 at a call, returned in v0/v1, used in arithmetic (an index added), compared, jumped to;
-  a set of possible addresses that grows past CAP (a pointer stepped in a loop) becomes an indexed address ('xa') from the
-  lowest of them when they span less than 64 KB, else escapes;
+  a set of possible addresses that grows past CAP (a pointer stepped in a loop) becomes indexed addresses ('xa'), one from the
+  lowest address of each 64 KB cluster of them (at most CAP clusters), else escapes;
 - a word of the data or .rodata image that holds an address in the data region (a pointer table) makes that address escape.
 An escaped address makes its object writable: from that address up to the next symbol (config/symbol_addrs.txt,
 build/labels.json, config/mipsdiff_dataobjs.tsv: reviewed object starts in library data) or the next escaped address, whichever comes first. Library data has no symbols, so the escaped addresses
@@ -102,11 +102,14 @@ def _callee_args(pc, wd):
     except Exception: return [4, 5, 6, 7, 8, 9, 10, 11]
 
 def _widen(vals, esc):
-    """a set of addresses past CAP (a pointer stepped through a table): base + an unknown index from the lowest address, if they
-    are all exact or indexed addresses within 64 KB of it; else they escape"""
+    """a set of addresses past CAP (a pointer stepped through a table): base + an unknown index from the lowest address of each
+    cluster of exact or indexed addresses within 64 KB (a register that held a stepped pointer into one table on one path and into
+    another table on another: 0x13B010's t1, g_35dc90 then g_sides, 2026-12-26); more than CAP clusters, or an upper half, escape"""
     if all(k in ('a', 'xa') for k, _ in vals):
-        lo = min(a for _, a in vals)
-        if max(a for _, a in vals) - lo < 0x10000: return frozenset([('xa', lo)])
+        cl = []
+        for a in sorted(a for _, a in vals):
+            if not cl or a - cl[-1] >= 0x10000: cl.append(a)
+        if len(cl) <= CAP: return frozenset(('xa', lo) for lo in cl)
     esc(vals); return frozenset()
 
 def scan_function(f, end, wd, out):
