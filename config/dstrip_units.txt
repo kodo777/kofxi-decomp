@@ -1,0 +1,9 @@
+# Dead-stripped stand-ins (scripts/dstrip.py, docs/TOOLS.md "Dead-stripped functions"): units allowed to define a static dstrip_
+# function under #ifdef __MWERKS__. Human-only (like config/size_large.txt): each entry is a user decision. The stand-in reconstructs an
+# unreferenced function of the original file that the original linker dead-stripped; dstrip.py refuses a unit not listed here.
+# 2026-12-26: double state (docs/MWCC-LEARNINGS.md): each needs a function with a double comparison compiled before it.
+fun_0020aa20
+fun_00302f50
+fun_003034b0
+fun_00304290
+fun_003046e0

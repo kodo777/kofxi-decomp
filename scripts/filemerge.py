@@ -88,6 +88,12 @@ def split_decl(stmt):    # `extern T a[], *b, c;` -> one declaration per name (f
     out = ['extern %s %s;' % (m.group(1), x) for x in items]
     if m.group(3): out.append(m.group(3))    # the trailing comment, kept as its own statement
     return out
+# dead-stripped stand-ins (scripts/dstrip.py, docs/TOOLS.md "Dead-stripped functions"): a unit's `#ifdef __MWERKS__` block with a
+# static dstrip_ function goes with that unit's body (not the merged header). One per merged file: the first in address order stays in
+# front of its unit's function (its compiler state carries on to the later ones); a later identical block is dropped, a different one
+# with the same name is refused; make verify decides whether the later units still match.
+DSTRIP = re.compile(r'^#ifdef __MWERKS__\n(?:[ \t]*/\*(?:[^*]|\*(?!/))*\*/[ \t]*\n)*static\b[^\n;{]*\b(dstrip_\w+)\s*\([^;{]*\)\s*\{.*?^\}\n#endif\n\n?', re.M | re.S)
+dstrip_kept = {}
 heads, bodies, seen = [], [], set()
 allc = []                                    # every comment of every unit: each must be in the merged file (checked below)
 def keep(d):                                 # one header statement, deduplicated: comments by their text, code by norm()
@@ -98,6 +104,13 @@ def keep(d):                                 # one header statement, deduplicate
     if k not in seen: seen.add(k); heads.append(d)
 for p in srcs:
     t = open(p).read(); allc += [cnorm(c) for c in CM.findall(t)]
+    ds = []
+    for dm in list(DSTRIP.finditer(t))[::-1]:
+        t = t[:dm.start()] + t[dm.end():]
+        if dm.group(1) not in dstrip_kept: ds.insert(0, dm.group(0))
+        elif norm(dstrip_kept[dm.group(1)]) != norm(dm.group(0)): die('%s: %s differs from the one in an earlier unit' % (p, dm.group(1)))
+    for d in ds: dstrip_kept[DSTRIP.match(d).group(1)] = d
+    if 'dstrip_' in CM.sub('', t): die(p + ': a dstrip_ name outside a dead-stripped stand-in block (#ifdef __MWERKS__ ... #endif)')
     m = re.search(r'^(?!extern|typedef|#)[A-Za-z_][\w \*]*\b\w+\s*\([^;{]*\)\s*\{', t, re.M)
     if not m: die('no function definition found in ' + p)
     # the comment block directly above the first function (its name line, its desc, over one or several lines) goes with the body
@@ -108,7 +121,7 @@ for p in srcs:
             if CM.search(d) and '{' not in d and CM.sub('', d).strip():   # a declaration with comments: the comments become statements of their own
                 keep(CM.sub('', d).strip()); [keep(c) for c in CM.findall(d)]
             else: keep(d)
-    bodies.append(body.strip('\n'))
+    bodies.append((''.join(ds) + body).strip('\n'))
 text = '\n'.join(bodies)
 lits, strs = {}, []
 if '--no-strings' not in sys.argv:
@@ -172,7 +185,7 @@ choices = list(itertools.islice(itertools.product(*[range(len(a)) for _, a in co
 if len(choices) == 16 and conflicts: print('note: more than 16 declaration combinations, trying the first 16')
 name = NAME or U[0][1]
 pre = ''   # readonly_strings is the build default (src/symbols.h)
-touched = ['config/cfiles.tsv', 'docs/QUEUE.md'] + srcs + ['src/%s.c' % name]
+touched = ['config/cfiles.tsv', 'docs/QUEUE.md', 'config/dstrip_units.txt'] + srcs + ['src/%s.c' % name]
 backup = {p: open(p).read() for p in set(touched) if os.path.exists(p)}
 def clean_objs():
     for u in U:
@@ -191,6 +204,13 @@ for p in srcs: os.remove(p)
 q = open('docs/QUEUE.md').read()
 for u in U: q = q.replace('src/%s.c' % u[1], 'src/%s.c' % name)
 open('docs/QUEUE.md', 'w').write(q)
+if dstrip_kept:   # the merged unit inherits the units' dead-strip allowance (config/dstrip_units.txt, a user decision per unit)
+    DL = open('config/dstrip_units.txt').read().split('\n') if os.path.exists('config/dstrip_units.txt') else []
+    listed = {l.split()[0] for l in DL if l.strip() and not l.startswith('#')}
+    if not listed & {u[1] for u in U}: restore(); die('a dstrip_ stand-in in a unit not listed in config/dstrip_units.txt')
+    DL = [l for l in DL if not (l.strip() and not l.startswith('#') and l.split()[0] in {u[1] for u in U})]
+    DL = [l for l in DL if l != ''] + ['%s    # merged from %s' % (name, ' '.join(u[1] for u in U if u[1] in listed)), '']
+    open('config/dstrip_units.txt', 'w').write('\n'.join(DL))
 info = '%d units -> src/%s.c (0x%X-0x%X), %d string literal(s), ranges %s' % (len(U), name, START, END, len(lits), ' '.join('0x%X-0x%X' % r for r in mr) or 'none')
 last = ''
 for ci, ch in enumerate(choices):
