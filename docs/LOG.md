@@ -1945,3 +1945,10 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
     with a view at g_cam + 8 152. 0x199510 matches only with its decoder state as function statics, which our build places in .bss at
     0x405700 4-byte spaced where the original has them at 0x9BD4B8 8-byte spaced: needs a .bss ownership feature.
   - Queue % of a starting attempt is truncated (99.97 is 99.9, not 100.0).
+- 2026-12-27 fixture rule (user decision): no test hard-codes a function address. The 2026-12-26/27 full runs failed only on stale
+  fixtures: the port-guard test's 0x31AD50 and the colouring-tier test's 0x3034B0 had matched. Tests now pick by property at runtime
+  (scripts/tb_pick.py: pguard, colortier, rename, region, alias, declorder, hostfn; the fixture queue's register role prefers rows with
+  a named parameter instead of 0x3034B0); the colouring-tier test uses a stand-in colorsolve (COLORSOLVE) for its parameter pair, since
+  no open row has one now. The queue-run turn test dates its injected runs now: with a fixed 2026-12-15 date a row whose PERM regions
+  were committed later (0x330970) was correctly offered another turn. test-permport-rename.sh step 5 had failed since the PERM-region
+  change (permute_setup read the saved attempt that a matched unit no longer has); fixed in permute_setup.py.
