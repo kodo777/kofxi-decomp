@@ -62,7 +62,7 @@ typedef struct Actor {
     unsigned short pendingAnimId;      /* 0x0F0 was h0f0 (confirmed): Holds the animation id that bullet_startPendingAnim consumes and then resets to 0xFFFF. | 5 fns, 2 seeded */
     unsigned short jumpAnimId;      /* 0x0F2 was h0f2 (likely): actor_requestScriptJump stores a target here that the control task later moves into the pending animation id, with 0xFFFF meaning none. | 8 fns, 2 seeded */
     unsigned short queuedMoveId;      /* 0x0F4 was h0f4 (likely): Move id queued by actor_updatePartner while the side flags 0x2020 are set, returned and reset to 0xFFFF by actor_takeQueuedMoveF4 (and with the other animation requests on state reset). | sign unknown, 2 fns, census-uncertain (only propagated functions) */
-    char           pad0f6[0x0f7 - 0x0f6];
+    unsigned char  b0f6;      /* 0x0F6 (guess): = 14 with jumpAnimId = 173 when FUN_001829d0's countdown ends. | 1 fn */
     unsigned char  animScriptSet;      /* 0x0F7 was b0f7 (likely): Selector passed with charId to the anim script, sub-script and attribute-type lookups; a script command sets it. | 6 fns, 1 seeded */
     char           pad0f8[0x100 - 0x0f8];
     unsigned char  unk100[0x100];  /* 0x100..0x1FF unknown: array or sub-object, only indexed accesses (not traced) */
@@ -285,7 +285,8 @@ typedef struct Actor {
     unsigned char  branchCondAltCount;      /* 0x55C was b55c (confirmed): Number of entries in the second branch callback list, run by actor_runBranchCallbacks when mode is 1. | sign unknown, 2 fns, census-uncertain (only propagated functions) */
     char           pad55d[0x560 - 0x55d];
     int            branchCondAlt[6];      /* 0x560..0x574 were i560..i574 (confirmed): the second branch condition callback list, indexed by branchCondAltCount (actor_loadBranchEntry). */
-    char           pad578[0x57d - 0x578];
+    char           pad578[0x57c - 0x578];
+    signed char    c57c;      /* 0x57C (guess): countdown of FUN_001829d0 (branch entry bit 14): blinks while > 0, at 30 flags the first standing team-mate, at 0 starts animation 173. | 1 fn */
     signed char    hitStopValue;      /* 0x57D was c57d (likely): Receives actor_lookupHitStopValue's result on contact; FUN_001684e0 adds 3 to it to set the 0x39A and 0x39C counters. | 1 fn, 1 seeded */
     char           pad57e[0x582 - 0x57e];
     unsigned short dizzyTimer;          /* 0x582 was timedModeTimer (likely): dizzy duration, set to 300 when dizzy (+0x4F0 bit 0x40) starts, 4 less per button press (mash-out), dizzy cleared when it expires. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
