@@ -238,7 +238,7 @@ void FUN_00327240(Obj327240 *o)
         } else if (s->b8b == 3) {
             FUN_0031b0d0((*(Tex327240 **)s->ptr)[s->s80].w8, pv[2], u, v, s->s80, ((int *)pv)[5], ((int *)pv)[6],cx, cy, o->d4, r->w6, r->w8, r->wa, r->wc);
         } else {
-            FUN_0031ad50((*(Tex327240 **)s->ptr)[s->s80].w8, pv[2], u, v, s->s80, ((int *)pv)[5], ((int *)pv)[6],cx, cy, o->d4, r->w6, r->w8, r->wa, r->wc, o->w28, o->de);
+            FUN_0031ad50((*(Tex327240 **)s->ptr)[s->s80].w8, s->s80, ((int *)pv)[5], ((int *)pv)[6], pv[2], u, v, cx, cy, o->d4, r->w6, r->w8, r->wa, r->wc, o->w28, o->de);
         }
     }
 done:;
