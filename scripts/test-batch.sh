@@ -380,11 +380,19 @@ check_scale() {   # check_scale ADDR OUTPUT
 if tb_group restart; then
 # skip is human-only: fn.py skip refuses without --human (exit 2, row unchanged); batch.sh parks (never skips) a row whose Opus retry ended without a result
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp
-SROW=$(python3 -I scripts/fn.py peek); nskip0=$(grep -c '| skip |' docs/QUEUE.md)
+SROW=$(python3 -I scripts/fn.py peek)
+# the port-row guard would reject the stub's attempt of a row with a port_verified/port_pending row before the retry path
+# runs (0x150BA0, 2026-12-26): the scenario's setup (after run's reset) commits the row without its port rows
+setup_retrypark() {
+  local su f; su=$(printf 'fun_%08x' "$SROW")
+  for f in config/port_verified.tsv config/port_pending.tsv; do [ -f "$f" ] && { grep -v -P "^$su\t" "$f" > "$f.tb"; mv "$f.tb" "$f"; }; done
+  [ -n "$(git status --porcelain config/)" ] && git commit -qam "test: no port row for $SROW"; return 0
+}
+nskip0=$(grep -c '| skip |' docs/QUEUE.md)
 python3 -I scripts/fn.py skip "$SROW" "test" >/dev/null 2>&1; rc=$?
 [ "$rc" = 2 ] && [ "$(python3 -I scripts/fn.py status "$SROW")" = todo ] && ok "fn.py skip without --human refused (exit 2, row still todo)" || bad "fn.py skip without --human: exit $rc, status $(python3 -I scripts/fn.py status "$SROW")"
 python3 -I scripts/fn.py skip "$SROW" "test" --human >/dev/null 2>&1 && [ "$(python3 -I scripts/fn.py status "$SROW")" = skip ] && ok "fn.py skip --human marks the row skip" || bad "fn.py skip --human did not mark $SROW skip"
-RUN_OPUS_MAX=1 run retrypark 1 "fail96 none" 0
+RUN_OPUS_MAX=1 run retrypark 1 "fail96 none" 0 setup_retrypark
 check_scale "$SROW" "$LAST_OUT"
 echo "$LAST_OUT" | grep -q "escalating $SROW" && ok "96% failure escalated to the Opus retry" || bad "no 'escalating $SROW' line"
 [ "$(python3 -I scripts/fn.py status "$SROW")" = parked ] && ok "retry without a result: row parked" || bad "row $SROW status $(python3 -I scripts/fn.py status "$SROW"), expected parked"
@@ -1076,10 +1084,11 @@ if tb_group permute; then
 mapfile -t PC < <(PERM_MIN=95 python3 -I scripts/parked_perm.py --list | cut -f1 | head -4)
 if [ ${#PC[@]} = 4 ]; then
   PT=build/permuter/parked_tried.tsv; mkdir -p build/permuter; rm -f "$BASE/pt.bak"; [ -f $PT ] && cp $PT "$BASE/pt.bak"
-  { printf '%s\t2026-12-06\tbest 40 (0.5h)\tbase 100\tturn 1\n' "${PC[0]}"     # improved: due a second turn
-    printf '%s\t2026-12-06\tbest 100 (0.5h)\tbase 100\tturn 1\n' "${PC[1]}"    # no gain: done
-    printf '%s\t2026-11-24\tbest 40 (3h)\n' "${PC[2]}"                         # before turns (3 h run): done
-    printf '%s\t2026-12-06\tbest 40 (0.5h)\tbase 100\tturn 1\n%s\t2026-12-06\tbest 30 (2h)\tbase 40\tturn 2\n' "${PC[3]}" "${PC[3]}"; } >> $PT
+  D=$(date +%F)   # records dated today: no PERM-region commit is newer than them (regions turns, parked_perm.py)
+  { printf '%s\t%s\tbest 40 (0.5h)\tbase 100\tturn 1\n' "${PC[0]}" "$D"     # improved: due a second turn
+    printf '%s\t%s\tbest 100 (0.5h)\tbase 100\tturn 1\n' "${PC[1]}" "$D"    # no gain: done
+    printf '%s\t%s\tbest 40 (3h)\n' "${PC[2]}" "$D"                         # before turns (3 h run): done
+    printf '%s\t%s\tbest 40 (0.5h)\tbase 100\tturn 1\n%s\t%s\tbest 30 (2h)\tbase 40\tturn 2\n' "${PC[3]}" "$D" "${PC[3]}" "$D"; } >> $PT
   L=$(PERM_MIN=95 PARKED_H2=2 python3 -I scripts/parked_perm.py --list)
   [ "$(echo "$L" | grep 'turn 2' | cut -f1)" = "${PC[0]}" ] && ok "second turn due for ${PC[0]} only (improved 100 -> 40)" || bad "second-turn rows: $(echo "$L" | grep 'turn 2' | cut -f1 | tr '\n' ' ')"
   [ "$(echo "$L" | tail -1 | cut -f1)" = "${PC[0]}" ] && ok "second turns after every first turn" || bad "last candidate $(echo "$L" | tail -1 | cut -f1), not ${PC[0]}"
@@ -1234,20 +1243,21 @@ git log --format=%s "$WTHEAD"..HEAD | grep -q '^wip: test pass-through finding' 
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -f build/portfixes/baseline.json
 python3 -I scripts/portfixes.py baseline
 PV=$(cut -f1 config/port_verified.tsv | grep -v '^#' | grep -E '^fun_[0-9a-f]{8}$' | while read -r u; do [ -f "nonmatching/$u.c" ] && [ ! -f "src/$u.c" ] && { echo "$u"; break; }; done)
-RA=$(grep -v '^#' config/port_recomp.tsv | head -1 | cut -f1); RF=$(printf 'FUN_%08x' "$RA")
+RA=$(grep -v '^#' config/port_recomp.tsv | grep . | head -1 | cut -f1); RF=; [ -n "$RA" ] && RF=$(printf 'FUN_%08x' "$RA")   # no recomp stand-in left: that case is skipped
 printf '#include "symbols.h"\nvoid tb_portcompile(void) { tb_undeclared_fn(1); }\n' > src/fun_7ffff000.c
-printf 'void %s(void) { }\n' "$RF" > src/fun_7ffff010.c
+[ -n "$RF" ] && printf 'void %s(void) { }\n' "$RF" > src/fun_7ffff010.c
 printf 'void FUN_00128ee0(unsigned int seed) { (void)seed; }\n' > src/fun_7ffff020.c
 cp "nonmatching/$PV.c" "src/$PV.c"
-git add src/fun_7ffff000.c src/fun_7ffff010.c src/fun_7ffff020.c "src/$PV.c"; git commit -qm "wip: test port checks"
+git add src/fun_7ffff000.c src/fun_7ffff020.c "src/$PV.c"; [ -n "$RF" ] && git add src/fun_7ffff010.c; git commit -qm "wip: test port checks"
 out=$(T python3 -I scripts/portfixes.py record tbport 2>&1); rc=$?
 rows=$(git show HEAD:config/port_fixes.tsv 2>/dev/null | grep -v '^#' | grep -P '\ttbport\t')
 [ "$rc" = 0 ] && ok "record exits 0 with port-check findings" || bad "record exit $rc: $(echo "$out" | tail -2)"
 echo "$rows" | grep -qP '\tsrc/fun_7ffff000.c\t-\tport-compile\ttb_undeclared_fn\t' && ok "port-compile row (call without a declaration)" || bad "no port-compile row: $(echo "$out" | tail -3)"
-echo "$rows" | grep -qP "\tsrc/fun_7ffff010.c\t$RF\tport-recomp-dup\t" && ok "port-recomp-dup row ($RF)" || bad "no port-recomp-dup row for $RF"
+if [ -n "$RF" ]; then echo "$rows" | grep -qP "\tsrc/fun_7ffff010.c\t$RF\tport-recomp-dup\t" && ok "port-recomp-dup row ($RF)" || bad "no port-recomp-dup row for $RF"; NPC=4
+else ok "port-recomp-dup: no row in config/port_recomp.tsv, case skipped"; NPC=3; fi
 echo "$rows" | grep -qP '\tsrc/fun_7ffff020.c\tFUN_00128ee0\tport-host-dup\tport/sdk/pure/libc.c\t' && ok "port-host-dup row (FUN_00128ee0, libc.c)" || bad "no port-host-dup row"
 echo "$rows" | grep -qP "\tsrc/$PV.c\t-\tport-verified-replaced\t$PV\t" && ok "port-verified-replaced row ($PV)" || bad "no port-verified-replaced row for $PV"
-[ "$(echo "$rows" | grep -cP '\tport-[a-z-]+\t')" = 4 ] && ok "exactly four port-check rows (the stub's census findings, e.g. reads for the parameterless recomp stand-in, are listed too)" || bad "$(echo "$rows" | grep -cP '\tport-[a-z-]+\t') port-check rows"
+[ "$(echo "$rows" | grep -cP '\tport-[a-z-]+\t')" = "$NPC" ] && ok "exactly $NPC port-check rows (the stub's census findings, e.g. reads for the parameterless recomp stand-in, are listed too)" || bad "$(echo "$rows" | grep -cP '\tport-[a-z-]+\t') port-check rows"
 git log --format=%s -3 | grep -q '^wip: test port checks' && git log -1 --format=%s | grep -q '^port: fixes list after tbport ([0-9]* new findings)' && ok "list committed after the commit, which stands" || bad "commits: $(git log --format=%s -3 | tr '\n' ';')"
 out2=$(T python3 -I scripts/portfixes.py record tbport2 2>&1)
 echo "$out2" | grep -q 'tbport2: 0 new findings' && ok "second record: nothing new (no duplicate rows)" || bad "second record: $(echo "$out2" | tail -2)"
