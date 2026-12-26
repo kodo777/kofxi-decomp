@@ -15,6 +15,14 @@ exit 1 with the reason on stderr when nothing qualifies (the caller reports a FA
   region     scripts/test-perm-regions.sh: a matched one-function unit that includes symbols.h and has a call statement on one line at
              the function's top level (4 spaces, `...(...);`, not a declaration or a return); smallest unit first.
              -> ADDR UNIT STATEMENT N
+  alias      scripts/test-batch.sh (group alias): an address inside a struct/array global of include/*.h (scripts/structguard.py's
+             ranges), not its start and with no symbol of its own: a symbol there is what the struct alias guard refuses.
+             -> ADDR GLOBAL N
+  declorder  scripts/test-batch.sh (group portfix): a function defined in src/ with integer and float parameters (the census's own
+             parser), and another matched unit to append a declaration to; PARAMS is the definition's list with its first integer and
+             first float parameter swapped (census decl-order).  -> FUNC RET PARAMS TARGET_UNIT N
+  hostfn     scripts/test-batch.sh (group portfix): a FUN_<addr> function the port's platform layer defines (scripts/portunit.py
+             host_functions).  -> FUNC FILE N
 """
 import collections, os, re, subprocess, sys
 
@@ -128,7 +136,43 @@ def region():
     return [hex(a), u, l, len(cand)]
 
 
+def alias():
+    sys.path.insert(0, 'scripts'); import structguard as SG
+    Rg, M = SG.load(); used = {int(c[0], 16) for c in tsv('calib/symbols.tsv') if c[0].startswith('0x')}; cand = []
+    for st, e, n, t, c, es, h in Rg:
+        a = next((x for x in range(st + 1, min(e, st + 64)) if x not in used), None)
+        if a is not None and e - st > 1: cand.append((st, a, n))
+    if not cand: sys.exit('alias: no struct/array global of include/*.h with a free address inside')
+    st, a, n = cand[0]
+    return [hex(a), n, len(cand)]
+
+
+def declorder():
+    sys.path.insert(0, 'scripts'); import passthrough_census as PC
+    def fl(p): return re.search(r'\b(float|double)\b', p) and '*' not in p
+    defs, units = {}, sorted(f for f in os.listdir('src') if re.fullmatch(r'fun_[0-9a-f]{8}\.c', f))
+    for f in units:
+        for name, ret, params, body in PC.defs_in('src/' + f):
+            if '...' in ''.join(params) or any('(' in q or '[' in q for q in params): continue
+            i = next((k for k, q in enumerate(params) if not fl(q)), None); j = next((k for k, q in enumerate(params) if fl(q)), None)
+            if i is None or j is None or name in defs: continue
+            sw = list(params); sw[i], sw[j] = sw[j], sw[i]
+            defs[name] = (f, ret, ', '.join(sw))
+    if not defs: sys.exit('declorder: no function in src/ with both integer and float parameters')
+    name = sorted(defs)[0]; f, ret, pl = defs[name]
+    target = next(u for u in units if u != f)
+    return [name, ret, pl, target[:-2], len(defs)]
+
+
+def hostfn():
+    sys.path.insert(0, 'scripts'); import portunit as PU
+    H = {n: p for n, p in PU.host_functions().items() if re.fullmatch(r'FUN_[0-9a-f]{8}', n)}
+    if not H: sys.exit('hostfn: the platform layer (port/**.c) defines no FUN_<addr> function')
+    n = sorted(H)[0]
+    return [n, H[n], len(H)]
+
+
 if __name__ == '__main__':
-    K = {'pguard': pguard, 'colortier': colortier, 'rename': rename, 'region': region}
+    K = {'pguard': pguard, 'colortier': colortier, 'rename': rename, 'region': region, 'alias': alias, 'declorder': declorder, 'hostfn': hostfn}
     if len(sys.argv) != 2 or sys.argv[1] not in K: print(__doc__, file=sys.stderr); sys.exit(2)
     print('\t'.join(str(x) for x in K[sys.argv[1]]()))

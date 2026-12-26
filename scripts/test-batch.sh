@@ -258,8 +258,9 @@ case "$act" in
             echo "x" > docs/STRAYDOC.md; printf 'fun_00000000\t1\tset by an agent\n' >> config/gap_pad.tsv
             git add docs/MATCHING-TIPS.md docs/LOG.md docs/STRAYDOC.md config/gap_pad.tsv; git commit -qm "wip: test doc commit" >/dev/null 2>&1;;
   scratch)  echo note > build/scratch/note.txt;;
-  ptfind)   printf '#if 0\nextern float gfx_nextLayerDepth(int fl, float f, int sel); /* test: a reordered declaration (census decl-order; textual, so #if 0 keeps the image) */\n#endif\n' >> src/fun_0015ab90.c
-            git add src/fun_0015ab90.c; git commit -qm "wip: test pass-through finding" >/dev/null 2>&1;;
+  ptfind)   IFS=$'\t' read -r pf pr pp pu _ < <(python3 -I scripts/tb_pick.py declorder)   # a function with int and float parameters, by property
+            printf '#if 0\nextern %s %s(%s); /* test: a reordered declaration (census decl-order; textual, so #if 0 keeps the image) */\n#endif\n' "$pr" "$pf" "$pp" >> "src/$pu.c"
+            git add "src/$pu.c"; git commit -qm "wip: test pass-through finding" >/dev/null 2>&1;;
   naming)   ctx=$(printf '%s' "$*" | sed -n 's/.*Read \([^ ]*\) and follow.*/\1/p'); out=$(printf '%s' "$*" | sed -n 's/.*proposals to \([^ ]*\) and nothing.*/\1/p')
             a=$(grep -m1 -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | grep -o '0x[0-9a-f]*'); b=$(grep -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | sed -n 2p | grep -o '0x[0-9a-f]*')
             printf '%s\ttest_namedByStub\tguess\tstub description\n0x1\tbad name\tguess\tx\n%s\ttest_namedAlt\tguess\tsecond caller\n' "$a" "$b" > "$out";;
@@ -438,8 +439,10 @@ rm -f "$BASE/actions.pid"
 fi  # restart
 if tb_group alias; then
 # struct alias guard (scripts/structguard.py): an uncommitted alias row (interrupted attempt) is dropped and the batch runs; a committed one stops pre-flight
-setup_aliasleft() { printf '0x9bdc9d\tg_test_alias\t-\n' >> calib/symbols.tsv; echo 'extern unsigned char g_test_alias;' >> src/symbols.h; }
-setup_aliascommit() { printf '0x9bdc9d\tg_test_alias\t-\n' >> calib/symbols.tsv && git commit -qam "test: alias inside g_sides"; }
+# the address: inside a struct/array global, picked by property (scripts/tb_pick.py alias)
+ALA=$(python3 -I scripts/tb_pick.py alias | cut -f1); [ -n "$ALA" ] || bad "alias fixture: $(python3 -I scripts/tb_pick.py alias 2>&1 >/dev/null)"
+setup_aliasleft() { printf '%s\tg_test_alias\t-\n' "$ALA" >> calib/symbols.tsv; echo 'extern unsigned char g_test_alias;' >> src/symbols.h; }
+setup_aliascommit() { printf '%s\tg_test_alias\t-\n' "$ALA" >> calib/symbols.tsv && git commit -qam "test: alias inside a struct global"; }
 run aliasleft 1 "none" 0 setup_aliasleft
 echo "$LAST_OUT" | grep -q 'DROPPED uncommitted alias g_test_alias' && ok "uncommitted alias dropped (logged)" || bad "no 'DROPPED uncommitted alias' line"
 grep -q g_test_alias calib/symbols.tsv src/symbols.h && bad "alias still in calib/symbols.tsv or src/symbols.h" || ok "alias row and extern removed"
@@ -1243,7 +1246,8 @@ if tb_group portfix; then
 # address and the agent's commit, and commits the list; the agent's commit stands; nothing stops the batch
 run portfix 2 "ptfind none" 0
 P1=$(echo "$LAST_OUT" | grep -o '^\[1/2\] 0x[0-9a-f]*' | cut -d' ' -f2)
-row=$(git show HEAD:config/port_fixes.tsv 2>/dev/null | grep -v '^#' | grep -P '\tsrc/fun_0015ab90.c\tgfx_nextLayerDepth\tdecl-order\tgfx_nextLayerDepth\t')
+IFS=$'\t' read -r PTF _ _ PTU _ < <(python3 -I scripts/tb_pick.py declorder)   # the stub's ptfind declaration (same pick)
+row=$(git show HEAD:config/port_fixes.tsv 2>/dev/null | grep -v '^#' | grep -P "\tsrc/$PTU.c\t$PTF\tdecl-order\t$PTF\t")
 [ -n "$row" ] && ok "finding listed in config/port_fixes.tsv (committed)" || bad "no decl-order row in HEAD:config/port_fixes.tsv"
 [ "$(echo "$row" | grep -c .)" = 1 ] && ok "listed once" || bad "listed $(echo "$row" | grep -c .) times"
 [ -n "$P1" ] && [ "$(echo "$row" | cut -f2)" = "$P1" ] && ok "labelled with item 1 ($P1)" || bad "label '$(echo "$row" | cut -f2)', expected item 1 '$P1'"
@@ -1261,7 +1265,8 @@ PV=$(cut -f1 config/port_verified.tsv | grep -v '^#' | grep -E '^fun_[0-9a-f]{8}
 RA=$(grep -v '^#' config/port_recomp.tsv | grep . | head -1 | cut -f1); RF=; [ -n "$RA" ] && RF=$(printf 'FUN_%08x' "$RA")   # no recomp stand-in left: that case is skipped
 printf '#include "symbols.h"\nvoid tb_portcompile(void) { tb_undeclared_fn(1); }\n' > src/fun_7ffff000.c
 [ -n "$RF" ] && printf 'void %s(void) { }\n' "$RF" > src/fun_7ffff010.c
-printf 'void FUN_00128ee0(unsigned int seed) { (void)seed; }\n' > src/fun_7ffff020.c
+IFS=$'\t' read -r HF HFF _ < <(python3 -I scripts/tb_pick.py hostfn)   # a host-defined function, by property
+printf 'void %s(void) { }\n' "$HF" > src/fun_7ffff020.c
 cp "nonmatching/$PV.c" "src/$PV.c"
 git add src/fun_7ffff000.c src/fun_7ffff020.c "src/$PV.c"; [ -n "$RF" ] && git add src/fun_7ffff010.c; git commit -qm "wip: test port checks"
 out=$(T python3 -I scripts/portfixes.py record tbport 2>&1); rc=$?
@@ -1270,7 +1275,7 @@ rows=$(git show HEAD:config/port_fixes.tsv 2>/dev/null | grep -v '^#' | grep -P 
 echo "$rows" | grep -qP '\tsrc/fun_7ffff000.c\t-\tport-compile\ttb_undeclared_fn\t' && ok "port-compile row (call without a declaration)" || bad "no port-compile row: $(echo "$out" | tail -3)"
 if [ -n "$RF" ]; then echo "$rows" | grep -qP "\tsrc/fun_7ffff010.c\t$RF\tport-recomp-dup\t" && ok "port-recomp-dup row ($RF)" || bad "no port-recomp-dup row for $RF"; NPC=4
 else ok "port-recomp-dup: no row in config/port_recomp.tsv, case skipped"; NPC=3; fi
-echo "$rows" | grep -qP '\tsrc/fun_7ffff020.c\tFUN_00128ee0\tport-host-dup\tport/sdk/pure/libc.c\t' && ok "port-host-dup row (FUN_00128ee0, libc.c)" || bad "no port-host-dup row"
+[ -n "$HF" ] && echo "$rows" | grep -qP "\tsrc/fun_7ffff020.c\t$HF\tport-host-dup\t$HFF\t" && ok "port-host-dup row ($HF, $HFF)" || bad "no port-host-dup row (${HF:-no host function picked})"
 echo "$rows" | grep -qP "\tsrc/$PV.c\t-\tport-verified-replaced\t$PV\t" && ok "port-verified-replaced row ($PV)" || bad "no port-verified-replaced row for $PV"
 [ "$(echo "$rows" | grep -cP '\tport-[a-z-]+\t')" = "$NPC" ] && ok "exactly $NPC port-check rows (the stub's census findings, e.g. reads for the parameterless recomp stand-in, are listed too)" || bad "$(echo "$rows" | grep -cP '\tport-[a-z-]+\t') port-check rows"
 git log --format=%s -3 | grep -q '^wip: test port checks' && git log -1 --format=%s | grep -q '^port: fixes list after tbport ([0-9]* new findings)' && ok "list committed after the commit, which stands" || bad "commits: $(git log --format=%s -3 | tr '\n' ';')"
