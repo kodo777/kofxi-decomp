@@ -69,8 +69,12 @@ def main(a):
     for a in take('sibling', 1, lambda a: a in sib): roles.append((a, 'sibling', 'deferred', None))
     for a, p in zip(take('structural', 4, lambda a: kind.get(a) == 'structural', lambda a: a in sib), PCT['structural']):
         roles.append((a, 'structural', 'parked', p))
-    # 0x3034B0 first when open: the colortier scenario's checks are about that row (its 3 prologue argument moves, a parameter pair)
-    for a, p in zip(take('register', 4, lambda a: kind.get(a) == 'register', lambda a: a == 0x3034B0), PCT['register']): roles.append((a, 'register', 'parked', p))
+    # rows whose function has a named parameter first: the colortier scenario picks one of them (scripts/tb_pick.py colortier)
+    def named_param(a):
+        f = 'nonmatching/fun_%08x.c' % a
+        d = re.search(r'^\w[^\n]*\bFUN_%08x\(([^()]*)\)\s*\n\{' % a, open(f).read(), re.M) if os.path.exists(f) else None
+        return bool(d and d.group(1).strip() not in ('', 'void'))
+    for a, p in zip(take('register', 4, lambda a: kind.get(a) == 'register', named_param), PCT['register']): roles.append((a, 'register', 'parked', p))
     for a in take('todo', NTODO, lambda a: True): roles.append((a, 'todo', 'todo', None))
     if missing:
         print('tb_fixture: cannot fill the fixture (%d open rows with an attempt):' % len(opened), file=sys.stderr)

@@ -265,7 +265,8 @@ def solve(addr, rounds, log):
         cur = os.path.join(d, u + '.c'); open(cur, 'w').write(text)
         j = os.path.join(WORK, u + '.json')
         if os.path.exists(j): os.remove(j)
-        p = subprocess.run([PY, '-I', os.path.join(R, 'scripts/colorsolve.py'), '0x%x' % addr, '--src', cur, '--json', j], capture_output=True, text=True, cwd=R)
+        p = subprocess.run([PY, '-I', os.environ.get('COLORSOLVE') or os.path.join(R, 'scripts/colorsolve.py'), '0x%x' % addr, '--src', cur, '--json', j],
+                           capture_output=True, text=True, cwd=R)   # COLORSOLVE: a stand-in script (scripts/test-batch.sh)
         if not os.path.exists(j):
             log.append('  round %d: colorsolve failed: %s' % (rnd + 1, (p.stdout + p.stderr).strip()[-200:])); break
         sg = json.load(open(j))

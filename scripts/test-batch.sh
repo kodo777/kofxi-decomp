@@ -258,8 +258,9 @@ case "$act" in
             echo "x" > docs/STRAYDOC.md; printf 'fun_00000000\t1\tset by an agent\n' >> config/gap_pad.tsv
             git add docs/MATCHING-TIPS.md docs/LOG.md docs/STRAYDOC.md config/gap_pad.tsv; git commit -qm "wip: test doc commit" >/dev/null 2>&1;;
   scratch)  echo note > build/scratch/note.txt;;
-  ptfind)   printf '#if 0\nextern float gfx_nextLayerDepth(int fl, float f, int sel); /* test: a reordered declaration (census decl-order; textual, so #if 0 keeps the image) */\n#endif\n' >> src/fun_0015ab90.c
-            git add src/fun_0015ab90.c; git commit -qm "wip: test pass-through finding" >/dev/null 2>&1;;
+  ptfind)   IFS=$'\t' read -r pf pr pp pu _ < <(python3 -I scripts/tb_pick.py declorder)   # a function with int and float parameters, by property
+            printf '#if 0\nextern %s %s(%s); /* test: a reordered declaration (census decl-order; textual, so #if 0 keeps the image) */\n#endif\n' "$pr" "$pf" "$pp" >> "src/$pu.c"
+            git add "src/$pu.c"; git commit -qm "wip: test pass-through finding" >/dev/null 2>&1;;
   naming)   ctx=$(printf '%s' "$*" | sed -n 's/.*Read \([^ ]*\) and follow.*/\1/p'); out=$(printf '%s' "$*" | sed -n 's/.*proposals to \([^ ]*\) and nothing.*/\1/p')
             a=$(grep -m1 -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | grep -o '0x[0-9a-f]*'); b=$(grep -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | sed -n 2p | grep -o '0x[0-9a-f]*')
             printf '%s\ttest_namedByStub\tguess\tstub description\n0x1\tbad name\tguess\tx\n%s\ttest_namedAlt\tguess\tsecond caller\n' "$a" "$b" > "$out";;
@@ -438,8 +439,10 @@ rm -f "$BASE/actions.pid"
 fi  # restart
 if tb_group alias; then
 # struct alias guard (scripts/structguard.py): an uncommitted alias row (interrupted attempt) is dropped and the batch runs; a committed one stops pre-flight
-setup_aliasleft() { printf '0x9bdc9d\tg_test_alias\t-\n' >> calib/symbols.tsv; echo 'extern unsigned char g_test_alias;' >> src/symbols.h; }
-setup_aliascommit() { printf '0x9bdc9d\tg_test_alias\t-\n' >> calib/symbols.tsv && git commit -qam "test: alias inside g_sides"; }
+# the address: inside a struct/array global, picked by property (scripts/tb_pick.py alias)
+ALA=$(python3 -I scripts/tb_pick.py alias | cut -f1); [ -n "$ALA" ] || bad "alias fixture: $(python3 -I scripts/tb_pick.py alias 2>&1 >/dev/null)"
+setup_aliasleft() { printf '%s\tg_test_alias\t-\n' "$ALA" >> calib/symbols.tsv; echo 'extern unsigned char g_test_alias;' >> src/symbols.h; }
+setup_aliascommit() { printf '%s\tg_test_alias\t-\n' "$ALA" >> calib/symbols.tsv && git commit -qam "test: alias inside a struct global"; }
 run aliasleft 1 "none" 0 setup_aliasleft
 echo "$LAST_OUT" | grep -q 'DROPPED uncommitted alias g_test_alias' && ok "uncommitted alias dropped (logged)" || bad "no 'DROPPED uncommitted alias' line"
 grep -q g_test_alias calib/symbols.tsv src/symbols.h && bad "alias still in calib/symbols.tsv or src/symbols.h" || ok "alias row and extern removed"
@@ -605,16 +608,28 @@ out=$(T env COLOR_TIER_MIN=5 COLORTIER="$BASE/ct/stub.sh" CLAIMCHECK=true PATH="
 grep -q "^stub --max-min 5" "$BASE/ct/calls" && [ "$rc" = 0 ] && ok "pre-flight runs the colouring tier (COLOR_TIER_MIN=5)" || bad "colouring tier not run in pre-flight (exit $rc, calls: $(cat "$BASE/ct/calls" 2>/dev/null))"
 out=$(T env COLOR_TIER_MIN=5 COLORTIER="$BASE/ct/stub.sh" STUB_RC=3 CLAIMCHECK=true PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= scripts/batch.sh 0 2>&1); rc=$?
 [ "$rc" = 3 ] && ok "colouring tier exit 3 (not restored) stops the batch (exit 3)" || bad "colouring tier exit 3: batch exit $rc"
-# colortier.py itself on one row (a parameter pair: reported, no variant compiled), recorded once per version of the attempt
+# colortier.py itself on one row, recorded once per version of the attempt. The row is picked by property (scripts/tb_pick.py colortier;
+# no fixed address): the first open register-only candidate (colortier.py --list) whose function has a named parameter; colorsolve is a stand-in
+# (COLORSOLVE) that reports one pair "that parameter before another name", so the parameter path (reported, no variant compiled) runs
+# whatever the real rows' pairs are
 git reset -q --hard "$WTHEAD"; rm -f build/colortier.tsv
-CT=0x3034b0
-if [ "$(q_status "$CT")" = parked ]; then
-  cout=$(T python3 -I scripts/colortier.py "$CT" --rounds 1 2>&1); crc=$?
+cat > "$BASE/ct/colorsolve.py" <<'CSEOF'
+import json, re, sys
+a = sys.argv[1:]; addr = int(a[0], 16); src = open(a[a.index('--src') + 1]).read(); out = a[a.index('--json') + 1]
+m = re.search(r'^\w[^\n]*\bFUN_%08x\(([^()]*)\)\s*\n\{' % addr, src, re.M)
+ps = [re.search(r'(\w+)\s*$', q.strip()).group(1) for q in m.group(1).split(',')] if m and m.group(1).strip() not in ('', 'void') else []
+sg = [{'func': 'FUN_%08x' % addr, 'kind': 'decl-before', 'x': ps[0], 'y': 'stub_y'}] if ps else []
+json.dump({'errors': [], 'suggestions': sg}, open(out, 'w'))
+CSEOF
+CTP=$(python3 -I scripts/tb_pick.py colortier 2>&1); CT=$(echo "$CTP" | grep -oE '^0x[0-9a-f]+')
+if [ -n "$CT" ]; then
+  CU=$(python3 -I scripts/fn.py unitof "$CT"); CX=$(printf '0x%X' "$CT")
+  cout=$(T env COLORSOLVE="$BASE/ct/colorsolve.py" python3 -I scripts/colortier.py "$CT" --rounds 1 2>&1); crc=$?
   echo "$cout" | sed 's/^/    | /' | head -2
-  [ "$crc" = 0 ] && echo "$cout" | grep -q "^0x3034B0: no match" && grep -q 'a parameter' build/colortier/fun_003034b0.txt && ok "colortier: parameter pair reported, no match, exit 0" || bad "colortier on $CT: exit $crc, $(echo "$cout" | tail -1)"
-  grep -q "^$CT	" build/colortier.tsv && ! python3 -I scripts/colortier.py --list | grep -q "^$CT" && ok "colortier: the tried attempt is not listed again" || bad "colortier: $CT not recorded or still listed"
+  [ "$crc" = 0 ] && echo "$cout" | grep -q "^$CX: no match" && grep -q 'a parameter' "build/colortier/$CU.txt" && ok "colortier ($CX): parameter pair reported, no match, exit 0" || bad "colortier on $CT: exit $crc, $(echo "$cout" | tail -1)"
+  grep -q "^$CT	" build/colortier.tsv && ! python3 -I scripts/colortier.py --list | grep -q "^$CT	" && ok "colortier: the tried attempt is not listed again" || bad "colortier: $CT not recorded or still listed"
   [ -z "$(git status --porcelain)" ] && ok "tree clean after colortier" || bad "tree dirty after colortier"
-else bad "colortier test row $CT is $(q_status "$CT"), not parked"; fi
+else bad "colortier fixture: $CTP"; fi
 
 fi  # parked
 if tb_group merge; then
@@ -1102,7 +1117,10 @@ mapfile -t PC < <(PERM_MIN=95 python3 -I scripts/parked_perm.py --list | grep -v
 if [ ${#PC[@]} = 3 ]; then
   RT=build/permuter/runs.tsv; rm -f "$BASE/rt.bak" "$BASE/pq.bak"; [ -f $RT ] && cp $RT "$BASE/rt.bak"; cp build/permuter_queue.tsv "$BASE/pq.bak" 2>/dev/null
   [ -s $RT ] || printf 'start\tend\tsecs\tname\ttier\tturn\thours\tjobs\tbase\tbest\n' > $RT
-  q() { printf '2026-12-15 00:51:30\t2026-12-15 02:51:30\t7200\tFUN_%08x\tqueue\t-\t2\t3\t%s\t%s\n' "$1" "$2" "$3"; }
+  # runs dated now (as the parked-turn records above): a PERM-region commit newer than a row's latest run gives it one more turn
+  # (parked_perm.py regions), so a fixed past date made a row with PERM regions come back (0x330970 on 2026-12-27)
+  QS=$(date -d '-2 hours' '+%F %T'); QE=$(date '+%F %T')
+  q() { printf '%s\t%s\t7200\tFUN_%08x\tqueue\t-\t2\t3\t%s\t%s\n' "$QS" "$QE" "$1" "$2" "$3"; }
   { q "${PC[0]}" 245 10; q "${PC[1]}" 100 none; } >> $RT
   printf 'FUN_%08x\tfun_%08x\n' "${PC[2]}" "${PC[2]}" >> build/permuter_queue.tsv
   L=$(PERM_MIN=95 PARKED_H2=2 python3 -I scripts/parked_perm.py --list)
@@ -1228,7 +1246,8 @@ if tb_group portfix; then
 # address and the agent's commit, and commits the list; the agent's commit stands; nothing stops the batch
 run portfix 2 "ptfind none" 0
 P1=$(echo "$LAST_OUT" | grep -o '^\[1/2\] 0x[0-9a-f]*' | cut -d' ' -f2)
-row=$(git show HEAD:config/port_fixes.tsv 2>/dev/null | grep -v '^#' | grep -P '\tsrc/fun_0015ab90.c\tgfx_nextLayerDepth\tdecl-order\tgfx_nextLayerDepth\t')
+IFS=$'\t' read -r PTF _ _ PTU _ < <(python3 -I scripts/tb_pick.py declorder)   # the stub's ptfind declaration (same pick)
+row=$(git show HEAD:config/port_fixes.tsv 2>/dev/null | grep -v '^#' | grep -P "\tsrc/$PTU.c\t$PTF\tdecl-order\t$PTF\t")
 [ -n "$row" ] && ok "finding listed in config/port_fixes.tsv (committed)" || bad "no decl-order row in HEAD:config/port_fixes.tsv"
 [ "$(echo "$row" | grep -c .)" = 1 ] && ok "listed once" || bad "listed $(echo "$row" | grep -c .) times"
 [ -n "$P1" ] && [ "$(echo "$row" | cut -f2)" = "$P1" ] && ok "labelled with item 1 ($P1)" || bad "label '$(echo "$row" | cut -f2)', expected item 1 '$P1'"
@@ -1246,7 +1265,8 @@ PV=$(cut -f1 config/port_verified.tsv | grep -v '^#' | grep -E '^fun_[0-9a-f]{8}
 RA=$(grep -v '^#' config/port_recomp.tsv | grep . | head -1 | cut -f1); RF=; [ -n "$RA" ] && RF=$(printf 'FUN_%08x' "$RA")   # no recomp stand-in left: that case is skipped
 printf '#include "symbols.h"\nvoid tb_portcompile(void) { tb_undeclared_fn(1); }\n' > src/fun_7ffff000.c
 [ -n "$RF" ] && printf 'void %s(void) { }\n' "$RF" > src/fun_7ffff010.c
-printf 'void FUN_00128ee0(unsigned int seed) { (void)seed; }\n' > src/fun_7ffff020.c
+IFS=$'\t' read -r HF HFF _ < <(python3 -I scripts/tb_pick.py hostfn)   # a host-defined function, by property
+printf 'void %s(void) { }\n' "$HF" > src/fun_7ffff020.c
 cp "nonmatching/$PV.c" "src/$PV.c"
 git add src/fun_7ffff000.c src/fun_7ffff020.c "src/$PV.c"; [ -n "$RF" ] && git add src/fun_7ffff010.c; git commit -qm "wip: test port checks"
 out=$(T python3 -I scripts/portfixes.py record tbport 2>&1); rc=$?
@@ -1255,7 +1275,7 @@ rows=$(git show HEAD:config/port_fixes.tsv 2>/dev/null | grep -v '^#' | grep -P 
 echo "$rows" | grep -qP '\tsrc/fun_7ffff000.c\t-\tport-compile\ttb_undeclared_fn\t' && ok "port-compile row (call without a declaration)" || bad "no port-compile row: $(echo "$out" | tail -3)"
 if [ -n "$RF" ]; then echo "$rows" | grep -qP "\tsrc/fun_7ffff010.c\t$RF\tport-recomp-dup\t" && ok "port-recomp-dup row ($RF)" || bad "no port-recomp-dup row for $RF"; NPC=4
 else ok "port-recomp-dup: no row in config/port_recomp.tsv, case skipped"; NPC=3; fi
-echo "$rows" | grep -qP '\tsrc/fun_7ffff020.c\tFUN_00128ee0\tport-host-dup\tport/sdk/pure/libc.c\t' && ok "port-host-dup row (FUN_00128ee0, libc.c)" || bad "no port-host-dup row"
+[ -n "$HF" ] && echo "$rows" | grep -qP "\tsrc/fun_7ffff020.c\t$HF\tport-host-dup\t$HFF\t" && ok "port-host-dup row ($HF, $HFF)" || bad "no port-host-dup row (${HF:-no host function picked})"
 echo "$rows" | grep -qP "\tsrc/$PV.c\t-\tport-verified-replaced\t$PV\t" && ok "port-verified-replaced row ($PV)" || bad "no port-verified-replaced row for $PV"
 [ "$(echo "$rows" | grep -cP '\tport-[a-z-]+\t')" = "$NPC" ] && ok "exactly $NPC port-check rows (the stub's census findings, e.g. reads for the parameterless recomp stand-in, are listed too)" || bad "$(echo "$rows" | grep -cP '\tport-[a-z-]+\t') port-check rows"
 git log --format=%s -3 | grep -q '^wip: test port checks' && git log -1 --format=%s | grep -q '^port: fixes list after tbport ([0-9]* new findings)' && ok "list committed after the commit, which stands" || bad "commits: $(git log --format=%s -3 | tr '\n' ';')"
