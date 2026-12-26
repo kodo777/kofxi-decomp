@@ -995,7 +995,10 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
             return {'args': [val(p, i) for i, p in enumerate(params)], 'mem': m_, 'b': rnd.randrange(len(machs))}
         def mutate(inp):
             n = {'args': list(inp['args']), 'mem': dict(inp['mem']), 'b': inp.get('b', 0) if rnd.random() < .9 else rnd.randrange(len(machs))}
-            fr = sorted(x for x in fn_reads if not (CODE_LO <= x < CODE_HI) and not (STACK_SP - STACK_WINDOW <= x < STACK_SP + 0x400) and not in_shadow(x)); ar = sorted(x for x in all_reads if not in_shadow(x))
+            # EE registers / VU memory / GS privileged (0x10000000..0x13FFFFFF, any segment) are no memory to mutate: their reads are the
+            # MMIO inputs ('io' above); a byte mutation there raised ee.Hardware out of the check (0x312CB0 read 0x10000011, 2026-12-26)
+            hw = lambda x: 0x10000000 <= (x & 0x1FFFFFFF) < 0x14000000
+            fr = sorted(x for x in fn_reads if not (CODE_LO <= x < CODE_HI) and not (STACK_SP - STACK_WINDOW <= x < STACK_SP + 0x400) and not in_shadow(x) and not hw(x)); ar = sorted(x for x in all_reads if not in_shadow(x) and not hw(x))
             if rnd.random() < .05: n['mem']['poll'] = rnd.getrandbits(32)
             if mach.opaque and rnd.random() < .15: n['mem']['rets'] = rets()
             if mmio_rd and rnd.random() < .2:                # EE register reads: a sequence of values, then the base (0: idle)
