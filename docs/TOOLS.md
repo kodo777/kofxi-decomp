@@ -219,8 +219,31 @@ Compiles every `nonmatching/*.c` attempt with the build's CodeWarrior flags (4 i
   0x302F50, 0x304290, 0x3046E0 and 0x20AA20 match (0 register words left; 3-31 without it). No neighbouring function of ours uses double
   and no soft-float call is near them, so there is no file-boundary evidence for a merge. Only a real function definition with a double
   comparison triggers it (also `(double)f < 0` on a float); a `static inline` double helper in an included header (unused), a prototype,
-  a `static const double`, an extern double or a function that only returns its double argument do not. Not used in the tree: the five
-  rows stay open (user decision 2026-12-26; docs/MWCC-LEARNINGS.md).
+  a `static const double`, an extern double or a function that only returns its double argument do not. The five rows match with a
+  dead-stripped stand-in (next section; user decision 2026-12-26).
+
+## Dead-stripped functions (scripts/dstrip.py; 2026-12-26)
+The original linker (mwldps2) dead-strips functions nothing references, but the compiler had compiled them, and a compiled function can
+change the code of the functions after it in the same file (the double state above). A **dead-stripped stand-in** reconstructs such a
+function: compiled into the unit, absent from the image.
+- Form: in front of the function that needs it, a `static` function named `dstrip_<name>` inside `#ifdef __MWERKS__` ... `#endif`, with a
+  comment saying what it stands in for. `static` is required: a global one in several units is a multiple definition at link even in a
+  discarded section. The guard keeps it out of the port (the port's gcc also drops an unused static without a warning).
+- Build: gap.sh passes the object of a source that mentions `dstrip_` through scripts/dstrip.py, which renames the function's `.text`
+  section (mwccgap gives every function its own) to `.dstrip`; the splat linker script's `/DISCARD/ { *(*); }` drops it. A section pragma
+  does not work: with `#pragma define_section` and `__declspec(...)`/`__attribute__((section(...)))` CodeWarrior drops the function before
+  compiling it (no state change), and `#pragma code_seg`/`segment` are ignored.
+- Refusals (the build stops): a unit not listed in **config/dstrip_units.txt** (human-only, a user decision per unit, guarded by batch.sh
+  and commitguard like size_large.txt); a `dstrip_` symbol whose section is not a `.text` of its own (each symbol is mapped by its own
+  section index, so a second pass or a shared section is refused rather than renaming a real function); any reference to it from outside
+  its own section and the `.mwcats` tables. A real function mislabelled `dstrip_` fails `make verify` in every case tested: an undefined
+  reference from its callers, a reference into the discarded section, or the image short of its bytes.
+- Not counted anywhere: it has no address, so labels, the queue, `make progress`, the coverage and address checks and cstarts.py never
+  see it; the census and portunit (static) skip it.
+- filemerge.py keeps one stand-in per merged file: the first in address order stays in front of its unit's function (its state carries
+  on: 0x304290 + 0x3046E0 merged match with one), an identical later one is dropped, a differing one with the same name is refused, and
+  the merged unit takes over the units' entries in config/dstrip_units.txt (mergetier.py commits and restores the file with the merge).
+- Units: fun_0020aa20, fun_00302f50, fun_003034b0, fun_00304290, fun_003046e0 (`static int dstrip_isNegative(double x) { return x < 0; }`).
 CodeWarrior under wibo can pick different registers depending on the size of its process environment. `scripts/gap.sh` therefore runs the compiler with `env -i`, a fixed PATH/HOME and a fixed pad (`GAP_ENV_PAD`, default 930). The checkout path reaches the compiler through argv as well, so gap.sh compiles through a fixed-length symlink (`/tmp/kg-<hash>`); a clone or worktree at another path then builds the same bytes. FUN_00159030 is the one known sensitive function: it matches only with a pad of 696..1160; a full rebuild without the pin differed in that function alone (12 bytes in an interactive shell, 27 with an empty environment). Before the pin a stale object hid it: `make verify` reused the `.o` the batch had built. The permuter's compile.sh (written by scripts/permute_setup.py) runs scripts/gap.sh, so its scores come from the same pipeline: matched FUN_00159030 and FUN_00148890 score 0, while the old direct-wibo compile.sh scored FUN_00159030 at 60 from an interactive shell. diffkind, check_nonmatching and nmref compile through scripts/gap.sh as well since 2026-11-16 (before, diffkind called 0x32CC50 exact while the build scored it 98.5%); `make verify` remains the authority.
 - **Second sensitive function (2026-11-29): fun_0032cc50 (parked, recorded 98.5%).** Its saved attempt is a full match (0 of 96 words differ)
   with `GAP_ENV_PAD` 0..680 and has the s0/s1 swap from 690 up (the default is 930). The same holds for the argv: compiled from a longer
