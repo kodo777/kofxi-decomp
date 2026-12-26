@@ -5322,3 +5322,4 @@
 0x19f420	gfx_endPolygonBatchStub	likely
 0x19f430	gfx_beginPolygonBatchStub	likely
 0x19f730	sys_stopStub	likely
+0x9be8d0	g_9be8d0	-
