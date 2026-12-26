@@ -43,7 +43,7 @@ segments:
       - [0x2E9C0, c, fun_0012e8c0]   # game
       - [0x2E9F0, c, fun_0012e8f0]   # game
       - [0x2EA20, c, fun_0012e920]   # game
-      - [0x2EA30, asm, game_12e930]   # game
+      - [0x2EA30, c, fun_0012e930]   # game
       - [0x2EAC0, c, fun_0012e9c0]   # game
       - [0x2ED30, c, fun_0012ec30]   # game
       - [0x2EE00, c, fun_0012ed00]   # game
@@ -529,7 +529,7 @@ segments:
       - [0x54410, c, fun_00154310]   # game
       - [0x544F0, c, fun_001543f0]   # game
       - [0x54780, c, fun_00154680]   # game
-      - [0x54800, asm, game_154700]   # game
+      - [0x54800, c, fun_00154700]   # game
       - [0x54900, c, fun_00154800]   # game
       - [0x549D0, c, fun_001548d0]   # game
       - [0x54AB0, c, fun_001549b0]   # game
@@ -997,7 +997,7 @@ segments:
       - [0x76EA0, c, fun_00176da0]   # game
       - [0x76EB0, asm, game_176db0]   # game
       - [0x771C0, c, fun_001770c0]   # game
-      - [0x771D0, asm, game_1770d0]   # game
+      - [0x771D0, c, fun_001770d0]   # game
       - [0x77450, c, fun_00177350]   # game
       - [0x77520, c, fun_00177420]   # game
       - [0x775E0, c, fun_001774e0]   # game
