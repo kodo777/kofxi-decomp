@@ -9,6 +9,7 @@
 #define FUN_00102810 FUN_00102810_shared_h
 #define FUN_0010cee0 FUN_0010cee0_shared_h
 #include "symbols.h"
+#include "ee_hw.h"
 #undef g_1dc0370
 #undef g_9be688
 #undef g_700000c0
@@ -118,6 +119,6 @@ void FUN_003145a0(P3145a0 *p)
     g_700000d0[q * 4] = 0x70000000;
     FUN_0010cee0(0);
     FUN_00102810(g_9be688, g_700000c0);
-    while (*(volatile int *)0x1000A000 & 0x100)
+    while (EE_HW_R32(D2_CHCR) & 0x100)
         ;
 }
