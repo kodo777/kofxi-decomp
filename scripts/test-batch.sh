@@ -605,16 +605,30 @@ out=$(T env COLOR_TIER_MIN=5 COLORTIER="$BASE/ct/stub.sh" CLAIMCHECK=true PATH="
 grep -q "^stub --max-min 5" "$BASE/ct/calls" && [ "$rc" = 0 ] && ok "pre-flight runs the colouring tier (COLOR_TIER_MIN=5)" || bad "colouring tier not run in pre-flight (exit $rc, calls: $(cat "$BASE/ct/calls" 2>/dev/null))"
 out=$(T env COLOR_TIER_MIN=5 COLORTIER="$BASE/ct/stub.sh" STUB_RC=3 CLAIMCHECK=true PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= scripts/batch.sh 0 2>&1); rc=$?
 [ "$rc" = 3 ] && ok "colouring tier exit 3 (not restored) stops the batch (exit 3)" || bad "colouring tier exit 3: batch exit $rc"
-# colortier.py itself on one row (a parameter pair: reported, no variant compiled), recorded once per version of the attempt
+# colortier.py itself on one row, recorded once per version of the attempt. The row is picked by property (no fixed address): the first
+# open register-only candidate (colortier.py --list) whose attempt defines its function with a named parameter; colorsolve is a stand-in
+# (COLORSOLVE) that reports one pair "that parameter before another name", so the parameter path (reported, no variant compiled) runs
+# whatever the real rows' pairs are
 git reset -q --hard "$WTHEAD"; rm -f build/colortier.tsv
-CT=0x3034b0
-if [ "$(q_status "$CT")" = parked ]; then
-  cout=$(T python3 -I scripts/colortier.py "$CT" --rounds 1 2>&1); crc=$?
+cat > "$BASE/ct/colorsolve.py" <<'CSEOF'
+import json, re, sys
+a = sys.argv[1:]; addr = int(a[0], 16); src = open(a[a.index('--src') + 1]).read(); out = a[a.index('--json') + 1]
+m = re.search(r'^\w[^\n]*\bFUN_%08x\(([^()]*)\)\s*\n\{' % addr, src, re.M)
+ps = [re.search(r'(\w+)\s*$', q.strip()).group(1) for q in m.group(1).split(',')] if m and m.group(1).strip() not in ('', 'void') else []
+sg = [{'func': 'FUN_%08x' % addr, 'kind': 'decl-before', 'x': ps[0], 'y': 'stub_y'}] if ps else []
+json.dump({'errors': [], 'suggestions': sg}, open(out, 'w'))
+CSEOF
+CT=$(python3 -I scripts/colortier.py --list | cut -f1 | while read -r x; do
+  u=$(python3 -I scripts/fn.py unitof "$x"); f=$(printf 'FUN_%08x' "$x")
+  grep -qE "^\w[^(]*\b$f\([^()]*\w[^()]*\)\s*$" "nonmatching/$u.c" 2>/dev/null && ! grep -qE "^\w[^(]*\b$f\((void)?\)" "nonmatching/$u.c" && { echo "$x"; break; }; done)
+if [ -n "$CT" ]; then
+  CU=$(python3 -I scripts/fn.py unitof "$CT"); CX=$(printf '0x%X' "$CT")
+  cout=$(T env COLORSOLVE="$BASE/ct/colorsolve.py" python3 -I scripts/colortier.py "$CT" --rounds 1 2>&1); crc=$?
   echo "$cout" | sed 's/^/    | /' | head -2
-  [ "$crc" = 0 ] && echo "$cout" | grep -q "^0x3034B0: no match" && grep -q 'a parameter' build/colortier/fun_003034b0.txt && ok "colortier: parameter pair reported, no match, exit 0" || bad "colortier on $CT: exit $crc, $(echo "$cout" | tail -1)"
-  grep -q "^$CT	" build/colortier.tsv && ! python3 -I scripts/colortier.py --list | grep -q "^$CT" && ok "colortier: the tried attempt is not listed again" || bad "colortier: $CT not recorded or still listed"
+  [ "$crc" = 0 ] && echo "$cout" | grep -q "^$CX: no match" && grep -q 'a parameter' "build/colortier/$CU.txt" && ok "colortier ($CX): parameter pair reported, no match, exit 0" || bad "colortier on $CT: exit $crc, $(echo "$cout" | tail -1)"
+  grep -q "^$CT	" build/colortier.tsv && ! python3 -I scripts/colortier.py --list | grep -q "^$CT	" && ok "colortier: the tried attempt is not listed again" || bad "colortier: $CT not recorded or still listed"
   [ -z "$(git status --porcelain)" ] && ok "tree clean after colortier" || bad "tree dirty after colortier"
-else bad "colortier test row $CT is $(q_status "$CT"), not parked"; fi
+else bad "colortier: no open register-only candidate (colortier.py --list) with a named parameter"; fi
 
 fi  # parked
 if tb_group merge; then
@@ -1102,7 +1116,10 @@ mapfile -t PC < <(PERM_MIN=95 python3 -I scripts/parked_perm.py --list | grep -v
 if [ ${#PC[@]} = 3 ]; then
   RT=build/permuter/runs.tsv; rm -f "$BASE/rt.bak" "$BASE/pq.bak"; [ -f $RT ] && cp $RT "$BASE/rt.bak"; cp build/permuter_queue.tsv "$BASE/pq.bak" 2>/dev/null
   [ -s $RT ] || printf 'start\tend\tsecs\tname\ttier\tturn\thours\tjobs\tbase\tbest\n' > $RT
-  q() { printf '2026-12-15 00:51:30\t2026-12-15 02:51:30\t7200\tFUN_%08x\tqueue\t-\t2\t3\t%s\t%s\n' "$1" "$2" "$3"; }
+  # runs dated now (as the parked-turn records above): a PERM-region commit newer than a row's latest run gives it one more turn
+  # (parked_perm.py regions), so a fixed past date made a row with PERM regions come back (0x330970 on 2026-12-27)
+  QS=$(date -d '-2 hours' '+%F %T'); QE=$(date '+%F %T')
+  q() { printf '%s\t%s\t7200\tFUN_%08x\tqueue\t-\t2\t3\t%s\t%s\n' "$QS" "$QE" "$1" "$2" "$3"; }
   { q "${PC[0]}" 245 10; q "${PC[1]}" 100 none; } >> $RT
   printf 'FUN_%08x\tfun_%08x\n' "${PC[2]}" "${PC[2]}" >> build/permuter_queue.tsv
   L=$(PERM_MIN=95 PARKED_H2=2 python3 -I scripts/parked_perm.py --list)
