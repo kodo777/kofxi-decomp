@@ -20,7 +20,7 @@ seed = sys.argv[3] if len(sys.argv) > 3 else None
 # PERM regions (include/perm.h): an attempt with PERM_RANDOMIZE marks is preprocessed with PERM_KEEP so the marks reach base.c, and
 # a seed (an earlier run's whole-function output, which has no marks) is not used for it: the regions are the point of the run
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import permregions
-if seed and permregions.has_marks(open(src).read()):
+if seed and os.path.exists(src) and permregions.has_marks(open(src).read()):   # no attempt (a matched unit, seed only): no marks to keep
     print('%s has PERM regions: seed %s not used' % (src, seed), file=sys.stderr); seed = None
 pp = open(seed).read() if seed else subprocess.run(['gcc', '-E', '-P', '-D__MWERKS__', '-DPERM_KEEP', '-Isrc', '-Iinclude', '-x', 'c', src], capture_output=True, text=True, check=True).stdout
 # a seed is an earlier run's output and may use names renamed since (0x141340, 2026-12-10: the seed still said FUN_00141340, settings.toml
