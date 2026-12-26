@@ -60,6 +60,14 @@ n=$#; while [ "$n" -gt 0 ]; do a=$1; shift; case "$a" in "$R"/*) a=$L${a#"$R"};;
 # MWCC_DIAG=<absolute file> (native only, a native built with patches/mwcc-diag): append the back end's decisions to the file (scripts/explain.py)
 UBF=; if [ "${MWCC:-exe}" = native ]; then CCARGS="--mwcc-path $L/tools/compilers/$B/mwccps2.native"; UBF="${MWCC_UB_FILL:+MWCC_UB_FILL=$MWCC_UB_FILL} ${MWCC_DIAG:+MWCC_DIAG=$MWCC_DIAG}"
 else CCARGS="--mwcc-path $L/tools/compilers/$B/mwccps2.exe --use-wibo --wibo-path $L/tools/bin/wibo"; fi
+# Dead-strip stand-in (2026-12-26): a source defining a dstrip_ function gets its object passed through scripts/dstrip.py (its .text
+# section renamed .dstrip, dropped by the linker script's /DISCARD/; docs/TOOLS.md "Dead-stripped functions").
+if ! grep -q '\bdstrip_[A-Za-z0-9_]*[[:space:]]*(' "$INA"; then
 exec env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=/nonexistent GAP_PAD="$PAD" $UBF timeout "${GAP_TIMEOUT:-300}" python3 "$L/tools/mwccgap/mwccgap.py" "$INL" "$OUTL" $CCARGS \
   --as-path mips64-linux-gnu-as --as-march r5900 --as-mabi o64 --as-flags -G0 \
   --macro-inc-path "$MACRO" --asm-dir-prefix "$L" -i "$L/calib/gap" -lang c -sdatathreshold 0 "$@" </dev/null
+fi
+env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=/nonexistent GAP_PAD="$PAD" $UBF timeout "${GAP_TIMEOUT:-300}" python3 "$L/tools/mwccgap/mwccgap.py" "$INL" "$OUTL" $CCARGS \
+  --as-path mips64-linux-gnu-as --as-march r5900 --as-mabi o64 --as-flags -G0 \
+  --macro-inc-path "$MACRO" --asm-dir-prefix "$L" -i "$L/calib/gap" -lang c -sdatathreshold 0 "$@" </dev/null || exit $?
+DSTRIP_UNIT=$(basename "$INA" .c) python3 -I "$R/scripts/dstrip.py" "$OUTA"

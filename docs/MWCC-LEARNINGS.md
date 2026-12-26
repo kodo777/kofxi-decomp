@@ -112,7 +112,8 @@ Operand order (`addu a,b` vs `b,a`) usually follows the other register differenc
   `(double)f < 0`), later functions get another register order. Inline helpers, prototypes, double constants or variables
   and a double-returning identity do not trigger it. A target that matches only with such a dummy earlier in the file means
   the original file had double code before it. (0x3034B0, 0x302F50, 0x304290, 0x3046E0, 0x20AA20: 3-31 words without it,
-  0 with it; kept open, no dummies in the tree.)
+  0 with it; reconstructed as dead-stripped stand-ins: docs/TOOLS.md "Dead-stripped functions".) A section pragma cannot
+  hold such a function: `#pragma define_section` with `__declspec`/`__attribute__((section))` drops it before codegen.
 - Source size: a third register-allocation boundary at 32760|32761 bytes of source (0x17C4C0; docs/TOOLS.md "Source file
   size", config/size_large.txt).
 

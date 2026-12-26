@@ -1919,3 +1919,10 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   0x3046E0, 0x20AA20): the natural form, a shared header with an unused static inline double helper, does not match (3/6/31/31/5
   words, as without it); only a real function with a double comparison earlier in the file does, so they stay open and the finding
   is in docs/MWCC-LEARNINGS.md.
+- 2026-12-26 dead-stripped stand-ins (user decision): the five double rows (0x20AA20, 0x302F50, 0x3034B0, 0x304290, 0x3046E0) matched
+  with a static `dstrip_isNegative(double)` under #ifdef __MWERKS__, compiled and then dropped at link (scripts/dstrip.py renames its
+  section to .dstrip, /DISCARD/ drops it; config/dstrip_units.txt human-only). Section pragmas cannot do it (the function is dropped
+  before codegen); a global one is a multiple definition across units. Mislabel tests (a real function named dstrip_) all fail make
+  verify; port compile clean. filemerge keeps one per file (0x304290 + 0x3046E0 merged: both match with one). Merge finding: a later
+  unit's rename-out #defines come after the deduplicated #include "symbols.h" in a merged file and no longer take effect (that merge
+  failed to compile until they were moved up; filemerge restores, so nothing breaks, but such merges cannot match yet).

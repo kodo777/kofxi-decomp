@@ -56,6 +56,16 @@ What broke: only the one static whose callee knowledge changes scheduling. Nothi
 this file; the larger risk is elsewhere: attempts (not matched files) declare partners with prototypes that conflict with their
 definitions (0x176DB0, item 8), so consolidation is for fully matched files only.
 
+## Blockers (fix before the consolidation work starts)
+- **filemerge.py: rename-out #defines of a later unit land after the shared #include** (found 2026-12-26, merging 0x304290 + 0x3046E0).
+  A unit that keeps its own declaration renames the shared one out of the way (`#define X X_shared_h` / `#include "symbols.h"` /
+  `#undef X`). In a merged file the `#include` is kept once, from the first unit, so a later unit's `#define`/`#undef` pairs come after
+  it and no longer rename anything: the shared declaration and the unit's own collide ("identifier ... redeclared") and the merge fails to
+  compile (filemerge restores, nothing breaks, but such a merge cannot match). With the pairs moved in front of the one `#include` the
+  pilot merge matched. Fix in filemerge.py: gather every unit's rename-out `#define`s before the first `#include "symbols.h"` and their
+  `#undef`s right after it (deduplicated), keeping per-unit local declarations where they are; refuse when two units keep conflicting
+  declarations of the same renamed name. Many adopted units (2026-12-26) use rename-outs, so most merges of them hit this.
+
 ## Next
 - Shared headers for the stage subsystem (the 12 stage_* / obj_* prototypes above), then re-run the pilot with them.
 - Step 2 as a merge-tier pass: per function, static, verify, keep or record "global in the original (callee knowledge)".
