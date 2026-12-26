@@ -943,7 +943,7 @@ segments:
       - [0x727B0, c, fun_001726b0]   # game
       - [0x727F0, c, fun_001726f0]   # game
       - [0x72840, c, fun_00172740]   # game
-      - [0x72B10, asm, game_172a10]   # game
+      - [0x72B10, c, fun_00172a10]   # game
       - [0x732C0, c, fun_001731c0]   # game
       - [0x73360, c, fun_00173260]   # game
       - [0x733C0, c, fun_001732c0]   # game
@@ -3029,7 +3029,8 @@ segments:
       - [0x263190, .data, fun_0016a050]
       - [0x2631A0, data, data11]
       - [0x2636D0, .data, fun_00171380]
-      - [0x263730, data, data12]
+      - [0x263730, .data, fun_00172a10]
+      - [0x2637E8, data, data12]
       - [0x263D90, .data, fun_001810e0]
       - [0x263D98, data, data13]
       - [0x263DF0, .data, fun_00183c40]
