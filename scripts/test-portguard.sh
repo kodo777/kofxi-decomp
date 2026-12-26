@@ -1,17 +1,17 @@
 #!/bin/bash
 # Test: the port-row guard (scripts/portguard.py, batch.sh run_item after make verify; docs/TOOLS.md 'Port-row guard').
 #   scripts/test-portguard.sh   (~1 min, CPU only; a throwaway worktree in build/scratch/pguard; the main checkout is never touched)
-# Unit fun_0031ad50 (port_verified, recipe ~10 s). Checks, each from the same start commit:
-#   1. a behaviour change committed as an agent would (draw bound 640 -> 600, queue % raised): rejected; the attempt, queue_pct.tsv and
+# Unit fun_00330970 (port_verified, recipe ~20 s; an open row whose reference shape does not compile alone, 2026-12-26). Checks, each from the same start commit:
+#   1. a behaviour change committed as an agent would (the stored position off by one, queue % raised): rejected; the attempt, queue_pct.tsv and
 #      the port tables are back as at the start, the row note says "higher score rejected: behaviour differs", build/rejected/ holds
 #      the attempt and a summary with the differences;
-#   2. a change without a behaviour change (a comment): stands, the recheck commit `port: recheck after 0x31AD50` follows;
+#   2. a change without a behaviour change (a comment): stands, the recheck commit `port: recheck after 0x330970` follows;
 #   3. an unchanged attempt: nothing runs, no commit.
 # Exit 3: skipped (the checkout has no mipsdiff base images, build/mipsdiff/argdump: they are local, never in git).
 ROOT=$(cd "$(dirname "$0")/.." && pwd); cd "$ROOT" || exit 2
-WT=$ROOT/build/scratch/pguard; BR=test-pguard-$$; U=fun_0031ad50; A=0x31ad50
+WT=$ROOT/build/scratch/pguard; BR=test-pguard-$$; U=fun_00330970; A=0x330970
 fail=0; ok() { echo "  PASS: $*"; }; bad() { echo "  FAIL: $*"; fail=1; }
-[ -f build/mipsdiff/argdump/FUN_0031ad50-1.bin ] || { echo "# port guard: skipped (no build/mipsdiff/argdump in this checkout)"; exit 3; }
+[ -f build/mipsdiff/argdump/FUN_00330970-1.bin ] || { echo "# port guard: skipped (no build/mipsdiff/argdump in this checkout)"; exit 3; }
 cleanup() { cd "$ROOT" && git worktree remove --force "$WT" 2>/dev/null; git branch -D "$BR" >/dev/null 2>&1; rm -f "$WT.excl"; }
 trap cleanup EXIT; [ -n "$PG_KEEP" ] && trap - EXIT
 cleanup; mkdir -p build/scratch
@@ -27,7 +27,7 @@ git add -A scripts config >/dev/null 2>&1; git commit -q -m "test: tools under t
 grep -q "^$U	" config/port_verified.tsv || { bad "$U has no port_verified row at HEAD"; exit 1; }
 T0=$(git rev-parse HEAD)
 # 1. behaviour change
-sed -i 's/if (x0 > 640 || x1 < 0) return;/if (x0 > 600 || x1 < 0) return;/' nonmatching/$U.c
+sed -i 's/^    p->c = c;$/    p->c = c + 1;/' nonmatching/$U.c
 sed -i -E "s/^($A\t).*/\199.0/I" config/queue_pct.tsv
 git add nonmatching/$U.c config/queue_pct.tsv; git commit -q -m "wip: test agent change"
 o=$(python3 -I scripts/portguard.py "$T0" "$A"); rc=$?
@@ -36,16 +36,16 @@ for f in nonmatching/$U.c config/queue_pct.tsv config/port_verified.tsv config/p
   git diff --quiet "$T0" -- "$f" && ok "1: $f as at the start" || bad "1: $f differs from the start"; done
 grep -q "| $A | .*higher score rejected: behaviour differs" docs/QUEUE.md && ok "1: row note" || bad "1: no row note"
 r=$(ls build/rejected/*-$U.c 2>/dev/null | head -1)
-[ -n "$r" ] && grep -q "x0 > 600" "$r" && grep -q "DIFFERENCE" "${r%.c}.txt" && ok "1: rejected attempt and summary in build/rejected/" || bad "1: build/rejected/ incomplete"
-git log -1 --format=%s | grep -q "^port: 0x31AD50 change rejected" && ok "1: rejection commit" || bad "1: last commit: $(git log -1 --format=%s)"
+[ -n "$r" ] && grep -q "p->c = c + 1;" "$r" && grep -q "DIFFERENCE" "${r%.c}.txt" && ok "1: rejected attempt and summary in build/rejected/" || bad "1: build/rejected/ incomplete"
+git log -1 --format=%s | grep -q "^port: 0x330970 change rejected" && ok "1: rejection commit" || bad "1: last commit: $(git log -1 --format=%s)"
 [ -z "$(git status --porcelain)" ] && ok "1: tree clean" || bad "1: tree dirty: $(git status --short | head -3)"
 # 2. no behaviour change
 git reset -q --hard "$T0"; rm -rf build/rejected
-sed -i '0,/^void FUN_0031ad50/s//\/* test comment *\/\nvoid FUN_0031ad50/' nonmatching/$U.c
+sed -i '0,/^void FUN_00330970/s//\/* test comment *\/\nvoid FUN_00330970/' nonmatching/$U.c
 git add nonmatching/$U.c; git commit -q -m "wip: harmless"; H=$(git rev-parse HEAD)
 o=$(python3 -I scripts/portguard.py "$T0" "$A"); rc=$?
 [ $rc = 0 ] && echo "$o" | grep -q "behaviour unchanged" && grep -q "test comment" nonmatching/$U.c && ok "2: harmless change stands" || bad "2: (exit $rc) $o"
-git log -1 --format=%s | grep -q "^port: recheck after 0x31AD50" && ok "2: recheck commit" || bad "2: last commit: $(git log -1 --format=%s)"
+git log -1 --format=%s | grep -q "^port: recheck after 0x330970" && ok "2: recheck commit" || bad "2: last commit: $(git log -1 --format=%s)"
 [ ! -d build/rejected ] && [ -z "$(git status --porcelain)" ] && ok "2: nothing rejected, tree clean" || bad "2: rejected/ or dirty tree"
 # 3. unchanged attempt
 git reset -q --hard "$T0"
