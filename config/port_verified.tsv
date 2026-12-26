@@ -21,7 +21,6 @@ fun_00313590	mipsdiff+mmio-log+opaque-hw	2026-12-25	5f46decffcbd+f11c5cd4bd28+a6
 fun_00302f50	mipsdiff	2026-12-25	cfdc3a69c65e+194b83790b72	nonmatching/fun_00302f50.c@f89e33dc792c	FUN_00302f50: 1001 runs, 2/2 (100%); 2 uninitialised stack read sites (config/port_uninit.tsv)
 fun_0031ad50	mipsdiff	2026-12-25	fb3b30fa950a+d0804cec4739	nonmatching/fun_0031ad50.c@2e12ce405702	FUN_0031ad50: 19001 runs, 35/35 (100%), 3 justified unreachable
 fun_00139d50	mipsdiff	2026-12-25	72eb20b26ce9+4402a967655c	nonmatching/fun_00139d50.c@a0176ca14e91	FUN_00139d50: 20003 runs, 50/50 (100%); 4 uninitialised stack read sites (config/port_uninit.tsv)
-fun_0018fcc0	mipsdiff	2026-12-25	d864c205e191+9f9c884e5910+edda73c5b630+01211730f578	nonmatching/fun_0018fcc0.c@333525135564	FUN_0018fcc0: 2001 runs, 4/4 (100%)
 fun_00190f30	mipsdiff	2026-12-25	b9fa8596d4c1+f266a1852d37+8036ece7cfe9	nonmatching/fun_00190f30.c@b01e14d91a58	FUN_00190f30: 20001 runs, 98/98 (100%)
 fun_003112f0	mipsdiff	2026-12-25	a658de82e13c+e4914287bf4d+4f7af2040777+36495fc0166e	nonmatching/fun_003112f0.c@ff6727425fc4	FUN_003112f0: 8001 runs, 16/16 (100%); 2 uninitialised stack read sites (config/port_uninit.tsv)
 fun_0031f4c0	mipsdiff	2026-12-25	917482315353+676067a4bdbc+98f22d1c6377+ffd98690a144	nonmatching/fun_0031f4c0.c@97909f590909	FUN_0031f4c0: 501 runs, 0/0 (100%)
