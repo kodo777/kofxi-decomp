@@ -26,14 +26,14 @@ void hud_drawGameEntryPrompts()
                 x = g_363730[i * 2];
                 y = g_363730[i * 2 + 1];
                 y += 20.0f;
-                gfx_drawString(x, y, 17.0f, 512.0f, s_366150, g_9bd538, 0, 1, -1, 0);
+                gfx_drawString(s_366150, g_9bd538, x, y, 0, 1, 17.0f, 512.0f, -1, 0);
             }
         } else if (g_363750[g_9bdab8[i]] != 255) {
             if (g_9bdaf0 == 0 && (g_9bda70 & 0x40)) {
                 x = g_363740[i];
                 y = base;
                 y += 20.0f;
-                gfx_drawString(x - 28.0f, y, 17.0f, 512.0f, s_366148, g_9bd538, 0, 1, -1, 0);
+                gfx_drawString(s_366148, g_9bd538, x - 28.0f, y, 0, 1, 17.0f, 512.0f, -1, 0);
             }
             if (g_9bdaf0 & bit) {
                 FUN_00175160(i, x, y);

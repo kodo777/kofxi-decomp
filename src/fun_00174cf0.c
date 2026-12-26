@@ -21,17 +21,17 @@ void hud_drawStartPrompt(int a0, int b0, int c)
                             n++;
                     }
                     if (n >= 2)
-                        gfx_drawString(272.0f, 328.0f, 17.0f, 512.0f, s_366150, g_9bd538, 0, 1, -1, 0);
+                        gfx_drawString(s_366150, g_9bd538, 272.0f, 328.0f, 0, 1, 17.0f, 512.0f, -1, 0);
                     else
-                        gfx_drawString(x, y, 17.0f, 512.0f, s_366150, g_9bd538, 0, 1, -1, 0);
+                        gfx_drawString(s_366150, g_9bd538, x, y, 0, 1, 17.0f, 512.0f, -1, 0);
                 }
             } else {
-                gfx_drawString(278.0f, 328.0f, 17.0f, 512.0f, s_366150, g_9bd538, 0, 1, -1, 0);
+                gfx_drawString(s_366150, g_9bd538, 278.0f, 328.0f, 0, 1, 17.0f, 512.0f, -1, 0);
             }
         } else {
-            gfx_drawString(278.0f, 328.0f, 17.0f, 512.0f, s_366150, g_9bd538, 0, 1, -1, 0);
+            gfx_drawString(s_366150, g_9bd538, 278.0f, 328.0f, 0, 1, 17.0f, 512.0f, -1, 0);
         }
     } else {
-        gfx_drawString(250.0f, 328.0f, 17.0f, 512.0f, s_366148, g_9bd538, 0, 1, -1, 0);
+        gfx_drawString(s_366148, g_9bd538, 250.0f, 328.0f, 0, 1, 17.0f, 512.0f, -1, 0);
     }
 }

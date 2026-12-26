@@ -18,7 +18,7 @@ void FUN_00175160(int a)
     char *s;
 
     x = g_363760[a];
-    gfx_drawString(x, -4.0f, 17.0f, 512.0f, s_366158, g_9bd538, 0, 1, -1, 0);
+    gfx_drawString(s_366158, g_9bd538, x, -4.0f, 0, 1, 17.0f, 512.0f, -1, 0);
     if (g_9b9e58 == 1) {
         if (FUN_0019f6d0(a) == 1) {
             g_9bda80 = 20;
@@ -36,12 +36,12 @@ void FUN_00175160(int a)
     y = g_363770[a * 4 + 1];
     if (tens != 0) {
         s = g_3660c0[tens + 20];
-        gfx_drawString(x, y, 17.0f, 512.0f, s, g_9bd538, 0, 1, -1, 0);
+        gfx_drawString(s, g_9bd538, x, y, 0, 1, 17.0f, 512.0f, -1, 0);
     }
     x = g_363770[a * 4 + 2];
     y = g_363770[a * 4 + 3];
     s = g_3660c0[ones + 20];
-    gfx_drawString(x, y, 17.0f, 512.0f, s, g_9bd538, 0, 1, -1, 0);
+    gfx_drawString(s, g_9bd538, x, y, 0, 1, 17.0f, 512.0f, -1, 0);
     if (--g_9bda82 < 0) {
         g_9bda82 = 59;
         if (--g_9bda80 < 0) {

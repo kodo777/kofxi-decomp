@@ -171,7 +171,7 @@ extern char s_366150[];                /* 0x366150 */
 extern char s_366148[];                /* 0x366148 */
 extern float g_3636f0[];               /* 0x3636F0 */
 extern float g_363790[];               /* 0x363790 */
-void gfx_drawString(float a, float b, float c, float d, char *p, char *q, int e, int f, int g, int h); /* 0x1788C0 */
+void gfx_drawString(char *p, char *q, float a, float b, int e, int f, float c, float d, int g, int h); /* 0x1788C0 */
 void gfx_setStringColor(int a);           /* 0x19B800 */
 extern unsigned char  g_9bace8;       /* 0x9BACE8 */
 extern unsigned char  g_4155d8;       /* 0x4155D8 */
