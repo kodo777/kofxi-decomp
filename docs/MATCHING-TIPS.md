@@ -324,6 +324,16 @@ code, not from trial and error. `python3 -I scripts/fn.py explain ADDR` explains
 - **Operand order** (`addu v0,v1,v0` vs `addu v0,v0,v1`) with no other register difference is the C operand order; with other
   register differences around it, fix those first: it usually follows them.
 
+- **sq vs sw spill = propagated value vs kept variable, and propagation needs one type end to end** (draw-queue pass 2026-12-25,
+  mwcc-diag dump of 0x316BB0). A single-definition local is replaced by its defining expression (no uses left at Macro Expansion B,
+  later spilled as an anonymous 128-bit `sq`/`lq` temporary) only if the definition and every use are in the variable's own type.
+  Any conversion keeps the variable (named slot, `sw`/`lw` in declaration order): `unsigned ue = u + o->w` propagates but compares
+  `sltu`; `int ue = u + o->w` (unsigned field), `(int)ue` at a compare, or `ue - i * 256` with unsigned `i` all keep it. The target's
+  sq spill compared with `slt` is `int ue = u + (int)o->w;` with int-only uses (`ue < (int)(i * 256)`, `ue - (int)(i * 256)`,
+  `(float)(a0 + (int)(i * 256) - u)`). Read the other way, a target `sw` spill of a one-definition value means a conversion at its
+  definition or a use (0x314E40's `unsigned r; r = (int)(r + 1) >> 1;`). 0x316BB0 matched; 0x3177C0, 0x318350, 0x319010, 0x312CB0
+  gained 1.8-4.5%.
+
 ## Ideas from MWCCPS2-Matching-Techniques (b210 evidence; untested here unless noted)
 - **Give a new value to a dead existing local** instead of a fresh one, or updating in place, when float `add.s` operands come out
   swapped; the arithmetic stays the same.

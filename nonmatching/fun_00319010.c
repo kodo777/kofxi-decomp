@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 97.4% (unchanged). NEW FINDING from diag.log (build/explain/<unit>/diag.log, After register coloring + COLOR round 0): spill width follows the node's identity: a user variable spills to its own named slot with sw (ue n49, ve n51, p, y0/y1, a/r/gg/b), a CSE temp @NN also sw (u = @254, v = @256), only a plain codegen value with var '-' spills sq (fmt: lbu result n133 -> slot @397, sq). So the target's u,ue,v,ve must be anonymous codegen values: no variable or CSE object left by colouring (the way fmt/w/h lose theirs). Next: find why fmt/w/h (defined in B0) lose their variable but ue/ve (defined in B22 after the x/y if-else) keep it; try defining u..ve in B0, or as values the front end propagates. Tried this round, no gain: u..ve declared first (97.3%); whole per-tile drawing as a static inline taking u,ue,v,ve as args (still sw, 94.3%). colorsolve needs --size 4224. */
+/* NON-MATCHING best attempt: best 99.2% (2026-12-25 drawq pass, was 97.4%): the 0x316BB0 propagation rule: u, ue, v, ve must be anonymous codegen values (sq), so every definition and use stays int: ue = u + (int)p->i2c, ve = v + (int)p->i30, a0/c/a3/t2 with u - (int)(i*256) etc., and (float)(a0 + (int)(i*256) - u) in place of (float)(int)(a0 + i*256 - u) (98.0% with ue/ve only, 99.2% with u/v too); all spill slots and widths now match. LEFT: register-only words (a2/a3/t0 in the target where ours has a0/a1/a2 from 0x3cc on: reg-lowerfree, a0/a1 busy in the target), the same symptom as 0x313590. No help: inline tile test (same 99.2%), Spr319 *p parameter in place of void *arg (99.1%). */
 #define g_1dc0370 g_1dc0370_symbols_h
 #include "symbols.h"
 #undef g_1dc0370
@@ -118,9 +118,9 @@ void FUN_00319010(void *arg)
         }
     }
     u = p->i24;
-    ue = u + p->i2c;
+    ue = u + (int)p->i2c;
     v = p->i28;
-    ve = v + p->i30;
+    ve = v + (int)p->i30;
     a = (unsigned)(p->pk8 & 0xff000000) >> 24;
     r = (p->pk8 & 0xff0000) >> 16;
     gg = (p->pk8 & 0xff00) >> 8;
@@ -170,23 +170,23 @@ void FUN_00319010(void *arg)
                     g_1da4798 = 0;
                     g_1da479c = 0;
                 }
-                a0 = (int)(i * 256) > u ? 0 : u - i * 256;
-                c = v < (int)(j * 256) ? 0 : v - j * 256;
-                a3 = (int)((i + 1) * 256) < ue ? 256 : ue - i * 256;
-                t2 = ve > (int)((j + 1) * 256) ? 256 : ve - j * 256;
+                a0 = (int)(i * 256) > u ? 0 : u - (int)(i * 256);
+                c = v < (int)(j * 256) ? 0 : v - (int)(j * 256);
+                a3 = (int)((i + 1) * 256) < ue ? 256 : ue - (int)(i * 256);
+                t2 = ve > (int)((j + 1) * 256) ? 256 : ve - (int)(j * 256);
                 if (!(p->flags & 1)) {
-                    sx0 = (float)x0 + p->f34 * (float)(int)(a0 + i * 256 - u);
-                    sx1 = (float)x0 + p->f34 * (float)(int)(a3 + i * 256 - u);
+                    sx0 = (float)x0 + p->f34 * (float)(a0 + (int)(i * 256) - u);
+                    sx1 = (float)x0 + p->f34 * (float)(a3 + (int)(i * 256) - u);
                 } else {
-                    sx0 = (float)x1 - p->f34 * (float)(int)(a0 + i * 256 - u);
-                    sx1 = (float)x1 - p->f34 * (float)(int)(a3 + i * 256 - u);
+                    sx0 = (float)x1 - p->f34 * (float)(a0 + (int)(i * 256) - u);
+                    sx1 = (float)x1 - p->f34 * (float)(a3 + (int)(i * 256) - u);
                 }
                 if (!(p->flags & 2)) {
-                    sy0 = (float)y0 + p->f38 * (float)(int)(c + j * 256 - v);
-                    sy1 = (float)y0 + p->f38 * (float)(int)(t2 + j * 256 - v);
+                    sy0 = (float)y0 + p->f38 * (float)(c + (int)(j * 256) - v);
+                    sy1 = (float)y0 + p->f38 * (float)(t2 + (int)(j * 256) - v);
                 } else {
-                    sy0 = (float)y1 - p->f38 * (float)(int)(c + j * 256 - v);
-                    sy1 = (float)y1 - p->f38 * (float)(int)(t2 + j * 256 - v);
+                    sy0 = (float)y1 - p->f38 * (float)(c + (int)(j * 256) - v);
+                    sy1 = (float)y1 - p->f38 * (float)(t2 + (int)(j * 256) - v);
                 }
                 xs[0] = xs[2] = sx0;
                 xs[1] = xs[3] = sx1;

@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 98.8% (2026-12-25: the 99.3% version compared the unsigned ue/ve with sltu where the target has slt; mipsdiff: 552 differences, the attempt loops past 2M instructions on 176 runs the original finishes. Now the tile test is an inline tileVisible() with int parameters and the a3 and ve > (j+1)*256 compares cast ue/ve to int: 8 slt / 2 sltu as in the target, but ue/ve spill as sw variables again (target: sq temps at 0x110/0x120). Every signed spelling tried loses the sq spills: int parameters of inline helpers for all four compares, an int copy in the loop body, int ue/ve from unsigned sums (all 98.82); the target looks like an unsigned-typed temporary compared signed, which C does not say directly). Earlier note, 99.3% (size/frame exact, confirmed by a second check): NEW: no ow/oh locals; ve = v + o->h; ue = u + o->w right after v = o->v; u = o->u (the o->w/o->h loads are CSE'd from the CEIL branches as in the target) with ue/ve used at every use (tile test written inline with vis = 1 / if / else-if, a3, the ve > (j+1)*256 test, t2 = ve - j*256): 98.0 -> 98.8%. unsigned ue/ve turns their spills from sw (0x180/0x190) into the target's sq temps at 0x110/0x120 and fixes every type/colour slot: 99.3%, LEFT: the four ue/ve compares become sltu (target slt, words 265 277 355 361) and the loop-end swap (addu s3,s3,s4 / addiu s1,s1,0x100 at 747-749). (int)ue casts at the compares give slt again but back to sw spills (98.8%); long ue/ve 94.4% (dsll32/dsrl32, dsubu); dead entry sums (ve = (v+oh)*16 unused) are removed before CSE, sums land in the preheader (95.7%). Spill kind seems to follow the value's type at its uses (int -> sw, unsigned -> sq). Not tried: char * / enum / register ue,ve, signed compare by another spelling (ue - i*256 < 0 is not the target), u/v load order (target loads v s7 first: v = o->v before ...), permuter on this version */
 #define FUN_001014c8 FUN_001014c8_symbols_h
 #define g_1da4790 g_1da4790_symbols_h
 #define g_1dc0370 g_1dc0370_symbols_h
@@ -38,28 +37,10 @@ typedef struct {
 /* the value is computed before the pointer is bumped (as in FUN_00314e40) */
 #define BUMP(n, x) (bp = g_1dc0370, g_1dc0370 = bp + (n), bp[n] = (x))
 
-static inline int visible(int u, int v, int ue, int ve, unsigned int i, unsigned int j)
-{
-    int r = 1;
-
-    if (ue < (int)(i * 256) || u >= (int)((i + 1) * 256))
-        r = 0;
-    else if (ve < (int)(j * 256) || v >= (int)((j + 1) * 256))
-        r = 0;
-    return r;
-}
-
-/* FUN_00316bb0 0x316BB0, 3088 bytes */
-static inline int tileVisible(int ue, int u, int ve, int v, unsigned int i, unsigned int j)
-{
-    int vis = 1;
-    if (ue < (int)(i * 256) || u >= (int)((i + 1) * 256))
-        vis = 0;
-    else if (ve < (int)(j * 256) || v >= (int)((j + 1) * 256))
-        vis = 0;
-    return vis;
-}
-
+/* FUN_00316bb0 0x316BB0, 3088 bytes.
+ * ue/ve are int sums of int operands with int-only uses ((int) casts on the unsigned i*256 side): CW's
+ * propagation then replaces them by the sum itself, a codegen value spilled with sq, as in the target.
+ * A conversion at the definition or at any use (unsigned ue, (int)ue, ue - i*256) keeps the variable (sw spill). */
 void FUN_00316bb0(O316b *o)
 {
     int x0, x1, y0, y1;
@@ -78,7 +59,7 @@ void FUN_00316bb0(O316b *o)
     char *tex;
     unsigned int nx;
     unsigned int ny;
-    unsigned int ue, ve;
+    int ue, ve;
     int type;
     int vis;
     int ca;
@@ -104,10 +85,10 @@ void FUN_00316bb0(O316b *o)
         y0 = (int)(cy - (float)o->y * o->sy);
         CEIL(y1, y1, cy + (float)(o->h - o->y) * o->sy);
     }
-    v = o->v;
     u = o->u;
-    ve = v + o->h;
-    ue = u + o->w;
+    v = o->v;
+    ue = u + (int)o->w;
+    ve = v + (int)o->h;
     a = (unsigned)(o->col & 0xff000000) >> 24;
     r = (o->col & 0xff0000) >> 16;
     g = (o->col & 0xff00) >> 8;
@@ -128,8 +109,13 @@ void FUN_00316bb0(O316b *o)
     if (type == 2)
         step = 0x40000;
     for (j = 0; j < ny; j++) {
-        for (i = 0; i < nx; i++, tex += step) {
-            if (tileVisible(ue, u, ve, v, i, j)) {
+        for (i = 0; i < nx; tex += step, i++) {
+            vis = 1;
+            if (ue < (int)(i * 256) || u >= (int)((i + 1) * 256))
+                vis = 0;
+            else if (ve < (int)(j * 256) || v >= (int)((j + 1) * 256))
+                vis = 0;
+            if (vis) {
                 int a0, c, a3;
                 int sx0, sx1, sy0, sy1;
 
@@ -152,12 +138,12 @@ void FUN_00316bb0(O316b *o)
                 }
                 a0 = (int)(i * 256) > u ? 0 : u - i * 256;
                 c = (int)(j * 256) > v ? 0 : v - j * 256;
-                a3 = (int)((i + 1) * 256) < (int)ue ? 256 : ue - i * 256;
-                if ((int)ve > (int)((j + 1) * 256)) {
+                a3 = (int)((i + 1) * 256) < ue ? 256 : ue - (int)(i * 256);
+                if (ve > (int)((j + 1) * 256)) {
                     f = 0;
                     t2 = 256;
                 } else {
-                    t2 = ve - j * 256;
+                    t2 = ve - (int)(j * 256);
                     f = 1;
                 }
                 if (!(o->flags & 1)) {
