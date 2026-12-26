@@ -15,7 +15,7 @@ void bullet_commandControlTask(char *arg0)
     p->flags498 &= ~0x20;
     p->flags498 &= ~0x80;
     actor_updateTurnFlag((char *)p);
-    bullet_handleContact((char *)p);
+    bullet_handleContact((Actor *)p);
     if (p->releaseFlags & 0x8000) {
         bullet_deleteControlTask(arg0);
         return;

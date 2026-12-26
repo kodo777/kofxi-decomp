@@ -136,7 +136,12 @@ typedef struct Actor {
     unsigned char  takenContactParam;      /* 0x36F was b36f (guess): Fourth byte of the received request, parallel to the fourth byte of the dealt request and cleared with it. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
     char           pad370[0x374 - 0x370];
     int            takenContactSource;      /* 0x374 was i374 (likely): Other actor of the received request; the handlers store it as the contact object and credit it the hit bonus. | 1 fn, census-uncertain (only propagated functions) */
-    char           pad378[0x39a - 0x378];
+    char           pad378[0x37c - 0x378];
+    short          s37c; /* 0x37C (struct pilot 2026-12-25): lh, argument of FUN_0015c870 in actor_checkKoDizzyGuardCrush; meaning unknown */
+    short          s37e; /* 0x37E (struct pilot 2026-12-25): lh, argument of FUN_0015c870 in actor_checkKoDizzyGuardCrush; meaning unknown */
+    char           pad380[0x381 - 0x380];
+    unsigned char  b381; /* 0x381 (struct pilot 2026-12-25): lbu, argument of FUN_0015c870 in actor_checkKoDizzyGuardCrush; meaning unknown */
+    char           pad382[0x39a - 0x382];
     short          hitCheckTimer;      /* 0x39A was s39a (likely): Countdown ticked by actor_tickHitCheckTimer and used by the attack box check. | 6 fns, 4 seeded */
     short          catchCheckTimer;      /* 0x39C was s39c (likely): Countdown ticked by actor_tickCatchCheckTimer and used by the catch box check. | 6 fns, 4 seeded */
     unsigned char  boxActiveBits;      /* 0x39E was b39e (likely): Box bits decoded from each animation frame, ANDed with the mask at 0x39F to decide which box checks run. | 2 fns, census-uncertain (only propagated functions) */
@@ -227,7 +232,10 @@ typedef struct Actor {
     unsigned char  abilityFlags;      /* 0x4A4 was b4a4 (likely): Loaded from a per-character battle table; bit 0x40 permits air jumps and bit 0x80 wall jumps. | bits 0x80 / 0x40 tested by actor_isWallJumpBlocked / actor_isAirJumpBlocked (confirmed u8) */
     char           pad4a5[0x4ba - 0x4a5];
     unsigned short gaugeLockTimer;      /* 0x4BA was h4ba (confirmed): Counted down by actor_tickGaugeLockTimer, which keeps the gauge lock flag set while it runs. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
-    char           pad4bc[0x4d4 - 0x4bc];
+    short          s4bc; /* 0x4BC (struct pilot 2026-12-25): cleared (sh zero) in actor_checkKoDizzyGuardCrush; meaning unknown */
+    char           pad4be[0x4c4 - 0x4be];
+    short          s4c4; /* 0x4C4 (struct pilot 2026-12-25): cleared (sh zero) in actor_checkKoDizzyGuardCrush; meaning unknown */
+    char           pad4c6[0x4d4 - 0x4c6];
     short          s4d4;      /* 0x4D4 14 fns, 14 seeded */
     char           pad4d6[0x4da - 0x4d6];
     short          stockGain0;      /* 0x4DA was s4da (likely): Pending gauge change that actor_applyPendingStockGains adds into the first side stock gauge and clears; attacks add to it and command costs subtract from it. | 2 fns, 1 seeded */
@@ -258,7 +266,11 @@ typedef struct Actor {
     char           pad515[0x518 - 0x515];
     int            contactActor;      /* 0x518 was i518 (likely): Pointer to the other actor of the current contact, stored by the contact handlers and used for linked pairs. | 3 fns, census-uncertain (only propagated functions) */
     int            linkedHitActor;      /* 0x51C was i51c (guess): Actor pointer stored with i518 on special contacts and passed to actor_applyHitEntry. | 2 fns, census-uncertain (only propagated functions) */
-    char           pad520[0x530 - 0x520];
+    char           pad520[0x521 - 0x520];
+    unsigned char  b521; /* 0x521 (struct pilot 2026-12-25): lbu, compared with 111; 0x520 is passed as an address to the contact-reaction pickers in actor_checkKoDizzyGuardCrush; meaning unknown */
+    char           pad522[0x528 - 0x522];
+    int            i528; /* 0x528 (struct pilot 2026-12-25): lw, tested for 0 before actor_initDefaultContact in actor_checkKoDizzyGuardCrush; meaning unknown */
+    char           pad52c[0x530 - 0x52c];
     unsigned int   contactResultBits;      /* 0x530 was i530 (likely): Bit word of contact outcomes set by the contact handlers and cleared by actor_resetContactState. | 5 fns, 1 seeded */
     unsigned short contactEffectBits;      /* 0x534 was h534 (guess): Flag word from the applied hit entry, passed to FUN_0017f860 and cleared on contact reset. | sign unknown, 2 fns, census-uncertain (only propagated functions) */
     char           pad536[0x538 - 0x536];

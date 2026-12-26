@@ -1800,3 +1800,14 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
 - 2026-12-25 match: FUN_0013b010 (0x13B010, 320 bytes) once the unit owns its tbl[48] template as .data (fn.py start --rodata 0x35dc90 0x35dcc0; the old 'splat order' blocker is gone: .data ranges below DATA_SPLIT work, as for fun_0013a500 right before it). Shape: int r = (unsigned char)b set before the g_gameMode==13 early return of raw b, single exit (r = x; break), unsigned char k = e[0x151] loaded once, unsigned char tbl (82% -> 87% -> 91% -> 93% -> 100%).
 - 2026-12-25 0x199510 (LZ unpack, 6 KB): owning the 8 jump tables (--rodata 0x3dec20 0x3dee94) makes the data region byte-identical; the rest is code only. Target keeps g_lzSrc in a0 across the 8 steps with dsll32/dsra32 a0,0 at each merge (stored global forwarded into the next read); a local char *s written back after each increment: 65.2% -> 67.1% (size 5868 vs 6044). Row deferred -> failed.
 - 2026-12-25 0x34D390 split rows all matched (9 functions, 1056 bytes): net lobby handlers; 0x34D6C0/0x34D730/0x34D670 are copies of net_playerInfoReply/FUN_00348740/FUN_00348680 with other callbacks, 0x34D390 the shape of net_drawEntryTable (label D_34D390 renamed FUN_0034d390 in calib and fun_0034cec0.c).
+- 2026-12-25 struct pass pilot (branch struct-pilot): three matched files switched from raw offsets to Actor fields, byte-identical
+  after each (make verify MATCH): actor_checkKoDizzyGuardCrush 0x180740 (51 casts), bullet_handleContact 0x163E80 and
+  FUN_00141b90 (49). What worked: retyping only the function definition to `Actor *` and rewriting `*(T *)(p + 0xNN)` as
+  `p->field` (or `*(T *)&p->field` where the access type differs from the member's); the code does not change, CW sees the same
+  address arithmetic. What it needed: an explicit cast at every call that passes the pointer on to a callee still declared
+  `char *` (MW C refuses the implicit Actor* <-> char* conversion; 12 such casts), the shared funcs.h prototype edited with the
+  definition (bullet_handleContact(Actor *); its one caller casts), and seven new Actor fields carved from padding
+  (s37c s37e b381 s4bc s4c4 b521 i528, census-style names, meaning unknown). Left raw: a second actor reached through
+  `*(char **)(p + 0x518)` (0x163E80: its own fields at 0x59C/0x5A4/0xDC: the next retype), g_sides member arithmetic, and
+  `(char *)a + 0x520/0x268` addresses passed to callees. Tool: build/scratch/structpass.py (local; parses include/*.h offset
+  comments, idempotent).
