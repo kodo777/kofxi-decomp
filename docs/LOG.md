@@ -1898,3 +1898,18 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   - Attempt-side rows of 0x312CB0 and 0x318350 for their previous attempts removed: today's rechecks of the current
     attempts found no uninitialised read.
   - 0x1B9280 keeps ADXT_Stop (user decision).
+- 2026-12-26 adoption pass (branch adopt-2026-12-26, user decision): 51 rows matched from candidate C that compiled to 0 register words
+  in our toolchain, each rewritten in our conventions (our names and types, Actor/Side/Task/PadSlot/PracticeOpts/g_cam/g_settings
+  members, local typed views where a shared declaration is a placeholder, renamed-out shared declarations only where the type changes the
+  code), verified with fn.py check and make verify, census/addrcheck/port compile clean; 34800 bytes. Game code 3100 / 3148 functions.
+  - Declarations fixed on the way (same registers, census decl-order): gfx_drawString now takes (string, font, x, y, ...) as the original
+    calls it (definition, prototype and all 9 caller files; 0x192DA0 needs this order: its arguments are evaluated in it), FUN_0031ad50 and
+    FUN_00323c60 prototypes in the definition's order (0x327240 passes them so), and gfx_drawSpriteList's / gfx_queueStringQuad's
+    local declarations of FUN_00314ab0 / FUN_0031a9d0 likewise.
+  - Matching details worth knowing: an (int) cast of a function address in scene_setCurrent calls changes the code (0x154AB0: 195 words;
+    declared with a pointer parameter there); signed views where the original reads with lb (0x33AE30: g_sides b03 and the member slot);
+    unsigned char parameters (pad_checkPauseRequest, side_join, menu_stepSelectionVertical); jump tables owned as .rodata ranges
+    (0x1A28B0, 0x3356C0, 0x33CC90, 0x154AB0: four tables 0x3DD170..0x3DD244).
+  - Not adopted: six rows that need file context: 0x17C4C0 (source size >= 32761 bytes) and five that need an earlier double function
+    (docs/TOOLS.md "Double state"); 0x330970 and 0x352B30 (98.99 / 99.54% here, no pad or size helps), the 24 others with register
+    differences and 13 that do not compile here: 35 of these 39 rows got a shape hint in their queue note ('Untried (shape hint ...)').
