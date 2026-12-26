@@ -1,285 +1,380 @@
-/* NON-MATCHING best attempt: best 99.2% (2026-12-25 drawq pass, was 97.4%): the 0x316BB0 propagation rule: u, ue, v, ve must be anonymous codegen values (sq), so every definition and use stays int: ue = u + (int)p->i2c, ve = v + (int)p->i30, a0/c/a3/t2 with u - (int)(i*256) etc., and (float)(a0 + (int)(i*256) - u) in place of (float)(int)(a0 + i*256 - u) (98.0% with ue/ve only, 99.2% with u/v too); all spill slots and widths now match. LEFT: register-only words (a2/a3/t0 in the target where ours has a0/a1/a2 from 0x3cc on: reg-lowerfree, a0/a1 busy in the target), the same symptom as 0x313590. No help: inline tile test (same 99.2%), Spr319 *p parameter in place of void *arg (99.1%). */
-#define g_1dc0370 g_1dc0370_symbols_h
+/* shared declarations renamed out of the way: this unit keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define g_1dc0370 g_1dc0370_shared_h
+#define g_9be688 g_9be688_shared_h
+#define g_1da4794 g_1da4794_shared_h
+#define g_1da4798 g_1da4798_shared_h
+#define g_1da479c g_1da479c_shared_h
+#define g_700000c0 g_700000c0_shared_h
+#define g_700000d0 g_700000d0_shared_h
+#define g_700001f0 g_700001f0_shared_h
+#define g_1da4790 g_1da4790_shared_h
+#define g_70000060 g_70000060_shared_h
+#define g_9cb280 g_9cb280_shared_h
+#define math_sinDeg math_sinDeg_shared_h
+#define math_cosDeg math_cosDeg_shared_h
+#define FUN_001014c8 FUN_001014c8_shared_h
+#define FUN_00102810 FUN_00102810_shared_h
+#define FUN_0010cee0 FUN_0010cee0_shared_h
 #include "symbols.h"
 #undef g_1dc0370
-extern int *g_1dc0370;   /* not volatile here, as in FUN_00315700 */
+#undef g_9be688
+#undef g_1da4794
+#undef g_1da4798
+#undef g_1da479c
+#undef g_700000c0
+#undef g_700000d0
+#undef g_700001f0
+#undef g_1da4790
+#undef g_70000060
+#undef g_9cb280
+#undef math_sinDeg
+#undef math_cosDeg
+#undef FUN_001014c8
+#undef FUN_00102810
+#undef FUN_0010cee0
 
 typedef struct {
-    char pad0[0x18];
-    unsigned char fmt;
-    char pad19[3];
+    signed char q[0x18];
+    unsigned char psm;
+    signed char q1[3];
     unsigned short w;
     unsigned short h;
-    char data[1];
-} Tex319;
-
+    signed char px[1];
+} T313590;
 typedef struct {
-    Tex319 *t;
-    int pad4;
-    int pk8;
-    int pkC;
+    T313590 *t;
+    int pal;
+    unsigned int col;
+    int kC;
     int x;
     int y;
-    int a18;
-    int b1c;
-    unsigned flags;
-    int i24;
-    int i28;
-    unsigned i2c;
-    unsigned i30;
-    float f34;
-    float f38;
-    int angle;
-} Spr319;
-
+    int ox;
+    int oy;
+    int flip;
+    int u;
+    int v;
+    unsigned int w;
+    unsigned int h;
+    float sx;
+    float sy;
+    int ang;
+    int k40;
+    signed char q[0xCC];
+    unsigned int z;
+    void (*fn)(void);
+} S314e40;
+#define s128_1A0F90 __int128
+extern int *g_1dc0370;
+extern int g_9be688;
+extern int g_1da4794;
+extern int g_1da4798;
+extern int g_1da479c;
+extern int g_700000c0[];
+extern int g_700000d0[];
+extern int g_700001f0[];
+extern signed char *g_1da4790;
+extern signed char g_70000060[];
+extern volatile unsigned char g_9cb280;
 float math_sinDeg(int);
 float math_cosDeg(int);
-void FUN_001017f0(void *, void *);
 void FUN_00101150(int, int);
-
-#define GSY(y) ((int)((y) * 16 + 0x7100 - 0x8000u) * 448 / 480 + 0x8000)
-
-/* the value is computed before the pointer is bumped (as in FUN_00314e40) */
-#define BUMP(n, x) (bp = g_1dc0370, g_1dc0370 = bp + (n), bp[n] = (x))
-
-static inline int visible(int u0, int u1, int v0, int v1, unsigned i, unsigned j)
-{
-    int r = 1;
-
-    if (u1 < (int)(i * 256) || u0 > (int)((i + 1) * 256))
-        r = 0;
-    else if (v1 < (int)(j * 256) || v0 > (int)((j + 1) * 256))
-        r = 0;
-    return r;
-}
+void FUN_001014c8(void *, short, int, int, int, int, short, short);
+void FUN_001017f0(void *, void *);
+void FUN_00102810(int, void *);
+void FUN_0010cee0(int);
+void FUN_00319010(S314e40 *);
 
 /* FUN_00319010 0x319010, 4224 bytes */
-void FUN_00319010(void *arg)
+void FUN_00319010(S314e40 *p)
 {
+    int x0;
     int xs[4];
-    int ys[4];
-    int x0, x1;
-    int y0, y1;
-    unsigned j;
-    unsigned step;
-    Spr319 *p = (Spr319 *)arg;
+    int ya;
+    int x1;
+    int tfx;
+    int du1;
+    float sn;
+    int y0;
     int a;
-    unsigned r, gg, b;
-    float sn, cs;
-    float fx, fy;
+    int i;
+    int y1;
+    float cs;
+    unsigned int last;
+    unsigned int th;
+    int j;
+    int v1;
+    unsigned int g;
+    float fx;
     float f;
+    float fy;
+    int dv0;
+    unsigned long *d;
+    int dv1;
+    int xa;
     int k;
-    int ca;
-    unsigned nx, ny;
-    unsigned i;
-    int u, ue, v, ve;
-    int n;
-    char *tex;
-    unsigned w, h;
-    int fmt;
-    Tex319 *t;
-
-    t = p->t;
-    fx = p->x;
-    fy = p->y;
-    w = t->w;
-    h = t->h;
-    tex = t->data;
-    fmt = t->fmt;
-
-    if (!(p->flags & 1)) {
-        x0 = fx - p->a18 * p->f34;
-        f = fx + p->f34 * (unsigned)(p->i2c - p->a18);
+    int u1;
+    signed char *px;
+    unsigned int psm;
+    int ys[4];
+    int size;
+    int du0;
+    unsigned int tw;
+    unsigned int rows;
+    S314e40 *s;
+    int xb;
+    T313590 *t;
+    unsigned int cols;
+    unsigned int r;
+    int u;
+    unsigned int b;
+    int v;
+    int yb;
+    s = (S314e40 *)(((int)p) + 0);
+    t = s->t;
+    fx = s->x;
+    fy = s->y;
+    tw = t->w;
+    th = t->h;
+    psm = t->psm;
+    px = t->px;
+    if ((s->flip & 1) == 0) {
+        x0 = fx - (s->ox * s->sx);
+        f = fx + (s->sx * (s->w - s->ox));
         x1 = f;
-        if ((float)x1 != f) {
+        if (x1 != f) {
             x1++;
         }
     } else {
-        x0 = fx - p->a18 * p->f34;
-        f = fx + p->f34 * (unsigned)(p->i2c - p->a18);
+        x0 = fx - (s->ox * s->sx);
+        f = fx + (s->sx * (s->w - s->ox));
         x1 = f;
-        if ((float)x1 != f) {
+        if (x1 != f) {
             x1++;
         }
     }
-    if (!(p->flags & 2)) {
-        y0 = fy - p->b1c * p->f38;
-        f = fy + p->f38 * (unsigned)(p->i30 - p->b1c);
+    if ((s->flip & 2) == 0) {
+        y0 = fy - (s->oy * s->sy);
+        f = fy + (s->sy * (s->h - s->oy));
         y1 = f;
-        if ((float)y1 != f) {
+        if (y1 != f) {
             y1++;
         }
     } else {
-        y0 = fy - p->b1c * p->f38;
-        f = fy + p->f38 * (unsigned)(p->i30 - p->b1c);
+        y0 = fy - (s->oy * s->sy);
+        f = fy + (s->sy * (s->h - s->oy));
         y1 = f;
-        if ((float)y1 != f) {
+        if (y1 != f) {
             y1++;
         }
     }
-    u = p->i24;
-    ue = u + (int)p->i2c;
-    v = p->i28;
-    ve = v + (int)p->i30;
-    a = (unsigned)(p->pk8 & 0xff000000) >> 24;
-    r = (p->pk8 & 0xff0000) >> 16;
-    gg = (p->pk8 & 0xff00) >> 8;
-    b = p->pk8 & 0xff;
-    a = (a + 1) >> 1;
-    r = (int)(r + 1) >> 1;
-    gg = (int)(gg + 1) >> 1;
-    b = (int)(b + 1) >> 1;
-    k = 0;
-    if (p->pkC & 0xffffff) {
-        k = 3;
-        ca = (p->pkC & 0xff0000) >> 16;
-        a += ca >> 1;
+    u = s->u;
+    u1 = u + s->w;
+    v = s->v;
+    v1 = v + s->h;
+    {
+        int c = s->col;
+        a = (c & 0xFF000000) >> 24;
+        r = (c & 0xFF0000) >> 16;
+        g = (c & 0xFF00) >> 8;
+        b = c & 0xFF;
     }
-
-    sn = math_sinDeg(p->angle);
-    cs = math_cosDeg(p->angle);
-    ny = h >> 8;
-    nx = w >> 8;
-    step = 0x20000;
-    if (fmt == 2)
-        step = 0x40000;
-    for (j = 0; j < ny; j++) {
-        for (i = 0; i < nx; i++, tex += step) {
-            if (visible(u, ue, v, ve, i, j)) {
-                int a0, c, a3, t2;
-                int sx0, sx1, sy0, sy1;
-                int dx, dy;
-                long *d;
-                long *q;
-                int *bp;
-
-                if ((unsigned short *)tex != g_1da4790) {
-                    if (fmt != 2) {
-                        FUN_001014c8(g_70000060, 0x3480, 4, 2, 0, 0, 256, 256);
+    a = ((int)(a + 1)) >> 1;
+    r = ((int)(r + 1)) >> 1;
+    g = ((int)(g + 1)) >> 1;
+    b = ((int)(b + 1)) >> 1;
+    tfx = 0;
+    if (s->kC & 0xFFFFFF) {
+        tfx = 3;
+        {
+            int k = (s->kC & 0xFF0000) >> 16;
+            a += k >> 1;
+        }
+    }
+    sn = math_sinDeg(s->ang);
+    cs = math_cosDeg(s->ang);
+    cols = tw >> 8;
+    rows = th >> 8;
+    size = 0x20000;
+    if (psm == 2) {
+        size = 0x40000;
+    }
+    for (j = 0; j < rows; j++) {
+        for (i = 0; i < cols; i++) {
+            yb = 1;
+            if ((u1 < (i * 256)) || (u > ((i + 1) * 256))) {
+                yb = 0;
+            } else if ((v1 < (j * 256)) || (v > ((j + 1) * 256))) {
+                yb = 0;
+            }
+            if (yb) {
+                if (px != g_1da4790) {
+                    if (psm != 2) {
+                        FUN_001014c8(g_70000060, 0x3480, 4, 2, 0, 0, 0x100, 0x100);
                         FUN_0010cee0(0);
-                        FUN_001017f0(g_70000060, tex);
+                        FUN_001017f0(g_70000060, px);
                         FUN_00101150(0, 0);
                     } else {
-                        FUN_001014c8(g_70000060, 0x3480, 4, 0, 0, 0, 256, 256);
+                        FUN_001014c8(g_70000060, 0x3480, 4, 0, 0, 0, 0x100, 0x100);
                         FUN_0010cee0(0);
-                        FUN_001017f0(g_70000060, tex);
+                        FUN_001017f0(g_70000060, px);
                         FUN_00101150(0, 0);
                     }
-                    g_1da4790 = (unsigned short *)tex;
+                    g_1da4790 = px;
                     g_1da4794 = 0;
                     g_1da4798 = 0;
                     g_1da479c = 0;
                 }
-                a0 = (int)(i * 256) > u ? 0 : u - (int)(i * 256);
-                c = v < (int)(j * 256) ? 0 : v - (int)(j * 256);
-                a3 = (int)((i + 1) * 256) < ue ? 256 : ue - (int)(i * 256);
-                t2 = ve > (int)((j + 1) * 256) ? 256 : ve - (int)(j * 256);
-                if (!(p->flags & 1)) {
-                    sx0 = (float)x0 + p->f34 * (float)(a0 + (int)(i * 256) - u);
-                    sx1 = (float)x0 + p->f34 * (float)(a3 + (int)(i * 256) - u);
+                du0 = (u < (i * 256)) ? (0) : (u - (i * 256));
+                dv0 = (v < (j * 256)) ? (0) : (v - (j * 256));
+                du1 = (((i + 1) * 256) < u1) ? (0x100) : (u1 - (i * 256));
+                dv1 = (v1 > ((j + 1) * 256)) ? (0x100) : (v1 - (j * 256));
+                if ((s->flip & 1) == 0) {
+                    xa = x0 + (s->sx * ((du0 + (i * 256)) - u));
+                    xb = x0 + (s->sx * ((du1 + (i * 256)) - u));
                 } else {
-                    sx0 = (float)x1 - p->f34 * (float)(a0 + (int)(i * 256) - u);
-                    sx1 = (float)x1 - p->f34 * (float)(a3 + (int)(i * 256) - u);
+                    xa = x1 - (s->sx * ((du0 + (i * 256)) - u));
+                    xb = x1 - (s->sx * ((du1 + (i * 256)) - u));
                 }
-                if (!(p->flags & 2)) {
-                    sy0 = (float)y0 + p->f38 * (float)(c + (int)(j * 256) - v);
-                    sy1 = (float)y0 + p->f38 * (float)(t2 + (int)(j * 256) - v);
+                if ((s->flip & 2) == 0) {
+                    ya = y0 + (s->sy * ((int)((dv0 + (j * 256)) - v)));
+                    yb = y0 + (s->sy * ((int)((dv1 + (j * 256)) - v)));
                 } else {
-                    sy0 = (float)y1 - p->f38 * (float)(c + (int)(j * 256) - v);
-                    sy1 = (float)y1 - p->f38 * (float)(t2 + (int)(j * 256) - v);
+                    ya = y1 - (s->sy * ((int)((dv0 + (j * 256)) - v)));
+                    yb = y1 - (s->sy * ((int)((dv1 + (j * 256)) - v)));
                 }
-                xs[0] = xs[2] = sx0;
-                xs[1] = xs[3] = sx1;
-                ys[0] = ys[1] = sy0;
-                ys[2] = ys[3] = sy1;
-                for (n = 0; n < 4; n++) {
-                    xs[n] -= fx;
-                    ys[n] -= fy;
-                    dx = xs[n];
-                    dy = ys[n];
-                    xs[n] = (unsigned)(dx * cs - dy * sn + 0.5);
-                    ys[n] = (unsigned)(dx * sn + dy * cs + 0.5);
-                    xs[n] += fx;
-                    ys[n] += fy;
+                xs[0] = (xs[2] = xa);
+                xs[1] = (xs[3] = xb);
+                ys[0] = (ys[1] = ya);
+                ys[2] = (ys[3] = yb);
+                for (k = 0; k < 4; k++) {
+                    int e;
+                    int h;
+                    xs[k] = xs[k] - fx;
+                    ys[k] = ys[k] - fy;
+                    e = xs[k];
+                    h = ys[k];
+                    xs[k] = 0.5 + ((double)((e * cs) - (h * sn)));
+                    ys[k] = 0.5 + ((double)((e * sn) + (h * cs)));
+                    xs[k] += fx;
+                    ys[k] += fy;
                 }
-
-                g_1dc0370 = (int *)g_700000d0;
-                d = (long *)g_1dc0370;
-                d[0] = 0x1000000000000004L;
-                d[1] = 0xe;
+                g_1dc0370 = g_700000d0;
+                d = (unsigned long *)g_1dc0370;
+                d[0] = ((unsigned long)4) | (((unsigned long)0x10000000) << 32);
+                d[1] = 0xE;
                 d[2] = 0;
-                d[3] = 0x3f;
-                if (fmt != 2) {
-                    d[4] = ((long)k << 35) | 0x2000000620213480L;
+                d[3] = 0x3F;
+                if (psm != 2) {
+                    d[4] = ((((((((((((unsigned long)0x3480) | (((unsigned long)4) << 14)) | (((unsigned long)2) << 20)) | (((unsigned long)8) << 26)) |
+                                  (((unsigned long)8) << 30)) |
+                                 (((unsigned long)1) << 34)) |
+                                (((unsigned long)tfx) << 35)) |
+                               (((unsigned long)0) << 37)) |
+                              (((unsigned long)0) << 51)) |
+                             (0 << 55)) |
+                            (((unsigned long)0) << 56)) |
+                           (((unsigned long)1) << 61);
                 } else {
-                    d[4] = ((long)k << 35) | 0x2000000620013480L;
+                    d[4] = ((((((((((((unsigned long)0x3480) | (((unsigned long)4) << 14)) | (((unsigned long)0) << 20)) | (((unsigned long)8) << 26)) |
+                                  (((unsigned long)8) << 30)) |
+                                 (((unsigned long)1) << 34)) |
+                                (((unsigned long)tfx) << 35)) |
+                               (((unsigned long)0) << 37)) |
+                              (((unsigned long)0) << 51)) |
+                             (((unsigned long)0) << 55)) |
+                            (((unsigned long)0) << 56)) |
+                           (((unsigned long)1) << 61);
                 }
-                q = (long *)(*(int *volatile *)&g_1dc0370);
-                q[5] = 6;
-                q[6] = 0;
-                q[7] = 0x14;
-                q[8] = 5;
-                q[9] = 8;
-                *(unsigned long *)&q[10] = (unsigned __int128)0xc0aa400000008001UL;
-                q[11] = 0x513513513513L;
-                *(g_1dc0370 += 24) = a0 * 16 + 8;
-                g_1dc0370[1] = c * 16 + 8;
+                ((unsigned long *)g_1dc0370)[5] = 6;
+                ((unsigned long *)g_1dc0370)[6] = 0;
+                ((unsigned long *)g_1dc0370)[7] = 0x14;
+                ((unsigned long *)g_1dc0370)[8] = 5;
+                ((unsigned long *)g_1dc0370)[9] = 8;
+                ((unsigned long *)g_1dc0370)[10] = ((unsigned long)0x8001) | (((unsigned long)0xC0AA4000) << 32);
+                ((unsigned long *)g_1dc0370)[11] = (((unsigned long)0x5135) << 32) | 0x13513513;
+                g_1dc0370 += 24;
+                g_1dc0370[0] = (du0 * 16) + 8;
+                g_1dc0370[1] = (dv0 * 16) + 8;
                 g_1dc0370[2] = 0;
-                g_1dc0370[3] = 0;
-                BUMP(4, r);
-                g_1dc0370[1] = gg;
-                g_1dc0370[2] = b;
-                g_1dc0370[3] = a;
-                BUMP(4, xs[0] * 16 + 0x6c00);
-                g_1dc0370[1] = g_9cb280 ? GSY(ys[0]) & ~0xf : ys[0] * 16 + 0x7100;
-                g_1dc0370[2] = -22477;
-                g_1dc0370[3] = 0;
-                BUMP(4, a3 * 16);
-                g_1dc0370[1] = c * 16;
-                g_1dc0370[2] = 0;
-                g_1dc0370[3] = 0;
-                BUMP(4, r);
-                g_1dc0370[1] = gg;
-                g_1dc0370[2] = b;
-                g_1dc0370[3] = a;
-                BUMP(4, xs[1] * 16 + 0x6c00);
-                g_1dc0370[1] = g_9cb280 ? GSY(ys[1]) & ~0xf : ys[1] * 16 + 0x7100;
-                g_1dc0370[2] = -22477;
-                g_1dc0370[3] = 0;
-                BUMP(4, a0 * 16);
-                g_1dc0370[1] = t2 * 16;
-                g_1dc0370[2] = 0;
-                g_1dc0370[3] = 0;
-                BUMP(4, r);
-                g_1dc0370[1] = gg;
-                g_1dc0370[2] = b;
-                g_1dc0370[3] = a;
-                BUMP(4, xs[2] * 16 + 0x6c00);
-                g_1dc0370[1] = g_9cb280 ? GSY(ys[2]) & ~0xf : ys[2] * 16 + 0x7100;
-                g_1dc0370[2] = -22477;
-                g_1dc0370[3] = 0;
-                BUMP(4, a3 * 16);
-                g_1dc0370[1] = t2 * 16;
-                g_1dc0370[2] = 0;
-                g_1dc0370[3] = 0;
-                BUMP(4, r);
-                g_1dc0370[1] = gg;
-                g_1dc0370[2] = b;
-                g_1dc0370[3] = a;
-                BUMP(4, xs[3] * 16 + 0x6c00);
-                g_1dc0370[1] = g_9cb280 ? GSY(ys[3]) & ~0xf : ys[3] * 16 + 0x7100;
-                g_1dc0370[2] = -22477;
                 g_1dc0370[3] = 0;
                 g_1dc0370 += 4;
-                g_700000c0 = 0;
-                *(int *)&g_700000c0 = 0x10000012;
-                g_700001f0 = 0;
-                *(int *)&g_700001f0 = 0x70000000;
+                g_1dc0370[0] = r;
+                g_1dc0370[1] = g;
+                g_1dc0370[2] = b;
+                g_1dc0370[3] = a;
+                g_1dc0370 += 4;
+                g_1dc0370[0] = (xs[0] * 16) + 0x6C00;
+                g_1dc0370[1] =
+                    (g_9cb280)
+                        ? (((((((int)(((unsigned int)(ys[0] * 16)) + 0x7100)) - 0x8000) * 448) / 480) + 0x8000) & (~0xF))
+                        : ((ys[0] * 16) + 0x7100);
+                g_1dc0370[2] = -0x57CD;
+                g_1dc0370[3] = 0;
+                g_1dc0370 += 4;
+                g_1dc0370[0] = du1 * 16;
+                g_1dc0370[1] = dv0 * 16;
+                g_1dc0370[2] = 0;
+                g_1dc0370[3] = 0;
+                g_1dc0370 += 4;
+                g_1dc0370[0] = r;
+                g_1dc0370[1] = g;
+                g_1dc0370[2] = b;
+                g_1dc0370[3] = a;
+                g_1dc0370 += 4;
+                g_1dc0370[0] = (xs[1] * 16) + 0x6C00;
+                g_1dc0370[1] =
+                    (g_9cb280)
+                        ? (((((((int)(((unsigned int)(ys[1] * 16)) + 0x7100)) - 0x8000) * 448) / 480) + 0x8000) & (~0xF))
+                        : ((ys[1] * 16) + 0x7100);
+                g_1dc0370[2] = -0x57CD;
+                g_1dc0370[3] = 0;
+                g_1dc0370 += 4;
+                g_1dc0370[0] = du0 * 16;
+                g_1dc0370[1] = dv1 * 16;
+                g_1dc0370[2] = 0;
+                g_1dc0370[3] = 0;
+                g_1dc0370 += 4;
+                g_1dc0370[0] = r;
+                g_1dc0370[1] = g;
+                g_1dc0370[2] = b;
+                g_1dc0370[3] = a;
+                g_1dc0370 += 4;
+                g_1dc0370[0] = (xs[2] * 16) + 0x6C00;
+                g_1dc0370[1] =
+                    (g_9cb280)
+                        ? (((((((int)(((unsigned int)(ys[2] * 16)) + 0x7100)) - 0x8000) * 448) / 480) + 0x8000) & (~0xF))
+                        : ((ys[2] * 16) + 0x7100);
+                g_1dc0370[2] = -0x57CD;
+                g_1dc0370[3] = 0;
+                g_1dc0370 += 4;
+                g_1dc0370[0] = du1 * 16;
+                g_1dc0370[1] = dv1 * 16;
+                g_1dc0370[2] = 0;
+                g_1dc0370[3] = 0;
+                g_1dc0370 += 4;
+                g_1dc0370[0] = r;
+                g_1dc0370[1] = g;
+                g_1dc0370[2] = b;
+                g_1dc0370[3] = a;
+                g_1dc0370 += 4;
+                g_1dc0370[0] = (xs[3] * 16) + 0x6C00;
+                g_1dc0370[1] =
+                    (g_9cb280)
+                        ? (((((((int)(((unsigned int)(ys[3] * 16)) + 0x7100)) - 0x8000) * 448) / 480) + 0x8000) & (~0xF))
+                        : ((ys[3] * 16) + 0x7100);
+                g_1dc0370[2] = -0x57CD;
+                g_1dc0370[3] = 0;
+                g_1dc0370 += 4;
+                *((s128_1A0F90 *)g_700000c0) = 0;
+                g_700000c0[0] = 0x10000012;
+                *((s128_1A0F90 *)g_700001f0) = 0;
+                g_700001f0[0] = 0x70000000;
                 FUN_0010cee0(0);
-                FUN_00102810(g_9be688, &g_700000c0);
-                while (g_1000a000 & 0x100) {
-                }
+                FUN_00102810(g_9be688, g_700000c0);
+                while ((*((volatile int *)0x1000A000)) & 0x100)
+                    ;
             }
+            px += size;
         }
     }
 }
