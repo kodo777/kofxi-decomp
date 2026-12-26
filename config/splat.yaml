@@ -2175,7 +2175,7 @@ segments:
       - [0x20D930, c, fun_0030d830]   # game
       - [0x20DB70, c, fun_0030da70]   # game
       - [0x20E9C0, c, fun_0030e8c0]   # game
-      - [0x20FA70, asm, game_30f970]   # game
+      - [0x20FA70, c, fun_0030f970]   # game
       - [0x210020, c, fun_0030ff20]   # game
       - [0x2102B0, c, fun_003101b0]   # game
       - [0x2104E0, c, fun_003103e0]   # game
