@@ -1,0 +1,4 @@
+# port game-stack addresses mapped to the EE stack (same distance from the top), paired against a PORT_STACK_AT=0x5F000000 capture
+arglog: FUN_003034b0 0x1FFFF54 0x1FFFF58 0x1FFFF5C 0x400BC26E
+arglog: FUN_003034b0 0x1FFFF54 0x1FFFF58 0x1FFFF5C 0x200
+arglog: FUN_003034b0 0x1FFFF54 0x1FFFF58 0x1FFFF5C 0x4007940F

@@ -53,6 +53,10 @@ int FUN_0011d818(int port, int slot, int term, int offs)
     return 0;
 }
 int FUN_0011d950(int port, int slot, int mode, int lock) { (void)port; (void)slot; (void)mode; (void)lock; return 1; }   /* scePadSetMainMode */
+/* scePadSetActAlign(port, slot, data[6]) (0x11DA08): copies the six actuator alignment bytes into the library's port work area
+   and sends them to the IOP; 1 when the pad's state frame is stable (byte 114 == 1) and the request went out, else 0. Port 0's
+   DualShock 2 always accepts it; nothing in the game reads the work area copy. */
+int FUN_0011da08(int port, int slot, char *data) { (void)slot; (void)data; return connected(port) ? 1 : 0; }
 
 /* scePadRead(port, slot, data) (0x11D378): 0 for a port that was never opened; otherwise copies the IOP's last controller frame
    (0x11D1C8 reads the 128-byte DMA frame) into data, as many bytes as the frame's length word says, and returns that length.

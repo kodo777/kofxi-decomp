@@ -1,0 +1,17 @@
+# Hand-chosen pointer seeds for the host check of the stage-camera libvu0 functions and FUN_00309d70
+# (mipsdiff.py check host --src port/sdk/pure/libvu0.c). Not logged by the port: these functions are host versions, which the
+# port's PORT_ARGLOG cannot see, and their only callers (sceVu0CameraMatrix 0x104148, stage_isBoxCulled) build the arguments on
+# the stack. The tuples are 16-aligned RAM addresses around the main-menu snapshot's stack (0x1D31FC0 is 0x104148's own frame
+# there), distinct and aliased (in place), and for FUN_00309d70 the matrix g_1d31f00 with n = 1, 2 and 8 (stage_isBoxCulled
+# passes 8). mipsdiff randomises the bytes the original reads, so the values come from the run, not from here.
+arglog: FUN_001034a8 0x1D31E00 0x1D31E40 0x1D31E80 0x0
+arglog: FUN_001034a8 0x1D31E00 0x1D31E00 0x1D31E40 0x0
+arglog: FUN_001034a8 0x1D31E00 0x1D31E40 0x1D31E00 0x0
+arglog: FUN_00103588 0x1D31E00 0x1D31E40 0x0 0x0
+arglog: FUN_00103588 0x1D31E00 0x1D31E00 0x0 0x0
+arglog: FUN_00103690 0x1D31E00 0x1D31E80 0x0 0x0
+arglog: FUN_00103690 0x1D31E00 0x1D31E00 0x0 0x0
+arglog: FUN_00309d70 0x1D31C00 0x1D31F00 0x1D31E00 0x8
+arglog: FUN_00309d70 0x1D31C00 0x1D31F00 0x1D31E00 0x1
+arglog: FUN_00309d70 0x1D31C00 0x1D31F00 0x1D31E00 0x2
+arglog: FUN_00309d70 0x1D31E00 0x1D31F00 0x1D31E00 0x8

@@ -46,6 +46,7 @@ extern const struct { const char *name, *unit; char verified, standin; } port_at
 extern const unsigned int port_nattempts;
 extern const unsigned int port_nrecomp_stopgaps;   /* scripts/recomp.py */
 extern unsigned char port_attempt_ok[];
+static const char *attempt_where(unsigned int idx);
 extern void sys_main(int argc, char **argv);
 #define GAME_STACK_AT 0x6F000000u   /* the game's stack (8 MB, below the scratchpad mapping): fixed, for deterministic runs */
 #define GAME_STACK_SZ 0x00800000u
@@ -134,7 +135,7 @@ void port_report(void)
         fprintf(stderr, "    %5u %8u  %-14s 0x%06X  %s\n", stubs_hit[i].frame, stubs_hit[i].calls, stubs_hit[i].name, stubs_hit[i].mips, stubs_hit[i].caller);
     if (nattempts_run) port_log("report: %u unverified attempts run (PORT_ATTEMPTS=explore; first frame, unit, first caller):", nattempts_run);
     for (i = 0; i < nattempts_run; i++)
-        fprintf(stderr, "    %5u  nonmatching/%s.c  %s\n", attempts_run[i].frame, port_attempts[attempts_run[i].idx].unit, attempts_run[i].caller);
+        fprintf(stderr, "    %5u  %s  %s\n", attempts_run[i].frame, attempt_where(attempts_run[i].idx), attempts_run[i].caller);
     if (nstandins_hit) port_log("report: %u stand-ins used (config/port_standins.tsv: skipped, nothing drawn or written; first frame, calls, name, first caller):", nstandins_hit);
     for (i = 0; i < nstandins_hit; i++)
         fprintf(stderr, "    %5u %8u  %-14s %s\n", standins_hit[i].frame, standins_hit[i].calls, port_attempts[standins_hit[i].idx].name, standins_hit[i].caller);
@@ -150,25 +151,71 @@ void port_stub(unsigned int mips, const char *name, void *caller)
 
 /* an attempt reached without permission. PORT_ATTEMPTS=explore (exploration only, like PORT_STUBS=log: nothing after it counts)
    lets it run once logged; the report lists it. */
+/* where a gated function lives: nonmatching/UNIT.c, or the host-C file of an unverified port/sdk/pure/ function (unit host:FILE) */
+static const char *attempt_where(unsigned int idx)
+{
+    static char b[192]; const char *u = port_attempts[idx].unit;
+    if (!strncmp(u, "host:", 5)) snprintf(b, sizeof b, "unverified host C %s, %s", port_attempts[idx].name, u + 5);
+    else snprintf(b, sizeof b, "nonmatching/%s.c", u);
+    return b;
+}
 static int attempt_explore = -1;
-/* PORT_ARGLOG=NAME (with PORT_ATTEMPTS=explore): every distinct argument tuple NAME is called with is logged as
+/* PORT_ARGLOG=NAME[,NAME...] (with PORT_ATTEMPTS=explore): every distinct argument tuple NAME is called with is logged as
    `arglog: NAME a0 a1 a2 a3` (the first four stack words; seeds for mipsdiff --argseed, scripts/mipsdiff/argseed.py). The
    gate stays closed for NAME so each call comes through here.
    PORT_ARGDUMP=DIR in addition: the arena at the call (before NAME runs) for each of the first PORT_ARGDUMP_N (default 4)
    distinct tuples, as DIR/NAME-K.raw (snapshot layout; scripts/portsnap.py makes the mipsdiff base): the tuple's own state,
    where arguments logged at one frame and a --dump-at image of another may not belong together (heap memory is reused). */
 static const char *arglog_name; static int arglog_init;
-static unsigned int arglog_seen[8192][4]; static unsigned int arglog_n;
+static unsigned int arglog_seen[8192][5]; static unsigned int arglog_n;   /* (attempt index, a0..a3): tuples are per function */
+static int arglog_wanted(unsigned int idx)   /* NAME in the comma-separated PORT_ARGLOG list */
+{
+    const char *n = port_attempts[idx].name, *p = arglog_name; size_t l = strlen(n);
+    if (!p) return 0;
+    while ((p = strstr(p, n)) != NULL) {
+        if ((p == arglog_name || p[-1] == ',') && (p[l] == ',' || p[l] == 0)) return 1;
+        p += l;
+    }
+    return 0;
+}
+/* PORT_ARGDUMP_FRAMES=F[,F...] (with PORT_ARGDUMP): also the arena at the first call of NAME at or after each frame F, as
+   DIR/NAME-fFRAME.raw, whatever the arguments: a function called with one tuple (a void(void) one) gets bases from later
+   game states too (frames already passed by then share that dump). */
+static void arglog_frames(unsigned int idx, const char *dir)
+{
+    static int init, nfr, nf; static unsigned int fr[32], fidx[64], fmask[64];
+    int i, j, s;
+    if (!init) {
+        const char *p = getenv("PORT_ARGDUMP_FRAMES"); char *q;
+        init = 1;
+        while (p && *p && nfr < 32) { fr[nfr++] = (unsigned int)strtoul(p, &q, 0); if (*q != ',') break; p = q + 1; }
+    }
+    if (!nfr || !dir) return;
+    for (s = 0; s < nf && fidx[s] != idx; s++) {}
+    if (s == nf) { if (nf == 64) return; fidx[nf] = idx; fmask[nf++] = 0; }
+    for (i = 0; i < nfr; i++) {
+        char path[512];
+        if ((fmask[s] & 1u << i) || port_frames < fr[i]) continue;
+        for (j = 0; j < nfr; j++) if (port_frames >= fr[j]) fmask[s] |= 1u << j;
+        snprintf(path, sizeof path, "%s/%s-f%u.raw", dir, port_attempts[idx].name, port_frames);
+        port_dump_arena(path);
+        port_log("arglog: %s frame dump (PORT_ARGDUMP_FRAMES): %s", port_attempts[idx].name, path);
+        return;
+    }
+}
 static void arglog(unsigned int idx, const unsigned int *args)
 {
-    unsigned int i;
+    arglog_frames(idx, getenv("PORT_ARGDUMP"));
+    unsigned int i, k = 0, t[5];
     static const char *dir; static int ndump = -1;
-    for (i = 0; i < arglog_n; i++) if (!memcmp(arglog_seen[i], args, 16)) return;
-    if (arglog_n < 8192) memcpy(arglog_seen[arglog_n++], args, 16);
+    t[0] = idx; memcpy(t + 1, args, 16);
+    for (i = 0; i < arglog_n; i++) { if (!memcmp(arglog_seen[i], t, 20)) return; if (arglog_seen[i][0] == idx) k++; }
+    if (arglog_n < 8192) memcpy(arglog_seen[arglog_n++], t, 20);
+    k++;                                      /* this function's tuple number */
     if (ndump < 0) { const char *e = getenv("PORT_ARGDUMP_N"); dir = getenv("PORT_ARGDUMP"); ndump = e ? atoi(e) : 4; }
-    if (dir && arglog_n <= (unsigned)ndump) {
+    if (dir && k <= (unsigned)ndump) {
         char path[512];
-        snprintf(path, sizeof path, "%s/%s-%u.raw", dir, port_attempts[idx].name, arglog_n);
+        snprintf(path, sizeof path, "%s/%s-%u.raw", dir, port_attempts[idx].name, k);
         port_dump_arena(path);
         port_log("arglog: %s 0x%X 0x%X 0x%X 0x%X (arena at the call: %s)", port_attempts[idx].name, args[0], args[1], args[2], args[3], path);
         return;
@@ -179,17 +226,17 @@ int port_attempt_trap(unsigned int idx, void *caller, unsigned int *args)
 {
     char b[160];
     if (!arglog_init) { arglog_name = getenv("PORT_ARGLOG"); arglog_init = 1; }
-    if (arglog_name && !strcmp(arglog_name, port_attempts[idx].name)) {
+    if (arglog_wanted(idx)) {
         arglog(idx, args);
         if (port_attempt_ok[idx] == 2) return 0;
     }
     host_name(caller, b, sizeof b);
     if (attempt_explore < 0) { const char *e = getenv("PORT_ATTEMPTS"); attempt_explore = e && !strcmp(e, "explore"); }
     if (attempt_explore && nattempts_run < sizeof attempts_run / sizeof *attempts_run) {
-        port_log("attempt (unverified, explore): %s (nonmatching/%s.c) from %s", port_attempts[idx].name, port_attempts[idx].unit, b);
+        port_log("attempt (unverified, explore): %s (%s) from %s", port_attempts[idx].name, attempt_where(idx), b);
         attempts_run[nattempts_run].idx = idx; attempts_run[nattempts_run].frame = port_frames;
         memcpy(attempts_run[nattempts_run].caller, b, sizeof attempts_run[0].caller - 1); nattempts_run++;
-        port_attempt_ok[idx] = arglog_name && !strcmp(arglog_name, port_attempts[idx].name) ? 2 : 1;   /* 2: logged, gate kept */
+        port_attempt_ok[idx] = arglog_wanted(idx) ? 2 : 1;   /* 2: logged, gate kept */
         return 0;
     }
     if (port_attempts[idx].standin) {          /* skipped: the gate returns 0 without running the attempt */
@@ -204,6 +251,10 @@ int port_attempt_trap(unsigned int idx, void *caller, unsigned int *args)
         if (k < nstandins_hit) standins_hit[k].calls++;
         return 1;
     }
+    if (!strncmp(port_attempts[idx].unit, "host:", 5))
+        port_log("TRAP: %s is unverified host C (%s: no host:%s row in config/port_verified.tsv); called from %s", port_attempts[idx].name,
+                 port_attempts[idx].unit + 5, port_attempts[idx].name, b);
+    else
     port_log("TRAP: %s is a non-matching attempt (nonmatching/%s.c) %s; called from %s", port_attempts[idx].name, port_attempts[idx].unit,
              port_attempts[idx].verified ? "and runs only with --attempts" : "not verified (no row in config/port_verified.tsv)", b);
     backtrace_frames();

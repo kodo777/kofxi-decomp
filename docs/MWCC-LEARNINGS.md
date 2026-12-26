@@ -98,8 +98,12 @@ Operand order (`addu a,b` vs `b,a`) usually follows the other register differenc
   signed compares inside while the caller's variables stay unsigned); struct field <-> array index; switch <-> if-chain;
   loop form (for / while / do-while, pointer walk vs index, `i++` position); early return <-> single exit; split a statement
   into temporaries or merge temporaries into one expression.
-- Kept variable vs temporary: a local with one definition is propagated away and spills as a 128-bit `sq`/`lq` temporary;
-  a type conversion at its definition keeps it a variable, spilled with 32-bit `sw`/`lw` in declaration order.
+- Kept variable vs temporary: a local with one definition is propagated away (spilled as a 128-bit `sq`/`lq` temporary) only
+  if its definition and every use are in its own type; a type conversion at the definition or at any use keeps it a named
+  variable, spilled with 32-bit `sw`/`lw` in declaration order. Pointer casts do not count. Read the target the same way: a
+  `sw` spill of a value assigned once means a conversion somewhere; an `sq` spill means none. Temporaries' slots follow the
+  order of the statements that create them. (0x316BB0: `int ue = u + (int)o->w` with int-only uses; 0x164C60: `base`
+  converted at each use; 0x314E40: `r = (int)(r + 1) >> 1`.)
 - Struct members alias each other: stores to one member force reloads of the others; separate globals do not (no reload).
   The target reloading a neighbour after a store means one struct; a struct grouping alone does not reorder stores.
 - Signedness that fixes registers but turns `slt` into `sltu` is not a gain: the attempt then behaves differently (port).

@@ -1,0 +1,3 @@
+# Starts of data objects that have no symbol (library data), for scripts/mipsdiff/neverwritten.py: an escaped address's object
+# ends at the next symbol, escaped address or row here. Each row says why the object before it ends there.
+0x358420	sceGsGetGParam (0x1003C0) returns 0x358410; its 8 callers access offsets 0-9 through it (halfwords): a 16-byte struct

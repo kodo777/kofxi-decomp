@@ -677,3 +677,11 @@ Measured over the 93 headless items of the 2026-12-21 night: Sonnet median 1.4M 
   and Read/Write/Edit (plus TURNGUARD_CHECKS = 2 more `fn.py check`), with a reason that says to record the best attempt. A match
   lifts it. batch.sh logs `turn guard: hard stop on ADDR after N tool calls`; every stop is in build/turnguard_stops.tsv. Opus attempt
   limits are unchanged. Interactive sessions are unaffected (no KOFXI_ITEM). test-batch group `guards`.
+- **Commit guard** (scripts/commitguard.py, PreToolUse hook on Bash in .claude/settings.json, 2026-12-25): during a batch item a
+  `git commit` that includes a build input (src/, include/, calib/, config/cfiles.tsv, splat.yaml, symbol_addrs.txt, gap_pad.tsv,
+  size_small.txt; from the index, the `git add` paths of the same command, or `-a`) is denied unless a passing `make verify` (also
+  run by `fn.py check/done/fail`) recorded a fingerprint of those inputs (content hashes of every tracked or untracked file under
+  them, build/turnguard/verified.json, written by `commitguard.py mark` from the Makefile's verify target) equal to the current one,
+  and no staged input differs from its working-tree file. Docs-only commits pass; batch.sh's own commits are not tool calls; outside
+  a batch item (no KOFXI_ITEM) it does nothing. Denials: build/commitguard_denials.tsv; a guard error allows the call and is logged in
+  build/commitguard_errors.log. test-batch group `guards`.

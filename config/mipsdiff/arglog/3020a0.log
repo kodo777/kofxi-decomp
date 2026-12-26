@@ -1,0 +1,4 @@
+# port game-stack addresses mapped to the EE stack (same distance from the top), paired against a PORT_STACK_AT=0x5F000000 capture
+arglog: gfx_sendTextureSlots 0x0 0x0 0xFFBD5E68 0x4005137C
+arglog: gfx_sendTextureSlots 0x0 0x0 0x0 0x40060561
+arglog: gfx_sendTextureSlots 0x0 0x0 0x0 0x4005137C

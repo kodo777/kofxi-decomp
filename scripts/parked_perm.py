@@ -4,6 +4,9 @@ length (batch.sh perm_ok; env PERM_MIN, PERM_NONREG_MAX), then the rows listed i
 allocation), each group by best % (config/queue_pct.tsv) descending: their first turn. Skipped: rows already run in this tier (build/permuter/parked_tried.tsv),
 rows still waiting in build/permuter_queue.tsv (the queue runs them; with PARK_EVERY a parked pick happens while it is not empty), rows without a nonmatching/ attempt, rows whose build/permuter/FUN_x has a score-0 output not yet ported (permute_setup would delete it), rows another worker has claimed
 (build/permuter/inflight/FUN_x holding a live PID; scripts/permute_all.sh).
+Regions turns (2026-12-26): a row already done in this tier whose attempt's PERM regions (PERM_ macros) changed in git after its
+latest permuter run (build/permuter/runs.tsv; else the date of its last record here) gets one more first-length turn, after the
+first turns of new rows (the PERM regions added on 2026-12-24 were never permuted: every row with them had used its turns).
 Second turns: once no row is left for a first turn, a row whose only record is `turn 1` with a best score below its base and above 0 (the
 permuter improved it but found no match), still parked, by best score ascending; none when PARKED_H2 is 0. Records without a turn column
 (before 2026-12-06, 3 h runs) count as done. permute_all.sh gives a second turn PARKED_H2 hours.
@@ -67,9 +70,26 @@ def kind(unit, a, size):
             os.makedirs('build/permuter', exist_ok=True)
             with open(CF, 'a') as f: f.write('%s\t%s\n' % (key, cache[key]))
     return cache[key]
+last_run = {}                                 # the latest permuter run of each row (runs.tsv start, any tier), local time
+if os.path.exists('build/permuter/runs.tsv'):
+    for l in open('build/permuter/runs.tsv'):
+        f = l.rstrip('\n').split('\t')
+        if len(f) >= 4 and f[3].startswith('FUN_'): last_run[int(f[3][4:], 16)] = max(last_run.get(int(f[3][4:], 16), ''), f[0])
+def regions_changed(a, unit):   # PERM regions (PERM_ macros) changed in git after the row's latest permuter run: one more turn
+    p_ = 'nonmatching/%s.c' % unit
+    if not os.path.exists(p_) or 'PERM_' not in open(p_).read(): return None
+    t = subprocess.run(['git', 'log', '-1', '--date=format-local:%Y-%m-%d %H:%M:%S', '--format=%cd', '-G', 'PERM_', '--', p_],
+                       capture_output=True, text=True).stdout.strip()
+    prev = max([last_run.get(a, '')] + [r[1] + ' 23:59:59' for r in recs.get(a, []) if len(r) > 1 and not last_run.get(a)])
+    return t if t and t > prev else None
+regions = []
 for a, size in rows:
     if a in queued: continue
-    if a in tried and not (H2 > 0 and second(a) is not None): continue   # done in this tier: no unit lookup or compile needed
+    if a in tried and not (H2 > 0 and second(a) is not None):           # done in this tier, unless its PERM regions are newer
+        name = 'FUN_%08x' % a; unit = fn('unitof', hex(a))
+        if (t := regions_changed(a, unit)) and not glob.glob('build/permuter/%s/output-0-*/source.c' % name) and not claimed(name):
+            regions.append((pct.get(a, 0), a, name, unit, 'PERM regions changed %s, after its last run %s' % (t, last_run.get(a, '-')), 1))
+        continue
     name = 'FUN_%08x' % a; unit = fn('unitof', hex(a)); d = 'build/permuter/' + name
     if not os.path.exists('nonmatching/%s.c' % unit) or glob.glob(d + '/output-0-*/source.c') or claimed(name): continue
     if a in tried:
@@ -79,7 +99,7 @@ for a, size in rows:
     if k.startswith('register'): reg.append((pct.get(a, 0), a, name, unit, k, 1))
     elif (m := re.match(r'structural (\d+) non-register', k)) and int(m.group(1)) <= NRMAX and pct.get(a, 0) >= PMIN: near.append((pct.get(a, 0), a, name, unit, k, 1))
     elif a in listed and k != 'error': loop.append((pct.get(a, 0), a, name, unit, k, 1))
-first = sorted(reg, reverse=True) + sorted(near, reverse=True) + sorted(loop, reverse=True)
+first = sorted(reg, reverse=True) + sorted(near, reverse=True) + sorted(loop, reverse=True) + sorted(regions, reverse=True)
 for p, a, name, unit, k, turn in first + sorted(two):   # every first turn before any second turn
     if LIST: print('0x%x\t%s\t%s\t%s' % (a, unit, ('%.1f%%' % pct.get(a, 0)), k)); continue
     outs = sorted(glob.glob('build/permuter/%s/output-*/source.c' % name), key=lambda s: int(re.search(r'output-(\d+)-', s).group(1)))

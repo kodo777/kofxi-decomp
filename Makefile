@@ -54,7 +54,7 @@ build/slps.bin: build/slps.elf
 verify: build/slps.bin
 	@a=$$(sha256sum < $(ORIG)); b=$$(sha256sum < build/slps.bin); \
 	  echo "original: $$a"; echo "rebuilt : $$b"; \
-	  if [ "$$a" = "$$b" ]; then echo "MATCH: image is byte-identical"; else echo "DIFFERENT"; \
+	  if [ "$$a" = "$$b" ]; then echo "MATCH: image is byte-identical"; python3 -I scripts/commitguard.py mark; else echo "DIFFERENT"; \
 	  cmp $(ORIG) build/slps.bin | head -1; exit 1; fi
 
 build/fp.tsv: scripts/fingerprint.py config/ghidra_starts.txt $(wildcard config/extra_starts.tsv config/false_starts.tsv)

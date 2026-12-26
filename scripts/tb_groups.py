@@ -35,7 +35,7 @@ MAP = {
     'scripts/portguard.py': [],               # scripts/test-portguard.sh, run by every test-batch pass
     'scripts/test-portguard.sh': [],   # batch.sh's post-commit step (overnight: permute_only.sh's colortier)
     'scripts/portunit.py': ['portfix', 'overnight'],    # its port checks of committed units
-    'scripts/turnguard.py': ['guards'], '.claude/settings.json': ['guards'],   # the turn guard hook
+    'scripts/turnguard.py': ['guards'], 'scripts/commitguard.py': ['guards'], '.claude/settings.json': ['guards'],   # the turn guard hook
     'scripts/regen_check.sh': [],   # run by test-batch.sh itself on every pass
     'scripts/irqreach.py': [], 'scripts/hwcensus.py': [], 'scripts/portdet.sh': [], 'scripts/permstats.py': [], 'scripts/permstatus.py': [], 'scripts/dumpscripts.py': [], 'scripts/parked_rescore.py': [], 'scripts/parked_survey.py': [], 'scripts/optsweep.py': [], 'scripts/fpu_census.py': [], 'scripts/fnstat/fnstat.py': [], 'scripts/fnstat/pine.py': [], 'scripts/fnstat/batch.py': [], 'scripts/fnstat/targets.tsv': [], 'scripts/fnstat/rt/ps2lib.c': [], 'scripts/fnstat/rt/rt.c': [], 'scripts/fnstat/rt/prelude.h': [], 'scripts/fpu_roundcheck.py': [], 'scripts/passthrough_census.py': ['portfix'], 'scripts/sqcensus.py': [], 'scripts/explain.py': [], 'scripts/calibrate.py': [], 'scripts/explain_all.py': [], 'scripts/colorsolve.py': ['parked'], 'scripts/slotcorpus.py': [], 'scripts/nativecheck.py': [], 'scripts/ubprobe.py': [], 'scripts/mipsdiff/mipsdiff.py': ['portfix'], 'scripts/portstale.py': ['portfix'], 'scripts/mipsdiff/ee.py': ['portfix'], 'scripts/mipsdiff/vu0_test.py': ['portfix'], 'scripts/recomp.py': [],  # run by test-batch.sh itself on every pass, no scenario
 }

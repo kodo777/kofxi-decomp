@@ -1811,3 +1811,62 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   `*(char **)(p + 0x518)` (0x163E80: its own fields at 0x59C/0x5A4/0xDC: the next retype), g_sides member arithmetic, and
   `(char *)a + 0x520/0x268` addresses passed to callees. Tool: build/scratch/structpass.py (local; parses include/*.h offset
   comments, idempotent).
+- 2026-12-25 night (port M1, branch port-m1-night): mipsdiff on the 31 route attempts (route arglogs and arena dumps of the attract
+  and Practice runs; units called with game-stack pointers re-captured with PORT_STACK_AT=0x5F000000 and mapped to the EE stack).
+  Verified so far: 0x12E930 0x139D50 0x14CF30 0x150BA0 0x18FCC0 0x190F30 0x197440 0x1A28B0 0x3034B0 0x3112F0 0x31B5E0 0x31F4C0
+  0x3282B0. Behaviour differences found and fixed in the attempts: 0x13B010 (b is an int, callers pass 256: compared and returned
+  as (unsigned char)b except in game mode 13; 82.2% -> 87.1%) and 0x33AE30 (g_sides member index b03 signed, lb; 95.7% -> 95.8%).
+  New port_unreachable rows: signed % 64 fix-ups of andi 0xffff values (0x171FF0, 0x172A10), null tests of stack addresses
+  (0x13B010, 0x14CF30), u32->float fix-ups proved by fixup.py (0x150BA0), a repeated g_gameMode == 8 test (0x33AE30).
+  Practice-route stubs replaced by host C (port/sdk/pure/libvu0.c): sceVu0CameraMatrix 0x104148 and its callees OuterProduct
+  0x1034A8, Normalize 0x103588, InversMatrix 0x103690; DivVector 0x103740, ScaleVector 0x1039E0, ViewScreenMatrix 0x104320, and the
+  VU0-only game function FUN_00309d70; scePadSetActAlign 0x11DA08 in port/sdk/pad.c. ee.py models VDIV and VOPMULA/VOPMSUB (open
+  rules op_vdiv/op_vopm, so their checks stay pending until PCSX2 captures exist). Five uncalled libvu0 functions after 0x104320
+  were folded into it by the start scan (now in config/extra_starts.tsv).
+- 2026-12-26 night (port M1, branch port-m1-night, continued):
+  - Recompiled stopgaps replaced by hand C in port/sdk/pure (libgraph.c: sceGsSetDefDispEnv 0x1004E8, SetDefDrawEnv 0x1009E8,
+    SetDefClear 0x100BD0, SetDefDBuff 0x100DC0, SwapDBuff 0x101058, SetDefAlphaEnv 0x101468, SetDefLoadImage 0x1014C8 and
+    the blend switches 0x1A77F0/0x1A79B0); config/port_recomp.tsv is empty. All 11 libgraph host functions verified by mipsdiff.
+    The five recomp: rows in port_verified.tsv verify code the port no longer builds (retire on review).
+  - Unverified host C is gated like an attempt (portgen NAME__host, trap outside PORT_ATTEMPTS=explore).
+  - mipsdiff: clock-input mode (decision of 2026-12-26; a library clock reader such as GetTimerSystemTime 0x1A6A40 is made
+    opaque with varied returns), the argument scan of opaque calls made path-aware (PORT.md 'Verifying attempts'; recomputed
+    for every verified/pending row against the scan it was recorded with: no row's argument set grew, so nothing needed a
+    recheck), a failing recorded check withdraws the stale verified row, and the VU0 flags/cfc2/ctc2/VFTOI/VMFIR (open rules).
+    The old scan's missing lui write could only add registers (false differences), never drop one.
+  - Verified tonight (attempt units): 0x1770D0 (+clock-input; one logically impossible direction justified), 0x171FF0,
+    0x172A10, 0x3020A0, 0x13D8C0 (switch default justified), 0x33AE30 (memory presets for the pad loop and the mode-7 flag,
+    PCSX2 base added: the port-dump bases fault on a host-only pointer behind the pad path), 0x1983B0 (switch default: the
+    constant g_lzLenTbl), 0x323C60, 0x31F660, 0x30F970 (ADXT_Stop opaque: the port's host ADX handle holds host pointers),
+    0x192DA0 (debug-HUD presets). Pending: 0x1684E0 (109/118: flag bits of 24-byte script records), 0x314AB0 (2
+    directions need o->i58 != 0 in an argument record), 0x3221B0/0x3225E0 (23/34: CodeWarrior's unrolled-loop overflow
+    guards, reachable only with indices near INT_MAX/INT_MIN; 0x3221B0 also differs when g_1dcf010 >= 256 overflows the
+    256-entry g_1dcd810 into its own counter: decision needed), 0x309CA0 (0 differences, 6/6; open VU0 rules incl.
+    vu_flags). 0x197620 cannot be checked (INCLUDE_ASM labels in the attempt).
+  - Verified-only route runs: attract runs to frame 3081 (first trap 0x13B010, matched on pass-tooling), Practice to frame
+    3404 (first trap: the stage camera's libvu0 host C, pending on the open VU0 rules). Unverified attempts on attract 15 -> 8
+    (5 after the morning merges). GIF totals unchanged.
+  - libvu0 recheck (8000 runs per function): 11 host functions verified, 6 pending on open VU0 rules with 0 differences.
+    host:FUN_00103f78 (sceVu0RotMatrixY) withdrawn by the new rule: verified 2026-12-24 with 0 differences, every recheck
+    since found differences (97); they come from mutated bytes of the constant data after the code (0x358418..) that the
+    original reads and the host C holds as literals. Practice's first trap is now 0x103F78 (frame 3402). Decision needed:
+    keep mutating constant data (then the host C must read the same table) or exclude it from mutation.
+- 2026-12-26 morning decisions applied (port-m1-night):
+  - FUN_003221b0: the store-order difference is fixed in the attempt (score 19.7% -> 20.8%). It differed only when the entry
+    aliases its own counter (g_1dcf010 = 256: entry 256 of g_1dcd810 is the counter word): the original stores the counter
+    after the entry's first word, the attempt before it (CW's type-based aliasing lets it hoist the halfword store over
+    the int stores). A local copy of the counter or `CNT++` last gave the same hoist; `volatile` on the counter keeps the
+    store after them (two lhu, both before the stores: the same value). The unrolled-loop guards of FUN_003221b0 and FUN_003225e0 are justified unreachable with
+    a written bound (start/idx constant at every call site; n bounded by the 256-entry table) and two impossible
+    directions each; FUN_003225e0 verified.
+  - mipsdiff now replays the inputs of earlier differences first (build/mipsdiff/diffs/NAME.jsonl, now with the base):
+    the first recheck of FUN_003221b0 stopped at 17001 runs, before the input that had differed (run 27370); on the old
+    attempt the replay shows the difference within 60 runs; it also caught the first fix (a local copy of the counter), which
+    the early-stopped check had recorded as verified.
+  - Data the game never writes is not mutated (scripts/mipsdiff/neverwritten.py; PORT.md); host C literals are checked
+    against it statically (scripts/mipsdiff/hostlit.py: all host rows pass; a changed coefficient fails).
+    host:FUN_00103f78 verified again (0 differences).
+  - The five recomp: rows retired. sceOpen's varargs rule checked in the library code (EE sceOpen and the IOP's FILEIO pass
+    the mode on every open; the game's only constant-name opens are rom0:ROMVER read-only and ROMDRV ignores the mode).
+  - Permuter: last night had nothing to run because every parked row with PERM regions (added 2026-12-24) had used its
+    turns; parked_perm.py now gives a row one more turn when its PERM regions changed after its latest run (11 rows).

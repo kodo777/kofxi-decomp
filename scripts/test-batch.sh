@@ -1051,6 +1051,21 @@ tg Bash "python3 -I scripts/fn.py explain 0x1" | grep -q '"permissionDecision": 
 printf 'u\t85.00\t0\n' >> build/turnguard/progress.tsv; [ -z "$(tg Bash "grep -n x y")" ] && ok "turn guard: a better check lifts the stop" || bad "turn guard still denies after a gain"
 [ -z "$(printf '{"tool_name":"Bash","tool_input":{"command":"grep"}}' | KOFXI_ITEM= TURNGUARD_MAX=0 python3 -I scripts/turnguard.py pre)" ] && ok "turn guard: inactive without KOFXI_ITEM" || bad "turn guard active outside a batch item"
 rm -rf build/turnguard build/turnguard_stops.tsv
+# commit guard (scripts/commitguard.py, 2026-12-25): during a batch item a git commit that includes build inputs (src/, include/, calib/,
+# the build config) needs a passing make verify (which calls `commitguard.py mark`) on exactly the current inputs; docs-only commits and
+# calls outside a batch item are never touched
+cg() { python3 -c 'import json,sys; print(json.dumps({"tool_name":"Bash","tool_input":{"command":sys.argv[1]}}))' "$1" | KOFXI_ITEM=0x1 python3 -I scripts/commitguard.py pre; }
+python3 -I -c 'import json,sys; h=json.load(open(".claude/settings.json"))["hooks"]["PreToolUse"]; sys.exit(0 if any("commitguard.py pre" in x["command"] for e in h for x in e["hooks"]) else 1)' && grep -q 'commitguard.py mark' Makefile && ok "commit guard: hook registered, make verify marks" || bad "commit guard: hook or the make verify mark missing"
+cgf=$(ls src/fun_*.c | head -1); rm -rf build/turnguard build/commitguard_denials.tsv
+echo '/* cg */' >> "$cgf"
+cg "git add $cgf && git commit -m 'match: x'" | grep -q '"permissionDecision": "deny"' && ok "commit guard: an unverified src/ commit refused" || bad "commit guard let an unverified src/ commit through"
+[ -z "$(cg "git add docs/LOG.md && git commit -m docs")" ] && ok "commit guard: a docs-only commit allowed" || bad "commit guard refused a docs-only commit"
+KOFXI_ITEM=0x1 python3 -I scripts/commitguard.py mark
+[ -z "$(cg "git add $cgf && git commit -m 'match: x'")" ] && ok "commit guard: allowed after a verify mark" || bad "commit guard refused a verified commit"
+echo '/* cg2 */' >> "$cgf"
+cg "git commit -am 'match: x'" | grep -q deny && ok "commit guard: an edit after the verify refused (-am)" || bad "commit guard missed an edit after the verify"
+[ -z "$(python3 -c 'import json; print(json.dumps({"tool_name":"Bash","tool_input":{"command":"git commit -am x"}}))' | KOFXI_ITEM= python3 -I scripts/commitguard.py pre)" ] && ok "commit guard: inactive without KOFXI_ITEM" || bad "commit guard active outside a batch item"
+git checkout -q -- "$cgf"; rm -rf build/turnguard build/commitguard_denials.tsv
 # fn.py info: no m2c draft for a row with a nonmatching/ attempt (the draft is the largest part of its output; the attempt is the start)
 a=$(ls nonmatching/fun_*.c | head -1 | sed -E 's/.*fun_0*([0-9a-f]+)\.c/0x\1/'); i=$(python3 -I scripts/fn.py info "$a" 2>&1)
 echo "$i" | grep -q 'm2c draft skipped: an attempt exists' && ! echo "$i" | grep -q -- '--- m2c draft (a starting' && ok "fn.py info $a: m2c draft skipped (attempt exists)" || bad "fn.py info $a still prints the m2c draft"

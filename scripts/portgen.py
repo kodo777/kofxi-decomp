@@ -101,6 +101,24 @@ def link(objlist, platlist):
         sys.exit('portgen: verified attempts also defined by the platform layer: %s. Drop the platform version (config/port_recomp.tsv '
                  'row or host function) so the attempt runs.' % ', '.join(clash))
     for k in kept: print('portgen: platform version kept over the unverified attempt %s' % k)
+    # unverified host C (docs/PORT.md 'Verifying host versions'): a function a port/sdk/pure/ object defines with no host:NAME row
+    # in config/port_verified.tsv is gated like an attempt: renamed NAME__host (objcopy, into build/port/gen/hostgated/) behind a
+    # gate that traps unless PORT_ATTEMPTS=explore. Calls inside the same file go straight to the renamed copy (a verified
+    # caller's check ran them).
+    os.makedirs(os.path.join(G, 'hostgated'), exist_ok=True)
+    for i, p in enumerate(plat):
+        if '/sdk/pure/' not in p.replace(os.sep, '/'): continue
+        fns = [n for t, n in syms[p] if t == 'T' and (n in func or re.match(r'FUN_[0-9a-f]{8}$', n))]
+        g = [n for n in fns if 'host:' + n not in verified]
+        if not g: continue
+        out = os.path.join(G, 'hostgated', os.path.basename(p))
+        args = ['objcopy']
+        for n in g: args += ['--redefine-sym', '%s=%s__host' % (n, n)]
+        subprocess.run(args + [p, out], check=True)
+        plat[i] = out
+        src = 'port/sdk/pure/' + os.path.basename(p)[:-2] + '.c'
+        for n in g: gate.append((n, 'host:' + src))
+        print('portgen: unverified host C gated (traps unless PORT_ATTEMPTS=explore): %s (%s)' % (' '.join(g), src))
     with open(os.path.join(G, 'objects.txt'), 'w') as f:
         f.write('\n'.join([p for p in game if '/nonmatching/' not in p] + attempt_objs + plat) + '\n')
 
@@ -171,11 +189,13 @@ def link(objlist, platlist):
                 'const struct { const char *name, *unit; char verified, standin; } port_attempts[] = {\n')
         for n, u in gate: f.write('    {"%s", "%s", %d, %d},\n' % (n, u, u in verified, n in standin and u not in verified))
         f.write('};\nconst unsigned int port_nattempts = %d;\nunsigned char port_attempt_ok[%d];\n' % (len(gate), max(len(gate), 1)))
+        sfx = lambda u: 'host' if u.startswith('host:') else 'attempt'
         for i, (n, u) in enumerate(gate):
             f.write('__asm__(".text\\n.globl %s\\n.type %s, @function\\n%s:\\n"\n'
-                    '        "  cmpb $1, port_attempt_ok+%d\\n  jne 1f\\n  jmp %s__attempt\\n"\n'
+                    '        "  cmpb $1, port_attempt_ok+%d\\n  jne 1f\\n  jmp %s__%s\\n"\n'
                     '        "1: leal 4(%%esp), %%eax\\n  pushl %%eax\\n  pushl 4(%%esp)\\n  pushl $%d\\n  call port_attempt_trap\\n  addl $12, %%esp\\n"\n'
-                    '        "  testl %%eax, %%eax\\n  jnz 2f\\n  jmp %s__attempt\\n2: xorl %%eax, %%eax\\n  ret\\n");\n' % (n, n, n, i, n, i, n))
+                    '        "  testl %%eax, %%eax\\n  jnz 2f\\n  jmp %s__%s\\n2: xorl %%eax, %%eax\\n  ret\\n");\n'
+                    % (n, n, n, i, n, sfx(u), i, n, sfx(u)))
     rep = ['stubs (functions with no host version): %d' % len(stubs),
            'data symbols at PS2 addresses (defsym): %d' % len(defsym),
            'code-pointer relocations: %d' % len(relocs),

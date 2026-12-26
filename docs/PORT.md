@@ -88,15 +88,48 @@ by CodeWarrior, both run in one R5900 interpreter (scripts/mipsdiff/ee.py), so F
   a register returns the k-th value of the input's sequence for it, then the input's base value (0 by default: a DMA channel
   reads idle), so a CHCR poll gets both outcomes. Verified = identical memory and identical ordered register-write logs, with
   every reachable branch direction covered; the row gets method `+mmio-log` and notes the registers written and read.
-  Library code that touches registers is still made opaque (below). Still not verifiable here (check exits 3): the timer
-  registers 0x10000000-0x10001FFF and COP0 Count (clocks: decision A, fnstat), the GS privileged registers 0x12000000, VU
+  Library code that touches registers is still made opaque (below). Clock inputs (decision of 2026-12-26, refining decision
+  A): in attempt-vs-original checks of game code, the timer registers 0x10000000-0x10001FFF and COP0 Count are read the
+  same way, a per-read value sequence varied across runs (writes logged and compared); verified = identical behaviour for
+  all values with full coverage, method `+clock-input`. Decision A still holds for host versions of clock functions (fnstat
+  at M1) and for library code (a library callee that reads a clock is never opaque). Still not verifiable here (check exits
+  3): timer and Count reads outside that mode, the GS privileged registers 0x12000000, VU
   memory, COP0 other than the Status/DI/EI interrupt guard, and an unmodelled syscall on an unmutated input. Modelled
   without running them (listed in the record): SyncDCache (0x10D4B0), syscalls EndOfHeap, FlushCache, Deci2Call (absent on
   retail), Create/Delete/Signal/WaitSema, and PollSema whose success is part of the input.
 - Opaque calls: a callee (library code, or a game function other than the one under test: shared code both sides run) that does hardware I/O itself (a syscall, COP0, or a
   hardware register page it builds) becomes opaque on both sides when a run reaches it: each call is recorded with its
   argument registers (stack addresses normalised: the frames differ) and returns a value that is part of the input. The call
-  sequences must be equal too. A callee that reads a clock (timer registers, COP0 Count) is never opaque: decision A.
+  sequences must be equal too. A callee that reads a clock (timer registers, COP0 Count) is never opaque (decision A), except
+  in clock-input mode (attempt-vs-original checks, 2026-12-26): a library function that reads a clock is made opaque, its
+  return values varied like any opaque return, and the row is tagged +clock-input (first case: GetTimerSystemTime 0x1A6A40,
+  under result_isTimeBudgetSpent, for 0x1770D0).
+- Which registers an opaque call compares (`arity`, 2026-12-26): the argument registers a0-t3 the function reads on some path
+  before writing them, by backward liveness over its control flow (delay and likely-branch slots, jump tables, calls reading
+  their callees' arguments, tail calls, syscalls by number: `SYSCALL_ARGS`). Before, a linear scan in program order: it also
+  ignored `lui` as a write until 2026-12-26 (over-counting only: false differences, e.g. leftover a0/a1 at 0x100438/0x100CD8
+  in the libgraph host check) and a write on one branch arm hid a read on the other (could under-count). A varargs function's
+  spills of its variadic registers count as reads (an opaque call never runs the body). Inside a scanned body, a call to a
+  `VARARGS_RULES` function whose deciding argument is a constant on every path reads only the slots it uses: scePrintf,
+  printf, sprintf (the format string's conversions), sceOpen (the mode only with SCE_CREAT). Checked in the library code on
+  2026-12-26: the EE side copies the mode into the RPC packet on every open and the IOP's FILEIO (IOPRP310.IMG on the disc)
+  hands it to IOMAN open on every open, so the device driver decides; the game's only constant-name sceOpen calls open
+  rom0:ROMVER read-only, and ROMDRV's open never reads the mode. Another device opened without SCE_CREAT needs a recheck. Recomputed for every verified and pending
+  row's opaque functions against the scan each was recorded with: no row's set grew (build/scratch/m1/aritydiff*.py).
+- Data the game never writes is never mutated (2026-12-26; before, only .rodata 0x3D4700-0x405700 was): scripts/mipsdiff/
+  neverwritten.py scans every function of the executable (constant addresses through lui/addiu/ori/move and the frame's
+  spills, stores through them, and the escapes of an address: stored as a value, passed to a callee that reads that
+  argument, returned, used in other arithmetic) and the image's pointer tables; an escaped address makes its object
+  writable up to the next symbol, escaped address or config/mipsdiff_dataobjs.tsv row (reviewed starts of library data
+  objects; a heuristic bound). About 20 KB of .data and 100 KB of .bss come out never written (cached in
+  build/mipsdiff/neverwritten.json). The host C's copies of that data are checked statically instead:
+  scripts/mipsdiff/hostlit.py requires every nonzero word a host-checked function of the original (and the library code it
+  calls) reads from it to appear as a literal of the host function or the static helpers and macros it uses (exit 1
+  otherwise; a changed coefficient in vu_sincos fails it). FUN_00103f78's 97 differences came from mutating the sine
+  coefficients at 0x3584A0, which the host C holds as literals.
+- A recorded check that does not verify a key withdraws the key's verified row and records it pending with the result
+  (2026-12-26; before, a failing recheck of a host/recomp file left the old row, and a failing unit check added a pending row
+  next to the stale verified one).
 - Port-state bases (2026-12-21): `scripts/portsnap.py PORT.bin OUT.bin` turns a port arena dump (`--dump-at N`) into a base
   image by translating the host code pointers back to MIPS addresses (only words that are a host function's start and differ
   from the ELF's load image). It is an input only, for functions no PCSX2 snapshot drives (the title screen): both sides run
@@ -113,11 +146,13 @@ by CodeWarrior, both run in one R5900 interpreter (scripts/mipsdiff/ee.py), so F
   are tracked in config/mipsdiff/arglog/ (the `arglog:` lines only, argument values; user decision 2026-12-23; capture them there with
   PORT_ARGLOG and keep only those lines); memory images stay local under build/mipsdiff/ (game RAM, never in git). A recipe whose base or
   log is not present in the checkout is not run: recheck and the STALE line name the missing files.
-- Call-time bases (2026-12-22): `PORT_ARGDUMP=DIR` (with `PORT_ARGLOG=NAME`, `PORT_ATTEMPTS=explore`) writes the arena at the
+- Call-time bases (2026-12-22): `PORT_ARGDUMP=DIR` (with `PORT_ARGLOG=NAME[,NAME...]` (a list since 2026-12-25: one route run captures every function, tuples counted per function), `PORT_ATTEMPTS=explore`) writes the arena at the
   call for each of the first `PORT_ARGDUMP_N` (default 4) distinct argument tuples, as DIR/NAME-K.raw; portsnap.py makes the
   base. Use these rather than a `--dump-at` image of another frame: arguments logged at frames 1714-1930 point into heap
   memory that the frame-2000 image had reused, so 0x314180 ran on a loop count of 0x012BA800 and read 0xFFFFFFFF as a float.
   On its call-time state the original never sees that operand. Dumps: build/mipsdiff/argdump/.
+  `PORT_ARGDUMP_FRAMES=F[,F...]` (2026-12-25) adds the arena at the first call at or after each frame F, as DIR/NAME-fFRAME.raw,
+  whatever the arguments: later game states for a function with one tuple (0x1770D0: argdumpM1af).
 - EE floats in ee.py (2026-12-22): exponent 255 is an ordinary number (no NaN or infinity), Fmax is 0x7FFFFFFF, overflow and
   x/0 clamp to +-Fmax, denormals read as zero and tiny results flush to zero, rounding toward zero. Before this an exponent-255
   operand made the function unverifiable. The port's x86 floats do not share this: a site where real game state carries an
@@ -192,7 +227,7 @@ pcsx2/VUops.cpp and VUflags.cpp, read as a behaviour reference; no code taken); 
 documentation (ps2tek's VU pages) covers flags and timing only, not values.
 - **Scope** (`EE.cop2`): lqc2/sqc2 (low 4 address bits ignored, as lq), qmtc2/qmfc2; VADD/VSUB/VMUL/VMADD/VMSUB in the plain,
   broadcast and Q forms and their accumulator forms (VADDA... VMSUBA); VMOVE, VMR32, VSQRT, VWAITQ, VNOP. VF0 reads (0, 0, 0, 1.0)
-  and ignores writes; a masked lane is left as it was. Anything else raises Unsupported: I forms, VDIV/VRSQRT, VFTOI/VITOF,
+  and ignores writes; a masked lane is left as it was; VDIV and VOPMULA/VOPMSUB since 2026-12-25 (below). Anything else raises Unsupported: I forms, VRSQRT, VFTOI/VITOF,
   VMAX/VMINI, VABS, VCLIP, integer ops, cfc2/ctc2 (MAC/status/clip flags and VI registers are not modelled), VCALLMS, bc2.
 - **Rules**, each counted per run when met (`ee.VU_EDGE`; mipsdiff prints the runs of the original that met each one, and the
   row's note lists them, so it is visible which verifications depend on a tagged rule):
@@ -212,6 +247,22 @@ documentation (ps2tek's VU pages) covers flags and timing only, not values.
     interpreter computes ACC + fs*ft as float expressions); counted when a single rounding would differ.
   - `sqrt_negative` COP1-assumed: VSQRT takes the root of |x| (ps2tek: the I flag is set; flags are not modelled).
   - Raw-bit moves (PCSX2-reference): VMOVE, VMR32 and qmtc2/qmfc2 copy bits without conversion.
+  - Added 2026-12-26 for FUN_00309ca0 (screen transform with a clip test, a host version in libvu0.c), all tag open:
+    `vu_flags`: the MAC (vi17), status (vi16) and clip (vi18) flags read or written by cfc2/ctc2. Each FMAC result (add, sub,
+    mul, madd, msub, opmula, opmsub) sets MAC per dest field (Z: magnitude zero; S: sign bit; U: flushed to zero; O:
+    saturated; bit 3 = x .. bit 0 = w; fields outside the mask cleared) and the status Z S U O bits (0-3) with their sticky
+    copies (6-9) OR-ed in; VDIV sets I (0/0) or D (x/0) with sticky bits 10/11; ctc2 vi16 writes only the sticky bits; the
+    hardware's flag pipeline delay is not modelled. `op_vftoi`: VFTOI0/4/12/15, truncation toward zero, saturating.
+    `op_vmfir`: VMFIR from vi0 (VI1-15 are not modelled: Unsupported). Until captures validate them, a check using them is
+    recorded pending with the rule named.
+  - Added 2026-12-25 for the stage camera (sceVu0CameraMatrix 0x104148 and its callees OuterProduct 0x1034A8 / Normalize 0x103588,
+    DivVector 0x103740, FUN_00309d70): VDIV and VOPMULA/VOPMSUB. Each use is counted (`op_vdiv`, `op_vopm`, tag open), so a
+    check that runs them is recorded pending ("depends on unvalidated VU0 rule") until PCSX2 captures of these functions
+    exercise them. VDIV: Q = fs.fsf / ft.ftf, the exact quotient rounded toward zero (as rz_ne_rn); `div_zero` COP1-assumed: a
+    zero or denormal divisor gives +-0x7FFFFFFF with the sign of fs xor ft (the EE FPU's documented x/0 result; the D/I flags are
+    not modelled; PCSX2 gives +-0x7F7FFFFF). VOPMULA.xyz: ACC.x = fs.y*ft.z, ACC.y = fs.z*ft.x, ACC.z = fs.x*ft.y (each product
+    rounded); VOPMSUB.xyz: fd = ACC - (the same rotated products), product rounded first (madd_fused applies). Captures to take
+    (stage camera on the main-menu backdrop): one fnstat capture each of 0x104148, 0x103588, 0x1034A8, 0x103740 and 0x309D70.
   - Q: VSQRT writes Q at once and marks it pending; reading Q before VWAITQ raises Unsupported (the value would depend on timing).
 - **Gate**: `ee.VU0_VALIDATED`, the level the model has been validated against: `None` (now), `'pcsx2'` (fnstat captures from
   PCSX2's VU interpreter path, replayed by `mipsdiff.py validate`), `'hardware'` (the real-PS2 harness, later item below). While
@@ -301,6 +352,10 @@ Three kinds, tried in this order:
   code. EE frames use a 64 KB stack at 0x01FF0000-0x02000000 (the host malloc stops below it). Checked with
   `mipsdiff.py check recomp --src build/port/gen/recomp.c --record` (the call tree of recompiled callees counts for coverage).
 - Pure hand C (port/sdk/pure/*.c): the same check (`--src port/sdk/pure/X.c --record`, recorded as host:NAME).
+  Gate (2026-12-26): a function a pure file defines with no host:NAME row in config/port_verified.tsv (unchecked, pending
+  or failed) is gated like an attempt: portgen renames it NAME__host and the gate traps ("unverified host C") unless
+  PORT_ATTEMPTS=explore; the explore report lists it with the attempts. Calls inside the same pure file reach the renamed copy
+  directly (a verified caller's check ran them). Hand host versions (port/sdk, port/cri) are not gated.
 - Hand host versions (port/sdk, port/cri): hardware, IOP, files, the clock. Values the PS2 leaves in memory come from the PCSX2
   main-menu snapshot (build/mipsdiff/base.bin) where the code cannot decide them (handler ids, the pad frame, the IOP RPC
   client block); each is cited at its use.
@@ -311,14 +366,15 @@ STOPGAP in build/port/gen/recomp.c and counted in the port's startup log. Each o
 (portable C in port/sdk/pure/, checked by `mipsdiff.py check host --src ... --record`) and then dropped from
 config/port_recomp.tsv; the recomp row in config/port_verified.tsv goes with it. Current list (config/port_recomp.tsv plus
 the callees it pulls in):
-- 0x1004E8 sceGsSetDefDispEnv: clean C (DISPFB/DISPLAY fields from width/height/psm and GParam; DTV paths trap).
-- 0x1009E8 sceGsSetDefDrawEnv: clean C (FRAME/ZBUF/XYOFFSET/SCISSOR/TEST GS register words into the env).
-- 0x100BD0 (callee of 0x1009E8 and 0x100DC0, name to confirm): clean C, together with 0x1009E8.
-- 0x100DC0 sceGsSetDefDBuff: clean C over the three above plus sceGsSetDefClear (already host C).
-- 0x101058 sceGsSwapDBuff: clean C (the PutDispEnv/PutDrawEnv choice by buffer id).
-- 0x101468 (callee of 0x1014C8, name to confirm) and 0x1014C8 sceGsSetDefLoadImage: clean C (BITBLTBUF/TRXPOS/TRXREG/TRXDIR
-  packet).
-- 0x1A77F0 (boot-time GS/VIF setup reached from sys_main, name to confirm): identify first; clean C. 0x1A7B70 left the list 2026-12-22: matched (src/fun_001a7b70.c, a static GS packet), so the port runs the matched C.
+- 2026-12-25: replaced by host C in port/sdk/pure/libgraph.c (rows dropped from config/port_recomp.tsv; host check queued, the
+  recomp rows of config/port_verified.tsv go when it passes): 0x1004E8 sceGsSetDefDispEnv (the DTV paths still trap through
+  0x100438/0x1004D8), 0x1009E8 sceGsSetDefDrawEnv, 0x100BD0 sceGsSetDefClear (context 1; 0x102280 is the context-2 twin),
+  0x100DC0 sceGsSetDefDBuff, 0x101058 sceGsSwapDBuff, 0x101468 sceGsSetDefAlphaEnv, 0x1014C8 sceGsSetDefLoadImage (it does not
+  call 0x101468). Attract and Practice route GIF totals unchanged after the swap.
+- 0x1A77F0 and its twin 0x1A79B0 (not a stopgap, it was a stub): game code outside every game unit, the two blend-mode switches
+  (normal (Cs - Cd) * As + Cd / additive Cs * As + Cd: the static packet at 0x1BF31C0 rebuilt and sent); host C in libgraph.c
+  2026-12-25 (names to confirm). config/port_recomp.tsv is now empty: 0 recompiled functions linked; route GIF totals unchanged.
+  0x1A7B70 left the list 2026-12-22: matched (src/fun_001a7b70.c, a static GS packet), so the port runs the matched C.
 Order: the replacements follow M0 (they change no behaviour); a new stopgap needs a line here when it is added.
 
 ## M0: links and starts (headless to the frame loop) - done 2026-12-20
