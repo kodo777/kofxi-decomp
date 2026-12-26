@@ -43,7 +43,7 @@ fun_00314ab0	2026-12-25	fun_00314ab0 --base build/mipsdiff/argdumpM1a/FUN_00314a
 fun_00316bb0	2026-12-25	fun_00316bb0 --base build/mipsdiff/argdump/FUN_00316bb0-1.bin --base build/mipsdiff/argdump/FUN_00316bb0-2.bin --argseed config/mipsdiff/arglog/316bb0.log --runs 6000
 fun_003177c0	2026-12-27	fun_003177c0 --base build/mipsdiff/argdump/FUN_003177c0-1.bin --base build/mipsdiff/argdump/FUN_003177c0-2.bin --argseed config/mipsdiff/arglog/3177c0.log --runs 20000
 fun_00318350	2026-12-27	fun_00318350 --base build/mipsdiff/argdump/FUN_00318350-1.bin --base build/mipsdiff/argdump/FUN_00318350-2.bin --argseed config/mipsdiff/arglog/318350.log --runs 20000
-fun_00319010	2026-12-26	fun_00319010 --base build/mipsdiff/argdump/FUN_00319010-1.bin --base build/mipsdiff/argdump/FUN_00319010-2.bin --argseed config/mipsdiff/arglog/319010.log --runs 20000
+fun_00319010	2026-12-27	fun_00319010 --base build/mipsdiff/argdump/FUN_00319010-1.bin --base build/mipsdiff/argdump/FUN_00319010-2.bin --argseed config/mipsdiff/arglog/319010.log --runs 20000
 fun_0031ad50	2026-12-25	fun_0031ad50 --base build/mipsdiff/argdump/FUN_0031ad50-1.bin --base build/mipsdiff/argdump/FUN_0031ad50-2.bin --argseed config/mipsdiff/arglog/31ad50.log --runs 200000
 fun_0031b5e0	2026-12-25	fun_0031b5e0 --base build/mipsdiff/argdumpM1a/FUN_0031b5e0-1.bin --base build/mipsdiff/argdumpM1a/FUN_0031b5e0-2.bin --base build/mipsdiff/argdumpM1a/FUN_0031b5e0-3.bin --base build/mipsdiff/argdumpM1a/FUN_0031b5e0-4.bin --argseed config/mipsdiff/arglog/31b5e0.log --runs 200000
 fun_0031e820	2026-12-24	fun_0031e820 --base build/mipsdiff/base.bin --base build/mipsdiff/base-fight.bin
