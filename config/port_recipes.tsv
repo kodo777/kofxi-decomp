@@ -89,8 +89,3 @@ host:FUN_001a79b0	2026-12-26	host --src port/sdk/pure/libgraph.c --runs 20000
 host:FUN_00225fd8	2026-12-24	host --src port/sdk/pure/gss.c --base build/mipsdiff/base.bin
 host:FUN_00309ca0	2026-12-26	host --src port/sdk/pure/libvu0.c --runs 8000 --argseed config/mipsdiff/arglog/host-stage-camera.log
 host:FUN_00309d70	2026-12-26	host --src port/sdk/pure/libvu0.c --runs 8000 --argseed config/mipsdiff/arglog/host-stage-camera.log
-recomp:FUN_001009e8	2026-12-24	recomp --src build/port/gen/recomp.c
-recomp:FUN_00100dc0	2026-12-24	recomp --src build/port/gen/recomp.c
-recomp:FUN_00101058	2026-12-24	recomp --src build/port/gen/recomp.c
-recomp:FUN_001014c8	2026-12-24	recomp --src build/port/gen/recomp.c
-recomp:FUN_001a77f0	2026-12-24	recomp --src build/port/gen/recomp.c

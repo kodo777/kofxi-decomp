@@ -26,7 +26,7 @@ Exit: 0 verified / validation passed, 1 a difference or uncovered branches, 2 us
 """
 import collections, glob, json, os, random, re, struct, subprocess, sys, hashlib, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import ee, argseed
+import ee, argseed, neverwritten
 # scripts/ goes last: it holds dis.py, which would shadow the standard dis module (traceback -> inspect -> dis)
 sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 import portstale
@@ -403,8 +403,12 @@ VARARGS_RULES = {
     0x10F948: ('fmt', 4),     # scePrintf(fmt, ...)
     0x1284A8: ('fmt', 4),     # printf(fmt, ...)
     0x1297C8: ('fmt', 5),     # sprintf(buf, fmt, ...)
-    0x112170: ('open', 5),    # sceOpen(name, flags, ...): the mode is a slot only with SCE_CREAT (0x200); the EE copies it into
-                              # the RPC packet regardless, and the IOP file server reads it only when creating (modelling claim)
+    0x112170: ('open', 5),    # sceOpen(name, flags, ...): the mode is a slot only with SCE_CREAT (0x200). Checked 2026-12-26 in the
+                              # library code: the EE copies the mode into the RPC packet (+16) on every open, and the IOP's FILEIO
+                              # (the disc's IOPRP310.IMG) passes it to IOMAN open on every open too, so the device driver decides;
+                              # the only constant-name sceOpen calls of the game code are rom0:ROMVER (0x100454, 0x2FC96C,
+                              # O_RDONLY), and ROMDRV's open never reads its mode argument. A new device opened without SCE_CREAT
+                              # would need this rechecked.
 }
 
 _varargs = {}
@@ -891,7 +895,19 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
     for n, w, z in info['private']:
         print('  %s (%d bytes, %s): not found in the original image: a private copy%s' % (n, z, 'writable' if w else 'read-only',
               ' (statics the original keeps elsewhere: differences there are real or need a name)' if w else ''))
-    shadow = info['shadow'] + [RODATA]
+    nw_ = [r_ for r_ in neverwritten.cached()[0] if r_[1] <= RODATA[0] or r_[0] >= RODATA[1]] if not os.environ.get('MIPSDIFF_MUTATE_ALL') else []
+    print('  data no instruction can write (scripts/mipsdiff/neverwritten.py): %d ranges, %d bytes outside .rodata, never mutated'
+          % (len(nw_), sum(h_ - l_ for l_, h_ in nw_)))
+    shadow = info['shadow'] + [RODATA] + nw_      # never mutated (2026-12-26: data the game never writes, not only .rodata)
+    import bisect as _bs
+    _sh = []
+    for l_, h_ in sorted(shadow):                  # merged, disjoint
+        if _sh and l_ <= _sh[-1][1]: _sh[-1][1] = max(_sh[-1][1], h_)
+        else: _sh.append([l_, h_])
+    _shl = [l_ for l_, _ in _sh]
+    def in_shadow(x):
+        i_ = _bs.bisect_right(_shl, x) - 1
+        return i_ >= 0 and x < _sh[i_][1]
     rnd = random.Random(seed)
     total_ok = True; summary = []; uninit_all = []; vu_by_fn = {}; vri_by_fn = {}   # vri: verified on validated-rule inputs (VU0 gate)
     ctext = open(src).read()
@@ -961,7 +977,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
             return {'args': [val(p, i) for i, p in enumerate(params)], 'mem': m_, 'b': rnd.randrange(len(machs))}
         def mutate(inp):
             n = {'args': list(inp['args']), 'mem': dict(inp['mem']), 'b': inp.get('b', 0) if rnd.random() < .9 else rnd.randrange(len(machs))}
-            fr = sorted(x for x in fn_reads if not (CODE_LO <= x < CODE_HI) and not (STACK_SP - STACK_WINDOW <= x < STACK_SP + 0x400) and not any(l <= x < h for l, h in shadow)); ar = sorted(x for x in all_reads if not any(l <= x < h for l, h in shadow))
+            fr = sorted(x for x in fn_reads if not (CODE_LO <= x < CODE_HI) and not (STACK_SP - STACK_WINDOW <= x < STACK_SP + 0x400) and not in_shadow(x)); ar = sorted(x for x in all_reads if not in_shadow(x))
             if rnd.random() < .05: n['mem']['poll'] = rnd.getrandbits(32)
             if mach.opaque and rnd.random() < .15: n['mem']['rets'] = rets()
             if mmio_rd and rnd.random() < .2:                # EE register reads: a sequence of values, then the base (0: idle)
@@ -993,7 +1009,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
                 if (pc, addr) in seen_: continue
                 seen_.add((pc, addr))
                 c = cover.get(pc) or ccov.get(pc, [0, 0])
-                if c[0] and c[1] or (CODE_LO <= addr < CODE_HI) or (STACK_SP - STACK_WINDOW <= addr < STACK_SP + 0x400) or any(l <= addr < h for l, h in shadow): continue
+                if c[0] and c[1] or (CODE_LO <= addr < CODE_HI) or (STACK_SP - STACK_WINDOW <= addr < STACK_SP + 0x400) or in_shadow(addr): continue
                 key = (pc, addr, want)
                 if key in hinted: continue
                 hinted.add(key)

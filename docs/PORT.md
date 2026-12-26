@@ -111,9 +111,22 @@ by CodeWarrior, both run in one R5900 interpreter (scripts/mipsdiff/ee.py), so F
   in the libgraph host check) and a write on one branch arm hid a read on the other (could under-count). A varargs function's
   spills of its variadic registers count as reads (an opaque call never runs the body). Inside a scanned body, a call to a
   `VARARGS_RULES` function whose deciding argument is a constant on every path reads only the slots it uses: scePrintf,
-  printf, sprintf (the format string's conversions), sceOpen (the mode only with SCE_CREAT: the EE copies it into the RPC
-  packet, the IOP file server reads it only when creating; a modelling claim). Recomputed for every verified and pending
+  printf, sprintf (the format string's conversions), sceOpen (the mode only with SCE_CREAT). Checked in the library code on
+  2026-12-26: the EE side copies the mode into the RPC packet on every open and the IOP's FILEIO (IOPRP310.IMG on the disc)
+  hands it to IOMAN open on every open, so the device driver decides; the game's only constant-name sceOpen calls open
+  rom0:ROMVER read-only, and ROMDRV's open never reads the mode. Another device opened without SCE_CREAT needs a recheck. Recomputed for every verified and pending
   row's opaque functions against the scan each was recorded with: no row's set grew (build/scratch/m1/aritydiff*.py).
+- Data the game never writes is never mutated (2026-12-26; before, only .rodata 0x3D4700-0x405700 was): scripts/mipsdiff/
+  neverwritten.py scans every function of the executable (constant addresses through lui/addiu/ori/move and the frame's
+  spills, stores through them, and the escapes of an address: stored as a value, passed to a callee that reads that
+  argument, returned, used in other arithmetic) and the image's pointer tables; an escaped address makes its object
+  writable up to the next symbol, escaped address or config/mipsdiff_dataobjs.tsv row (reviewed starts of library data
+  objects; a heuristic bound). About 20 KB of .data and 100 KB of .bss come out never written (cached in
+  build/mipsdiff/neverwritten.json). The host C's copies of that data are checked statically instead:
+  scripts/mipsdiff/hostlit.py requires every nonzero word a host-checked function of the original (and the library code it
+  calls) reads from it to appear as a literal of the host function or the static helpers and macros it uses (exit 1
+  otherwise; a changed coefficient in vu_sincos fails it). FUN_00103f78's 97 differences came from mutating the sine
+  coefficients at 0x3584A0, which the host C holds as literals.
 - A recorded check that does not verify a key withdraws the key's verified row and records it pending with the result
   (2026-12-26; before, a failing recheck of a host/recomp file left the old row, and a failing unit check added a pending row
   next to the stale verified one).
