@@ -2033,7 +2033,7 @@ segments:
       - [0x2013F0, c, fun_003012f0]   # game
       - [0x2014A0, c, fun_003013a0]   # game
       - [0x2016B0, c, fun_003015b0]   # game
-      - [0x201700, asm, game_301600]   # game
+      - [0x201700, c, fun_00301600]   # game
       - [0x201990, c, fun_00301890]   # game
       - [0x201AD0, c, fun_003019d0]   # game
       - [0x201BC0, c, fun_00301ac0]   # game
