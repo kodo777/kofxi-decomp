@@ -41,12 +41,14 @@ counted recursively; no control flow, so these are candidates to read, not proof
   table-void-used  a function reached through a function-pointer table whose C definition is void, while a user of that table
              reads v0 after its indirect call: the original returns what v0 held. Gated. Fix: PORT_TYPE + PORT_RETURN /
              PORT_ONLY(return) with the original's value (the last callee's result, or for an empty one the caller's v0)
-  ret-passthrough  a non-void function where v0 (f0 for float) reaches a jr ra unset on some path (CFG liveness with the return
+  ret-passthrough  a function where v0 (f0 for float) reaches a jr ra unset on some path, or (also void ones) is read before
+             it is set (an unset local kept in v0: the detail says which) (CFG liveness with the return
              as a use, RegFlow.live_args ret_use): the C returns an uninitialised variable or falls off the end, and the PS2
              returns what the caller left in the register; the port's compiler may fold it to anything (0x1970D0
              actor_checkDefenderBoxFlag always returned -1 natively, so no hit ever connected; 2026-12-27). Gated. Fix:
              PORT_UNINIT(x) on the variable, or PORT_RETURN(x), with what the PS2 returns there (the caller's value; 0 when
-             the callers cannot tell it apart), said in a comment; marked ones are ret-passthrough-marked (not gated)
+             the callers cannot tell it apart), said in a comment, or PORT_DEAD(why) for a path that cannot run on good data; marked ones are ret-passthrough-marked
+             (not gated)
   short-call a C call passes fewer arguments than the callee reads on entry, and the caller has not written that register before
              the call: the callee gets whatever the caller left there (usually the caller's own argument)
 Port checklist (what each kind asks of the C; include/port.h):
@@ -233,12 +235,18 @@ def main(argv):
                 found.append((d, f, n, 'decl-void-used' if dk[c] == 'void' else 'decl-type-used',
                     'uses %s after calling %s, which this unit declares %s (no C definition)' % (F.regname(reg), c, udecl[c][0].strip())))
             rk_ = kinds.get(n, 'int')
-            if rk_ != 'void' and (2 if rk_ == 'int' else 32) in rf.live_args(a, 2 if rk_ == 'int' else 32):
-                marked = 'PORT_UNINIT' in body or 'PORT_RETURN' in body or 'PORT_ONLY(return' in body or 'PORT_FIX(__builtin_trap' in body
-                found.append((d, f, n, 'ret-passthrough-marked' if marked else 'ret-passthrough',
-                    '%s reaches a return unset on some path (its C returns %s): the caller\'s %s passes through on the PS2; '
-                    'native code returns garbage there (an uninitialised return variable, or no return)' % (
-                    'v0' if rk_ == 'int' else 'f0', ret.strip(), 'v0' if rk_ == 'int' else 'f0')))
+            rreg = 2 if rk_ in ('int', 'void') else 32
+            live_r = rreg in rf.live_args(a, None if rk_ == 'void' else rreg, keep=(rreg,))
+            if live_r:
+                marked = 'PORT_UNINIT' in body or 'PORT_RETURN' in body or 'PORT_ONLY(return' in body or 'PORT_FIX(__builtin_trap' in body or 'PORT_DEAD(' in body
+                rn = 'v0' if rreg == 2 else 'f0'
+                if rreg in rf.live_args(a, keep=(rreg,)):   # read before set by the body itself: an unset local held in v0/f0
+                    txt = ('%s is read before it is set on some path (an unset local the compiler keeps in %s): the caller\'s %s '
+                           'is used on the PS2 (through a table: the target\'s own address); native code uses garbage' % (rn, rn, rn))
+                else:
+                    txt = ('%s reaches a return unset on some path (its C returns %s): the caller\'s %s passes through on the PS2; '
+                           'native code returns garbage there (an uninitialised return variable, or no return)' % (rn, ret.strip(), rn))
+                found.append((d, f, n, 'ret-passthrough-marked' if marked else 'ret-passthrough', txt))
             for k_ in own_return(rf, a):
                 if k_ != kinds.get(n, 'int') and not (k_ == 'int' and kinds.get(n) == 'float'):
                     found.append((d, f, n, 'ret-kind', 'sets %s just before returning; its C returns %s' % ('v0' if k_ == 'int' else 'f0', ret)))

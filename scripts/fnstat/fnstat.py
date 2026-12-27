@@ -229,13 +229,14 @@ class RegFlow:
         self.memo[a] = used
         return used
     CLOBBERED = set(range(1, 16)) | {24, 25, 31} | set(range(32, 52)) | {ACC}   # caller-saved: at v0..t7 t8 t9 ra, f0..f19
-    def live_args(self, a, ret_use=None):
+    def live_args(self, a, ret_use=None, keep=()):
         """argument registers (a0..t3, f12..f19) live on entry to the function at a: backward liveness over its control flow
         graph (branch delay slots, likely branches, calls using the registers passed_on gives and clobbering the caller-saved
         ones, jr ending a path). Path-sensitive where entry_args is linear, but feasibility is not judged: a register read
         only on an impossible path still counts. ret_use (2 = v0, 32 = f0): each jr ra also reads that register (after its
         delay slot), and it is returned too when live on entry: a path that returns without setting the result, so the
-        caller's value passes through (passthrough_census.py kind ret-passthrough)."""
+        caller's value passes through (passthrough_census.py kind ret-passthrough). keep: other registers to report when live
+        on entry (the census asks for v0/f0 without ret_use: read before set by the body itself)."""
         ws = self.words(a); n = len(ws)
         if not n: return set()
         at = {pc: i for i, (pc, _) in enumerate(ws)}
@@ -274,7 +275,7 @@ class RegFlow:
                 out = set().union(*(L[j] for j in S[i])) if S[i] else set()
                 v = U[i] | (out - D[i])
                 if v != L[i]: L[i] = v; changed = True
-        return {x for x in L[0] if x in ARGREGS or x in FARGREGS or x == ret_use}
+        return {x for x in L[0] if x in ARGREGS or x in FARGREGS or x == ret_use or x in keep}
 
     def result_uses(self, a, kinds, own):
         """[(callee, reg)]: a call whose result register this function uses although the callee's C does not return it there:
