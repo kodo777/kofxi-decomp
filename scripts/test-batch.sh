@@ -1287,6 +1287,27 @@ git log --format=%s -3 | grep -q '^wip: test port checks' && git log -1 --format
 out2=$(T python3 -I scripts/portfixes.py record tbport2 2>&1)
 echo "$out2" | grep -q 'tbport2: 0 new findings' && ok "second record: nothing new (no duplicate rows)" || bad "second record: $(echo "$out2" | tail -2)"
 [ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty"; git status --short | head -5; }
+# portfix: the record step's EE hardware census (scripts/hwcensus.py, 2026-12-28: adopted C polled D2_CHCR through a raw 0x1000A000
+# and the port trapped at frame 3824). A src/ unit that polls through EE_HW_R32(D2_CHCR) (picked by property) is put back to the raw
+# literal and committed: record rewrites it (hwcensus --fix), fn.py check MATCH, commits `port: EE_HW spelling in UNIT`. Then an
+# address ee_hw.h does not name: not rewritten, an hw-raw row listed and committed.
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -f build/portfixes/baseline.json
+HWU=$(grep -l 'EE_HW_R32(D2_CHCR) & 0x100' src/fun_*.c 2>/dev/null | while read -r f; do [ "$(grep -c 'EE_HW_' "$f")" = 1 ] && { basename "$f" .c; break; }; done)
+if [ -z "$HWU" ]; then bad "hwfix: no src/ unit with a single EE_HW_R32(D2_CHCR) poll to test with"
+else
+  python3 -I scripts/portfixes.py baseline
+  sed -i 's/EE_HW_R32(D2_CHCR) & 0x100/*(volatile int *)0x1000A000 \& 0x100/' "src/$HWU.c"; git commit -qam "wip: test raw hardware access"
+  out=$(T python3 -I scripts/portfixes.py record tbhw 2>&1); rc=$?
+  [ "$rc" = 0 ] && ok "hwfix: record exits 0" || bad "hwfix: record exit $rc: $(echo "$out" | tail -2)"
+  git log -1 --format=%s | grep -q "^port: EE_HW spelling in $HWU after tbhw" && ok "hwfix: raw D2_CHCR poll in $HWU rewritten and committed" || bad "hwfix: last commit '$(git log -1 --format=%s | cut -c1-80)'"
+  grep -q 'EE_HW_R32(D2_CHCR) & 0x100' "src/$HWU.c" && ! grep -q '0x1000A000' "src/$HWU.c" && ok "hwfix: the source spells EE_HW_R32(D2_CHCR) again" || bad "hwfix: source not rewritten"
+  python3 -I scripts/hwcensus.py --check >/dev/null && ok "hwfix: hw census clean after the rewrite" || bad "hwfix: hw census still finds a raw access"
+  sed -i 's/EE_HW_R32(D2_CHCR) & 0x100/*(volatile int *)0x1000A010 \& 0x100/' "src/$HWU.c"; git commit -qam "wip: test unnamed hardware address"
+  out=$(T python3 -I scripts/portfixes.py record tbhw2 2>&1)
+  git show HEAD:config/port_fixes.tsv 2>/dev/null | grep -qP "\ttbhw2\t[0-9a-f]+\tsrc/$HWU.c\t[^\t]+\thw-raw\t0x1000A010\t" && ok "hwfix: an address ee_hw.h does not name is listed (hw-raw), not rewritten" || bad "hwfix: no hw-raw row: $(echo "$out" | tail -2)"
+  grep -q '0x1000A010' "src/$HWU.c" && ok "hwfix: unnamed access left as it is" || bad "hwfix: unnamed access changed"
+  [ -z "$(git status --porcelain)" ] && ok "hwfix: tree clean" || { bad "hwfix: tree dirty"; git status --short | head -5; }
+fi
 # mipsdiff check --record writes the arguments it ran with to config/port_recipes.tsv; `recheck KEY --dry-run` re-runs exactly those (2026-12-23:
 # a stale-row re-check without the first check's --argseed/--runs demoted 0x14E3F0 to pending and faulted every 0x313590 run)
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp

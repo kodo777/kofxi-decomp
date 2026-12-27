@@ -10,7 +10,9 @@ permport, the merge tier, claimcheck, colortier; scripts/permute_only.sh: colort
 
 Findings: `scripts/passthrough_census.py --keys` (the kinds --check gates, known or not), and the port checks of the src/ units
 committed since the baseline (scripts/portunit.py: port-compile, the unit compiled alone with the port's flags; port-recomp-dup,
-port-host-dup, a function the platform layer already runs; port-verified-replaced, an attempt row the match supersedes). Only src/ (matched code: what the port
+port-host-dup, a function the platform layer already runs; port-verified-replaced, an attempt row the match supersedes), and the
+EE hardware census (scripts/hwcensus.py: a raw register literal include/ee_hw.h names is rewritten through EE_HW_R32/EE_HW_W32 and
+committed when fn.py check gives MATCH; hw-raw/hw-computed rows for what is left). Only src/ (matched code: what the port
 compiles); attempts in nonmatching/ are not port fixes yet. A finding already listed (same unit, function, kind, subject) is not
 appended again. Exit 0, also when nothing was found; 2 when the census itself fails (the caller logs it and goes on).
 config/port_fixes.tsv: date, label, commit, unit, function, kind, subject, detail, status (open; set by hand to fixed/known/... ).
@@ -37,6 +39,32 @@ def census():
 
 def head(): return sh(['git', 'rev-parse', 'HEAD']).stdout.strip()
 
+def hw_findings(label):
+    """EE hardware census of src/ (scripts/hwcensus.py --keys). A raw literal of a register include/ee_hw.h names is rewritten
+    through EE_HW_R32/EE_HW_W32 (hwcensus.py --fix), kept only when fn.py check gives MATCH, and committed `port: EE_HW
+    spelling in UNIT`; a failed rewrite is restored. What is left (no name, a symbol, computed, bytes changed) is returned as
+    findings {(path, function, kind, subject): detail} for the list. A raw access is a bad memory access in the port (0x31B5E0
+    at frame 3824 of the Practice route, 2026-12-28): this is the step that keeps one from landing unnoticed."""
+    def keys():
+        r = sh([sys.executable, '-I', 'scripts/hwcensus.py', '--keys'])
+        if r.returncode: raise RuntimeError('hwcensus.py --keys failed: ' + (r.stderr or r.stdout)[-400:])
+        return {tuple(c[:4]): c[4] for c in (l.split('\t') for l in r.stdout.splitlines()) if len(c) >= 5 and c[0].startswith('src/')}
+    found = keys()
+    for path in sorted({k[0] for k, v in found.items() if k[2] == 'hw-raw'}):
+        if sh(['git', 'status', '--porcelain', '--', path]).stdout.strip(): continue      # not ours to touch
+        if sh([sys.executable, '-I', 'scripts/hwcensus.py', '--fix', path]).returncode: continue
+        unit = os.path.basename(path)[:-2]
+        c = sh([sys.executable, '-I', 'scripts/fn.py', 'check', unit])
+        if 'MATCH: image is byte-identical' in c.stdout:
+            sh(['git', 'add', path])
+            r = sh(['git', 'commit', '-q', '-m', 'port: EE_HW spelling in %s after %s (raw hardware address; scripts/hwcensus.py --fix, '
+                    'fn.py check MATCH)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>' % (unit, label), '--', path])
+            print('portfixes: %s: raw hardware access rewritten through EE_HW_*%s' % (unit, '' if not r.returncode else ' (commit failed: %s)' % (r.stderr or r.stdout)[-200:]))
+        else:
+            sh(['git', 'checkout', '--', path]); sh(['make', '-s', 'verify'])
+            print('portfixes: %s: EE_HW rewrite changed the bytes, restored; listed' % unit)
+    return keys()
+
 def save(keys):
     os.makedirs(os.path.dirname(B), exist_ok=True)
     json.dump({'head': head(), 'keys': sorted(keys)}, open(B, 'w'))
@@ -54,6 +82,10 @@ def record(label):
         except Exception as e: print('portfixes: port unit checks failed: %s' % e); pu = {}
         for k, v in sorted(pu.items()):
             if k not in listed() and k not in new: new.append(k); cur[k] = v
+    try: hw = hw_findings(label)
+    except Exception as e: print('portfixes: hardware census failed: %s' % e); hw = {}
+    for k, v in sorted(hw.items()):
+        if k not in listed() and k not in new: new.append(k); cur[k] = v
     if new and sh(['git', 'status', '--porcelain', '--', 'config/port_fixes.tsv']).stdout.strip():
         print('portfixes: config/port_fixes.tsv has uncommitted changes, not recording (baseline kept)'); return 2
     rows = []
@@ -70,7 +102,7 @@ def record(label):
                 % (label, len(rows), '' if len(rows) == 1 else 's'), '--', 'config/port_fixes.tsv'])
         if r.returncode: print('portfixes: commit failed: ' + (r.stderr or r.stdout)[-300:]); return 2
         for x in rows: print('portfixes: NEW ' + '\t'.join(x.split('\t')[2:8]))
-    save({k: v for k, v in cur.items() if not k[2].startswith('port-')})   # census keys only: the unit checks look at commits
+    save({k: v for k, v in cur.items() if not k[2].startswith(('port-', 'hw-'))})   # census keys only: the unit checks look at commits
     print('portfixes: %s: %d new finding%s' % (label, len(rows), '' if len(rows) == 1 else 's'))
     return 0
 

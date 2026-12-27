@@ -10,11 +10,55 @@ address. Kinds per function:
             CodeWarrior; make verify)
   computed  the binary forms a hardware address the C does not spell (built from a table or arithmetic): check by hand
   no-c      no C for the function (asm or library code: the port runs a host version, a stub, or traps)
-Usage: python3 -I scripts/hwcensus.py [--check]   (--check: exit 1 on any raw or computed function; one line each)"""
+Usage: python3 -I scripts/hwcensus.py [--check | --keys | --fix FILE...]
+  --check   exit 1 on any raw or computed function; one line each
+  --keys    machine-readable findings (raw and computed), one per line: path, function, kind (hw-raw, hw-computed), subject,
+            detail (scripts/portfixes.py record reads these after every commit)
+  --fix     rewrite each raw literal access of a register include/ee_hw.h names in FILE: `*(volatile T *)0xADDR = v` ->
+            EE_HW_W32(NAME, v), a read -> EE_HW_R32(NAME), and #include "ee_hw.h" added; prints the count. The caller must
+            verify the bytes (fn.py check UNIT): the macros' cast is unsigned int, which can change code after a signed compare."""
 import collections, json, os, re, struct, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if any(a not in ('--check',) for a in sys.argv[1:]): print(__doc__); sys.exit(2)
-CHECK = '--check' in sys.argv
+A = sys.argv[1:]
+if not (A in ([], ['--check'], ['--keys']) or (len(A) >= 2 and A[0] == '--fix')): print(__doc__); sys.exit(2)
+CHECK = '--check' in A; KEYS = '--keys' in A
+
+def ee_hw_names():
+    """{address: NAME} of the registers include/ee_hw.h defines"""
+    out = {}
+    for l in open(os.path.join(R, 'include/ee_hw.h')):
+        m = re.match(r'#define\s+(\w+)\s+0x([0-9A-Fa-f]{8})\b', l)
+        if m: out.setdefault(int(m.group(2), 16), m.group(1))
+    return out
+
+def fix_file(path):
+    """rewrite the raw literal accesses of named registers in path; returns the number rewritten"""
+    names = ee_hw_names(); t = open(path).read(); n = 0
+    cast = r'\*\s*\(\s*volatile\s+(?:unsigned\s+|signed\s+)?(?:int|long)\s*\*\s*\)\s*0x([0-9A-Fa-f]{8})\b'
+    def w(m):
+        nonlocal n
+        a = int(m.group(1), 16)
+        if a not in names: return m.group(0)
+        n += 1; return 'EE_HW_W32(%s, %s);' % (names[a], m.group(2).strip())
+    t = re.sub(r'\(?' + cast + r'\)?\s*=(?!=)\s*([^;]+);', w, t)
+    def r(m):
+        nonlocal n
+        a = int(m.group(1) or m.group(2), 16)
+        if a not in names: return m.group(0)
+        n += 1; return 'EE_HW_R32(%s)' % names[a]
+    t = re.sub(r'\(\s*' + cast + r'\s*\)|' + cast, r, t)     # `(*(volatile int *)0x...)` or the bare form
+    if n and not re.search(r'#include\s+"ee_hw.h"', t):
+        inc = list(re.finditer(r'^#include[^\n]*\n', t, flags=re.M))
+        at = inc[-1].end() if inc else 0
+        t = t[:at] + '#include "ee_hw.h"\n' + t[at:]
+    if n: open(path, 'w').write(t)
+    return n
+
+if A and A[0] == '--fix':
+    tot = 0
+    for f in A[1:]:
+        k = fix_file(f); tot += k; print('%s: %d access%s rewritten' % (f, k, '' if k == 1 else 'es'))
+    sys.exit(0 if tot else 1)
 RANGES = ((0x10000000, 0x10010000), (0x11000000, 0x11010000), (0x12000000, 0x12002000))
 ROUTED_SYMS = {'g_1000a000'}
 inhw = lambda a: any(l <= a < h for l, h in RANGES)
@@ -70,16 +114,23 @@ def spellings(path):
     for s, a in hwsyms.items():
         if re.search(r'\b%s\b' % s, t): (routed if s in ROUTED_SYMS else raw).add(s)
     return raw, routed
-out = collections.defaultdict(list)
+out = collections.defaultdict(list); keys = []
 for f in sorted(hits):
     nm = names.get(f, 'FUN_%08x' % f); path = where.get(nm)
     addrs = ' '.join('0x%X' % a for a in sorted(hits[f]))
     if not path: out['no-c'].append('%s (0x%X): %s' % (nm, f, addrs)); continue
     raw, routed = spellings(path)
-    if raw: out['raw'].append('%s (0x%X) %s: forms %s; raw spelling %s' % (nm, f, path, addrs, ', '.join(sorted(raw))))
-    elif not routed: out['computed'].append('%s (0x%X) %s: forms %s, spelled nowhere in the C' % (nm, f, path, addrs))
+    if raw:
+        out['raw'].append('%s (0x%X) %s: forms %s; raw spelling %s' % (nm, f, path, addrs, ', '.join(sorted(raw))))
+        keys.append((path, nm, 'hw-raw', ','.join(sorted(raw)), 'forms %s; raw spelling (bad memory access in the port)' % addrs))
+    elif not routed:
+        out['computed'].append('%s (0x%X) %s: forms %s, spelled nowhere in the C' % (nm, f, path, addrs))
+        keys.append((path, nm, 'hw-computed', addrs, 'forms %s, spelled nowhere in the C: check by hand' % addrs))
     else: out['ok'].append('%s (0x%X) %s: %s via %s' % (nm, f, path, addrs, ', '.join(sorted(routed))))
 bad = out['raw'] + out['computed']
+if KEYS:
+    for k in keys: print('\t'.join(k))
+    sys.exit(0)
 if CHECK:
     for k in ('raw', 'computed'):
         for l in out[k]: print('%s\t%s' % (k, l))

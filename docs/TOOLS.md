@@ -693,6 +693,14 @@ of config/port_recomp.tsv (`port-recomp-dup`), a function the platform layer def
 config/port_verified.tsv attempt row for the unit (`port-verified-replaced`). Origin: the 2026-12-22 master merge, where five net
 units matched that day called functions without a declaration (the port's gcc refuses), 0x1A7B70 duplicated its stopgap and
 0x17A260's attempt row was left over; nothing saw them until the next port build. Same rows, same status handling; the match stands.
+EE hardware census (scripts/hwcensus.py, 2026-12-28), in the same `record`: `hwcensus.py --keys` lists the src/ functions whose
+original code forms an EE/VU/GS register address but whose C spells it raw (`hw-raw`: a literal or an unrouted symbol, a bad memory
+access in the port) or nowhere (`hw-computed`). A raw literal of a register include/ee_hw.h names is rewritten in place
+(`hwcensus.py --fix FILE`: `*(volatile T *)0xADDR = v` -> EE_HW_W32(NAME, v), a read -> EE_HW_R32(NAME), `#include "ee_hw.h"` added),
+`fn.py check UNIT` must give MATCH, and the file is committed `port: EE_HW spelling in UNIT after LABEL`; otherwise it is restored
+and listed. Unnamed addresses, symbols and computed ones become rows (add the register to ee_hw.h, or fix by hand). Origin: the
+adopted 0x31B5E0 and 0x31BDA0 (2026-12-27) polled D2_CHCR through `*(volatile int *)0x1000A000`, and the port trapped at frame
+3824 of the Practice route; test-batch ran the census but only at the next full pass. test-batch group `portfix` (scenario hwfix).
 
 ## Generated-file check (scripts/regen_check.sh; 2026-12-21)
 Regenerates config/splat.yaml and config/symbol_addrs.txt from their inputs (build/labels.json via make, config/cfiles.tsv,

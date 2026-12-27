@@ -82,8 +82,13 @@ def topup(L, rows, kind, want):
     sh(sys.executable, '-I', 'scripts/gen_splat_yaml.py'); sh('make', '-s', 'split')
     v = sh('make', '-s', 'verify')
     if 'MATCH: image is byte-identical' not in v: print('tb_fixture: top-up broke make verify', file=sys.stderr); sys.exit(3)
-    sh('git', 'add', '-A', 'src', 'nonmatching', 'config/cfiles.tsv', 'config/splat.yaml', 'docs/QUEUE.md', 'docs/PARKED.tsv')
+    # every generated file split rewrites goes into the commit (symbol_addrs.txt was left out: every later scenario's
+    # tree-clean check then failed on it, test-batch --full 2026-12-28)
+    sh('git', 'add', '-A', 'src', 'nonmatching', 'config/cfiles.tsv', 'config/splat.yaml', 'config/symbol_addrs.txt',
+       'docs/QUEUE.md', 'docs/PARKED.tsv')
     sh('git', 'commit', '-qm', 'test: fixture top-up: %d matched units turned back into attempts (scripts/tb_fixture.py)' % len(pick))
+    left = sh('git', 'status', '--porcelain', '--untracked-files=no').strip()
+    if left: print('tb_fixture: tree not clean after the top-up commit:\n' + left, file=sys.stderr); sys.exit(3)
     print('fixture top-up: %d matched units turned back into saved attempts (%s)%s' % (len(pick), ' '.join('0x%x' % a for a in pick),
           '; relabelled register: %s' % ' '.join('0x%x' % a for a in relabel) if relabel else ''), flush=True)
     return len(pick)

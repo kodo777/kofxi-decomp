@@ -2047,3 +2047,11 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   dropped); fixed. Replay pixels differing drop on every affected dump, memcard/logo still identical.
 - The PCSX2 shots were taken with Graphic Setting screen type B, focus normal, character type 6 (user): relevant for comparing
   the port's own run (display offset), not for the replay.
+
+## 2026-12-28 — raw D2_CHCR in two adopted matches; hardware census in the post-commit step; fixture top-up commit
+- Port trap at frame 3824 (explore, Practice route): bad memory access 0x1000A000 in FUN_0031b5e0+0x480. hwcensus found two raw
+  polls, both adopted yesterday: 0x31B5E0 and 0x31BDA0; both now EE_HW_R32(D2_CHCR), fn.py check MATCH, census 39 of 39 ok.
+- portfixes.py record (the one post-commit step) now runs hwcensus: named raw literals are rewritten (hwcensus.py --fix) and
+  committed on fn.py check MATCH, the rest listed as hw-raw/hw-computed rows (docs/TOOLS.md 'Port-fixes list'; scenario hwfix).
+- test-batch --full run 4 failed on "tree dirty" (config/symbol_addrs.txt) in parkededit, mergecomments and members: tb_fixture.py's
+  top-up commit left out symbol_addrs.txt, which its make split regenerates; now committed, and the top-up checks the tree is clean.
