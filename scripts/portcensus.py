@@ -9,10 +9,15 @@
                         called directly (only reachable through a pointer)
              lib-data   alone or in a table, but only library code references the region (CRI internals): no relocation, the
                         library is reimplemented and the trap catches a stray use
+             shorts     a pair of 16-bit fields that happens to equal a function start: the target's low half is below 0x200 and at
+                        least two other words within 12 bytes are non-zero pairs of shorts below 0x400 that are no code pointers
+                        (UI part records: {u, v, w, h} tables; 0x3D20D4 = 0x002000E0, w 224 h 32, was relocated to a host
+                        address and drew the Graphic Setting title 65520 pixels wide, 2026-12-28); never relocated
              ambiguous  none of the above: an integer that may merely equal a code address; listed for review
            A relocation is applied for table and reloc-ref words (to the host function of the same symbol: game C, or the
            library function's port version or trapping stub), and for reviewed ambiguous words marked `yes` in config/port_relocs_review.tsv (columns addr, target,
-           decision yes/no/?, reason; the script keeps decisions across runs).
+           decision yes/no/?, reason; the script keeps decisions across runs). A reviewed yes/no there overrides the class of any word
+           (a bitmask table whose words equal a function start, e.g. 0x3B8D04); such rows are kept with the ambiguous ones.
 Function starts: build/labels.json plus every function the C units define at an address (scripts/cstarts.py: second entry
 points such as script command handlers, which data tables point at).
 Usage: python3 -I scripts/portcensus.py [--summary]   (needs orig/SLPS_256.60, build/labels.json, build/dataref.tsv)"""
@@ -121,7 +126,10 @@ def main():
         near = any(y in ptr for y in range(x - 16, x + 17, 4) if y != x)
         rk = refs.get(x, set()) | region_refs(x)
         tk = kind[t]
+        small = lambda w: w != 0 and (w >> 16) < 0x400 and (w & 0xFFFF) < 0x400
         if rk and 'game' not in rk: cls = 'lib-data'
+        elif (t & 0xFFFF) < 0x200 and sum(1 for y in range(x - 12, x + 16, 4) if y != x and y not in ptr and small(W(y))) >= 2:
+            cls = 'shorts'
         elif near: cls = 'table'
         elif rk and t not in called: cls = 'reloc-ref'
         else: cls = 'ambiguous'
@@ -132,6 +140,8 @@ def main():
         if cls == 'ambiguous':
             d = review.get(x, [None, None, '?', ''])[2]
             reloc = d == 'yes'; amb.append((x, t, d, review.get(x, [None, None, '?', ''])[3] if x in review else ''))
+        elif x in review and review[x][2] in ('yes', 'no'):    # a reviewed decision overrides the class
+            reloc = review[x][2] == 'yes'; amb.append((x, t, review[x][2], review[x][3] if len(review[x]) > 3 else ''))
         else:
             reloc = cls in ('table', 'reloc-ref')   # to the host function of that name: game C, or the library's port version / trapping stub
         cnt[cls] += 1

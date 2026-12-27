@@ -58,6 +58,9 @@
 0x3b4530	0x200000	no	auto: library target, no game code references the region
 0x3b4608	0x200000	no	auto: library target, no game code references the region
 0x3b4640	0x200000	no	auto: library target, no game code references the region
+0x3b8d04	0x200000	no	an integer: a bitmask table (0x00200000 among 0x08008020, 0x08200020, 0x00008000 flag words), no pointer; 2026-12-28
+0x3b8d10	0x200000	no	an integer: a bitmask table (0x00200000 among 0x08008020, 0x08200020, 0x00008000 flag words), no pointer; 2026-12-28
+0x3b8d20	0x200000	no	an integer: a bitmask table (0x00200000 among 0x08008020, 0x08200020, 0x00008000 flag words), no pointer; 2026-12-28
 0x3b8d64	0x200000	no	auto: library target, no game code references the region
 0x3b93e0	0x200000	no	auto: library target, no game code references the region
 0x3d13e0	0x200000	no	auto: library target, no game code references the region

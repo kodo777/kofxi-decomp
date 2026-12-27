@@ -2055,3 +2055,15 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   committed on fn.py check MATCH, the rest listed as hw-raw/hw-computed rows (docs/TOOLS.md 'Port-fixes list'; scenario hwfix).
 - test-batch --full run 4 failed on "tree dirty" (config/symbol_addrs.txt) in parkededit, mergecomments and members: tb_fixture.py's
   top-up commit left out symbol_addrs.txt, which its make split regenerates; now committed, and the top-up checks the tree is clean.
+
+## 2026-12-28 — Game Option: the stray field was a false code-pointer relocation
+- The user's PCSX2 dump of Graphic Setting (build/check1/9-gameoption) replays without the field, so it was the port's game side.
+  The GS trace led to a mirrored 11-row quad (x 360 to -168, TBP 0x3A80): the title "GRAPHIC SETTING", queued by
+  scene_DisplaySettingsItemTask -> gfx_drawUiPart with width 65520 and height 0x400B from its part record at 0x3D20D0. The ELF has
+  0x002000E0 there (w 224, h 32); scripts/portcensus.py had classed the word reloc-ref (0x2000E0 is a library function start)
+  and the port replaced it with a host function address. Only the end of the quad, wrapped to the left, showed under the bubble.
+  Nondeterministic across debug builds only because the host address moves with the binary's layout.
+- All 13 reloc-ref words and 37 more relocated table words were such pairs of shorts (targets 0x200000, 0x200070, 0x2000E0,
+  0x100008, 0x280128, 0x3000F0). New class `shorts` (target low half < 0x200, two or more non-pointer small-short words within
+  12 bytes): never relocated; 87 words. A reviewed yes/no in config/port_relocs_review.tsv now overrides any class: three
+  bitmask-table words at 0x3B8D04/10/20 marked no. Relocated words 3121 -> 3068. Graphic Setting's title draws in place.
