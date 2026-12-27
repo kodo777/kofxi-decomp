@@ -2209,7 +2209,7 @@ segments:
       - [0x212D20, c, fun_00312c20]   # game
       - [0x212DB0, asm, game_312cb0]   # game
       - [0x214530, c, fun_00314430]   # game
-      - [0x2146A0, asm, game_3145a0]   # game
+      - [0x2146A0, c, fun_003145a0]   # game
       - [0x214BB0, c, fun_00314ab0]   # game
       - [0x214EA0, c, fun_00314da0]   # game
       - [0x214F40, c, fun_00314e40]   # game

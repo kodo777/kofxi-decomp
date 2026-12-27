@@ -9,6 +9,7 @@
 #define FUN_00102810 FUN_00102810_shared_h
 #define FUN_0010cee0 FUN_0010cee0_shared_h
 #include "symbols.h"
+#include "divcheck.h"
 #include "ee_hw.h"
 #undef g_1dc0370
 #undef g_9be688
