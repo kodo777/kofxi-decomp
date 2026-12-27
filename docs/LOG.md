@@ -2011,3 +2011,13 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   (stand-in). Not possible as entries: 0x153930 needs a camera symbol based at 0x9BDB20 (g_cam + 8; with g_cam the address
   forms differ, 257 words off), and 0x199510's function-local statics need .bss placement at 0x9BD4B8 (cfiles ranges cover
   .data/.rodata only; file-scope statics or externs give other code).
+- 2026-12-27 night (ad2-2026-12-27), on the user's approvals of the evening:
+  - The 8 table entries applied: matches 0x330970, 0x18C780, 0x190F30 (pad 1296, two with size 225280), 0x31BDA0, 0x31B5E0,
+    0x324E30, 0x313590, 0x319010 (dead-stripped double stand-ins). docs/CONSOLIDATION.md notes that one dead-stripped function
+    should replace the five stand-ins where they share a file (0x319010 and 0x31B5E0 are in the proven run 0x3177C0-0x31BDA0;
+    0x31BDA0 and 0x313590 adjacent but unproven; 0x324E30 no evidence).
+  - g_cam split: CamBounds g_camBounds (0x9BDB18, the four bounds) and CameraState g_cam (0x9BDB20); 21 units switched over,
+    make verify MATCH for all. Then 0x153930 matched on it, with the camera declared without CameraState's volatile members
+    (with them CW schedules every g_cam access conservatively: 1412 bytes, 96.4%).
+  - .bss placement (scripts/bssplace.py, docs/TOOLS.md): a cfiles .bss range places a unit's statics by name at their
+    symbol_addrs addresses (NOLOAD output sections); 0x199510 matched with it (four function-local statics 8 bytes apart).
