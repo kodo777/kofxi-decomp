@@ -1965,3 +1965,23 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
 - 0x3145A0 matched. Its target has the divide trap `bnez; divu; break 0,7`, and the attempt lacked divcheck.h: 99.33% without it, byte-identical with it. Of the 24 still-open rows that stopped at the adoption claim test, it is the only one with a divide trap.
 - scripts/duptest.py no longer hard-codes its unit (tb_pick.py dupunit); two mixes rebuilt and verified.
 - Full suite: ALL PASS at fb49d80fc.
+
+## 2026-12-27 — Verified-only route runs; six starting attempts matched; compiler residue
+- Six starting attempts saved by the morning's adoption retry (status left unchanged) were already byte-identical and had never been
+  through check/done: 0x314180, 0x31C9D0, 0x31CFA0, 0x312CB0, 0x3177C0, 0x318350 matched (fn.py check, make verify; port_verified
+  rows dropped for the four that had one). The other 16 open rows of that retry checked by build: none matches as saved.
+- Verified-only route runs (port rebuilt from master, `--attempts`, no explore):
+  - Attract: no verification trap. It runs to frame 23234 (was 3081 on 2026-12-26), then faults: bad memory access at 0xF in
+    FUN_0015c870+0x45 (src/fun_0015c870.c:47, `r->p` after a g_35e940[id] handler returned 0xFFFFFFFF). Deterministic (two runs) and
+    the same in explore mode, so not an attempt: likely a handler that returns nothing in the original (v0 residue on the EE). Next:
+    the handler id.
+  - Practice: first trap at frame 3404, FUN_00104148 (libvu0 host C, no verified row) from stage_buildViewMatrices (was 0x103F78 at
+    3402). In explore mode it runs to 8000; the unverified functions it reaches are all libvu0 host C at frame 3404: 0x104148,
+    0x103740, 0x309D70, 0x309CA0 (pending on the open VU0 rules).
+  - Determinism: scripts/portdet.sh, two 600-frame runs identical.
+- Compiler residue experiment (scratch, outside the repo): same compiler build, run directly. Register allocation in these rows
+  depends on the memory layout of the compiler process (environment size, argv length, staging path length, source size), not on
+  whole-file context, the mwccgap driver or -flag divbyzerocheck's meaning: its mere presence in argv flips 7 rows (with the flag
+  kept and `#pragma divbyzerocheck off` they match; with it dropped and the pragma on they differ). A function compiled alone (other
+  bodies as prototypes, statics kept) matches as well as the whole file once env and size are right.
+  By build: 0x207750's attempt matches with GAP_ENV_PAD=1800 (fails at 930): a config/gap_pad.tsv candidate (human decision).
