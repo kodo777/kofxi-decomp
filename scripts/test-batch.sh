@@ -145,6 +145,8 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd); cd "$ROOT" || exit 2
 REUSE=1; KEEP=1
 for a in "$@"; do case "$a" in --reuse) REUSE=1;; --keep) KEEP=1;; --fresh) REUSE=0;; --clean) KEEP=0;; --full|--quick|--only=*|--base=*) ;; *) echo "usage: scripts/test-batch.sh [--quick | --full | --only=GROUP,...] [--base=REF] [--fresh] [--clean]"; exit 2;; esac; done
 TB_GROUPS=${TB_GROUPS:-all}
+# a dirty tree: its status and the first changed lines of each modified file (the symbol_addrs leftovers of 2026-12-27/28 named no line)
+dirty() { git status --short | head -6; git diff -U0 | grep -E '^[-+][^-+]' | head -8 | sed 's/^/      /'; }
 tb_group() { [ "$TB_GROUPS" = all ] || [[ ",$TB_GROUPS," == *",$1,"* ]]; }   # scenario groups of this run (outer run: quick/full/--only)
 # (the lock, build/test-batch.lock, is held by the outer run above)
 mkdir -p build
@@ -337,8 +339,8 @@ EOF
 chmod +x "$BASE/bin/fakeworker"
 
 if tb_group stray; then
-run zero 1 "zero" 0;            expect_moved zero-length.txt; [ -z "$(git status --porcelain)" ] && ok "tree clean" || bad "tree dirty"
-run tmpnote 1 "tmpnote" 0;      expect_moved LOG.md.tmpnote;  [ -z "$(git status --porcelain)" ] && ok "tree clean" || bad "tree dirty"
+run zero 1 "zero" 0;            expect_moved zero-length.txt; [ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty"; dirty; }
+run tmpnote 1 "tmpnote" 0;      expect_moved LOG.md.tmpnote;  [ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty"; dirty; }
 run scratch 1 "scratch" 0;      expect_count 0;               [ -f build/scratch/note.txt ] && ok "build/scratch note left alone" || bad "scratch note missing"
 run srcstray 1 "srcstray" 4;    [ -f src/stray_notes.txt ] && ok "src/stray_notes.txt left in place (not moved)" || bad "src stray was moved or removed"
 echo "$LAST_OUT" | grep -q 'dirty tree after' && ok "reported: dirty tree" || bad "no 'dirty tree after' line"
@@ -369,7 +371,7 @@ PY
 )
 [ "$row_status" = parked ] && ok "failed row $FAILED_ROW is parked after pre-flight" || bad "failed row $FAILED_ROW status is '$row_status', expected parked"
 [ ! -e build/park_pending.tsv ] && ok "park-pending applied" || bad "park_pending.tsv still there"
-[ -z "$(git status --porcelain)" ] && ok "tree clean after the batch" || bad "tree dirty after the batch"
+[ -z "$(git status --porcelain)" ] && ok "tree clean after the batch" || { bad "tree dirty after the batch"; dirty; }
 # the same with a leftover pre-flight did not produce: nothing is committed, the batch refuses (exit 3)
 run restartsrc 1 "none" 3 setup_restartsrc
 echo "$LAST_OUT" | grep -q 'working tree not clean, refusing to start' && ok "refused: working tree not clean" || bad "no refusal line"
@@ -404,7 +406,7 @@ echo "$LAST_OUT" | grep -q "escalating $SROW" && ok "96% failure escalated to th
 grep "| $SROW |" docs/QUEUE.md | grep -q 'ended without a result' && ok "park note says why" || bad "park note: $(grep "| $SROW |" docs/QUEUE.md | cut -d'|' -f10 | cut -c1-120)"
 [ "$(grep -c '| skip |' docs/QUEUE.md)" = "$nskip0" ] && ok "no row skipped by the batch" || bad "skip rows: $(grep -c '| skip |' docs/QUEUE.md), was $nskip0"
 git log --format=%s "$WTHEAD"..HEAD | grep -q "^queue: park $SROW after interrupted retry" && ok "park committed" || bad "no 'queue: park $SROW after interrupted retry' commit"
-[ -z "$(git status --porcelain)" ] && ok "tree clean" || bad "tree dirty"
+[ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty"; dirty; }
 
 # a todo row cut off by a usage limit after the agent had started and edited it: the row is back exactly (status todo, same note, no % line, no
 # nonmatching/ file) right after the cut, the partial source kept in build/interrupted/, and the next pre-flight does not requeue it as `retry:`
@@ -419,7 +421,7 @@ out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=
 [ "$rc" = 0 ] && ok "next pre-flight: exit 0" || bad "next pre-flight: exit $rc"
 echo "$out" | grep -q "pre-flight: requeued" && bad "next pre-flight requeued the row (retry tier)" || ok "next pre-flight requeued nothing"
 expect_same_row "$TROW" "$TSNAP" "after the next pre-flight"
-[ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty:"; git status --short | head -4; }
+[ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty:"; dirty; }
 
 # the same cut by SIGTERM (systemctl stop / make nightly-stop): batch.sh exits 143 at once; the next pre-flight recovers and restores the row exactly
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv build/parked_inflight.txt build/inflight.txt "$BASE/actions.pid"
@@ -436,7 +438,7 @@ if [ -s "$BASE/actions.pid" ]; then
   echo "$out" | grep -q "pre-flight: restored todo row $(printf '0x%X' "$TROW") exactly" && ok "pre-flight restored the row" || bad "no 'pre-flight: restored todo row' line"
   echo "$out" | grep -q "pre-flight: requeued" && bad "pre-flight requeued the row (retry tier)" || ok "pre-flight requeued nothing"
   expect_same_row "$TROW" "$TSNAP" "after the signal and the next pre-flight"
-  [ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty:"; git status --short | head -4; }
+  [ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty:"; dirty; }
 else bad "todosig: the stub never started"; kill -TERM "$SBP" 2>/dev/null; wait "$SBP"; fi
 rm -f "$BASE/actions.pid"
 
@@ -450,7 +452,7 @@ setup_aliascommit() { printf '%s\tg_test_alias\t-\n' "$ALA" >> calib/symbols.tsv
 run aliasleft 1 "none" 0 setup_aliasleft
 echo "$LAST_OUT" | grep -q 'DROPPED uncommitted alias g_test_alias' && ok "uncommitted alias dropped (logged)" || bad "no 'DROPPED uncommitted alias' line"
 grep -q g_test_alias calib/symbols.tsv src/symbols.h && bad "alias still in calib/symbols.tsv or src/symbols.h" || ok "alias row and extern removed"
-[ -z "$(git status --porcelain)" ] && ok "tree clean after the batch" || bad "tree dirty after the batch"
+[ -z "$(git status --porcelain)" ] && ok "tree clean after the batch" || { bad "tree dirty after the batch"; dirty; }
 run aliascommit 1 "none" 3 setup_aliascommit
 echo "$LAST_OUT" | grep -q 'SYMBOL INSIDE A STRUCT committed' && ok "committed alias: loud refusal" || bad "no 'SYMBOL INSIDE A STRUCT committed' line"
 echo "$LAST_OUT" | grep -qF "use \`$ALF\`" && ok "refusal names the member form ($ALF)" || bad "refusal does not name $ALF"
@@ -491,7 +493,7 @@ grep -q "(attempt limit $plim)" "$BASE/args" && ok "parked row at ${ppct:-none}%
 st=$(q_status "$PROW"); case "$st" in parked|deferred) ok "row is $st after the attempt";; *) bad "row status $st";; esac
 [ "$(python3 -I scripts/fn.py peek --tier parked)" != "$PROW" ] && ok "next peek skips the attempted row" || bad "peek still returns $PROW"
 git log --format=%s "$WTHEAD"..HEAD | grep -q "^queue: parked tier $PROW" && ok "outcome committed" || bad "no 'queue: parked tier' commit"
-[ -z "$(git status --porcelain)" ] && ok "tree clean" || bad "tree dirty"
+[ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty"; dirty; }
 ndef0=$(git show "$WTHEAD:docs/QUEUE.md" | grep -c '| deferred |')
 fresh_row() {   # no earlier Opus attempt or no-gain record for $PROW (so only the % decides), committed
   awk -F'\t' -v a="$PROW" '!($2 == a && $4 == "opus")' docs/MODELS.tsv > tmp.m && mv tmp.m docs/MODELS.tsv
@@ -521,7 +523,7 @@ expect_same_row "$PROW" "$PSNAP" "right after the cut"
 grep -q "^$PROW	$PPHASE	" config/parked_attempts.tsv 2>/dev/null && bad "cut-off attempt was recorded" || ok "cut-off attempt not counted"
 grep "| $PROW |" docs/QUEUE.md | grep -q 'interrupted run' && bad "row note says 'interrupted run'" || ok "no 'interrupted run' note"
 grep -q "^$PROW	$PPHASE	" config/parked_attempts.tsv 2>/dev/null && bad "cut-off attempt was recorded" || ok "cut-off attempt not counted"
-[ -z "$(git status --porcelain)" ] && ok "tree clean after pre-flight" || bad "tree dirty after pre-flight"
+[ -z "$(git status --porcelain)" ] && ok "tree clean after pre-flight" || { bad "tree dirty after pre-flight"; dirty; }
 # fn.py park --keep-note on a row that is already parked keeps the old note (it was dropped before 2026-12-18)
 if [ "$(q_status "$PROW")" = parked ]; then
   pold=$(grep "| $PROW |" docs/QUEUE.md | awk -F'|' '{gsub(/^ +| +$/, "", $10); print $10}')
@@ -600,7 +602,7 @@ else
   ch=$(git rev-parse HEAD); T python3 -I scripts/claimcheck.py "$PROW" >/dev/null 2>&1
   [ "$(git rev-parse HEAD)" = "$ch" ] && [ -z "$(git status --porcelain)" ] && ok "second claimcheck run on the same attempt: nothing done" || bad "second claimcheck run changed the tree or committed"
 fi
-[ -z "$(git status --porcelain)" ] && ok "tree clean after claimcheck" || bad "tree dirty after claimcheck"
+[ -z "$(git status --porcelain)" ] && ok "tree clean after claimcheck" || { bad "tree dirty after claimcheck"; dirty; }
 # batch.sh hooks: claimcheck after a parked attempt (exit 10 = a verified match, counted) and in pre-flight; the colouring tier in pre-flight (exit 3 stops)
 mkdir -p "$BASE/ct"; printf '#!/bin/sh\necho "stub $*" >> %s/ct/calls\nexit ${STUB_RC:-0}\n' "$BASE" > "$BASE/ct/stub.sh"; chmod +x "$BASE/ct/stub.sh"; rm -f "$BASE/ct/calls"
 STUB_RC=10 run_parked parkedclaim 1 "none" 0 CLAIMCHECK="$BASE/ct/stub.sh" STUB_RC=10
@@ -632,7 +634,7 @@ if [ -n "$CT" ]; then
   echo "$cout" | sed 's/^/    | /' | head -2
   [ "$crc" = 0 ] && echo "$cout" | grep -q "^$CX: no match" && grep -q 'a parameter' "build/colortier/$CU.txt" && ok "colortier ($CX): parameter pair reported, no match, exit 0" || bad "colortier on $CT: exit $crc, $(echo "$cout" | tail -1)"
   grep -q "^$CT	" build/colortier.tsv && ! python3 -I scripts/colortier.py --list | grep -q "^$CT	" && ok "colortier: the tried attempt is not listed again" || bad "colortier: $CT not recorded or still listed"
-  [ -z "$(git status --porcelain)" ] && ok "tree clean after colortier" || bad "tree dirty after colortier"
+  [ -z "$(git status --porcelain)" ] && ok "tree clean after colortier" || { bad "tree dirty after colortier"; dirty; }
 else bad "colortier fixture: $CTP"; fi
 
 fi  # parked
@@ -658,7 +660,7 @@ git log --format=%s "$mhead"..HEAD | grep -q "^merge: 0xCCC" && bad "failing can
 grep -q "^0xCCC	0xDDD	u3 u4	.*	different	" config/merge_attempts.tsv && ok "failing candidate recorded" || bad "0xCCC not in config/merge_attempts.tsv"
 grep -qE "^0x(EEE|111)	" config/merge_attempts.tsv && bad "ineligible candidate tried" || ok "ineligible candidates (not all matched, conflict) not tried"
 [ -s docs/MERGE-REVIEW.md ] && git cat-file -e HEAD:docs/MERGE-REVIEW.md 2>/dev/null && ok "review list written and committed" || bad "docs/MERGE-REVIEW.md missing from HEAD"
-[ -z "$(git status --porcelain)" ] && ok "tree clean after the merge tier" || { bad "tree dirty after the merge tier:"; git status --short | head -4; }
+[ -z "$(git status --porcelain)" ] && ok "tree clean after the merge tier" || { bad "tree dirty after the merge tier:"; dirty; }
 out=$(MERGE_TIER=1 MERGE_TOOL="$BASE/merge/stub.sh" MERGE_CANDIDATES="$BASE/merge/cand.tsv" STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= T scripts/batch.sh 0 2>&1)
 echo "$out" | grep -q "0 eligible to try (2 already tried)" && ok "second pre-flight tries nothing again" || bad "second pre-flight: $(echo "$out" | grep 'merge:' | head -2)"
 
@@ -721,7 +723,7 @@ t = open(sys.argv[1]).read()
 sys.exit(0 if re.search(r'second line\. \*/\n[A-Za-z_][^\n]*\(', t) and re.search(r'/\* \w+ 0x[0-9A-F]+, \d+ bytes \*/\n(?:/\*[^\n]*\*/\n)*[A-Za-z_][^\n]*\b\w+\s*\(', t[t.index('second line'):]) else 1)
 PY3
 make -s verify 2>/dev/null | grep -q 'MATCH: image is byte-identical' && ok "make verify MATCH after the merge" || bad "make verify not MATCH after the merge"
-[ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty:"; git status --short | head -4; }
+[ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty:"; dirty; }
 # a merge that would drop a comment is refused
 git reset -q --hard "$mhead"; make -s split >/dev/null 2>&1
 sed -i '1a typedef struct { int a; /* tbmc first */ } TbmcS;' "src/$MCA.c"; sed -i '1a typedef struct { int a; /* tbmc second */ } TbmcS;' "src/$MCB.c"
@@ -729,7 +731,7 @@ git add "src/$MCA.c" "src/$MCB.c"; git commit -qm "test: conflicting comments"
 out=$(T python3 -I scripts/filemerge.py "$MCS" "$MCE" 2>&1); rc=$?
 echo "$out" | sed 's/^/    | /' | cut -c1-200 | head -2
 [ "$rc" = 2 ] && echo "$out" | grep -q "^REFUSED: the merged file would drop 1 comment" && ok "filemerge refuses a merge that loses a comment (exit 2)" || bad "filemerge on lost comment: exit $rc, $(echo "$out" | head -1)"
-[ -z "$(git status --porcelain)" ] && ok "units untouched after the refusal" || { bad "tree dirty after the refusal:"; git status --short | head -4; }
+[ -z "$(git status --porcelain)" ] && ok "units untouched after the refusal" || { bad "tree dirty after the refusal:"; dirty; }
 make -s split >/dev/null 2>&1
 fi
 
@@ -745,7 +747,7 @@ echo "$LAST_OUT" | grep -q "restored parked row" && ok "row restored right after
 [ "$(q_status "$PROW")" = parked ] && ok "row still parked" || bad "row status $(q_status "$PROW")"
 expect_same_row "$PROW" "$PSNAP" "after the cut and the next pre-flight"
 git ls-files --error-unmatch "nonmatching/$RMU.c" >/dev/null 2>&1 && git cat-file -e "HEAD:nonmatching/$RMU.c" 2>/dev/null && ok "nonmatching/$RMU.c tracked and in HEAD" || bad "nonmatching/$RMU.c not tracked in HEAD"
-[ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty:"; git status --short | head -4; }
+[ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty:"; dirty; }
 
 # config/parked_order.txt: a listed row is picked before every unlisted one, whatever its best %
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp
@@ -796,7 +798,7 @@ out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=
 echo "$out" | grep -q 'uncommitted edit of docs/MATCHING-TIPS.md (pre-flight) saved as build/stray/.*/pre-flight-docs__MATCHING-TIPS.md.patch and reverted' && ok "doc edit: loud line" || bad "no doc-stray line"
 ls build/stray/*/pre-flight-docs__MATCHING-TIPS.md.patch >/dev/null 2>&1 && grep -q '^+- test tip written by an agent' build/stray/*/pre-flight-docs__MATCHING-TIPS.md.patch && ok "doc edit saved as a patch" || bad "no patch with the doc edit"
 git diff --quiet HEAD -- docs/MATCHING-TIPS.md && ok "MATCHING-TIPS.md reverted to HEAD" || bad "MATCHING-TIPS.md still edited"
-[ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty:"; git status --short | head -4; }
+[ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty:"; dirty; }
 make -s verify 2>&1 | tail -1 | grep -q MATCH && ok "image byte-identical" || bad "make verify failed"
 
 # re-eligibility rules (2026-12-23). Rule 1: a row whose last parked attempt is older than the match of a sibling (similar.py >= 0.45) gets one more:
@@ -855,7 +857,7 @@ if [ "$RX" != none ]; then
   echo "$out" | grep -qi "pre-flight: reopen: revived $RX" && ok "pre-flight revives $RX" || bad "no 'pre-flight: reopen: revived $RX' line (exit $rc)"
   [ "$(python3 -I scripts/fn.py status "$RX")" = parked ] && ok "$RX is parked again" || bad "$RX: $(python3 -I scripts/fn.py status "$RX")"
   git log -1 --format=%s | grep -q "^queue: revive" && ok "revival committed" || bad "last commit: $(git log -1 --format=%s | cut -c1-80)"
-  [ -z "$(git status --porcelain)" ] && ok "tree clean after the revival" || { bad "tree dirty:"; git status --short | head -4; }
+  [ -z "$(git status --porcelain)" ] && ok "tree clean after the revival" || { bad "tree dirty:"; dirty; }
 else bad "re-eligibility: fewer than two parked rows (one structural, not in the permuter queue) to build the fixture from"; fi; unset SIMILAR_EXTRA
 
 fi  # parked
@@ -921,7 +923,7 @@ echo "$LAST_OUT" | grep -q 'pre-flight: claude signed in (test)' && ok "signed i
 run authfail 2 "authfail none" 10
 echo "$LAST_OUT" | grep -q 'CLAUDE SIGN-IN/AUTH FAILURE on 0x[0-9a-f]* (claude exited 1' && ok "auth error in the item log: exit 10, loud line" || bad "no 'AUTH FAILURE' line"
 [ "$(grep -c . "$BASE/actions")" = 1 ] && ok "stopped after the failed item" || bad "batch went on after the auth failure"
-[ -z "$(git status --porcelain)" ] && ok "tree clean (item recovered)" || bad "tree dirty after the auth failure"
+[ -z "$(git status --porcelain)" ] && ok "tree clean (item recovered)" || { bad "tree dirty after the auth failure"; dirty; }
 run limitwarn 1 "limit" 7
 echo "$LAST_OUT" | grep -q 'AUTH FAILURE' && bad "usage limit (with the routine sign-in warning) taken for an auth failure" || ok "usage limit with the routine sign-in warning: exit 7, not 10"
 fi  # auth
@@ -1097,7 +1099,7 @@ git checkout -q -- "$cgf"; rm -rf build/turnguard build/commitguard_denials.tsv
 # fn.py info: no m2c draft for a row with a nonmatching/ attempt (the draft is the largest part of its output; the attempt is the start)
 a=$(ls nonmatching/fun_*.c | head -1 | sed -E 's/.*fun_0*([0-9a-f]+)\.c/0x\1/'); i=$(python3 -I scripts/fn.py info "$a" 2>&1)
 echo "$i" | grep -q 'm2c draft skipped: an attempt exists' && ! echo "$i" | grep -q -- '--- m2c draft (a starting' && ok "fn.py info $a: m2c draft skipped (attempt exists)" || bad "fn.py info $a still prints the m2c draft"
-[ -z "$(git status --porcelain)" ] && ok "tree clean after the turn guard checks" || { bad "tree dirty"; git status --short | head -5; }
+[ -z "$(git status --porcelain)" ] && ok "tree clean after the turn guard checks" || { bad "tree dirty"; dirty; }
 fi  # guards
 if tb_group permute; then
 # parked turns: every first turn before any second turn; a second turn only for a row whose one record is a `turn 1` that improved (base > best > 0)
@@ -1203,7 +1205,7 @@ grep -B1 -h '^[a-z].*\btest_namedByStub *(' src/*.c | grep -q '^/\* desc: stub d
 grep -q '^test_namedByStub = ' config/symbol_addrs.txt && ok "rename applied (symbol_addrs)" || bad "test_namedByStub not in config/symbol_addrs.txt"
 awk -F'\t' -v b="$NB" '$1 == b && $3 == "done" && $4 == "1"' config/naming_bundles.tsv | grep -q . && ok "bundle $NB done, 1 rename" || bad "bundle $NB status: $(awk -F'\t' -v b="$NB" '$1 == b' config/naming_bundles.tsv | cut -f1-4)"
 [ "$(python3 -I scripts/naming.py peek)" != "$NB" ] && ok "next peek moves on" || bad "peek still $NB"
-[ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty"; git status --short | head -5; }
+[ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty"; dirty; }
 run_naming namingedit 1 "namingedit" 4
 echo "$LAST_OUT" | grep -q "the agent changed tracked files" && ok "tracked edit by the naming agent: stopped" || bad "no 'agent changed tracked files' line"
 git log -1 --format=%s | grep -q '^naming:' && bad "a naming commit was made after a tracked edit" || ok "no naming commit after the tracked edit"
@@ -1227,7 +1229,7 @@ git log -1 --format=%s | grep -q "^members: bundle $MB (Actor): 1 renamed, 2 rej
 grep -q 'testMemberStub;.*was [a-z0-9]* (guess): stub description' include/actor.h && ok "member renamed in actor.h with its reason" || bad "testMemberStub not in include/actor.h"
 grep -q "state: name already in the struct" build/members/$MB.result.txt && ok "existing member name rejected" || bad "existing name not rejected: $(grep state build/members/$MB.result.txt)"
 awk -F'\t' -v b="$MB" '$1 == b && $3 == "done" && $4 == "1"' config/member_bundles.tsv | grep -q . && ok "bundle $MB done, 1 rename" || bad "bundle $MB: $(awk -F'\t' -v b="$MB" '$1 == b' config/member_bundles.tsv | cut -f1-4)"
-[ -z "$(git status --porcelain)" ] && ok "tree clean after the members tier" || { bad "tree dirty after members:"; git status --short | head -4; }
+[ -z "$(git status --porcelain)" ] && ok "tree clean after the members tier" || { bad "tree dirty after members:"; dirty; }
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; make -s split >/dev/null 2>&1   # undo the naming scenarios' re-split for the scenarios below
 make -s -j"$(nproc)" verify >/dev/null 2>&1   # the members scenario touched include/actor.h: rebuild every unit in parallel now, not serially in the next batch.sh
 
@@ -1242,7 +1244,7 @@ git diff --quiet "$WTHEAD" HEAD -- docs/MATCHING-TIPS.md && ok "MATCHING-TIPS am
 git cat-file -e HEAD:docs/STRAYDOC.md 2>/dev/null && bad "new docs/STRAYDOC.md still in HEAD" || ok "new docs file amended out"
 git show HEAD:docs/LOG.md | grep -q 'test LOG line of the match commit' && ok "appended LOG.md line kept" || bad "LOG.md line removed"
 git diff --quiet "$WTHEAD" HEAD -- config/gap_pad.tsv && ok "agent's config/gap_pad.tsv edit amended out of HEAD" || bad "config/gap_pad.tsv still changed in HEAD"
-[ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty"; git status --short | head -5; }
+[ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty"; dirty; }
 
 fi  # doccommit
 if tb_group portfix; then
@@ -1259,7 +1261,7 @@ row=$(git show HEAD:config/port_fixes.tsv 2>/dev/null | grep -v '^#' | grep -P "
 c=$(echo "$row" | cut -f3); [ -n "$c" ] && git log -1 --format=%s "$c" 2>/dev/null | grep -q 'wip: test pass-through finding' && ok "commit column names the agent's commit" || bad "commit column '$c' is not the agent's commit"
 git log --format=%s "$WTHEAD"..HEAD | grep -q '^port: fixes list after' && ok "list committed by the record step" || bad "no 'port: fixes list after' commit"
 git log --format=%s "$WTHEAD"..HEAD | grep -q '^wip: test pass-through finding' && ok "the agent's commit stands" || bad "the agent's commit is gone"
-[ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty"; git status --short | head -5; }
+[ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty"; dirty; }
 # portfix: the record step's port checks of committed src/ units (scripts/portunit.py, 2026-12-22): one commit with a unit the port's
 # gcc refuses (a call without a declaration: port-compile, as 0x34CC70), a unit defining a recompiled stopgap (port-recomp-dup, as
 # 0x1A7B70), one defining a host function (port-host-dup) and a matched unit that still has a verified attempt row
@@ -1286,7 +1288,7 @@ echo "$rows" | grep -qP "\tsrc/$PV.c\t-\tport-verified-replaced\t$PV\t" && ok "p
 git log --format=%s -3 | grep -q '^wip: test port checks' && git log -1 --format=%s | grep -q '^port: fixes list after tbport ([0-9]* new findings)' && ok "list committed after the commit, which stands" || bad "commits: $(git log --format=%s -3 | tr '\n' ';')"
 out2=$(T python3 -I scripts/portfixes.py record tbport2 2>&1)
 echo "$out2" | grep -q 'tbport2: 0 new findings' && ok "second record: nothing new (no duplicate rows)" || bad "second record: $(echo "$out2" | tail -2)"
-[ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty"; git status --short | head -5; }
+[ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty"; dirty; }
 # portfix: the record step's EE hardware census (scripts/hwcensus.py, 2026-12-28: adopted C polled D2_CHCR through a raw 0x1000A000
 # and the port trapped at frame 3824). A src/ unit that polls through EE_HW_R32(D2_CHCR) (picked by property) is put back to the raw
 # literal and committed: record rewrites it (hwcensus --fix), fn.py check MATCH, commits `port: EE_HW spelling in UNIT`. Then an
@@ -1370,7 +1372,9 @@ fx=$({ python3 -I scripts/mipsdiff/fixup.py --test && python3 -I scripts/mipsdif
 [ $rc = 0 ] && ok "fixup: $(echo "$fx" | grep 'self-test:' | sed 's/.*: //') self-test cases, $(echo "$fx" | tail -1)" || { bad "fixup.py (exit $rc):"; echo "$fx" | grep -E 'FAIL|NOT A|CLAIMED|rror' | head -12 | sed 's/^/    /'; }
 # ---- every run (~3 min): the port-row guard (scripts/test-portguard.sh: a behaviour change of an attempt with a port row is rejected,
 # a harmless one stands, an unchanged one does nothing) ----
-pg=$(scripts/test-portguard.sh 2>&1); rc=$?
+# from the test worktree at the fixture commit (its pguard row, scripts/tb_fixture.py): the real tree has no open row left once the
+# queue is matched out (2026-12-28); test-portguard.sh makes its own worktree from that checkout's HEAD
+pg=$(cd "$WT" && [ "$(git rev-parse --show-toplevel)" = "$WT" ] && git reset -q --hard "$WTHEAD" && git clean -qfd -- src nonmatching config docs && scripts/test-portguard.sh 2>&1); rc=$?
 case $rc in 0) ok "port guard: $(echo "$pg" | grep -c 'PASS:') checks";; 3) echo "  note: ${pg##*# }";; *) bad "port guard (exit $rc):"; echo "$pg" | grep FAIL | head -8 | sed 's/^/    /';; esac
 # ---- full runs only (~9 min): matched fight-path C built natively against the original MIPS (scripts/native_fight.sh, config/native_fightpath.txt;
 #      docs/PORT.md 'Native checks'): a differing function or a build/route failure fails the run; skipped without port/local.cfg ----

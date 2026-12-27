@@ -124,7 +124,8 @@ def pguard_topup(L, rows):
     open('nonmatching/%s.c' % u, 'w').write(body); os.unlink('src/%s.c' % u)
     i, c = rows[a]; c[8] = 'parked'; L[i] = '| ' + ' | '.join(c[1:10]) + ' |'
     open('docs/QUEUE.md', 'w').write('\n'.join(L))
-    open('config/cfiles.tsv', 'w').write(''.join(l for l in open('config/cfiles.tsv') if l.split('\t')[0] != u))
+    cf = [l for l in open('config/cfiles.tsv') if l.split('\t')[0] != u]   # read before the write truncates it
+    open('config/cfiles.tsv', 'w').write(''.join(cf))
     sha = hashlib.sha1(body.encode()).hexdigest()[:12]
     pv = [l for l in open('config/port_verified.tsv') if l.split('\t')[0] != u]
     pv.append('%s\tmipsdiff\t%s\t-\tnonmatching/%s.c@%s\ttest fixture (scripts/tb_fixture.py): the matched C, rechecked by its recipe\n'
@@ -162,6 +163,7 @@ def seed_kinds(roles, rows):
 
 
 def main(a):
+    argv = list(a)   # the role loops below rebind `a` (for a in take(...)): re-exec with argv
     if a not in ([], ['--dry-run']): print(__doc__, file=sys.stderr); return 2
     dry = a == ['--dry-run']
     top = subprocess.run(['git', 'rev-parse', '--show-toplevel'], capture_output=True, text=True).stdout.strip()
@@ -202,7 +204,7 @@ def main(a):
     # the port-guard row of a pguard top-up (its port_verified row is the fixture's): kept open as its own role
     pgu = {l.split('\t')[0] for l in open('config/port_verified.tsv') if '\ttest fixture (scripts/tb_fixture.py)' in l} \
         if os.path.exists('config/port_verified.tsv') else set()
-    for a in [x for x in opened if unit(x) in pgu]: used.add(a); roles.append((a, 'pguard', 'parked', None))
+    for x_ in [x for x in opened if unit(x) in pgu]: used.add(x_); roles.append((x_, 'pguard', 'parked', None))
     # the sibling row: any kind, a non-register one when there is one (the register role needs every register row it can get)
     nonreg = any(a in sib and kind.get(a) != 'register' for a in opened)
     for a in take('sibling', 1, lambda a: a in sib and (not nonreg or kind.get(a) != 'register')): roles.append((a, 'sibling', 'deferred', None))
@@ -215,17 +217,18 @@ def main(a):
         return bool(d and d.group(1).strip() not in ('', 'void'))
     for a, p in zip(take('register', 4, lambda a: kind.get(a) == 'register', named_param), PCT['register']): roles.append((a, 'register', 'parked', p))
     for a in take('todo', NTODO, lambda a: True): roles.append((a, 'todo', 'todo', None))
-    if missing and not dry and not os.environ.get('TB_FIXTURE_TOPPED'):
-        have = {r: sum(1 for x in opened if kind.get(x) == r) for r in ('register', 'structural')}
-        nr, ns = max(0, 4 - have['register']), max(0, 6 - have['structural'])
-        n = topup(L, rows, kind, {'register': nr, 'structural': ns, 'any': max(0, 14 - len(opened) - nr - ns)})
-        if n:
-            os.environ['TB_FIXTURE_TOPPED'] = '1'
-            os.execv(sys.executable, [sys.executable, '-I', os.path.abspath(__file__)] + a)
+    # the port-guard row first: the general top-up below turns the same recipe units into plain attempts (no port_verified row)
     if not dry and not os.environ.get('TB_FIXTURE_PG') and \
             subprocess.run([sys.executable, '-I', 'scripts/tb_pick.py', 'pguard'], capture_output=True, text=True).returncode:
         os.environ['TB_FIXTURE_PG'] = '1'
-        if pguard_topup(L, rows) is not None: os.execv(sys.executable, [sys.executable, '-I', os.path.abspath(__file__)] + a)
+        if pguard_topup(L, rows) is not None: os.execv(sys.executable, [sys.executable, '-I', os.path.abspath(__file__)] + argv)
+    if missing and not dry and not os.environ.get('TB_FIXTURE_TOPPED'):
+        have = {r: sum(1 for x in opened if kind.get(x) == r and unit(x) not in pgu) for r in ('register', 'structural')}   # the port-guard row has its own role
+        nr, ns = max(0, 4 - have['register']), max(0, 6 - have['structural'])
+        n = topup(L, rows, kind, {'register': nr, 'structural': ns, 'any': max(0, 14 - (len(opened) - len(pgu)) - nr - ns)})
+        if n:
+            os.environ['TB_FIXTURE_TOPPED'] = '1'
+            os.execv(sys.executable, [sys.executable, '-I', os.path.abspath(__file__)] + argv)
     if missing:
         print('tb_fixture: cannot fill the fixture (%d open rows with an attempt):' % len(opened), file=sys.stderr)
         for m in missing: print('  ' + m, file=sys.stderr)
