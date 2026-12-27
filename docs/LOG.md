@@ -1985,3 +1985,18 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   kept and `#pragma divbyzerocheck off` they match; with it dropped and the pragma on they differ). A function compiled alone (other
   bodies as prototypes, statics kept) matches as well as the whole file once env and size are right.
   By build: 0x207750's attempt matches with GAP_ENV_PAD=1800 (fails at 930): a config/gap_pad.tsv candidate (human decision).
+
+## 2026-12-27 evening — residue scan of the open rows; table-void pass-through; play-test logging
+- 0x207750 matched with its gap pad 1800 (user-approved; config/gap_pad.tsv).
+- Residue scan (worktree): each open row's saved attempt compiled as the Makefile does (src/<unit>.c, gap.sh) under GAP_ENV_PAD
+  0-4000 and source sizes 4096-262144 (1-D scans, then a 16 x 42 grid), relocated fields masked, hits confirmed by fn.py check
+  with the values in config/gap_pad.tsv / config/size_large.txt (one unit started at a time). Byte-identical: 0x186220 (pad 1296,
+  size 225280), 0x352B30 (pad 1296, size 225280, plus its jump table as .rodata 0x4055E0-0x4055F8), 0x1859F0 (size 258048 at
+  any pad, plus its local initialisers as .data 0x363E98-0x363EC0). Smallest values: sizes to 64 bytes, pads to 16. Proposed for
+  the user's approval; not applied. The other 12 rows do not change score with pad or size (their differences are code shape).
+  Lesson: a GAP_ENV_PAD override in the environment rebuilds every unit with it (0x207750 then differs): confirm with the config
+  entries, never with the environment.
+- Port (branch port2-2026-12-27): five void functions reached through tables whose users read v0 now return the original's v0
+  (PORT_TYPE + PORT_RETURN / PORT_ONLY(return)); census kind table-void-used (gated). Attract verified-only: 30000 frames, no trap.
+- Practice hit/throw window (explore, frames 6400-7100, heavy punches then forward + punch close): no unverified attempt and no
+  stub runs; the only unverified code is the four libvu0 host functions of the stage renderer (from frame 3404).
