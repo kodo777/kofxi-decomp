@@ -1,5 +1,3 @@
-/* NON-MATCHING best attempt: best 99.7%: 5 words left, all the f0*14 index temps at +0x50..0x70 (target lhu a3 / sll,subu,sll a2, ours a1/a0); everything else identical. Fixed: r/q/e s-reg swap by typing pc8 as a 14-byte struct array, e = &s->pc8[s->f0] (e becomes a late temp, s0); FPR swap by sy = s->f24; sy /= s->fec; then sx = s->f20; sx /= s->fea (sy first, numerator loaded first). Left: a0/a1 must be busy across the index computation though no target instruction there uses them. No effect: int/u16/long index local, inline getter, byte arithmetic, operand order, q->a vs s->q.a, typed r/r2 structs, nested if, explicit fptodp prototype, opt_propagation off, opt_common_subs off. Early short px=s->fc, py=s->fe locals do give a2/a3 but break the f14/f16 schedule; two uninitialised extra fptodp args give a2/a3 but add 2 moves. Untried: ubprobe/optsweep/padscan (not agent commands), permuter from this seed. Compiles without symbols.h: f32_roundAwayFromZero needs the prototype-less int declaration below */
-#include "perm.h"
 extern float math_fabsf(float);
 #include "camera.h"
 
@@ -15,6 +13,15 @@ extern void director_getBankBase(int);
 extern int f32_roundAwayFromZero();
 extern int gfx_queuePrim(void *, short);
 
+#ifdef __MWERKS__
+/* dead-stripped stand-in: the original file compiled double code before this function, which changes its register allocation;
+ * the linker dropped it as unreferenced (scripts/dstrip.py, docs/TOOLS.md "Dead-stripped functions") */
+static int dstrip_isNegative(double x)
+{
+    return x < 0;
+}
+#endif
+
 void FUN_00324e30(S324 *s)
 {
     Q324 *q;
@@ -27,15 +34,12 @@ void FUN_00324e30(S324 *s)
     r = director_getCtrlSlot(s->fda, s->fdc);
     r2 = director_getSpriteSlot(s->fda, s->fdc);
     if (r[5] != 0) return;
-    /* PERM region: the f0*14 index temps (target a3/a2, ours a1/a0) */
-    PERM_RANDOMIZE(
     q = &s->q;
     e = &s->pc8[s->f0];
     q->a = 0;
     q->b = *(int *)(r2 + 2);
     s->f14 = s->fc + r[3];
     s->f16 = s->fe + r[4];
-    )
     sy = s->f24;
     sy /= s->fec;
     sx = s->f20;
