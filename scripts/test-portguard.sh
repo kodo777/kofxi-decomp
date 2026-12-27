@@ -8,7 +8,7 @@
 #      returns a constant; queue % raised): rejected; the attempt, queue_pct.tsv and
 #      the port tables are back as at the start, the row note says "higher score rejected: behaviour differs", build/rejected/ holds
 #      the attempt and a summary with the differences;
-#   2. a change without a behaviour change (a comment): stands, the recheck commit `port: recheck after 0x330970` follows;
+#   2. a change without a behaviour change (a comment): stands, the recheck commit `port: recheck after ADDR` follows;
 #   3. an unchanged attempt: nothing runs, no commit.
 # Exit 3: skipped (the checkout has no mipsdiff base images, build/mipsdiff/argdump: they are local, never in git).
 ROOT=$(cd "$(dirname "$0")/.." && pwd); cd "$ROOT" || exit 2

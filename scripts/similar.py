@@ -14,7 +14,7 @@ Usage: python3 -I scripts/similar.py ADDR [-n N] [--c K] [--max-chars C] [--min-
          (each cut at --max-chars, default 6000, with a marker)
        python3 -I scripts/similar.py --open [-n N] [-j J]
          every open row (parked, deferred, failed, todo, retry): top N each -> build/similar_open.tsv
-         (addr, rank, score, ref addr, ref name, src), J processes (default 4)
+         (addr, rank, score, ref addr, ref name, src), J processes (default 4); SIMILAR_EXTRA=FILE appends FILE's 0x rows (a test stand-in)
        python3 -I scripts/similar.py --brief ADDR [-n 3]
          one line per hit, for fn.py info / brief
        python3 -I scripts/similar.py --prompt ADDR [--c 2] [--max-chars 4000] [--min-score 0.45]
@@ -212,6 +212,8 @@ def main():
             for a, hits in res:
                 for i, (sc, ra, rn, rs) in enumerate(hits):
                     f.write('0x%x\t%d\t%.3f\t0x%x\t%s\t%s\n' % (a, i + 1, sc, ra, rn, rs))
+            if os.environ.get('SIMILAR_EXTRA'):   # test stand-in (scripts/test-batch.sh, re-eligibility): rows of a synthetic sibling, appended as given
+                f.writelines(l for l in open(os.environ['SIMILAR_EXTRA']) if l.startswith('0x'))
         print('%s: %d open rows' % (os.path.relpath(out, ROOT), len(res))); return
     if len(av) != 1: usage('one ADDR expected')
     try: addr = int(av[0], 16)

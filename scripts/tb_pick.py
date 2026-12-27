@@ -6,6 +6,9 @@ exit 1 with the reason on stderr when nothing qualifies (the caller reports a FA
              mipsdiff method whose stored recipe (config/port_recipes.tsv) has every --base image here; the attempt defines the function
              once as `TYPE FUN_x(...)` (TYPE void, an integer type or float), so a stub with its signature can replace it; the
              quickest recorded recheck first (git log 'port: recheck after': 'N runs in S s'; none recorded or > PGUARD_MAX_S, default 300: not a candidate), then the fewest recipe runs.  -> ADDR UNIT FUNC TYPE PARAMS N
+  dupunit    scripts/duptest.py: a matched unit with one config/cfiles.tsv row and no .data/.rodata range, defining exactly three
+             functions with addresses (no static functions), in address order from the unit's start, one calling another.
+             -> UNIT F1 A1 S1 F2 A2 S2 F3 A3 S3 N (S: bytes to the next function / the unit's end)
   colortier  scripts/test-batch.sh (group parked): an open register-only candidate (scripts/colortier.py --list order) whose attempt
              defines its function with a named first parameter.  -> ADDR UNIT PARAM N
   rename     scripts/test-permport-rename.sh: a matched one-function unit whose function was renamed from its address name
@@ -160,6 +163,25 @@ def alias():
     return [hex(a), n, SG.find(Rg, M, a)[1], len(cand)]   # the member form structguard's refusal names
 
 
+def dupunit():
+    A = addrs(); cand = []
+    for c in tsv('config/cfiles.tsv'):
+        if len(c) < 3 or not os.path.exists('src/%s.c' % c[0]) or any(x not in ('', '-') for x in c[3:]): continue
+        if sum(1 for d in tsv('config/cfiles.tsv') if d[0] == c[0]) != 1: continue
+        s = open('src/%s.c' % c[0]).read()
+        defs = re.findall(r'^\w[\w \*]*?\b(\w+)\([^;{]*\)\s*\n\{', s, re.M)
+        if len(defs) != 3 or len(set(defs)) != 3 or not all(d in A for d in defs) or re.search(r'^static\b[^;=]*\(', s, re.M): continue
+        if defs != sorted(defs, key=A.get): continue   # file order is address order
+        st, en = int(c[1], 16), int(c[2], 16); ad = [A[d] for d in defs] + [en]
+        if ad[0] != st: continue
+        body = {d: s[s.index(d + '('):] for d in defs}
+        if not any(re.search(r'\b%s\(' % o, body[d][len(d) + 1:]) for d in defs for o in defs if o != d): continue   # one calls another
+        cand.append((en - st, c[0], [(d, ad[i], ad[i + 1] - ad[i]) for i, d in enumerate(defs)]))
+    if not cand: sys.exit('dupunit: no matched one-row unit (no data ranges) with three address-ordered functions, one calling another')
+    z, u, F = sorted(cand)[0]
+    return [u] + [x for d, a, n in F for x in (d, hex(a), hex(n))] + [len(cand)]
+
+
 def declorder():
     sys.path.insert(0, 'scripts'); import passthrough_census as PC
     def fl(p): return re.search(r'\b(float|double)\b', p) and '*' not in p
@@ -186,6 +208,6 @@ def hostfn():
 
 
 if __name__ == '__main__':
-    K = {'pguard': pguard, 'colortier': colortier, 'rename': rename, 'region': region, 'alias': alias, 'declorder': declorder, 'hostfn': hostfn}
+    K = {'pguard': pguard, 'colortier': colortier, 'rename': rename, 'region': region, 'alias': alias, 'declorder': declorder, 'hostfn': hostfn, 'dupunit': dupunit}
     if len(sys.argv) != 2 or sys.argv[1] not in K: print(__doc__, file=sys.stderr); sys.exit(2)
     print('\t'.join(str(x) for x in K[sys.argv[1]]()))

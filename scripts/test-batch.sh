@@ -801,34 +801,31 @@ make -s verify 2>&1 | tail -1 | grep -q MATCH && ok "image byte-identical" || ba
 
 # re-eligibility rules (2026-12-23). Rule 1: a row whose last parked attempt is older than the match of a sibling (similar.py >= 0.45) gets one more:
 # a phase-done parked row is picked again, a deferred one is revived by pre-flight (committed). Rule 3: `fn.py parked-phase auto` starts an `auto`
-# phase only when the current one is old enough, and it reopens only rows whose last parked attempt was a gain. Real similarities, back-dated attempts.
+# phase only when the current one is old enough, and it reopens only rows whose last parked attempt was a gain. Synthetic sibling (fixture rule):
+# RZ a structural parked row, RX another parked row deferred here, both listed (SIMILAR_EXTRA, scripts/similar.py) as 0.9 similar to a function
+# outside the image whose `match:` commit is made here today; their parked attempts back-dated to 2000-01-01. The real 0.45 threshold applies.
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv
-python3 -I scripts/similar.py --open >/dev/null 2>&1
-read -r RX RZ RS < <(python3 -I - <<'PY3'
-import re, subprocess
+read -r RX RZ < <(python3 -I - <<'PY3'
+import os
 st = {}; kind = {}
 for l in open('docs/QUEUE.md'):
     c = [x.strip() for x in l.split('|')]
     if len(c) > 9 and c[1].isdigit(): st[int(c[2], 16)] = c[8]
 for l in open('docs/PARKED.tsv'):
     if l.startswith('0x'): kind[int(l.split('\t')[0], 16)] = l.split('\t')[4]
-md = set()
-for l in subprocess.run(['git', 'log', '--format=%s', '--grep=^match:'], capture_output=True, text=True).stdout.splitlines():
-    m = re.search(r'\((0x[0-9A-Fa-f]+)\)', l); md.add(int(m.group(1), 16)) if m else None
-q = {l.split()[0].upper() for l in open('build/permuter_queue.tsv') if l.strip()} if __import__('os').path.exists('build/permuter_queue.tsv') else set()
-sib = {}   # open row -> its best score against a matched sibling
-for l in open('build/similar_open.tsv'):
-    p = l.rstrip('\n').split('\t')
-    if len(p) > 3 and p[0].startswith('0x') and int(p[3], 16) in md: a = int(p[0], 16); sib[a] = max(sib.get(a, 0), float(p[2]))
-# prefer rows at the real threshold (0.45); else the best-scoring ones, with SIBLING_MIN lowered to their score (the rule, not the data, is tested)
-best = lambda ok: max((a for a in sib if ok(a)), key=lambda a: (sib[a] >= 0.45, -a if sib[a] >= 0.45 else sib[a]), default=None)
-x = best(lambda a: st.get(a) == 'deferred')
-z = best(lambda a: st.get(a) == 'parked' and kind.get(a) not in (None, 'register') and 'FUN_%08X' % a not in q)
-print('0x%x 0x%x %.3f' % (x, z, min(0.45, int(min(sib[x], sib[z]) * 1000) / 1000)) if x and z and min(sib[x], sib[z]) > 0.2 else 'none none -')
+q = {l.split()[0].upper() for l in open('build/permuter_queue.tsv') if l.strip()} if os.path.exists('build/permuter_queue.tsv') else set()
+P = sorted(a for a, s_ in st.items() if s_ == 'parked')
+z = next((a for a in P if kind.get(a) not in (None, 'register') and 'FUN_%08X' % a not in q), None)
+x = next((a for a in P if a != z), None)
+print('0x%x 0x%x' % (x, z) if x and z else 'none none')
 PY3
 )
 if [ "$RX" != none ]; then
-  export SIBLING_MIN=$RS; echo "    | rule-1 rows: deferred $RX, parked $RZ (SIBLING_MIN $RS)"
+  SIB=0x7ffff100; echo "    | rule-1 rows: deferred $RX, parked $RZ; synthetic sibling $SIB"
+  python3 -I scripts/fn.py defer "$RX" "test: rule 1 fixture" >/dev/null
+  printf '%s\t1\t0.900\t%s\ttest_sibling\tsrc/fun_7ffff100.c\n' "$RX" "$SIB" "$RZ" "$SIB" > "$BASE/simextra.tsv"
+  export SIMILAR_EXTRA=$BASE/simextra.tsv; python3 -I scripts/similar.py --open >/dev/null 2>&1
+  grep -q "^$RX	1	0.900	$SIB	" build/similar_open.tsv || bad "SIMILAR_EXTRA: synthetic rows not in build/similar_open.tsv"
   PH=$(python3 -I scripts/fn.py parked-phase)
   # every parked attempt of RX and RZ back-dated to 2000-01-01 (older than any match), plus one attempt of RZ in the current phase (phase done)
   sed -i -E "s/^($RX|$RZ)\t([^\t]*)\t[0-9-]+\t/\1\t\2\t2000-01-01\t/" config/parked_attempts.tsv
@@ -836,7 +833,8 @@ if [ "$RX" != none ]; then
   grep -q "^$RX	" config/parked_attempts.tsv || printf '%s\t%s\t2000-01-01\t90\t90\tno-gain\n' "$RX" "$((PH - 1))" >> config/parked_attempts.tsv
   printf '%s\t%s\t2000-01-01\t90\t90\tpermuter\n' "$RZ" "$PH" >> config/parked_attempts.tsv
   printf '# test: rule 1 row only\n%s\nonly\n' "$RZ" > config/parked_order.txt
-  git add config/parked_attempts.tsv config/parked_order.txt; git commit -qm "test: back-dated parked attempts of $RX and $RZ, order file only $RZ"
+  git add docs/QUEUE.md config/parked_attempts.tsv config/parked_order.txt; git commit -qm "test: $RX deferred, back-dated parked attempts of $RX and $RZ, order file only $RZ"
+  git commit -q --allow-empty -m "match: test_sibling ($SIB)"   # the synthetic sibling, matched today (after the back-dated attempts)
   RO=$(python3 -I scripts/fn.py reopen)
   echo "$RO" | grep -qiP "^${RX}\tdeferred\t" && ok "reopen lists deferred $RX (sibling matched after its last attempt)" || bad "reopen: $(echo "$RO" | head -3 | tr '\n' '|')"
   [ "$(python3 -I scripts/fn.py peek --tier parked)" = "$(printf '0x%x' "$RZ")" ] && ok "rule 1: phase-done parked $RZ picked again" || bad "rule 1: peek --tier parked gives $(python3 -I scripts/fn.py peek --tier parked), not $RZ"
@@ -858,7 +856,7 @@ if [ "$RX" != none ]; then
   [ "$(python3 -I scripts/fn.py status "$RX")" = parked ] && ok "$RX is parked again" || bad "$RX: $(python3 -I scripts/fn.py status "$RX")"
   git log -1 --format=%s | grep -q "^queue: revive" && ok "revival committed" || bad "last commit: $(git log -1 --format=%s | cut -c1-80)"
   [ -z "$(git status --porcelain)" ] && ok "tree clean after the revival" || { bad "tree dirty:"; git status --short | head -4; }
-else bad "re-eligibility: no deferred and structural parked rows with a matched sibling (score > 0.2) to test with"; fi; unset SIBLING_MIN
+else bad "re-eligibility: fewer than two parked rows (one structural, not in the permuter queue) to build the fixture from"; fi; unset SIMILAR_EXTRA
 
 fi  # parked
 if tb_group overnight; then
