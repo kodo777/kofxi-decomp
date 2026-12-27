@@ -127,7 +127,9 @@ def main(a):
         used.update(got)
         return got
 
-    for a in take('sibling', 1, lambda a: a in sib): roles.append((a, 'sibling', 'deferred', None))
+    # the sibling row: any kind, a non-register one when there is one (the register role needs every register row it can get)
+    nonreg = any(a in sib and kind.get(a) != 'register' for a in opened)
+    for a in take('sibling', 1, lambda a: a in sib and (not nonreg or kind.get(a) != 'register')): roles.append((a, 'sibling', 'deferred', None))
     for a, p in zip(take('structural', 4, lambda a: kind.get(a) == 'structural', lambda a: a in sib), PCT['structural']):
         roles.append((a, 'structural', 'parked', p))
     # rows whose function has a named parameter first: the colortier scenario picks one of them (scripts/tb_pick.py colortier)
