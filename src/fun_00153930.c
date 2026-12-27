@@ -1,9 +1,11 @@
 /* shared declarations renamed out of the way: this unit keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define g_92f348 g_92f348_shared_h
+#define g_cam g_cam_shared_h   /* (CameraState: volatile members) */
 #define FUN_0031b310 FUN_0031b310_shared_h
 #define s_35e7c0 s_35e7c0_shared_h
 #include "symbols.h"
 #undef g_92f348
+#undef g_cam
 #undef FUN_0031b310
 #undef s_35e7c0
 
@@ -17,6 +19,24 @@ typedef struct {
     unsigned int ocol;
 } Vtx153930;
 typedef struct {
+    int unk[4];
+    void *work;
+} Task153930;
+/* the camera (include/camera.h CameraState, 0x9BDB20) without its volatile members: with them CW schedules every g_cam
+   access of this function conservatively (1412 bytes instead of 1420) */
+typedef struct {
+    short scrollX;
+    short scrollY;
+    float scale;
+    short s28;
+    short s2a;
+    short viewTop;
+    short viewBottom;
+    short viewLeft;
+    short viewRight;
+} CamView153930;
+extern CamView153930 g_cam;
+typedef struct {
     void *filename;
     unsigned int attr;
     unsigned int texaddr;
@@ -25,9 +45,8 @@ typedef struct {
     Njstexname153930 *textures;
     unsigned int nbTexture;
 } Njstexlist153930;
-#include "camera.h"
 extern unsigned short g_92f348;
-void FUN_00153930(Task *t);
+void FUN_00153930(Task153930 *t);
 void gfx_setDrawFlagsStub(int mode);
 void gfx_bindTextureStub(Njstexlist153930 *tl);
 void FUN_0031b310(void *v, int b, int tex, int n);
@@ -43,7 +62,7 @@ extern Flarekey153930 g_35e830[10];
 extern int g_92ef60;
 
 /* FUN_00153930 0x153930, 1424 bytes */
-void FUN_00153930(Task *t)
+void FUN_00153930(Task153930 *t)
 {
     int i;
     int x0;
