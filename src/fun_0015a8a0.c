@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "port.h"
 
 typedef struct {
     char pad0[0xdc];
@@ -17,7 +18,9 @@ extern Task *fx_createEffectTask(Task *, int, void *, int, int, int);
 extern char g_35ea10[];
 
 /* FUN_0015a8a0 0x15A8A0, 208 bytes */
-void FUN_0015a8a0(unsigned char c, Task *o, short *p)
+/* void in the original: FUN_0015c870 calls it through g_35ea20 and writes through the v0 it leaves, which is
+   fx_createEffectTask's result on every path (nothing after the call writes v0); the port returns it */
+PORT_TYPE(Task *) FUN_0015a8a0(unsigned char c, Task *o, short *p)
 {
     S15A8A0 *s = ((S15A8A0 *)o->work);
     Task *r = fx_createEffectTask(o, 0, fx_scriptSimpleTask, 0, 0, 0);
@@ -39,6 +42,7 @@ void FUN_0015a8a0(unsigned char c, Task *o, short *p)
         t->f0f2 = 0xffff;
         t->f5e0 = 0;
     }
+    PORT_RETURN(r)
 }
 
 void FUN_0015a960(void)

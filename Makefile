@@ -113,6 +113,11 @@ permute-status:
 	@python3 -I scripts/permstatus.py $(if $(DAY),--day $(DAY))
 .PHONY: nightly-start nightly-stop nightly-follow nightly-status permute-start permute-stop permute-status
 
+# native-vs-original check of the matched fight-path functions (config/native_fightpath.txt; docs/PORT.md 'Native checks'; ~9 min)
+native-fight:
+	@scripts/native_fight.sh
+.PHONY: native-fight
+
 # compile every nonmatching/ attempt (run after every struct/naming pass: header changes can break saved attempts)
 check-nonmatching:
 	@python3 -I scripts/check_nonmatching.py

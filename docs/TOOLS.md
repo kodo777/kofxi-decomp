@@ -728,6 +728,15 @@ docs/PORT.md 'Verifying attempts' (2026-12-20).
 `decl-order` (gated, 2026-12-20): a declaration with the definition's integer/float counts in another order (byte-identical on the
 EE, wrong arguments on the port's i686 stack); declarations inside `#ifdef __MWERKS__` are skipped (the port never sees them).
 
+## Native checks (scripts/probegen.py, scripts/nativediff.py, scripts/native_fight.sh; 2026-12-27)
+Matched functions built natively by the port, against the original MIPS in ee.py on the port's own state: a probe build
+(`make -C port probe PROBE=...`, build/port-probe/kofxi) captures the arena, arguments and results around each listed
+function's calls (port/tools/probe.c, PORT_PROBE_DIR), and nativediff.py runs the original from each capture and compares writes
+and result. `scripts/native_fight.sh` is the standing fight-path check (config/native_fightpath.txt; Practice hit route and
+attract demo; exit 0/1/2, 3 skipped without port/local.cfg), run by every `scripts/test-batch.sh --full` (a
+difference fails it). Details, limits and the negative control: docs/PORT.md 'Native checks'. The census kind
+ret-passthrough (passthrough_census.py) covers the class it found first statically.
+
 ## Item cost cuts (2026-12-22)
 Measured over the 93 headless items of the 2026-12-21 night: Sonnet median 1.4M cache-read tokens per item (36 turns), parked Opus
 8.8M mean (88 turns); every turn re-reads the conversation, so turns and large tool outputs are the cost. Changes:

@@ -29,6 +29,10 @@
                      callers pass a 32-bit value through `int f();`, a 32-bit prototype or a function-pointer table (one 64-bit
                      register on the EE either way; two i686 stack slots in the port misread every later parameter). Only where
                      the function uses the low 32 bits (census kind decl-width, scripts/passthrough_census.py).
+     PORT_DEAD(why)  a path the PS2 takes only after its state is already wrong (an operand outside the script format, a
+                     value no table holds; a read through an undefined pointer just before), where what the PS2 would do
+                     cannot be reproduced: the native build logs why (port_log, when linked) and traps, instead of going on
+                     with a guessed value. The comment says what the PS2 has there and why the path cannot run on good data.
      port_regT0      native stand-in for t0 where an uninitialized local lives in it: set by the functions whose t0 on
                      return is read that way (each says so), read through PORT_UNINIT. Weak, so every unit may define it. */
 #ifndef PORT_H
@@ -40,6 +44,7 @@
 #define PORT_ONLY(x)
 #define PORT_TYPE(t) void
 #define PORT_UNINIT(x)
+#define PORT_DEAD(why)
 #define PORT_UNINIT_MEM(...)
 #define PORT_REGW(t) t
 #define PORT_VA_PTR(last) ((char *)__builtin_next_arg(last) - (__builtin_args_info(2) >= 8 ? 0 : (8 - __builtin_args_info(2)) * 8))
@@ -55,5 +60,7 @@
 char *port_va_slots(va_list v);   /* port/ps2rt: copies the arguments into the next of a ring of 8-byte-slot buffers */
 #define PORT_VA_PTR(last) ({ va_list v_; va_start(v_, last); char *p_ = port_va_slots(v_); va_end(v_); p_; })
 __attribute__((weak)) void *port_regT0;
+__attribute__((weak)) void port_log(const char *fmt, ...);
+#define PORT_DEAD(why) do { if (port_log) port_log("dead path reached: %s (%s:%d)", why, __FILE__, __LINE__); __builtin_trap(); } while (0)
 #endif
 #endif

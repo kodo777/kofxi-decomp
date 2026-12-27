@@ -1351,6 +1351,15 @@ fx=$({ python3 -I scripts/mipsdiff/fixup.py --test && python3 -I scripts/mipsdif
 # a harmless one stands, an unchanged one does nothing) ----
 pg=$(scripts/test-portguard.sh 2>&1); rc=$?
 case $rc in 0) ok "port guard: $(echo "$pg" | grep -c 'PASS:') checks";; 3) echo "  note: ${pg##*# }";; *) bad "port guard (exit $rc):"; echo "$pg" | grep FAIL | head -8 | sed 's/^/    /';; esac
+# ---- full runs only (~9 min): matched fight-path C built natively against the original MIPS (scripts/native_fight.sh, config/native_fightpath.txt;
+#      docs/PORT.md 'Native checks'): a differing function or a build/route failure fails the run; skipped without port/local.cfg ----
+if [ "$TB_GROUPS" = all ]; then
+  nf=$(scripts/native_fight.sh 2>&1); rc=$?
+  case $rc in 0) ok "native fight: $(echo "$nf" | grep -c '^nativediff:') routes, $(echo "$nf" | grep '^nativediff:' | sed 's/^nativediff: //' | paste -sd';')";;
+    3) echo "  note: ${nf##*# }";;
+    1) bad "native fight: a matched function behaves differently natively:"; echo "$nf" | grep -E 'DIFF|first difference' | head -12 | sed 's/^/    /';;
+    *) bad "native fight (exit $rc):"; echo "$nf" | tail -8 | sed 's/^/    /';; esac
+fi
 # ---- every run: generated files of the real tree against their inputs (scripts/regen_check.sh: splat.yaml, symbol_addrs.txt; a merge must regenerate them) ----
 rg=$(scripts/regen_check.sh 2>&1); rc=$?
 [ $rc = 0 ] && ok "regen check: ${rg##*# regen check: }" || { bad "regen check (exit $rc): generated files stale:"; echo "$rg" | head -12 | sed 's/^/    /'; }

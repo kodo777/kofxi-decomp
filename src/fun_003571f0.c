@@ -1,11 +1,18 @@
+/* funcs.h declares challenge_judgeWinFoeBoostByChara void (as the original is): renamed out of the way here, the port's
+   definition returns int */
+#define challenge_judgeWinFoeBoostByChara challenge_judgeWinFoeBoostByChara_funcs_h
 #include "symbols.h"
+#include "port.h"
+#undef challenge_judgeWinFoeBoostByChara
 #include "challenge.h"
 
 extern unsigned char *side_getPointActorByIndex(int i);
 
 /* challenge_judgeWinFoeBoostByChara 0x3571F0, 416 bytes */
 /* desc: Challenge handler that gives the opponent flag effects chosen by its character value and fills its gauges. */
-void challenge_judgeWinFoeBoostByChara(void)
+/* void in the original: challenge_updateFight calls it through g_3d9870 (g_1dfbf20) and uses the v0 it leaves,
+   challenge_checkMatchResult's result (the call is its last); the port returns it */
+PORT_TYPE(int) challenge_judgeWinFoeBoostByChara(void)
 {
     unsigned char st = (*(unsigned char *)&g_challenge.step);
     unsigned char *o;
@@ -41,5 +48,5 @@ void challenge_judgeWinFoeBoostByChara(void)
         g_sides[g_9e9720 ^ 1].i3c = 224;
         break;
     }
-    challenge_checkMatchResult();
+    PORT_ONLY(return) challenge_checkMatchResult();
 }

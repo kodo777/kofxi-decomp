@@ -38,6 +38,17 @@ counted recursively; no control flow, so these are candidates to read, not proof
              8-byte layout where it is called, or reached through a function-pointer table: one 64-bit register on the EE, two
              i686 stack slots in the port, so later parameters are misread. Gated (frame 4058: snd_resolveSeByActorFlags).
              Fix: the definition's prototype at the caller; for a table, PORT_LONG (include/port.h) on the definition
+  table-void-used  a function reached through a function-pointer table whose C definition is void, while a user of that table
+             reads v0 after its indirect call: the original returns what v0 held. Gated. Fix: PORT_TYPE + PORT_RETURN /
+             PORT_ONLY(return) with the original's value (the last callee's result, or for an empty one the caller's v0)
+  ret-passthrough  a function where v0 (f0 for float) reaches a jr ra unset on some path, or (also void ones) is read before
+             it is set (an unset local kept in v0: the detail says which) (CFG liveness with the return
+             as a use, RegFlow.live_args ret_use): the C returns an uninitialised variable or falls off the end, and the PS2
+             returns what the caller left in the register; the port's compiler may fold it to anything (0x1970D0
+             actor_checkDefenderBoxFlag always returned -1 natively, so no hit ever connected; 2026-12-27). Gated. Fix:
+             PORT_UNINIT(x) on the variable, or PORT_RETURN(x), with what the PS2 returns there (the caller's value; 0 when
+             the callers cannot tell it apart), said in a comment, or PORT_DEAD(why) for a path that cannot run on good data; marked ones are ret-passthrough-marked
+             (not gated)
   short-call a C call passes fewer arguments than the callee reads on entry, and the caller has not written that register before
              the call: the callee gets whatever the caller left there (usually the caller's own argument)
 Port checklist (what each kind asks of the C; include/port.h):
@@ -223,6 +234,19 @@ def main(argv):
             for c, reg in rf.result_uses(a, dk, kinds.get(n, 'int')) if dk else []:
                 found.append((d, f, n, 'decl-void-used' if dk[c] == 'void' else 'decl-type-used',
                     'uses %s after calling %s, which this unit declares %s (no C definition)' % (F.regname(reg), c, udecl[c][0].strip())))
+            rk_ = kinds.get(n, 'int')
+            rreg = 2 if rk_ in ('int', 'void') else 32
+            live_r = rreg in rf.live_args(a, None if rk_ == 'void' else rreg, keep=(rreg,))
+            if live_r:
+                marked = 'PORT_UNINIT' in body or 'PORT_RETURN' in body or 'PORT_ONLY(return' in body or 'PORT_FIX(__builtin_trap' in body or 'PORT_DEAD(' in body
+                rn = 'v0' if rreg == 2 else 'f0'
+                if rreg in rf.live_args(a, keep=(rreg,)):   # read before set by the body itself: an unset local held in v0/f0
+                    txt = ('%s is read before it is set on some path (an unset local the compiler keeps in %s): the caller\'s %s '
+                           'is used on the PS2 (through a table: the target\'s own address); native code uses garbage' % (rn, rn, rn))
+                else:
+                    txt = ('%s reaches a return unset on some path (its C returns %s): the caller\'s %s passes through on the PS2; '
+                           'native code returns garbage there (an uninitialised return variable, or no return)' % (rn, ret.strip(), rn))
+                found.append((d, f, n, 'ret-passthrough-marked' if marked else 'ret-passthrough', txt))
             for k_ in own_return(rf, a):
                 if k_ != kinds.get(n, 'int') and not (k_ == 'int' and kinds.get(n) == 'float'):
                     found.append((d, f, n, 'ret-kind', 'sets %s just before returning; its C returns %s' % ('v0' if k_ == 'int' else 'f0', ret)))
@@ -294,6 +318,7 @@ def main(argv):
                 found.append((d, f, c, 'decl-order', 'declares %s with integer/float parameters in the order %s, the definition %s: '
                               'the same EE registers, other i686 stack slots' % (c, sig(mine), sig(dps))))
     found += decl_width(perunit, alldefs, syms, dirs, only)
+    found += table_void(perunit, syms, rf, kinds, dirs, only)
     found += uninit_stack(only)
     lines = ['%s/%s\t%s\t%s\t%s' % x for x in sorted(found)]
     if '--check' not in argv and '--keys' not in argv:
@@ -306,14 +331,14 @@ def main(argv):
         def subject(k, txt):
             if k.startswith('uninit-stack'): return txt.split()[2]
             if k in ('dual-untagged', 'dual-decl'): return k
-            return txt.split()[0] if k in ('reads', 'uninit-local') else re.search(r'(?:calls|result of|after calling|declares) (\w+)', txt).group(1)
+            return txt.split()[0] if k in ('reads', 'uninit-local', 'ret-passthrough') else re.search(r'(?:calls|result of|after calling|declares) (\w+)', txt).group(1)
         known = {}
         kp = os.path.join(ROOT, 'config', 'passthrough_known.tsv')
         for l in open(kp) if os.path.exists(kp) else []:
             c = l.rstrip('\n').split('\t')
             if len(c) >= 5 and not l.startswith('#'): known[tuple(c[:4])] = c[4]
         gated = {('%s/%s' % (d, f), n, k, subject(k, txt)): txt for d, f, n, k, txt in found
-                 if k not in ('decl-mismatch', 'uninit-marked', 'uninit-stack-marked', 'dual-decl') and not (k == 'uninit-stack-lib' and 'decided' in txt)}
+                 if k not in ('decl-mismatch', 'uninit-marked', 'uninit-stack-marked', 'dual-decl', 'ret-passthrough-marked') and not (k == 'uninit-stack-lib' and 'decided' in txt)}
         keys = set(gated)
         if '--keys' in argv:   # every gated finding, known or not, with its detail (scripts/portfixes.py diffs two of these)
             for x in sorted(gated): print('\t'.join(x) + '\t' + gated[x].replace('\t', ' '))
@@ -335,6 +360,68 @@ def main(argv):
     return 0
 
 WIDE = re.compile(r'\blong\b|__int128')
+def table_void(perunit, syms, rf, kinds, dirs, only):
+    """table-void-used: a function reached through a function-pointer table whose C definition is void, while a function that
+    forms an address inside that table uses v0 after an indirect call (jalr). The original returns whatever v0 held (the last
+    callee's result, or the caller's own v0: the pointer of `jalr v0`); the port gets garbage there (frame 23234 of the attract
+    demo: fx_cmdSpawnIssueCode through g_35e940, FUN_0015c870 wrote through the result). Tables: 4-aligned data words equal to
+    a function start, runs with gaps of at most 16 bytes, split at data symbols. Linear scans (no control flow): candidates to
+    read. Fix: PORT_TYPE(t) on the definition and PORT_RETURN / PORT_ONLY(return) with the value the original leaves."""
+    import struct, bisect
+    try: E = open(os.path.join(ROOT, 'orig', 'SLPS_256.60'), 'rb').read()
+    except OSError: return []
+    fstart = {a: n for n, (a, isf) in syms.items() if isf}
+    dsyms = {a for n, (a, isf) in syms.items() if not isf}
+    tables = []
+    for o in range(0x358400 - 0xFFF00, min(len(E), 0x405700 - 0xFFF00) - 3, 4):
+        v = struct.unpack_from('<I', E, o)[0]; a = o + 0xFFF00
+        if v not in fstart: continue
+        if tables and a - tables[-1][-1][0] <= 16 and a not in dsyms: tables[-1].append((a, v))
+        else: tables.append([(a, v)])
+    starts = [t[0][0] for t in tables]
+    def table_at(x):
+        i = bisect.bisect_right(starts, x) - 1
+        return i if i >= 0 and x <= tables[i][-1][0] + 3 else None
+    def formed(a):                                   # addresses formed by lui + addiu/load/store off that register
+        hi, out = {}, set()
+        for pc, w in rf.words(a):
+            op, rs, rt, imm = w >> 26, (w >> 21) & 31, (w >> 16) & 31, w & 0xFFFF
+            if op == 0x0F: hi[rt] = imm << 16; continue
+            if rs in hi and op in (0x09, 0x20, 0x21, 0x23, 0x24, 0x25, 0x37, 0x1E):
+                out.add((hi[rs] + (imm - 0x10000 if imm & 0x8000 else imm)) & 0xFFFFFFFF)
+            r, wr, kind = F.gpr_rw(w)
+            for x in wr:
+                if x != rt or op not in (0x09,): hi.pop(x, None)
+        return out
+    def v0_after_jalr(a):
+        ws = rf.words(a)
+        for k, (pc, w) in enumerate(ws):
+            if F.gpr_rw(w)[2] != 'jalr': continue
+            for pc2, w2 in ws[k + 2:]:
+                r2, wr2, kind2 = F.gpr_rw(w2)
+                if 2 in r2: return True
+                if kind2 is not None or 2 in wr2: break
+        return False
+    users = {}
+    for n, (a, isf) in syms.items():
+        if not isf or not v0_after_jalr(a): continue
+        for x in formed(a):
+            t = table_at(x)
+            if t is not None: users.setdefault(t, set()).add(n)
+    defu = {n: (d, f) for (d, f), ds in perunit.items() for n, *_ in ds}
+    out, seen = [], set()
+    for t, us in sorted(users.items()):
+        for wa, v in tables[t]:
+            c = fstart[v]
+            if kinds.get(c) != 'void' or c not in defu or c in seen: continue
+            d, f = defu[c]
+            if d not in dirs or only and f[:-2] not in only and f not in only: continue
+            seen.add(c)
+            out.append((d, f, c, 'table-void-used', 'result of %s is used: reached through the table at 0x%X (word 0x%X), whose user%s %s '
+                        'read%s v0 after an indirect call; its C definition is void' % (c, tables[t][0][0], wa, '' if len(us) == 1 else 's',
+                        ', '.join(sorted(us)), 's' if len(us) == 1 else '')))
+    return out
+
 def wide(p):
     """an integer parameter 8 bytes wide in the port (long/long long: LONGFIX makes plain long 64-bit, as on the EE)"""
     return '*' not in p and '(' not in p and bool(WIDE.search(p))

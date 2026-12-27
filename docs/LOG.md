@@ -2021,3 +2021,20 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
     (with them CW schedules every g_cam access conservatively: 1412 bytes, 96.4%).
   - .bss placement (scripts/bssplace.py, docs/TOOLS.md): a cfiles .bss range places a unit's statics by name at their
     symbol_addrs addresses (NOLOAD output sections); 0x199510 matched with it (four function-local statics 8 bytes apart).
+- 2026-12-27 late: native check of the matched hit path (port2-2026-12-27). Hits did not connect in the port (Practice and the
+  attract demo; throws worked), with no unverified code in the hit window. A probe build (scripts/probegen.py, port/tools/probe.c,
+  `make -C port probe`) captures the arena, arguments and results around listed matched functions; scripts/nativediff.py runs the
+  original MIPS in ee.py from each capture and compares writes and result.
+  - First difference: 0x1970D0 actor_checkDefenderBoxFlag (src/fun_001969b0.c), undefined behaviour: with the defender's flag clear
+    it returns r unset. On the PS2 the caller's v0 passes through (actor_checkBoxPairs: b & (1 << j), never -1), so the box pair is
+    checked; gcc folded the read to -1 always, so actor_checkBoxPair never ran (2834 calls in the window, all -1, 0 box-pair calls).
+    Fixed with PORT_UNINIT(0) (same result in the only caller, which tests != -1; make verify MATCH). After the fix: 3451 box-pair
+    checks, 3 contacts, the damage path (actor_calcAttackDamage, 0x18C780) reached in Practice and 4 contacts in the attract fight.
+  - Negative control: with the fix reverted nativediff names the same function first (original 0, native -1, 3 of 3 captures);
+    with it, all captures the same.
+  - Census kind ret-passthrough (passthrough_census.py) finds this class statically: 5 more matched functions return an unset value
+    on some path (com_checkScriptFlagToggle, FUN_001491e0, side_getCharaFlagIndex, actor_getCharMoveTable, heap_allocFromTop64),
+    listed OPEN in config/passthrough_known.tsv until their PS2 value is traced.
+  - Standing check: scripts/native_fight.sh / `make native-fight` (config/native_fightpath.txt: 24 functions; Practice hit route
+    config/port_routes/practice-hits.pads and the attract demo fight), ~9 min: pass (practice 49 captures, 47 same, 2 not compared;
+    attract 41, 40 same, 1 not compared: an argument into the port's stack).

@@ -217,6 +217,39 @@ by CodeWarrior, both run in one R5900 interpreter (scripts/mipsdiff/ee.py), so F
 - `mipsdiff.py snapshot OUT`: the base image, read from a paused PCSX2 over PINE (fnstat's layout: RAM 0x100000-0x2000000, then
   the scratchpad), twice, refused if the reads differ.
 
+## Native checks (matched C built natively vs the original MIPS; 2026-12-27)
+Why: a matched function is byte-identical under CodeWarrior, so mipsdiff (which compiles the C with CodeWarrior) cannot see a
+fault of the native build: undefined behaviour the EE tolerates (an uninitialised return, a pass-through register), long
+width, signedness, float conversion, struct layout. First find (2026-12-27): 0x1970D0 actor_checkDefenderBoxFlag returned r
+unset with the defender's flag clear; on the PS2 the caller's v0 passes through (b & (1 << j), never -1), gcc folded it to -1
+always, so actor_checkBoxPair never ran and no hit connected (throws use the catch path). Fixed with PORT_UNINIT; the census
+kind ret-passthrough now finds this class statically (scripts/passthrough_census.py).
+- Probe build: `make -C port probe PROBE=NAME,...` -> build/port-probe/kofxi (its own gen/, PORT_GEN for portgen). Each listed
+  function's top-level definition is renamed __real_NAME in its preprocessed unit (scripts/probegen.py rename) and an asm
+  trampoline named NAME stands in front (probegen.py gen, build/port-probe/obj/port/probe_gen.c, with probe_gen.json: MIPS
+  address, return kind, parameter kinds), so calls from the same unit, other units and relocated code pointers all reach it.
+  The trampoline copies 32 stack words to the real call and hands eax, edx and an x87 result to port/tools/probe.c.
+- Captures (port/tools/probe.c): `PORT_PROBE_DIR=DIR` with PORT_PROBE_FROM/TO (frames), PORT_PROBE_N (per function, default 3:
+  distinct argument tuple and frame), PORT_PROBE_MAX (64): NAME-K.before.raw (the arena at the call), NAME-K.after (the bytes the
+  native call changed), NAME-K.txt (stack words, eax/edx/float result, nested probes), calls.log (every probed call in the
+  window, with its result: a function that never returns another value shows here first).
+- Compare: `scripts/nativediff.py DIR`: the original runs in ee.py from the before image (host code pointers translated back,
+  portsnap.py's rule) with the captured arguments; its writes and result (at the C width) against the native ones. Verdicts
+  same / DIFF / not compared (an argument into the port's stack, a fault or hardware in the original); `first difference` is the
+  earliest differing capture whose nested captures are all the same. ee.py starts each run with v0 = 0, so a pass-through of the
+  caller's v0 shows as the original returning 0. Negative control (2026-12-27): with 0x1970D0's fix reverted, the three captures
+  of actor_checkDefenderBoxFlag differ (original 0, native -1) and it is the first difference; with the fix all 43 are the same.
+- Standing check: `scripts/native_fight.sh [--keep]` (also `make native-fight`): the probe build for config/native_fightpath.txt
+  (collision pass, hit checks, catch, damage), the Practice hit route (practice.pads + practice-hits.pads, frames 6390-6780) and
+  the attract demo fight (attract.pads, 4048-4400), nativediff on both; exit 0 pass, 1 a difference, 2 build/route failure; ~9 min.
+  Arena images stay under build/nativediff/ and are deleted after the comparison unless --keep. 2026-12-27: pass (practice 49
+  captures, 47 same, 2 not compared; attract 41, 40 same, 1 not compared). `scripts/test-batch.sh --full` runs it (a difference or a
+  build/route failure fails the full run; skipped with a note without port/local.cfg); run it by hand after port fixes on the fight
+  path; extend the list when a route reaches more matched fight code.
+- Limits: a capture whose argument points into the port's stack is not compared (the base image has no port stack); a double
+  parameter is not placed yet; only the functions listed are captured, so a difference in an unlisted callee shows in its
+  listed caller (add the callee to narrow it down); the comparison is on the port's state, not the PS2's.
+
 ## VU0 macro mode in ee.py (2026-12-23; not validated yet)
 Why: the menu backdrop (stage_resetModelState, stage_calcNodeTransforms) calls 9 libvu0 functions (0x103418, 0x1038A8, 0x103A48,
 0x103AC8, 0x103B18, 0x103CC0, 0x103D90, 0x103E80, 0x103F78; 0x103D90/0x103E80/0x103F78 through 0x103D18, a sin/cos polynomial

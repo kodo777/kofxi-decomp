@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "port.h"
 
 typedef struct Obj {
     char pad0[0x1c];
@@ -45,7 +46,10 @@ int com_checkActorStateCond(unsigned int a0, Obj *o)
  * the case argument. */
 int com_checkScriptFlagToggle(int a0, Obj *o)
 {
-    int r;
+    /* a0 other than 0 or 1 leaves r unset. The PS2 returns the v0 its caller left: both callers dispatch through the table
+       at 0x35DD60 with jalr v0 (0x13F7AC, 0x141940), so v0 is this function's own address, 0x13F570. 0x13F7B4 tests it for
+       nonzero (the script advances); 0x141940 ignores it. */
+    int r PORT_UNINIT(0x13F570);
     switch (a0) {
     case 0:
         if (o->f238 & 0x20000) { o->f234 &= 0xfeff; r = 1; }

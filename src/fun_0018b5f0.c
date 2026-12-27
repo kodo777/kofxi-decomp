@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "port.h"
 
 extern struct { unsigned v : 24; unsigned pad : 8; } D_364120[];
 
@@ -9,7 +10,10 @@ unsigned char side_getCharaFlagIndex(int s)
     unsigned char *p;
     unsigned v;
     unsigned char idx;
-    unsigned char r;
+    /* a table value that is none of the 18 bits (D_364120 entries 40-47 hold 0x3) leaves r unset. The PS2 returns the
+       v0 its only caller left (scene_GamePlayStartBgm, 0x311194): the result of side_getCharaId(s) just before, i.e.
+       g_sides[s].b04 (18, 19 or 20 there). */
+    unsigned char r PORT_UNINIT(g_sides[s].b04);
 
     if (g_settings.playStyle == 0) {
         p = (unsigned char *)((char *)&g_sides[0].member[0].m01 + s * 0x248);

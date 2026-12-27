@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "port.h"
 
 typedef struct MemBlk {
     struct MemBlk *prev;
@@ -45,6 +46,12 @@ int heap_allocFromTop64(int a)
             p->next->prev = n;
         }
         p->next = n;
+    } else {
+        /* an exact fit (sz == p->size) leaves n unset; n lives in v0, so the PS2 returns ((MemBlk *)caller's v0)->addr and
+           leaves the block free: a latent bug of the original. At the six scene_LeaderSelectCharaLoadTask calls v0 is
+           0x180000, giving 0x42882 (unaligned, in kernel memory), which the port cannot reproduce. Not taken on the
+           Practice and attract routes (8 calls, 2026-12-27). */
+        PORT_DEAD("heap_allocFromTop64: exact fit (the original returns a word read through the caller's v0)");
     }
     return n->addr;
 }
