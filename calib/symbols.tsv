@@ -292,7 +292,7 @@
 0x122918	dpadd	guess
 0x1229D8	dpmul	guess
 0x122EC8	litodp	guess
-0x122F78	dptoul	guess
+0x122F78	dptoli	likely
 0x122970	dpsub	guess
 0x19f120	rand_unitFloat	guess
 0x415AA0	g_415aa0	-
@@ -5323,3 +5323,4 @@
 0x19f430	gfx_beginPolygonBatchStub	likely
 0x19f730	sys_stopStub	likely
 0x9be8d0	g_9be8d0	-
+0x1230A0	dptoul	likely

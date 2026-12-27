@@ -64,8 +64,8 @@ void FUN_00302f50(int x, int y, int z, unsigned int w, unsigned int h, int a, in
         q->y[i] -= cy;
         px = q->x[i];
         py = q->y[i];
-        q->x[i] = (unsigned int)(((px * n) - (py * s)) + 0.5);
-        q->y[i] = (unsigned int)(((px * s) + (py * n)) + 0.5);
+        q->x[i] = (int)(((px * n) - (py * s)) + 0.5);
+        q->y[i] = (int)(((px * s) + (py * n)) + 0.5);
         q->x[i] += (unsigned int)cx;
         q->y[i] += cy;
     }

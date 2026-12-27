@@ -69,7 +69,7 @@ int challenge_updateDummy(Obj *o)
                     o->s24c = 0;
                     o->s228 = 0;
                     pad_feedSlotCommand(s0, 0, 0, 1);
-                    r = 2.0 * FUN_00128ef8() / 2147483648.0;
+                    r = (int)(2.0 * FUN_00128ef8() / 2147483648.0);
                     if (r) {
                         pad_feedSlotCommand(s0, 4, 1024, 1);
                     } else {
@@ -85,7 +85,7 @@ int challenge_updateDummy(Obj *o)
                 pad_feedSlotCommand(s0, 0, 256, 1);
                 o->i214 = 1;
                 practice_updateDummyJump(10, o);
-                r = 4.0 * FUN_00128ef8() / 2147483648.0;
+                r = (int)(4.0 * FUN_00128ef8() / 2147483648.0);
                 switch (r) {
                 case 0:
                     pad_feedSlotCommand(s0, 0, 256, 1);
@@ -128,7 +128,7 @@ int challenge_updateDummy(Obj *o)
         i = g_9e9720 ^ 1;
         if (*(int *)((char *)&g_sides[0].w100[0] + i * 0x248) == 0) {
             if (*(int *)((char *)&g_sides[0].w100[1] + i * 0x248) == 0) {
-                r = 6.0 * FUN_00128ef8() / 2147483648.0;
+                r = (int)(6.0 * FUN_00128ef8() / 2147483648.0);
                 pad_feedSlotCommand(s0, g_3d9910[r * 2], g_3d9912[r * 2], 1);
             }
         }
@@ -153,12 +153,12 @@ int challenge_updateDummy(Obj *o)
         if (g_9bda70 & 0x1f) {
             return 0;
         }
-        r = 2.0 * FUN_00128ef8() / 2147483648.0;
+        r = (int)(2.0 * FUN_00128ef8() / 2147483648.0);
         if (r) {
-            r = 8.0 * FUN_00128ef8() / 2147483648.0;
+            r = (int)(8.0 * FUN_00128ef8() / 2147483648.0);
             pad_feedSlotCommand(s0, g_3d9930[r * 2], g_3d9932[r * 2], 1);
         } else {
-            r = 2.0 * FUN_00128ef8() / 2147483648.0;
+            r = (int)(2.0 * FUN_00128ef8() / 2147483648.0);
             pad_feedSlotCommand(s0, g_3d9950[r * 2], g_3d9952[r * 2], 1);
         }
         return 0;

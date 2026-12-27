@@ -194,14 +194,14 @@ void practice_applyDummyAction(char *o)
         OU(0x23c) = OU(0x23c) | 0x20000;
         *(short *)(o + 0x24c) = 0;
         *(short *)(o + 0x228) = 0;
-        if ((unsigned)(2.0 * FUN_00128ef8() / 2147483648.0)) {
+        if ((int)(2.0 * FUN_00128ef8() / 2147483648.0)) {
             pad_feedSlotCommand(s0, 4, 1024, 1);
         } else {
             pad_feedSlotCommand(s0, 4, 2048, 1);
         }
         break;
     case 6:
-        if ((unsigned)(2.0 * FUN_00128ef8() / 2147483648.0)) {
+        if ((int)(2.0 * FUN_00128ef8() / 2147483648.0)) {
             pad_feedSlotCommand(s0, 0, 2560, 1);
         } else {
             pad_feedSlotCommand(s0, 0, 1280, 1);

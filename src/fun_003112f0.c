@@ -43,7 +43,7 @@ void FUN_003112f0(void)
             gfx_setStringColor(-1);
             if (g_challenge.b08) {
                 f = *(float *)&g_challenge.w04;
-                n = (unsigned int)(100.0 * f);
+                n = (int)(100.0 * f);
                 c = n % 100;
                 n = f;
                 gfx_drawStringf(16, 28, 15.5, 12, s_403740, n / 60, n % 60, c);

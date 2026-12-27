@@ -173,8 +173,8 @@ void FUN_00313590(B313590 *p)
                 ys[k] = ys[k] - cy;
                 a = xs[k];
                 c = ys[k];
-                xs[k] = (unsigned int)(0.5 + (double)(a * cs - c * sn));
-                ys[k] = (unsigned int)(0.5 + (double)(a * sn + c * cs));
+                xs[k] = (int)(0.5 + (double)(a * cs - c * sn));
+                ys[k] = (int)(0.5 + (double)(a * sn + c * cs));
                 xs[k] += cx;
                 ys[k] += cy;
             }

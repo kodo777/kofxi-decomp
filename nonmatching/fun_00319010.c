@@ -254,8 +254,8 @@ void FUN_00319010(S314e40 *p)
                     ys[k] = ys[k] - fy;
                     e = xs[k];
                     h = ys[k];
-                    xs[k] = (unsigned int)(0.5 + ((double)((e * cs) - (h * sn))));
-                    ys[k] = (unsigned int)(0.5 + ((double)((e * sn) + (h * cs))));
+                    xs[k] = (int)(0.5 + ((double)((e * cs) - (h * sn))));
+                    ys[k] = (int)(0.5 + ((double)((e * sn) + (h * cs))));
                     xs[k] += fx;
                     ys[k] += fy;
                 }

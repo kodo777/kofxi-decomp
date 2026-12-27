@@ -14,8 +14,8 @@ void scene_GalleryPlayDemo(void)
     int sel = g_1ddea68 + g_1ddea64 * 9;
     int a;
 
-    g_sides[0].b04 = 21.0 * FUN_00128ef8() / 2147483648.0;
-    g_sides[1].b04 = 21.0 * FUN_00128ef8() / 2147483648.0;
+    g_sides[0].b04 = (int)(21.0 * FUN_00128ef8() / 2147483648.0);
+    g_sides[1].b04 = (int)(21.0 * FUN_00128ef8() / 2147483648.0);
     g_9bdb10 = 3;
     switch (sel) {
     case 0:

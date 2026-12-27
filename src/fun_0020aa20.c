@@ -71,8 +71,8 @@ void FUN_0020aa20(int x, int y, unsigned int w, unsigned int h, int a, unsigned 
         ys[i] -= y + (h / 2);
         p = xs[i];
         q = ys[i];
-        xs[i] = (unsigned int)(0.5 + ((p * co) - (q * si)));
-        ys[i] = (unsigned int)(0.5 + ((p * si) + (q * co)));
+        xs[i] = (int)(0.5 + ((p * co) - (q * si)));
+        ys[i] = (int)(0.5 + ((p * si) + (q * co)));
         xs[i] += x + (w / 2);
         ys[i] += y + (h / 2);
     }

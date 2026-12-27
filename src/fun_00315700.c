@@ -128,8 +128,8 @@ void FUN_00315700(void *arg)
         ys[i] -= fy;
         dx = xs[i];
         dy = ys[i];
-        xs[i] = (unsigned)(dx * cs - dy * sn + 0.5);
-        ys[i] = (unsigned)(dx * sn + dy * cs + 0.5);
+        xs[i] = (int)(dx * cs - dy * sn + 0.5);
+        ys[i] = (int)(dx * sn + dy * cs + 0.5);
         xs[i] += fx;
         ys[i] += fy;
     }

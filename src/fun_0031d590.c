@@ -11,8 +11,8 @@ typedef struct { int id; int a4; int a8; int c; int d; int p14; int p18; int p1c
 /* desc: Culls a scaled sprite against the screen and adds it to the depth-sorted draw queue. */
 void gfx_queueScaledSprite(unsigned int a, unsigned int b, int c, int d, int e, int f, int g, int h, int i, unsigned int j, unsigned int k, float x, float y, float z)
 {
-    int sx = (unsigned)((double)(float)e + 0.5 * (double)(float)j);
-    int sy = (unsigned)((double)(float)f + 0.5 * (double)(float)k);
+    int sx = (int)((double)(float)e + 0.5 * (double)(float)j);
+    int sy = (int)((double)(float)f + 0.5 * (double)(float)k);
     int w = (float)j * y / 2.0f;
     int hh = (float)k * z / 2.0f;
     int x0 = sx - w;

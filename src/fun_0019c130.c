@@ -24,8 +24,7 @@ extern void gfx_bindTextureStub(Out *a);
 extern void gfx_setTextureInfoStub(int a, int b, int c, int d, int e);
 extern void gfx_loadTextureStub(int a, int b, int c, int d);
 extern int gfx_pollTextureLoadStub(Out *a);
-extern int sys_getFrameElapsedMs(void);
-extern unsigned int FUN_001230a0(int a);
+extern double sys_getFrameElapsedMs(void);
 
 /* FUN_0019c130 0x19C130, 720 bytes */
 int FUN_0019c130(Img *a, Out *b, int c, int d, int e)
@@ -81,13 +80,13 @@ int FUN_0019c130(Img *a, Out *b, int c, int d, int e)
         }
     }
     r = 0;
-    if (FUN_001230a0(sys_getFrameElapsedMs()) < 14) {
+    if ((unsigned int)sys_getFrameElapsedMs() < 14) {
         do {
             r = gfx_pollTextureLoadStub(b);
             if (r == -1) {
                 r = gfx_pollTextureLoadStub(b);
             }
-        } while (r != 1 && FUN_001230a0(sys_getFrameElapsedMs()) < 14);
+        } while (r != 1 && (unsigned int)sys_getFrameElapsedMs() < 14);
     }
     if (r == 0) {
         return 0;

@@ -7,12 +7,12 @@ extern int versus_getHandicapDamageLevel();
 #define SCALE(a, v) \
     switch (v) { \
     case 0: a = (short)(a * 2); break; \
-    case 1: d = a; d *= 1.5; a = (short)(unsigned int)d; break; \
-    case 2: d = a; d *= 1.2; a = (short)(unsigned int)d; break; \
+    case 1: d = a; d *= 1.5; a = (short)(int)d; break; \
+    case 2: d = a; d *= 1.2; a = (short)(int)d; break; \
     case 3: break; \
-    case 4: d = a; d *= 0.875; a = (short)(unsigned int)d; break; \
-    case 5: d = a; d *= 0.75; a = (short)(unsigned int)d; break; \
-    case 6: d = a; d *= 0.625; a = (short)(unsigned int)d; break; \
+    case 4: d = a; d *= 0.875; a = (short)(int)d; break; \
+    case 5: d = a; d *= 0.75; a = (short)(int)d; break; \
+    case 6: d = a; d *= 0.625; a = (short)(int)d; break; \
     case 7: a = (short)(a / 2); break; \
     }
 

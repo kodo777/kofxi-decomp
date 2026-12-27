@@ -63,15 +63,15 @@ void FUN_0031bda0(void *arg, int n)
         double k = one_;
 
         k = k - fptodp(arg, n, *(float *)&g_9bd9c0);
-        r = g = b = (unsigned int)(128.0 * k);
+        r = g = b = (int)(128.0 * k);
         )
     }
     FUN_003034b0(&c1, &c2, &d);
     if (d < 0.999f) {
-        x0 = (unsigned int)(16.0 * (p->f0 - 0.1));
-        x1 = (unsigned int)(16.0 * (0.1 + p->f54));
-        y0 = (unsigned int)(16.0 * (p->f4 - 0.1));
-        y1 = (unsigned int)(16.0 * (0.1 + p->f58));
+        x0 = (int)(16.0 * (p->f0 - 0.1));
+        x1 = (int)(16.0 * (0.1 + p->f54));
+        y0 = (int)(16.0 * (p->f4 - 0.1));
+        y1 = (int)(16.0 * (0.1 + p->f58));
     } else {
         x0 = (int)(16.0f * p->f0);
         x1 = (int)(16.0f * p->f54);
