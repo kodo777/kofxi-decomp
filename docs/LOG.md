@@ -1952,3 +1952,16 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   no open row has one now. The queue-run turn test dates its injected runs now: with a fixed 2026-12-15 date a row whose PERM regions
   were committed later (0x330970) was correctly offered another turn. test-permport-rename.sh step 5 had failed since the PERM-region
   change (permute_setup read the saved attempt that a matched unit no longer has); fixed in permute_setup.py.
+
+## 2026-12-27 — Integration full pass; fixture rule completed; 0x3145A0
+- The first full run on the integration branch timed out (7200 s) with 3 FAILs, all from the fixture conversion. The alias test still expected the old fixture's member form and commit message; it now checks the form tb_pick reports (structguard's own lookup), read before the alias row is committed.
+- The re-eligibility test found no deferred row with a matched sibling >= 0.45 any more. It now builds a synthetic sibling instead (docs/TOOLS.md 'Fixture rule'); the threshold is not lowered.
+- Cause of the timeout: inside the test copy the port-guard test picked 0x313590, whose stored recipe takes ~37 min, and ran it twice. The test takes 86 s on 0x3177C0. pguard picks are now capped at a recorded recheck of 300 s. The tb_groups scenario's nested quick run skips the multi-minute port checks (TB_QUICK_LIGHT).
+- Quick-none fix: a hw-census or fixup failure set the stand-in check's status, so it printed a false stand-in FAIL. Each check now has its own status.
+- The nested quick run's real-tree checks found two problems in the 2026-12-26 starting attempts:
+  - Nine attempts read D2_CHCR as a raw 0x1000A000 (hw census: raw). They now use EE_HW_R32(D2_CHCR).
+  - 0x319010's `(0 << 55)` failed the port build (-Werror=shift-count-overflow). It is now an unsigned long constant.
+  - MWCC output of all nine is identical (objdump compared). The port sources changed, so six port_verified rows went stale. All six were rechecked by portguard: 0 differences, all branch directions covered (0x313590 took 2195 s).
+- 0x3145A0 matched. Its target has the divide trap `bnez; divu; break 0,7`, and the attempt lacked divcheck.h: 99.33% without it, byte-identical with it. Of the 24 still-open rows that stopped at the adoption claim test, it is the only one with a divide trap.
+- scripts/duptest.py no longer hard-codes its unit (tb_pick.py dupunit); two mixes rebuilt and verified.
+- Full suite: ALL PASS at fb49d80fc.
