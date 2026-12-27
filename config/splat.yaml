@@ -1409,7 +1409,7 @@ segments:
       - [0x90E20, c, fun_00190d20]   # game
       - [0x90E70, c, fun_00190d70]   # game
       - [0x90ED0, c, fun_00190dd0]   # game
-      - [0x91030, asm, game_190f30]   # game
+      - [0x91030, c, fun_00190f30]   # game
       - [0x918C0, c, fun_001917c0]   # game
       - [0x919C0, c, fun_001918c0]   # game
       - [0x91C10, c, fun_00191b10]   # game
