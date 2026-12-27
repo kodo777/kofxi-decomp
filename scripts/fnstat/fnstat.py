@@ -229,11 +229,13 @@ class RegFlow:
         self.memo[a] = used
         return used
     CLOBBERED = set(range(1, 16)) | {24, 25, 31} | set(range(32, 52)) | {ACC}   # caller-saved: at v0..t7 t8 t9 ra, f0..f19
-    def live_args(self, a):
+    def live_args(self, a, ret_use=None):
         """argument registers (a0..t3, f12..f19) live on entry to the function at a: backward liveness over its control flow
         graph (branch delay slots, likely branches, calls using the registers passed_on gives and clobbering the caller-saved
         ones, jr ending a path). Path-sensitive where entry_args is linear, but feasibility is not judged: a register read
-        only on an impossible path still counts."""
+        only on an impossible path still counts. ret_use (2 = v0, 32 = f0): each jr ra also reads that register (after its
+        delay slot), and it is returned too when live on entry: a path that returns without setting the result, so the
+        caller's value passes through (passthrough_census.py kind ret-passthrough)."""
         ws = self.words(a); n = len(ws)
         if not n: return set()
         at = {pc: i for i, (pc, _) in enumerate(ws)}
@@ -253,6 +255,7 @@ class RegFlow:
             if kind == 'jalr':
                 D[i + 1] |= self.CLOBBERED; continue
             if kind == 'jr':
+                if ret_use is not None and w == 0x03E00008: U[i + 1] |= {ret_use} - D[i + 1]
                 S[i + 1] = []; continue
             if kind == 'j': tgt = ((pc + 4) & 0xF0000000) | ((w & 0x03FFFFFF) << 2); uncond = True
             else:
@@ -271,7 +274,7 @@ class RegFlow:
                 out = set().union(*(L[j] for j in S[i])) if S[i] else set()
                 v = U[i] | (out - D[i])
                 if v != L[i]: L[i] = v; changed = True
-        return {x for x in L[0] if x in ARGREGS or x in FARGREGS}
+        return {x for x in L[0] if x in ARGREGS or x in FARGREGS or x == ret_use}
 
     def result_uses(self, a, kinds, own):
         """[(callee, reg)]: a call whose result register this function uses although the callee's C does not return it there:
