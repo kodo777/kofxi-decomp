@@ -24,7 +24,7 @@ scenario failure). When the open rows with an attempt cannot fill the roles (the
 the fixture first tops up (a test commit): recently matched single-function units with no data ranges and no human-only table
 entry (gap_pad, size_small/large, dstrip_units) are turned back into saved attempts in the worktree (src/ -> nonmatching/ with
 a NON-MATCHING header, cfiles row dropped, queue status parked, split and make verify MATCH): docs/PARKED.tsv kind register
-first, then structural, then any. The chosen rows go to build/test-batch/fixture.txt. Exit 0 written, 2 usage / not the test worktree, 3 a
+first (too few: structural ones relabelled register in the worktree's PARKED.tsv), then structural, then any. The chosen rows go to build/test-batch/fixture.txt. Exit 0 written, 2 usage / not the test worktree, 3 a
 role cannot be filled."""
 import os, re, subprocess, sys
 
@@ -55,10 +55,13 @@ def topup(L, rows, kind, want):
         if a in rows and r and len(r) == 3 and u not in human and os.path.exists('src/%s.c' % u) and single(a, int(r[2], 16)) \
                 and rows[a][1][8] == 'matched' and a not in [c for c, _ in cand]:
             cand.append((a, kind.get(a, '-')))
-    pick = []
+    pick, relabel = [], []
     for k, n in (('register', want.get('register', 0)), ('structural', want.get('structural', 0)), ('any', want.get('any', 0))):
         got = [a for a, k_ in cand if a not in pick and (k == 'any' or k_ == k)][:n]
         pick += got
+        if k == 'register' and len(got) < n:      # too few register-kind units: structural ones relabelled register (worktree only)
+            more = [a for a, k_ in cand if a not in pick and k_ == 'structural'][:n - len(got)]
+            pick += more; relabel += more
     if not pick: return 0
     drop = {'fun_%08x' % a for a in pick}
     for a in pick:
@@ -67,14 +70,22 @@ def topup(L, rows, kind, want):
         open('nonmatching/%s.c' % u, 'w').write('/* NON-MATCHING best attempt: test fixture (scripts/tb_fixture.py): a matched unit turned back into an attempt */\n' + body)
         os.unlink('src/%s.c' % u)
         i, c = rows[a]; c[8] = 'parked'; L[i] = '| ' + ' | '.join(c[1:10]) + ' |'
+    if relabel:
+        out = []
+        for l in open('docs/PARKED.tsv'):
+            f = l.rstrip('\n').split('\t')
+            if f[0].startswith('0x') and int(f[0], 16) in relabel: f[4] = 'register'; l = '\t'.join(f) + '\n'
+            out.append(l)
+        open('docs/PARKED.tsv', 'w').write(''.join(out))
     open('config/cfiles.tsv', 'w').write(''.join(l for l in cf if l.split('\t')[0] not in drop))
     open('docs/QUEUE.md', 'w').write('\n'.join(L))
     sh(sys.executable, '-I', 'scripts/gen_splat_yaml.py'); sh('make', '-s', 'split')
     v = sh('make', '-s', 'verify')
     if 'MATCH: image is byte-identical' not in v: print('tb_fixture: top-up broke make verify', file=sys.stderr); sys.exit(3)
-    sh('git', 'add', '-A', 'src', 'nonmatching', 'config/cfiles.tsv', 'config/splat.yaml', 'docs/QUEUE.md')
+    sh('git', 'add', '-A', 'src', 'nonmatching', 'config/cfiles.tsv', 'config/splat.yaml', 'docs/QUEUE.md', 'docs/PARKED.tsv')
     sh('git', 'commit', '-qm', 'test: fixture top-up: %d matched units turned back into attempts (scripts/tb_fixture.py)' % len(pick))
-    print('fixture top-up: %d matched units turned back into saved attempts (%s)' % (len(pick), ' '.join('0x%x' % a for a in pick)))
+    print('fixture top-up: %d matched units turned back into saved attempts (%s)%s' % (len(pick), ' '.join('0x%x' % a for a in pick),
+          '; relabelled register: %s' % ' '.join('0x%x' % a for a in relabel) if relabel else ''), flush=True)
     return len(pick)
 
 
