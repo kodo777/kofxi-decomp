@@ -11,7 +11,7 @@ int actor_branchCondReachedCamTop(S182020 *p) {
         if (p->i1c >= 0) c = 1;
     } else if (p->i1c > 0) c = 1;
     if (c) {
-        if (p->s2 <= g_cam.marginTop) {
+        if (p->s2 <= g_camBounds.top) {
             p->s2 = 0x2A0;
             p->i1c = 0;
             return 1;

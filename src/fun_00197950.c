@@ -51,8 +51,8 @@ void actor_applyPush(short *p0)
             *p0 = *p0 + big;
         else
             *p0 = *p0 + (short)-(short)big;
-        if (*p0 < g_cam.marginLeft) *p0 = g_cam.marginLeft;
-        if (g_cam.marginRight < *p0) *p0 = g_cam.marginRight;
+        if (*p0 < g_camBounds.left) *p0 = g_camBounds.left;
+        if (g_camBounds.right < *p0) *p0 = g_camBounds.right;
         for (i = 0; i < 4; i++) {
             for (j = 0; j < 3; j++) {
                 ((Obj97 *)p0)->v[0][j] = 0;

@@ -34,8 +34,8 @@ int bullet_cmdSetScreenPos(Cmd1455e0 *c, Obj1455e0 *o)
                 o->v48 = 0;
                 o->v4c = 0;
             } else {
-                o->x = g_cam.marginLeft + (short)dx;
-                o->y = g_cam.marginBottom - (short)dy;
+                o->x = g_camBounds.left + (short)dx;
+                o->y = g_camBounds.bottom - (short)dy;
                 o->v48 = 0;
                 o->v4c = 0;
             }
@@ -58,13 +58,13 @@ int bullet_cmdSetScreenPos(Cmd1455e0 *c, Obj1455e0 *o)
                 o->v4c = 0;
             } else {
                 if (o->f8c & 2)
-                    o->x = g_cam.marginLeft + (short)dx;
+                    o->x = g_camBounds.left + (short)dx;
                 else
-                    o->x = g_cam.marginRight - (short)dx;
+                    o->x = g_camBounds.right - (short)dx;
                 if (o->f8c & 1)
-                    o->y = g_cam.marginTop + (short)dy;
+                    o->y = g_camBounds.top + (short)dy;
                 else
-                    o->y = g_cam.marginBottom - (short)dy;
+                    o->y = g_camBounds.bottom - (short)dy;
                 o->v48 = 0;
                 o->v4c = 0;
             }

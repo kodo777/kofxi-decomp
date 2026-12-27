@@ -38,10 +38,10 @@ void FUN_00161680(void)
         a = (unsigned char *) ((int *) a)[4];
         if ((!(r & 8)) && (!(a[0x8c] & 0x20)))
         {
-          if (((*((short *) a)) <= g_cam.marginLeft) ^ 0)
+          if (((*((short *) a)) <= g_camBounds.left) ^ 0)
           {
-            *((int *) (a + 0x50)) = g_cam.marginLeft - (*((short *) a));
-            *((short *) a) = g_cam.marginLeft;
+            *((int *) (a + 0x50)) = g_camBounds.left - (*((short *) a));
+            *((short *) a) = g_camBounds.left;
             f |= 1;
             if (g_9b4528 == 0)
             {
@@ -53,10 +53,10 @@ void FUN_00161680(void)
             }
           }
           else
-            if ((*((short *) a)) >= g_cam.marginRight)
+            if ((*((short *) a)) >= g_camBounds.right)
           {
-            *((int *) (a + 0x50)) = g_cam.marginRight - (*((short *) a));
-            *((short *) a) = g_cam.marginRight;
+            *((int *) (a + 0x50)) = g_camBounds.right - (*((short *) a));
+            *((short *) a) = g_camBounds.right;
             f |= 2;
             if (g_9b452c == 0)
             {

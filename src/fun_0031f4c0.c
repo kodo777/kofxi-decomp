@@ -29,10 +29,10 @@ void FUN_0031f4c0(void)
     g_cam.viewBottom = g_cam.viewTop + 480.0f * g_cam.scale;
     g_cam.viewLeft = g_cam.scrollX + g_cam.s28;
     g_cam.viewRight = g_cam.viewLeft + 640.0f * g_cam.scale;
-    g_cam.marginTop = g_cam.viewTop;
-    g_cam.marginBottom = g_cam.viewBottom - 32;
-    g_cam.marginLeft = g_cam.viewLeft + 32;
-    g_cam.marginRight = g_cam.viewRight - 32;
+    g_camBounds.top = g_cam.viewTop;
+    g_camBounds.bottom = g_cam.viewBottom - 32;
+    g_camBounds.left = g_cam.viewLeft + 32;
+    g_camBounds.right = g_cam.viewRight - 32;
     p.x = g_3d0998;
     p.y = g_3d09a0;
     p.z = g_3d09a8;

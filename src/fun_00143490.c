@@ -12,7 +12,7 @@ int bullet_isPastTopEdge(short *p, int flag, unsigned short n)
                 return 1;
             }
         } else {
-            if (p[1] <= g_cam.marginTop + n) {
+            if (p[1] <= g_camBounds.top + n) {
                 return 1;
             }
         }

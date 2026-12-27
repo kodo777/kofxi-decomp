@@ -11,7 +11,7 @@ int bullet_cmdSetYFromTopIfRising(unsigned short *a0, char *a1) {
         if (k != 0) {
             *(short *)(a1 + 2) = g_stage.marginTop + v;
         } else {
-            *(short *)(a1 + 2) = g_cam.marginTop + v;
+            *(short *)(a1 + 2) = g_camBounds.top + v;
         }
     }
     *(int *)(a1 + 76) = 0;

@@ -83,7 +83,7 @@ int com_checkRangeOpDone(int unused, int mode, char *a)
     }
     if (t == 1 || mode == 4) {
         if (*(unsigned char *)(a + 0x8c) & 2) {
-            g = g_cam.marginLeft + 45;
+            g = g_camBounds.left + 45;
             switch (t) {
             case 0:
                 if (*(short *)a >= g) {
@@ -99,7 +99,7 @@ int com_checkRangeOpDone(int unused, int mode, char *a)
                 break;
             }
         } else {
-            g = g_cam.marginRight - 45;
+            g = g_camBounds.right - 45;
             switch (t) {
             case 0:
                 if (*(short *)a <= g) {

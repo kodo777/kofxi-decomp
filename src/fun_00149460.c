@@ -19,8 +19,8 @@ int bullet_cmdSetHomingTarget(P149460 *p, O149460 *o)
             o->ox = g_stage.marginLeft + dx;
             o->oy = g_stage.marginBottom - dy;
         } else {
-            o->ox = g_cam.marginLeft + dx;
-            o->oy = g_cam.marginBottom - dy;
+            o->ox = g_camBounds.left + dx;
+            o->oy = g_camBounds.bottom - dy;
         }
         break;
     case 1:
@@ -34,10 +34,10 @@ int bullet_cmdSetHomingTarget(P149460 *p, O149460 *o)
             if (o->fl & 1) o->oy = g_stage.marginTop + dy;
             else o->oy = g_stage.marginBottom - dy;
         } else {
-            if (o->fl & 2) o->ox = g_cam.marginLeft + dx;
-            else o->ox = g_cam.marginRight - dx;
-            if (o->fl & 1) o->oy = g_cam.marginTop + dy;
-            else o->oy = g_cam.marginBottom - dy;
+            if (o->fl & 2) o->ox = g_camBounds.left + dx;
+            else o->ox = g_camBounds.right - dx;
+            if (o->fl & 1) o->oy = g_camBounds.top + dy;
+            else o->oy = g_camBounds.bottom - dy;
         }
         break;
     case 3:

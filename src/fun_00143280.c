@@ -11,7 +11,7 @@ int bullet_isPastBottomEdge(short *p, int a, unsigned short b)
                 return 1;
             }
         } else {
-            if (!(p[1] < g_cam.marginBottom - b)) {
+            if (!(p[1] < g_camBounds.bottom - b)) {
                 return 1;
             }
         }

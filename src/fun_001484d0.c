@@ -20,8 +20,8 @@ int bullet_cmdJumpIfScreenPos(unsigned short *p, short *q)
         x = q[0] - g_stage.marginLeft;
         y = g_stage.marginBottom - q[1];
     } else {
-        x = q[0] - g_cam.marginLeft;
-        y = g_cam.marginBottom - q[1];
+        x = q[0] - g_camBounds.left;
+        y = g_camBounds.bottom - q[1];
     }
     e = math_compareOp(x, a, c) & 0xffff;
     g = math_compareOp(y, b, d) & 0xffff;

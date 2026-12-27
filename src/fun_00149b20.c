@@ -19,8 +19,8 @@ int bullet_cmdPlaceOnScreen(P149 *p, Q149 *q)
             q->v48 = 0;
             q->v4c = 0;
         } else {
-            q->x = g_cam.marginLeft + (short)dx;
-            q->y = g_cam.marginBottom - (short)dy;
+            q->x = g_camBounds.left + (short)dx;
+            q->y = g_camBounds.bottom - (short)dy;
             q->v48 = 0;
             q->v4c = 0;
         }
@@ -36,8 +36,8 @@ int bullet_cmdPlaceOnScreen(P149 *p, Q149 *q)
             q->v48 = 0;
             q->v4c = 0;
         } else {
-            if (q->fl & 2) q->x = g_cam.marginLeft + (short)dx; else q->x = g_cam.marginRight - (short)dx;
-            if (q->fl & 1) q->y = g_cam.marginTop + (short)dy; else q->y = g_cam.marginBottom - (short)dy;
+            if (q->fl & 2) q->x = g_camBounds.left + (short)dx; else q->x = g_camBounds.right - (short)dx;
+            if (q->fl & 1) q->y = g_camBounds.top + (short)dy; else q->y = g_camBounds.bottom - (short)dy;
             q->v48 = 0;
             q->v4c = 0;
         }

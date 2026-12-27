@@ -12,7 +12,7 @@ int bullet_cmdSetYFromBottom(In451 *a, Out451 *b)
     if (a->flag != 0) {
         b->out = g_stage.marginBottom + n;
     } else {
-        b->out = g_cam.marginBottom + n;
+        b->out = g_camBounds.bottom + n;
     }
     b->unk4C = 0;
     return 2;

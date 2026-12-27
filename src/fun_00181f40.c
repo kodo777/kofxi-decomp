@@ -34,14 +34,14 @@ int actor_branchCondLinkAtCamEdge(char *a)
   }
   if (dir < 0)
   {
-    if ((*((short *) p)) >= g_cam.marginRight)
+    if ((*((short *) p)) >= g_camBounds.right)
     {
       return 1;
     }
   }
   else
   {
-    if ((*((short *) p)) > g_cam.marginLeft)
+    if ((*((short *) p)) > g_camBounds.left)
     {
       goto no;
     }

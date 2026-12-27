@@ -304,11 +304,11 @@ void FUN_001859f0(Padw1859f0 *w, short r)
         d = 820;
         qn->b8c = w->b13 & ~2;
         if (qc->h00 < pb->h1f0) {
-            w->h14 = g_cam.marginLeft;
+            w->h14 = g_camBounds.left;
             qn->h00 = w->h14 - d;
             qn->b8c |= 2;
         } else {
-            w->h14 = g_cam.marginRight;
+            w->h14 = g_camBounds.right;
             qn->h00 = w->h14 + d;
         }
         break;

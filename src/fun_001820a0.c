@@ -18,7 +18,7 @@ int actor_branchCondLinkNearCamTop(char *a)
         ok = 1;
     }
     if (ok) {
-        if (p[1] <= g_cam.marginTop + 0x128) {
+        if (p[1] <= g_camBounds.top + 0x128) {
             return 1;
         }
     }

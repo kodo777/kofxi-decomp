@@ -29,14 +29,14 @@ int actor_branchCondHitCamEdge(S181 *p)
         dir = -dir;
     }
     if (dir < 0) {
-        if (p->x >= g_cam.marginRight) {
-            p->x = g_cam.marginRight;
+        if (p->x >= g_camBounds.right) {
+            p->x = g_camBounds.right;
             p->v18 = 0;
             return 1;
         }
     } else {
-        if (p->x <= g_cam.marginLeft) {
-            p->x = g_cam.marginLeft;
+        if (p->x <= g_camBounds.left) {
+            p->x = g_camBounds.left;
             p->v18 = 0;
             return 1;
         }
