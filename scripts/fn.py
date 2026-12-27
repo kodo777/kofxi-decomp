@@ -234,13 +234,13 @@ elif cmd == 'start':
     name = uname(addr).lower(); end = unit_end(addr)
     ro = sys.argv[sys.argv.index('--rodata') + 1:] if '--rodata' in sys.argv else []   # START END pairs, any number
     if any(r[0] == name for r in cfile_rows()): sys.exit('unit exists')
-    ok = len(ro) % 2 == 0 and all(0x358400 <= int(ro[i], 0) < int(ro[i + 1], 0) <= 0x4056FF and int(ro[i], 0) % 4 == 0 and int(ro[i + 1], 0) % 4 == 0 for i in range(0, len(ro), 2))   # 4-aligned: no SUBALIGN, pieces aligned by their start (scripts/align_pieces.py)
+    ok = len(ro) % 2 == 0 and all((0x358400 <= int(ro[i], 0) < int(ro[i + 1], 0) <= 0x4056FF or 0x405700 <= int(ro[i], 0) < int(ro[i + 1], 0) <= 0x1DFBF80) and int(ro[i], 0) % 4 == 0 and int(ro[i + 1], 0) % 4 == 0 for i in range(0, len(ro), 2))   # 4-aligned: no SUBALIGN, pieces aligned by their start (scripts/align_pieces.py)
     if ro and not ok:
-        sys.exit('--rodata takes START END pairs: 4-aligned addresses inside 0x358400-0x4056FF; omit it for strings (use extern char s_xxxxxx[])')
+        sys.exit('--rodata takes START END pairs: 4-aligned addresses inside 0x358400-0x4056FF (.data/.rodata) or 0x405700-0x1DFBF80 (.bss: statics placed by name, scripts/bssplace.py); omit it for strings (use extern char s_xxxxxx[])')
     if ro:   # ranges below 0x3D4700 are the unit's .data, above it its .rodata; one of each kind per unit, no straddling
-        kinds = ['.data' if int(ro[i + 1], 0) <= 0x3D4700 else '.rodata' for i in range(0, len(ro), 2)]
+        kinds = ['.data' if int(ro[i + 1], 0) <= 0x3D4700 else '.rodata' if int(ro[i], 0) < 0x405700 else '.bss' for i in range(0, len(ro), 2)]
         if any(int(ro[i], 0) < 0x3D4700 < int(ro[i + 1], 0) for i in range(0, len(ro), 2)): sys.exit('a range straddles the .data/.rodata split at 0x3D4700')
-        if len(set(kinds)) != len(kinds): sys.exit('at most one .data and one .rodata range per unit (one object has one such section)')
+        if len(set(kinds)) != len(kinds): sys.exit('at most one .data, one .rodata and one .bss range per unit (one object has one such section)')
     with open('config/cfiles.tsv', 'a') as f: f.write('\t'.join([name, hex(addr), hex(end)] + ro) + '\n')
     p = 'src/%s.c' % name
     nm = 'nonmatching/%s.c' % name

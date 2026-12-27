@@ -39,6 +39,11 @@ build/src/%.c.o: src/%.c src/symbols.h $(wildcard include/*.h) scripts/gap.sh $(
 	@if grep -q 'build/asm_inc' $<; then python3 -I scripts/inc_asm.py --src $<; fi
 	scripts/gap.sh $(CCBUILD) $< $@ $(CFLAGS)
 	@if grep -q 'build/asm_inc' $<; then python3 -I scripts/packtext.py $@; fi
+	$(if $(filter $*,$(BSS_UNITS)),python3 -I scripts/bssplace.py obj $@)
+
+# units owning a .bss range (config/cfiles.tsv): their statics are placed by name (scripts/bssplace.py; docs/TOOLS.md '.bss placement')
+BSS_UNITS := $(shell python3 -I scripts/bssplace.py units)
+$(foreach u,$(BSS_UNITS),build/src/$(u).c.o): config/cfiles.tsv config/symbol_addrs.txt scripts/bssplace.py
 
 build/assets/%.bin.o: assets/%.bin
 	@mkdir -p $(dir $@)
@@ -78,6 +83,7 @@ split: build/fp.tsv config/splat.yaml calib/symbols.tsv
 	rm -f build/fix_asm_report.txt
 	$(PY) -m splat split config/splat.yaml
 	python3 -I scripts/fix_asm.py assemble
+	python3 -I scripts/bssplace.py ld build/slps.ld
 	touch build/split.stamp
 
 # game-code progress: matched functions/bytes of the ~2,750 game functions (needs build/slps.bin, so it builds first)

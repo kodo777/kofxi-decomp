@@ -138,6 +138,7 @@ if strs:
         if any(B(y) for y in range(pos, x)): die('string pool 0x%X-0x%X has non-zero bytes at 0x%X-0x%X not referenced by the range (another string, a data table?)' % (strs[0][0], strs[-1][1], pos, x))
         pos = e
     ranges.append((strs[0][0], (strs[-1][1] + 3) & ~3))
+if any(x >= 0x405700 for u in U for x in u[4]): die('a unit owns a .bss range (scripts/bssplace.py): merging such units is not supported yet')
 for u in U: ranges += [(u[4][k], u[4][k + 1]) for k in range(0, len(u[4]), 2)]
 ranges.sort(); mr = []
 for s, e in ranges:

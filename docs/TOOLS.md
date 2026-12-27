@@ -239,6 +239,21 @@ Compiles every `nonmatching/*.c` attempt with the build's CodeWarrior flags (4 i
   a `static const double`, an extern double or a function that only returns its double argument do not. The five rows match with a
   dead-stripped stand-in (next section; user decision 2026-12-26).
 
+## .bss placement (scripts/bssplace.py; 2026-12-27)
+A unit's file- or function-local statics are zero storage of its own object: CodeWarrior emits one `.bss` section per static
+(a function-local one is named NAME$N), and the original linker put them at addresses one GNU ld glob cannot give (0x199510:
+four 4-byte statics 8 bytes apart, not in section order). A config/cfiles.tsv range at or above 0x405700 (the .bss region,
+up to 0x1DFBF80) says the unit owns that part of .bss; each static is then placed by name at the address of its
+config/symbol_addrs.txt entry, which must lie in the range:
+- after the compile (Makefile, units from `bssplace.py units`; such objects also depend on cfiles.tsv and symbol_addrs.txt):
+  `bssplace.py obj` renames each one-symbol `.bss` section to `.bss.NAME`; it refuses a section with several symbols, or a static
+  without an entry in the range;
+- after `make split`: `bssplace.py ld build/slps.ld` takes the unit's `(.bss)` line out of .main_bss and adds one NOLOAD output
+  section per static at its address, inside splat's SECTIONS before /DISCARD/ (after it the catch-all discards them).
+NOLOAD: the image does not change; the code's relocations resolve to the original addresses. gen_splat_yaml.py leaves .bss
+ranges out of the data region; `fn.py start --rodata` accepts one .bss range; filemerge.py refuses units with one (merging
+them is not supported yet). The unit still needs its .rodata range (jump tables) as usual. First user: 0x199510 (2026-12-27).
+
 ## Dead-stripped functions (scripts/dstrip.py; 2026-12-26)
 The original linker (mwldps2) dead-strips functions nothing references, but the compiler had compiled them, and a compiled function can
 change the code of the functions after it in the same file (the double state above). A **dead-stripped stand-in** reconstructs such a

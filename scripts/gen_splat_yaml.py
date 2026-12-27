@@ -30,7 +30,7 @@ for kind, start, fs in runs:
         acc += sz[f]
 cut[CODE_LO] = (cut.get(CODE_LO, ('lib', None, None))[0], 'lib_100000', 'asm')
 cf = [r for r in csv.reader(open('config/cfiles.tsv'), delimiter='\t') if r and not r[0].startswith('#') and r[0] != 'name']
-def ranges_of(r):       # columns 3.. are (start, end) pairs of .data / .rodata the unit owns (below DATA_SPLIT = .data)
+def ranges_of(r):       # columns 3.. are (start, end) pairs of .data / .rodata / .bss the unit owns (below DATA_SPLIT = .data; from 0x405700 .bss)
     v = [int(x, 0) for x in r[3:] if x.strip()]
     assert len(v) % 2 == 0, 'odd number of range columns for %s' % r[0]
     return [(v[i], v[i + 1]) for i in range(0, len(v), 2)]
@@ -55,7 +55,8 @@ def gap(p, q):
     if p < DATA_SPLIT < q: gap(p, DATA_SPLIT); gap(DATA_SPLIT, q); return
     k = 'data' if q <= DATA_SPLIT else 'rodatabin'
     d.append((k, '%s%d' % ('rodata' if k == 'rodatabin' else 'data', cnt[k]), p)); cnt[k] += 1
-owned = sorted((a, b, n) for n, s, e, ros in units for a, b in ros)
+BSS_LO = 0x405700                # .bss ranges (scripts/bssplace.py places them at link; not part of the data region)
+owned = sorted((a, b, n) for n, s, e, ros in units for a, b in ros if a < BSS_LO)
 seen = {}
 for a, b, n in owned:
     kind = '.data' if b <= DATA_SPLIT else '.rodata'
