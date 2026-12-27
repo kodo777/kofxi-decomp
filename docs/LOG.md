@@ -2071,3 +2071,8 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   none: tb_fixture.py now also tops up a port-guard row (a matched unit with a mipsdiff recipe, its base images and a recheck
   <= 300 s, turned back into an attempt with a port_verified row in the test worktree) and lists its topped-up register rows as
   register in the worktree's diffkind cache (their attempts are matched code), for the permute group's candidate checks.
+- 2026-12-28: the symbol_addrs.txt leftover after pre-flight (test-batch runs 4 and 5: parkededit, the real-filemerge pre-flight, members)
+  was the g_cam size in calib/symbols.tsv, written by hand as 0x2c in the g_cam split; scripts/struct_ranges.py (pre-flight, every
+  item) writes 0x%X, so every pre-flight changed g_cam's line to 0x2C. Fixed in the data; scripts/regen_check.sh now also runs
+  struct_ranges.py --check, so a stale struct size fails every test-batch pass instead of showing up as a dirty tree. test-batch.sh
+  prints the changed lines of a dirty tree (the earlier failures named only the file).

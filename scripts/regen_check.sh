@@ -20,6 +20,12 @@ make -s build/labels.json > "$T/make.log" 2>&1 || { echo "regen check: make buil
 python3 -I scripts/gen_splat_yaml.py > /dev/null 2> "$T/gen.err" || { echo "regen check: gen_splat_yaml.py failed:"; tail -5 "$T/gen.err"; exit 2; }
 python3 -I scripts/gen_symbol_addrs.py > /dev/null 2>> "$T/gen.err" || { echo "regen check: gen_symbol_addrs.py failed:"; tail -5 "$T/gen.err"; exit 2; }
 bad=0
+# the struct sizes in calib/symbols.tsv (scripts/struct_ranges.py writes them as 0x%X; batch pre-flight refreshes them on every item):
+# a hand-written size (2026-12-28: g_cam 0x2c) left symbol_addrs.txt modified after every pre-flight, a dirty tree in three scenarios
+if ! python3 -I scripts/struct_ranges.py --check > "$T/sr.log" 2>&1; then
+  bad=1; echo "STALE calib/symbols.tsv: $(tail -1 "$T/sr.log")"
+  [ $FIX = 1 ] && { python3 -I scripts/struct_ranges.py > /dev/null && python3 -I scripts/gen_symbol_addrs.py > /dev/null; }
+fi
 for f in $FILES; do
   if ! cmp -s "$f" "$T/$(basename "$f")"; then
     bad=1; echo "STALE $f: regenerating it changes $(diff "$T/$(basename "$f")" "$f" | grep -c '^[<>]') line(s):"
@@ -35,4 +41,4 @@ if [ $bad = 1 ]; then
                || echo "# regen check: generated files are stale (scripts/regen_check.sh --fix, make split, make verify, commit)"
   exit 1
 fi
-echo "# regen check: config/splat.yaml and config/symbol_addrs.txt match their inputs"
+echo "# regen check: config/splat.yaml and config/symbol_addrs.txt match their inputs, struct sizes up to date"
