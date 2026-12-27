@@ -2000,3 +2000,14 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   (PORT_TYPE + PORT_RETURN / PORT_ONLY(return)); census kind table-void-used (gated). Attract verified-only: 30000 frames, no trap.
 - Practice hit/throw window (explore, frames 6400-7100, heavy punches then forward + punch close): no unverified attempt and no
   stub runs; the only unverified code is the four libvu0 host functions of the stage renderer (from frame 3404).
+- 2026-12-27 late evening (residue rows, our-style C): 0x122F78 is the signed double-to-int conversion (saturates by sign) and
+  0x1230A0 the unsigned one; the old guess named 0x122F78 dptoul, so 11 matched units wrote (unsigned int) to reach it (same
+  bytes, wrong port conversion). Renamed (dptoli/dptoul), the casts made signed, 0x19C130 converts its double to unsigned;
+  port rechecks of 0x319010 and 0x313590 unchanged (0 differences, all directions). Matched with no config entry:
+  0x147C80 (the attempt lacked a prototype, so unsigned short arguments were promoted and masked) and 0x19ADF0 + 0x19AED0
+  (PORT_DUAL_DECL for gfx_queueMesTextDraw, float-last for CodeWarrior as 0x1789E0). Byte-identical with entries waiting for
+  approval: 0x330970 and 0x18C780 at pad 1296 / size 225280 (and 0x330970's jump table .rodata 0x404670-0x4046B8), 0x190F30
+  at pad 1296, 0x31BDA0 (stand-in, .data 0x3D0930-0x3D0944) and 0x31B5E0 (stand-in), and earlier 0x324E30, 0x313590, 0x319010
+  (stand-in). Not possible as entries: 0x153930 needs a camera symbol based at 0x9BDB20 (g_cam + 8; with g_cam the address
+  forms differ, 257 words off), and 0x199510's function-local statics need .bss placement at 0x9BD4B8 (cfiles ranges cover
+  .data/.rodata only; file-scope statics or externs give other code).
