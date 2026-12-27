@@ -70,3 +70,12 @@ definitions (0x176DB0, item 8), so consolidation is for fully matched files only
 - Shared headers for the stage subsystem (the 12 stage_* / obj_* prototypes above), then re-run the pilot with them.
 - Step 2 as a merge-tier pass: per function, static, verify, keep or record "global in the original (callee knowledge)".
 - A census of extern/definition disagreements over all matched files (cost of step 3 per subsystem).
+- **Dead-stripped stand-ins (2026-12-27, user)**: 0x31BDA0, 0x31B5E0, 0x313590, 0x319010 and 0x324E30 each carry their own
+  `dstrip_isNegative` (config/dstrip_units.txt): a double comparison compiled before the function, which the original linker dropped.
+  Where they share an original file, one dead-stripped function in that file should replace the stand-ins when it is consolidated
+  (the double state then comes from it once, or from a real function of the file that compiles double code first). Evidence as of
+  2026-12-27: 0x319010 and 0x31B5E0 are in the proven run 0x3177C0-0x31BDA0 (9 functions, strong rodata 0x4037B0 shared by
+  0x3177C0, 0x318350 and 0x31B5E0; docs/FILE-SPLITS.md). 0x31BDA0 starts at the run's end and 0x313590 lies before it (0x313590-0x3177C0
+  has no join edge yet), so both are adjacent but not proven to be in that file; 0x324E30 is 0x9000 further on, a separate region
+  with no evidence for the same file. Check each against the layout evidence before merging, and verify the merged file with the
+  single stand-in (or none) before dropping the per-unit entries from config/dstrip_units.txt.
