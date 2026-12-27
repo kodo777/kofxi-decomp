@@ -2038,3 +2038,12 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   - Standing check: scripts/native_fight.sh / `make native-fight` (config/native_fightpath.txt: 24 functions; Practice hit route
     config/port_routes/practice-hits.pads and the attract demo fight), ~9 min: pass (practice 49 captures, 47 same, 2 not compared;
     attract 41, 40 same, 1 not compared: an argument into the port's stack).
+
+## 2026-12-27 night — check 1 on the play-test dumps: two triangle faults in port/gs
+- The user's new PCSX2 dumps identified and filed as build/check1/6-menu, 7-japan-fight, 8-fade, 8-fade-wipe (docs/PORT.md
+  'Check 1', play-test dumps).
+- Menu garbling: Z interpolated in float failed the GEQUAL test at scattered pixels; edge functions now exact integers, weights
+  double, flat Z copied. Seams and the fade's left-edge sliver: the top-left rule was mirrored (right/bottom kept, left/top
+  dropped); fixed. Replay pixels differing drop on every affected dump, memcard/logo still identical.
+- The PCSX2 shots were taken with Graphic Setting screen type B, focus normal, character type 6 (user): relevant for comparing
+  the port's own run (display offset), not for the replay.

@@ -664,6 +664,22 @@ Debug switches: `GS_VRAM_AT=N:PATH` (port, gsreplay) writes the 4 MB local memor
 `GSREPLAY_VRAM_OUT=PATH` writes it after the replay.
 check1.py's reading of the saved GS state was wrong (16 general registers with PRMODE; the real order, read from the values,
 has 15 without PRMODE): it shifted ALPHA/TEST/TEXA and broke the title and fight frames until fixed.
+Play-test dumps (2026-12-27; build/check1/6-menu, 7-japan-fight (the Japan stage, a six-fighter team line-up rather than the
+two-fighter Practice frame asked for), 8-fade (the NEXT STAGE / Aqueduct loading screen, 12 vsyncs) and 8-fade-wipe (the orange
+wipe just before it); the game's own options were Graphic Setting: screen type B, focus normal, character type 6, which matters
+when comparing the port's run, not the replay): two rasterizer faults in port/gs draw_triangle, both fixed.
+(1) Z in float: weights in float times a 32-bit Z put Z one or two units off at scattered pixels of triangles whose vertices
+share one Z, so the menu's GEQUAL-tested layers (TEST 0x5000F) failed there: the rotating background and its ring text were
+stippled noise. Now the edge functions are exact 64-bit integers, the weights double, and a flat Z is copied.
+(2) The top-left fill rule was mirrored: right and bottom edges kept, left and top dropped. The menu's boxes are quads split at
+x = 64 and 288 whose left piece then sampled one texel past its image (transparent: grey seams through MAIN MENU and right of the
+VS tags), and a full-screen quad left column 0 and row 0 undrawn (the fade's dark sliver at the left edge, the menu's stripe in
+rows 0-2). An offline test on a split square now covers [0, 10) exactly once for both windings. Sprites were already right.
+Pixels differing from the dumpshot, before -> after: memcard and logo identical (both), 4-fight 14815 -> 13939, 6-menu 110566
+-> 92351, 7-japan-fight 17771 -> 17169, 8-fade 75624 -> 67605, 8-fade-wipe 78117 -> 78047; 3 and 5 unchanged. The rest is
+animation phase (the dumpshot is a frame before the dump; the menu's rotation, the wipe's band height), not rendering: the
+replayed menu matches PCSX2's frame shape for shape. The 640x480 dumpshots show the display window offset by screen type B
+(black bands), which the 640x448 frame compare does not include.
 PCSX2 settings for the whole session (v2.8): Graphics -> Renderer: Software; Deinterlacing: Off; Media Capture -> Screenshot
 size: Internal Resolution (Uncorrected), PNG; any GS dump compression. Hotkeys -> Graphics: "Save Single Frame GS Dump" bound.
 - Dumps (one single-frame dump each; they land in PCSX2's snaps folder): (1) the memory-card warning screen, (2) a logo with

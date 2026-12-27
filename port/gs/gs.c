@@ -458,37 +458,54 @@ static void draw_triangle(const Vtx *a, const Vtx *b, const Vtx *c)
 {
     Draw d; draw_setup(&d);
     const Vtx *v[3] = { a, b, c };
-    float X[3], Y[3], U[3], W[3];
-    for (int i = 0; i < 3; i++) { X[i] = (float)(v[i]->x - d.ofx); Y[i] = (float)(v[i]->y - d.ofy); }
-    float area = (X[1] - X[0]) * (Y[2] - Y[0]) - (X[2] - X[0]) * (Y[1] - Y[0]);
+    /* edge functions in exact integers (12.4 positions) and weights in double: in float, Z interpolated across a
+       triangle whose vertices share one Z came out one or two units off at scattered pixels, so a GEQUAL Z test
+       failed there (stippled noise in the main menu's rotating background; check 1, 2026-12-27) */
+    long long X[3], Y[3];
+    float U[3], W[3];
+    for (int i = 0; i < 3; i++) { X[i] = (long long)v[i]->x - d.ofx; Y[i] = (long long)v[i]->y - d.ofy; }
+    long long area = (X[1] - X[0]) * (Y[2] - Y[0]) - (X[2] - X[0]) * (Y[1] - Y[0]);
     if (area == 0) return;
     st.tris++;
-    int minx = (int)floorf(fminf(X[0], fminf(X[1], X[2]))) >> 4, maxx = ((int)ceilf(fmaxf(X[0], fmaxf(X[1], X[2]))) + 15) >> 4;
-    int miny = (int)floorf(fminf(Y[0], fminf(Y[1], Y[2]))) >> 4, maxy = ((int)ceilf(fmaxf(Y[0], fmaxf(Y[1], Y[2]))) + 15) >> 4;
+    long long mnx = X[0], mxx = X[0], mny = Y[0], mxy = Y[0];
+    for (int i = 1; i < 3; i++) {
+        if (X[i] < mnx) mnx = X[i];
+        if (X[i] > mxx) mxx = X[i];
+        if (Y[i] < mny) mny = Y[i];
+        if (Y[i] > mxy) mxy = Y[i];
+    }
+    int minx = (int)(mnx >> 4), maxx = (int)((mxx + 15) >> 4);
+    int miny = (int)(mny >> 4), maxy = (int)((mxy + 15) >> 4);
     if (minx < d.sx0) minx = d.sx0;
     if (maxx > d.sx1) maxx = d.sx1;
     if (miny < d.sy0) miny = d.sy0;
     if (maxy > d.sy1) maxy = d.sy1;
-    float S[3], T[3], Q[3], aabs = fabsf(area);
+    float S[3], T[3], Q[3];
+    double aabs = (double)(area < 0 ? -area : area);
+    int flatz = v[0]->z == v[1]->z && v[1]->z == v[2]->z;
     for (int i = 0; i < 3; i++) {
         if (d.fst) { U[i] = (float)v[i]->u; W[i] = (float)v[i]->v; }
         S[i] = v[i]->s; T[i] = v[i]->t; Q[i] = v[i]->q;
     }
     for (int y = miny; y <= maxy; y++) for (int x = minx; x <= maxx; x++) {
-        float px = (float)(x * 16), py = (float)(y * 16), l[3];
+        long long px = (long long)x * 16, py = (long long)y * 16;
+        float l[3]; double ld[3];
         int inside = 1;
         for (int i = 0; i < 3; i++) {
             int j = (i + 1) % 3, k = (i + 2) % 3;
-            float e = (X[k] - X[j]) * (py - Y[j]) - (Y[k] - Y[j]) * (px - X[j]);
+            long long e = (X[k] - X[j]) * (py - Y[j]) - (Y[k] - Y[j]) * (px - X[j]);
             if (area < 0) e = -e;
-            /* top-left rule: a pixel on an edge belongs to it only if the edge is a top or left edge */
+            /* top-left rule: a pixel on an edge belongs to the triangle only if the edge is a top or left edge (with e >= 0
+               inside, those run with ey < 0, or ey == 0 and ex > 0). Until 2026-12-27 the test was mirrored: right and
+               bottom edges were kept, left and top dropped, so a quad split at x = 64 sampled one texel past its image
+               (seams in the main menu's boxes) and a full-screen quad left column 0 and row 0 undrawn (check 1). */
             if (e < 0) { inside = 0; break; }
             if (e == 0) {
-                float ex = X[k] - X[j], ey = Y[k] - Y[j];
+                long long ex = X[k] - X[j], ey = Y[k] - Y[j];
                 if (area < 0) { ex = -ex; ey = -ey; }
-                if (!((ey == 0 && ex < 0) || ey > 0)) { inside = 0; break; }
+                if (!((ey == 0 && ex > 0) || ey < 0)) { inside = 0; break; }
             }
-            l[i] = e / aabs;
+            ld[i] = (double)e / aabs; l[i] = (float)ld[i];
         }
         if (!inside) continue;
         int r, g, bb, al, f; u32 z;
@@ -498,7 +515,7 @@ static void draw_triangle(const Vtx *a, const Vtx *b, const Vtx *c)
             bb = (int)(l[0] * v[0]->b + l[1] * v[1]->b + l[2] * v[2]->b); al = (int)(l[0] * v[0]->a + l[1] * v[1]->a + l[2] * v[2]->a);
         } else { r = last->r; g = last->g; bb = last->b; al = last->a; }
         f = (int)(l[0] * v[0]->f + l[1] * v[1]->f + l[2] * v[2]->f);
-        z = (u32)((double)l[0] * v[0]->z + (double)l[1] * v[1]->z + (double)l[2] * v[2]->z);
+        z = flatz ? v[0]->z : (u32)(ld[0] * v[0]->z + ld[1] * v[1]->z + ld[2] * v[2]->z);
         int tu = 0, tv = 0;
         pix_q = 1.0f;
         if (d.tme) {
