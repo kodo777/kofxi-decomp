@@ -74,6 +74,15 @@ void FUN_00102810(int, void *);
 void FUN_0010cee0(int);
 void FUN_00313590(B313590 *);
 
+#ifdef __MWERKS__
+/* dead-stripped stand-in: the original file compiled double code before this function, which changes its register allocation;
+ * the linker dropped it as unreferenced (scripts/dstrip.py, docs/TOOLS.md "Dead-stripped functions") */
+static int dstrip_isNegative(double x)
+{
+    return x < 0;
+}
+#endif
+
 /* FUN_00313590 0x313590, 3056 bytes */
 void FUN_00313590(B313590 *p)
 {
