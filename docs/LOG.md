@@ -2076,3 +2076,13 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   item) writes 0x%X, so every pre-flight changed g_cam's line to 0x2C. Fixed in the data; scripts/regen_check.sh now also runs
   struct_ranges.py --check, so a stale struct size fails every test-batch pass instead of showing up as a dirty tree. test-batch.sh
   prints the changed lines of a dirty tree (the earlier failures named only the file).
+- 2026-12-28: test-batch --full run 6 passed on be5bbabbc (all groups; native fight practice 47 same / 0 differ / 2 not compared,
+  attract 40 / 0 / 1); master fast-forwarded to gs-2026-12-27, QUEUE.md regenerated (dptoul/dptoli callee names).
+- 2026-12-28: shorts class, before/after (pre-fix adc8459af vs master): relocated words 3121 -> 3068; the 53 removed are all shorts
+  words. bootcmp against the PCSX2 boot snapshot: 3122 -> 3069 translated code pointers, 0 GAME both; all 53 words now equal the
+  PCSX2 image (0 of 53 before). make native-fight identical on both builds (47/0/2 and 40/0/1): the words are UI part records
+  off the fight path. Static check of the 87 shorts words: no jalr/jr through one, none stored or passed as a function pointer
+  (recorded in portcensus.py's class comment).
+- 2026-12-28: bootcmp.py maps merged units' splat names (func_XXXXXXXX) to their MIPS address; before, their 146 words showed as
+  false GAME differences. progress.py strips comments before its definition check: task_destroy (0x155CA0) has a comment with
+  parentheses between `)` and `{` and was not counted (make status 3143 -> 3144 of 3148).

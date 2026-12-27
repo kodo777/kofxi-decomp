@@ -5,7 +5,7 @@
 usage: python3 -I scripts/bootcmp.py PCSX2.bin PORT.bin [-v]
 
 Both images: RAM 0x100000-0x2000000, then the 16 KB scratchpad. Each differing aligned word is classified:
-  translated  the port holds a host function whose MIPS address (FUN_xxxxxxxx, or config/symbol_addrs.txt) is the PS2 word:
+  translated  the port holds a host function whose MIPS address (FUN_xxxxxxxx, func_XXXXXXXX of merged units, or config/symbol_addrs.txt) is the PS2 word:
               a relocated code pointer or a callback the game stored
   stack       the port holds an address in its game stack (0x6F000000-0x6F800000, port/ps2rt/ps2rt.c GAME_STACK) and the PS2 an
               address in the EE stack (0x1F80000-0x2000000: crt0's SetupThread, stack -1, size 0x80000): game code stored the
@@ -81,8 +81,8 @@ def main(argv):
     host = host_functions(os.path.join(R, 'build/port/kofxi'))
     sy = symbols(); byaddr = {v: k for k, v in sy.items()}
     def mips(n):
-        m = re.match(r'FUN_([0-9a-f]{8})$', n)
-        return int(m.group(1), 16) if m else sy.get(n)
+        m = re.match(r'(?:FUN_([0-9a-f]{8})|func_([0-9A-F]{8}))$', n)   # func_XXXXXXXX: a merged unit's splat name
+        return int(m.group(1) or m.group(2), 16) if m else sy.get(n)
     mk = masks(); refs = data_refs(elf); ks = sorted(refs)
     libnames = {}
     for l in open(os.path.join(R, 'config/port_libnames.tsv')):

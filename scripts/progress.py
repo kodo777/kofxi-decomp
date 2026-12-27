@@ -24,6 +24,8 @@ matched, notes = [], []
 for r in rows:
     name, s, e = r[0], int(r[1], 0), int(r[2], 0)
     src = re.sub(r'(?m)^\s*INCLUDE_ASM\(.*$', '', open('src/%s.c' % name).read())
+    src = re.sub(r'/\*.*?\*/', lambda m: re.sub(r'[^\n]', ' ', m.group()), src, flags=re.S)   # comments may hold ( ) ; { }
+    src = re.sub(r'//[^\n]*', '', src)
     ok_img = RO or (img is not None and img[s - OFF:e - OFF] == orig[s - OFF:e - OFF])
     for a in A:
         if not s <= a < e or a % 8: continue

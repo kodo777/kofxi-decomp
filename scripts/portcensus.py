@@ -13,6 +13,10 @@
                         least two other words within 12 bytes are non-zero pairs of shorts below 0x400 that are no code pointers
                         (UI part records: {u, v, w, h} tables; 0x3D20D4 = 0x002000E0, w 224 h 32, was relocated to a host
                         address and drew the Graphic Setting title 65520 pixels wide, 2026-12-28); never relocated
+                        (static check 2026-12-28 of the 87 words: no code loads one and calls or jumps through it, or passes
+                        or stores it where a function pointer is expected; 19 flagged sites all index past their table's
+                        handlers or take records/coordinates, 6 words are unreferenced, 28 callees given the tables
+                        contain no jalr)
              ambiguous  none of the above: an integer that may merely equal a code address; listed for review
            A relocation is applied for table and reloc-ref words (to the host function of the same symbol: game C, or the
            library function's port version or trapping stub), and for reviewed ambiguous words marked `yes` in config/port_relocs_review.tsv (columns addr, target,
