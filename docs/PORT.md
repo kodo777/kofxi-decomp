@@ -680,6 +680,17 @@ Pixels differing from the dumpshot, before -> after: memcard and logo identical 
 animation phase (the dumpshot is a frame before the dump; the menu's rotation, the wipe's band height), not rendering: the
 replayed menu matches PCSX2's frame shape for shape. The 640x480 dumpshots show the display window offset by screen type B
 (black bands), which the 640x448 frame compare does not include.
+Correction (2026-12-28): the dumpshot is not a frame after the dump: it equals frame000 pixel for pixel on all ten dumps, i.e. the
+framebuffer PCSX2 had drawn when it took the dump, so no replayed frame is the same moment and every dumpshot count above includes
+animation. The user's playback screenshots (build/check1/N-name.playback.png: PCSX2's GS dump player on the same dump) are the
+reference now (`check1.py run DUMP OUT --ref N-name.playback.png --frame K`, K the best frame): 4-fight frame 1: 828 differ, all in
+two animated stage props (the parrot flying in, the monkey's pose), 0 elsewhere: the fighters are identical, so the earlier
+"filtered vs doubled texels" note was the dumpshot's other moment, not TEX1 filtering (closed). 7-japan-fight frame 4: 5001, of
+which 3023 are the bottom letterbox (a black quad sliding 4 rows a frame, 418/422/426 in the dump, 430 in the playback) and the
+rest idle-animation poses. 6-menu (78713) and 8-fade (51575) align with no frame: both render into FBP 0x8C and read it back, and
+the player's later loops show other phases (props and sweep lines keep moving); a second loop without reloading local memory
+does not reproduce them either. Not rendering differences; sprite UVs sampled at the pixel centre or in double make 7 worse or
+no different (top-left sampling stays).
 PCSX2 settings for the whole session (v2.8): Graphics -> Renderer: Software; Deinterlacing: Off; Media Capture -> Screenshot
 size: Internal Resolution (Uncorrected), PNG; any GS dump compression. Hotkeys -> Graphics: "Save Single Frame GS Dump" bound.
 - Dumps (one single-frame dump each; they land in PCSX2's snaps folder): (1) the memory-card warning screen, (2) a logo with
