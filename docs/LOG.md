@@ -2067,3 +2067,7 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   0x100008, 0x280128, 0x3000F0). New class `shorts` (target low half < 0x200, two or more non-pointer small-short words within
   12 bytes): never relocated; 87 words. A reviewed yes/no in config/port_relocs_review.tsv now overrides any class: three
   bitmask-table words at 0x3B8D04/10/20 marked no. Relocated words 3121 -> 3068. Graphic Setting's title draws in place.
+- The queue matched out (3144 matched, 2 skip; no todo, parked or deferred row left), so test-batch roles that need open rows had
+  none: tb_fixture.py now also tops up a port-guard row (a matched unit with a mipsdiff recipe, its base images and a recheck
+  <= 300 s, turned back into an attempt with a port_verified row in the test worktree) and lists its topped-up register rows as
+  register in the worktree's diffkind cache (their attempts are matched code), for the permute group's candidate checks.

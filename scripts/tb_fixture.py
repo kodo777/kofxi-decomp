@@ -26,7 +26,7 @@ entry (gap_pad, size_small/large, dstrip_units) are turned back into saved attem
 a NON-MATCHING header, cfiles row dropped, queue status parked, split and make verify MATCH): docs/PARKED.tsv kind register
 first (too few: structural ones relabelled register in the worktree's PARKED.tsv), then structural, then any. The chosen rows go to build/test-batch/fixture.txt. Exit 0 written, 2 usage / not the test worktree, 3 a
 role cannot be filled."""
-import os, re, subprocess, sys
+import datetime, os, re, subprocess, sys
 
 PCT = {'structural': [50.0, 70.0, 85.0, 92.0], 'register': [96.0, 98.0, 99.2, 99.6]}
 NTODO = 4
@@ -94,6 +94,73 @@ def topup(L, rows, kind, want):
     return len(pick)
 
 
+def pguard_topup(L, rows):
+    """the port-guard role (scripts/tb_pick.py pguard): when no open row qualifies (the queue matched out, 2026-12-28), one matched
+    single-function unit with a mipsdiff recipe in config/port_recipes.tsv, its base images here and a recorded recheck <= PGUARD_MAX_S
+    is turned back into an attempt (worktree only) with a port_verified row for that source; the recheck runs the matched C, so it
+    reproduces. Returns the address or None."""
+    import hashlib
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+    import tb_pick
+    secs = tb_pick.recheck_secs()
+    crow = {l.split('\t')[0]: l.rstrip('\n').split('\t') for l in open('config/cfiles.tsv') if not l.startswith('#')}
+    human = set()
+    for f in ('config/gap_pad.tsv', 'config/size_small.txt', 'config/size_large.txt', 'config/dstrip_units.txt'):
+        if os.path.exists(f): human |= {l.split()[0] for l in open(f) if l.strip() and not l.startswith('#')}
+    addrs = sorted(rows); cand = []
+    for l in open('config/port_recipes.tsv'):
+        c = l.rstrip('\n').split('\t')
+        m = re.fullmatch(r'fun_([0-9a-f]{8})', c[0])
+        if not m or len(c) < 3: continue
+        a = int(m.group(1), 16); u = c[0]; r = crow.get(u)
+        bases = re.findall(r'--base (\S+)', c[2])
+        if a not in rows or rows[a][1][8] != 'matched' or not r or len(r) != 3 or u in human or not os.path.exists('src/%s.c' % u): continue
+        if sum(1 for x in addrs if a <= x < int(r[2], 16)) != 1 or not bases or not all(os.path.exists(b) for b in bases): continue
+        if secs.get(a, 10 ** 9) > tb_pick.PGUARD_MAX_S: continue
+        cand.append((secs[a], a, u))
+    if not cand: return None
+    _, a, u = sorted(cand)[0]
+    body = '/* NON-MATCHING best attempt: test fixture (scripts/tb_fixture.py): a matched unit turned back into an attempt */\n' + open('src/%s.c' % u).read()
+    open('nonmatching/%s.c' % u, 'w').write(body); os.unlink('src/%s.c' % u)
+    i, c = rows[a]; c[8] = 'parked'; L[i] = '| ' + ' | '.join(c[1:10]) + ' |'
+    open('docs/QUEUE.md', 'w').write('\n'.join(L))
+    open('config/cfiles.tsv', 'w').write(''.join(l for l in open('config/cfiles.tsv') if l.split('\t')[0] != u))
+    sha = hashlib.sha1(body.encode()).hexdigest()[:12]
+    pv = [l for l in open('config/port_verified.tsv') if l.split('\t')[0] != u]
+    pv.append('%s\tmipsdiff\t%s\t-\tnonmatching/%s.c@%s\ttest fixture (scripts/tb_fixture.py): the matched C, rechecked by its recipe\n'
+              % (u, datetime.date.today().isoformat(), u, sha))
+    open('config/port_verified.tsv', 'w').write(''.join(pv))
+    sh(sys.executable, '-I', 'scripts/gen_splat_yaml.py'); sh('make', '-s', 'split')
+    v = sh('make', '-s', 'verify')
+    if 'MATCH: image is byte-identical' not in v: print('tb_fixture: port-guard top-up broke make verify', file=sys.stderr); sys.exit(3)
+    sh('git', 'add', '-A', 'src', 'nonmatching', 'config/cfiles.tsv', 'config/splat.yaml', 'config/symbol_addrs.txt',
+       'config/port_verified.tsv', 'docs/QUEUE.md')
+    sh('git', 'commit', '-qm', 'test: fixture top-up: 0x%x turned back into an attempt with a port_verified row (port-guard role)' % a)
+    left = sh('git', 'status', '--porcelain', '--untracked-files=no').strip()
+    if left: print('tb_fixture: tree not clean after the port-guard top-up:\n' + left, file=sys.stderr); sys.exit(3)
+    print('fixture top-up: 0x%x turned back into an attempt with a port_verified row (port-guard role)' % a, flush=True)
+    return a
+
+
+def seed_kinds(roles, rows):
+    """register-role rows whose attempt is a fixture top-up (matched code: diffkind says exact) are listed as register in
+    parked_perm.py's diffkind cache (build/permuter/diffkind_cache.tsv, this worktree only), so the permute group's candidate
+    checks have rows (the queue matched out, 2026-12-28)"""
+    import hashlib
+    dk = hashlib.sha1(open('scripts/diffkind.py', 'rb').read()).hexdigest()[:12]
+    lines = []
+    for a, r, s, p in roles:
+        f = 'nonmatching/fun_%08x.c' % a
+        if r != 'register' or not os.path.exists(f) or 'test fixture (scripts/tb_fixture.py)' not in open(f).read(200): continue
+        size = int(rows[a][1][4])
+        key = '%s:%d:%s' % (hashlib.sha1(open(f, 'rb').read()).hexdigest()[:16], size, dk)
+        lines.append('%s\tregister 1/%d\n' % (key, size // 4))
+    if lines:
+        os.makedirs('build/permuter', exist_ok=True)
+        with open('build/permuter/diffkind_cache.tsv', 'a') as f: f.writelines(lines)
+    return len(lines)
+
+
 def main(a):
     if a not in ([], ['--dry-run']): print(__doc__, file=sys.stderr); return 2
     dry = a == ['--dry-run']
@@ -132,6 +199,10 @@ def main(a):
         used.update(got)
         return got
 
+    # the port-guard row of a pguard top-up (its port_verified row is the fixture's): kept open as its own role
+    pgu = {l.split('\t')[0] for l in open('config/port_verified.tsv') if '\ttest fixture (scripts/tb_fixture.py)' in l} \
+        if os.path.exists('config/port_verified.tsv') else set()
+    for a in [x for x in opened if unit(x) in pgu]: used.add(a); roles.append((a, 'pguard', 'parked', None))
     # the sibling row: any kind, a non-register one when there is one (the register role needs every register row it can get)
     nonreg = any(a in sib and kind.get(a) != 'register' for a in opened)
     for a in take('sibling', 1, lambda a: a in sib and (not nonreg or kind.get(a) != 'register')): roles.append((a, 'sibling', 'deferred', None))
@@ -151,6 +222,10 @@ def main(a):
         if n:
             os.environ['TB_FIXTURE_TOPPED'] = '1'
             os.execv(sys.executable, [sys.executable, '-I', os.path.abspath(__file__)] + a)
+    if not dry and not os.environ.get('TB_FIXTURE_PG') and \
+            subprocess.run([sys.executable, '-I', 'scripts/tb_pick.py', 'pguard'], capture_output=True, text=True).returncode:
+        os.environ['TB_FIXTURE_PG'] = '1'
+        if pguard_topup(L, rows) is not None: os.execv(sys.executable, [sys.executable, '-I', os.path.abspath(__file__)] + a)
     if missing:
         print('tb_fixture: cannot fill the fixture (%d open rows with an attempt):' % len(opened), file=sys.stderr)
         for m in missing: print('  ' + m, file=sys.stderr)
@@ -195,8 +270,10 @@ def main(a):
         f.write('# scripts/tb_fixture.py: addr, role, status, best %% (%d open rows with an attempt; the other %d set to skip)\n'
                 % (len(opened), len(opened) - len(roles)))
         for a_, r, s, p in sorted(roles, key=lambda t: t[0]): f.write('0x%x\t%s\t%s\t%s\n' % (a_, r, s, '' if p is None else p))
+    nk = seed_kinds(roles, rows)
+    if nk: print('fixture: %d register rows listed as register in the diffkind cache (top-up attempts are matched code)' % nk)
     print('fixture: %d rows (%s), %d other open rows set to skip' % (len(roles), ', '.join('%s %d' % (r, sum(1 for t in roles if t[1] == r))
-          for r in ('todo', 'structural', 'register', 'sibling')), len(opened) - len(roles)))
+          for r in ('todo', 'structural', 'register', 'sibling', 'pguard')), len(opened) - len(roles)))
     return 0
 
 
