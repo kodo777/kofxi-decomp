@@ -3,3 +3,6 @@
 # file that large (docs/TOOLS.md "Source file size").
 # fun_0017c4c0: FUN_0017c4c0 has 40 words of another register allocation below 32761 bytes (boundary 32760|32761); original TU > 32 KB.
 fun_0017c4c0 32768
+fun_00186220 225280
+fun_00352b30 225280
+fun_001859f0 258048

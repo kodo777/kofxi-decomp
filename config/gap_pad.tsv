@@ -1,3 +1,5 @@
 # Per-unit GAP_ENV_PAD (read by scripts/gap.sh; default 930). unit<TAB>pad<TAB>reason. Rules (docs/TOOLS.md): only for a unit that fails at
 # 930 and matches at the pad, with the evidence as the reason; a merged file has one pad (its unit); agents never edit this file (batch.sh reverts it).
 fun_00207750	1800	fails at 930 (99.2%), byte-identical at 1800 (fn.py check, 2026-12-27); approved by the user 2026-12-27
+fun_00186220	1296	fails at 930 at every source size; byte-identical at 1296 with size 225280 (fn.py check, 2026-12-27); approved by the user 2026-12-27
+fun_00352b30	1296	fails at 930 at every source size; byte-identical at 1296 with size 225280 and its jump table range (fn.py check, 2026-12-27); approved by the user 2026-12-27
