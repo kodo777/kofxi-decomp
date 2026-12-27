@@ -19,7 +19,7 @@ Exit 1 on a symbol nobody can provide (not in symbol_addrs.txt, not a function s
 import json, os, re, subprocess, sys
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-G = os.path.join(R, 'build/port/gen')
+G = os.environ.get('PORT_GEN') or os.path.join(R, 'build/port/gen')   # PORT_GEN: the probe build's own gen/ (port/Makefile)
 
 def units():
     fix = {f[:-2] for f in os.listdir(os.path.join(R, 'port/game/fix')) if f.endswith('.c')}

@@ -1,0 +1,128 @@
+/* Native-vs-original probes (docs/PORT.md 'Native checks'; scripts/nativediff.py). A probe build (`make -C port probe
+   PROBE=NAME,...`, output build/port-probe/kofxi) renames each listed function's definition to __real_NAME in its
+   preprocessed unit and puts a trampoline named NAME in front of it (build/port-probe/gen/probe_gen.c, scripts/probegen.py),
+   so every call reaches it: from the same unit, from other units and through relocated code pointers. The trampoline calls
+   port_probe_enter with the caller's stack arguments, then the real function with 32 copied stack words, then port_probe_exit
+   with eax, edx and the x87 result of a float/double function.
+
+   PORT_PROBE_DIR=DIR captures, for calls at frames PORT_PROBE_FROM..PORT_PROBE_TO (default 0..any), the first PORT_PROBE_N
+   (default 3) calls of each function with a distinct (argument tuple (first 8 words), frame), at most PORT_PROBE_MAX (default 64) in
+   all and at most 4 at once (nested probes):
+     DIR/NAME-K.before.raw  the arena at the call (snapshot layout, as PORT_ARGDUMP's dumps)
+     DIR/NAME-K.after       the bytes the native call changed: records of (u32 address, u32 length, bytes)
+     DIR/NAME-K.txt         name, frame, 32 stack words, eax, edx, the float result's double bits, nesting
+   and DIR/calls.log lists every probed call in the window in order (frame, depth, name, first 4 words, eax), captured or not.
+   nativediff.py runs the original MIPS function in ee.py from the translated before image with the same arguments and
+   compares its writes and result with the native ones. */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "ps2rt.h"
+
+#define ARENA_LO 0x100000u
+#define ARENA_SZ (0x2000000u - 0x100000u)
+#define SPR_AT 0x70000000u
+#define SPR_SZ 0x4000u
+
+extern const char *const port_probe_names[];
+extern const unsigned int port_probe_count;
+
+static int pinit, nper = 3, nmax = 64, ntotal;
+static unsigned int from_f, to_f = 0xFFFFFFFFu;
+static const char *dir;
+static FILE *calls;
+static unsigned int depth;
+struct cap { int used, idx, k; unsigned char *copy; unsigned int frame, depth, args[32]; char nested[512]; };
+static struct cap caps[4];
+static unsigned int seen[4096][10]; static unsigned int nseen;
+static unsigned int stackd[64];
+
+static void init(void)
+{
+    const char *e;
+    pinit = 1;
+    dir = getenv("PORT_PROBE_DIR");
+    if ((e = getenv("PORT_PROBE_FROM"))) from_f = (unsigned int)strtoul(e, NULL, 0);
+    if ((e = getenv("PORT_PROBE_TO"))) to_f = (unsigned int)strtoul(e, NULL, 0);
+    if ((e = getenv("PORT_PROBE_N"))) nper = atoi(e);
+    if ((e = getenv("PORT_PROBE_MAX"))) nmax = atoi(e);
+    if (dir) {
+        char p[600]; snprintf(p, sizeof p, "%s/calls.log", dir);
+        calls = fopen(p, "w");
+        if (!calls) { port_log("probe: cannot write %s", p); exit(2); }
+        port_log("probe: %u functions, captures in %s (frames %u..%u, %d per function, %d in all)", port_probe_count, dir, from_f, to_f,
+                 nper, nmax);
+    }
+}
+
+int port_probe_enter(unsigned int idx, const unsigned int *args) __attribute__((used));
+int port_probe_enter(unsigned int idx, const unsigned int *args)
+{
+    unsigned int i, k = 0, t[10];
+    int s;
+    if (!pinit) init();
+    if (depth < 64) stackd[depth] = idx;
+    depth++;
+    if (!dir || port_frames < from_f || port_frames > to_f) return -1;
+    for (s = 0; s < 4; s++)
+        if (caps[s].used) {
+            size_t l = strlen(caps[s].nested);
+            if (l < sizeof caps[s].nested - 64) snprintf(caps[s].nested + l, sizeof caps[s].nested - l, "%s%s", l ? "," : "", port_probe_names[idx]);
+        }
+    t[0] = idx; memcpy(t + 1, args, 32); t[9] = port_frames;
+    for (i = 0; i < nseen; i++) { if (!memcmp(seen[i], t, sizeof t)) return -1; if (seen[i][0] == idx) k++; }
+    if (nseen < 4096) memcpy(seen[nseen++], t, sizeof t);
+    if ((int)k >= nper || ntotal >= nmax) return -1;
+    for (s = 0; s < 4 && caps[s].used; s++) {}
+    if (s == 4) return -1;
+    struct cap *c = &caps[s];
+    if (!c->copy && !(c->copy = malloc(ARENA_SZ + SPR_SZ))) { port_log("probe: out of memory"); exit(2); }
+    memcpy(c->copy, (void *)ARENA_LO, ARENA_SZ); memcpy(c->copy + ARENA_SZ, (void *)SPR_AT, SPR_SZ);
+    c->used = 1; c->idx = (int)idx; c->k = (int)k + 1; c->frame = port_frames; c->depth = depth - 1; c->nested[0] = 0;
+    memcpy(c->args, args, sizeof c->args);
+    char p[600]; snprintf(p, sizeof p, "%s/%s-%d.before.raw", dir, port_probe_names[idx], c->k);
+    port_dump_arena(p);
+    ntotal++;
+    return s;
+}
+
+static void put_diff(FILE *f, const unsigned char *old, const unsigned char *now, unsigned int n, unsigned int at)
+{
+    unsigned int i = 0;
+    while (i < n) {
+        if (old[i] == now[i]) { i++; continue; }
+        unsigned int j = i;
+        while (j < n && (old[j] != now[j] || (j + 8 < n && memcmp(old + j, now + j, 8)))) j++;   /* runs joined over gaps < 8 */
+        unsigned int hdr[2] = { at + i, j - i };
+        fwrite(hdr, 4, 2, f); fwrite(now + i, 1, j - i, f);
+        i = j;
+    }
+}
+
+void port_probe_exit(int slot, unsigned int eax, unsigned int edx, const double *fret) __attribute__((used));
+void port_probe_exit(int slot, unsigned int eax, unsigned int edx, const double *fret)
+{
+    if (depth) depth--;
+    unsigned int idx = depth < 64 ? stackd[depth] : 0;
+    if (calls && port_frames >= from_f && port_frames <= to_f) {
+        fprintf(calls, "%u\t%u\t%s\t0x%X\t%s%d\n", port_frames, depth, port_probe_names[idx], eax, slot >= 0 ? "captured " : "", slot >= 0 ? caps[slot].k : 0);
+    }
+    if (slot < 0) return;
+    struct cap *c = &caps[slot];
+    char p[600];
+    snprintf(p, sizeof p, "%s/%s-%d.after", dir, port_probe_names[c->idx], c->k);
+    FILE *f = fopen(p, "wb");
+    if (!f) { port_log("probe: cannot write %s", p); exit(2); }
+    put_diff(f, c->copy, (const unsigned char *)ARENA_LO, ARENA_SZ, ARENA_LO);
+    put_diff(f, c->copy + ARENA_SZ, (const unsigned char *)SPR_AT, SPR_SZ, SPR_AT);
+    fclose(f);
+    snprintf(p, sizeof p, "%s/%s-%d.txt", dir, port_probe_names[c->idx], c->k);
+    if (!(f = fopen(p, "w"))) { port_log("probe: cannot write %s", p); exit(2); }
+    unsigned long long fb = 0; if (fret) memcpy(&fb, fret, 8);
+    fprintf(f, "name\t%s\nframe\t%u\ndepth\t%u\nargs", port_probe_names[c->idx], c->frame, c->depth);
+    for (int i = 0; i < 32; i++) fprintf(f, "\t0x%X", c->args[i]);
+    fprintf(f, "\neax\t0x%X\nedx\t0x%X\nfret\t%s0x%016llX\nnested\t%s\n", eax, edx, fret ? "" : "none ", fb, c->nested);
+    fclose(f);
+    port_log("probe: %s-%d captured (frame %u, depth %u)", port_probe_names[c->idx], c->k, c->frame, c->depth);
+    c->used = 0;
+}

@@ -29,14 +29,20 @@ PSRC   := $(wildcard ps2rt/*.c platform/*.c sdk/*.c sdk/pure/*.c cri/*.c net/*.c
 POBJS  := $(patsubst %.c,$(B)/obj/port/%.o,$(PSRC))
 RECOMP := $(B)/obj/port/gen_recomp.o
 POBJS  += $(RECOMP)
+# probe build (docs/PORT.md 'Native checks'): `make -C port probe PROBE=NAME,...` builds build/port-probe/kofxi with each
+# listed function's definition renamed __real_NAME and a trampoline NAME in front (scripts/probegen.py, port/tools/probe.c)
+ifneq ($(PROBE),)
+POBJS  += $(B)/obj/port/tools/probe.o $(B)/obj/port/probe_gen.o
+PROBE_RENAME = && $(PY) $(R)/scripts/probegen.py rename '$(PROBE)' $@.i
+endif
 GEN    := $(B)/gen
 GENC   := $(GEN)/stubs.c $(GEN)/relocs.c $(GEN)/names.c $(GEN)/attempts.c
 
 all: $(B)/kofxi
 
-$(B)/gobj/%.o: $(R)/%.c
+$(B)/gobj/%.o: $(R)/%.c $(if $(PROBE),$(B)/probe.list)
 	@mkdir -p $(dir $@)
-	@$(CC) $(GAMECPP) -MT $@ -MF $(@:.o=.d) -DPORT_UNIT_$(basename $(notdir $<)) -E $< -o $@.i 2>$@.warn && $(LONGFIX) $@.i && \
+	@$(CC) $(GAMECPP) -MT $@ -MF $(@:.o=.d) -DPORT_UNIT_$(basename $(notdir $<)) -E $< -o $@.i 2>$@.warn && $(LONGFIX) $@.i $(PROBE_RENAME) && \
 	  $(CC) $(GAMECC) -x cpp-output -c $@.i -o $@ 2>>$@.warn || { grep -A3 'error' $@.warn; exit 1; }
 
 # recompiled library functions (scripts/recomp.py; config/port_recomp.tsv): generated C, never committed
@@ -58,13 +64,14 @@ $(B)/obj/port/gs/gs.o: HOSTFLAGS += $(GSOPT)
 # the C units' own entry points count as function starts (scripts/cstarts.py), so the census follows the sources
 $(GEN)/codeptrs.tsv: $(R)/scripts/portcensus.py $(R)/scripts/cstarts.py $(R)/config/port_relocs_review.tsv $(R)/build/labels.json $(R)/config/symbol_addrs.txt $(wildcard $(R)/src/*.c $(R)/nonmatching/*.c $(R)/port/game/fix/*.c)
 	cd $(R) && $(PY) scripts/portcensus.py --summary
+	$(if $(PROBE),@mkdir -p $(GEN) && cp $(R)/build/port/gen/codeptrs.tsv $@)
 
 # portgen writes the gen sources and the final object list (attempts renamed and gated)
 $(GEN)/stamp: $(GOBJS) $(POBJS) $(GEN)/codeptrs.tsv $(R)/scripts/portgen.py $(R)/config/symbol_addrs.txt $(R)/config/port_verified.tsv $(R)/config/port_standins.tsv $(R)/config/standin_forbidden.tsv $(R)/scripts/standin_check.py
 	@mkdir -p $(GEN)
 	$(file >$(GEN)/game_objs.txt,$(GOBJS))
 	$(file >$(GEN)/plat_objs.txt,$(POBJS))
-	cd $(R) && $(PY) scripts/portgen.py link $(GEN)/game_objs.txt $(GEN)/plat_objs.txt
+	cd $(R) && PORT_GEN=$(GEN) $(PY) scripts/portgen.py link $(GEN)/game_objs.txt $(GEN)/plat_objs.txt
 	@touch $@
 
 $(GEN)/%.o: $(GEN)/stamp
@@ -73,6 +80,21 @@ $(GEN)/%.o: $(GEN)/stamp
 $(B)/kofxi: $(GEN)/stamp $(GENC:.c=.o)
 	$(CC) $(LDFLAGS) -o $@ @$(GEN)/objects.txt $(GENC:.c=.o) $(GEN)/defsym.ld $(LDLIBS)
 	@echo "built $@ ($$(grep -c '' $(GEN)/objects.txt) objects); $$(head -1 $(GEN)/report.txt)"
+
+probe:
+	@test -n "$(PROBE)" || { echo "probe: PROBE=NAME[,NAME...] is required"; exit 2; }
+	$(MAKE) B=$(R)/build/port-probe PROBE='$(PROBE)' $(R)/build/port-probe/kofxi
+ifneq ($(PROBE),)
+$(B)/probe.list: FORCE
+	@mkdir -p $(B)
+	@echo '$(PROBE)' | cmp -s - $@ || echo '$(PROBE)' > $@
+$(B)/obj/port/probe_gen.o: $(GOBJS) $(R)/scripts/probegen.py
+	@mkdir -p $(dir $@)
+	$(PY) $(R)/scripts/probegen.py gen '$(PROBE)' $(B)/gobj $(B)/obj/port/probe_gen.c
+	$(CC) $(HOSTFLAGS) -c $(B)/obj/port/probe_gen.c -o $@
+endif
+FORCE:
+.PHONY: probe FORCE
 
 clean:
 	rm -rf $(B)/obj $(B)/gobj $(GEN) $(B)/kofxi
