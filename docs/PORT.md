@@ -243,8 +243,9 @@ kind ret-passthrough now finds this class statically (scripts/passthrough_census
   (collision pass, hit checks, catch, damage), the Practice hit route (practice.pads + practice-hits.pads, frames 6390-6780) and
   the attract demo fight (attract.pads, 4048-4400), nativediff on both; exit 0 pass, 1 a difference, 2 build/route failure; ~9 min.
   Arena images stay under build/nativediff/ and are deleted after the comparison unless --keep. 2026-12-27: pass (practice 49
-  captures, 47 same, 2 not compared; attract 41, 40 same, 1 not compared). Run it with test-batch --full (weekly) and after
-  port fixes on the fight path; extend the list when a route reaches more matched fight code.
+  captures, 47 same, 2 not compared; attract 41, 40 same, 1 not compared). `scripts/test-batch.sh --full` runs it (a difference or a
+  build/route failure fails the full run; skipped with a note without port/local.cfg); run it by hand after port fixes on the fight
+  path; extend the list when a route reaches more matched fight code.
 - Limits: a capture whose argument points into the port's stack is not compared (the base image has no port stack); a double
   parameter is not placed yet; only the functions listed are captured, so a difference in an unlisted callee shows in its
   listed caller (add the callee to narrow it down); the comparison is on the port's state, not the PS2's.

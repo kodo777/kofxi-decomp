@@ -718,7 +718,8 @@ Matched functions built natively by the port, against the original MIPS in ee.py
 (`make -C port probe PROBE=...`, build/port-probe/kofxi) captures the arena, arguments and results around each listed
 function's calls (port/tools/probe.c, PORT_PROBE_DIR), and nativediff.py runs the original from each capture and compares writes
 and result. `scripts/native_fight.sh` is the standing fight-path check (config/native_fightpath.txt; Practice hit route and
-attract demo; exit 0/1/2). Details, limits and the negative control: docs/PORT.md 'Native checks'. The census kind
+attract demo; exit 0/1/2, 3 skipped without port/local.cfg), run by every `scripts/test-batch.sh --full` (a
+difference fails it). Details, limits and the negative control: docs/PORT.md 'Native checks'. The census kind
 ret-passthrough (passthrough_census.py) covers the class it found first statically.
 
 ## Item cost cuts (2026-12-22)

@@ -7,10 +7,11 @@
 #   attract   config/port_routes/attract.pads (the attract demo's CPU fight), captures at frames 4048-4400
 # Captures go to build/nativediff/<route>/ (arena images: local only, never in git; removed after a pass unless --keep).
 # Exit 0 every compared capture the same, 1 a difference (nativediff's 'first difference' names the function), 2 a build or
-# route failure.
+# route failure, 3 skipped (no port/local.cfg). scripts/test-batch.sh --full runs it.
 R=$(cd "$(dirname "$0")/.." && pwd)
 cd "$R" || exit 2
 KEEP=; [ "$1" = --keep ] && KEEP=1
+[ -f port/local.cfg ] || { echo "# native fight: skipped (no port/local.cfg: the port cannot read the disc image here)"; exit 3; }
 P=$(grep -v '^#' config/native_fightpath.txt | grep . | paste -sd,)
 make -C port probe PROBE="$P" -j"$(nproc)" > build/nativediff-build.log 2>&1 || { tail -20 build/nativediff-build.log; echo "native_fight: probe build failed"; exit 2; }
 rc=0
