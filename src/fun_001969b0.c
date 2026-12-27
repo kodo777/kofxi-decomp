@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "port.h"
 typedef struct { char pad[0x8c]; unsigned char b8c; } P;
 typedef struct { unsigned char pad[4]; unsigned char b4; unsigned char b5; unsigned char b6; } A;
 typedef struct {
@@ -257,7 +258,10 @@ unsigned char actor_getCheckAttackParam0(int a)
 /* desc: returns -1 when the flag in the current defender's box data is set */
 int actor_checkDefenderBoxFlag(void)
 {
-    int r;
+    /* with the flag clear the original returns the v0 its caller left: actor_checkBoxPairs's b & (1 << j), 1, 2, 4 or 8,
+       never -1, so the box pair is checked. The port's compiler folded the uninitialised read to -1 always (no hit ever
+       connected). 0 gives the same result in the only caller, which tests != -1 (docs/PORT.md 'Native checks'). */
+    int r PORT_UNINIT(0);
     if (g_9bd0c8->flag != 0) {
         r = -1;
     }
