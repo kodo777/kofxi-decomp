@@ -636,8 +636,11 @@ size: Internal Resolution (Uncorrected), PNG; any GS dump compression. Hotkeys -
 - Dumps (one single-frame dump each; they land in PCSX2's snaps folder): (1) the memory-card warning screen, (2) a logo with
   the image fully faded in (e.g. SNK Playmore), (3) the title screen with its artwork and PRESS START BUTTON, (4) a fight
   frame in Practice.
-- Reference screenshot for each: open the dump in PCSX2 (File -> Start File, the .gs file: PCSX2 plays it back with the
-  software renderer), pause, take a screenshot. Give me the dump and its screenshot paths.
+- Reference for each: the `*.dumpshot.png` PCSX2 writes next to the dump (its software-renderer frame); no playback
+  screenshot is needed (user, 2026-12-27). Give me the dump paths.
+- Dumps for the display faults of the 2026-12-27 play test: (5) the main menu with its backdrop (\DATA\MENU\KOF_BG01.BIN),
+  (6) a fight frame on the Temple stage, which is the JAPAN stage (index 1, BG01; not CAMBODIA, which is the Ruins, BG00),
+  (7) a frame of the fade at fight load, with the sliver at the left edge.
 The GS dumps of check 1 (software renderer, plan M1) and, in the same session, these RAM snapshots for mipsdiff (`mipsdiff.py
 snapshot OUT` with PCSX2 paused from its own menu, not the game's pause menu; PINE on). Real play only: no edits to the team
 list or other game memory.
