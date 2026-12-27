@@ -5,7 +5,7 @@ exit 1 with the reason on stderr when nothing qualifies (the caller reports a FA
   pguard     scripts/test-portguard.sh: an open queue row with a saved attempt (nonmatching/, no src/) and a port_verified row with a
              mipsdiff method whose stored recipe (config/port_recipes.tsv) has every --base image here; the attempt defines the function
              once as `TYPE FUN_x(...)` (TYPE void, an integer type or float), so a stub with its signature can replace it; the
-             quickest recorded recheck first (git log 'port: recheck after': 'N runs in S s'), then the fewest recipe runs.  -> ADDR UNIT FUNC TYPE PARAMS N
+             quickest recorded recheck first (git log 'port: recheck after': 'N runs in S s'; none recorded or > PGUARD_MAX_S, default 300: not a candidate), then the fewest recipe runs.  -> ADDR UNIT FUNC TYPE PARAMS N
   colortier  scripts/test-batch.sh (group parked): an open register-only candidate (scripts/colortier.py --list order) whose attempt
              defines its function with a named first parameter.  -> ADDR UNIT PARAM N
   rename     scripts/test-permport-rename.sh: a matched one-function unit whose function was renamed from its address name
@@ -75,6 +75,9 @@ def recheck_secs():   # {addr: seconds} of the latest recorded recheck ('port: r
     return out
 
 
+PGUARD_MAX_S = int(os.environ.get('PGUARD_MAX_S', 300))
+
+
 def pguard():
     st = queue(); meth = {c[0]: c[1] for c in tsv('config/port_verified.tsv')}; cand = []; secs = recheck_secs()
     for c in tsv('config/port_recipes.tsv'):
@@ -89,8 +92,9 @@ def pguard():
         d = re.search(r'^(%s) %s\(([^()]*)\)\s*\n\{' % (TYPES, f), s, re.M)
         if not d or '...' in d.group(2) or len(re.findall(r'^\w[^\n;]* %s\([^()]*\)\s*\n\{' % f, s, re.M)) != 1: continue   # one definition (prototypes are fine)
         runs = int((re.search(r'--runs (\d+)', args) or [0, 10 ** 9])[1])
-        cand.append((secs.get(a, 10 ** 9), runs, a, k, f, d.group(1), d.group(2).strip() or 'void'))
-    if not cand: sys.exit('pguard: no open row with a saved attempt, a port_verified mipsdiff row and its base images here')
+        if secs.get(a, 10 ** 9) > PGUARD_MAX_S: continue   # the test runs two full rechecks: a slow (or never timed) recipe would take hours
+        cand.append((secs[a], runs, a, k, f, d.group(1), d.group(2).strip() or 'void'))
+    if not cand: sys.exit('pguard: no open row with a saved attempt, a port_verified mipsdiff row, its base images here and a recorded recheck <= %d s' % PGUARD_MAX_S)
     z, r, a, k, f, t, pl = sorted(cand)[0]
     return [hex(a), k, f, t, pl, len(cand)]
 

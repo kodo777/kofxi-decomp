@@ -70,13 +70,17 @@ if [ -z "${TB_INNER:-}" ]; then
       sc=$(python3 -I scripts/standin_check.py 2>&1); src=$?
       hw=$(python3 -I scripts/hwcensus.py --check 2>&1); hrc=$?
       [ $hrc = 0 ] || { echo "FAIL: hw census: raw or computed EE hardware accesses in game C:"; echo "$hw" | grep -v '^#' | head -10 | sed 's/^/    /'; }
-      pd=$(scripts/portdet.sh 2>&1); pdc=$?
+      # TB_QUICK_LIGHT=1 (the tb_groups scenario's own quick run, inside the test worktree): only the ~3 s checks; the port runs below take
+      # minutes and are covered by the outer run's real-tree checks
+      if [ -n "${TB_QUICK_LIGHT:-}" ]; then pd='# port checks skipped (TB_QUICK_LIGHT)'; pdc=3; else pd=$(scripts/portdet.sh 2>&1); pdc=$?; fi
       case $pdc in 0) echo "ok: ${pd##*# }"; pdc=0;; 3) echo "note: ${pd##*# }"; pdc=0;; *) echo "FAIL: ${pd##*# }"; pdc=1;; esac
-      fx=$({ python3 -I scripts/mipsdiff/fixup.py --test && python3 -I scripts/mipsdiff/fixup.py check; } 2>&1) || { echo "FAIL: fixup.py (self-test or config/port_unreachable.tsv fix-up rows):"; echo "$fx" | grep -E 'FAIL|NOT A|CLAIMED|rror' | head -10 | sed 's/^/    /'; src=1; }
+      fxc=0; if [ -z "${TB_QUICK_LIGHT:-}" ]; then
+      fx=$({ python3 -I scripts/mipsdiff/fixup.py --test && python3 -I scripts/mipsdiff/fixup.py check; } 2>&1) || { echo "FAIL: fixup.py (self-test or config/port_unreachable.tsv fix-up rows):"; echo "$fx" | grep -E 'FAIL|NOT A|CLAIMED|rror' | head -10 | sed 's/^/    /'; fxc=1; }
       pg=$(scripts/test-portguard.sh 2>&1); pgc=$?; case $pgc in 0|3) pgc=0;; *) echo "FAIL: port guard:"; echo "$pg" | grep FAIL | head -8 | sed 's/^/    /'; pgc=1;; esac
+      else pgc=0; fi
       [ $src = 0 ] || { echo "FAIL: stand-in check: a stand-in reaches shared gameplay state:"; echo "$sc" | grep '^FAIL' | head -10 | sed 's/^/    /'; }
       [ $rrc = 0 ] || { echo "FAIL: regen check (generated files stale):"; echo "$rg" | sed 's/^/    /' | head -12; }
-      [ $prc = 0 ] && [ $rrc = 0 ] && [ $src = 0 ] && [ $hrc = 0 ] && [ $pdc = 0 ] && [ $pgc = 0 ] && { echo "ok: passthrough census: ${pt##*# passthrough census: }"; echo "ok: ${rg##*# }"; echo "ok: ${sc##*# }"; echo "quick: no scenario needed for the files changed (test-batch.sh --full runs everything)"; exit 0; }
+      [ $prc = 0 ] && [ $rrc = 0 ] && [ $src = 0 ] && [ $hrc = 0 ] && [ $fxc = 0 ] && [ $pdc = 0 ] && [ $pgc = 0 ] && { echo "ok: passthrough census: ${pt##*# passthrough census: }"; echo "ok: ${rg##*# }"; echo "ok: ${sc##*# }"; echo "quick: no scenario needed for the files changed (test-batch.sh --full runs everything)"; exit 0; }
       [ $prc = 0 ] || { echo "FAIL: passthrough census: new findings, not in config/passthrough_known.tsv:"; echo "$pt" | grep -v '^#' | head -20 | sed 's/^/    /'; }
       echo "SOME FAILED (quick: none)"; exit 1
     fi
@@ -800,7 +804,7 @@ make -s verify 2>&1 | tail -1 | grep -q MATCH && ok "image byte-identical" || ba
 # phase only when the current one is old enough, and it reopens only rows whose last parked attempt was a gain. Real similarities, back-dated attempts.
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv
 python3 -I scripts/similar.py --open >/dev/null 2>&1
-read -r RX RZ < <(python3 -I - <<'PY3'
+read -r RX RZ RS < <(python3 -I - <<'PY3'
 import re, subprocess
 st = {}; kind = {}
 for l in open('docs/QUEUE.md'):
@@ -812,16 +816,19 @@ md = set()
 for l in subprocess.run(['git', 'log', '--format=%s', '--grep=^match:'], capture_output=True, text=True).stdout.splitlines():
     m = re.search(r'\((0x[0-9A-Fa-f]+)\)', l); md.add(int(m.group(1), 16)) if m else None
 q = {l.split()[0].upper() for l in open('build/permuter_queue.tsv') if l.strip()} if __import__('os').path.exists('build/permuter_queue.tsv') else set()
-sib = set()
+sib = {}   # open row -> its best score against a matched sibling
 for l in open('build/similar_open.tsv'):
     p = l.rstrip('\n').split('\t')
-    if len(p) > 3 and p[0].startswith('0x') and float(p[2]) >= 0.45 and int(p[3], 16) in md: sib.add(int(p[0], 16))
-x = next((a for a in sorted(sib) if st.get(a) == 'deferred'), None)
-z = next((a for a in sorted(sib) if st.get(a) == 'parked' and kind.get(a) not in (None, 'register') and 'FUN_%08X' % a not in q), None)
-print('0x%x 0x%x' % (x, z) if x and z else 'none none')
+    if len(p) > 3 and p[0].startswith('0x') and int(p[3], 16) in md: a = int(p[0], 16); sib[a] = max(sib.get(a, 0), float(p[2]))
+# prefer rows at the real threshold (0.45); else the best-scoring ones, with SIBLING_MIN lowered to their score (the rule, not the data, is tested)
+best = lambda ok: max((a for a in sib if ok(a)), key=lambda a: (sib[a] >= 0.45, -a if sib[a] >= 0.45 else sib[a]), default=None)
+x = best(lambda a: st.get(a) == 'deferred')
+z = best(lambda a: st.get(a) == 'parked' and kind.get(a) not in (None, 'register') and 'FUN_%08X' % a not in q)
+print('0x%x 0x%x %.3f' % (x, z, min(0.45, int(min(sib[x], sib[z]) * 1000) / 1000)) if x and z and min(sib[x], sib[z]) > 0.2 else 'none none -')
 PY3
 )
 if [ "$RX" != none ]; then
+  export SIBLING_MIN=$RS; echo "    | rule-1 rows: deferred $RX, parked $RZ (SIBLING_MIN $RS)"
   PH=$(python3 -I scripts/fn.py parked-phase)
   # every parked attempt of RX and RZ back-dated to 2000-01-01 (older than any match), plus one attempt of RZ in the current phase (phase done)
   sed -i -E "s/^($RX|$RZ)\t([^\t]*)\t[0-9-]+\t/\1\t\2\t2000-01-01\t/" config/parked_attempts.tsv
@@ -851,7 +858,7 @@ if [ "$RX" != none ]; then
   [ "$(python3 -I scripts/fn.py status "$RX")" = parked ] && ok "$RX is parked again" || bad "$RX: $(python3 -I scripts/fn.py status "$RX")"
   git log -1 --format=%s | grep -q "^queue: revive" && ok "revival committed" || bad "last commit: $(git log -1 --format=%s | cut -c1-80)"
   [ -z "$(git status --porcelain)" ] && ok "tree clean after the revival" || { bad "tree dirty:"; git status --short | head -4; }
-else bad "re-eligibility: no deferred and structural parked rows with a matched sibling >= 0.45 to test with"; fi
+else bad "re-eligibility: no deferred and structural parked rows with a matched sibling (score > 0.2) to test with"; fi; unset SIBLING_MIN
 
 fi  # parked
 if tb_group overnight; then
@@ -1030,7 +1037,7 @@ git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp
 tbg() { python3 -I scripts/tb_groups.py --base HEAD~1 2>/dev/null; }
 echo '- test line' >> docs/LOG.md; git commit -qam "test: docs only"
 [ "$(tbg)" = none ] && ok "tb_groups: docs-only change -> none" || bad "tb_groups docs-only: $(tbg)"
-out=$(env -u TB_INNER scripts/test-batch.sh --base=HEAD~1 2>&1); rc=$?
+out=$(env -u TB_INNER TB_QUICK_LIGHT=1 scripts/test-batch.sh --base=HEAD~1 2>&1); rc=$?
 [ $rc = 0 ] && echo "$out" | grep -q 'no scenario needed' && ok "quick run with nothing to test: exit 0 at once" || bad "quick none: exit $rc: $(echo "$out" | tail -2)"
 sed -i '/^if tb_group naming; then$/a # test: a line inside the naming block' scripts/test-batch.sh; git commit -qam "test: naming block"
 [ "$(tbg)" = naming ] && ok "tb_groups: test-batch.sh hunk inside the naming block -> naming" || bad "tb_groups naming hunk: $(tbg)"
