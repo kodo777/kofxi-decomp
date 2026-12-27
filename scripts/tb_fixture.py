@@ -20,12 +20,62 @@ pick), its % is written to config/queue_pct.tsv and docs/PARKED.tsv (best_pct, s
 its header (no row attempted in any phase), config/parked_order.txt only its comments (no listed row, no `only` line).
 The roles are filled by property, not taken from the live statuses or percentages, so they exist as long as the project has
 that many open rows of each kind; a role that cannot be filled stops the run with exit 3 and says which (a setup error, not a
-scenario failure). The chosen rows go to build/test-batch/fixture.txt. Exit 0 written, 2 usage / not the test worktree, 3 a
+scenario failure). When the open rows with an attempt cannot fill the roles (the project matched most of its saved attempts: 2026-12-27, 2 left),
+the fixture first tops up (a test commit): recently matched single-function units with no data ranges and no human-only table
+entry (gap_pad, size_small/large, dstrip_units) are turned back into saved attempts in the worktree (src/ -> nonmatching/ with
+a NON-MATCHING header, cfiles row dropped, queue status parked, split and make verify MATCH): docs/PARKED.tsv kind register
+first, then structural, then any. The chosen rows go to build/test-batch/fixture.txt. Exit 0 written, 2 usage / not the test worktree, 3 a
 role cannot be filled."""
 import os, re, subprocess, sys
 
 PCT = {'structural': [50.0, 70.0, 85.0, 92.0], 'register': [96.0, 98.0, 99.2, 99.6]}
 NTODO = 4
+
+
+def sh(*c):
+    r = subprocess.run(list(c), capture_output=True, text=True)
+    if r.returncode: print('tb_fixture: %s failed:\n%s' % (' '.join(c), (r.stdout + r.stderr)[-1500:]), file=sys.stderr); sys.exit(3)
+    return r.stdout
+
+
+def topup(L, rows, kind, want):
+    """turn matched units back into saved attempts (in the test worktree only): want = {'register': n, 'structural': n, 'any': n}"""
+    cf = [l for l in open('config/cfiles.tsv')]
+    crow = {l.split('\t')[0]: l.rstrip('\n').split('\t') for l in cf if not l.startswith('#')}
+    human = set()
+    for f in ('config/gap_pad.tsv', 'config/size_small.txt', 'config/size_large.txt', 'config/dstrip_units.txt'):
+        if os.path.exists(f): human |= {l.split()[0] for l in open(f) if l.strip() and not l.startswith('#')}
+    addrs = sorted(rows)
+    def single(a, e): return sum(1 for x in addrs if a <= x < e) == 1
+    cand = []
+    for subj in sh('git', 'log', '--format=%s', '--grep=^match:', '-n', '1000').splitlines():
+        m = re.search(r'\((0x[0-9A-Fa-f]+)\)', subj)
+        if not m: continue
+        a = int(m.group(1), 16); u = 'fun_%08x' % a; r = crow.get(u)
+        if a in rows and r and len(r) == 3 and u not in human and os.path.exists('src/%s.c' % u) and single(a, int(r[2], 16)) \
+                and rows[a][1][8] == 'matched' and a not in [c for c, _ in cand]:
+            cand.append((a, kind.get(a, '-')))
+    pick = []
+    for k, n in (('register', want.get('register', 0)), ('structural', want.get('structural', 0)), ('any', want.get('any', 0))):
+        got = [a for a, k_ in cand if a not in pick and (k == 'any' or k_ == k)][:n]
+        pick += got
+    if not pick: return 0
+    drop = {'fun_%08x' % a for a in pick}
+    for a in pick:
+        u = 'fun_%08x' % a
+        body = open('src/%s.c' % u).read()
+        open('nonmatching/%s.c' % u, 'w').write('/* NON-MATCHING best attempt: test fixture (scripts/tb_fixture.py): a matched unit turned back into an attempt */\n' + body)
+        os.unlink('src/%s.c' % u)
+        i, c = rows[a]; c[8] = 'parked'; L[i] = '| ' + ' | '.join(c[1:10]) + ' |'
+    open('config/cfiles.tsv', 'w').write(''.join(l for l in cf if l.split('\t')[0] not in drop))
+    open('docs/QUEUE.md', 'w').write('\n'.join(L))
+    sh(sys.executable, '-I', 'scripts/gen_splat_yaml.py'); sh('make', '-s', 'split')
+    v = sh('make', '-s', 'verify')
+    if 'MATCH: image is byte-identical' not in v: print('tb_fixture: top-up broke make verify', file=sys.stderr); sys.exit(3)
+    sh('git', 'add', '-A', 'src', 'nonmatching', 'config/cfiles.tsv', 'config/splat.yaml', 'docs/QUEUE.md')
+    sh('git', 'commit', '-qm', 'test: fixture top-up: %d matched units turned back into attempts (scripts/tb_fixture.py)' % len(pick))
+    print('fixture top-up: %d matched units turned back into saved attempts (%s)' % (len(pick), ' '.join('0x%x' % a for a in pick)))
+    return len(pick)
 
 
 def main(a):
@@ -76,6 +126,13 @@ def main(a):
         return bool(d and d.group(1).strip() not in ('', 'void'))
     for a, p in zip(take('register', 4, lambda a: kind.get(a) == 'register', named_param), PCT['register']): roles.append((a, 'register', 'parked', p))
     for a in take('todo', NTODO, lambda a: True): roles.append((a, 'todo', 'todo', None))
+    if missing and not dry and not os.environ.get('TB_FIXTURE_TOPPED'):
+        have = {r: sum(1 for x in opened if kind.get(x) == r) for r in ('register', 'structural')}
+        nr, ns = max(0, 4 - have['register']), max(0, 6 - have['structural'])
+        n = topup(L, rows, kind, {'register': nr, 'structural': ns, 'any': max(0, 14 - len(opened) - nr - ns)})
+        if n:
+            os.environ['TB_FIXTURE_TOPPED'] = '1'
+            os.execv(sys.executable, [sys.executable, '-I', os.path.abspath(__file__)] + a)
     if missing:
         print('tb_fixture: cannot fill the fixture (%d open rows with an attempt):' % len(opened), file=sys.stderr)
         for m in missing: print('  ' + m, file=sys.stderr)
