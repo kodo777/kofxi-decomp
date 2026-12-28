@@ -1,0 +1,53 @@
+# scripts/hwfloat/selfcheck.py --record: the harness state test-batch checks (docs/PORT.md "Real-hardware float test harness").
+# case_hash: gen.py --hash. pcsx2_result: the stored PCSX2 run (build/, local). group: name, records, same, differ, no model
+# of that result against ee.py. Rewrite only with --record, after a deliberate change.
+case_hash	7b5d1794fc633e84
+pcsx2_result	build/hwfloat/results/pcsx2-20261228-124634.bin
+group	libvu0.MulMatrix	48	40	8	0
+group	libvu0.AddVector	48	45	3	0
+group	libvu0.TransMatrix	48	45	3	0
+group	libvu0.CopyVector	48	0	48	0
+group	libvu0.CopyMatrix	48	0	48	0
+group	libvu0.UnitMatrix	48	48	0	0
+group	libvu0.RotMatrixZ	48	41	7	0
+group	libvu0.RotMatrixX	48	40	8	0
+group	libvu0.RotMatrixY	48	40	8	0
+group	vu0.edge.vadd	196	111	85	0
+group	vu0.edge.vsub	196	112	84	0
+group	vu0.edge.vmul	196	86	110	0
+group	vu0.edge.vmax	196	0	0	196
+group	vu0.edge.vmini	196	0	0	196
+group	vu0.edge.vmadd	196	49	147	0
+group	vu0.edge.vmadda	66	13	53	0
+group	vu0.edge.vmsub	196	45	151	0
+group	vu0.edge.vmsuba	66	13	53	0
+group	vu0.edge.vmula	66	24	42	0
+group	vu0.edge.vopm	98	38	60	0
+group	vu0.edge.vftoi0	10	0	10	0
+group	vu0.edge.vftoi4	10	0	10	0
+group	vu0.edge.vftoi12	10	0	10	0
+group	vu0.edge.vftoi15	10	0	10	0
+group	vu0.edge.vitof0	8	0	0	8
+group	vu0.edge.vitof4	8	0	0	8
+group	vu0.edge.vitof12	8	0	0	8
+group	vu0.edge.vitof15	8	0	0	8
+group	vu0.edge.vdiv	784	512	272	0
+group	vu0.edge.vsqrt	784	420	364	0
+group	vu0.edge.vrsqrt	784	0	0	784
+group	vu0.sweep.vadd	25013	25013	0	0
+group	vu0.sweep.vsub	25013	25013	0	0
+group	vu0.sweep.vmul	25013	25013	0	0
+group	vu0.sweep.vmadd	25019	25019	0	0
+group	fpu.add.s	1184	924	260	0
+group	fpu.sub.s	1184	926	258	0
+group	fpu.mul.s	1184	921	263	0
+group	fpu.div.s	1184	912	272	0
+group	fpu.min.s	1184	1178	6	0
+group	fpu.max.s	1184	1178	6	0
+group	fpu.sqrt.s	1184	876	308	0
+group	fpu.rsqrt.s	1184	680	504	0
+group	fpu.madd.s	1184	757	427	0
+group	fpu.msub.s	1184	754	430	0
+group	fpu.cvt.w.s	35	35	0	0
+group	fpu.cvt.s.w	64	64	0	0
+group	softdouble.rand_unitFloat	2012	2012	0	0

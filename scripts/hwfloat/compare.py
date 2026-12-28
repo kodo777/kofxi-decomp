@@ -56,7 +56,7 @@ def read_result(path):
     return h, recs
 
 # ---------------------------------------------------------------- ee.py run
-def model(outp):
+def model(outp, quiet=False):
     ver, chash, stubs, cs = load_cases()
     ram = bytearray(EEM.RAM_SIZE)
     for a, data in game_ranges(): ram[a:a + len(data)] = data
@@ -89,23 +89,24 @@ def model(outp):
         rules[c['id']] = rr
         res += struct.pack('<4I', c['id'], len(out), 0, 0) + out + b'\0' * (-len(out) % 16)
         nm = sum(1 for r in rr if 'nomodel' in r)
-        sys.stderr.write('  %-34s %5d records%s\n' % (c['name'], n, ', %d no model (%s)' % (nm, next(r['nomodel'] for r in rr if 'nomodel' in r)[:70]) if nm else ''))
+        quiet or sys.stderr.write('  %-34s %5d records%s\n' % (c['name'], n, ', %d no model (%s)' % (nm, next(r['nomodel'] for r in rr if 'nomodel' in r)[:70]) if nm else ''))
     os.makedirs(os.path.dirname(outp) or '.', exist_ok=True)
     open(outp, 'wb').write(res)
     json.dump(rules, open(outp + '.rules.json', 'w'))
-    print('compare.py: ee.py result %s (%d cases), rules %s.rules.json' % (outp, len(cs), outp))
+    quiet or print('compare.py: ee.py result %s (%d cases), rules %s.rules.json' % (outp, len(cs), outp))
 
 # ---------------------------------------------------------------- comparison
 def fmt_words(b): return ' '.join('%08X' % w for w in struct.unpack('<%dI' % (len(b) // 4), b[:len(b) // 4 * 4]))
 
-def compare(a, b, rules_path, show, only=None):
+def compare(a, b, rules_path, show, only=None, quiet=False, result=None):
+    out = (lambda *x, **k: None) if quiet else print
     ver, chash, stubs, cs = load_cases()
     ha, ra = read_result(a); hb, rb = read_result(b)
     for h, p in ((ha, a), (hb, b)):
         if h['hash'] != chash.hex(): die('%s was made from another cases.bin (hash %s, current %s): rebuild or regenerate' % (p, h['hash'], chash.hex()))
     rules = json.load(open(rules_path)) if rules_path and os.path.exists(rules_path) else {}
     eepy = 'ee.py' in (ha['model'], hb['model'])
-    print('A: %s (%s, ROMVER %s)\nB: %s (%s, ROMVER %s)' % (a, ha['model'], ha['romver'], b, hb['model'], hb['romver']))
+    out('A: %s (%s, ROMVER %s)\nB: %s (%s, ROMVER %s)' % (a, ha['model'], ha['romver'], b, hb['model'], hb['romver']))
     groups = {}; examples = []; rulecount = {}
     for c in cs:
         g = c['name'].rsplit('.', 1)[0]
@@ -132,13 +133,14 @@ def compare(a, b, rules_path, show, only=None):
             G[0] += 1
             if oa[n * rec:n * rec + 4] == ob[n * rec:n * rec + 4]: G[1] += 1
             else: G[2] += 1
-    print('\n%-30s %8s %8s %8s %8s' % ('group', 'records', 'same', 'differ', 'no model'))
+    out('\n%-30s %8s %8s %8s %8s' % ('group', 'records', 'same', 'differ', 'no model'))
     for g, (t, s, d, nm) in groups.items():
-        print('%-30s %8d %8d %8d %8d%s' % (g, t, s, d, nm, '   rules of the differing: ' + ', '.join('%s %d' % kv for kv in sorted(rulecount[g].items())) if g in rulecount else ''))
+        out('%-30s %8d %8d %8d %8d%s' % (g, t, s, d, nm, '   rules of the differing: ' + ', '.join('%s %d' % kv for kv in sorted(rulecount[g].items())) if g in rulecount else ''))
     tot = [sum(v[i] for v in groups.values()) for i in range(4)]
-    print('%-30s %8d %8d %8d %8d' % ('total', *tot))
+    out('%-30s %8d %8d %8d %8d' % ('total', *tot))
     for name, k, inp, x, y, ru in examples:
-        print('\n%s record %d  rules %s\n  in  %s\n  A   %s\n  B   %s' % (name, k, ','.join(ru) or '-', fmt_words(inp), fmt_words(x), fmt_words(y)))
+        out('\n%s record %d  rules %s\n  in  %s\n  A   %s\n  B   %s' % (name, k, ','.join(ru) or '-', fmt_words(inp), fmt_words(x), fmt_words(y)))
+    if result is not None: result.update(groups)
     return 1 if tot[2] else 0
 
 def main(argv):

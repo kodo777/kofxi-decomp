@@ -3,6 +3,7 @@
 
     python3 -I scripts/hwfloat/gen.py OUTDIR            writes OUTDIR/stubs.S, OUTDIR/cases.json (gen pass 1)
     python3 -I scripts/hwfloat/gen.py OUTDIR --pack     after build.sh assembled the stubs: writes OUTDIR/cases.bin and OUTDIR/game.bin
+    python3 -I scripts/hwfloat/gen.py OUTDIR --hash     the address scan, then print the case-list hash (stub sources + cases)
 
 Every case is a MIPS stub `void stub(u8 *in, u8 *out)` run at STUB_BASE + its offset, with its input block copied to IN_BASE and the
 output block (OUT_BASE, prefilled with 0xCD) recorded. The PS2 side does nothing else: no float maths of its own, so the hardware,
@@ -373,6 +374,12 @@ def main(argv):
     open(os.path.join(od, 'scan.txt'), 'w').write(''.join(x + '\n' for x in notes) + ''.join('BAD ' + x + '\n' for x in bad))
     if bad: die('address scan: %d unexplained (%s/scan.txt):\n  %s' % (len(bad), od, '\n  '.join(bad)))
     cs, S = cases()
+    # case-list hash: the stub sources and every case (name, stub, sizes, input bytes); no toolchain needed. Recorded in
+    # config/hwfloat_known.tsv (scripts/hwfloat/selfcheck.py): a change of the case list must be an explicit --record
+    hh = hashlib.sha1(('\n'.join(S)).encode())
+    for c in cs: hh.update(('%s|%s|%d|%d|' % (c['name'], c['stub'], c['out_len'], c['rec'])).encode() + c['inp'])
+    case_hash = hh.hexdigest()[:16]
+    if '--hash' in argv: print(case_hash); return 0
     if '--pack' not in argv:
         open(os.path.join(od, 'stubs.S'), 'w').write('\t.text\n\t.set noat\n\t.set noreorder\n\t.align 4\n' + '\n\t.align 4\n'.join(S))
         print('gen.py: %d cases, %d stubs, address scan: %d sites explained, 0 unexplained' % (len(cs), len(S), len(notes)))
@@ -403,6 +410,7 @@ def main(argv):
     open(os.path.join(od, 'game.bin'), 'wb').write(g)
     json.dump([dict(id=i, name=c['name'], entry=c['entry'], in_len=len(c['inp']), out_len=c['out_len'], rec=c['rec'], n=c['n'], tags=c['tags']) for i, c in enumerate(cs)],
               open(os.path.join(od, 'cases.json'), 'w'), indent=0)
+    open(os.path.join(od, 'case_hash.txt'), 'w').write(case_hash + '\n')
     print('gen.py: cases.bin %d bytes (%d cases, hash %s), game.bin %d bytes' % (len(hdr) + len(stubs) + len(body), len(cs), h[:8].hex(), len(g)))
     return 0
 
