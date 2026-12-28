@@ -2162,3 +2162,8 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   case) and Python-model cases (checked against the stub in ee.py). PCSX2: FPU sweeps and game groups equal to ee.py. The
   self-check is recorded against that PCSX2 run (selfcheck --record now takes only results of the current cases.bin).
   Build A's USB path is the default console ELF (build/hwfloat/hwfloat.elf).
+- 2026-12-28: every live port row rechecked under the hardware model (one run per recipe: fun_0020ed00, libgraph, libvu0,
+  libc, libtimer, gss; --record). All rows verified before still verify; the 13 libvu0 rows now record +vu0-hardware
+  (7 with validated inputs, mul_low runs left out). sceVu0OuterProduct (0x1034A8) moves from pending to verified;
+  sceVu0ViewScreenMatrix (0x104320) verifies with the mul.s/add.s fix. Still pending: 0x103588, 0x103740 (op_vdiv, div_zero,
+  denormal_out), 0x104148 (op_vdiv, mul_low), FUN_00309CA0, FUN_00309D70.
