@@ -2147,3 +2147,10 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   The host build was right (-ffp-contract=off). Fix: the products and the sum through vmul/vadd (CodeWarrior then emits
   no fused op; #pragma fp_contract off and STDC FP_CONTRACT OFF are ignored by it). Focused rerun: 0 differences on three
   seeds, verified on validated-rule inputs (mul_low runs left out).
+- 2026-12-28: exact floats for the port (docs/PORT.md 'Exact floats'): port/ps2rt/eefloat.c (ee.py's FPU semantics in integer
+  C; scripts/eefloat_test.py: equal to ee.py on 100000 pairs per op; in the hwfloat self-check) and `make -C port exact`
+  (every game unit -msoft-float, float libcalls renamed per object to __ee_ or __nat_). Measured EXACT=all against native on
+  the attract (4410 frames) and practice (6790) routes: GS local memory equal in every frame; arena state differs only in
+  effect/stage-object task floats (1-4 ulp) from frame 2297; all differing ops are add/sub (the guard-bit adder) in drawing
+  and effect code, none in damage, rolls, movement or AI; run time +0.3%. PORT_HASHLOG_MASK and PORT_EEFLOAT_LOG added for
+  the measurement. native-fight passes under the hardware ee.py (practice 47 same, attract 40 same).

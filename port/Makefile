@@ -23,6 +23,26 @@ HOSTFLAGS := -std=gnu11 -m32 -D_FILE_OFFSET_BITS=64 -D_TIME_BITS=64 -fno-pie -O2
 LDFLAGS   := -m32 -no-pie -rdynamic -Wl,-Ttext-segment=0x40000000
 LDLIBS    := -lm -lSDL3
 
+# exact floats (docs/PORT.md 'Exact floats'): `make -C port exact [EXACT=all]` builds build/port-exact/kofxi with every game unit
+# compiled -msoft-float (each float operation a libgcc call; the float calling convention is then the same in every unit) and the
+# calls renamed per object: units in config/port_exact_units.txt (every unit with EXACT=all) to port/ps2rt/eefloat.c's EE-exact
+# __ee_ functions, the others to its __nat_ wrappers (the port's native arithmetic); doubles and their conversions native in both
+FLOATS ?= native
+ifeq ($(FLOATS),exact)
+GAMECC := $(filter-out -msse2 -mfpmath=sse,$(GAMECC)) -msoft-float
+EXACT_UNITS := $(if $(filter all,$(EXACT)),,$(shell grep -v '^\#' $(R)/config/port_exact_units.txt 2>/dev/null))
+SFOPS := addsf3 subsf3 mulsf3 divsf3 negsf2 eqsf2 nesf2 ltsf2 lesf2 gtsf2 gesf2 unordsf2 fixsfsi fixunssfsi fixsfdi fixunssfdi \
+         floatsisf floatunsisf floatdisf floatundisf
+DFOPS := extendsfdf2 truncdfsf2 adddf3 subdf3 muldf3 divdf3 negdf2 eqdf2 nedf2 ltdf2 ledf2 gtdf2 gedf2 unorddf2 fixdfsi fixunsdfsi \
+         fixdfdi fixunsdfdi floatsidf floatunsidf floatdidf floatundidf
+floatkind = $(if $(or $(filter all,$(EXACT)),$(filter $(1),$(EXACT_UNITS))),ee,nat)
+FLOATFIX = && objcopy --redefine-syms=$(B)/floatsyms.$(call floatkind,$*.c) $@
+$(B)/floatsyms.ee $(B)/floatsyms.nat: $(R)/port/Makefile
+	@mkdir -p $(B)
+	@{ for o in $(SFOPS); do echo "__$$o __ee_$$o"; done; for o in $(DFOPS); do echo "__$$o __nat_$$o"; done; echo "sqrtf __ee_sqrtf"; } > $(B)/floatsyms.ee
+	@{ for o in $(SFOPS) $(DFOPS); do echo "__$$o __nat_$$o"; done; echo "sqrtf __nat_sqrtf"; } > $(B)/floatsyms.nat
+FLOATDEP = $(B)/floatsyms.ee
+endif
 UNITS  := $(shell cd $(R) && $(PY) scripts/portgen.py units)
 GOBJS  := $(patsubst %.c,$(B)/gobj/%.o,$(UNITS))
 PSRC   := $(wildcard ps2rt/*.c platform/*.c sdk/*.c sdk/pure/*.c cri/*.c net/*.c gs/*.c)
@@ -40,10 +60,10 @@ GENC   := $(GEN)/stubs.c $(GEN)/relocs.c $(GEN)/names.c $(GEN)/attempts.c
 
 all: $(B)/kofxi
 
-$(B)/gobj/%.o: $(R)/%.c $(if $(PROBE),$(B)/probe.list)
+$(B)/gobj/%.o: $(R)/%.c $(if $(PROBE),$(B)/probe.list) $(FLOATDEP)
 	@mkdir -p $(dir $@)
 	@$(CC) $(GAMECPP) -MT $@ -MF $(@:.o=.d) -DPORT_UNIT_$(basename $(notdir $<)) -E $< -o $@.i 2>$@.warn && $(LONGFIX) $@.i $(PROBE_RENAME) && \
-	  $(CC) $(GAMECC) -x cpp-output -c $@.i -o $@ 2>>$@.warn || { grep -A3 'error' $@.warn; exit 1; }
+	  $(CC) $(GAMECC) -x cpp-output -c $@.i -o $@ 2>>$@.warn $(FLOATFIX) || { grep -A3 'error' $@.warn; exit 1; }
 
 # recompiled library functions (scripts/recomp.py; config/port_recomp.tsv): generated C, never committed
 $(GEN)/recomp.c: $(R)/config/port_recomp.tsv $(R)/scripts/recomp.py $(PSRC)
@@ -95,6 +115,9 @@ $(B)/obj/port/probe_gen.o: $(GOBJS) $(R)/scripts/probegen.py
 endif
 FORCE:
 .PHONY: probe FORCE
+exact:
+	$(MAKE) B=$(R)/build/port-exact FLOATS=exact EXACT='$(EXACT)' $(R)/build/port-exact/kofxi
+.PHONY: exact
 
 clean:
 	rm -rf $(B)/obj $(B)/gobj $(GEN) $(B)/kofxi

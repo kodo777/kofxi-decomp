@@ -13,6 +13,7 @@ Run by scripts/test-batch.sh (quick mode when scripts/hwfloat/ or scripts/mipsdi
   3. ee.py on every case (compare.py model, into a scratch file) against the stored result the record names (the hardware run
      since 2026-12-28; PCSX2 before) gives the recorded same /
      differ / no-model counts per group: an ee.py or compare.py change that moves a count must be recorded on purpose.
+  4. port/ps2rt/eefloat.c (the port's EE-exact floats, docs/PORT.md 'Exact floats') still equals ee.py: scripts/eefloat_test.py.
 Prerequisites (local, never in git): orig/SLPS_256.60, tools/ps2dev (objdump for the scan), build/hwfloat/cases.bin and the
 result named in the record; missing -> exit 3 with the reason (test-batch prints it as a note).
 """
@@ -78,11 +79,13 @@ def main(argv):
         print('# hwfloat selfcheck: recorded case list %s, %s, %d groups (%d same, %d differ, %d no model)' % (h, os.path.basename(res), len(cur), tot[1], tot[2], tot[3]))
         return 0
     want = k['groups']; bad = []
+    t = subprocess.run([sys.executable, '-I', 'scripts/eefloat_test.py', '20000'], capture_output=True, text=True)
+    if t.returncode: bad.append('scripts/eefloat_test.py: port/ps2rt/eefloat.c differs from ee.py: ' + ' | '.join(l for l in t.stdout.split('\n') if 'differ' in l and not ' 0 differ' in l)[:400])
     for gname in sorted(set(want) | set(cur)):
         if want.get(gname) != cur.get(gname):
             bad.append('%s: records/same/differ/no model %s, recorded %s' % (gname, '/'.join(map(str, cur.get(gname, ()))) or 'absent', '/'.join(map(str, want.get(gname, ()))) or 'absent'))
-    if bad: fail(bad + ['(an ee.py or compare.py change moved these counts: if intended, selfcheck.py --record)'])
-    print('# hwfloat selfcheck: case list %s, address scan clean, ee.py vs %s as recorded (%d same, %d differ, %d no model)' % (h, os.path.basename(res), tot[1], tot[2], tot[3]))
+    if bad: fail(bad + (['(an ee.py or compare.py change moved these counts: if intended, selfcheck.py --record)'] if any(not x.startswith('scripts/eefloat_test.py') for x in bad) else []))
+    print('# hwfloat selfcheck: case list %s, address scan clean, ee.py vs %s as recorded (%d same, %d differ, %d no model), eefloat.c = ee.py' % (h, os.path.basename(res), tot[1], tot[2], tot[3]))
     return 0
 
 if __name__ == '__main__': sys.exit(main(sys.argv[1:]))

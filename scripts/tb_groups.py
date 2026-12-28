@@ -8,7 +8,7 @@ Mapping: MAP below (a script -> the groups that exercise it). scripts/test-batch
 patches/ or tools/, or the Makefile -> all (unknown to the map: safer to run everything). Other files (src/, docs/, config/, ...) need no
 test-batch scenario.
 Self-checks: scripts/hwfloat/ (the real-hardware float harness, not used by any batch) needs no scenario; a change there, or to
-scripts/mipsdiff/ee.py or config/hwfloat_known.tsv, asks for scripts/hwfloat/selfcheck.py instead (~5 s). The self-checks a change
+scripts/mipsdiff/ee.py, config/hwfloat_known.tsv, port/ps2rt/eefloat.c or scripts/eefloat_test.py, asks for scripts/hwfloat/selfcheck.py instead (~5 s). The self-checks a change
 needs are written to build/test-batch/selfchecks (one name per line), which test-batch.sh reads in quick mode."""
 import os, re, subprocess, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R)
@@ -69,6 +69,7 @@ files = [f for f in git('diff', '--name-only', base, 'HEAD').stdout.split('\n') 
 need = set()
 for f in files:
     if f in ('scripts/mipsdiff/ee.py', 'config/hwfloat_known.tsv'): SELF.add('hwfloat')   # ee.py moves the harness's known counts
+    if f == 'port/ps2rt/eefloat.c': SELF.add('hwfloat')   # the port's EE-exact floats mirror ee.py: the self-check runs eefloat_test.py
     if f == 'scripts/test-batch.sh':
         lines = open(f).read().split('\n'); owner = [None] * (len(lines) + 2); cur = None
         for i, l in enumerate(lines, 1):
@@ -86,6 +87,8 @@ for f in files:
                 gs.add(g)
         say('%s: changed in groups %s' % (f, ','.join(sorted(gs)))); need |= gs
     elif f.startswith('scripts/hwfloat/'):     # the hardware float harness: no batch uses it; its own self-check instead
+        say('%s -> no scenario, hwfloat self-check' % f); SELF.add('hwfloat')
+    elif f == 'scripts/eefloat_test.py':       # the exact-float library's test: part of the hwfloat self-check, no batch uses it
         say('%s -> no scenario, hwfloat self-check' % f); SELF.add('hwfloat')
     elif f.startswith('patches/mwcc-diag/'):   # the diagnostic native's patches: built outside the repo, used by explain.py only
         say('%s -> no scenario' % f)

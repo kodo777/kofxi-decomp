@@ -1,0 +1,2 @@
+# game units built with EE-exact floats by `make -C port exact` (docs/PORT.md 'Exact floats'): paths relative to the repo root,
+# one per line. Empty until the gameplay set is decided (the measurement uses EXACT=all).

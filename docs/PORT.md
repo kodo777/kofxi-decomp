@@ -915,3 +915,64 @@ hash logs; exit 1 names the first differing frame and memory. Negative control: 
 scripts/portdet.sh 60` fails at frame 0. Confirmed 2026-12-24 on two sequential 7200-frame attract runs and two Practice-route
 runs to 4700 (see docs/LOG.md).
 
+
+## Exact floats
+
+Decision (2026-12-28): PS2-exact float semantics for gameplay state (damage, rolls, movement, anything feeding fight outcomes),
+native floats for pure rendering (VU matrices, projection, effects). The shared C is not changed.
+
+Mechanism, built and measured, gameplay set not yet chosen:
+- `make -C port exact [EXACT=all]` builds build/port-exact/kofxi. Every game unit is compiled `-msoft-float` instead of
+  `-msse2 -mfpmath=sse`, so gcc turns each float operation into a libgcc call (`__addsf3`, `__mulsf3`, `__ltsf2`, `__fixsfsi`,
+  `__floatsisf`, ...). The calling convention is then the same in every game unit: under -msoft-float a float is returned in
+  eax, not in st(0). Mixing hard- and soft-float units would break every float-returning call between them; no port runtime
+  function returns a float to game C, and `sqrtf` is renamed too.
+- After compiling, `objcopy --redefine-syms` renames the calls per object: a unit in config/port_exact_units.txt (every unit with
+  EXACT=all) gets port/ps2rt/eefloat.c's `__ee_` functions, every other unit its `__nat_` wrappers (native SSE arithmetic under
+  the port's MXCSR, as today). Doubles and their conversions are native in both, `sqrtf` is `__ee_sqrtf` (CodeWarrior inlines
+  sqrtf as sqrt.s) or `__nat_sqrtf`.
+- eefloat.c is integer code with ee.py's semantics, operation by operation: the guard-bit adder, truncated mul/div/sqrt,
+  denormals as zero, exponent 255 ordinary, saturation, x/0 = +-Fmax, cvt.w.s saturation, compares with -0 == +0.
+  scripts/eefloat_test.py compares it with ee.py (random, edge and cancellation operands; part of the hwfloat self-check, so an
+  ee.py change that eefloat.c does not follow fails it).
+- Limits:
+  - The hardware multiplier is sometimes one lower, and div/sqrt one higher (rules mul_low, op_vdiv: no exact model yet; harness v2).
+  - CodeWarrior's fused mula.s/madd.s become two calls. The result is the same except for an overflowing product (madd_fused).
+  - CodeWarrior's own unsigned conversions are modelled from C semantics (`__ee_fixunssfsi`, `__ee_floatunsisf`).
+- `PORT_EEFLOAT_LOG=FILE` (measurement): every `__ee_` operation also computes the native result. At exit it writes one line per
+  call site where they differed (return address, operation, count, first and last frame; addr2line names the function).
+  `PORT_HASHLOG_MASK=1` makes the per-frame hash log ignore host code and stack addresses, so two binaries compare.
+
+Measurement (2026-12-28, EXACT=all against the native build, the two native-fight routes):
+
+| route | frames | GS local memory | arena (host addresses masked) | ops differing (all add/sub) |
+|---|---|---|---|---|
+| attract (CPU fight from ~3727) | 4410 | equal in every frame | differs from frame 2297 in one MB (0x1D00000) | 19 call sites |
+| practice (+ hits) | 6790 | equal in every frame | from frame 2297 (0x1D00000), 3646 (0x900000) | 21 call sites |
+
+- The differing words are float fields of 1-4 ulp:
+  - g_1da4df0's 0x118-byte task entries of effect and stage objects;
+  - heap words near 0x935400 at frames 3646-3647, gone by 4500;
+  - plus leftover stack words in the same entries, shifted because the soft-float build's stack frames differ (not a float result).
+- Every differing op is in drawing or effect code:
+  - screen and vertex coordinates: FUN_003145a0, FUN_00313590, FUN_00319010, FUN_00315700, FUN_00302f50;
+  - the gauge vertices: FUN_0018fcc0, FUN_0018feb0, FUN_0018f8d0, FUN_001900c0;
+  - the y coordinate of FUN_0032f6e0 (gfx_alphaByStageX's caller);
+  - the draw-depth floats of obj_createScriptTask, stage_createObjectTasks and stage_createPanelTasks;
+  - math_rotatePointAroundPivot for effects.
+- No mul, div, conversion or compare differed. No gameplay function (damage, rolls, movement, AI) had a differing op.
+- So within these 4410 + 6790 frames, native floats never diverged gameplay state, and the rendered output is identical.
+- What this does not cover:
+  - The hardware's own mul/div deviations, which no model has yet. The gameplay operands of harness v2 settle those.
+  - Inputs the two routes do not reach.
+- Run time: 141.9 s (exact) against 141.5 s (native) for the attract route; the rasterizer dominates.
+
+Proposal: build every game unit -msoft-float, and list the gameplay units in config/port_exact_units.txt, e.g.:
+- the actor/damage/hit files;
+- rand_unitFloat's callers;
+- com_ script ops;
+- bullet_ movement and the practice code.
+
+Leave the drawing units on `__nat_`. A unit whose float output feeds both gameplay and drawing goes exact. The cost is nil
+at this measurement, so "exact unless known rendering" is also viable and the safer default. A port_fixes-style census
+(scripts/hwcensus.py's pattern: function names by prefix and callers) can draft the list for review.

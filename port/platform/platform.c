@@ -139,17 +139,30 @@ static void fps_log(void)
 }
 
 /* PORT_HASHLOG=FILE (determinism checks, docs/PORT.md 'Determinism'): one line per frame, the frame number and a 64-bit hash of
-   each 1 MB of the arena (0x100000-0x2000000, 31 chunks) and of the scratchpad, then of GS local memory (4 x 1 MB), taken at the vsync before anything else runs */
+   each 1 MB of the arena (0x100000-0x2000000, 31 chunks) and of the scratchpad, then of GS local memory (4 x 1 MB), taken at the vsync before anything else runs.
+   PORT_HASHLOG_MASK=1 hashes every 32-bit word holding a host code address (0x40000000-0x41FFFFFF) or a host stack address
+   (0x6F000000-0x6FFFFFFF) as 0, so two different binaries (e.g. native and exact floats, docs/PORT.md 'Exact floats') compare */
 static void hash_log(void)
 {
     static FILE *f; static int on = -1;
     if (on < 0) { const char *e = getenv("PORT_HASHLOG"); on = 0; if (e) { f = fopen(e, "w"); if (!f) { port_log("cannot write %s", e); exit(2); } on = 1; } }
+    static int mask = -1;
     if (!on) return;
+    if (mask < 0) { const char *m = getenv("PORT_HASHLOG_MASK"); mask = m && *m == '1'; }
     fprintf(f, "%u", port_frames);
     for (unsigned c = 0; c <= 31; c++) {
         const unsigned long long *w = (const unsigned long long *)(c < 31 ? 0x100000 + c * 0x100000ul : 0x70000000ul);
         unsigned n = (c < 31 ? 0x100000 : 0x4000) / 8; unsigned long long h = 0x9E3779B97F4A7C15ull;
-        for (unsigned i = 0; i < n; i++) h = (h ^ w[i]) * 0x100000001B3ull + i;
+        for (unsigned i = 0; i < n; i++) {
+            unsigned long long v = w[i];
+            if (mask) {
+                unsigned lo = (unsigned)v, hi = (unsigned)(v >> 32);
+                if ((lo >> 25) == 0x20 || (lo >> 24) == 0x6F) lo = 0;
+                if ((hi >> 25) == 0x20 || (hi >> 24) == 0x6F) hi = 0;
+                v = (unsigned long long)hi << 32 | lo;
+            }
+            h = (h ^ v) * 0x100000001B3ull + i;
+        }
         fprintf(f, " %016llx", h);
     }
     {   /* GS local memory: 4 MB in 4 chunks */
