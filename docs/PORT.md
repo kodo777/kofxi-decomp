@@ -1195,10 +1195,28 @@ truncate at every step). So the port keeps the float division.
   - the original's product goes straight to cvt.w.s (`int_only`, CodeWarrior's unsigned conversion included);
   - the recorded run has no mismatch in that order.
 - Covered products are listed apart, not counted.
-- With a clean record (rolls and the pair) the gameplay headline would be 0 on both routes.
+- **First console run (SCPH-50000, 2026-12-28, n = 1..1024): rolls do differ.**
+  - fs = x: 128 mismatches, all x = 0.5 exactly (r = 500000) with n = 2 mod 4 and n >= 514. For example 0.5 * 514 comes out
+    256.99998 instead of 257, the known low result of exact products with a power-of-two fs.
+  - fs = n: 13 mismatches at 9 n (541, 559, 611, 629 x2, 637, 683 x2, 819, 899 x3, 913).
+  - bullet_cmdCreateEffect's pair: both orders equal the model.
+  - That run kept only the last mismatching r per n, so its record is not used.
+- **Every product of a rand result in the original takes fs = the multiplier.** A scan traced 77 products to
+  rand_unitFloat, rand_gameUnitFloat and rand_nextTableFloat; the multipliers are integer constants, script values or
+  counts, including 1536 and -10 in stage weather particles.
+- So the suite now runs n = 1..2048 and records every mismatch with the console's product bits: n, r, order, bits, up to
+  ROLL_EXC = 256 per case. Overflow and per-n count agreement are checked.
+- Applying the list:
+  - `rollcheck.py --record` writes the list (`exc` lines, `exclist N`).
+  - ee.py's mul.s returns the console's bits for a listed (order, n, r) (rule `hw_roll`, hardware).
+  - eefloat.c does the same from a generated sorted list of the fs = n entries, without an order: gcc may swap the operands,
+    and the scan says fs = n everywhere. native-fight against ee.py, which keeps the real order, shows a site where that
+    would be wrong.
+- A roll site converted straight to int then counts as covered, the mismatching products included.
+- PCSX2 plumbing run: 6288384 products per order, 0 mismatches, 165 KB.
 
 Console steps for the roll check:
 1. copy build/hwfloat/roll/hwfloat.elf to the USB stick and run it from wLaunchELF;
-2. bring back mass:/hwfloat_roll_SCPH-50000.bin (16.7 KB) as build/hwfloat/results/hw-roll-SCPH-50000-<date>.bin;
+2. bring back mass:/hwfloat_roll_SCPH-50000.bin (165 KB) as build/hwfloat/results/hw-roll-SCPH-50000-<date>.bin;
 3. `rollcheck.py` it with --record;
 4. then `make native-fight`.

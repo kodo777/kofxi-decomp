@@ -79,10 +79,11 @@ $(RECOMP): $(GEN)/recomp.c
 $(B)/obj/port/%.o: %.c
 	@mkdir -p $(dir $@)
 	$(CC) $(HOSTFLAGS) -c $< -o $@
-# the float table (docs/PORT.md 'Float table'): config/eefloat_table.txt as C for eefloat.c; without the file an empty table
+# the float table (docs/PORT.md 'Float table'): config/eefloat_table.txt (and the roll exceptions, config/eefloat_rolls.txt)
+# as C for eefloat.c; without the file an empty table
 # (every operation the model's). EEFLOAT_TABLE=path in the environment picks another table (tests)
 EET_INC := $(B)/eefloat_table.inc
-$(EET_INC): $(R)/scripts/eefloat_table_c.py $(R)/scripts/mipsdiff/eetable.py $(wildcard $(R)/config/eefloat_table.txt)
+$(EET_INC): $(R)/scripts/eefloat_table_c.py $(R)/scripts/mipsdiff/eetable.py $(wildcard $(R)/config/eefloat_table.txt) $(wildcard $(R)/config/eefloat_rolls.txt)
 	@mkdir -p $(dir $@)
 	python3 -I $(R)/scripts/eefloat_table_c.py $@
 $(B)/obj/port/ps2rt/eefloat.o: ps2rt/eefloat.c $(EET_INC)

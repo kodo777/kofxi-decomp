@@ -2,7 +2,7 @@
 result bits checked, and the instruction forms the 9 libvu0 functions use are decoded from words of the original code.
 Usage: python3 -I scripts/mipsdiff/vu0_test.py   (exit 0 = all pass)"""
 import os, struct, sys
-os.environ['EEFLOAT_TABLE'] = 'none'   # the model's rules alone (the float table is eefloat_test.py's)
+os.environ['EEFLOAT_ROLLS'] = 'none'; os.environ['EEFLOAT_TABLE'] = 'none'   # the model's rules alone (the float table is eefloat_test.py's)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ee
 

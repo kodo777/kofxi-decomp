@@ -13,7 +13,8 @@ may hand the operands over in either order; the original's order (fs, ft) is wor
 instructions (operand_order), and the site counts the products at risk in that order (eefloat.c logs both counts); a site
 whose order is not decided counts the products at risk in either order. A site whose at-risk products are all rolls (an
 integer n <= ROLL_N times a rand_unitFloat output, eefloat.c roll_shaped) and whose original product goes straight to
-cvt.w.s (int_only) is covered by the console's roll check (config/eefloat_rolls.txt) when that found no mismatch.
+cvt.w.s (int_only) is covered by the console's roll check (config/eefloat_rolls.txt with its full exception list, which
+ee.py and eefloat.c apply) when its original order is fs = n.
 Prints the gameplay count first (the headline), its sites, then the other count and its busiest sites. Exit 0; 2 on a bad file."""
 import os, subprocess, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -156,10 +157,12 @@ def main(a):
             if n == 0: Z.append((int(r[2]),) + x[1:]); continue
             if len(r) >= 10 and int(r[9]) == int(r[2]) and sp and int_only(kinds.word, sp[0], sp[1], int(r[5], 16), int(r[6], 16)):
                 # every at-risk product of the site is a roll, (int)(n * x) in the original: the console's roll check decides
-                fsn = o and (integral(int(r[5] if o == 'call' else r[6], 16), 1, 1 << 31) is not None)
-                rec = roll_record(); mis = None if rec is None else (rec[0] if fsn is True and o else rec[1] if o else rec[0] + rec[1])
-                if mis == 0: C.append(x); continue
-                x = x[:5] + (x[5] + ('; a roll: the console\'s roll check %s' % ('not run yet' if rec is None else 'has mismatches')),)
+                # the console's roll check with its full exception list: the port returns the console's product for every
+                # listed (n, r), so a roll converted straight to int is exact; fs = n is the list the port applies
+                import eetable
+                rl = eetable.rolls(); fsn = o == 'call' and integral(int(r[5], 16), 1, 1 << 31) is not None or o == 'reversed' and integral(int(r[6], 16), 1, 1 << 31) is not None
+                if rl and fsn: C.append(x); continue
+                x = x[:5] + (x[5] + ('; a roll: %s' % ('no console roll record with its exception list yet' if not rl else 'fs = rand, the port applies the fs = n list only')),)
         if r[1] == 'mul' and int(r[2]) == 1 and len(r) >= 7:
             # one at-risk product (its operands logged): a pair the roll suite measured in both orders settles it
             a_, b_ = int(r[5], 16), int(r[6], 16); pr = pair_record(); v = pr.get((a_, b_)) or pr.get((b_, a_))
@@ -174,7 +177,7 @@ def main(a):
     g, o = agg(G), agg(O)
     print('   float table, gameplay misses: %d at %d sites (table hits %s)' % (sum(x[0] for x in g), len(G), hits))
     for n, fn, op, fi, la, ab in g: print('     %s %s x%d (frames %s-%s; first operands %s)' % (fn, op, n, fi, la, ab))
-    if C: print('   (covered by the console\'s roll check, config/eefloat_rolls.txt: %d roll products (int)(n * rand) at %s)'
+    if C: print('   (covered by the console\'s roll check and its exceptions, config/eefloat_rolls.txt: %d roll products (int)(n * rand) at %s)'
                 % (sum(x[0] for x in C), ', '.join(sorted({x[1] for x in C}))))
     if P: print('   (measured on the console in both orders, as the model: %s)' % ', '.join('%s %s (%s)' % (x[1], x[2], x[5].split(';')[0]) for x in P))
     if Z: print('   (not counted: %d products at risk only in the other operand order than the original\'s: %s)'

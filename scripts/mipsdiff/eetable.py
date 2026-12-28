@@ -31,7 +31,7 @@ NCIDX = {c: i for i, c in enumerate(NC)}
 TS_LO, TS_HI = -4, 260
 G = (0x3F800000, 0x3F400000, 0x3F000000)                     # 1.0 (also the fall-through), 0.75, 0.5
 ONE, HUNDRED = 0x3F800000, 0x42C80000
-ROLL_N = 1024                                                # the roll check (gen.py troll_stub): multipliers 1..ROLL_N
+ROLL_N = 2048                                                # the roll check (gen.py troll_stub): multipliers 1..ROLL_N
 S1_MAX = 1023                                                # the console's check of (int)(s1 * gfq), s1 = 1..S1_MAX
 NF = 1 + len(NC); NTS = TS_HI - TS_LO
 SIZES = (('div', len(DIVS) * (N_HI - N_LO)), ('hp', HP_HI - HP_LO), ('p9', S0_HI * (D_HI - D_LO)), ('fq', NF * NTS),
@@ -129,6 +129,57 @@ class Table:
             d = integral(b, D_LO, D_HI)
             if d is not None: return self.hw('p9', s0q[a] * (D_HI - D_LO) + d - D_LO, model_mul(a, b))
         return None
+
+# ---- rolls (docs/PORT.md 'Float table', 'Roll check'): the console's products n * x(r) that differ from the model where it
+# matters, x(r) = rand_unitFloat's value (float)r / 1e6 truncated, n = 1..ROLL_N; config/eefloat_rolls.txt `exc` lines
+ROLLS_PATH = os.path.join(R, 'config', 'eefloat_rolls.txt')
+RAND_DIV = F(1000000.0)
+
+def rand_r(x):
+    """r with x == rand_unitFloat's value for r (0..999999), else None"""
+    if x >> 31 or not x & 0x7F800000 and x: return None
+    v = _ee().f2q(x) * 1000000
+    r0 = v.numerator // v.denominator
+    for r in (r0, r0 + 1, r0 - 1):
+        if 0 <= r < 1000000 and model_div(cvt(r), RAND_DIV) == x: return r
+    return None
+
+class Rolls:
+    def __init__(self, path):
+        self.exc = {}; self.n_max = 0; self.source = None; self.listed = None
+        for l in open(path):
+            f = l.split()
+            if not f or f[0].startswith('#'): continue
+            if f[0] == 'result': self.source = f[1]; self.n_max = int(f[5])
+            elif f[0] == 'exclist': self.listed = int(f[1])
+            elif f[0] == 'exc': self.exc[(f[3], int(f[1]), int(f[2]))] = int(f[4], 16)
+    def lookup(self, a, b, ordered=True):
+        """the console's a * b for a roll (fs = a), or None. ordered=False (the port: gcc may swap fs, ft): the fs = n list for
+        either order, as every roll product of the original takes fs = the multiplier"""
+        for fs, ft, sw in ((a, b, False), (b, a, True)):
+            if sw and ordered: break
+            n = integral(fs, 1, self.n_max + 1)
+            if n is not None:
+                r = rand_r(ft)
+                if r is not None: return self.exc.get(('fs=n', n, r))
+        if ordered:
+            n = integral(b, 1, self.n_max + 1)
+            if n is not None:
+                r = rand_r(a)
+                if r is not None: return self.exc.get(('fs=x', n, r))
+        return None
+
+_RL = []
+def rolls():
+    """config/eefloat_rolls.txt's roll exceptions (Rolls), or None (no full console record: needs the exception list);
+    EEFLOAT_ROLLS=path|none overrides"""
+    if not _RL:
+        p = os.environ.get('EEFLOAT_ROLLS', ROLLS_PATH); r = None
+        if p != 'none' and os.path.exists(p):
+            r = Rolls(p)
+            if r.listed is None or r.listed != len(r.exc): r = None      # a record without the full exception list
+        _RL.append(r)
+    return _RL[0]
 
 _T = []
 def table():

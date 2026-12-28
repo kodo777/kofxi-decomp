@@ -820,13 +820,15 @@ def tchain_stub(name, gs, s1max):
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'mipsdiff'))
 from eetable import ROLL_N   # the roll check: every multiplier n = 1..ROLL_N (gameplay rolls are rand_unitFloat() * (float)n)
 ROLL_PER = 64            # n per case
+ROLL_EXC = 256           # exception entries per case (every mismatch: n, r, order, the console's product bits)
 
 def troll_stub(name):
     """(int)(n * x) and (int)(x * n) against the exact floor, for every n of the case, every m = 1..n-1 and r = r0-1, r0, r0+1
     with r0 = ceil(m * 10^6 / n) (0 <= r < 10^6): x is rand_unitFloat's value for r, through the game's soft double as the
     original computes it (cvt.s.w, fptodp, dpdiv by 10^6, dptofp). These are the only x where n * x lands on or just above an
     integer m, the one place a product one ulp off can move the integer. in: (count, 0, 0, 0), (n0, 0, 0, 0); out per n
-    16 bytes: products tested (per order), mismatches n * x (fs = n), mismatches x * n (fs = x), first mismatching r (-1)"""
+    16 bytes: products tested (per order), mismatches n * x (fs = n), mismatches x * n (fs = x), last mismatching r (-1);
+    then the exceptions: (count, overflow, 0, 0) and up to ROLL_EXC entries (n, r, order 0 fs = n / 1 fs = x, product bits)"""
     return """{name}:
 	.set noreorder
 	addiu $29, $29, -160
@@ -843,6 +845,11 @@ def troll_stub(name):
 	move $17, $5
 	lw $18, 16($16)
 	lw $19, 0($16)
+	sll $8, $19, 4
+	addu $8, $8, $17
+	sw $8, 144($29)
+	sw $0, 0($8)
+	sw $0, 4($8)
 	addu $19, $19, $18
 1:	sw $0, 0($17)
 	sw $0, 4($17)
@@ -890,6 +897,8 @@ def troll_stub(name):
 	cvt.s.w $f1, $f1
 	mul.s $f2, $f1, $f0
 	mul.s $f3, $f0, $f1
+	mfc1 $12, $f2
+	mfc1 $13, $f3
 	cvt.w.s $f2, $f2
 	cvt.w.s $f3, $f3
 	mfc1 $10, $f2
@@ -923,12 +932,18 @@ def troll_stub(name):
 	addiu $9, $9, 1
 	sw $9, 4($17)
 	sw $21, 12($17)
+	li $25, 0
+	jal 9f
+	move $24, $12
 8:	beq $11, $8, 5f
 	nop
 	lw $9, 8($17)
 	addiu $9, $9, 1
 	sw $9, 8($17)
 	sw $21, 12($17)
+	li $25, 1
+	jal 9f
+	move $24, $13
 5:	b 3b
 	addiu $21, $21, 1
 6:	b 2b
@@ -947,7 +962,24 @@ def troll_stub(name):
 	lq $23, 128($29)
 	jr $31
 	addiu $29, $29, 160
-""".format(name=name)
+9:	lw $14, 144($29)
+	lw $15, 0($14)
+	sltiu $9, $15, {emax}
+	beqz $9, 10f
+	sll $9, $15, 4
+	addu $9, $9, $14
+	sw $18, 16($9)
+	sw $21, 20($9)
+	sw $25, 24($9)
+	sw $24, 28($9)
+	addiu $15, $15, 1
+	jr $31
+	sw $15, 0($14)
+10:	lw $15, 4($14)
+	addiu $15, $15, 1
+	jr $31
+	sw $15, 4($14)
+""".format(name=name, emax=ROLL_EXC)
 
 # single gameplay products a miss report left undecided (scripts/eefloat_misses.py): (a, b, the site), measured in both orders
 ROLL_PAIRS = ((0x477F9C00, 0x40000000, 'bullet_cmdCreateEffect'),)    # 65436.0, 2.0
@@ -985,7 +1017,7 @@ def roll_cases():
     for n0 in range(1, ROLL_N + 1, ROLL_PER):
         k = min(ROLL_PER, ROLL_N + 1 - n0)
         inp = struct.pack('<I', k) + b'\0' * 12 + struct.pack('<4I', n0, 0, 0, 0)
-        out.append(dict(name='r.roll.%d' % n0, stub='troll', inp=inp, out_len=16 * k, rec=16, n=k, tags=['roll']))
+        out.append(dict(name='r.roll.%d' % n0, stub='troll', inp=inp, out_len=16 * k + 16 + 16 * ROLL_EXC, rec=16, n=k, tags=['roll']))
     return out, S
 
 def table_cases():

@@ -36,7 +36,7 @@ VU0_VALIDATED = 'hardware'  # 2026-12-28: the real-hardware harness run (SCPH-50
 # The VU_EDGE rules the hardware run confirmed (status 'hardware'); a check whose original meets any other rule is recorded pending
 # "depends on unvalidated VU0 rule X", not verified. The rules the run corrected were changed to the hardware behaviour first.
 VU0_VALIDATED_RULES = {'exp255_in', 'denormal_in', 'overflow', 'exp255_out', 'rz_ne_rn', 'addsub_align',
-                       'madd_fused', 'zero_sign', 'sqrt_negative', 'op_vftoi', 'op_vopm', 'hw_table'}
+                       'madd_fused', 'zero_sign', 'sqrt_negative', 'op_vftoi', 'op_vopm', 'hw_table', 'hw_roll'}
 VU_EDGE = {
     # status: 'hardware' confirmed by the hardware run as modelled; 'hardware-corrected' the run disagreed and the model now does what
     # the hardware did (confirmed after the change); 'open' not settled (the reason in the text); counts: docs/PORT.md
@@ -56,12 +56,19 @@ VU_EDGE = {
     'op_vftoi':      ('hardware', 'VFTOI0/4/12/15: fs * 2^(0/4/12/15) truncated toward zero, saturated to +-0x7FFFFFFF/0x80000000; the flags are left as they were'),
     'op_vmfir':      ('open',     'VMFIR from vi0: the dest fields get 0 (VI0 reads 0; VI1-15 not modelled) (not in the hardware run)'),
     'op_vopm':       ('hardware', 'VOPMULA/VOPMSUB (outer product: x = fs.y*ft.z, y = fs.z*ft.x, z = fs.x*ft.y; OPMSUB rounds the product first like MSUB): every hardware difference is a mul_low product'),
+    'hw_roll':       ('hardware', 'FPU mul.s of a roll, an integer n (fs) times a rand_unitFloat value (ft) or the reverse, listed in the console roll check\'s exceptions (config/eefloat_rolls.txt): the console\'s product'),
     'hw_table':      ('hardware', 'FPU div.s / mul.s with operands in the float table (config/eefloat_table.txt, scripts/mipsdiff/eetable.py): the result the hardware gave for exactly these operands'),
     'div_round':     ('open',     'inexact FPU div.s / rsqrt.s quotient: the hardware gives the quotient rounded toward zero or one higher, depending on both operands (v2 sweep: 11160 of 30000 one higher; round to nearest would agree with 84%; exact quotients stay exact); model not known, here round toward zero'),
     'sqrt_round':    ('open',     'inexact sqrt.s / rsqrt.s / VSQRT root: the hardware gives the root rounded toward zero or one higher, one higher only when the fraction is above 1/2 (v2 sweep: 2357 of 9987); model not known, here round toward zero'),
     'fcr31_flags':   ('open',     'cfc1 of FCR31: the FPU cause/sticky flags (U, O, D, I) are not modelled (reads give C and the bits 24 and 0 only); the hardware sets them (v1 FPU edge records)'),
     'mul_low':       ('open',     'a product whose exact bits below the result lsb are under 2^-8 ulp (ft not a power of two): the hardware multiplier (Booth recoding, truncated reduction; not commutative) gives round toward zero or one lower, here round toward zero'),
 }
+
+
+def _rolls():
+    """the console's roll exceptions (eetable.rolls(): config/eefloat_rolls.txt with its exception list; EEFLOAT_ROLLS overrides)"""
+    import eetable
+    return eetable.rolls()
 
 
 def _table():
@@ -725,6 +732,9 @@ class EE:
                 t = _table()
                 r = t.lookup_mul(F[fs], F[ft]) if t else None
                 if r is not None: self._edge('hw_table'); return r
+                rl = _rolls()
+                r = rl.lookup(F[fs], F[ft]) if rl else None
+                if r is not None: self._edge('hw_roll'); return r
                 self._mulchk(F[fs], F[ft]); return q2f(Q(fs) * Q(ft), (F[fs] ^ F[ft]) >> 31)
             return self.fop(fmul, fd)
         if fn == 3:

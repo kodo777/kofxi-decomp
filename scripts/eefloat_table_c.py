@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """The float table as C for port/ps2rt/eefloat.c (docs/PORT.md 'Float table').
 
-    python3 -I scripts/eefloat_table_c.py OUT.inc [TABLE]    TABLE: default config/eefloat_table.txt (EEFLOAT_TABLE overrides);
+    python3 -I scripts/eefloat_table_c.py OUT.inc [TABLE]    TABLE: default config/eefloat_table.txt (EEFLOAT_TABLE overrides;
+                                                             the roll exceptions: config/eefloat_rolls.txt, EEFLOAT_ROLLS);
                                                              none there: an empty table (EET_PRESENT 0, every lookup misses)
 
 Writes the group constants and codes of scripts/mipsdiff/eetable.py, the exceptions, and the fq index (fq result bits -> first
@@ -40,6 +41,13 @@ def main(a):
     o.append('#define EET_NFQ %d\n' % len(fq))
     o.append(arr('eet_fq_bits', 'uint32_t', ['0x%08Xu' % b for b, _ in fq], 12))
     o.append(arr('eet_fq_idx', 'uint32_t', [i for _, i in fq]))
+    # the console's roll exceptions with fs = the multiplier (config/eefloat_rolls.txt; every roll product of the original takes
+    # fs = n): key n * 1000000 + r, sorted, and the console's product bits
+    rl = T.rolls() if os.environ.get('EEFLOAT_ROLLS', '') != 'none' else None
+    ex = sorted((n * 1000000 + r, v) for (order, n, r), v in (rl.exc.items() if rl else []) if order == 'fs=n')
+    o.append('#define EET_ROLLS %d\n#define EET_ROLL_NMAX %d\n#define EET_NROLL %d\n' % (1 if rl else 0, rl.n_max if rl else 0, len(ex)))
+    o.append(arr('eet_roll_key', 'uint32_t', ['%du' % k for k, _ in ex], 12))
+    o.append(arr('eet_roll_bits', 'uint32_t', ['0x%08Xu' % v for _, v in ex], 12))
     s = ''.join(o)
     if not os.path.exists(a[0]) or open(a[0]).read() != s: open(a[0], 'w').write(s)
     else: os.utime(a[0])      # unchanged: newer than its inputs all the same (make)

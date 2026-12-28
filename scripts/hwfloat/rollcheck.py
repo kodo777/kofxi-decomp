@@ -52,6 +52,20 @@ def per_n(cs, rec):
             t, a, b, first = struct.unpack_from('<3Ii', rec[c['id']], 16 * k); rows.append((n0 + k, t, a, b, first))
     return rows
 
+def exceptions(cs, rec):
+    """every mismatch the console recorded: (n, r, order 0 fs = n / 1 fs = x, the console's product bits); dies when a case's
+    list overflowed or disagrees with its per-n counts"""
+    out = []
+    for c in cs:
+        if 'pair' in c['tags']: continue
+        b = rec[c['id']]; o = 16 * c['n']; cnt, ovf = struct.unpack_from('<2I', b, o)
+        if ovf: die('%s: %d mismatches beyond the exception list (ROLL_EXC)' % (c['name'], ovf))
+        ex = [struct.unpack_from('<4I', b, o + 16 + 16 * k) for k in range(cnt)]
+        per = sum(r[2] + r[3] for r in per_n([c], rec))
+        if per != cnt: die('%s: %d mismatches counted per n, %d in the exception list' % (c['name'], per, cnt))
+        out += ex
+    return out
+
 def pairs(cs, rec):
     """the r.pair case: per (a, b) of gen.py ROLL_PAIRS, the console's a*b, b*a, their cvt.w.s, and the model's product"""
     import eetable as T
@@ -71,16 +85,20 @@ def report(path, record):
     print('rollcheck: %s (%s, %s): n = 1..%d, %d products per order' % (os.path.basename(path), h['model'], h['romver'], rows[-1][0], tot))
     print('  (int)(n * x), fs = n: %d mismatches; (int)(x * n), fs = x: %d mismatches, in %d n' % (sum(r[2] for r in rows), sum(r[3] for r in rows), len(bad)))
     for r in bad[:20]: print('  n %d: n*x %d, x*n %d, first mismatching r %d' % (r[0], r[2], r[3], r[4]))
-    pr = pairs(cs, rec)
+    pr = pairs(cs, rec); ex = exceptions(cs, rec)
+    print('  exception list: %d entries (fs = n %d, fs = x %d)' % (len(ex), sum(1 for e in ex if e[2] == 0), sum(1 for e in ex if e[2] == 1)))
     for a, b, site, ab, ba, iab, iba, m in pr:
         print('  pair %s: %08X * %08X: a*b %08X, b*a %08X (model %08X; %s)' % (site, a, b, ab, ba, m, 'both as the model' if ab == ba == m else 'DIFFERS from the model'))
     if record:
         if not os.path.basename(path).startswith('hw-'): die('%s is not a hardware result (hw-roll-*.bin): nothing recorded' % path)
         with open(OUT, 'w') as o:
             o.write('# The roll check (scripts/hwfloat/rollcheck.py, docs/PORT.md "Float table"): (int)(rand_unitFloat() * n) on the console\n'
-                    '# result, model, romver, case hash, n max, products per order, mismatches fs = n, mismatches fs = x\n')
+                    '# result, model, romver, case hash, n max, products per order, mismatches fs = n, mismatches fs = x; per n the mismatch\n'
+                    '# counts; exc: every mismatch (n, r, order, the console\'s product bits); pair: single products in both orders\n')
             o.write('result %s %s %s %s %d %d %d %d\n' % (os.path.basename(path), h['model'], h['romver'], chash, rows[-1][0], tot, sum(r[2] for r in rows), sum(r[3] for r in rows)))
             for r in bad: o.write('mismatch %d %d %d %d\n' % (r[0], r[2], r[3], r[4]))
+            o.write('exclist %d\n' % len(ex))
+            for n, r_, order, bits in ex: o.write('exc %d %d %s %08X\n' % (n, r_, 'fs=n' if order == 0 else 'fs=x', bits))
             for a, b, site, ab, ba, iab, iba, m in pr: o.write('pair %08X %08X %08X %08X %08X %s\n' % (a, b, ab, ba, m, site))
         print('  recorded in %s' % OUT)
     return 1 if bad or any(not (x[3] == x[4] == x[7]) for x in pr) else 0
@@ -105,7 +123,9 @@ def model(ncases):
                 ok = ab == ba == m; bad += not ok
                 print('  %s: %s %08X * %08X: a*b %08X, b*a %08X, model %08X%s' % (c['name'], site, a, b, ab, ba, m, '' if ok else ' DIFFERS'))
             continue
-        rows = per_n([c], {c['id']: bytes(ram[0x01820000:0x01820000 + c['out_len']])})
+        rec1 = {c['id']: bytes(ram[0x01820000:0x01820000 + c['out_len']])}
+        rows = per_n([c], rec1); ex = exceptions([c], rec1)
+        if ex: print('  %s: exceptions %s' % (c['name'], ' '.join('%d/%d/%s' % (e[0], e[1], 'fs=n' if e[2] == 0 else 'fs=x') for e in ex[:8])))
         for n, t, a, b, first in rows:
             if t != rolls_tested(n) or a or b: bad += 1; print('  n %d: tested %d (expected %d), mismatches %d %d' % (n, t, rolls_tested(n), a, b))
         print('  %s: n %d..%d as the model (%d products per order)' % (c['name'], rows[0][0], rows[-1][0], sum(r[1] for r in rows)))

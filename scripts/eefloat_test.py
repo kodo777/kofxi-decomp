@@ -50,6 +50,17 @@ def table_test(n):
     import eetable as T
     tp = 'build/eefloat/test_table.txt'; inc = 'build/eefloat/test_table.inc'
     if not os.path.exists(tp) or os.path.getmtime(tp) < os.path.getmtime(__file__): synthetic_table(tp)
+    # a synthetic roll record: fs = n exceptions (the port's list) and fs = x ones (ee.py only), bits one below the model
+    rp = os.path.abspath('build/eefloat/test_rolls.txt'); rr = random.Random('rolls'); rex = []
+    for k in range(300):
+        rn, r = rr.randrange(1, T.ROLL_N + 1), rr.randrange(1000000)
+        rex.append(('fs=n' if k % 3 else 'fs=x', rn, r))
+    with open(rp, 'w') as o:
+        o.write('# synthetic roll record (scripts/eefloat_test.py)\nresult synthetic X Y Z %d 0 0 0\nexclist %d\n' % (T.ROLL_N, len(set(rex))))
+        for order, rn, r in sorted(set(rex)):
+            m = T.model_mul(T.cvt(rn), T.model_div(T.cvt(r), T.RAND_DIV)) if order == 'fs=n' else T.model_mul(T.model_div(T.cvt(r), T.RAND_DIV), T.cvt(rn))
+            o.write('exc %d %d %s %08X\n' % (rn, r, order, (m - 1) & 0xFFFFFFFF if m else 0x00000001))
+    os.environ['EEFLOAT_ROLLS'] = rp; T._RL.clear()
     subprocess.run([sys.executable, '-I', 'scripts/eefloat_table_c.py', inc, tp], check=True)
     os.environ['PORT_EEFLOAT_MISS'] = os.path.abspath('build/eefloat/test_miss.txt')
     L = build(inc, 'build/eefloat/eefloat-table.so'); u32 = ctypes.c_uint32
@@ -96,6 +107,19 @@ def table_test(n):
     print('ee.py    %d FPU ops with the table, %d differ' % (len(cases[::3]), d2)); bad += d2
     os.environ['EEFLOAT_TABLE'] = 'none'; T._T.clear()
     if L.__ee_miss_count(1) != hits: print('table    the C counted %d table hits, eetable.py %d' % (L.__ee_miss_count(1), hits)); bad += 1
+    # rolls: the C (unordered, the fs = n list) against eetable.Rolls; ee.py's instruction (ordered) against it
+    RL = T.rolls(); d3 = 0; nr = 0
+    for order, rn, r in sorted(set(rex)) + [('fs=n', rr.randrange(1, T.ROLL_N + 1), rr.randrange(1000000)) for _ in range(200)]:
+        x = T.model_div(T.cvt(r), T.RAND_DIV); nn = T.cvt(rn)
+        for a, b in ((nn, x), (x, nn)):
+            if t.lookup_mul(a, b) is not None or t.lookup_mul(b, a) is not None: continue
+            want = RL.lookup(a, b, ordered=False); want = mul(a, b) if want is None else want
+            nr += 1; d3 += L.__ee_mulsf3(a, b) != want
+            E.fpr[1], E.fpr[2] = a, b; E.vu_edge.clear(); E.cop1(0, 0, 16, 2, 1, 0, 2, 0)()
+            w2 = RL.lookup(a, b); w2 = T.model_mul(a, b) if w2 is None else w2
+            d3 += E.fpr[0] != w2 or bool(E.vu_edge.get('hw_roll')) != (RL.lookup(a, b) is not None)
+    print('rolls    %d roll products (C unordered, ee.py ordered), %d differ' % (nr, d3)); bad += d3
+    os.environ['EEFLOAT_ROLLS'] = 'none'; T._RL.clear()
     # at-risk counting outside the table: the C's miss count against ee.py's div_round / mul_low / sqrt_round
     E = ee.EE(bytearray(0x1000), bytearray(ee.SPR_SIZE)); diff = 0; first = None
     for k, (a, b) in enumerate(operands(random.Random('risk'), n * 8)):

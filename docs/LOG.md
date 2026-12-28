@@ -2218,3 +2218,8 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
 - 2026-12-28: roll suite also measures bullet_cmdCreateEffect's 65436.0 * 2.0 in both orders (gen.py ROLL_PAIRS, case r.pair;
   the original's mul.s fixes ft as the a1+0x90 field but not which value it held). With a clean console record the
   gameplay miss headline is 0 on both native-fight routes. PCSX2 plumbing run clean.
+- 2026-12-28: console roll check (n <= 1024): rolls differ from the model. fs = x: 128 (x = 0.5, n = 2 mod 4, n >= 514);
+  fs = n: 13 at 9 n. A scan of the original finds every product of a rand result with fs = the multiplier (77 sites,
+  multipliers up to 1536). Roll suite extended: n <= 2048, every mismatch recorded with the console's product bits;
+  ee.py (ordered, rule hw_roll) and eefloat.c (fs = n list, unordered) return them; eefloat_test checks both on a synthetic
+  record. Awaiting the second console run; the first run's record (no full list) is not used.

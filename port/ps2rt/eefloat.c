@@ -48,11 +48,11 @@ static void lg_hit(void *ra, const char *op)
    first and last frame, the first operands' bits, and for a product how many were at risk with the call's order as the
    original's (fs, ft) and how many reversed (scripts/eefloat_misses.py picks the original's order per site), and how many
    had a roll's operands (roll_shaped); a first line "# misses N sites M table hits H" */
-static int ms = -1; static FILE *msf; static unsigned long long ms_total, ms_hits, ms_swapped;
+static int ms = -1; static FILE *msf; static unsigned long long ms_total, ms_hits, ms_swapped, ms_rolls;
 static struct { void *ra; const char *op; unsigned n, first, last, nab, nba, nroll; uint32_t a, b; } msite[NSITE]; static unsigned nmsite;
 static void ms_dump(void)
 {
-    fprintf(msf, "# misses %llu sites %u table hits %llu (operands reversed %llu)\n", ms_total, nmsite, ms_hits, ms_swapped);
+    fprintf(msf, "# misses %llu sites %u table hits %llu (operands reversed %llu, roll exceptions %llu)\n", ms_total, nmsite, ms_hits, ms_swapped, ms_rolls);
     for (unsigned i = 0; i < nmsite; i++) fprintf(msf, "%p %s %u %u %u %08X %08X %u %u %u\n", msite[i].ra, msite[i].op, msite[i].n, msite[i].first, msite[i].last, msite[i].a, msite[i].b, msite[i].nab, msite[i].nba, msite[i].nroll);
     fclose(msf);
 }
@@ -267,14 +267,41 @@ static int rand_output(uint32_t x)
     for (r = r0 - 1; r <= r0 + 1; r++) if (r >= 0 && r < 1000000 && ee_divsf3(ee_floatsisf(r), 0x49742400u) == x) return 1;
     return 0;
 }
+static int eet_rand_r(uint32_t x, int32_t *rp)
+{
+    double v = eet_val(x) * 1e6; int32_t r0, r;
+    if (x >> 31 || v >= 1e6) return 0;
+    r0 = (int32_t)v;
+    for (r = r0; r <= r0 + 1; r++) if (r >= 0 && r < 1000000 && ee_divsf3(ee_floatsisf(r), 0x49742400u) == x) { *rp = r; return 1; }
+    if (r0 >= 1 && ee_divsf3(ee_floatsisf(r0 - 1), 0x49742400u) == x) { *rp = r0 - 1; return 1; }
+    return 0;
+}
 static int roll_shaped(uint32_t a, uint32_t b)
 {
     int32_t n;
     return (eet_integral(a, 1, EET_ROLL_N + 1, &n) && rand_output(b)) || (eet_integral(b, 1, EET_ROLL_N + 1, &n) && rand_output(a));
 }
+/* the console's product for a roll the roll check listed (config/eefloat_rolls.txt, fs = the multiplier: every roll product of
+   the original takes that order, so either call order is looked up as fs = n) */
+static int eet_roll(uint32_t a, uint32_t b, uint32_t *res)
+{
+#if EET_ROLLS
+    int32_t n, r; uint32_t key; unsigned lo = 0, hi = EET_NROLL;
+    if (eet_integral(a, 1, EET_ROLL_NMAX + 1, &n) && eet_rand_r(b, &r)) ;
+    else if (eet_integral(b, 1, EET_ROLL_NMAX + 1, &n) && eet_rand_r(a, &r)) ;
+    else return 0;
+    key = (uint32_t)n * 1000000u + (uint32_t)r;
+    while (lo < hi) { unsigned k = (lo + hi) / 2; if (eet_roll_key[k] < key) lo = k + 1; else hi = k; }
+    if (lo < EET_NROLL && eet_roll_key[lo] == key) { *res = eet_roll_bits[lo]; return 1; }
+#else
+    (void)a; (void)b; (void)res;
+#endif
+    return 0;
+}
 #else
 static int eet_lookup_div(uint32_t a, uint32_t b, uint32_t *r) { (void)a; (void)b; (void)r; return 0; }
 static int roll_shaped(uint32_t a, uint32_t b) { (void)a; (void)b; return 0; }
+static int eet_roll(uint32_t a, uint32_t b, uint32_t *res) { (void)a; (void)b; (void)res; return 0; }
 static int eet_lookup_mul(uint32_t a, uint32_t b, uint32_t *r) { (void)a; (void)b; (void)r; return 0; }
 #endif
 
@@ -348,6 +375,7 @@ uint32_t __ee_mulsf3(uint32_t a, uint32_t b)
        and keeps the exact order, so native-fight shows any site where the reversal would be wrong */
     if (eet_lookup_mul(a, b, &r)) HIT();
     else if (eet_lookup_mul(b, a, &r)) { HIT(); if (ms_on()) ms_swapped++; }
+    else if (eet_roll(a, b, &r)) { HIT(); if (ms_on()) ms_rolls++; }
     else { int ab = mul_risk(a, b), ba = mul_risk(b, a); r = ee_mulsf3(a, b); if (ab || ba) MISS2("mul", a, b, ab, ba, ms_on() && roll_shaped(a, b)); }
     CHECK("mul", r, __nat_mulsf3(a, b)); return r;
 }
