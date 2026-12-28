@@ -21,6 +21,7 @@ EXT_BASE, EXT_SIZE = 0x02000000, 0x00100000
 SPR_BASE, SPR_SIZE = 0x70000000, 0x4000
 RETURN = 0x7FFFFFF0          # ra of the call: reaching it ends the run
 FLT_MAX = 0x7FFFFFFF           # EE Fmax: exponent 255 is an ordinary exponent
+OVF = Fraction(2) ** 129        # magnitudes from here on saturate to +-FLT_MAX
 
 # VU0 edge cases (EE.vu_edge counts them per run; mipsdiff reports them with the check). Tags: COP1-assumed = documented for the
 # EE FPU (COP1), assumed for VU; PCSX2-reference = only PCSX2's VU interpreter decides (it is the behaviour reference, decision of
@@ -30,30 +31,32 @@ FLT_MAX = 0x7FFFFFFF           # EE Fmax: exponent 255 is an ordinary exponent
 # (PCSX2's VU interpreter path). 'hardware': the real-PS2 harness (docs/PORT.md, later item). A verified row of a COP2 user records
 # the level it was verified at (method +vu0-pcsx2 / +vu0-hardware), so rows can be upgraded when the level rises.
 VU0_LEVELS = (None, 'pcsx2', 'hardware')
-VU0_VALIDATED = 'pcsx2'     # 2026-12-23: 30 fnstat captures at the main menu (PCSX2, EE interpreter), all MATCH (docs/LOG.md)
-# The VU_EDGE rules those captures exercised and confirmed. A check whose original meets any other rule (user, 2026-12-23) is
-# recorded pending "depends on unvalidated VU0 rule X", not verified; add a rule here only with captures that exercise it.
-VU0_VALIDATED_RULES = {'rz_ne_rn', 'zero_sign', 'addsub_align', 'madd_fused'}   # madd_fused: 3D stage batch 20261223-193538 (docs/LOG.md)
+VU0_VALIDATED = 'hardware'  # 2026-12-28: the real-hardware harness run (SCPH-50000; docs/PORT.md 'Real-hardware float test harness');
+                            # before it: 'pcsx2', 30 fnstat captures at the main menu (2026-12-23)
+# The VU_EDGE rules the hardware run confirmed (status 'hardware'); a check whose original meets any other rule is recorded pending
+# "depends on unvalidated VU0 rule X", not verified. The rules the run corrected were changed to the hardware behaviour first.
+VU0_VALIDATED_RULES = {'exp255_in', 'denormal_in', 'overflow', 'exp255_out', 'rz_ne_rn', 'addsub_align',
+                       'madd_fused', 'zero_sign', 'sqrt_negative', 'op_vftoi', 'op_vopm'}
 VU_EDGE = {
-    'exp255_in':     ('COP1-assumed', 'operand with exponent 255 read as an ordinary number (PCSX2 clamps it to +-0x7F7FFFFF)'),
-    'denormal_in':   ('COP1-assumed', 'denormal operand read as zero, its sign kept (sign: PCSX2-reference)'),
-    'overflow':      ('COP1-assumed', 'result >= 2^129 saturated to +-0x7FFFFFFF (PCSX2: +-0x7F7FFFFF)'),
-    'exp255_out':    ('COP1-assumed', 'result in [2^128, 2^129) kept with exponent 255 (PCSX2 clamps it to +-0x7F7FFFFF)'),
-    'denormal_out':  ('COP1-assumed', 'nonzero result below 2^-126 flushed to signed zero (sign: PCSX2-reference)'),
-    'rz_ne_rn':      ('COP1-assumed', 'inexact result where round toward zero and IEEE round-to-nearest differ in the last bit'),
-    'addsub_align':  ('open',         'add/sub whose smaller operand loses bits in alignment: exact round-toward-zero here; hardware without a full sticky bit could differ'),
-    'madd_fused':    ('PCSX2-reference', 'MADD/MSUB where one rounding would differ from the two used (product rounded first)'),
-    'zero_sign':     ('PCSX2-reference', 'exact zero sum: +0, -0 only for -0 + -0 (IEEE under round toward zero)'),
-    'sqrt_negative': ('COP1-assumed', 'VSQRT of a negative-signed operand gives sqrt(|x|) (I flag not modelled)'),
-    # 2026-12-25: ops added for the stage camera (sceVu0CameraMatrix/DivVector/Normalize, FUN_00309d70); counted on every use, so a
-    # check that runs them stays pending until PCSX2 captures exercise them (docs/PORT.md 'VU0 macro mode in ee.py')
-    'op_vdiv':       ('open',         'VDIV Q = fs.fsf / ft.ftf, rounded toward zero from the exact quotient (op not in the validating captures yet)'),
-    'div_zero':      ('COP1-assumed', 'VDIV by a zero (or denormal) divisor gives +-0x7FFFFFFF, sign of fs xor ft (D flag not modelled; PCSX2: +-0x7F7FFFFF)'),
-    # 2026-12-26: for FUN_00309ca0 (screen-space transform with a clip test on the status flags)
-    'vu_flags':      ('open',         'MAC/status flags read or written by cfc2/ctc2 (vi16 status, vi17 MAC, vi18 clip): set at once by each FMAC result (Z: magnitude 0, -0 included; S: sign bit; U: flushed to zero; O: saturated; fields outside the dest mask cleared), sticky bits 6-11 OR-ed in, VDIV sets D/I; ctc2 vi16 writes the sticky bits only; the hardware pipeline delay is not modelled (PCSX2 interpreter behaviour, not captured yet)'),
-    'op_vftoi':      ('open',         'VFTOI0/4/12/15: fs * 2^(0/4/12/15) truncated toward zero, saturated to +-0x7FFFFFFF/0x80000000 (op not in the validating captures yet)'),
-    'op_vmfir':      ('open',         'VMFIR from vi0: the dest fields get 0 (VI0 reads 0; VI1-15 not modelled) (op not in the validating captures yet)'),
-    'op_vopm':       ('open',         'VOPMULA/VOPMSUB (outer product: x = fs.y*ft.z, y = fs.z*ft.x, z = fs.x*ft.y; OPMSUB rounds the product first like MSUB) (op not in the validating captures yet)'),
+    # status: 'hardware' confirmed by the hardware run as modelled; 'hardware-corrected' the run disagreed and the model now does what
+    # the hardware did (confirmed after the change); 'open' not settled (the reason in the text); counts: docs/PORT.md
+    'exp255_in':     ('hardware', 'operand with exponent 255 read as an ordinary number (PCSX2 clamps it to +-0x7F7FFFFF)'),
+    'denormal_in':   ('hardware', 'denormal operand read as zero, its sign kept'),
+    'overflow':      ('hardware', 'result >= 2^129 saturated to +-0x7FFFFFFF (PCSX2: +-0x7F7FFFFF); MADD/MSUB whose product overflows: the result is that saturated product, whatever ACC holds (hardware-corrected)'),
+    'exp255_out':    ('hardware', 'result in [2^128, 2^129) kept with exponent 255 (PCSX2 clamps it to +-0x7F7FFFFF)'),
+    'denormal_out':  ('open',     'nonzero result below 2^-126 flushed to signed zero; hardware: so for every VADD/VSUB/VMUL edge record, but one VMSUB underflow (1.5*0x00800001 from ACC 0x00800000) gave 0x80000002 (docs/PORT.md)'),
+    'rz_ne_rn':      ('hardware-corrected', 'inexact result where round toward zero and IEEE round-to-nearest differ in the last bit; add/sub round toward zero the guard-bit sum of addq, not the exact sum'),
+    'addsub_align':  ('hardware-corrected', 'add/sub whose smaller operand loses bits in alignment: one guard bit kept, the rest dropped, then round toward zero (addq; 100000/100000 sweep lanes)'),
+    'madd_fused':    ('hardware', 'MADD/MSUB where one rounding would differ from the two used (product rounded first, then the addq sum)'),
+    'zero_sign':     ('hardware', 'exact zero sum: +0, -0 only for -0 + -0 (IEEE under round toward zero)'),
+    'sqrt_negative': ('hardware', 'VSQRT of a negative-signed operand gives sqrt(|x|); the hardware also sets the I flag (status bit 4, sticky bit 10), -0 included, which is not modelled'),
+    'op_vdiv':       ('open',     'VDIV Q = fs.fsf / ft.ftf rounded toward zero; hardware: that or one higher (47 of 784 edge records one higher), like the FPU divider: model not known'),
+    'div_zero':      ('open',     'VDIV by a zero (or denormal) divisor gives +-0x7FFFFFFF, sign of fs xor ft; the hardware run is consistent (read back through the lossy 1.0*Q multiply as 0x7FFFFFFE) but cannot prove it; D/I flags as modelled'),
+    'vu_flags':      ('open',     'MAC/status flags read or written by cfc2/ctc2 (vi16 status, vi17 MAC, vi18 clip): set at once by each FMAC result (Z: magnitude 0, -0 included; S: sign bit; U: flushed to zero; O: saturated; fields outside the dest mask cleared), sticky bits 6-11 OR-ed in, VDIV sets D/I; ctc2 vi16 writes the sticky bits only (hardware: the non-sticky bits follow MAC); FTOI leaves the flags (hardware); not settled: the harness read the flags with non-interlocked cfc2 right after the op, and part of what it saw is the pipeline (docs/PORT.md)'),
+    'op_vftoi':      ('hardware', 'VFTOI0/4/12/15: fs * 2^(0/4/12/15) truncated toward zero, saturated to +-0x7FFFFFFF/0x80000000; the flags are left as they were'),
+    'op_vmfir':      ('open',     'VMFIR from vi0: the dest fields get 0 (VI0 reads 0; VI1-15 not modelled) (not in the hardware run)'),
+    'op_vopm':       ('hardware', 'VOPMULA/VOPMSUB (outer product: x = fs.y*ft.z, y = fs.z*ft.x, z = fs.x*ft.y; OPMSUB rounds the product first like MSUB): every hardware difference is a mul_low product'),
+    'mul_low':       ('open',     'a product whose exact bits below the result lsb are under 2^-8 ulp (ft not a power of two): the hardware multiplier (Booth recoding, truncated reduction; not commutative) gives round toward zero or one lower, here round toward zero'),
 }
 
 
@@ -93,6 +96,38 @@ def f2q(b):
     q = Fraction(m << e) if e >= 0 else Fraction(m, 1 << -e)
     return -q if b >> 31 else q
 
+def addq(a, b, sub=False):
+    """a +- b as the PS2's adder computes it, before rounding (FPU add/sub/adda/suba/madd/msub and the VU0 FMAC adder): the
+    smaller operand is aligned to the larger one's exponent keeping ONE guard bit, the bits below it dropped (no sticky bit), then
+    added exactly; the caller rounds toward zero. Fitted to the real-hardware harness run of 2026-12-28 (SCPH-50000,
+    docs/PORT.md 'Real-hardware float test harness'): all 100000 VADD/VSUB sweep lanes and all FPU add.s/sub.s records; an
+    exact sum rounded toward zero (the model until then, PCSX2's) matched 73%. Denormals read as zero, exponent 255 ordinary."""
+    if sub: b ^= 0x80000000
+    ea, eb = (a >> 23) & 0xFF, (b >> 23) & 0xFF
+    if not ea: return f2q(b)
+    if not eb: return f2q(a)
+    ma, mb = (a & 0x7FFFFF) | 0x800000, (b & 0x7FFFFF) | 0x800000
+    if (eb, mb) > (ea, ma): a, b, ea, eb, ma, mb = b, a, eb, ea, mb, ma
+    small = (mb << 1) >> (ea - eb)
+    t = (-(ma << 1) if a >> 31 else ma << 1) + (-small if b >> 31 else small)
+    e = ea - 151
+    return Fraction(t << e) if e >= 0 else Fraction(t, 1 << -e)
+
+def fadd(a, b, sub=False):
+    """FPU add.s/sub.s (and the add of adda/suba/madd/msub): the hardware adder (addq), rounded toward zero; an exact zero is -0
+    only when both operands are (signed) zeros of negative sign after the subtraction's sign flip (hardware run 2026-12-28:
+    -0 + -0 = -0, also for negative denormals read as -0)"""
+    q = addq(a, b, sub)
+    if q == 0:
+        bb = b ^ 0x80000000 if sub else b
+        za, zb = not (a >> 23) & 0xFF, not (bb >> 23) & 0xFF
+        return 0x80000000 if za and zb and a >> 31 and bb >> 31 else 0
+    return q2f(q)
+
+def fkey(b):
+    """FPU min.s/max.s order: the raw bits as a sign-magnitude integer (hardware run 2026-12-28: a denormal beats 0, +0 beats -0)"""
+    return (b & 0x7FFFFFFF) if not b >> 31 else -(b & 0x7FFFFFFF) - 1
+
 def q2f(q, neg_zero=False):
     """exact value -> float32 bits, rounded toward zero, flushed to zero below FLT_MIN, saturated at FLT_MAX"""
     if q == 0: return 0x80000000 if neg_zero else 0
@@ -111,7 +146,10 @@ def fsqrt(b):
     q = abs(f2q(b))                     # the EE takes the square root of |x|
     if q == 0: return 0
     n, d = q.numerator, q.denominator
-    s = 60
+    # floor(sqrt(q) * 2^s) / 2^s with s chosen so the root keeps >= 40 significant bits before q2f rounds it toward zero (the
+    # floor of a floor is the floor, so this is the exact truncation). A fixed s = 60 (until 2026-12-28) lost the low bits of
+    # roots below ~2^-36 and gave 0 below 2^-60 (sqrt(2^-126) = 2^-63 came out 0): found by the hwfloat PCSX2 run.
+    s = max(0, 40 - (n.bit_length() - d.bit_length()) // 2)
     r = math.isqrt((n << (2 * s)) // d)
     return q2f(Fraction(r, 1 << s))
 
@@ -658,7 +696,8 @@ class EE:
         if rs == 4:
             def mtc1(): F[fs] = G[rt] & M32
             return mtc1
-        if rs == 2: return lambda: S(rt, s32(self.fcc << 23) if fs == 31 else (0x2E30 if fs == 0 else 0))
+        # cfc1: FCR31 bits 24 and 0 read as 1 whatever ctc1 wrote (hardware run 2026-12-28); its flag bits are not modelled
+        if rs == 2: return lambda: S(rt, s32(self.fcc << 23 | 0x01000001) if fs == 31 else (0x2E30 if fs == 0 else 0))
         if rs == 6:
             def ctc1():
                 if fs == 31: self.fcc = (G[rt] >> 23) & 1
@@ -669,8 +708,8 @@ class EE:
         if rs == 20 and fn == 32: return self.fop(lambda: q2f(Fraction(i32(F[fs]))), fd)   # cvt.s.w
         if rs != 16: raise Unsupported('COP1 0x%08X at 0x%X' % (w, pc))
         Q = lambda r: f2q(F[r])
-        if fn == 0: return self.fop(lambda: q2f(Q(fs) + Q(ft)), fd)
-        if fn == 1: return self.fop(lambda: q2f(Q(fs) - Q(ft)), fd)
+        if fn == 0: return self.fop(lambda: fadd(F[fs], F[ft]), fd)
+        if fn == 1: return self.fop(lambda: fadd(F[fs], F[ft], True), fd)
         if fn == 2: return self.fop(lambda: q2f(Q(fs) * Q(ft), (F[fs] ^ F[ft]) >> 31), fd)
         if fn == 3:
             def fdiv():
@@ -691,11 +730,13 @@ class EE:
         if fn in (24, 25, 26, 28, 29, 30, 31):           # adda suba mula madd msub madda msuba
             def accop():
                 a, b = Q(fs), Q(ft)
-                if fn == 24: self.acc = q2f(a + b); return None
-                if fn == 25: self.acc = q2f(a - b); return None
+                if fn == 24: self.acc = fadd(F[fs], F[ft]); return None
+                if fn == 25: self.acc = fadd(F[fs], F[ft], True); return None
                 if fn == 26: self.acc = q2f(a * b, (F[fs] ^ F[ft]) >> 31); return None
-                p = f2q(q2f(a * b, (F[fs] ^ F[ft]) >> 31))
-                r = q2f(f2q(self.acc) + p) if fn in (28, 30) else q2f(f2q(self.acc) - p)
+                p = q2f(a * b, (F[fs] ^ F[ft]) >> 31)
+                # a product that overflows saturates the result with its own sign, whatever ACC holds (hardware run 2026-12-28)
+                if (p & 0x7FFFFFFF) == FLT_MAX and abs(a * b) >= OVF: r = p if fn in (28, 30) else p ^ 0x80000000
+                else: r = fadd(self.acc, p, fn not in (28, 30))
                 if fn in (30, 31): self.acc = r; return None
                 return r
             def g():
@@ -707,8 +748,8 @@ class EE:
                 v = Q(fs); n = math.trunc(v)
                 return (0x7FFFFFFF if n > 0x7FFFFFFF else 0x80000000 if n < -0x80000000 else n & M32)
             return self.fop(cvtw, fd)
-        if fn == 40: return self.fop(lambda: F[fs] if Q(fs) >= Q(ft) else F[ft], fd)
-        if fn == 41: return self.fop(lambda: F[fs] if Q(fs) <= Q(ft) else F[ft], fd)
+        if fn == 40: return self.fop(lambda: F[fs] if fkey(F[fs]) >= fkey(F[ft]) else F[ft], fd)   # max.s: raw-bit order (fkey)
+        if fn == 41: return self.fop(lambda: F[fs] if fkey(F[fs]) <= fkey(F[ft]) else F[ft], fd)   # min.s
         if fn in (48, 50, 52, 54):
             def cmp():
                 a, b = Q(fs), Q(ft)
@@ -785,19 +826,34 @@ class EE:
             ea, eb = (a >> 23) & 0xFF, (b >> 23) & 0xFF
             gap = abs(ea - eb); small = ((b if eb < ea else a) & 0x7FFFFF) | 0x800000
             if gap and small & ((1 << min(gap, 24)) - 1): self._edge('addsub_align')
-        r = qa - qb if sub else qa + qb
+        r = addq(a, b, sub)                              # the hardware adder (one guard bit): addq
         if r == 0:
             self._edge('zero_sign')
             return self._vround(r, bool(qa == 0 and qb == 0 and a >> 31 and sb))   # IEEE under round toward zero: -0 only for -0 + -0
         return self._vround(r, False)
 
-    def _vmul(self, a, b): return self._vround(self._vin(a) * self._vin(b), bool((a ^ b) >> 31))
+    def _mulchk(self, a, b):
+        """count mul_low: a product the hardware multiplier may give one lower than round toward zero (hardware run 2026-12-28:
+        only where the exact product's bits below the result lsb are under 2^-8.5 ulp; never with ft exactly a power of two)"""
+        ea, eb = (a >> 23) & 0xFF, (b >> 23) & 0xFF
+        if not ea or not eb: return
+        mb = (b & 0x7FFFFF) | 0x800000
+        if mb == 0x800000: return
+        p = ((a & 0x7FFFFF) | 0x800000) * mb; low = p.bit_length() - 24
+        if (p & ((1 << low) - 1)) < 1 << (low - 8): self._edge('mul_low')
+
+    def _vmul(self, a, b):
+        self._mulchk(a, b)
+        return self._vround(self._vin(a) * self._vin(b), bool((a ^ b) >> 31))
 
     def _vmadd(self, acc, a, b, sub):
         """ACC +- fs*ft in two roundings: the product is rounded first (PCSX2's interpreter: one float expression, product
         rounded to float before the add; the hardware's order is undocumented)"""
+        self._mulchk(a, b)
         pe = self._vin(a) * self._vin(b); neg = bool((a ^ b) >> 31)
         p = self._vround(pe, neg)
+        if abs(pe) >= OVF:        # an overflowing product saturates the result with its own sign, whatever ACC holds (hardware run 2026-12-28)
+            self._vin(acc); self._vro = 'o'; return p ^ (0x80000000 if sub else 0)
         r = self._vadd(acc, p, sub)
         qa = f2q(acc); fused = q2f(qa - pe if sub else qa + pe)
         if pe and (fused & 0x7FFFFFFF or r & 0x7FFFFFFF) and fused != r: self._edge('madd_fused')

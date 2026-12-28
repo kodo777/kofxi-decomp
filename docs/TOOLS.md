@@ -773,12 +773,14 @@ Measured over the 93 headless items of the 2026-12-21 night: Sonnet median 1.4M 
 
 ## Real-hardware float harness (scripts/hwfloat/; 2026-12-28)
 A test ELF that runs the 9 libvu0 functions, VU0 edge cases, last-bit sweeps, EE FPU cases and the soft double on the PS2, in
-PCSX2 and in ee.py from the same stubs and inputs: `build.sh [MODEL]` (needs tools/ps2dev, `build.sh --unpack`), `pcsx2run.py
---close`, `compare.py model`, `compare.py A.bin B.bin [--only PREFIX] [--show N]`. Layout, cases, findings and the console steps:
+PCSX2 and in ee.py from the same stubs and inputs: `build.sh [--with-b] [MODEL]` (needs tools/ps2dev, `build.sh --unpack`;
+hwfloat.elf is build A, the launcher's USB drivers, which wrote the SCPH-50000 result; --with-b adds hwfloat-B.elf), `pcsx2run.py
+--close [--console[=A|B]]`, `compare.py model`, `compare.py A.bin B.bin [--only PREFIX] [--show N]`. Layout, cases, findings and the console steps:
 docs/PORT.md 'Real-hardware float test harness'. Build outputs and results stay in build/hwfloat/ (they hold game bytes).
 Self-check (`scripts/hwfloat/selfcheck.py`, ~5 s; `--record` after a deliberate change): gen.py's case-list hash equals
 config/hwfloat_known.tsv's, the address scan is clean, build/hwfloat/cases.bin was built from that case list, and ee.py run on every
-case against the stored PCSX2 result (named in the record) gives the recorded same/differ/no-model counts per group. test-batch runs
+case against the stored result the record names (the hardware run since 2026-12-28; `--record [RESULT]` picks the latest
+build/hwfloat/results/hw-*.bin, else pcsx2-*.bin) gives the recorded same/differ/no-model counts per group. test-batch runs
 it on every full run and in quick mode when scripts/hwfloat/, scripts/mipsdiff/ee.py or config/hwfloat_known.tsv changed
 (scripts/tb_groups.py maps scripts/hwfloat/ to no batch scenario and writes the self-checks a change needs to
 build/test-batch/selfchecks); a missing local prerequisite (orig/, tools/ps2dev, build/hwfloat/) is a note, not a failure.

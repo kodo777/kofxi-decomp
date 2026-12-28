@@ -161,3 +161,37 @@ port follows PCSX2 (section 3, item 4).
 - With the values passed explicitly (scripts/fnstat/passthrough.tsv), both match. Every float step in them is exact (37.5 and
   |dx| = 97), with no denormals or Inf, and `math_fabsf`'s -0 for 0 converts to 0. So no FPU quirk is involved. Details:
   docs/PORT-STATCHECK.md.
+
+## 5. Real hardware (2026-12-28)
+
+The real-hardware harness (docs/PORT.md 'Real-hardware float test harness'; SCPH-50000) ran every FPU op on edge values and
+sweeps. What it shows for the rules above, each **hardware-confirmed** or **corrected**:
+
+- **cvt.w.s, cvt.s.w** (truncation, saturation) and **the soft double** (all 2012 records): hardware-confirmed.
+- **Exponent 255 is an ordinary number; results >= 2^129 saturate to +-0x7FFFFFFF; denormal operands read as signed zero;
+  x/0 gives +-Fmax:** hardware-confirmed (PCSX2 differs: it clamps to 0x7F7FFFFF).
+- **"Every single-precision operation rounds toward zero": corrected.** Only in part:
+  - add/sub (and the add of madd/msub): the smaller operand keeps **one guard bit** after alignment, the rest is dropped (no
+    sticky bit), then the sum is truncated. When opposite signs lose bits in alignment, the result is one ulp larger in
+    magnitude than the exact sum truncated: 27% of random VU lanes; a host in round-toward-zero gives the exact-sum result,
+    so it is one ulp off there.
+  - mul: the truncated exact product, or **one lower**, the latter only when the bits below the result's last bit are under
+    about 2^-8.5 ulp, exact products included (145 of 101292 lanes). Not commutative (`1.0 * x` can lose a bit, `x * 1.0`
+    cannot). No exact model.
+  - div, sqrt: the truncated exact result, or **one higher** (div 250 of 1184 edge records, sqrt 260); rsqrt one lower or
+    higher. Neither truncation nor round-to-nearest fits. No exact model.
+- **-0 + -0 = -0** (and for negative denormals read as -0): corrected (the earlier model gave +0).
+- **min.s/max.s** compare the raw bits as sign-magnitude integers (a denormal beats 0, +0 beats -0): corrected; the "min/max
+  clamping" helper of section 3 item 3 must do that.
+- **madd.s/msub.s**: the product rounded first (two roundings), then the guard-bit add; a product that overflows gives the
+  saturated product whatever ACC holds. The question of section 2 'Library maths and accumulator ops' is answered: two
+  roundings, not a fused multiply-add.
+- **FCR31** reads bits 24 and 0 as 1.
+
+What this means for the conclusions above: section 3 item 1 (SSE in round-toward-zero with FTZ/DAZ reproduces the EE) holds for
+the conversions and for products that are not near-exact, but **not exactly** for add/sub (guard bit), mul (one lower near exact
+products), div and sqrt (one higher). The damage model (section 2) divides `(float)(tbl + rnd) / 100.0f` and multiplies: its
+0.47% figure assumed truncating division and exact-product truncation, so it is open again for the cases where the PS2 divider
+would round up; the random-roll table is open for products whose truncated value is an exact integer (`(int)` then drops by
+one when the multiplier comes out one lower). Next: a harness v2 with the gameplay operands themselves (every (tbl + rnd) / 100,
+the combo and health factors, K * x for the table's K at the round fractions), which settles them on hardware directly.

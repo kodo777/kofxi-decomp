@@ -2,15 +2,18 @@
 """Self-check of the real-hardware float harness (docs/PORT.md 'Real-hardware float test harness'), ~15 s, no emulator.
 
     python3 -I scripts/hwfloat/selfcheck.py            check; exit 0 ok, 1 failed, 3 skipped (a prerequisite missing: named)
-    python3 -I scripts/hwfloat/selfcheck.py --record   after a deliberate change: write config/hwfloat_known.tsv from the current state
+    python3 -I scripts/hwfloat/selfcheck.py --record [RESULT]   after a deliberate change: write config/hwfloat_known.tsv from the
+                                                         current state, against RESULT (default: the latest hardware result
+                                                         build/hwfloat/results/hw-*.bin, else the latest pcsx2-*.bin)
 
 Run by scripts/test-batch.sh (quick mode when scripts/hwfloat/ or scripts/mipsdiff/ee.py changed, and every full run). Checks:
   1. gen.py's address scan is clean and its case-list hash (stub sources + every case) is the recorded one: a change of the
-     case list is an explicit --record (and then needs a new PCSX2 run: pcsx2run.py, whose result the record names).
+     case list is an explicit --record (and then needs new runs: pcsx2run.py, and the console for a hardware result).
   2. build/hwfloat/cases.bin was built from that case list (its case_hash.txt), so the stored results belong to it.
-  3. ee.py on every case (compare.py model, into a scratch file) against the stored PCSX2 result gives the recorded same /
+  3. ee.py on every case (compare.py model, into a scratch file) against the stored result the record names (the hardware run
+     since 2026-12-28; PCSX2 before) gives the recorded same /
      differ / no-model counts per group: an ee.py or compare.py change that moves a count must be recorded on purpose.
-Prerequisites (local, never in git): orig/SLPS_256.60, tools/ps2dev (objdump for the scan), build/hwfloat/cases.bin and the PCSX2
+Prerequisites (local, never in git): orig/SLPS_256.60, tools/ps2dev (objdump for the scan), build/hwfloat/cases.bin and the
 result named in the record; missing -> exit 3 with the reason (test-batch prints it as a note).
 """
 import os, subprocess, sys, tempfile
@@ -43,18 +46,21 @@ def main(argv):
         h = g.stdout.strip()
         k = known() if os.path.exists(KNOWN) else None
         if k is None and not record: fail(['%s missing: run selfcheck.py --record after a PCSX2 run' % KNOWN])
-        res = (k or {}).get('pcsx2_result') if not record else None
+        res = ((k or {}).get('result') or (k or {}).get('pcsx2_result')) if not record else None
         if record:
-            cands = sorted(f for f in os.listdir(os.path.join(D, 'results')) if f.startswith('pcsx2-') and f.endswith('.bin')) if os.path.isdir(os.path.join(D, 'results')) else []
-            if not cands: skip('no build/hwfloat/results/pcsx2-*.bin to record (scripts/hwfloat/pcsx2run.py --close)')
-            res = os.path.join(D, 'results', cands[-1])
+            rd = os.path.join(D, 'results'); files = sorted(os.listdir(rd)) if os.path.isdir(rd) else []
+            arg = [a for a in sys.argv[1:] if a != '--record']
+            cands = arg or [os.path.join(rd, f) for f in files if f.startswith('hw-') and f.endswith('.bin')][-1:] or \
+                [os.path.join(rd, f) for f in files if f.startswith('pcsx2-') and f.endswith('.bin')][-1:]
+            if not cands: skip('no build/hwfloat/results/hw-*.bin or pcsx2-*.bin to record (a console run, or pcsx2run.py --close)')
+            res = cands[0]
         bad = []
         if not record and h != k.get('case_hash'): bad.append('case-list hash %s, recorded %s: the cases changed; if on purpose: build.sh, pcsx2run.py --close, then selfcheck.py --record' % (h, k.get('case_hash')))
         if not os.path.exists(os.path.join(D, 'cases.bin')): skip('build/hwfloat/cases.bin missing (scripts/hwfloat/build.sh)')
         built = open(os.path.join(D, 'case_hash.txt')).read().strip() if os.path.exists(os.path.join(D, 'case_hash.txt')) else '?'
         if built != h: bad.append('build/hwfloat/cases.bin was built from case list %s, the scripts give %s: rerun build.sh (and pcsx2run.py)' % (built, h))
         if bad: fail(bad)
-        if not res or not os.path.exists(res): skip('stored PCSX2 result %s missing' % res)
+        if not res or not os.path.exists(res): skip('stored result %s missing' % res)
         import compare as C
         ee = os.path.join(tmp, 'eepy.bin')
         C.model(ee, quiet=True)
@@ -65,9 +71,9 @@ def main(argv):
     if record:
         with open(KNOWN, 'w') as f:
             f.write('# scripts/hwfloat/selfcheck.py --record: the harness state test-batch checks (docs/PORT.md "Real-hardware float test harness").\n'
-                    '# case_hash: gen.py --hash. pcsx2_result: the stored PCSX2 run (build/, local). group: name, records, same, differ, no model\n'
-                    '# of that result against ee.py. Rewrite only with --record, after a deliberate change.\n')
-            f.write('case_hash\t%s\npcsx2_result\t%s\n' % (h, res))
+                    '# case_hash: gen.py --hash. result: the stored run, hardware (hw-*) or PCSX2 (build/, local). group: name, records,\n'
+                    '# same, differ, no model of that result against ee.py. Rewrite only with --record, after a deliberate change.\n')
+            f.write('case_hash\t%s\nresult\t%s\n' % (h, res))
             for gname, v in cur.items(): f.write('group\t%s\t%d\t%d\t%d\t%d\n' % ((gname,) + v))
         print('# hwfloat selfcheck: recorded case list %s, %s, %d groups (%d same, %d differ, %d no model)' % (h, os.path.basename(res), len(cur), tot[1], tot[2], tot[3]))
         return 0
@@ -76,7 +82,7 @@ def main(argv):
         if want.get(gname) != cur.get(gname):
             bad.append('%s: records/same/differ/no model %s, recorded %s' % (gname, '/'.join(map(str, cur.get(gname, ()))) or 'absent', '/'.join(map(str, want.get(gname, ()))) or 'absent'))
     if bad: fail(bad + ['(an ee.py or compare.py change moved these counts: if intended, selfcheck.py --record)'])
-    print('# hwfloat selfcheck: case list %s, address scan clean, ee.py vs PCSX2 as recorded (%d same, %d differ, %d no model)' % (h, tot[1], tot[2], tot[3]))
+    print('# hwfloat selfcheck: case list %s, address scan clean, ee.py vs %s as recorded (%d same, %d differ, %d no model)' % (h, os.path.basename(res), tot[1], tot[2], tot[3]))
     return 0
 
 if __name__ == '__main__': sys.exit(main(sys.argv[1:]))

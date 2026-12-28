@@ -18,7 +18,8 @@ def check(name, got, want, edges=(), m=None):
 def M(): return ee.EE(bytearray(0x1000), bytearray(ee.SPR_SIZE))
 
 # arithmetic rules (ee.VU_EDGE)
-m = M(); check('1 + 1.5*2^-24 rounds toward zero', m._vadd(f(1.0), f(1.5 * 2 ** -24), 0), f(1.0), ['rz_ne_rn', 'addsub_align'], m)
+# hardware adder (addq, 2026-12-28): 1.5*2^-24 keeps one guard bit (2^-24), so the sum is an exact tie: no rz_ne_rn edge any more
+m = M(); check('1 + 1.5*2^-24 rounds toward zero', m._vadd(f(1.0), f(1.5 * 2 ** -24), 0), f(1.0), ['addsub_align'], m)
 m = M(); check('1 + 2^-24 (a tie, even): no rz/rn edge', m._vadd(f(1.0), f(2 ** -24), 0), f(1.0), [], m)
 check('  ... and rz_ne_rn not counted', 'rz_ne_rn' in m.vu_edge, False)
 m = M(); check('Fmax-ish * 4 saturates at 0x7FFFFFFF', m._vmul(0x7F7FFFFF, f(4.0)), 0x7FFFFFFF, ['overflow'], m)

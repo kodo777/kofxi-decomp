@@ -42,7 +42,7 @@
 
 extern unsigned char cases_bin[], game_bin[];
 extern unsigned int cases_bin_size, game_bin_size;
-#define IRX(n) extern unsigned char n##_irx[]; extern unsigned int n##_irx_size;
+#define IRX(n) extern unsigned char n##_irx[]; extern unsigned int n##_irx_size;   /* build B only (blobs-b.o) */
 IRX(iomanX) IRX(fileXio) IRX(usbd) IRX(bdm) IRX(bdmfs_fatfs) IRX(usbmass_bd)
 #include <fileXio.h>   /* FILEXIO_IRX, the fileXio RPC server id */
 
@@ -53,7 +53,7 @@ IRX(iomanX) IRX(fileXio) IRX(usbd) IRX(bdm) IRX(bdmfs_fatfs) IRX(usbmass_bd)
  *      iop/__precompiled/, build/hwfloat/wle-irx/) and ps2sdk's usbd, loaded in its order (iomanX, fileXio; usbd, bdm,
  *      bdmfs_fatfs, usbmass_bd), all without arguments, then its delay(3) busy wait (~1 s) before the first access. */
 #ifndef USB_MODE
-#define USB_MODE 'B'
+#define USB_MODE 'A'   /* the default since the SCPH-50000 run of 2026-12-28, where A wrote the result */
 #endif
 
 static volatile unsigned int *const mb = (volatile unsigned int *)MAILBOX;

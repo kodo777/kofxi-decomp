@@ -2128,3 +2128,15 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   its ELF loader resets the IOP only with "-r" (setting reboot_iop_elf_load, default 0). Two console builds now: A (no reset,
   no loading, the launcher's drivers via its fileXio server) and B (our reset + wLE's module set, order and delay). PCSX2:
   A reports no fileXio server and stops; B loads all six (start 0), -12 without a stick; memory cards unchanged.
+- 2026-12-28: fourth console run (SCPH-50000, ROMVER 0190JC20030822, wLaunchELF 4.43x_isr, front USB): build A wrote the
+  result (1923424 bytes, all 102 cases; kept in build/hwfloat/results/, local). A is now the default console build
+  (hwfloat.elf; B only with build.sh --with-b). Compared with ee.py and PCSX2 (docs/PORT.md 'Hardware run'): exp255,
+  overflow saturation, denormal inputs, zero signs, conversions and the soft double hardware-confirmed. Corrected in
+  ee.py: the adder keeps one guard bit when it aligns (no sticky bit), then truncates (all 100000 sweep lanes and every
+  FPU add/sub); FPU -0 + -0 = -0; min.s/max.s compare the raw bits; an overflowing madd/msub product gives the
+  saturated product whatever ACC holds; FCR31 bits 24 and 0 read 1; the sqrt.s operand scaling. No exact model found
+  for the multiplier (truncated or one lower near exact products; edge mul_low counts those inputs), the divider and
+  sqrt (truncated or one higher) or VDIV: open. denormal_out (one VMSUB record kept a denormal), div_zero, vu_flags and
+  op_vmfir stay open. ee.VU0_VALIDATED = 'hardware'; every value difference of the run is gated by an open rule.
+  FLOAT-AUDIT.md section 5: "round toward zero" holds only in part; the damage and random-roll figures are open again.
+  Self-check re-recorded against the hardware result (114803 same, 2522 differ, 1208 no model).

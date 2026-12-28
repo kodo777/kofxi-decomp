@@ -264,6 +264,9 @@ documentation (ps2tek's VU pages) covers flags and timing only, not values.
   VMAX/VMINI, VABS, VCLIP, integer ops, cfc2/ctc2 (MAC/status/clip flags and VI registers are not modelled), VCALLMS, bc2.
 - **Rules**, each counted per run when met (`ee.VU_EDGE`; mipsdiff prints the runs of the original that met each one, and the
   row's note lists them, so it is visible which verifications depend on a tagged rule):
+  (These are the tags as first set; since the hardware run of 2026-12-28 each rule's status is `hardware`, `hardware-corrected`
+  or `open`, with the behaviour the hardware showed: table in 'Real-hardware float test harness'. Corrected since: add/sub keep
+  one guard bit (`ee.addq`), an overflowing MADD/MSUB product saturates the result; new: `mul_low`.)
   - `rz_ne_rn` COP1-assumed: results are rounded toward zero (exact value, then truncated); counted when IEEE round-to-nearest
     would give a different last bit (ps2tek on COP1: "the least-significant bit may vary ... not well understood"). PCSX2's
     default VU0 rounding is Chop/Zero too.
@@ -312,6 +315,8 @@ documentation (ps2tek's VU pages) covers flags and timing only, not values.
   (validated-rule inputs): N runs excluded, excluded rules: rule=n,...". If coverage needs an excluded run, the row stays pending
   (the pending note gives the validated-input coverage). Once every excluded rule of a row is in `VU0_VALIDATED_RULES`,
   `portstale.py --check` lists it as `VU0-RULES ... re-check` (informational).
+  Since 2026-12-28 the level is `'hardware'` and VU0_VALIDATED_RULES holds the rules the hardware run confirmed (or confirmed
+  after correction); rows recorded at the pcsx2 level keep their method until they are rechecked.
 - **Status (2026-12-23): level `'pcsx2'`.** 30 fnstat captures at the main menu (build/fnstat/batch-20261223-185804, PCSX2 with
   the EE recompiler off, EE rounding Chop/Zero, VU0 clamping Normal): all MATCH in `mipsdiff.py validate` (43 captures with the
   earlier 13, 0 bad). Confirmed rules: `rz_ne_rn` (9-11 cases per rotation capture: PCSX2 agreed with round toward zero each
@@ -713,7 +718,7 @@ list or other game memory.
   (file offset = address - 0x100000) lists 18, 23, 24 among the ids. Then `mipsdiff.py check fun_0014e3f0 --base
   build/mipsdiff/base.bin --base build/mipsdiff/base-fight.bin --base build/mipsdiff/base-proj.bin --record`.
 
-## Real-hardware float test harness (VU0 + EE FPU; planned 2026-12-23, built and run in PCSX2 2026-12-28)
+## Real-hardware float test harness (VU0 + EE FPU; planned 2026-12-23, built, run in PCSX2 and on an SCPH-50000 2026-12-28)
 Why: the ee.py VU0 model (decision of 2026-12-23: PCSX2's VU interpreter is the reference; rules taken from COP1 docs are tagged
 "documented for COP1, assumed for VU"; Sony's VU manual is not used) and the FPU rules of FLOAT-AUDIT.md rest on PCSX2 where
 nothing public documents the behaviour. A test ELF run on a real PS2 confirms or corrects each tagged rule. Until the VU0 model
@@ -793,6 +798,69 @@ is validated (fnstat captures first, this harness later), the 9 libvu0 host vers
     rounds to nearest there?). To fix in ee.py after the hardware run (84 + 147 records).
   - madd.s/msub.s near Fmax: 6 records where PCSX2's result is 0 or 1 ulp below ee.py's.
   Full table: `compare.py build/hwfloat/results/pcsx2-*.bin build/hwfloat/results/eepy.bin`.
+- **Hardware run (2026-12-28, SCPH-50000, ROMVER 0190JC20030822, launched from wLaunchELF 4.43x_isr, build A: the launcher's
+  USB drivers; result build/hwfloat/results/hw-SCPH-50000-20261228.bin, local).** Same cases.bin hashes as the PCSX2 run.
+  Against the ee.py of that morning: 58831 of 118533 records same; against PCSX2: 49302. Field by field
+  (`compare.py`, and the fits below) the hardware does this:
+  - **Adder (FPU add/sub/adda/suba and the add of madd/msub, VU0 VADD/VSUB and the FMAC accumulate):** the smaller operand
+    is aligned to the larger one's exponent keeping **one guard bit**, the bits below it dropped (no sticky bit), the sum
+    rounded toward zero. This matches all 100000 VADD/VSUB sweep lanes and all FPU add.s/sub.s records; the exact sum rounded
+    toward zero (ee.py and PCSX2) matched 73% of the lanes, the result 1 ulp larger in magnitude in the rest (opposite signs,
+    bits lost in alignment). Zero guard bits: 79%; two: 89%. Now `ee.addq`.
+  - **Multiplier (FPU mul.s, VU0 VMUL and the products of MADD/MSUB/OPM):** the round-toward-zero result or **one lower**,
+    one lower only where the exact product's bits below the result lsb are under 0.0026 ulp (145 of 101292 lanes; 365 lanes
+    that small came out exact). Not commutative: x * 1.0 was exact in all 31 edge lanes, 1.0 * x lost a bit for some
+    mantissas (0xAAAAAB, 0xCCCCCD, 0xFFFFFF, 0xA24260, 0xC9F2CA; not 0x800000, 0x800001, 0xC00000). PCSX2's source says the
+    same (iFPU.cpp, above FPU_MUL: Booth multiplication with Wallace trees, equal to round toward zero or smaller by one; it
+    has no exact model either). Truncated partial-product arrays (AND array, radix-4 Booth, cut at bit T, with a bias) fit at
+    most 100664 of 100781 lanes: no exact model. ee.py keeps round toward zero and counts the products at risk as `mul_low`
+    (open).
+  - **Divider and square root (FPU div.s, sqrt.s; VU0 VDIV):** the round-toward-zero result or **one higher** (div.s 250 of
+    1184 one higher, sqrt.s 260, VDIV 47 of 784); neither round-to-nearest (969 and 1087 of 1184) nor any rounding of the
+    exact value fits. rsqrt.s: one lower or one higher. Model not known (`op_vdiv` open; FPU: FLOAT-AUDIT.md).
+    VSQRT: every Q equal to ee.py's or one lower, which is what the harness's Q readout (`vmulq.w $vf3w, $vf0w, $Q`, 1.0 * Q
+    through the lossy multiplier) does to a right Q: consistent, not proven (a harness v2 reads Q with VADDq from 0).
+  - **Overflow in MADD/MSUB:** a product that overflows gives the saturated product (+-0x7FFFFFFF, its own sign) whatever ACC
+    holds; ee.py added it to ACC (e.g. ACC -Fmax + product +overflow: hardware +Fmax, ee.py 0). Corrected.
+  - **Exponent 255, overflow, denormal inputs, zero signs:** as ee.py modelled them (COP1-assumed until now): exponent 255 is
+    an ordinary exponent in and out (0x7F800000 + 0 = 0x7F800000; PCSX2 clamps), results >= 2^129 saturate to +-0x7FFFFFFF,
+    denormal operands read as signed zero, -0 + -0 = -0. The FPU too, where ee.py gave +0 for -0 + -0 (corrected). Denormal
+    results flush to signed zero in every VADD/VSUB/VMUL edge record, but one VMSUB underflow (ACC 0x00800000 - 1.5 *
+    0x00800001) gave 0x80000002: `denormal_out` stays open.
+  - **FPU min.s/max.s:** compare the raw bits as sign-magnitude integers (a denormal beats 0, +0 beats -0); ee.py compared
+    values. Corrected. VMAX/VMINI (not in ee.py) pass denormals through the same way.
+  - **cvt.w.s, cvt.s.w, VFTOI0/4/12/15, the soft double:** all records as modelled. VFTOI leaves MAC and status as they were.
+  - **FCR31:** bits 24 and 0 read as 1 after `ctc1 $0, $31`; ee.py's cfc1 now returns them (its flag bits are still not
+    modelled).
+  - **Flags:** `ctc2 $0, $vi16` leaves the non-sticky status bits (they follow MAC), as ee.py has it (PCSX2 clears them). VSQRT
+    of a negative operand, -0 included, sets I (status bit 4, sticky bit 10); not modelled. Not settled: the stubs read MAC and
+    status with non-interlocked `cfc2` right after the op, and some of what they saw is the pipeline (e.g. sticky Z/S after a
+    VMADD whose own result is neither); `vu_flags` stays open (harness v2: `cfc2.i` or vnops before the reads).
+  With the corrections, ee.py matches the hardware on every record of AddVector, TransMatrix, CopyVector, CopyMatrix,
+  UnitMatrix, VADD/VSUB (edge and sweep), VFTOI, cvt and the soft double; every record where it still differs meets an open
+  rule (mul_low, op_vdiv, div_zero, denormal_out), so the gate (VU0_VALIDATED = 'hardware', VU0_VALIDATED_RULES) cannot pass
+  a run the hardware would decide differently, as far as this run reaches. The remaining value differences are one ulp (or a
+  few after cancellation) below or above.
+  **VU0 rules after the run** (ee.py VU_EDGE; status `hardware` = confirmed, `hardware-corrected` = the model was changed to
+  the hardware's behaviour and then matched it, `open`):
+
+  | rule | status | hardware |
+  |---|---|---|
+  | exp255_in, exp255_out, overflow, denormal_in, zero_sign | hardware | as modelled (PCSX2 differs: clamps, flushes) |
+  | madd_fused | hardware | product rounded first, then the sum (now with the guard-bit adder) |
+  | op_vftoi, op_vopm | hardware | values as modelled; FTOI leaves the flags; every OPM difference is a mul_low product |
+  | sqrt_negative | hardware | sqrt(abs(x)); the I flag it also sets is not modelled |
+  | addsub_align, rz_ne_rn | hardware-corrected | one guard bit, no sticky, then round toward zero (addq) |
+  | overflow (MADD/MSUB product) | hardware-corrected | an overflowing product gives the saturated product |
+  | denormal_out | open | flush to signed zero, except one VMSUB record (0x80000002) |
+  | op_vdiv | open | round toward zero or one higher |
+  | div_zero | open | consistent (+-0x7FFFFFFF read back as 0x7FFFFFFE through 1.0 * Q) |
+  | mul_low (new) | open | multiplier: round toward zero or one lower |
+  | vu_flags | open | pipeline in the reads; ctc2 vi16 and FTOI as modelled |
+  | op_vmfir | open | not in the run |
+
+  The port: port/sdk/pure/libvu0.c adds with the host's round-toward-zero `a + b` (exact sum), so it does not follow the
+  hardware adder; the libvu0 rows were rechecked against the corrected model (LOG.md 2026-12-28).
 
 ## Speed
 

@@ -2,7 +2,7 @@
 """Real-hardware float harness: the PCSX2 run (docs/PORT.md 'Real-hardware float test harness').
 
     python3 -I scripts/hwfloat/pcsx2run.py [--timeout S] [--close] [--console[=A|B]]
-    (--console: run a console build instead (B by default), through its USB step, and print its screen log)
+    (--console: run a console build instead, A = hwfloat.elf (default) or B = hwfloat-B.elf, through its USB step, and print its screen log)
 
 Starts PCSX2 (flatpak net.pcsx2.PCSX2) on build/hwfloat/hwfloat-pcsx2.elf (the emulator build: no file output compiled in, so
 nothing can reach the emulator's memory card), then, inside the flatpak sandbox (where the PINE socket is; `flatpak enter`),
@@ -52,9 +52,9 @@ def inner(out, timeout, console=False):
 
 def outer(argv):
     cv = [a for a in argv if a.startswith('--console')]   # a console build (A or B; USB output path, no memory-card code)
-    console = bool(cv); v = cv[0].partition('=')[2] or 'B' if cv else ''
+    console = bool(cv); v = cv[0].partition('=')[2] or 'A' if cv else ''
     if v not in ('', 'A', 'B'): die(__doc__)
-    elf = os.path.abspath('build/hwfloat/hwfloat-%s.elf' % v if console else 'build/hwfloat/hwfloat-pcsx2.elf')
+    elf = os.path.abspath(('build/hwfloat/hwfloat.elf' if v == 'A' else 'build/hwfloat/hwfloat-B.elf') if console else 'build/hwfloat/hwfloat-pcsx2.elf')
     if not os.path.exists(elf): die('%s missing: scripts/hwfloat/build.sh' % elf)
     timeout = int(argv[argv.index('--timeout') + 1]) if '--timeout' in argv else 1800
     ini = open(INI).read() if os.path.exists(INI) else ''

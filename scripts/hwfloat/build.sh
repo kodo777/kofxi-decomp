@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Real-hardware float harness: build build/hwfloat/hwfloat-{A,B,pcsx2}.elf (docs/PORT.md 'Real-hardware float test harness').
-#   scripts/hwfloat/build.sh [MODEL]        MODEL goes into the result header and file name (default SCPH-50000)
+# Real-hardware float harness: build build/hwfloat/hwfloat.elf (console) and hwfloat-pcsx2.elf (docs/PORT.md 'Real-hardware float test harness').
+#   scripts/hwfloat/build.sh [--with-b] [MODEL]   MODEL goes into the result header and file name (default SCPH-50000); --with-b also builds
+#                                                 hwfloat-B.elf (IOP reset + wLaunchELF_ISR's USB modules, build/hwfloat/wle-irx/)
 #   scripts/hwfloat/build.sh --unpack       unpack tools/dl/ps2dev-ubuntu-latest.tar.gz into tools/ps2dev/ after checking its sha256
 # The toolchain is the prebuilt ps2dev release (github.com/ps2dev/ps2dev, release "latest", asset ps2dev-ubuntu-latest.tar.gz,
 # 275231997 bytes; approved by the user 2026-12-28, digest taken from the GitHub API). It is used only if tools/ps2dev/.kofxi-sha256
@@ -19,6 +20,7 @@ if [ "${1:-}" = --unpack ]; then
   tar xzf "$TARBALL" -C "$(readlink -f tools)"
   echo "$PS2DEV_SHA256" > "$d/.kofxi-sha256"; echo "unpacked to $d"; exit 0
 fi
+WITH_B=0; [ "${1:-}" = --with-b ] && { WITH_B=1; shift; }
 MODEL=${1:-SCPH-50000}
 [[ $MODEL =~ ^[A-Za-z0-9-]{1,15}$ ]] || die "model '$MODEL': letters, digits and '-', at most 15"
 PS2DEV=$(readlink -f tools/ps2dev 2>/dev/null) || die "tools/ps2dev missing: scripts/hwfloat/build.sh --unpack"
@@ -41,33 +43,41 @@ d10d9b45ffe01347ed91fbc30ee17de569f0fe23a85dd53cb58e6fd73352c9d1  bdmfs_fatfs.ir
 08f5b20c70d1498f8cd735a4803b5f30e09f378a201b739ad0954681bdf1aa23  usbmass_bd.irx
 1c1b42414fb4c894c57a26538074a5d75dc5e8dfe84d79f8bfc28964db8b0504  iomanX.irx
 a40e4b4ba0b5424067ebac533a4fc676f99090e681fc5afba50465248694a94a  fileXio.irx'
-(cd build/hwfloat/wle-irx 2>/dev/null && echo "$WLE_SHA256" | sha256sum -c --quiet -) || die "build/hwfloat/wle-irx/: missing or not the pinned wLaunchELF_ISR modules (docs/PORT.md)"
-# blobs: cases.bin, game.bin and the IOP modules for the USB output
+[ $WITH_B = 0 ] || (cd build/hwfloat/wle-irx 2>/dev/null && echo "$WLE_SHA256" | sha256sum -c --quiet -) || die "build/hwfloat/wle-irx/: missing or not the pinned wLaunchELF_ISR modules (docs/PORT.md)"
+# blobs: cases.bin and game.bin; for build B also the IOP modules for the USB output
 {
   echo '  .section .rodata'
   for f in cases game; do printf '  .align 4\n  .globl %s_bin\n%s_bin:\n  .incbin "%s"\n  .align 2\n  .globl %s_bin_size\n%s_bin_size: .word . - %s_bin\n' $f $f "$(readlink -f $O/$f.bin)" $f $f $f; done
+} > $O/blobs.S
+[ $WITH_B = 0 ] || {
+  echo '  .section .rodata'
   # build B: wLaunchELF_ISR's precompiled modules (build/hwfloat/wle-irx/, local only, pinned below) and ps2sdk's usbd
   for m in iomanX fileXio bdm bdmfs_fatfs usbmass_bd usbd; do
     if [ $m = usbd ]; then f=$PS2SDK/iop/irx/usbd.irx; else f=$(readlink -f build/hwfloat/wle-irx/$m.irx); fi
     printf '  .align 4\n  .globl %s_irx\n%s_irx:\n  .incbin "%s"\n  .align 2\n  .globl %s_irx_size\n%s_irx_size: .word . - %s_irx\n' $m $m "$f" $m $m $m
   done
-} > $O/blobs.S
+} > $O/blobs-b.S
 # the ps2sdk linkfile with the ELF moved to 0x01000000 (0x100000-0x400000 stay free for the game ranges); heap 1 MB
 sed 's/\.text 0x00100000:/.text 0x01000000:/' $PS2SDK/ee/startup/linkfile > $O/linkfile
 grep -q '.text 0x01000000:' $O/linkfile || die "linkfile: .text address not replaced"
 CF="-D_EE -G0 -O2 -Wall -I$PS2SDK/ee/include -I$PS2SDK/common/include"
 $B-gcc -G0 -c $O/blobs.S -o $O/blobs.o
-# three ELFs from the same cases.bin: hwfloat-A.elf and hwfloat-B.elf for the console (result to mass:/ only, never a memory card; A uses the
-# launcher's USB drivers, B resets the IOP and loads wLaunchELF_ISR's) and hwfloat-pcsx2.elf for the emulator (no file output compiled in:
-# pcsx2run.py reads the result over PINE)
-for v in A B pcsx2; do
+[ $WITH_B = 0 ] || $B-gcc -G0 -c $O/blobs-b.S -o $O/blobs-b.o
+rm -f $O/hwfloat-A.elf; [ $WITH_B = 1 ] || rm -f $O/hwfloat-B.elf
+# ELFs from the same cases.bin: hwfloat.elf for the console (build A, the one that worked on the SCPH-50000 on 2026-12-28: no IOP reset,
+# the launcher's USB drivers; result to mass:/ only, never a memory card), optionally hwfloat-B.elf (IOP reset + wLaunchELF_ISR's
+# modules), and hwfloat-pcsx2.elf for the emulator (no file output compiled in: pcsx2run.py reads the result over PINE)
+VARIANTS="A pcsx2"; [ $WITH_B = 0 ] || VARIANTS="A B pcsx2"
+for v in $VARIANTS; do
+  XB=()
   case $v in
-    A|B) elf=$O/hwfloat-$v.elf; X=("-DMODEL=\"$MODEL\"" "-DUSB_MODE='$v'");;
+    A) elf=$O/hwfloat.elf; X=("-DMODEL=\"$MODEL\"" "-DUSB_MODE='A'");;
+    B) elf=$O/hwfloat-B.elf; X=("-DMODEL=\"$MODEL\"" "-DUSB_MODE='B'"); XB=($O/blobs-b.o);;
     pcsx2) elf=$O/hwfloat-pcsx2.elf; X=('-DMODEL="PCSX2"' -DNO_FILE_OUTPUT);;
   esac
   $B-gcc $CF "${X[@]}" -c scripts/hwfloat/harness.c -o $O/harness-$v.o
   $B-gcc -T$O/linkfile -L$PS2SDK/ee/lib -Wl,-zmax-page-size=128 -Wl,--defsym,_heap_size=0x100000 -o $elf \
-    $O/harness-$v.o $O/blobs.o -lfileXio -lpatches -ldebug
+    $O/harness-$v.o $O/blobs.o "${XB[@]}" -lfileXio -lpatches -ldebug
   # layout check: the ELF and its heap below STUB_BASE, nothing below 0x01000000
   end=$($B-nm $elf | awk '$3=="_end"{print $1}')
   [ $((0x$end + 0x100000)) -lt $((0x01800000)) ] || die "$elf: _end 0x$end + heap reaches STUB_BASE"
