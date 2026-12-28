@@ -736,13 +736,13 @@ is validated (fnstat captures first, this harness later), the 9 libvu0 host vers
   must report zero unexplained ones) and checking the patched code against the original by disassembly. The game bytes come from
   the user's own SLPS_256.60 at build time (sha1 checked); nothing from the game is committed.
 - **Output and host side.** One binary result file (header with the build hash and case-list hash; a record per case: id, inputs,
-  outputs, flags) to USB (mass:/), memory card (mc0:/) as fallback. scripts/hwfloat/: `gen.py` (the case list, so the PS2 side does
+  outputs, flags) to USB (mass:/) only. scripts/hwfloat/: `gen.py` (the case list, so the PS2 side does
   no maths of its own), `build.sh` (needs ps2sdk and its gcc: download only after the user approves), `compare.py` (every case
   through ee.py, differences listed by rule tag). The same ELF also runs in PCSX2: hardware vs PCSX2 vs ee.py shows which
   PCSX2-reference rules PCSX2 itself gets wrong. Each tagged rule in this file then becomes "hardware-confirmed (case ids)" or is
   corrected. Run time: under a few minutes (user, 2026-12-23).
 - **Target (user, 2026-12-23):** SCPH-50000, homebrew booted from FMCB (Free McBoot). The ELF is started from FMCB's launcher
-  (uLaunchELF) off USB or the memory card, so results go to mass:/ (USB, preferred) with mc0:/ as fallback. The model is recorded
+  (uLaunchELF) off USB; results go to mass:/ only (2026-12-28: no memory-card fallback, slot 1 is the FMCB card). The model is recorded
   in every result file's header, since results may differ between hardware revisions.
 - **Built (2026-12-28), scripts/hwfloat/.** Toolchain: the prebuilt ps2dev release (github.com/ps2dev/ps2dev, release
   "latest", ps2dev-ubuntu-latest.tar.gz, 275231997 bytes, sha256 291d0876...: from the GitHub API, user-approved), unpacked to
@@ -761,7 +761,8 @@ is validated (fnstat captures first, this harness later), the 9 libvu0 host vers
     leading-zero table; 0x3DB730 its NaN result record, returned by 0x122730/0x122CC8). The scan (every j/jal and lui of the
     copied code) explains all 38 sites, 0 unexplained; the build stops otherwise.
   - `build.sh [MODEL]`: two ELFs from the same cases.bin, loaded at 0x01000000 (ps2sdk linkfile moved; heap 1 MB; layout
-    checked): build/hwfloat/hwfloat.elf for the console (result to mass:/hwfloat_MODEL.bin, else mc0:/HWFLOAT/) and
+    checked): build/hwfloat/hwfloat.elf for the console (result to mass:/hwfloat_MODEL.bin only; no memory-card code at all:
+    memory card slot 1 is the FMCB card, user 2026-12-28; a USB failure is shown on screen and the run stops) and
     hwfloat-pcsx2.elf with no file output compiled in. The ELFs hold game bytes and stay in build/.
   - `pcsx2run.py --close`: runs hwfloat-pcsx2.elf in the flatpak PCSX2 with its current settings (EE interpreter) and reads the
     result over PINE. `compare.py model` runs every case through ee.py (one EE for the run, so flags carry as on the PS2;

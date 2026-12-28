@@ -34,7 +34,7 @@ $B-objcopy -O binary -j .text $O/stubs.elf $O/stubs.bin
 $B-nm $O/stubs.elf | awk '$2 ~ /^[tT]$/' > $O/stubs.sym
 python3 -I scripts/hwfloat/gen.py $O --pack
 
-# blobs: cases.bin, game.bin and the IOP modules for the USB / memory-card output
+# blobs: cases.bin, game.bin and the IOP modules for the USB output
 {
   echo '  .section .rodata'
   for f in cases game; do printf '  .align 4\n  .globl %s_bin\n%s_bin:\n  .incbin "%s"\n  .align 2\n  .globl %s_bin_size\n%s_bin_size: .word . - %s_bin\n' $f $f "$(readlink -f $O/$f.bin)" $f $f $f; done
@@ -45,13 +45,13 @@ sed 's/\.text 0x00100000:/.text 0x01000000:/' $PS2SDK/ee/startup/linkfile > $O/l
 grep -q '.text 0x01000000:' $O/linkfile || die "linkfile: .text address not replaced"
 CF="-D_EE -G0 -O2 -Wall -I$PS2SDK/ee/include -I$PS2SDK/common/include"
 $B-gcc -G0 -c $O/blobs.S -o $O/blobs.o
-# two ELFs from the same cases.bin: hwfloat.elf for the console (result to mass:/ or mc0:/) and hwfloat-pcsx2.elf for the
+# two ELFs from the same cases.bin: hwfloat.elf for the console (result to mass:/ only, never a memory card) and hwfloat-pcsx2.elf for the
 # emulator (no file output compiled in: pcsx2run.py reads the result over PINE)
 for v in console pcsx2; do
   if [ $v = console ]; then elf=$O/hwfloat.elf; X=("-DMODEL=\"$MODEL\""); else elf=$O/hwfloat-pcsx2.elf; X=('-DMODEL="PCSX2"' -DNO_FILE_OUTPUT); fi
   $B-gcc $CF "${X[@]}" -c scripts/hwfloat/harness.c -o $O/harness-$v.o
   $B-gcc -T$O/linkfile -L$PS2SDK/ee/lib -Wl,-zmax-page-size=128 -Wl,--defsym,_heap_size=0x100000 -o $elf \
-    $O/harness-$v.o $O/blobs.o -lfileXio -lmc -lpatches -ldebug
+    $O/harness-$v.o $O/blobs.o -lfileXio -lpatches -ldebug
   # layout check: the ELF and its heap below STUB_BASE, nothing below 0x01000000
   end=$($B-nm $elf | awk '$3=="_end"{print $1}')
   [ $((0x$end + 0x100000)) -lt $((0x01800000)) ] || die "$elf: _end 0x$end + heap reaches STUB_BASE"

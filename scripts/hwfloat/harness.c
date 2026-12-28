@@ -4,9 +4,9 @@
  * cases.bin to STUB_BASE, then for every case copies its input block to IN_BASE, fills OUT_BASE with 0xCD, calls the stub
  * (a0 = IN_BASE, a1 = OUT_BASE) and appends the output block to the result. ee.py (compare.py) runs the same bytes.
  *
- * Result (RESULT_BASE, also written to mass:/ or mc0:/): header 'KXHR', version, case count, the cases.bin hash (game sha1
+ * Result (RESULT_BASE, also written to mass:/ only: never to a memory card, slot 1 being the FMCB card): header 'KXHR', version, case count, the cases.bin hash (game sha1
  * prefix + case-list hash), model, ROMVER, then per case: id, out_len, out bytes (padded to 16).
- * Mailbox (MAILBOX), words: [0] magic 'KXHM', [1] state (1 running, 2 cases done, 3 file written, 4 no file, 5 bad case),
+ * Mailbox (MAILBOX), words: [0] magic 'KXHM', [1] state (1 running, 2 cases done, 3 file written, 4 no file (USB failed, or the emulator build), 5 bad case),
  * [2] unused, [3] result length, [4] cases done. The emulator build (-DNO_FILE_OUTPUT, hwfloat-pcsx2.elf) writes no file at
  * all: scripts/hwfloat/pcsx2run.py reads the result over PINE, and nothing can reach the emulator's memory card.
  */
@@ -19,7 +19,6 @@
 #include <debug.h>
 #include <fileio.h>
 #include <fileXio_rpc.h>
-#include <libmc.h>
 #include <string.h>
 #include <stdio.h>
 #include <unistd.h>
@@ -89,23 +88,6 @@ static int write_mass(const char *path)
     return w == (int)rlen ? 0 : -1;
 }
 
-static int write_mc(const char *name)
-{
-    int fd, r;
-    if (SifLoadModule("rom0:XSIO2MAN", 0, NULL) < 0 || SifLoadModule("rom0:XMCMAN", 0, NULL) < 0 || SifLoadModule("rom0:XMCSERV", 0, NULL) < 0) return -1;
-    if (mcInit(MC_TYPE_XMC) < 0) return -1;
-    int type = 0, free = 0, format = 0;
-    mcGetInfo(0, 0, &type, &free, &format); mcSync(0, NULL, &r);
-    scr_printf("  memory card 1: type %d, %d KB free\n", type, free);
-    if (free >= 0 && free < (int)(rlen / 1024) + 64) { scr_printf("  not enough space (need %u KB)\n", rlen / 1024 + 64); return -1; }
-    mcMkDir(0, 0, "HWFLOAT"); mcSync(0, NULL, &r);
-    mcOpen(0, 0, name, 0x0200 | 0x0002); mcSync(0, NULL, &fd);      /* create, write */
-    if (fd < 0) return -1;
-    mcWrite(fd, res, rlen); mcSync(0, NULL, &r);
-    mcClose(fd); mcSync(0, NULL, NULL);
-    return r == (int)rlen ? 0 : -1;
-}
-
 int main(void)
 {
     char rv[16];
@@ -156,11 +138,14 @@ int main(void)
 #ifdef NO_FILE_OUTPUT
     scr_printf("emulator build: no file written (read over PINE)\n"); mb[1] = 4; for (;;) ;
 #endif
+    /* USB only: memory card slot 1 is the FMCB card on the target console, so nothing is ever written to a memory card */
     const char *where = "mass:/hwfloat_" MODEL ".bin";
-    int ok = write_mass(where);
-    if (ok < 0) { where = "mc0:/HWFLOAT/hwfloat_" MODEL ".bin"; scr_printf("USB failed, trying the memory card\n"); ok = write_mc("HWFLOAT/hwfloat_" MODEL ".bin"); }
-    if (ok == 0) { scr_printf("done: %s (%u bytes)\nYou can switch the console off.\n", where, rlen); mb[1] = 3; }
-    else { scr_printf("FAILED to write the result (USB and memory card)\n"); mb[1] = 4; }
+    if (write_mass(where) == 0) { scr_printf("done: %s (%u bytes)\nYou can switch the console off.\n", where, rlen); mb[1] = 3; }
+    else {
+        scr_printf("\nFAILED: could not write %s.\nNothing was written anywhere (no memory card is used).\n"
+                   "Check the stick (FAT32, MBR, front USB port) and run the ELF again.\n", where);
+        mb[1] = 4;
+    }
     for (;;) ;
     return 0;
 }

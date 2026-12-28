@@ -2096,3 +2096,6 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   emulator's memory card 1 (the PINE "no file" flag arrived after the cases were done, and --close stopped only the flatpak
   launcher). Fixed: the emulator build (hwfloat-pcsx2.elf) has no file output compiled in, and --close uses `flatpak kill`;
   the rerun left both memory cards byte-identical (sha1 before/after).
+- 2026-12-28: hwfloat console ELF writes to USB only (user: memory card slot 1 is the FMCB card): the memory-card fallback and
+  libmc are removed; if mass:/ cannot be written the screen says so (nothing written anywhere) and the run stops. cases.bin is
+  unchanged (same hash), so the PCSX2 and ee.py results stand.
