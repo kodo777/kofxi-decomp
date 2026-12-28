@@ -2,7 +2,8 @@
 # Unattended nightly driver: scripts/overnight.sh [N] (default 150)
 # Loops `scripts/batch.sh N`; each round first runs `batch.sh --tier retry N` when retry rows exist, then `batch.sh <rest of N>` (todo), then,
 # once todo and retry are empty, `batch.sh --tier parked <rest>` (parked phase), and when that is done too `batch.sh --tier naming <rest>`,
-# then `batch.sh --tier members <rest>` (struct member names). On exit 7 (usage limit) it parses "resets [Mon D, ]H[:MM]am|pm (Australia/Melbourne)" from the newest item log,
+# then `batch.sh --tier members <rest>` (struct member names), then `--tier struct` and `--tier permclean` (readability tiers, each
+# up to tonight's cap: NAMING_NIGHT 1 bundle, STRUCT_NIGHT 5 files, PERMCLEAN_NIGHT 5 functions). On exit 7 (usage limit) it parses "resets [Mon D, ]H[:MM]am|pm (Australia/Melbourne)" from the newest item log,
 # sleeps until 5 minutes after that time, and restarts. Exit 10 (claude sign-in/auth failure, scripts/authcheck.py) stops at once with a loud line: no sleep, no restart.
 # If that time is past the runtime cap (e.g. the weekly limit), it does not stop: it keeps
 # the permuter worker on the parked tier until the cap (scripts/permute_only.sh, no Claude calls; the next pre-flight ports score-0 results).
@@ -61,9 +62,19 @@ permute_rest() {
   log "stopping: runtime cap reached (permuter-only time used)"
   code=0   # a normal cap stop: exit 0, not the last batch.sh code (the 7 of the usage limit that led here)
 }
-all_empty() {   # every tier empty: nothing for Claude to do until a new phase or new bundles
+# readability tiers' per-night caps (user decision 2026-12-28: start small, raise after the first morning's review): naming
+# bundles (40 names each), struct files, permclean functions. Counted as this run's `<tier>: ` commits since START, so a
+# restart after a usage limit keeps the night's count.
+NAMING_NIGHT=${NAMING_NIGHT:-1}; STRUCT_NIGHT=${STRUCT_NIGHT:-5}; PERMCLEAN_NIGHT=${PERMCLEAN_NIGHT:-5}
+night_count() { git log --since="@$START" --format=%s | grep -c "^$1: "; }
+cap_left() { local c; c=$(night_count "$1"); echo $(( $2 - c )); }
+tier_open() {   # tier_open TIER TOOL CAP: items left and tonight's cap not reached
+  [ "$(python3 -I "$2" peek)" != none ] && [ "$(cap_left "$1" "$3")" -gt 0 ]
+}
+all_empty() {   # every tier empty (or at tonight's cap): nothing for Claude to do until a new phase, new bundles or the next night
   [ "$(python3 -I scripts/fn.py peek)" = none ] && [ "$(python3 -I scripts/fn.py peek --tier retry)" = none ] && [ "$(python3 -I scripts/fn.py peek --tier parked)" = none ] \
-    && [ "$(python3 -I scripts/naming.py peek)" = none ] && [ "$(python3 -I scripts/membername.py peek)" = none ]
+    && ! tier_open naming scripts/naming.py "$NAMING_NIGHT" && [ "$(python3 -I scripts/membername.py peek)" = none ] \
+    && ! tier_open struct scripts/structtier.py "$STRUCT_NIGHT" && ! tier_open permclean scripts/permcleantier.py "$PERMCLEAN_NIGHT"
 }
 # items the newest batch summary started ([i/N] lines)
 items_run() { grep -c '^\[[0-9]*/[0-9]*\] 0x' "$(ls -t logs/batch-*.txt 2>/dev/null | head -1)" 2>/dev/null || echo 0; }
@@ -86,9 +97,10 @@ while :; do
   fi
   # naming phase: nothing left to match (todo, retry and this phase's parked rows done) -> naming-tier bundles (scripts/naming.py) with what is left of N
   if [ "$code" -eq 0 ] && [ "$left" -gt 0 ] && [ "$(python3 -I scripts/fn.py peek)" = none ] && [ "$(python3 -I scripts/fn.py peek --tier retry)" = none ] \
-     && [ "$(python3 -I scripts/fn.py peek --tier parked)" = none ] && [ "$(python3 -I scripts/naming.py peek)" != none ]; then
-    log "round: nothing left to match, naming tier ($(python3 -I scripts/naming.py status))"
-    run_batch --tier naming "$left"; log "batch.sh --tier naming exited $code"
+     && [ "$(python3 -I scripts/fn.py peek --tier parked)" = none ] && tier_open naming scripts/naming.py "$NAMING_NIGHT"; then
+    nn=$(cap_left naming "$NAMING_NIGHT"); [ "$nn" -gt "$left" ] && nn=$left
+    log "round: nothing left to match, naming tier ($(python3 -I scripts/naming.py status); tonight's cap: $nn of $NAMING_NIGHT bundles left)"
+    run_batch --tier naming "$nn"; log "batch.sh --tier naming exited $code"
     [ "$code" -eq 0 ] && left=$((left - $(grep -c '^\[[0-9]*/[0-9]*\] naming bundle' "$(ls -t logs/batch-*.txt 2>/dev/null | head -1)" 2>/dev/null || echo 0)))
   fi
   # member naming phase: function naming bundles done too -> struct member bundles (scripts/membername.py) with what is left of N
@@ -97,6 +109,18 @@ while :; do
     log "round: function naming done, member naming tier ($(python3 -I scripts/membername.py status))"
     run_batch --tier members "$left"; log "batch.sh --tier members exited $code"
   fi
+  # readability phases (after the matching and naming work): struct fields (scripts/structtier.py), then permuter cleanup
+  # (scripts/permcleantier.py), each up to tonight's cap; one item each per batch.sh item, the gate commits `<tier>: UNIT ...`
+  for rt in struct permclean; do
+    case $rt in struct) rtool=scripts/structtier.py; rcap=$STRUCT_NIGHT;; permclean) rtool=scripts/permcleantier.py; rcap=$PERMCLEAN_NIGHT;; esac
+    if [ "$code" -eq 0 ] && [ "$left" -gt 0 ] && [ "$(python3 -I scripts/fn.py peek)" = none ] && [ "$(python3 -I scripts/fn.py peek --tier retry)" = none ] \
+       && [ "$(python3 -I scripts/fn.py peek --tier parked)" = none ] && tier_open "$rt" "$rtool" "$rcap"; then
+      nn=$(cap_left "$rt" "$rcap"); [ "$nn" -gt "$left" ] && nn=$left
+      log "round: $rt tier ($(python3 -I $rtool status); tonight's cap: $nn of $rcap left)"
+      run_batch --tier "$rt" "$nn"; log "batch.sh --tier $rt exited $code"
+      [ "$code" -eq 0 ] && left=$((left - $(grep -c "^\[[0-9]*/[0-9]*\] $rt item" "$(ls -t logs/batch-*.txt 2>/dev/null | head -1)" 2>/dev/null || echo 0)))
+    fi
+  done
   if [ "$code" -eq 10 ]; then log "!!!!!! STOPPING: claude sign-in/auth failure (batch.sh exit 10; see the batch log above). Not a usage limit, so no sleep or restart. Run \`claude auth login\` or set up the long-lived token (docs/TOOLS.md 'Sign-in for the nightly unit'), then start again !!!!!!"; break; fi
   # re-eligibility rule 3 (2026-12-23): every tier empty with time left -> once per run a new `auto` parked phase if the current one is at least
   # PARKED_PHASE_DAYS (7) old; it reopens rows whose last parked attempt was a gain. If it opens no row, the phase file is put back.
@@ -110,10 +134,10 @@ while :; do
       else git checkout -q -- config/parked_phase.txt; log "automatic parked phase: no row would be reopened (none with a gain), phase $old kept"; fi
     else log "automatic parked phase: $am"; fi
   fi
-  if [ "$code" -eq 0 ] && [ $(( $(date +%s) - START )) -lt "$MAX_RUNTIME" ] && all_empty; then permute_rest "every tier empty (todo, retry, parked phase $(python3 -I scripts/fn.py parked-phase), naming, members) with time left on the cap"; break; fi
+  if [ "$code" -eq 0 ] && [ $(( $(date +%s) - START )) -lt "$MAX_RUNTIME" ] && all_empty; then permute_rest "every tier empty or at tonight's cap (todo, retry, parked phase $(python3 -I scripts/fn.py parked-phase), naming, members, struct, permclean) with time left on the cap"; break; fi
   [ "$code" -eq 7 ] || { log "stopping: exit $code (0 = done; anything but 7 needs a look)"; break; }
   if [ "$restarts" -ge "$MAX_RESTARTS" ]; then log "stopping: $MAX_RESTARTS restarts used"; break; fi
-  ilog=$(ls -t logs/2*-0x*.txt 2>/dev/null | head -1)
+  ilog=$(ls -t logs/2*.txt 2>/dev/null | grep -v '\.verify$' | head -1)   # the newest item log (a function, naming bundle, struct or permclean item)
   wake=$(reset_epoch "$ilog")
   if [ -z "$wake" ]; then log "stopping: exit 7 but no 'resets ...' line in $ilog (not a usage limit?)"; break; fi
   now=$(date +%s)

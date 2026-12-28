@@ -55,12 +55,46 @@ static void init(void)
     }
 }
 
+/* PORT_PROBE_TRACE=FILE (scripts/fntrace.py, the naming tier's runtime evidence): every probed call counted per (function,
+   caller's return address), with its first and last frame; FILE written at exit: `idx<TAB>name<TAB>ra<TAB>calls<TAB>first<TAB>last`.
+   No captures unless PORT_PROBE_DIR is set too. */
+#define TR_N (1u << 16)
+struct tr { unsigned int idx, ra, n, first, last; };
+static struct tr *trt; static const char *trpath; static int trinit; static unsigned int trused;
+static void tr_write(void)
+{
+    FILE *f = fopen(trpath, "w");
+    if (!f) { port_log("probe: cannot write %s", trpath); return; }
+    for (unsigned int i = 0; i < TR_N; i++)
+        if (trt[i].n) fprintf(f, "%u\t%s\t0x%X\t%u\t%u\t%u\n", trt[i].idx, port_probe_names[trt[i].idx], trt[i].ra, trt[i].n, trt[i].first, trt[i].last);
+    fclose(f);
+}
+static void tr_note(unsigned int idx, unsigned int ra)
+{
+    if (!trinit) {
+        trinit = 1; trpath = getenv("PORT_PROBE_TRACE");
+        if (trpath) {
+            if (!(trt = calloc(TR_N, sizeof *trt))) { port_log("probe: out of memory"); exit(2); }
+            atexit(tr_write); port_log("probe: tracing %u functions to %s", port_probe_count, trpath);
+        }
+    }
+    if (!trt) return;
+    unsigned int h = ((idx * 0x9E3779B1u) ^ (ra * 0x85EBCA6Bu)) & (TR_N - 1);
+    while (trt[h].n && (trt[h].idx != idx || trt[h].ra != ra)) h = (h + 1) & (TR_N - 1);
+    if (!trt[h].n) {
+        if (trused >= TR_N - TR_N / 8) return;             /* full: later new pairs are dropped (fntrace reports the count) */
+        trused++; trt[h].idx = idx; trt[h].ra = ra; trt[h].first = port_frames;
+    }
+    trt[h].n++; trt[h].last = port_frames;
+}
+
 int port_probe_enter(unsigned int idx, const unsigned int *args) __attribute__((used));
 int port_probe_enter(unsigned int idx, const unsigned int *args)
 {
     unsigned int i, k = 0, t[10];
     int s;
     if (!pinit) init();
+    tr_note(idx, args[-1]);                                   /* the return address (the trampoline puts it below the copied arguments): the caller */
     if (depth < 64) stackd[depth] = idx;
     depth++;
     if (!dir || port_frames < from_f || port_frames > to_f) return -1;

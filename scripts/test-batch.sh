@@ -4,7 +4,7 @@
 # Quick (default): only the scenario groups the change needs (scripts/tb_groups.py maps the files changed since the last full pass, or since
 # the merge-base with master on a branch, to groups; `none` -> nothing to run, exit 0). --full: every group, permuter workers paused by default,
 # the pass recorded in build/test-batch/last_full.txt (the quick base on master): run it before merging tool changes to master and weekly.
-# Groups (blocks `if tb_group NAME; then` ... `fi  # NAME`): stray restart alias permok parked merge auth overnight permute guards naming members doccommit.
+# Groups (blocks `if tb_group NAME; then` ... `fi  # NAME`): stray restart alias permok parked merge auth overnight permute guards naming members readtier doccommit.
 # A throwaway git worktree of HEAD (build/test-batch/wt, detached) runs the REAL scripts/batch.sh; the stub `claude` on PATH performs one scripted
 # action per item and exits 0. Nothing touches the main checkout: tools/ entries, orig/ (the ELF) and analysis are symlinked READ-ONLY into the worktree, the permuter
 # is disabled (PERM_MIN=101, OPUS_MAX=0, PERM_PARKED_H=0, no build/permuter in the worktree), and at the end the script checks that nothing under the real
@@ -59,7 +59,7 @@ if [ -z "${TB_INNER:-}" ]; then
   MODE=quick; ONLY=; TBB=
   for a in "$@"; do case "$a" in --full) MODE=full;; --quick) MODE=quick;; --only=*) MODE=only; ONLY=${a#--only=};; --base=*) TBB=${a#--base=};;
     --fresh|--clean|--reuse|--keep) ;; *) echo "usage: scripts/test-batch.sh [--quick | --full | --only=GROUP,...] [--base=REF] [--fresh] [--clean]"; exit 2;; esac; done
-  ALLG="stray restart alias permok parked merge auth overnight permute guards naming members doccommit portfix"
+  ALLG="stray restart alias permok parked merge auth overnight permute guards naming members readtier doccommit portfix"
   if [ -n "${TB_LOCKTEST:-}" ] || [ $MODE = full ]; then TB_GROUPS=all; MODE=full
   elif [ $MODE = only ]; then for g in ${ONLY//,/ }; do [[ " $ALLG " == *" $g "* ]] || { echo "unknown group '$g' (groups: $ALLG)"; exit 2; }; done; TB_GROUPS=$ONLY
   else TB_GROUPS=$(python3 -I scripts/tb_groups.py ${TBB:+--base "$TBB"} 2> build/test-batch/groups.why) || { cat build/test-batch/groups.why; exit 2; }
@@ -273,12 +273,19 @@ case "$act" in
             git add "src/$pu.c"; git commit -qm "wip: test pass-through finding" >/dev/null 2>&1;;
   naming)   ctx=$(printf '%s' "$*" | sed -n 's/.*Read \([^ ]*\) and follow.*/\1/p'); out=$(printf '%s' "$*" | sed -n 's/.*proposals to \([^ ]*\) and nothing.*/\1/p')
             a=$(grep -m1 -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | grep -o '0x[0-9a-f]*'); b=$(grep -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | sed -n 2p | grep -o '0x[0-9a-f]*')
-            printf '%s\ttest_namedByStub\tguess\tstub description\n0x1\tbad name\tguess\tx\n%s\ttest_namedAlt\tguess\tsecond caller\n' "$a" "$b" > "$out";;
+            c=$(grep -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | sed -n 3p | grep -o '0x[0-9a-f]*'); d=$(grep -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | sed -n 4p | grep -o '0x[0-9a-f]*')
+            # valid (string: evidence); no evidence column; bad style; Alt; a caller: that is not a caller; a skip line
+            printf '%s\ttest_namedByStub\tlikely\tstring:stub evidence\tstub description\n%s\ttest_noEvidence\tlikely\tno evidence column\n0x1\tbad name\tlikely\tstring:x\tx\n%s\ttest_namedAlt\tlikely\tstring:y\tsecond caller\n%s\ttest_wrongCaller\tlikely\tcaller:tb_noSuchFunction calls it\twrong caller\n%s\tskip\t\t\tno string, caller or trace evidence\n' "$a" "$b" "$c" "$d" "$a" > "$out";;
   members)  ctx=$(printf '%s' "$*" | sed -n 's/.*Read \([^ ]*\) and follow.*/\1/p'); out=$(printf '%s' "$*" | sed -n 's/.*proposals to \([^ ]*\) and nothing.*/\1/p')
             m1=$(grep -o '^## [a-z][A-Za-z0-9]* (0x' "$ctx" | sed -n 1p | awk '{print $2}'); m2=$(grep -o '^## [a-z][A-Za-z0-9]* (0x' "$ctx" | sed -n 2p | awk '{print $2}')
             printf '%s\ttestMemberStub\tguess\tstub description\nzz\tBad_Name\tguess\tx\n%s\tstate\tguess\tclash with an existing member\n' "$m1" "$m2" > "$out";;
   namingedit) ctx=$(printf '%s' "$*" | sed -n 's/.*Read \([^ ]*\) and follow.*/\1/p'); u=$(grep -m1 -o 'src/[A-Za-z0-9_]*\.c' "$ctx")   # one unit: a header edit rebuilds everything
             printf '\n/* edited by the naming agent */\n' >> "${u:-src/symbols.h}";;
+  structok|structbreak|structoutside) ctx=$(printf '%s' "$*" | sed -n 's/.*Read \([^ ]*\) and follow.*/\1/p')
+            case $act in structok) python3 -I scripts/tb_tierstub.py struct-convert "$ctx";; structbreak) python3 -I scripts/tb_tierstub.py struct-break "$ctx";;
+              structoutside) python3 -I scripts/tb_tierstub.py struct-convert "$ctx"; printf '\n/* test: edited by the struct agent */\n' >> include/padslot.h;; esac;;
+  permok|permoutside) ctx=$(printf '%s' "$*" | sed -n 's/.*Read \([^ ]*\) and follow.*/\1/p')
+            python3 -I scripts/tb_tierstub.py "$([ $act = permok ] && echo permclean-ok || echo permclean-outside)" "$ctx";;
   authfail) echo "Invalid API key · Please run /login"; exit 1;;
   fail96)   a=$(printf '%s' "$*" | grep -o '/match-function 0x[0-9a-f]*' | cut -d' ' -f2); u=$(printf 'fun_%08x' $((a)))   # a scored failure, committed like an agent's wip
             python3 -I scripts/fn.py start "$a" >/dev/null 2>&1; python3 -I scripts/fn.py fail "$u" "best 96.0%: test" >/dev/null 2>&1
@@ -1205,7 +1212,11 @@ run_naming() {   # run_naming NAME N "actions" EXPECTED_EXIT
   [ "$rc" = "$want" ] && ok "exit $rc" || bad "exit $rc, expected $want"
 }
 run_naming naming 1 "naming" 0
-git log -1 --format=%s | grep -q "^naming: bundle $NB (.*): 1 renamed, 2 rejected" && ok "naming commit: 1 renamed, 2 rejected (bad style, Alt)" || bad "naming commit: $(git log -1 --format=%s)"
+git log -1 --format=%s | grep -q "^naming: .* (bundle $NB, .*): 1 renamed, 4 rejected, 1 skipped" && ok "naming commit: 1 renamed, 4 rejected (no evidence, bad style, Alt, wrong caller), 1 skipped" || bad "naming commit: $(git log -1 --format=%s)"
+grep -q 'test_noEvidence: no evidence column' build/naming/$NB.result.txt && ok "a proposal without evidence rejected" || bad "no-evidence proposal not rejected: $(grep noEvidence build/naming/$NB.result.txt)"
+grep -q 'test_wrongCaller: caller:tb_noSuchFunction is not a caller' build/naming/$NB.result.txt && ok "a caller: evidence naming a non-caller rejected" || bad "wrong caller not rejected: $(grep wrongCaller build/naming/$NB.result.txt)"
+grep -q '^skipped ' build/naming/$NB.result.txt && ok "skip line recorded" || bad "skip line not recorded"
+grep -q 'renamed .* test_namedByStub (likely; string:stub evidence)' build/naming/$NB.result.txt && ok "the evidence is kept in the result" || bad "evidence not in the result: $(grep namedByStub build/naming/$NB.result.txt)"
 grep -q 'test_namedAlt: Alt name' build/naming/$NB.result.txt && ok "Alt name rejected" || bad "Alt name not rejected: $(grep namedAlt build/naming/$NB.result.txt)"
 grep -B1 -h '^[a-z].*\btest_namedByStub *(' src/*.c | grep -q '^/\* desc: stub description \*/' && ok "desc comment above the renamed function" || bad "no desc comment above test_namedByStub"
 grep -q '^test_namedByStub = ' config/symbol_addrs.txt && ok "rename applied (symbol_addrs)" || bad "test_namedByStub not in config/symbol_addrs.txt"
@@ -1240,6 +1251,50 @@ git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; make -s s
 make -s -j"$(nproc)" verify >/dev/null 2>&1   # the members scenario touched include/actor.h: rebuild every unit in parallel now, not serially in the next batch.sh
 
 fi  # members
+
+if tb_group readtier; then
+# readability tiers (batch.sh --tier struct / permclean; scripts/structtier.py, scripts/permcleantier.py): the stub edits the item, the
+# gate checks the edit set and builds (TIER_NATIVE=0 TIER_PORT=0 here: native-fight and the port build are covered by --full and the
+# port's own checks), then commits `<tier>: UNIT ...` or restores the files and commits only the item's status
+run_readtier() {   # run_readtier TIER ACTION EXPECTED_EXIT
+  local tier=$1 act=$2 want=$3 rc
+  git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; make -s split >/dev/null 2>&1
+  : > "$BASE/actions"; echo "$act" >> "$BASE/actions"
+  if [ "$tier" = struct ]; then
+    [ -f config/struct_items.tsv ] || python3 -I scripts/structtier.py build >/dev/null
+    RID=$(python3 -I scripts/tb_tierstub.py struct-pick) || { bad "struct fixture: no item with a char * base and a scalar access (scripts/tb_tierstub.py struct-pick)"; return; }
+    git add config/struct_items.tsv; git commit -qm "test: struct fixture item first" >/dev/null 2>&1
+    RU=$(awk -F'\t' -v i="$RID" '$1 == i {print $2}' config/struct_items.tsv)
+  else
+    RID=$(python3 -I scripts/permcleantier.py peek); [ "$RID" = none ] && { bad "permclean fixture: no todo function in docs/PERM-CLEANUP.md"; return; }
+    RU=$(python3 -I scripts/fn.py unitof "$RID")
+  fi
+  echo "scenario $tier/$act (item $RID, src/$RU.c)"
+  LAST_OUT=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" TIER_NATIVE=0 TIER_PORT=0 KOFXI_NIGHTLY= T scripts/batch.sh --tier "$tier" 1 2>&1); rc=$?
+  echo "$LAST_OUT" | sed 's/^/    | /' | grep -E 'item|stopped|dirty' | cut -c1-200 | head -6
+  [ "$rc" = "$want" ] && ok "$tier/$act: exit $rc" || bad "$tier/$act: exit $rc (want $want)"
+  [ -z "$(git status --porcelain --untracked-files=no)" ] && ok "$tier/$act: tree clean" || { bad "$tier/$act: tree dirty:"; dirty; }
+}
+run_readtier struct structok 0
+git log -1 --format=%s | grep -q "^struct: $RU 1 accesses -> fields$" && ok "struct commit: $RU 1 accesses -> fields" || bad "struct commit: $(git log -1 --format=%s)"
+grep -q 'struct tb_at_' "src/$RU.c" && ok "the converted access is committed" || bad "src/$RU.c has no converted access"
+awk -F'\t' -v i="$RID" '$1 == i && $4 == "done" && $5 == "1"' config/struct_items.tsv | grep -q . && ok "item $RID done, 1 converted" || bad "item $RID: $(awk -F'\t' -v i="$RID" '$1 == i' config/struct_items.tsv)"
+run_readtier struct structbreak 0
+git log -1 --format=%s | grep -q "^struct: $RU item $RID failed" && ok "struct: a conversion that breaks the match fails, committed as the item's status only" || bad "struct break commit: $(git log -1 --format=%s)"
+git diff --quiet HEAD~1 -- "src/$RU.c" && ok "struct: the breaking edit restored" || bad "struct: src/$RU.c changed by a failed item"
+grep -q 'make verify: FAILED' build/structtier/$RID.result.txt && ok "struct: make verify named in the result" || bad "struct break result: $(head -3 build/structtier/$RID.result.txt)"
+run_readtier struct structoutside 0
+grep -q 'edits outside the item: include/padslot.h' build/structtier/$RID.result.txt && ok "struct: an edit outside the item's files rejected" || bad "struct outside: $(head -2 build/structtier/$RID.result.txt)"
+git diff --quiet HEAD~1 -- include/padslot.h "src/$RU.c" && ok "struct: every touched file restored" || bad "struct outside: files not restored"
+run_readtier permclean permok 0
+git log -1 --format=%s | grep -q "^permclean: $RU .* ($RID)$" && ok "permclean commit: $(git log -1 --format=%s)" || bad "permclean commit: $(git log -1 --format=%s)"
+grep -q "^$RID	.*	done	" config/permclean_attempts.tsv && ok "permclean try recorded done" || bad "permclean attempts: $(tail -1 config/permclean_attempts.tsv)"
+[ "$(python3 -I scripts/permcleantier.py peek)" != "$RID" ] && ok "permclean: the next peek moves on" || bad "permclean peek still $RID"
+run_readtier permclean permoutside 0
+grep -q "changed outside" build/permclean/$RID.result.txt && ok "permclean: an edit outside the function rejected" || bad "permclean outside: $(head -2 build/permclean/$RID.result.txt)"
+git diff --quiet HEAD~1 -- "src/$RU.c" && ok "permclean: the unit restored" || bad "permclean outside: src/$RU.c not restored"
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; make -s split >/dev/null 2>&1
+fi  # readtier
 if tb_group doccommit; then
 # doccommit: the agent COMMITS a MATCHING-TIPS edit, a new docs/ file and one LOG.md line -> the first two saved under build/stray/ and amended
 # out of HEAD (exit 0, tree clean, MATCHING-TIPS as before, no STRAYDOC.md), the appended LOG.md line kept

@@ -13,7 +13,7 @@ port/ps2rt/eefloat.c or scripts/eefloat_test.py, asks for scripts/hwfloat/selfch
 needs are written to build/test-batch/selfchecks (one name per line), which test-batch.sh reads in quick mode."""
 import os, re, subprocess, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R)
-GROUPS = ['stray', 'restart', 'alias', 'permok', 'parked', 'merge', 'auth', 'overnight', 'permute', 'guards', 'naming', 'members', 'doccommit', 'portfix']
+GROUPS = ['stray', 'restart', 'alias', 'permok', 'parked', 'merge', 'auth', 'overnight', 'permute', 'guards', 'naming', 'members', 'readtier', 'doccommit', 'portfix']
 BATCH = [g for g in GROUPS if g != 'permute']   # every group that runs batch.sh (guards: its stale batch.lock check)
 MAP = {
     'scripts/batch.sh': BATCH, 'scripts/fn.py': BATCH, 'scripts/similar.py': BATCH,   # similar.py: fn.py info / brief (the parked-tier prompt)
@@ -23,7 +23,7 @@ MAP = {
     'scripts/mergetier.py': ['merge'], 'scripts/filemerge.py': ['merge'],
     'scripts/authcheck.py': ['auth', 'overnight'],
     'scripts/structguard.py': ['alias'],
-    'scripts/naming.py': ['naming'], 'scripts/membername.py': ['members'],
+    'scripts/naming.py': ['naming'], 'scripts/membername.py': ['members'], 'scripts/structtier.py': ['readtier'], 'scripts/permcleantier.py': ['readtier'], 'scripts/tb_tierstub.py': ['readtier'], 'scripts/layoutcheck.py': ['readtier'], 'scripts/permclean.py': ['readtier'], 'scripts/fntrace.py': ['naming'],
     'scripts/progress.py': ['parked'], 'scripts/diffkind.py': ['restart', 'parked', 'permute'],
     'scripts/claimcheck.py': ['parked'], 'scripts/colortier.py': ['parked', 'permute'], 'scripts/trysrc.py': ['parked'],   # pre-flight hooks tested in parked
     'scripts/permport.py': ['stray'],          # runs in every pre-flight; the stray group is the cheapest full pre-flight

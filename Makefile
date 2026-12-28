@@ -49,7 +49,15 @@ build/assets/%.bin.o: assets/%.bin
 	@mkdir -p $(dir $@)
 	$(OBJCOPY) -I binary -O elf32-tradlittlemips -B mips:5900 $< $@
 
-build/slps.elf: $(OBJS) build/slps.ld scripts/align_pieces.py
+# struct layout rows (config/struct_layout.tsv; scripts/layoutcheck.py, docs/TOOLS.md 'Struct tier'): CodeWarrior compiles their
+# assertions before the link (a row that does not hold is an illegal constant expression); the port build checks them with gcc
+build/layout/mwcc.ok: $(wildcard config/struct_layout.tsv) src/symbols.h $(wildcard include/*.h) scripts/layoutcheck.py scripts/gap.sh
+	@mkdir -p build/layout
+	@python3 -I scripts/layoutcheck.py gen build/layout/check_mwcc.c
+	@scripts/gap.sh $(CCBUILD) build/layout/check_mwcc.c build/layout/check_mwcc.o $(CFLAGS) > build/layout/check_mwcc.log 2>&1 || { cat build/layout/check_mwcc.log; echo "struct layout check (CodeWarrior) FAILED: config/struct_layout.tsv"; exit 1; }
+	@touch $@
+
+build/slps.elf: $(OBJS) build/slps.ld scripts/align_pieces.py build/layout/mwcc.ok
 	python3 -I scripts/align_pieces.py $(ASMOBJS)   # asm pieces: alignment from their start, empty sections 1 (no SUBALIGN on .main)
 	$(LD) -m elf32ltsmip --no-check-sections -T build/slps.ld -T build/undefined_syms_auto.txt -T build/undefined_funcs_auto.txt -Map build/slps.map -o $@
 

@@ -6,7 +6,8 @@ and the checked application of its proposals.
                                                       after the highest (build/naming/ID.* files are never reused)
   python3 -I scripts/naming.py peek                    next bundle id with status todo (or `none`)
   python3 -I scripts/naming.py context ID              write build/naming/ID.md (the agent's input) and print its path
-  python3 -I scripts/naming.py apply ID FILE           validate the proposals in FILE (addr<TAB>name<TAB>confidence<TAB>reason), rename
+  python3 -I scripts/naming.py apply ID FILE           validate the proposals in FILE (addr<TAB>name<TAB>confidence<TAB>evidence<TAB>reason,
+                                                      or addr<TAB>skip<TAB><TAB><TAB>missing; evidence_problem()), rename
                                                       with fn.py, make split + make verify; commit, or restore every touched file to HEAD
                                                       on failure. Only batch.sh runs it (KOFXI_NAMING_APPLY=1); needs a clean tree.
   python3 -I scripts/naming.py status                  bundles per status
@@ -15,6 +16,7 @@ and the checked application of its proposals.
 Bundles: matched queue rows still named FUN_xxxxxxxx, labelled with a subsystem (the most common prefix of the named functions within
 two calls, else of the nearest named function by address), ordered scene, hud/gfx, cam first (docs/PASS-PLAN.md), then by address."""
 import collections, glob, os, re, struct, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # fntrace (-I leaves scripts/ off the path)
 
 ELF = os.environ.get('ORIG', 'orig/SLPS_256.60')
 GAME = ((0x12E830, 0x1A8250), (0x2FDFF0, 0x358400))
@@ -168,6 +170,7 @@ def context(bid):
     def unit_of(a): return next((u for (lo, hi), u in units.items() if lo <= a < hi), None)
     os.makedirs('build/naming', exist_ok=True)
     AM = actor_members(); D = descs()
+    import fntrace; TR, TRP = fntrace.load()                 # the runtime trace (scripts/fntrace.py run; local, optional)
     funcs = sorted(int(l.split('\t')[0], 16) for l in open('build/fp.tsv') if not l.startswith('addr'))
     namedf = [x for x in funcs if x in N and not unnamed(N[x])]
     import bisect
@@ -176,12 +179,22 @@ def context(bid):
     def nbrs(a): i = bisect.bisect_left(namedf, a); return namedf[max(0, i - 2):i + 2]
     near_com = b['subsystem'] == 'com' or any(vmish(x) for a in addrs for x in callers[a] | callees[a] | set(nbrs(a)))
     out = ['# Naming bundle %s (subsystem guess: %s)' % (bid, b['subsystem']), '',
-           'Propose a name for each function below. Write ONLY the file `build/scratch/naming-%s.tsv`, one line per function you can name:' % bid,
-           '`ADDR<TAB>name<TAB>confidence<TAB>reason` (ADDR as in the headings, e.g. 0x13d0c0).', '',
+           'Propose a name for each function below. Write ONLY the file `build/scratch/naming-%s.tsv`, one line per function:' % bid,
+           '`ADDR<TAB>name<TAB>confidence<TAB>evidence<TAB>reason`, or `ADDR<TAB>skip<TAB><TAB><TAB>what evidence is missing`',
+           '(ADDR as in the headings, e.g. 0x13d0c0).', '',
            '- Style: `prefix_camelCase` like the existing names (scene_AttractRanking, cam_resetScroll, actor_getSide, task_create,',
            '  callQueueA_clear). The prefix is the subsystem (scene, hud, cam, actor, side, task, gfx, snd, file, pad, menu, ...).',
-           '- confidence: `confirmed` only with direct evidence (a string naming it, a debug/task name passed to it, an unmistakable role);',
-           '  `likely` from clear behaviour; `guess` otherwise. Skip a function rather than invent: no line is better than a wrong name.',
+           '- Name only from evidence in this file, the sources or `fn.py info`. The evidence column cites at least one item, several',
+           '  separated by ` ; `, each one of:',
+           '  `string:<the string>`  `caller:<named caller> <how it uses this function>`  `member:<struct.field it reads or writes>`',
+           '  `table:<table symbol>[<index>]` (scene table, op table, callback array)  `task:<task_create/scene_change site>`',
+           '  `pattern:<identical body to named function>`  `trace:<when/where it runs, from the function\'s trace line below>`',
+           '  A line without evidence is rejected. A `caller:` must name one of the function\'s callers, a `pattern:` an existing',
+           '  function, a `trace:` a function the trace saw running.',
+           '- confidence: `confirmed` (the evidence names the role directly) or `likely` (clear behaviour plus evidence). No `guess`:',
+           '  write a `skip` line saying what is missing instead. A wrong name is worse than FUN_.',
+           '- func_XXXXXXXX names inside merged units are in scope like FUN_xxxxxxxx; a merged file and its neighbours are one source',
+           '  file, so their prefix should normally match the file\'s other names.',
            '- Names must be new (not used by another function) and unique in your file. Do not edit any other file, do not run fn.py rename:',
            '  batch.sh applies and verifies the file after you stop. Tools: read src/, include/, docs/, and `python3 -I scripts/fn.py info ADDR`.',
            '- reason: one sentence saying what the function does; it is kept as a comment above the function.', ''] + CONVENTION.split('\n') + ['',
@@ -193,7 +206,9 @@ def context(bid):
            '  offset that is an Actor member, the member is listed under the function (only meaningful if the pointer is an Actor).',
            '- docs/AI-VM.md: the CPU AI script VM (com_ prefix: g_comOpStart/Done/Cond handlers, control block actor +0x208..+0x260,',
            '  object script ops g_opTable / bullet_cmd*). %s' % ('It is included in full at the end of this file.' if near_com else 'Read it if a function touches these.'),
-           '- Other docs worth a look when relevant: docs/ACTOR-CENSUS.md, docs/SCENES.md if present, and src/ around the neighbours.', '']
+           '- Other docs worth a look when relevant: docs/ACTOR-CENSUS.md, docs/SCENES.md if present, and src/ around the neighbours.',
+           '- trace (where given): the port ran the routes with this function probed (scripts/fntrace.py): calls, first and last frame and',
+           '  the callers that called it. `not reached` means it never ran on those routes (it may still run elsewhere).', '']
     for a in (int(x, 16) for x in b['addrs'].split(',')):
         u = unit_of(a); src = open('src/%s.c' % u).read() if u and os.path.exists('src/%s.c' % u) else ''
         body = ''
@@ -216,6 +231,8 @@ def context(bid):
         out += ['## %s (0x%x, %d bytes, src/%s.c)' % (nm(a), a, Q.get(a, ('', 0, ''))[1], u),
                 'callers: %s' % (' '.join(sorted(nm(x) for x in callers[a])[:12]) or '-'),
                 'callees: %s' % (' '.join(sorted(nm(x) for x in callees[a])[:16]) or '-')]
+        tl = fntrace.line(a, nm(a), TR, TRP) if TR is not None else None
+        if tl: out.append(tl)
         if strs: out.append('strings: ' + '; '.join(strs[:8]))
         if globs: out.append('globals: ' + ' '.join(globs))
         for x in nbrs(a):
@@ -276,6 +293,28 @@ def backfill():
             else: miss += 1; print('no definition found for', m.group(1))
     print('%d desc comments written, %d not found' % (n, miss))
 
+EVID_RE = re.compile(r'^(string|caller|member|table|task|pattern|trace):\s*\S')
+
+def evidence_problem(a, evid, N, callers, TR, TRP):
+    """why the evidence column fails (at least one item `kind:...`, items separated by ` ; `; caller: names one of the function's
+    callers, pattern: an existing function, trace: a function the trace saw running), or ''"""
+    items = [x.strip() for x in evid.split(' ; ') if x.strip()]
+    if not items: return 'no evidence cited'
+    names = {v: k for k, v in N.items()}
+    for x in items:
+        if not EVID_RE.match(x): return 'evidence item without a known kind: %s' % x[:50]
+        kind, _, rest = x.partition(':'); w = (rest.split() or [''])[0]
+        if kind == 'caller' and names.get(w) not in callers[a]: return 'caller:%s is not a caller of 0x%x' % (w, a)
+        if kind == 'pattern' and w not in names: return 'pattern:%s names no function' % w
+        if kind == 'trace' and (TR is None or a not in TR): return 'trace: evidence, but the trace never saw 0x%x run' % a
+    return ''
+
+def unit_name(a):
+    for l in open('config/cfiles.tsv'):
+        r = l.rstrip('\n').split('\t')
+        if len(r) >= 3 and r[1].startswith('0x') and int(r[1], 16) <= a < int(r[2], 16): return r[0]
+    return '?'
+
 def sh(args, **k): return subprocess.run(args, capture_output=True, text=True, **k)
 def apply(bid, path):
     if os.environ.get('KOFXI_NAMING_APPLY') != '1': sys.exit('apply is run by batch.sh only (KOFXI_NAMING_APPLY=1)')
@@ -284,21 +323,28 @@ def apply(bid, path):
     if not b: sys.exit('no bundle %s' % bid)
     addrs = {int(x, 16) for x in b['addrs'].split(',')}
     N = symnames(); used = {v for v in N.values()} | set(l.split('\t')[1] for l in open('calib/symbols.tsv') if '\t' in l)
-    good, bad, seen = [], [], set()
+    good, bad, seen, skipped = [], [], set(), []
+    callees, callers = callgraph(); evidence = {}
+    import fntrace; TR, TRP = fntrace.load()
     for l in (open(path).read().split('\n') if os.path.exists(path) else []):
         if not l.strip() or l.startswith('#'): continue
         f = l.split('\t')
-        if len(f) < 3: bad.append('malformed: %s' % l[:60]); continue
+        if len(f) < 2: bad.append('malformed: %s' % l[:60]); continue
         try: a = int(f[0], 16)
         except ValueError: bad.append('bad address: %s' % f[0]); continue
-        name, conf = f[1].strip(), f[2].strip()
+        if f[1].strip() == 'skip': skipped.append('0x%x: %s' % (a, (f[4] if len(f) > 4 else f[-1]).strip())); continue
+        if len(f) < 5: bad.append('0x%x %s: no evidence column (ADDR, name, confidence, evidence, reason)' % (a, f[1].strip())); continue
+        name, conf, evid = f[1].strip(), f[2].strip(), f[3].strip()
+        ep = evidence_problem(a, evid, N, callers, TR, TRP)
+        f = f[:3] + f[4:]                                    # reason as before at f[3]
         why = ('not in the bundle' if a not in addrs else 'already named' if not unnamed(N.get(a, 'FUN_%08x' % a)) else
-               'bad confidence' if conf not in ('confirmed', 'likely', 'guess') else 'bad name style' if not NAME_RE.match(name) or len(name) > 40 else
+               'bad confidence (confirmed or likely; write a skip line instead of a guess)' if conf not in ('confirmed', 'likely') else
+               ep if ep else 'bad name style' if not NAME_RE.match(name) or len(name) > 40 else
                'reserved' if name.lower() in RESERVED else 'name in use' if name in used or name in seen else
                'Alt name: name by usage, or NAME_2 with "identical body to NAME"' if ALT_RE.search(name) else
                '_N suffix without "identical body to" in the reason' if re.search(r'_[2-9]$', name) and 'identical body to' not in (f[3] if len(f) > 3 else '') else '')
         if why: bad.append('0x%x %s: %s' % (a, name, why)); continue
-        seen.add(name); good.append((a, name, conf, f[3].strip() if len(f) > 3 else ''))
+        seen.add(name); good.append((a, name, conf, f[3].strip() if len(f) > 3 else '')); evidence[a] = evid
     env = dict(os.environ, BATCH_RUNNING='1')
     def restore():
         sh(['git', 'restore', '--source=HEAD', '--staged', '--worktree', '--', 'src', 'include', 'nonmatching', 'calib', 'port', 'docs/QUEUE.md', 'config/symbol_addrs.txt', 'config/funcs_exclude.txt', DESC])
@@ -330,18 +376,20 @@ def apply(bid, path):
     bundles_write(B)
     os.makedirs('build/naming', exist_ok=True)
     with open('build/naming/%s.result.txt' % bid, 'w') as f:
-        f.write('bundle %s: %s, %d renamed, %d rejected\n' % (bid, status, len(done), len(bad)))
-        for a, name, conf, why in done: f.write('renamed 0x%x %s (%s): %s\n' % (a, name, conf, why))
+        f.write('bundle %s: %s, %d renamed, %d rejected, %d skipped\n' % (bid, status, len(done), len(bad), len(skipped)))
+        for a, name, conf, why in done: f.write('renamed 0x%x %s (%s; %s): %s\n' % (a, name, conf, evidence.get(a, ''), why))
         for x in bad: f.write('rejected %s\n' % x)
+        for x in skipped: f.write('skipped %s\n' % x)
         for x in notes: f.write(x + '\n')
         if msg: f.write(msg + '\n')
     paths = ['src', 'include', 'nonmatching', 'calib', 'port', 'docs/QUEUE.md', 'config/symbol_addrs.txt', 'config/funcs_exclude.txt', DESC, BUN]
     sh(['git', 'add', '--'] + [p for p in paths if os.path.exists(p)])
-    body = '\n'.join('0x%x %s (%s)' % (a, n, c) for a, n, c, _ in done)
-    sh(['git', 'commit', '-q', '-m', 'naming: bundle %s (%s): %d renamed, %d rejected%s\n\n%s\n\nCo-Authored-By: Claude %s 5.5 <noreply@anthropic.com>' % (
-        bid, b['subsystem'], len(done), len(bad), (' (' + msg + ')') if msg else '', body,
+    body = '\n'.join('0x%x %s (%s; %s)' % (a, n, c, evidence.get(a, '')) for a, n, c, _ in done)
+    us = sorted({unit_name(a) for a, *_ in done}) or ['-']
+    sh(['git', 'commit', '-q', '-m', 'naming: %s (bundle %s, %s): %d renamed, %d rejected, %d skipped%s\n\n%s\n\nCo-Authored-By: Claude %s 5.5 <noreply@anthropic.com>' % (
+        ', '.join(us[:4]) + (' +%d' % (len(us) - 4) if len(us) > 4 else ''), bid, b['subsystem'], len(done), len(bad), len(skipped), (' (' + msg + ')') if msg else '', body,
         {'opus': 'Opus', 'haiku': 'Haiku'}.get(os.environ.get('NAMING_MODEL', 'sonnet'), 'Sonnet'))])
-    print('bundle %s: %s, %d renamed, %d rejected (build/naming/%s.result.txt)' % (bid, status, len(done), len(bad), bid))
+    print('bundle %s: %s, %d renamed, %d rejected, %d skipped (build/naming/%s.result.txt)' % (bid, status, len(done), len(bad), len(skipped), bid))
     return 0 if status != 'failed' else 1
 
 if __name__ == '__main__':

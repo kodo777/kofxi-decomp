@@ -40,8 +40,21 @@ def top_level_defs(s, name):
 def rename(names, path):
     s = open(path).read(); n = 0
     for nm in names:
-        for a, b, _ in reversed(top_level_defs(s, nm)):
-            s = s[:a] + '__real_' + nm + s[b:]; n += 1
+        for a, b, j in reversed(top_level_defs(s, nm)):
+            # a definition that calls NAME or takes its address, which after the rename is declared nowhere before it (the trampoline is asm):
+            # keep a prototype under the original name in front of the definition
+            hs = max(s.rfind(';', 0, a), s.rfind('}', 0, a)) + 1
+            while True:
+                m = re.match(r'\s*(#[^\n]*\n)', s[hs:])
+                if not m: break
+                hs += m.end()
+            k, d = s.index('{', j), 0
+            for e in range(k, len(s)):
+                d += {'{': 1, '}': -1}.get(s[e], 0)
+                if d == 0: break
+            recursive = re.search(r'\b%s\b' % re.escape(nm), s[k:e + 1]) is not None   # a call or its own address
+            proto = (s[hs:a].lstrip() + nm + s[b:j] + ';\n') if recursive else ''
+            s = s[:hs] + ('\n' if proto else '') + proto + s[hs:a] + '__real_' + nm + s[b:]; n += 1
     if n: open(path, 'w').write(s)
     return 0
 
@@ -151,10 +164,18 @@ def gen(names, gobj, out):
         o.write('const unsigned int port_probe_count = %d;\n' % len(names))
         for i, nm in enumerate(names):
             fk = info[nm]['ret'] in ('f32', 'f64')
-            body = ['pushl %ebp', 'movl %esp, %ebp', 'pushl %ebx', 'subl $28, %esp', 'andl $-16, %esp',
-                    'subl $8, %esp', 'leal 8(%ebp), %eax', 'pushl %eax', 'pushl $' + str(i), 'call port_probe_enter', 'addl $16, %esp',
-                    'movl %eax, %ebx', 'movl $32, %ecx', '1: pushl 4(%ebp,%ecx,4)', 'loop 1b', 'call __real_' + nm, 'addl $128, %esp',
-                    'movl %eax, -24(%ebp)', 'movl %edx, -20(%ebp)']
+            # the argument words the function takes (a 64-bit one takes two; variadic: all 32) are copied into a zeroed 32-word
+            # buffer at -160(%ebp), the return address below it at -164 (probe.c reads args[-1] as the caller); probe.c and the real
+            # call read the buffer, never the caller's stack past the arguments (a thread's first function sits at its stack's top)
+            pk = info[nm]['params']
+            nw = 32 if '...' in pk else min(32, sum(2 if k in ('i64', 'u64', 'f64') else 1 for k in pk))
+            body = ['pushl %ebp', 'movl %esp, %ebp', 'pushl %ebx', 'subl $164, %esp',
+                    'movl $32, %ecx', '1: movl $0, -164(%ebp,%ecx,4)', 'loop 1b', 'movl 4(%ebp), %eax', 'movl %eax, -164(%ebp)']
+            for w in range(nw): body += ['movl %d(%%ebp), %%eax' % (8 + 4 * w), 'movl %%eax, %d(%%ebp)' % (-160 + 4 * w)]
+            body += ['andl $-16, %esp',
+                     'subl $8, %esp', 'leal -160(%ebp), %eax', 'pushl %eax', 'pushl $' + str(i), 'call port_probe_enter', 'addl $16, %esp',
+                     'movl %eax, %ebx', 'movl $32, %ecx', '2: pushl -164(%ebp,%ecx,4)', 'loop 2b', 'call __real_' + nm, 'addl $128, %esp',
+                     'movl %eax, -24(%ebp)', 'movl %edx, -20(%ebp)']
             body += ['fstpl -16(%ebp)', 'leal -16(%ebp), %ecx'] if fk else ['xorl %ecx, %ecx']
             body += ['pushl %ecx', 'pushl %edx', 'pushl %eax', 'pushl %ebx', 'call port_probe_exit', 'addl $16, %esp']
             body += ['fldl -16(%ebp)'] if fk else []

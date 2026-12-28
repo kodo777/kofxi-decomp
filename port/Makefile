@@ -110,7 +110,15 @@ $(GEN)/stamp: $(GOBJS) $(POBJS) $(GEN)/codeptrs.tsv $(R)/scripts/portgen.py $(R)
 $(GEN)/%.o: $(GEN)/stamp
 	$(CC) $(HOSTFLAGS) -w -c $(GEN)/$*.c -o $@
 
-$(B)/kofxi: $(GEN)/stamp $(GENC:.c=.o)
+# struct layout rows (config/struct_layout.tsv; scripts/layoutcheck.py): asserted with the game units' rule (LONGFIX, -malign-double)
+$(B)/layout.ok: $(wildcard $(R)/config/struct_layout.tsv) $(wildcard $(R)/include/*.h) $(R)/src/symbols.h $(R)/scripts/layoutcheck.py
+	@mkdir -p $(B)
+	@cd $(R) && $(PY) scripts/layoutcheck.py gen $(B)/layout_check.c
+	@$(CC) $(GAMECPP) -E $(B)/layout_check.c -o $(B)/layout_check.i && $(LONGFIX) $(B)/layout_check.i && \
+	  $(CC) $(GAMECC) -x cpp-output -fsyntax-only $(B)/layout_check.i || { echo "struct layout check (gcc) FAILED: config/struct_layout.tsv"; exit 1; }
+	@touch $@
+
+$(B)/kofxi: $(GEN)/stamp $(GENC:.c=.o) $(B)/layout.ok
 	$(CC) $(LDFLAGS) -o $@ @$(GEN)/objects.txt $(GENC:.c=.o) $(GEN)/defsym.ld $(LDLIBS)
 	@echo "built $@ ($$(grep -c '' $(GEN)/objects.txt) objects); $$(head -1 $(GEN)/report.txt)"
 

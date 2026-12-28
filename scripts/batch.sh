@@ -45,12 +45,14 @@
 # The agent keeps scratch notes in build/scratch/ (gitignored) and creates no other files; clean_strays below is a backstop (moves leftovers to build/stray/<stamp>/).
 # Permissions are passed explicitly (docs/HEADLESS.md); nothing here uses cd, downloads, push or destructive git.
 set -u
-TIER=""; if [ "${1:-}" = --tier ]; then TIER=${2:?usage: scripts/batch.sh --tier retry|todo|parked|naming|members N}; shift 2; fi   # --tier retry: only the retry rows (Opus first), no 3-in-a-row stop
-N=${1:?usage: scripts/batch.sh [--tier retry|todo|parked|naming|members] N [attempt-limit]}
+TIER=""; if [ "${1:-}" = --tier ]; then TIER=${2:?usage: scripts/batch.sh --tier retry|todo|parked|naming|members|struct|permclean N}; shift 2; fi   # --tier retry: only the retry rows (Opus first), no 3-in-a-row stop
+N=${1:?usage: scripts/batch.sh [--tier retry|todo|parked|naming|members|struct|permclean] N [attempt-limit]}
 LIMIT=${2:-6}
 ITEM_TIMEOUT=${ITEM_TIMEOUT:-2400}
 NAMING_MODEL=${NAMING_MODEL:-opus}; NAMING_TIMEOUT=${NAMING_TIMEOUT:-1800}; NAMING_TURNS=${NAMING_TURNS:-80}   # naming tier (see --tier naming)
 NTOOL=scripts/naming.py; [ "$TIER" = members ] && NTOOL=scripts/membername.py   # --tier members: struct member names (scripts/membername.py), same flow
+READ_MODEL=${READ_MODEL:-opus}; READ_TIMEOUT=${READ_TIMEOUT:-3600}; READ_TURNS=${READ_TURNS:-150}   # --tier struct / permclean (run_readtier)
+RTOOL=scripts/structtier.py; [ "$TIER" = permclean ] && RTOOL=scripts/permcleantier.py
 ITEM_SCALE_MAX=${ITEM_SCALE_MAX:-3}
 ESC_MIN=${ESC_MIN:-95}
 PERM_MIN=${PERM_MIN:-95}
@@ -355,11 +357,49 @@ run_naming() {
   return 0
 }
 
+# run_readtier : one struct or permclean item (scripts/structtier.py, scripts/permcleantier.py): the agent edits the item's files, the
+# tool's gate checks the edit set, builds everything (make verify, layout check, census, port build, native-fight) and commits
+# `struct: UNIT ...` / `permclean: UNIT ...` or restores. Returns 1 to stop the batch (code/reason set), 2 when no item is left.
+read_done=0; read_items=0
+run_readtier() {
+  local id ctx log rc pre res tools
+  id=$(python3 -I $RTOOL peek); [ "$id" = none ] && { reason="$TIER tier: no todo item left"; return 2; }
+  ctx=$(python3 -I $RTOOL context "$id") || { reason="$RTOOL context failed for $id"; code=6; return 1; }
+  log=logs/$STAMP-$TIER-$id.txt; pre=$(git rev-parse HEAD); mkdir -p build/scratch
+  say "[$i/$N] $TIER item $id [$READ_MODEL] -> $log"
+  tools=(Read Grep Glob Edit Write "Bash(python3 -I scripts/fn.py check *)" "Bash(python3 -I scripts/fn.py info *)" "Bash(make -s verify)" "Bash(make verify)")
+  [ "$TIER" = struct ] && tools+=("Bash(python3 -I scripts/layoutcheck.py add *)" "Bash(python3 -I scripts/layoutcheck.py model)")
+  timeout "$READ_TIMEOUT" claude --model "$READ_MODEL" -p "Read $ctx and follow its instructions, then stop." \
+    --permission-mode acceptEdits --max-turns "$READ_TURNS" --allowedTools "${tools[@]}" > "$log" 2>&1
+  rc=$?
+  if [ $rc -ne 0 ]; then
+    reason="claude exited with $rc on $TIER item $id (see $log; 124 = timeout, otherwise e.g. usage limit)"
+    if [ $rc -eq 124 ]; then code=8; else code=7; fi
+    if [ $rc -ne 124 ] && { python3 -I scripts/authcheck.py log "$log" || { ! grep -qi 'resets' "$log" && ! python3 -I scripts/authcheck.py status > /dev/null 2>&1; }; }; then
+      code=10; reason="!!!!!! CLAUDE SIGN-IN/AUTH FAILURE on $TIER item $id (claude exited $rc, see $log): not a usage limit, nothing to wait for. Run \`claude auth login\` or set up the long-lived token (docs/TOOLS.md 'Sign-in for the nightly unit'), then restart !!!!!!"
+    fi
+    # an interrupted edit: the gate restores it (no commit of the edit, the try recorded)
+    KOFXI_TIER_APPLY=1 TIER_FORCE_FAIL=1 python3 -I $RTOOL gate "$id" "$pre" 2>&1 | sed 's/^/    /' | tee -a "$SUMMARY"
+    commit_doc_guard "$TIER-$id" "$pre"; return 1
+  fi
+  clean_strays "$TIER-$id"; doc_strays "$TIER-$id"; commit_doc_guard "$TIER-$id" "$pre"
+  if [ "$(git rev-parse HEAD)" != "$pre" ]; then
+    reason="$TIER item $id: the agent committed (only the gate commits), stopped"; code=4; git log --oneline "$pre"..HEAD | tee -a "$SUMMARY"; return 1
+  fi
+  res=$(KOFXI_TIER_APPLY=1 python3 -I $RTOOL gate "$id" "$pre" 2>&1); rc=$?; say "    $(echo "$res" | tail -1)"
+  read_items=$((read_items + 1)); [ $rc -eq 0 ] && echo "$res" | tail -1 | grep -q ': done' && read_done=$((read_done + 1))
+  if [ $rc -eq 3 ]; then reason="$TIER item $id: the gate could not restore the tree (git status below)"; code=4; git status --short | tee -a "$SUMMARY"; return 1; fi
+  if [ -n "$(git status --porcelain --untracked-files=no)" ]; then reason="dirty tree after $TIER item $id, stopped"; code=4; git status --short | tee -a "$SUMMARY"; return 1; fi
+  if ! make -s verify > "$log.verify" 2>&1; then reason="make verify FAILED after $TIER item $id, stopped (see $log.verify)"; code=5; return 1; fi
+  return 0
+}
+
 for ((i = 1; i <= N; i++)); do
-  if [ "$TIER" = naming ] || [ "$TIER" = members ]; then pf baseline   # renames change the census keys, not the code: a fresh baseline, nothing recorded
+  if [ "$TIER" = naming ] || [ "$TIER" = members ] || [ "$TIER" = struct ] || [ "$TIER" = permclean ]; then pf baseline   # renames and readability edits: the code is unchanged, a fresh baseline, nothing recorded
   elif [ $i -gt 1 ]; then pf record "$cur"; fi   # the item before (the tree is clean here: a dirty one breaks out of the loop)
   routed=0
   if [ "$TIER" = naming ] || [ "$TIER" = members ]; then run_naming; nr=$?; [ $nr -eq 0 ] && continue; [ $nr -eq 2 ] && code=0; break; fi
+  if [ "$TIER" = struct ] || [ "$TIER" = permclean ]; then run_readtier; nr=$?; [ $nr -eq 0 ] && continue; [ $nr -eq 2 ] && code=0; break; fi
   addr=$(python3 -I scripts/fn.py peek ${TIER:+--tier $TIER})
   if [ "$addr" = none ]; then reason="queue empty"; break; fi
   say "[$i/$N] $addr"; cur=$addr
@@ -478,10 +518,10 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"; parked=$((parked + 1
   fi
   if [ $fails -ge "$INFRA_MAX" ]; then reason="$INFRA_MAX consecutive infrastructure-like misses (tooling error, no attempt, or non-compiling final attempt)"; code=6; break; fi
 done
-[ "$cur" != none ] && [ "$TIER" != naming ] && [ "$TIER" != members ] && [ -z "$(git status --porcelain)" ] && pf record "$cur"
+[ "$cur" != none ] && [ "$TIER" != naming ] && [ "$TIER" != members ] && [ "$TIER" != struct ] && [ "$TIER" != permclean ] && [ -z "$(git status --porcelain)" ] && pf record "$cur"
 say "stopped: $reason"
 if make -s verify 2>&1 | tail -1 | tee -a "$SUMMARY" | grep -q MATCH; then :; else say "WARNING: image does not verify"; [ $code -eq 0 ] && code=5; fi
-say "this batch: $matched matched ($opus_matched by $OPUS_MODEL), $failed not matched, $opus_used $OPUS_MODEL retries, $perm_routed routed to the permuter, $parked parked$({ [ "$TIER" = naming ] || [ "$TIER" = members ]; } && echo ", $TIER: $named_bundles bundles, $named renamed")"
+say "this batch: $matched matched ($opus_matched by $OPUS_MODEL), $failed not matched, $opus_used $OPUS_MODEL retries, $perm_routed routed to the permuter, $parked parked$({ [ "$TIER" = naming ] || [ "$TIER" = members ]; } && echo ", $TIER: $named_bundles bundles, $named renamed")$({ [ "$TIER" = struct ] || [ "$TIER" = permclean ]; } && echo ", $TIER: $read_items items, $read_done committed")"
 # one commit for the model log (tracked: docs/MODELS.tsv = batch, address, result, model)
 if [ -s "$MODELS" ] && [ -z "$(git status --porcelain)" ]; then
   awk -v b="$STAMP" '{print b "\t" $0}' "$MODELS" >> docs/MODELS.tsv
