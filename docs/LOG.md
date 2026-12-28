@@ -2113,3 +2113,10 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   writes; every return code shown. Still no memory-card code. Every screen line is also kept in RAM (0x01830000, length in
   mailbox word 5) so `pcsx2run.py --console` can run the console build in PCSX2 and print it: there all six modules start
   (code 0) and, PCSX2 having no USB stick, the poll ends after 15 s with Dopen/open -12; memory cards unchanged.
+- 2026-12-28: second console run (ROMVER 0160JC20030822): all six modules start 0, fileXioInit 0, but mass0:/mass: give -12
+  for 15 s, as in PCSX2 with no stick. The harness already resets the IOP before anything else (SifIopReset + SifIopSync +
+  sbv patches); it now shows that on screen (retries, and the IOP module list read with smod right after the reset, so a
+  launcher module surviving the reset would show) and again after loading. Load order now as ps2_drivers' init_usb_driver
+  (usbd, bdm, bdmfs_fatfs, usbmass_bd, after iomanX and fileXio); ps2_drivers itself not used: its objects embed the
+  memory-card IRX images too. Wait 30 s; then the device list (Dopen mass0:..mass3:, getstat mass:). PCSX2: 24 ROM modules
+  after the reset, ours resident after loading, devices -12, memory cards unchanged.

@@ -24,6 +24,8 @@
 #include <unistd.h>
 #include <delaythread.h>
 #include <stdarg.h>
+#include <smod.h>
+#include <smem.h>
 
 #ifndef MODEL
 #define MODEL "SCPH-50000"
@@ -60,14 +62,31 @@ static void say(const char *fmt, ...)
 static unsigned int rd32(const unsigned char *p) { return p[0] | p[1] << 8 | p[2] << 16 | (unsigned int)p[3] << 24; }
 static void put(const void *p, unsigned int n) { memcpy(res + rlen, p, n); rlen += n; while (rlen & 15) res[rlen++] = 0; }
 
+static int reset_tries, sync_tries;
 static void iop_reset(void)
 {
     SifInitRpc(0);
-    while (!SifIopReset("", 0)) ;
-    while (!SifIopSync()) ;
+    while (!SifIopReset("", 0)) reset_tries++;
+    while (!SifIopSync()) sync_tries++;
     SifInitRpc(0);
     sbv_patch_enable_lmb();
     sbv_patch_disable_prefix_check();
+}
+
+/* the IOP's resident modules, read from IOP RAM (smod): shows whether anything of the launcher (uLaunchELF's USB drivers)
+ * survived the reset, and whether ours stayed resident */
+static void iop_modules(const char *when)
+{
+    smod_mod_info_t m, *cur = NULL; char name[40]; int n = 0;
+    say("IOP modules %s:", when);
+    while (n < 64 && smod_get_next_mod(cur, &m)) {
+        memset(name, 0, sizeof name);
+        if (m.name) smem_read(m.name, name, sizeof name - 8);
+        name[sizeof name - 1] = 0;
+        say(" %s", name[0] ? name : "?");
+        static smod_mod_info_t keep; keep = m; cur = &keep; n++;
+    }
+    say(" (%d)\n", n);
 }
 
 static void romver(char *out)
@@ -88,10 +107,25 @@ static int load(const char *name, unsigned char *p, unsigned int n)
 }
 
 /* USB only (memory card slot 1 is the FMCB card: no memory-card code). The IOP was reset at start, so the harness brings its
- * own stack: iomanX, fileXio, then BDM (bdm, its FAT driver, usbd, the USB mass-storage block driver). The stick enumerates
- * a few seconds after usbmass_bd starts: every 250 ms for up to 15 s try mass0: then mass: (Dopen of the root, for the screen,
+ * own stack: iomanX, fileXio, then usbd, bdm, bdmfs_fatfs, usbmass_bd (the order of ps2_drivers' init_usb_driver). The stick enumerates
+ * a few seconds after usbmass_bd starts: every 250 ms for up to 30 s try mass0: then mass: (Dopen of the root, for the screen,
  * and an open-for-create of the result file, which decides), then write in
  * 64 KB pieces. Every return code goes on screen. */
+/* the BDM units the FAT driver has mounted, as the EE sees them: mass0: .. mass3: (Dopen of each root), and the stat of mass: */
+static void device_list(void)
+{
+    char root[16]; iox_stat_t st;
+    say("  devices:");
+    for (int u = 0; u < 4; u++) {
+        snprintf(root, sizeof root, "mass%d:/", u);
+        int dd = fileXioDopen(root);
+        say(" mass%d %s%d", u, dd >= 0 ? "OK fd " : "", dd);
+        if (dd >= 0) fileXioDclose(dd);
+    }
+    memset(&st, 0, sizeof st);
+    say("; getstat mass:/ %d\n", fileXioGetStat("mass:/", &st));
+}
+
 static int write_mass(char *where, unsigned int where_len)
 {
     static const char *const dev[2] = {"mass0:", "mass:"};
@@ -99,16 +133,18 @@ static int write_mass(char *where, unsigned int where_len)
     say("USB output: loading modules\n");
     ok |= load("iomanX", iomanX_irx, iomanX_irx_size);
     ok |= load("fileXio", fileXio_irx, fileXio_irx_size);
+    ok |= load("usbd", usbd_irx, usbd_irx_size);
     ok |= load("bdm", bdm_irx, bdm_irx_size);
     ok |= load("bdmfs_fatfs", bdmfs_fatfs_irx, bdmfs_fatfs_irx_size);
-    ok |= load("usbd", usbd_irx, usbd_irx_size);
     ok |= load("usbmass_bd", usbmass_bd_irx, usbmass_bd_irx_size);
     if (ok) say("  a module failed to load or start (above); trying anyway\n");
     t = fileXioInit();
     say("  fileXioInit %d\n", t);
     /* poll: each name, the root (Dopen) and the file itself (open for create: a driver whose root cannot be listed still counts) */
     int lastd[2] = {0, 0}, lasto[2] = {0, 0}, fd = -1;
-    for (t = 0; t < 60 && fd < 0; t++) {             /* 60 x 250 ms */
+    say("  waiting for the stick (up to 30 s) ");
+    for (t = 0; t < 120 && fd < 0; t++) {            /* 120 x 250 ms */
+        if (t && t % 4 == 0) say(".");
         for (i = 0; i < 2 && fd < 0; i++) {
             char root[16]; snprintf(root, sizeof root, "%s/", dev[i]);
             int dd = fileXioDopen(root);
@@ -120,8 +156,11 @@ static int write_mass(char *where, unsigned int where_len)
         }
         if (fd < 0) DelayThread(250 * 1000);
     }
+    say("\n");
+    device_list();
     if (fd < 0) {
-        say("  no USB file after 15 s: mass0: Dopen %d, open %d; mass: Dopen %d, open %d\n", lastd[0], lasto[0], lastd[1], lasto[1]);
+        iop_modules("after loading");
+        say("  no USB file after 30 s: mass0: Dopen %d, open %d; mass: Dopen %d, open %d\n", lastd[0], lasto[0], lastd[1], lasto[1]);
         return -1;
     }
     say("  %s open after %d ms (fd %d)\n", where, (t - 1) * 250, fd);
@@ -145,6 +184,8 @@ int main(void)
     init_scr();
     say("kofxi hwfloat harness (" MODEL ")\n");
     iop_reset();
+    say("IOP reset: SifIopReset retries %d, SifIopSync waits %d\n", reset_tries, sync_tries);
+    iop_modules("after reset");
     romver(rv);
     say("ROMVER %s\n", rv);
 
