@@ -21,6 +21,7 @@ Prerequisites (local, never in git): orig/SLPS_256.60, tools/ps2dev (objdump for
 result named in the record; missing -> exit 3 with the reason (test-batch prints it as a note).
 """
 import os, subprocess, sys, tempfile
+os.environ['EEFLOAT_TABLE'] = 'none'   # the recorded counts are the model's: ee.py and compare.py run without the float table
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(R)
 sys.path.insert(0, os.path.join(R, 'scripts', 'hwfloat'))
 KNOWN = 'config/hwfloat_known.tsv'

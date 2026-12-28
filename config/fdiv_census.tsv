@@ -1,0 +1,197 @@
+# scripts/fdivcensus.py: divider/sqrt sites of the original code. site, op, function, function address, class,
+# operands (fs / ft, traced in the function), coverage (finite N: N operand combinations, and the float table group
+# holding them; exact: a power-of-two divisor; model: ee.py's rules, counted by PORT_EEFLOAT_MISS where at risk)
+0x1035B4	vsqrt	FUN_00103588	0x103588	lib	vf (VU0)	model
+0x1035C8	vdiv	FUN_00103588	0x103588	lib	vf (VU0)	model
+0x103770	vdiv	FUN_00103740	0x103740	lib	vf (VU0)	model
+0x1037E0	vdiv	FUN_001037b0	0x1037B0	lib	vf (VU0)	model
+0x103D68	vsqrt	FUN_00103d18	0x103D18	lib	vf (VU0)	model
+0x10438C	div.s	FUN_00104320	0x104320	lib	float(op 2) / float(op 0)	model
+0x104398	div.s	FUN_00104320	0x104320	lib	float(op 0) / float(op 0)	model
+0x104528	div.s	FUN_00104428	0x104428	lib	const 0xBF800000 (-1) / float(op 0)	model
+0x104610	vdiv	FUN_001045b8	0x1045B8	lib	vf (VU0)	model
+0x1046D0	vdiv	FUN_00104680	0x104680	lib	vf (VU0)	model
+0x118A98	div.s	FUN_00118a50	0x118A50	lib	const 0x4D0CA000 (1.47456e+08) / float(op 0)	model
+0x118AC4	div.s	FUN_00118a50	0x118A50	lib	const 0x4D0CA000 (1.47456e+08) / float(call/jump)	model
+0x119654	div.s	FUN_00119610	0x119610	lib	float(op 1) / float(gpr ?)	model
+0x1197A4	div.s	FUN_00119610	0x119610	lib	float(call/jump) / float(op 0)	model
+0x119C98	div.s	FUN_00119c60	0x119C60	lib	float(op 1) / float(op 1)	model
+0x11AA78	div.s	FUN_0011a828	0x11A828	lib	float(op 1) / float(op 0)	model
+0x11AAEC	div.s	FUN_0011a828	0x11A828	lib	float(load) / float(op 3)	model
+0x1428A0	div.s	math_vectorAngleDeg	0x1427D0	rendering	float(call/jump) / float(call/jump)	model
+0x1428E4	div.s	math_vectorAngleDeg	0x1427D0	rendering	float(call/jump) / float(call/jump)	model
+0x14293C	div.s	math_vectorAngleDeg	0x1427D0	rendering	float(call/jump) / float(call/jump)	model
+0x142994	div.s	math_vectorAngleDeg	0x1427D0	rendering	float(call/jump) / float(call/jump)	model
+0x142B10	div.s	math_wrapDegrees	0x142AF0	rendering	float(?) / const 0x43B40000 (360)	model
+0x142B64	div.s	math_wrapDegrees	0x142AF0	rendering	float(?) / const 0x43B40000 (360)	model
+0x142C24	div.s	bullet_initHoming	0x142BB0	gameplay	int(arith) / const 0x47800000 (65536)	exact (divisor a power of two)
+0x142C6C	sqrt.s	bullet_initHoming	0x142BB0	gameplay	float(gpr op)	model
+0x142CA0	div.s	bullet_initHoming	0x142BB0	gameplay	float(op 4) / float(op 4)	model
+0x142CB8	div.s	bullet_initHoming	0x142BB0	gameplay	float(op 2) / const 0x40000000 (2)	exact (divisor a power of two)
+0x142CC4	div.s	bullet_initHoming	0x142BB0	gameplay	float(op 2) / const 0x40000000 (2)	exact (divisor a power of two)
+0x142E00	div.s	bullet_updateHoming	0x142D80	gameplay	int(arith) / const 0x47800000 (65536)	exact (divisor a power of two)
+0x142E74	sqrt.s	bullet_updateHoming	0x142D80	gameplay	float(call/jump)	model
+0x142EA8	div.s	bullet_updateHoming	0x142D80	gameplay	float(call/jump) / float(op 4)	model
+0x142EAC	div.s	bullet_updateHoming	0x142D80	gameplay	float(call/jump) / float(op 4)	model
+0x142EC0	div.s	bullet_updateHoming	0x142D80	gameplay	float(op 2) / const 0x40000000 (2)	exact (divisor a power of two)
+0x142EE4	div.s	bullet_updateHoming	0x142D80	gameplay	float(op 2) / const 0x40000000 (2)	exact (divisor a power of two)
+0x142F0C	div.s	bullet_updateHoming	0x142D80	gameplay	float(call/jump) / float(call/jump)	model
+0x142F18	div.s	bullet_updateHoming	0x142D80	gameplay	float(op 2) / float(call/jump)	model
+0x142F34	div.s	bullet_updateHoming	0x142D80	gameplay	float(call/jump) / float(call/jump)	model
+0x142F3C	div.s	bullet_updateHoming	0x142D80	gameplay	float(op 2) / float(call/jump)	model
+0x143068	sqrt.s	bullet_updateHoming	0x142D80	gameplay	float(call/jump)	model
+0x14309C	div.s	bullet_updateHoming	0x142D80	gameplay	float(call/jump) / float(op 4)	model
+0x1430A0	div.s	bullet_updateHoming	0x142D80	gameplay	float(call/jump) / float(op 4)	model
+0x1430B4	div.s	bullet_updateHoming	0x142D80	gameplay	float(op 2) / const 0x40000000 (2)	exact (divisor a power of two)
+0x1430D8	div.s	bullet_updateHoming	0x142D80	gameplay	float(op 2) / const 0x40000000 (2)	exact (divisor a power of two)
+0x143100	div.s	bullet_updateHoming	0x142D80	gameplay	float(call/jump) / float(call/jump)	model
+0x14310C	div.s	bullet_updateHoming	0x142D80	gameplay	float(op 2) / float(call/jump)	model
+0x143128	div.s	bullet_updateHoming	0x142D80	gameplay	float(call/jump) / float(call/jump)	model
+0x143130	div.s	bullet_updateHoming	0x142D80	gameplay	float(op 2) / float(call/jump)	model
+0x14AA48	div.s	FUN_0014aa00	0x14AA00	unclassified	const 0x4479C000 (999) / const 0x437F0000 (255)	finite 1, float table group div
+0x14AB0C	div.s	FUN_0014aaf0	0x14AAF0	unclassified	float(gpr ?) / const 0x437F0000 (255)	model
+0x14AB98	div.s	FUN_0014ab80	0x14AB80	unclassified	float(gpr ?) / const 0x437F0000 (255)	model
+0x14D6B8	div.s	snd_calcStagePan	0x14D660	rendering	int(arith) / float(op 0)	model
+0x150E78	div.s	stage_setQuadUvs	0x150E70	rendering	float(?) / float(?)	model
+0x150E7C	div.s	stage_setQuadUvs	0x150E70	rendering	float(?) / float(?)	model
+0x150E84	div.s	stage_setQuadUvs	0x150E70	rendering	float(?) / float(?)	model
+0x150E88	div.s	stage_setQuadUvs	0x150E70	rendering	float(?) / float(?)	model
+0x151B40	div.s	stage_getParallaxScroll	0x151AF0	rendering	float(op 1) / int(lh)	model
+0x151BF4	div.s	stage_getParallaxScroll	0x151AF0	rendering	float(op 1) / float(?)	model
+0x151D04	div.s	stage_drawPanelQuad	0x151CB0	rendering	float(op 1) / int(lh)	model
+0x151DE8	div.s	stage_drawPanelQuad	0x151CB0	rendering	float(op 1) / float(?)	model
+0x152D38	div.s	stage_loadShadowParams	0x152CC0	rendering	float(op 0) / const 0x42C80000 (100)	model
+0x153A58	div.s	FUN_00153930	0x153930	unclassified	int(lh) / const 0x44600000 (896)	finite 65536, float table group div
+0x153B38	div.s	FUN_00153930	0x153930	unclassified	int(arith) / int(arith)	model
+0x1570A8	div.s	fx_opRampDimLevel	0x156FC0	rendering	float(op 0) / const 0x42C80000 (100)	model
+0x15752C	div.s	fx_opRecenterFighters	0x157460	rendering	int(lh) / float(call/jump)	model
+0x15E854	div.s	FUN_0015e5d0	0x15E5D0	unclassified	float(?) / float(?)	model
+0x166394	div.s	actor_payCmdGaugeCost	0x1662D0	gameplay	int(arith) / const 0x40800000 (4)	exact (divisor a power of two)
+0x166484	div.s	actor_payCmdGaugeCost	0x1662D0	gameplay	int(arith) / const 0x40800000 (4)	exact (divisor a power of two)
+0x178F10	div.s	FUN_00178cf0	0x178CF0	unclassified	int(arith) / const 0x437F0000 (255)	model
+0x18C1BC	div.s	actor_getComboDamageScale	0x18C120	gameplay	int(arith) / const 0x42C80000 (100)	finite 127, float table group div (dividend from the source: 100 - t, t = (v >> 1) * 5 + 25 for a u8 v >= 3: -560..70 step 5)
+0x18C264	div.s	actor_getHealthDamageScale	0x18C1F0	gameplay	int(?) / const 0x42E00000 (112)	finite 65536, float table group div (dividend from the source: a short (the health): -32768..32767)
+0x18C434	div.s	actor_calcAttackDamage	0x18C2D0	gameplay	int(arith) / const 0x42C80000 (100)	finite 264, float table group div (dividend from the source: s0 + s2: a damage-table byte plus (int)(9 * rand) - 4: -4..259)
+0x18C578	div.s	actor_calcAttackParam9Loss	0x18C4D0	gameplay	int(?) / const 0x42C80000 (100)	finite 256, float table group div (dividend from the source: s0, a byte: 0..255)
+0x18C6B4	div.s	FUN_0018c600	0x18C600	unclassified	int(?) / const 0x42C80000 (100)	model
+0x18FA10	div.s	FUN_0018f8d0	0x18F8D0	unclassified	float(?) / const 0x42E00000 (112)	model
+0x18FA4C	div.s	FUN_0018f8d0	0x18F8D0	unclassified	float(?) / const 0x42E00000 (112)	model
+0x18FDA0	div.s	FUN_0018fcc0	0x18FCC0	unclassified	int(arith) / const 0x42E00000 (112)	model
+0x18FF90	div.s	FUN_0018feb0	0x18FEB0	unclassified	int(arith) / const 0x42E00000 (112)	model
+0x190160	div.s	FUN_001900c0	0x1900C0	unclassified	int(lh) / const 0x42E00000 (112)	finite 65536, float table group div
+0x1914A8	div.s	FUN_00190f30	0x190F30	unclassified	float(op 1) / const 0x40000000 (2)	exact (divisor a power of two)
+0x1A0510	div.s	sys_getFrameElapsedMs	0x1A04B0	rendering	float(op 0) / const 0x447A0000 (1000)	model
+0x1A05C4	div.s	fx_fixed88ToFloat	0x1A0580	rendering	float(op 0) / const 0x43800000 (256)	exact (divisor a power of two)
+0x1A0644	div.s	math_fixed16ToFloat	0x1A0630	rendering	int(?) / const 0x47800000 (65536)	exact (divisor a power of two)
+0x1A68E8	div.s	FUN_001a68a0	0x1A68A0	lib	const 0x4D0CA000 (1.47456e+08) / float(op 0)	model
+0x1A6914	div.s	FUN_001a68a0	0x1A68A0	lib	const 0x4D0CA000 (1.47456e+08) / float(call/jump)	model
+0x1AD294	sqrt.s	FUN_001ad278	0x1AD278	lib	const 0x40000000 (2)	finite 1
+0x1AD304	div.s	FUN_001ad278	0x1AD278	lib	float(op 2) / int(?)	model
+0x1AD350	sqrt.s	FUN_001ad278	0x1AD278	lib	float(op 2)	model
+0x1AD388	div.s	FUN_001ad278	0x1AD278	lib	float(op 1) / float(call/jump)	model
+0x1B9868	div.s	FUN_001b9740	0x1B9740	lib	int(lw) / int(lw)	model
+0x1B9874	div.s	FUN_001b9740	0x1B9740	lib	int(?) / int(lw)	model
+0x1B9908	div.s	FUN_001b9740	0x1B9740	lib	int(lw) / int(lw)	model
+0x1B99C4	div.s	FUN_001b9740	0x1B9740	lib	int(arith) / int(?)	model
+0x1B9AA8	div.s	FUN_001b9a70	0x1B9A70	lib	int(?) / int(?)	model
+0x1BA920	div.s	FUN_001ba860	0x1BA860	lib	int(arith) / int(?)	model
+0x1BB128	div.s	FUN_001bb050	0x1BB050	lib	int(?) / int(?)	model
+0x1BB4D0	div.s	FUN_001bb448	0x1BB448	lib	int(?) / int(?)	model
+0x1F9680	div.s	FUN_001f9618	0x1F9618	lib	float(call/jump) / float(call/jump)	model
+0x202690	div.s	FUN_002025a0	0x2025A0	lib	float(op 2) / const 0x4EFFFFFF (2.14748e+09)	model
+0x20269C	div.s	FUN_002025a0	0x2025A0	lib	const 0x4B7FFFFF (1.67772e+07) / float(op 3)	model
+0x20384C	div.s	FUN_002037f0	0x2037F0	lib	float(op 2) / int(?)	model
+0x203888	div.s	FUN_002037f0	0x2037F0	lib	float(op 2) / int(?)	model
+0x2038BC	div.s	FUN_002037f0	0x2037F0	lib	int(arith) / int(arith)	model
+0x2046E8	div.s	FUN_00204510	0x204510	unclassified	int(arith) / const 0x40000000 (2)	exact (divisor a power of two)
+0x204804	div.s	FUN_00204510	0x204510	unclassified	int(arith) / const 0x40000000 (2)	exact (divisor a power of two)
+0x2723A0	div.s	FUN_00272310	0x272310	lib	int(?) / float(call/jump)	model
+0x272490	div.s	FUN_00272400	0x272400	lib	int(?) / float(call/jump)	model
+0x273D08	div.s	FUN_00273a80	0x273A80	lib	int(?) / float(call/jump)	model
+0x276608	div.s	FUN_00275d00	0x275D00	lib	int(?) / float(call/jump)	model
+0x276688	div.s	FUN_00275d00	0x275D00	lib	int(?) / float(call/jump)	model
+0x276AF0	div.s	FUN_002766f0	0x2766F0	lib	int(?) / float(call/jump)	model
+0x276B70	div.s	FUN_002766f0	0x2766F0	lib	int(?) / float(call/jump)	model
+0x276BF0	div.s	FUN_002766f0	0x2766F0	lib	int(?) / float(call/jump)	model
+0x2771C8	div.s	FUN_00276fe8	0x276FE8	lib	int(?) / float(call/jump)	model
+0x277248	div.s	FUN_00276fe8	0x276FE8	lib	int(?) / float(call/jump)	model
+0x2772C8	div.s	FUN_00276fe8	0x276FE8	lib	int(?) / float(call/jump)	model
+0x277348	div.s	FUN_00276fe8	0x276FE8	lib	int(?) / float(call/jump)	model
+0x2775D8	div.s	FUN_002773b0	0x2773B0	lib	int(?) / float(call/jump)	model
+0x277668	div.s	FUN_002773b0	0x2773B0	lib	int(?) / float(call/jump)	model
+0x277770	div.s	FUN_002773b0	0x2773B0	lib	int(?) / float(call/jump)	model
+0x277808	div.s	FUN_002773b0	0x2773B0	lib	int(?) / float(call/jump)	model
+0x277898	div.s	FUN_002773b0	0x2773B0	lib	int(?) / float(call/jump)	model
+0x277928	div.s	FUN_002773b0	0x2773B0	lib	int(?) / float(call/jump)	model
+0x278398	div.s	FUN_00277f18	0x277F18	lib	int(?) / float(call/jump)	model
+0x278410	div.s	FUN_00277f18	0x277F18	lib	int(?) / float(call/jump)	model
+0x2792B8	div.s	FUN_002791b0	0x2791B0	lib	int(?) / float(call/jump)	model
+0x2793D0	div.s	FUN_002791b0	0x2791B0	lib	int(?) / float(call/jump)	model
+0x2794E0	div.s	FUN_002791b0	0x2791B0	lib	int(?) / float(call/jump)	model
+0x27C980	div.s	FUN_0027c708	0x27C708	lib	int(?) / float(call/jump)	model
+0x27C9F8	div.s	FUN_0027c708	0x27C708	lib	int(?) / float(call/jump)	model
+0x27CA98	div.s	FUN_0027c708	0x27C708	lib	int(?) / float(call/jump)	model
+0x27CB18	div.s	FUN_0027c708	0x27C708	lib	int(?) / float(call/jump)	model
+0x27D1E0	div.s	FUN_0027d0d0	0x27D0D0	lib	int(?) / float(call/jump)	model
+0x27D76C	div.s	FUN_0027d3f8	0x27D3F8	lib	int(?) / float(call/jump)	model
+0x27D7E4	div.s	FUN_0027d3f8	0x27D3F8	lib	int(?) / float(call/jump)	model
+0x27D860	div.s	FUN_0027d3f8	0x27D3F8	lib	int(?) / float(call/jump)	model
+0x27D8E0	div.s	FUN_0027d3f8	0x27D3F8	lib	int(?) / float(call/jump)	model
+0x27E670	div.s	FUN_0027e438	0x27E438	lib	int(?) / float(call/jump)	model
+0x27E6E8	div.s	FUN_0027e438	0x27E438	lib	int(?) / float(call/jump)	model
+0x2DC360	rsqrt.s	FUN_002dc240	0x2DC240	lib	float(call/jump) / float(call/jump)	model
+0x2DD748	div.s	FUN_002dd6e0	0x2DD6E0	lib	int(?) / float(call/jump)	model
+0x2DD908	div.s	FUN_002dd7d0	0x2DD7D0	lib	int(?) / float(call/jump)	model
+0x2DDAA8	div.s	FUN_002dd960	0x2DD960	lib	int(?) / float(call/jump)	model
+0x2DDB28	div.s	FUN_002dd960	0x2DD960	lib	int(?) / float(call/jump)	model
+0x2DF30C	div.s	FUN_002df2c8	0x2DF2C8	lib	int(?) / const 0x4EFFFFFF (2.14748e+09)	model
+0x2DF37C	div.s	FUN_002df2c8	0x2DF2C8	lib	int(?) / const 0x4EFFFFFF (2.14748e+09)	model
+0x2DF3F4	div.s	FUN_002df2c8	0x2DF2C8	lib	int(?) / const 0x4EFFFFFF (2.14748e+09)	model
+0x2DF46C	div.s	FUN_002df2c8	0x2DF2C8	lib	int(?) / const 0x4EFFFFFF (2.14748e+09)	model
+0x303AC0	div.s	gfx_drawPrimCircle	0x303A30	rendering	float(call/jump) / const 0x40000000 (2)	exact (divisor a power of two)
+0x309CF4	vdiv	FUN_00309ca0	0x309CA0	unclassified	vf (VU0)	model
+0x309D94	vdiv	FUN_00309d70	0x309D70	unclassified	vf (VU0)	model
+0x30ABF4	div.s	stage_calcNodeTransforms	0x30AB40	rendering	float(op 0) / const 0x40C90D0C (6.28284)	model
+0x30AC24	div.s	stage_calcNodeTransforms	0x30AB40	rendering	float(op 1) / const 0x40C90D0C (6.28284)	model
+0x30AE50	div.s	stage_calcNodeBaseMatrices	0x30ADB0	rendering	float(op 0) / const 0x40C90D0C (6.28284)	model
+0x30AE84	div.s	stage_calcNodeBaseMatrices	0x30ADB0	rendering	float(op 1) / const 0x40C90D0C (6.28284)	model
+0x30B0D4	div.s	stage_updateNodeTransforms	0x30AFD0	rendering	float(op 0) / const 0x40C90D0C (6.28284)	model
+0x30B104	div.s	stage_updateNodeTransforms	0x30AFD0	rendering	float(op 1) / const 0x40C90D0C (6.28284)	model
+0x30B360	div.s	stage_buildViewMatrices	0x30B260	rendering	float(op 2) / const 0x43E00000 (448)	model
+0x30B384	div.s	stage_buildViewMatrices	0x30B260	rendering	float(op 7) / const 0x425C0000 (55)	model
+0x30BD5C	div.s	FUN_0030bcc0	0x30BCC0	unclassified	float(load) / const 0x42C80000 (100)	model
+0x31AA18	div.s	FUN_0031a9d0	0x31A9D0	unclassified	float(op 2) / const 0x40000000 (2)	exact (divisor a power of two)
+0x31AA68	div.s	FUN_0031a9d0	0x31A9D0	unclassified	float(op 2) / const 0x40000000 (2)	exact (divisor a power of two)
+0x31AD98	div.s	FUN_0031ad50	0x31AD50	unclassified	float(op 2) / const 0x40000000 (2)	exact (divisor a power of two)
+0x31ADE8	div.s	FUN_0031ad50	0x31AD50	unclassified	float(op 2) / const 0x40000000 (2)	exact (divisor a power of two)
+0x31B118	div.s	FUN_0031b0d0	0x31B0D0	unclassified	float(op 2) / const 0x40000000 (2)	exact (divisor a power of two)
+0x31B168	div.s	FUN_0031b0d0	0x31B0D0	unclassified	float(op 2) / const 0x40000000 (2)	exact (divisor a power of two)
+0x31D710	div.s	gfx_queueScaledSprite	0x31D590	rendering	float(op 2) / const 0x40000000 (2)	exact (divisor a power of two)
+0x31D76C	div.s	gfx_queueScaledSprite	0x31D590	rendering	float(op 2) / const 0x40000000 (2)	exact (divisor a power of two)
+0x31FDA0	div.s	cam_getMidpointScrollStepX	0x31FD50	gameplay	float(call/jump) / const 0x40000000 (2)	exact (divisor a power of two)
+0x323BD8	div.s	director_setQuadUv	0x323BA0	rendering	int(?) / int(?)	model
+0x323BF4	div.s	director_setQuadUv	0x323BA0	rendering	int(?) / int(?)	model
+0x323C04	div.s	director_setQuadUv	0x323BA0	rendering	int(arith) / int(?)	model
+0x323C14	div.s	director_setQuadUv	0x323BA0	rendering	int(arith) / int(?)	model
+0x323EE8	div.s	FUN_00323c60	0x323C60	unclassified	float(op 0) / const 0x42C80000 (100)	model
+0x324DF0	div.s	director_drawShape	0x324260	rendering	float(call/jump) / const 0x40000000 (2)	exact (divisor a power of two)
+0x324EE8	div.s	FUN_00324e30	0x324E30	unclassified	float(load) / int(lh)	model
+0x324EF8	div.s	FUN_00324e30	0x324E30	unclassified	float(load) / int(lh)	model
+0x327528	div.s	FUN_00327240	0x327240	unclassified	float(load) / float(op 0)	model
+0x3275BC	div.s	FUN_00327240	0x327240	unclassified	float(load) / float(op 0)	model
+0x3279AC	div.s	FUN_00327240	0x327240	unclassified	float(load) / const 0x40000000 (2)	exact (divisor a power of two)
+0x3279C0	div.s	FUN_00327240	0x327240	unclassified	float(load) / const 0x40000000 (2)	exact (divisor a power of two)
+0x327A08	div.s	FUN_00327240	0x327240	unclassified	float(load) / float(op 0)	model
+0x327A4C	div.s	FUN_00327240	0x327240	unclassified	float(load) / float(op 0)	model
+0x341104	div.s	FUN_003410b0	0x3410B0	unclassified	const 0x44200000 (640) / float(op 0)	model
+0x34114C	div.s	FUN_003410b0	0x3410B0	unclassified	const 0x43E00000 (448) / float(op 0)	model
+0x341994	div.s	scene_GalleryViewerDrawPicture	0x341910	rendering	float(op 0) / const 0x40000000 (2)	exact (divisor a power of two)
+0x341A3C	div.s	scene_GalleryViewerDrawPicture	0x341910	rendering	float(op 0) / const 0x40000000 (2)	exact (divisor a power of two)
+0x341AD0	div.s	scene_GalleryViewerDrawPicture	0x341910	rendering	float(op 0) / const 0x40000000 (2)	exact (divisor a power of two)
+0x341F14	div.s	scene_GalleryViewerUpdate	0x341CC0	rendering	float(op 0) / const 0x40000000 (2)	exact (divisor a power of two)
+0x341F90	div.s	scene_GalleryViewerUpdate	0x341CC0	rendering	float(op 0) / const 0x40000000 (2)	exact (divisor a power of two)
+0x342010	div.s	scene_GalleryViewerUpdate	0x341CC0	rendering	float(op 0) / const 0x40000000 (2)	exact (divisor a power of two)
+0x342090	div.s	scene_GalleryViewerUpdate	0x341CC0	rendering	float(op 0) / const 0x40000000 (2)	exact (divisor a power of two)
+0x3BAF38	sqrt.s	FUN_00359a28	0x359A28	lib	float(call/jump)	model
+0x3C4708	sqrt.s	FUN_00359a28	0x359A28	lib	float(call/jump)	model
+0x3CE7C4	rsqrt.s	FUN_00359a28	0x359A28	lib	float(?) / float(?)	model

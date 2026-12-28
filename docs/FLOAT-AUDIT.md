@@ -215,3 +215,18 @@ The gameplay operands themselves, on the SCPH-50000 (docs/PORT.md 'Hardware run 
   - div and sqrt: truncation or one higher (no model);
   - add/sub: the guard-bit adder of section 5.
 
+## 7. Divider census and the float table (2026-12-28)
+
+Every FPU div.s/sqrt.s/rsqrt.s and VU0 VDIV/VSQRT/VRSQRT of the original, with its operands (scripts/fdivcensus.py,
+config/fdiv_census.tsv): 194 sites.
+- Gameplay code divides by a constant non-power-of-two only in the damage chain (actor_getComboDamageScale /100,
+  actor_getHealthDamageScale /112, actor_calcAttackDamage /100, actor_calcAttackParam9Loss /100). The dividends are integers
+  bounded by the source: 127 combo rates, a short, -4..259, a byte.
+- Its other divisions are exact (by 2, 4 or 65536) or float / float (bullet homing), which a table cannot cover.
+- Outside gameplay: the gauge's health / 112, the camera's / 896, 999 / 255; the remaining /255 sites are colours with float
+  operands.
+- So the finite set is small. The float table (docs/PORT.md 'Float table') measures it on the console, with the products of
+  section 6's damage chain, because the hardware's low products and high quotients cancel: with hardware quotients but model
+  products, damage differs in 1080 of 8484 rows instead of 21. Everything else stays on ee.py's model; the port counts what
+  is at risk there (PORT_EEFLOAT_MISS, reported by `make native-fight`).
+

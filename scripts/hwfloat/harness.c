@@ -27,6 +27,9 @@
 #include <smod.h>
 #include <smem.h>
 
+#ifndef FILE_TAG
+#define FILE_TAG ""          /* the suite's file name tag: "" (v2), "table_" (the float table, build.sh --suite table) */
+#endif
 #ifndef MODEL
 #define MODEL "SCPH-50000"
 #endif
@@ -177,7 +180,7 @@ static int write_mass(char *where, unsigned int where_len)
             int dd = fileXioDopen(root);
             lastd[i] = dd;
             if (dd >= 0) fileXioDclose(dd);
-            snprintf(where, where_len, "%s/hwfloat_%s.bin", dev[i], MODEL);
+            snprintf(where, where_len, "%s/hwfloat_" FILE_TAG "%s.bin", dev[i], MODEL);
             fd = fileXioOpen(where, FIO_O_WRONLY | FIO_O_CREAT | FIO_O_TRUNC, 0666);
             lasto[i] = fd;
         }
@@ -264,7 +267,7 @@ int main(void)
     say("emulator build: no file written (read over PINE)\n"); mb[1] = 4; for (;;) ;
 #endif
     /* USB only: memory card slot 1 is the FMCB card on the target console, so nothing is ever written to a memory card */
-    char where[64] = "mass:/hwfloat_" MODEL ".bin";
+    char where[64] = "mass:/hwfloat_" FILE_TAG MODEL ".bin";
     if (write_mass(where, sizeof where) == 0) { say("done: %s (%u bytes)\nYou can switch the console off.\n", where, rlen); mb[1] = 3; }
     else {
         say("\nFAILED: could not write the result to USB (codes above; last tried %s).\nNothing was written anywhere (no memory card is used).\n"

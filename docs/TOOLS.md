@@ -787,3 +787,8 @@ wrong; a rule marked hardware too early fails it). ~10 s. test-batch runs
 it on every full run and in quick mode when scripts/hwfloat/, scripts/mipsdiff/ee.py or config/hwfloat_known.tsv changed
 (scripts/tb_groups.py maps scripts/hwfloat/ to no batch scenario and writes the self-checks a change needs to
 build/test-batch/selfchecks); a missing local prerequisite (orig/, tools/ps2dev, build/hwfloat/) is a note, not a failure.
+Float table (docs/PORT.md 'Float table'): `scripts/fdivcensus.py [--all] [--tsv OUT]` (the divider census,
+config/fdiv_census.tsv), `build.sh --suite table` and `pcsx2run.py --suite table` (the table run, build/hwfloat/table/),
+`scripts/hwfloat/table.py model [N]` (the stubs in ee.py against the groups) and `table.py make RESULT [--out PATH]`
+(config/eefloat_table.txt from a hardware result only; an emulator table only to --out), `scripts/eefloat_table_c.py OUT.inc`
+(the C copy, run by port/Makefile). The groups are defined once, in scripts/mipsdiff/eetable.py.

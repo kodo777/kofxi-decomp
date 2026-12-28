@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Real-hardware float harness: the PCSX2 run (docs/PORT.md 'Real-hardware float test harness').
 
-    python3 -I scripts/hwfloat/pcsx2run.py [--timeout S] [--close] [--console[=A|B]]
+    python3 -I scripts/hwfloat/pcsx2run.py [--timeout S] [--close] [--console[=A|B]] [--suite table]
+    (--suite table: the float-table suite of build/hwfloat/table/, result build/hwfloat/results/pcsx2-table-<stamp>.bin)
     (--console: run a console build instead, A = hwfloat.elf (default) or B = hwfloat-B.elf, through its USB step, and print its screen log)
 
 Starts PCSX2 (flatpak net.pcsx2.PCSX2) on build/hwfloat/hwfloat-pcsx2.elf (the emulator build: no file output compiled in, so
@@ -54,8 +55,10 @@ def outer(argv):
     cv = [a for a in argv if a.startswith('--console')]   # a console build (A or B; USB output path, no memory-card code)
     console = bool(cv); v = cv[0].partition('=')[2] or 'A' if cv else ''
     if v not in ('', 'A', 'B'): die(__doc__)
-    elf = os.path.abspath(('build/hwfloat/hwfloat.elf' if v == 'A' else 'build/hwfloat/hwfloat-B.elf') if console else 'build/hwfloat/hwfloat-pcsx2.elf')
-    if not os.path.exists(elf): die('%s missing: scripts/hwfloat/build.sh' % elf)
+    table = '--suite' in argv and argv[argv.index('--suite') + 1:argv.index('--suite') + 2] == ['table']
+    d = 'build/hwfloat/table/' if table else 'build/hwfloat/'
+    elf = os.path.abspath(d + (('hwfloat.elf' if v == 'A' else 'hwfloat-B.elf') if console else 'hwfloat-pcsx2.elf'))
+    if not os.path.exists(elf): die('%s missing: scripts/hwfloat/build.sh%s' % (elf, ' --suite table' if table else ''))
     timeout = int(argv[argv.index('--timeout') + 1]) if '--timeout' in argv else 1800
     ini = open(INI).read() if os.path.exists(INI) else ''
     sec = ini.split('[EmuCore/CPU/Recompiler]')[1].split('\n[')[0] if '[EmuCore/CPU/Recompiler]' in ini else ''
@@ -63,7 +66,7 @@ def outer(argv):
     if 'EnablePINE = true' not in ini: die('PINE is off in %s (Settings > Advanced > Enable PINE)' % INI)
     if subprocess.run(['flatpak', 'ps', '--columns=application'], capture_output=True, text=True).stdout.count(APP): die('PCSX2 is already running: close it first')
     os.makedirs('build/hwfloat/results', exist_ok=True)
-    out = os.path.abspath('build/hwfloat/results/pcsx2-%s.bin' % time.strftime('%Y%m%d-%H%M%S'))
+    out = os.path.abspath('build/hwfloat/results/pcsx2-%s%s.bin' % ('table-' if table else '', time.strftime('%Y%m%d-%H%M%S')))
     log = open('build/hwfloat/results/pcsx2-run.log', 'w')
     emu = subprocess.Popen(['flatpak', 'run', APP, '-elf', elf], stdout=log, stderr=subprocess.STDOUT)
     inst = None
@@ -76,10 +79,10 @@ def outer(argv):
     r = subprocess.run(['flatpak', 'enter', inst, 'python3', '-I', os.path.abspath(__file__), '--pine', out, str(timeout)] + (['--console'] if console else []))
     if '--close' in argv: subprocess.run(['flatpak', 'kill', APP]); emu.wait(timeout=30)   # the launcher alone is not the emulator
     if r.returncode or not os.path.exists(out): die('inner run failed (exit %d; flatpak enter may not pass the exit code on)' % r.returncode)
-    print('next: python3 -I scripts/hwfloat/compare.py %s build/hwfloat/results/eepy.bin' % os.path.relpath(out))
+    print(('next: python3 -I scripts/hwfloat/table.py make %s --out build/scratch/eefloat_table-pcsx2.txt (an emulator table: tests only)' if table else 'next: python3 -I scripts/hwfloat/compare.py %s build/hwfloat/results/eepy.bin') % os.path.relpath(out))
 
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['--pine']: inner(a[1], int(a[2]), '--console' in a)
-    elif a and a[0] not in ('--timeout', '--close') and not a[0].startswith('--console'): die(__doc__)
+    elif a and a[0] not in ('--timeout', '--close', '--suite') and not a[0].startswith('--console'): die(__doc__)
     else: outer(a)

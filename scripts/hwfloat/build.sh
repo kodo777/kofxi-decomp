@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Real-hardware float harness: build build/hwfloat/hwfloat.elf (console) and hwfloat-pcsx2.elf (docs/PORT.md 'Real-hardware float test harness').
-#   scripts/hwfloat/build.sh [--with-b] [MODEL]   MODEL goes into the result header and file name (default SCPH-50000); --with-b also builds
+#   scripts/hwfloat/build.sh [--with-b] [--suite v2|table] [MODEL]   suite table: build/hwfloat/table/ (the float table, result
+#                                                 hwfloat_table_MODEL.bin; docs/PORT.md 'Float table'). MODEL goes into the result header and file name (default SCPH-50000); --with-b also builds
 #                                                 hwfloat-B.elf (IOP reset + wLaunchELF_ISR's USB modules, build/hwfloat/wle-irx/)
 #   scripts/hwfloat/build.sh --unpack       unpack tools/dl/ps2dev-ubuntu-latest.tar.gz into tools/ps2dev/ after checking its sha256
 # The toolchain is the prebuilt ps2dev release (github.com/ps2dev/ps2dev, release "latest", asset ps2dev-ubuntu-latest.tar.gz,
@@ -21,20 +22,22 @@ if [ "${1:-}" = --unpack ]; then
   echo "$PS2DEV_SHA256" > "$d/.kofxi-sha256"; echo "unpacked to $d"; exit 0
 fi
 WITH_B=0; [ "${1:-}" = --with-b ] && { WITH_B=1; shift; }
+SUITE=v2; [ "${1:-}" = --suite ] && { SUITE=${2:-}; shift 2; }
+case $SUITE in v2) O=build/hwfloat; TAG=;; table) O=build/hwfloat/table; TAG=table_;; *) die "suite '$SUITE': v2 or table";; esac
 MODEL=${1:-SCPH-50000}
 [[ $MODEL =~ ^[A-Za-z0-9-]{1,15}$ ]] || die "model '$MODEL': letters, digits and '-', at most 15"
 PS2DEV=$(readlink -f tools/ps2dev 2>/dev/null) || die "tools/ps2dev missing: scripts/hwfloat/build.sh --unpack"
 [ "$(cat "$PS2DEV/.kofxi-sha256" 2>/dev/null)" = "$PS2DEV_SHA256" ] || die "$PS2DEV/.kofxi-sha256 does not record the pinned archive: rerun --unpack"
 PS2SDK=$PS2DEV/ps2sdk; B=$PS2DEV/ee/bin/mips64r5900el-ps2-elf
-O=build/hwfloat; mkdir -p $O
+mkdir -p $O
 
-python3 -I scripts/hwfloat/gen.py $O
+python3 -I scripts/hwfloat/gen.py $O --suite $SUITE
 # stubs: assembled and linked at STUB_BASE, offsets from nm
 $B-as -march=r5900 -G0 -o $O/stubs.o $O/stubs.S
 $B-ld -Ttext=0x01800000 -e 0x01800000 -o $O/stubs.elf $O/stubs.o
 $B-objcopy -O binary -j .text $O/stubs.elf $O/stubs.bin
 $B-nm $O/stubs.elf | awk '$2 ~ /^[tT]$/' > $O/stubs.sym
-python3 -I scripts/hwfloat/gen.py $O --pack
+python3 -I scripts/hwfloat/gen.py $O --suite $SUITE --pack
 
 # wLaunchELF_ISR's precompiled IOP modules (github.com/israpps/wLaunchELF_ISR commit 74550d86c08b, iop/__precompiled/: ps2sdk
 # builds from 2023), copied by hand to build/hwfloat/wle-irx/ (never committed); their sha256 pinned here
@@ -71,8 +74,8 @@ VARIANTS="A pcsx2"; [ $WITH_B = 0 ] || VARIANTS="A B pcsx2"
 for v in $VARIANTS; do
   XB=()
   case $v in
-    A) elf=$O/hwfloat.elf; X=("-DMODEL=\"$MODEL\"" "-DUSB_MODE='A'");;
-    B) elf=$O/hwfloat-B.elf; X=("-DMODEL=\"$MODEL\"" "-DUSB_MODE='B'"); XB=($O/blobs-b.o);;
+    A) elf=$O/hwfloat.elf; X=("-DMODEL=\"$MODEL\"" "-DUSB_MODE='A'" "-DFILE_TAG=\"$TAG\"");;
+    B) elf=$O/hwfloat-B.elf; X=("-DMODEL=\"$MODEL\"" "-DUSB_MODE='B'" "-DFILE_TAG=\"$TAG\""); XB=($O/blobs-b.o);;
     pcsx2) elf=$O/hwfloat-pcsx2.elf; X=('-DMODEL="PCSX2"' -DNO_FILE_OUTPUT);;
   esac
   $B-gcc $CF "${X[@]}" -c scripts/hwfloat/harness.c -o $O/harness-$v.o

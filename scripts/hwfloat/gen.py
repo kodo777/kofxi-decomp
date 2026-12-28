@@ -4,6 +4,8 @@
     python3 -I scripts/hwfloat/gen.py OUTDIR            writes OUTDIR/stubs.S, OUTDIR/cases.json (gen pass 1)
     python3 -I scripts/hwfloat/gen.py OUTDIR --pack     after build.sh assembled the stubs: writes OUTDIR/cases.bin and OUTDIR/game.bin
     python3 -I scripts/hwfloat/gen.py OUTDIR --hash     the address scan, then print the case-list hash (stub sources + cases)
+    ... [--suite v2|table]                               table: the float-table suite (scripts/mipsdiff/eetable.py's groups;
+                                                         build.sh --suite table writes build/hwfloat/table/)
 
 Every case is a MIPS stub `void stub(u8 *in, u8 *out)` run at STUB_BASE + its offset, with its input block copied to IN_BASE and the
 output block (OUT_BASE, prefilled with 0xCD) recorded. The PS2 side does nothing else: no float maths of its own, so the hardware,
@@ -639,6 +641,198 @@ def cases():
     add('v2.game.rolls', st, [struct.pack('<4I', x, 0, 0, 0) for x in ns], 4 + 8 * len(ROLL_K), ['game', 'rolls', 'v2'])
     return out, S
 
+# ---------------------------------------------------------------- the float-table suite (build.sh --suite table; docs/PORT.md 'Float table')
+# The operands are generated on the console by loops (the groups of scripts/mipsdiff/eetable.py), so the input is one 16-byte
+# parameter record per case; every output is the low 16 bits of the result (the model's result fixes the rest: the hardware is
+# within a few ulp of it). Operand order as the original's instructions (fs, ft).
+TBL_PER = 0x8000              # results per case for the div / hp / p9 groups (64 KB of output)
+
+def tdiv_stub(name):
+    """(float)n / d: in (n0, 0, d bits, 0); out per n: u16"""
+    return """{name}:
+	.set noreorder
+	lw $9, 0($4)
+	lw $10, 16($4)
+	lw $11, 24($4)
+	mtc1 $11, $f10
+1:	mtc1 $10, $f1
+	nop
+	cvt.s.w $f2, $f1
+	div.s $f3, $f2, $f10
+	mfc1 $12, $f3
+	nop
+	sh $12, 0($5)
+	addiu $10, $10, 1
+	addiu $9, $9, -1
+	bnez $9, 1b
+	addiu $5, $5, 2
+	jr $31
+	nop
+""".format(name=name)
+
+def thp_stub(name):
+    """t = 100.0f * ((float)h / 112.0f) (0x18C24C..0x18C274): in (h0, 0, 0, 0); out per h: u16 of t"""
+    return """{name}:
+	.set noreorder
+	lw $9, 0($4)
+	lw $10, 16($4)
+	lui $11, 0x42e0
+	mtc1 $11, $f10
+	lui $11, 0x42c8
+	mtc1 $11, $f11
+1:	mtc1 $10, $f1
+	nop
+	cvt.s.w $f2, $f1
+	div.s $f3, $f2, $f10
+	mul.s $f4, $f11, $f3
+	mfc1 $12, $f4
+	nop
+	sh $12, 0($5)
+	addiu $10, $10, 1
+	addiu $9, $9, -1
+	bnez $9, 1b
+	addiu $5, $5, 2
+	jr $31
+	nop
+""".format(name=name)
+
+def tp9_stub(name):
+    """f = (float)s0 / 100.0f, then f * (float)d (0x18C578..0x18C5A0): in (s0, d0, 0, 0); out per d: u16 of the product"""
+    return """{name}:
+	.set noreorder
+	lw $9, 0($4)
+	lw $11, 16($4)
+	lw $10, 20($4)
+	lui $12, 0x42c8
+	mtc1 $12, $f10
+	mtc1 $11, $f1
+	nop
+	cvt.s.w $f1, $f1
+	div.s $f9, $f1, $f10
+1:	mtc1 $10, $f2
+	nop
+	cvt.s.w $f2, $f2
+	mul.s $f4, $f9, $f2
+	mfc1 $12, $f4
+	nop
+	sh $12, 0($5)
+	addiu $10, $10, 1
+	addiu $9, $9, -1
+	bnez $9, 1b
+	addiu $5, $5, 2
+	jr $31
+	nop
+""".format(name=name)
+
+def tchain_stub(name, gs, s1max):
+    """actor_calcAttackDamage's chain (as dmg_stub): q = (float)tsum / 100, f = (float)c / 100 (one != 0: 1.0), fq = f * q, and for
+    each g of gs: gfq = g * fq, then (int)((float)s1 * gfq) for s1 = 1..s1max checked on the console against the exact floor.
+    in (tsum0, c, one, 0); out per tsum 24 bytes (u16): q, f, fq, gfq x3, mismatch count x3, first mismatching s1 x3"""
+    blocks = ''
+    for k in range(3):
+        blocks += """	mul.s $f7, $f{g}, $f5
+	mfc1 $13, $f7
+	nop
+	sh $13, {og}($5)
+	li $25, 0
+	li $3, 0
+	bltz $13, 5f
+	srl $14, $13, 23
+	andi $14, $14, 0xff
+	beqz $14, 5f
+	lui $15, 0x7f
+	ori $15, $15, 0xffff
+	and $15, $13, $15
+	lui $24, 0x80
+	or $15, $15, $24
+	li $24, 150
+	subu $14, $24, $14
+	li $11, 1
+3:	mtc1 $11, $f1
+	nop
+	cvt.s.w $f1, $f1
+	mul.s $f8, $f1, $f7
+	cvt.w.s $f8, $f8
+	mfc1 $12, $f8
+	nop
+	multu $11, $15
+	mflo $2
+	mfhi $24
+	dsll32 $2, $2, 0
+	dsrl32 $2, $2, 0
+	dsll32 $24, $24, 0
+	or $2, $2, $24
+	dsrlv $2, $2, $14
+	beq $2, $12, 4f
+	nop
+	bnez $25, 6f
+	nop
+	move $3, $11
+6:	addiu $25, $25, 1
+4:	addiu $11, $11, 1
+	slti $24, $11, {lim}
+	bnez $24, 3b
+	nop
+5:	sh $25, {oc}($5)
+	sh $3, {om}($5)
+""".format(g=12 + k, og=6 + 2 * k, oc=12 + 2 * k, om=18 + 2 * k, lim=s1max + 1)
+    gl = ''.join('\tlui $8, 0x%04x\n\tori $8, $8, 0x%04x\n\tmtc1 $8, $f%d\n' % (g >> 16, g & 0xFFFF, 12 + k) for k, g in enumerate(gs))
+    return """{name}:
+	.set noreorder
+	lw $9, 0($4)
+	lw $10, 16($4)
+	lw $11, 20($4)
+	lw $12, 24($4)
+	lui $8, 0x42c8
+	mtc1 $8, $f10
+	lui $8, 0x3f80
+	mtc1 $8, $f4
+	bnez $12, 1f
+	nop
+	mtc1 $11, $f1
+	nop
+	cvt.s.w $f1, $f1
+	div.s $f4, $f1, $f10
+1:
+{gl}2:	mtc1 $10, $f1
+	nop
+	cvt.s.w $f2, $f1
+	div.s $f3, $f2, $f10
+	mul.s $f5, $f4, $f3
+	mfc1 $8, $f3
+	nop
+	sh $8, 0($5)
+	mfc1 $8, $f4
+	nop
+	sh $8, 2($5)
+	mfc1 $8, $f5
+	nop
+	sh $8, 4($5)
+{blocks}	addiu $10, $10, 1
+	addiu $9, $9, -1
+	bnez $9, 2b
+	addiu $5, $5, 24
+	jr $31
+	nop
+""".format(name=name, gl=gl, blocks=blocks)
+
+def table_cases():
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'mipsdiff')); import eetable as T
+    out = []; S = [tdiv_stub('tdiv'), thp_stub('thp'), tp9_stub('tp9'), tchain_stub('tchain', T.G, T.S1_MAX)]
+    def loop(name, stub, count, rec_out, params, tags):
+        inp = struct.pack('<I', count) + b'\0' * 12 + struct.pack('<4I', *[p & 0xFFFFFFFF for p in params])
+        out.append(dict(name=name, stub=stub, inp=inp, out_len=count * rec_out, rec=rec_out, n=count, tags=tags))
+    for di, d in enumerate(T.DIVS):
+        for n0 in range(T.N_LO, T.N_HI, TBL_PER):
+            loop('t.div.%d.%d' % (d, (n0 - T.N_LO) // TBL_PER), 'tdiv', TBL_PER, 2, (n0, 0, T.F(float(d)), 0), ['table', 'div'])
+    for h0 in range(T.HP_LO, T.HP_HI, TBL_PER):
+        loop('t.hp.%d' % ((h0 - T.HP_LO) // TBL_PER), 'thp', TBL_PER, 2, (h0, 0, 0, 0), ['table', 'hp'])
+    for s0 in range(T.S0_HI):
+        loop('t.p9.%d' % s0, 'tp9', T.D_HI - T.D_LO, 2, (s0, T.D_LO, 0, 0), ['table', 'p9'])
+    for ci in range(T.NF):
+        loop('t.chain.%d' % ci, 'tchain', T.NTS, 24, (T.TS_LO, 0 if ci == 0 else T.NC[ci - 1], 1 if ci == 0 else 0, 0), ['table', 'chain'])
+    return out, S
+
 def main(argv):
     if not argv or argv[0].startswith('-'): die(__doc__)
     od = argv[0]; os.makedirs(od, exist_ok=True)
@@ -647,7 +841,9 @@ def main(argv):
     bad, notes = scan()
     open(os.path.join(od, 'scan.txt'), 'w').write(''.join(x + '\n' for x in notes) + ''.join('BAD ' + x + '\n' for x in bad))
     if bad: die('address scan: %d unexplained (%s/scan.txt):\n  %s' % (len(bad), od, '\n  '.join(bad)))
-    cs, S = cases()
+    suite = argv[argv.index('--suite') + 1] if '--suite' in argv else 'v2'
+    if suite not in ('v2', 'table'): die('--suite v2 or table')
+    cs, S = cases() if suite == 'v2' else table_cases()
     # case-list hash: the stub sources and every case (name, stub, sizes, input bytes); no toolchain needed. Recorded in
     # config/hwfloat_known.tsv (scripts/hwfloat/selfcheck.py): a change of the case list must be an explicit --record
     hh = hashlib.sha1(('\n'.join(S)).encode())

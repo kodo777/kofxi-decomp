@@ -2190,3 +2190,13 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   port: M1, M2 audio, M3 frame-exact fights); a separate PC Edition repo (UI, QOL, balance, netplay) follows with this repo as
   upstream. No PC Edition features here; port design choices prefer clean hook points (input, menus, rendering options, state
   save/restore for rollback) without touching matched C.
+- 2026-12-28: divider census and the float table (user order: census every gameplay div/sqrt, measure the finite operand sets
+  on the console, the port uses the table there and the model elsewhere, counting misses). scripts/fdivcensus.py and
+  config/fdiv_census.tsv: 194 sites; the gameplay finite ones are the damage chain's /100 and /112 (dividends bounded from
+  the source), the rest exact (power-of-two divisors) or float / float (homing). The table (scripts/mipsdiff/eetable.py:
+  div, hp, p9, fq, gfq; 1.25 M entries, 2-bit codes against the model) holds the products too, because a division-only
+  table makes damage worse (1080 rows against 21: low products and high quotients cancel). ee.py and eefloat.c look up
+  div.s/mul.s first (rule hw_table); PORT_EEFLOAT_MISS counts the at-risk ops outside it per call site, native-fight
+  reports them. Harness suite `table` (build.sh/pcsx2run.py --suite table, 402 cases, 3.0 MB result); PCSX2 run as
+  plumbing: every entry the model's, chain q/f consistent, 0 final-floor mismatches. eefloat_test.py: synthetic-table
+  lookups C = eetable.py = ee.py, miss count = ee.py's rules. No config/eefloat_table.txt until the console run.

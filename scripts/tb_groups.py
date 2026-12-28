@@ -8,7 +8,8 @@ Mapping: MAP below (a script -> the groups that exercise it). scripts/test-batch
 patches/ or tools/, or the Makefile -> all (unknown to the map: safer to run everything). Other files (src/, docs/, config/, ...) need no
 test-batch scenario.
 Self-checks: scripts/hwfloat/ (the real-hardware float harness, not used by any batch) needs no scenario; a change there, or to
-scripts/mipsdiff/ee.py, config/hwfloat_known.tsv, port/ps2rt/eefloat.c or scripts/eefloat_test.py, asks for scripts/hwfloat/selfcheck.py instead (~5 s). The self-checks a change
+scripts/mipsdiff/ee.py, scripts/mipsdiff/eetable.py, scripts/eefloat_table_c.py, config/hwfloat_known.tsv, config/eefloat_table.txt,
+port/ps2rt/eefloat.c or scripts/eefloat_test.py, asks for scripts/hwfloat/selfcheck.py instead (~5 s). The self-checks a change
 needs are written to build/test-batch/selfchecks (one name per line), which test-batch.sh reads in quick mode."""
 import os, re, subprocess, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R)
@@ -41,6 +42,8 @@ MAP = {
     'scripts/portunit.py': ['portfix', 'overnight'],    # its port checks of committed units
     'scripts/turnguard.py': ['guards'], 'scripts/commitguard.py': ['guards'], '.claude/settings.json': ['guards'],   # the turn guard hook
     'scripts/regen_check.sh': [],   # run by test-batch.sh itself on every pass
+    'scripts/mipsdiff/eetable.py': ['portfix'],   # the float table: ee.py's FPU results (port-row rechecks), eefloat.c's C copy
+    'scripts/eefloat_table_c.py': [], 'scripts/fdivcensus.py': [],   # the float table's C generator (eefloat_test.py) and the divider census
     'scripts/irqreach.py': [], 'scripts/hwcensus.py': ['portfix'], 'scripts/portdet.sh': [], 'scripts/permstats.py': [], 'scripts/permstatus.py': [], 'scripts/dumpscripts.py': [], 'scripts/parked_rescore.py': [], 'scripts/parked_survey.py': [], 'scripts/optsweep.py': [], 'scripts/fpu_census.py': [], 'scripts/fnstat/fnstat.py': [], 'scripts/fnstat/pine.py': [], 'scripts/fnstat/batch.py': [], 'scripts/fnstat/targets.tsv': [], 'scripts/fnstat/rt/ps2lib.c': [], 'scripts/fnstat/rt/rt.c': [], 'scripts/fnstat/rt/prelude.h': [], 'scripts/fpu_roundcheck.py': [], 'scripts/passthrough_census.py': ['portfix'], 'scripts/sqcensus.py': [], 'scripts/explain.py': [], 'scripts/calibrate.py': [], 'scripts/explain_all.py': [], 'scripts/colorsolve.py': ['parked'], 'scripts/slotcorpus.py': [], 'scripts/nativecheck.py': [], 'scripts/ubprobe.py': [], 'scripts/mipsdiff/mipsdiff.py': ['portfix'], 'scripts/portstale.py': ['portfix'], 'scripts/mipsdiff/ee.py': ['portfix'], 'scripts/mipsdiff/vu0_test.py': ['portfix'], 'scripts/recomp.py': [],  # run by test-batch.sh itself on every pass, no scenario
 }
 def git(*a): return subprocess.run(['git', *a], capture_output=True, text=True)
@@ -68,7 +71,7 @@ if git('merge-base', '--is-ancestor', base, 'HEAD').returncode:
 files = [f for f in git('diff', '--name-only', base, 'HEAD').stdout.split('\n') if f]
 need = set()
 for f in files:
-    if f in ('scripts/mipsdiff/ee.py', 'config/hwfloat_known.tsv'): SELF.add('hwfloat')   # ee.py moves the harness's known counts
+    if f in ('scripts/mipsdiff/ee.py', 'config/hwfloat_known.tsv', 'scripts/mipsdiff/eetable.py', 'scripts/eefloat_table_c.py', 'config/eefloat_table.txt'): SELF.add('hwfloat')   # ee.py moves the harness's known counts
     if f == 'port/ps2rt/eefloat.c': SELF.add('hwfloat')   # the port's EE-exact floats mirror ee.py: the self-check runs eefloat_test.py
     if f == 'scripts/test-batch.sh':
         lines = open(f).read().split('\n'); owner = [None] * (len(lines) + 2); cur = None

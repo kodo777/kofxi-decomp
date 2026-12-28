@@ -79,6 +79,15 @@ $(RECOMP): $(GEN)/recomp.c
 $(B)/obj/port/%.o: %.c
 	@mkdir -p $(dir $@)
 	$(CC) $(HOSTFLAGS) -c $< -o $@
+# the float table (docs/PORT.md 'Float table'): config/eefloat_table.txt as C for eefloat.c; without the file an empty table
+# (every operation the model's). EEFLOAT_TABLE=path in the environment picks another table (tests)
+EET_INC := $(B)/eefloat_table.inc
+$(EET_INC): $(R)/scripts/eefloat_table_c.py $(R)/scripts/mipsdiff/eetable.py $(wildcard $(R)/config/eefloat_table.txt)
+	@mkdir -p $(dir $@)
+	python3 -I $(R)/scripts/eefloat_table_c.py $@
+$(B)/obj/port/ps2rt/eefloat.o: ps2rt/eefloat.c $(EET_INC)
+	@mkdir -p $(dir $@)
+	$(CC) $(HOSTFLAGS) -DEEFLOAT_TABLE_INC='"$(EET_INC)"' -c $< -o $@
 # the rasterizer is ~98% of a demo-fight second (gprof, 2026-12-24); -O3 is +15% there with output identical to -O2
 # (PORT_GSREC replay of frames 3960-4320 through gsreplay: every 10th frame and the final local memory; docs/PORT.md 'Speed')
 GSOPT := -O3
