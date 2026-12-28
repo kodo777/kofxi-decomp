@@ -2225,3 +2225,6 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   record. Awaiting the second console run; the first run's record (no full list) is not used.
 - 2026-12-28: second console roll run (n <= 2048) recorded in config/eefloat_rolls.txt: 718 exceptions (fs = n 70),
   n <= 1024 identical to the first run. native-fight: gameplay float misses 0 on practice and attract (pass).
+- 2026-12-28: native-fight step 3, a constructed roll: the probe build forces a recorded console roll exception at
+  bullet_cmdSetVarRandom (n 541, r 909427: console 491, model 492); port and ee.py both store 491, nativediff same;
+  the EEFLOAT_ROLLS=none control differs.

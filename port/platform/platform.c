@@ -176,11 +176,15 @@ static void hash_log(void)
     fputc('\n', f); fflush(f);
 }
 
+/* the probe build's per-frame hook (port/tools/probe.c: PORT_ROLLTEST); a no-op elsewhere */
+__attribute__((weak)) void port_probe_frame(void) {}
+
 void port_frame(void)
 {
     hash_log();
     if (port_dump_out && port_frames + 1 == port_dump_at) { dump_arena(); port_report(); exit(0); }
     port_frames++;
+    port_probe_frame();
     fps_log();
     gs_vsync();
     port_window_frame();

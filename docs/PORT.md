@@ -1220,6 +1220,13 @@ truncate at every step). So the port keeps the float division.
   - bullet_cmdCreateEffect's pair: both orders as the model.
   - native-fight with the record: gameplay misses 0 on both routes. No listed exception came up on either route
     (roll exceptions 0); the roll sites count as covered.
+- **Constructed roll (scripts/rolltest.py, native-fight's third step).** Neither route rolls a listed exception, so one is
+  forced at a real roll site. At frame 200 the probe build (port/tools/probe.c, PORT_ROLLTEST=FRAME,N,R,IDX) writes a
+  bullet_cmdSetVarRandom command (N from the record) and sets rand's state for R; the LCG is inverted, next = R << 32. It then
+  calls the function through its probe trampoline. The capture must be `same` in nativediff (the original in ee.py with
+  rule hw_roll), and the stored value must be the console's. The entry is picked by property: the first fs = n exception
+  whose integer differs from the model's, now n 541, r 909427, 491 against the model's 492. Control: with EEFLOAT_ROLLS=none,
+  ee.py stores 492 and nativediff reports the byte.
 
 Console steps for the roll check:
 1. copy build/hwfloat/roll/hwfloat.elf to the USB stick and run it from wLaunchELF;

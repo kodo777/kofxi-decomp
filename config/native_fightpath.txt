@@ -28,3 +28,5 @@ actor_calcAttackDamage
 FUN_0018c600
 actor_calcAttackParam9Loss
 actor_checkContactType1
+# the constructed-roll test (scripts/rolltest.py, PORT_ROLLTEST): called by the probe build at frame 200, not by a route
+bullet_cmdSetVarRandom

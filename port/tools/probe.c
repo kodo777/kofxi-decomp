@@ -86,6 +86,45 @@ int port_probe_enter(unsigned int idx, const unsigned int *args)
     return s;
 }
 
+/* PORT_ROLLTEST=FRAME,N,R,IDX (scripts/rolltest.py, run by scripts/native_fight.sh): a constructed roll at a real roll site.
+   At frame FRAME the probe build writes a bullet script command (u16 IDX, u16 N) and its object at ROLL_AREA, sets rand's
+   state so the next rand() returns R (the LCG inverted: next = R << 32), and calls bullet_cmdSetVarRandom (its trampoline
+   when probed, so it is captured), which stores (u16)(N * rand_unitFloat()) at object + 0x406 + 2 IDX. nativediff compares
+   the capture with the original in ee.py; rolltest.py checks the stored value is the console's (config/eefloat_rolls.txt). */
+#define ROLL_AREA 0x01E80000u
+#define ROLL_SPAN 0x1000u
+#define RAND_NEXT ((unsigned long long *)(*(unsigned int *)0x35BDE8 + 168))
+extern int bullet_cmdSetVarRandom(unsigned short *p, char *b);
+void port_probe_frame(void)
+{
+    static int parsed; static unsigned int rf, rn, rr, ri; static int on;
+    if (!parsed) {
+        const char *e = getenv("PORT_ROLLTEST");
+        parsed = 1;
+        if (e) {
+            if (sscanf(e, "%u,%u,%u,%u", &rf, &rn, &rr, &ri) != 4 || rn > 0xFFFF || rr >= 1000000 || ri > 0x100) { port_log("rolltest: bad PORT_ROLLTEST %s (FRAME,N,R,IDX)", e); exit(2); }
+            on = 1;
+        }
+    }
+    if (!on || port_frames != rf) return;
+    unsigned char *a = (unsigned char *)ROLL_AREA;
+    for (unsigned int i = 0; i < ROLL_SPAN; i++) if (a[i]) { port_log("rolltest: 0x%X is in use (byte 0x%X non-zero)", ROLL_AREA, ROLL_AREA + i); exit(2); }
+    unsigned short *p = (unsigned short *)a; char *b = (char *)(a + 0x100);
+    p[0] = (unsigned short)ri; p[1] = (unsigned short)rn;
+    unsigned long long inv = 6364136223846793005ull;          /* the multiplier's inverse mod 2^64 (Newton) */
+    for (int k = 0; k < 6; k++) inv *= 2 - 6364136223846793005ull * inv;
+    *RAND_NEXT = (((unsigned long long)rr << 32) - 1) * inv;
+    int ret = bullet_cmdSetVarRandom(p, b);
+    unsigned int v = ((unsigned short *)(b + 0x406))[ri];
+    port_log("rolltest: frame %u, n %u, r %u: bullet_cmdSetVarRandom stored %u (returned %d)", rf, rn, rr, v, ret);
+    if (dir) {
+        char q[600]; snprintf(q, sizeof q, "%s/rolltest.txt", dir);
+        FILE *f = fopen(q, "w");
+        if (!f) { port_log("rolltest: cannot write %s", q); exit(2); }
+        fprintf(f, "frame %u n %u r %u idx %u stored %u ret %d\n", rf, rn, rr, ri, v, ret); fclose(f);
+    }
+}
+
 static void put_diff(FILE *f, const unsigned char *old, const unsigned char *now, unsigned int n, unsigned int at)
 {
     unsigned int i = 0;
