@@ -69,6 +69,10 @@ if [ -z "${TB_INNER:-}" ]; then
       pt=$(python3 -I scripts/passthrough_census.py --check 2>&1); prc=$?; rg=$(scripts/regen_check.sh 2>&1); rrc=$?
       sc=$(python3 -I scripts/standin_check.py 2>&1); src=$?
       hw=$(python3 -I scripts/hwcensus.py --check 2>&1); hrc=$?
+      # self-checks the change asked for (tb_groups.py -> build/test-batch/selfchecks): hwfloat = scripts/hwfloat/selfcheck.py (~5 s;
+      # exit 3 = a local prerequisite missing: a note, not a failure)
+      hfc=0; if grep -qx hwfloat build/test-batch/selfchecks 2>/dev/null; then hf=$(python3 -I scripts/hwfloat/selfcheck.py 2>&1); hfc=$?
+        case $hfc in 0) echo "ok: ${hf##*# }";; 3) echo "note: ${hf##*# }"; hfc=0;; *) echo "FAIL: hwfloat selfcheck:"; echo "$hf" | grep '^FAIL' | head -10 | sed 's/^/    /'; hfc=1;; esac; fi
       [ $hrc = 0 ] || { echo "FAIL: hw census: raw or computed EE hardware accesses in game C:"; echo "$hw" | grep -v '^#' | head -10 | sed 's/^/    /'; }
       # TB_QUICK_LIGHT=1 (the tb_groups scenario's own quick run, inside the test worktree): only the ~3 s checks; the port runs below take
       # minutes and are covered by the outer run's real-tree checks
@@ -80,7 +84,7 @@ if [ -z "${TB_INNER:-}" ]; then
       else pgc=0; fi
       [ $src = 0 ] || { echo "FAIL: stand-in check: a stand-in reaches shared gameplay state:"; echo "$sc" | grep '^FAIL' | head -10 | sed 's/^/    /'; }
       [ $rrc = 0 ] || { echo "FAIL: regen check (generated files stale):"; echo "$rg" | sed 's/^/    /' | head -12; }
-      [ $prc = 0 ] && [ $rrc = 0 ] && [ $src = 0 ] && [ $hrc = 0 ] && [ $fxc = 0 ] && [ $pdc = 0 ] && [ $pgc = 0 ] && { echo "ok: passthrough census: ${pt##*# passthrough census: }"; echo "ok: ${rg##*# }"; echo "ok: ${sc##*# }"; echo "quick: no scenario needed for the files changed (test-batch.sh --full runs everything)"; exit 0; }
+      [ $prc = 0 ] && [ $rrc = 0 ] && [ $src = 0 ] && [ $hrc = 0 ] && [ $fxc = 0 ] && [ $pdc = 0 ] && [ $pgc = 0 ] && [ $hfc = 0 ] && { echo "ok: passthrough census: ${pt##*# passthrough census: }"; echo "ok: ${rg##*# }"; echo "ok: ${sc##*# }"; echo "quick: no scenario needed for the files changed (test-batch.sh --full runs everything)"; exit 0; }
       [ $prc = 0 ] || { echo "FAIL: passthrough census: new findings, not in config/passthrough_known.tsv:"; echo "$pt" | grep -v '^#' | head -20 | sed 's/^/    /'; }
       echo "SOME FAILED (quick: none)"; exit 1
     fi
@@ -1041,6 +1045,8 @@ out=$(env -u TB_INNER TB_QUICK_LIGHT=1 scripts/test-batch.sh --base=HEAD~1 2>&1)
 [ $rc = 0 ] && echo "$out" | grep -q 'no scenario needed' && ok "quick run with nothing to test: exit 0 at once" || bad "quick none: exit $rc: $(echo "$out" | tail -2)"
 sed -i '/^if tb_group naming; then$/a # test: a line inside the naming block' scripts/test-batch.sh; git commit -qam "test: naming block"
 [ "$(tbg)" = naming ] && ok "tb_groups: test-batch.sh hunk inside the naming block -> naming" || bad "tb_groups naming hunk: $(tbg)"
+echo '# test' >> scripts/hwfloat/compare.py; git commit -qam "test: hwfloat"
+[ "$(tbg)" = none ] && grep -qx hwfloat build/test-batch/selfchecks && ok "tb_groups: scripts/hwfloat/ -> no scenario, hwfloat self-check" || bad "tb_groups hwfloat: $(tbg), selfchecks: $(cat build/test-batch/selfchecks 2>/dev/null)"
 echo '# test' >> scripts/overnight.sh; git commit -qam "test: overnight"
 [ "$(tbg)" = overnight ] && ok "tb_groups: scripts/overnight.sh -> overnight" || bad "tb_groups overnight: $(tbg)"
 sed -i '2a # test: shared header line' scripts/test-batch.sh; git commit -qam "test: shared"
@@ -1384,6 +1390,13 @@ if [ "$TB_GROUPS" = all ]; then
     3) echo "  note: ${nf##*# }";;
     1) bad "native fight: a matched function behaves differently natively:"; echo "$nf" | grep -E 'DIFF|first difference' | head -12 | sed 's/^/    /';;
     *) bad "native fight (exit $rc):"; echo "$nf" | tail -8 | sed 's/^/    /';; esac
+fi
+# ---- full runs, and quick runs whose change touched scripts/hwfloat/, ee.py or config/hwfloat_known.tsv (~5 s): the hardware float
+#      harness's self-check (scripts/hwfloat/selfcheck.py: case-list hash as recorded, address scan clean, ee.py vs the stored PCSX2
+#      result giving the recorded counts; exit 3 = a local prerequisite missing, a note) ----
+if [ "$TB_GROUPS" = all ] || grep -qx hwfloat "$ROOT/build/test-batch/selfchecks" 2>/dev/null; then
+  hf=$(python3 -I scripts/hwfloat/selfcheck.py 2>&1); rc=$?
+  case $rc in 0) ok "hwfloat selfcheck: ${hf##*# hwfloat selfcheck: }";; 3) echo "  note: ${hf##*# }";; *) bad "hwfloat selfcheck (exit $rc):"; echo "$hf" | grep '^FAIL' | head -10 | sed 's/^/    /';; esac
 fi
 # ---- every run: generated files of the real tree against their inputs (scripts/regen_check.sh: splat.yaml, symbol_addrs.txt; a merge must regenerate them) ----
 rg=$(scripts/regen_check.sh 2>&1); rc=$?

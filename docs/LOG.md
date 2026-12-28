@@ -2099,3 +2099,9 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
 - 2026-12-28: hwfloat console ELF writes to USB only (user: memory card slot 1 is the FMCB card): the memory-card fallback and
   libmc are removed; if mass:/ cannot be written the screen says so (nothing written anywhere) and the run stops. cases.bin is
   unchanged (same hash), so the PCSX2 and ee.py results stand.
+- 2026-12-28: hwfloat self-check (scripts/hwfloat/selfcheck.py, config/hwfloat_known.tsv): case-list hash 7b5d1794fc633e84,
+  address scan clean, ee.py vs the stored PCSX2 run 112997 same / 4328 differ / 1208 no model over 48 groups. scripts/hwfloat/ needs
+  no test-batch scenario (tb_groups.py), the self-check runs instead (quick: when scripts/hwfloat/, ee.py or the record changed;
+  every full run). Negative tests: a changed edge value -> hash failure; a dropped data range -> scan failure; ee.py fsqrt at 200
+  bits instead of 60 -> sqrt.s 308 -> 196, rsqrt.s 504 -> 462, VSQRT 364 -> 280 differing: the fixed 60-bit shift in ee.fsqrt
+  is the small-operand sqrt bug, and it also affects VSQRT (RotMatrix*'s sin/cos path). To fix after the console run.

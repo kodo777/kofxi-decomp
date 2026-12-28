@@ -6,7 +6,10 @@ the commit of the last full pass (build/test-batch/last_full.txt, written by tes
 Mapping: MAP below (a script -> the groups that exercise it). scripts/test-batch.sh itself: each changed hunk -> the group block that holds it
 (`if tb_group NAME; then` ... `fi  # NAME`); a change outside every block (shared setup, helpers) -> all. Another file under scripts/,
 patches/ or tools/, or the Makefile -> all (unknown to the map: safer to run everything). Other files (src/, docs/, config/, ...) need no
-test-batch scenario."""
+test-batch scenario.
+Self-checks: scripts/hwfloat/ (the real-hardware float harness, not used by any batch) needs no scenario; a change there, or to
+scripts/mipsdiff/ee.py or config/hwfloat_known.tsv, asks for scripts/hwfloat/selfcheck.py instead (~5 s). The self-checks a change
+needs are written to build/test-batch/selfchecks (one name per line), which test-batch.sh reads in quick mode."""
 import os, re, subprocess, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R)
 GROUPS = ['stray', 'restart', 'alias', 'permok', 'parked', 'merge', 'auth', 'overnight', 'permute', 'guards', 'naming', 'members', 'doccommit', 'portfix']
@@ -42,7 +45,11 @@ MAP = {
 }
 def git(*a): return subprocess.run(['git', *a], capture_output=True, text=True)
 def say(*a): print(*a, file=sys.stderr)
-def out(x): print(x); sys.exit(0)
+SELF = set()      # self-checks the change needs (build/test-batch/selfchecks)
+def out(x):
+    os.makedirs('build/test-batch', exist_ok=True)
+    open('build/test-batch/selfchecks', 'w').write(''.join(c + '\n' for c in sorted(SELF)))
+    print(x); sys.exit(0)
 
 args = sys.argv[1:]
 if args and (args[0] != '--base' or len(args) != 2): sys.exit(__doc__)
@@ -61,6 +68,7 @@ if git('merge-base', '--is-ancestor', base, 'HEAD').returncode:
 files = [f for f in git('diff', '--name-only', base, 'HEAD').stdout.split('\n') if f]
 need = set()
 for f in files:
+    if f in ('scripts/mipsdiff/ee.py', 'config/hwfloat_known.tsv'): SELF.add('hwfloat')   # ee.py moves the harness's known counts
     if f == 'scripts/test-batch.sh':
         lines = open(f).read().split('\n'); owner = [None] * (len(lines) + 2); cur = None
         for i, l in enumerate(lines, 1):
@@ -77,6 +85,8 @@ for f in files:
                 if g is None: say('%s: line %d is outside every scenario group (shared code): all' % (f, i)); out('all')
                 gs.add(g)
         say('%s: changed in groups %s' % (f, ','.join(sorted(gs)))); need |= gs
+    elif f.startswith('scripts/hwfloat/'):     # the hardware float harness: no batch uses it; its own self-check instead
+        say('%s -> no scenario, hwfloat self-check' % f); SELF.add('hwfloat')
     elif f.startswith('patches/mwcc-diag/'):   # the diagnostic native's patches: built outside the repo, used by explain.py only
         say('%s -> no scenario' % f)
     elif f in MAP:
