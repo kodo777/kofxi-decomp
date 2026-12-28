@@ -6,7 +6,8 @@
 #             kick close), captures at frames 6390-6780
 #   attract   config/port_routes/attract.pads (the attract demo's CPU fight), captures at frames 4048-4400
 # Captures go to build/nativediff/<route>/ (arena images: local only, never in git; removed after a pass unless --keep).
-# Each route also reports the float table's misses (PORT_EEFLOAT_MISS: at-risk float operations the table does not hold).
+# Each route also reports the float table's misses (PORT_EEFLOAT_MISS: at-risk float operations the table does not hold),
+# gameplay sites first (the headline), then rendering/other (scripts/eefloat_misses.py).
 # Exit 0 every compared capture the same, 1 a difference (nativediff's 'first difference' names the function), 2 a build or
 # route failure, 3 skipped (no port/local.cfg). scripts/test-batch.sh --full runs it.
 R=$(cd "$(dirname "$0")/.." && pwd)
@@ -25,13 +26,9 @@ run() {   # route from to frames pads...
     local st=$?
     if [ $st -ne 0 ]; then tail -5 "$d/run.log"; echo "native_fight: $name route exited $st"; rc=2; return; fi
     echo "== $name: $(wc -l < "$d/calls.log") probed calls in frames $from-$to"
-    # the float table's misses over the whole route (docs/PORT.md 'Float table'): at-risk divisions, sqrts and products not in it
-    if [ -s "$d/eefloat_miss.txt" ]; then
-        local top=() ra op n
-        while read -r ra op n _; do top+=("$(addr2line -f -e build/port-probe/kofxi "$ra" | head -1) $op x$n"); done \
-            < <(tail -n +2 "$d/eefloat_miss.txt" | sort -k3,3nr | head -3)
-        echo "   float table: $(head -1 "$d/eefloat_miss.txt" | sed 's/^# //')$([ ${#top[@]} -gt 0 ] && printf '; busiest: %s' "$(IFS=,; echo "${top[*]}" | sed 's/,/, /g')")"
-    fi
+    # the float table's misses over the whole route (docs/PORT.md 'Float table'): at-risk divisions, sqrts and products not in
+    # it, the gameplay ones (scripts/eefloat_misses.py) first
+    [ -s "$d/eefloat_miss.txt" ] && python3 -I scripts/eefloat_misses.py "$d/eefloat_miss.txt" build/port-probe/kofxi
     python3 -I scripts/nativediff.py "$d" > "$d/nativediff.txt" 2>&1; local n=$?
     grep -v '  same  ' "$d/nativediff.txt" | tail -20
     [ $n -eq 1 ] && [ $rc -eq 0 ] && rc=1

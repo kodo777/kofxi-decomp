@@ -56,7 +56,11 @@ def table_test(n):
     for nm in ('mulsf3', 'divsf3'): f = getattr(L, '__ee_' + nm); f.argtypes = [u32, u32]; f.restype = u32
     L.__ee_sqrtf.argtypes = [u32]; L.__ee_sqrtf.restype = u32; L.__ee_miss_count.restype = ctypes.c_ulonglong
     t = T.Table(tp); rng = random.Random('table')
-    def mul(a, b): r = t.lookup_mul(a, b); return T.model_mul(a, b) if r is None else r
+    def mul(a, b):      # eefloat.c: the call's order, then reversed (gcc may swap the original's fs, ft)
+        r = t.lookup_mul(a, b)
+        if r is None: r = t.lookup_mul(b, a)
+        return T.model_mul(a, b) if r is None else r
+    def tmul(a, b): return t.lookup_mul(a, b) if t.lookup_mul(a, b) is not None else t.lookup_mul(b, a)
     def div(a, b): r = t.lookup_div(a, b); return T.model_div(a, b) if r is None else r
     cases = []
     for di, d in enumerate(T.DIVS):
@@ -67,6 +71,7 @@ def table_test(n):
         ci, ti = rng.randrange(T.NF), rng.randrange(T.NTS); cases.append(('mul', t.f_of(ci), t.div(T.TS_LO + ti, 0)))
         cases.append(('mul', rng.choice(T.G), t.fq(rng.randrange(T.NF), rng.randrange(T.NTS))))
         cases.append(('mul', t.div(rng.randrange(T.S0_HI), 0), T.cvt(rng.randrange(T.D_LO, T.D_HI))))
+    cases += [('mul', b, a) for op, a, b in cases[::5] if op == 'mul']   # reversed operands (gcc's order)
     near = []
     for op, a, b in cases[::7]:
         near += [(op, a + 1, b), (op, a, b + 1), (op, a, b - 1), (op, a ^ 0x80000000, b)]
@@ -75,7 +80,7 @@ def table_test(n):
     for op, a, b in cases:
         a &= 0xFFFFFFFF; b &= 0xFFFFFFFF
         x = (L.__ee_mulsf3 if op == 'mul' else L.__ee_divsf3)(a, b); y = (mul if op == 'mul' else div)(a, b)
-        hits += (t.lookup_mul(a, b) if op == 'mul' else t.lookup_div(a, b)) is not None
+        hits += (tmul(a, b) if op == 'mul' else t.lookup_div(a, b)) is not None
         if x != y:
             bad += 1; first = first or (op, a, b, x, y)
     print('table    %d lookups (%d in the table), %d differ%s' % (len(cases), hits, bad, '' if not first else ' (first: %s %08X %08X -> %08X, eetable.py %08X)' % first))
@@ -85,7 +90,9 @@ def table_test(n):
         a &= 0xFFFFFFFF; b &= 0xFFFFFFFF; E.fpr[1], E.fpr[2] = a, b; E.vu_edge.clear()
         E.cop1(0, 0, 16, 2, 1, 0, 2 if op == 'mul' else 3, 0)()
         hit = (t.lookup_mul(a, b) if op == 'mul' else t.lookup_div(a, b)) is not None
-        if E.fpr[0] != (mul if op == 'mul' else div)(a, b) or bool(E.vu_edge.get('hw_table')) != hit: d2 += 1
+        want = (t.lookup_mul(a, b) if op == 'mul' else t.lookup_div(a, b))
+        if want is None: want = T.model_mul(a, b) if op == 'mul' else T.model_div(a, b)
+        if E.fpr[0] != want or bool(E.vu_edge.get('hw_table')) != hit: d2 += 1
     print('ee.py    %d FPU ops with the table, %d differ' % (len(cases[::3]), d2)); bad += d2
     os.environ['EEFLOAT_TABLE'] = 'none'; T._T.clear()
     if L.__ee_miss_count(1) != hits: print('table    the C counted %d table hits, eetable.py %d' % (L.__ee_miss_count(1), hits)); bad += 1
@@ -93,9 +100,9 @@ def table_test(n):
     E = ee.EE(bytearray(0x1000), bytearray(ee.SPR_SIZE)); diff = 0; first = None
     for k, (a, b) in enumerate(operands(random.Random('risk'), n * 8)):
         op = ('mul', 'div', 'sqrt')[k % 3]
-        if op == 'mul' and t.lookup_mul(a, b) is not None or op == 'div' and t.lookup_div(a, b) is not None: continue
+        if op == 'mul' and tmul(a, b) is not None or op == 'div' and t.lookup_div(a, b) is not None: continue
         m0 = L.__ee_miss_count(0); E.vu_edge.clear()
-        if op == 'mul': L.__ee_mulsf3(a, b); E._mulchk(a, b); want = E.vu_edge.get('mul_low', 0)
+        if op == 'mul': L.__ee_mulsf3(a, b); E._mulchk(a, b); E._mulchk(b, a); want = min(1, E.vu_edge.get('mul_low', 0))
         elif op == 'div':
             L.__ee_divsf3(a, b)
             if ee.f2q(b): E._divchk(ee.f2q(a) / ee.f2q(b), T.model_div(a, b))

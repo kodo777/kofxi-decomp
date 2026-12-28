@@ -2200,3 +2200,10 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   reports them. Harness suite `table` (build.sh/pcsx2run.py --suite table, 402 cases, 3.0 MB result); PCSX2 run as
   plumbing: every entry the model's, chain q/f consistent, 0 final-floor mismatches. eefloat_test.py: synthetic-table
   lookups C = eetable.py = ee.py, miss count = ee.py's rules. No config/eefloat_table.txt until the console run.
+- 2026-12-28: float table from the console (hw-table-SCPH-50000-20261228.bin -> config/eefloat_table.txt): div 161451/524288
+  one higher, products hp/p9/fq/gfq one lower in 3658/7680/2594/76570 entries, no exceptions, all consistency checks clean.
+  With it ee.py reproduces the v2 run's damage in 8484/8484 rows (model alone: 21 differ). Found: gcc's soft-float calls
+  reverse the original's fs/ft (constants second, SSA order): 1.97 M of 2.50 M hits reversed; eefloat.c looks up both orders
+  and counts at-risk products in either order. native-fight's miss report split (scripts/eefloat_misses.py): gameplay first,
+  non-FPU sites in the original apart (rand_unitFloat: soft double, gcc-narrowed). Gameplay misses after the table: 4
+  (practice), 249 (attract), all random rolls rand * (float)n with variable n; both routes pass.

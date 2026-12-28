@@ -45,13 +45,13 @@ static void lg_hit(void *ra, const char *op)
 /* PORT_EEFLOAT_MISS=FILE (docs/PORT.md 'Float table'): at exit, one line per call site of an at-risk operation the float table
    does not hold, where the hardware may differ from the model (scripts/mipsdiff/ee.py's rules): an inexact division (div_round),
    every inexact sqrt (sqrt_round), a product under the mul_low criterion: the return address, the operation, the count, the
-   first and last frame; a first line "# misses N sites M table hits H" */
-static int ms = -1; static FILE *msf; static unsigned long long ms_total, ms_hits;
-static struct { void *ra; const char *op; unsigned n, first, last; } msite[NSITE]; static unsigned nmsite;
+   first and last frame, the first operands' bits; a first line "# misses N sites M table hits H" */
+static int ms = -1; static FILE *msf; static unsigned long long ms_total, ms_hits, ms_swapped;
+static struct { void *ra; const char *op; unsigned n, first, last; uint32_t a, b; } msite[NSITE]; static unsigned nmsite;
 static void ms_dump(void)
 {
-    fprintf(msf, "# misses %llu sites %u table hits %llu\n", ms_total, nmsite, ms_hits);
-    for (unsigned i = 0; i < nmsite; i++) fprintf(msf, "%p %s %u %u %u\n", msite[i].ra, msite[i].op, msite[i].n, msite[i].first, msite[i].last);
+    fprintf(msf, "# misses %llu sites %u table hits %llu (operands reversed %llu)\n", ms_total, nmsite, ms_hits, ms_swapped);
+    for (unsigned i = 0; i < nmsite; i++) fprintf(msf, "%p %s %u %u %u %08X %08X\n", msite[i].ra, msite[i].op, msite[i].n, msite[i].first, msite[i].last, msite[i].a, msite[i].b);
     fclose(msf);
 }
 static int ms_on(void)
@@ -59,17 +59,17 @@ static int ms_on(void)
     if (ms < 0) { const char *e = getenv("PORT_EEFLOAT_MISS"); ms = 0; if (e && (msf = fopen(e, "w"))) { ms = 1; atexit(ms_dump); } }
     return ms;
 }
-static void ms_hit(void *ra, const char *op)
+static void ms_hit(void *ra, const char *op, uint32_t a, uint32_t b)
 {
     unsigned i;
     ms_total++;
     for (i = 0; i < nmsite; i++) if (msite[i].ra == ra && msite[i].op == op) break;
-    if (i == nmsite) { if (nmsite == NSITE) return; nmsite++; msite[i].ra = ra; msite[i].op = op; msite[i].first = port_frames; }
+    if (i == nmsite) { if (nmsite == NSITE) return; nmsite++; msite[i].ra = ra; msite[i].op = op; msite[i].first = port_frames; msite[i].a = a; msite[i].b = b; }
     msite[i].n++; msite[i].last = port_frames;
 }
-#define MISS(op) do { if (ms_on()) ms_hit(__builtin_return_address(0), op); } while (0)
+#define MISS(op, a, b) do { if (ms_on()) ms_hit(__builtin_return_address(0), op, a, b); } while (0)
 #define HIT() do { if (ms_on()) ms_hits++; } while (0)
-unsigned long long __ee_miss_count(int hits) { return hits ? ms_hits : ms_total; }   /* scripts/eefloat_test.py */
+unsigned long long __ee_miss_count(int hits) { return hits == 2 ? ms_swapped : hits ? ms_hits : ms_total; }   /* scripts/eefloat_test.py */
 static int nat_cmp(uint32_t a, uint32_t b);
 
 #define FMAX 0x7FFFFFFFu
@@ -322,18 +322,23 @@ uint32_t __ee_subsf3(uint32_t a, uint32_t b) { uint32_t r = ee_addsf3(a, b ^ SGN
 uint32_t __ee_mulsf3(uint32_t a, uint32_t b)
 {
     uint32_t r;
+    /* gcc may hand the operands over in the other order than the original's fs, ft (its canonical form puts a constant
+       second and orders two values by SSA version): the table in the call's order first, then reversed; the mul_low
+       criterion depends on ft, so a product is at risk when either order meets it. ee.py runs the original instructions
+       and keeps the exact order, so native-fight shows any site where the reversal would be wrong */
     if (eet_lookup_mul(a, b, &r)) HIT();
-    else { r = ee_mulsf3(a, b); if (mul_risk(a, b)) MISS("mul"); }
+    else if (eet_lookup_mul(b, a, &r)) { HIT(); if (ms_on()) ms_swapped++; }
+    else { r = ee_mulsf3(a, b); if (mul_risk(a, b) || mul_risk(b, a)) MISS("mul", a, b); }
     CHECK("mul", r, __nat_mulsf3(a, b)); return r;
 }
 uint32_t __ee_divsf3(uint32_t a, uint32_t b)
 {
     uint32_t r;
     if (eet_lookup_div(a, b, &r)) HIT();
-    else { r = ee_divsf3(a, b); if (div_risk(a, b)) MISS("div"); }
+    else { r = ee_divsf3(a, b); if (div_risk(a, b)) MISS("div", a, b); }
     CHECK("div", r, __nat_divsf3(a, b)); return r;
 }
-uint32_t __ee_sqrtf(uint32_t a) { uint32_t r = ee_sqrtf(a); if (sqrt_risk(a)) MISS("sqrt"); CHECK("sqrt", r, __nat_sqrtf(a)); return r; }
+uint32_t __ee_sqrtf(uint32_t a) { uint32_t r = ee_sqrtf(a); if (sqrt_risk(a)) MISS("sqrt", a, 0); CHECK("sqrt", r, __nat_sqrtf(a)); return r; }
 int32_t __ee_fixsfsi(uint32_t a) { int32_t r = ee_fixsfsi(a); CHECK("cvt.w.s", r, __nat_fixsfsi(a)); return r; }
 uint32_t __ee_fixunssfsi(uint32_t a) { uint32_t r = ee_fixunssfsi(a); CHECK("f2u", r, __nat_fixunssfsi(a)); return r; }
 uint32_t __ee_floatsisf(int32_t i) { uint32_t r = ee_floatsisf(i); CHECK("cvt.s.w", r, __nat_floatsisf(i)); return r; }

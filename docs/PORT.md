@@ -1122,10 +1122,40 @@ products the quotients feed are measured as well.
   same division, measured twice), and every gfq operation measured twice.
 - PCSX2 (2026-12-28, plumbing only): all 402 cases ran; every entry is the model's (PCSX2 truncates); q and f agree in all
   33792 chain records; 0 final-floor mismatches.
-- The console run is pending. Steps:
-  1. copy build/hwfloat/table/hwfloat.elf to the USB stick;
-  2. run it from wLaunchELF as the v2 run;
-  3. bring back mass:/hwfloat_table_SCPH-50000.bin as build/hwfloat/results/hw-table-SCPH-50000-<date>.bin;
-  4. `table.py make` it;
-  5. check that the v2 run's damage records agree with ee.py under the table (compare.py with the table);
-  6. then `make native-fight` for the misses.
+- **Console run (SCPH-50000, 2026-12-28):** config/eefloat_table.txt.
+  - div: 161451 of 524288 quotients one higher than truncation;
+  - hp: 3658 of 65536 products one lower; p9: 7680 of 524288; fq: 2594 of 33792; gfq: 76570 of 101376;
+  - no exception (every value within one ulp of the model);
+  - the chain's q and f equal the div group's in all 33792 records; 50199 gfq operations measured twice agree;
+  - 0 final-floor mismatches in 101376 rows.
+- **Independent check:** with the table, ee.py reproduces the v2 run's damage in all 8484 rows (the model alone: 21 differ)
+  and the health class in all 4096. compare.py's damage model looks up the table the same way; the self-check pins
+  EEFLOAT_TABLE=none, so its recorded counts stay the model's.
+
+**Operand order in the port.** gcc's soft-float calls do not keep the original's fs, ft: its canonical form puts a constant
+second and orders two values by SSA version. `100.0f * q` (fs = 100, as the original) reaches `__mulsf3(q, 100)`. In the fight
+routes 1.97 M of 2.50 M table hits (practice) came in reversed. eefloat.c therefore looks a product up in the call's order,
+then reversed (counted as "operands reversed"), and counts a product as at risk when either order meets the mul_low criterion
+(conservative). ee.py runs the original instructions and keeps the exact order, so native-fight shows any site where a
+reversed lookup would be wrong. None so far.
+
+**Miss report** (`scripts/eefloat_misses.py`, run by `make native-fight` per route):
+- First line (the headline): the gameplay misses, at sites in the census's gameplay subsystems (actor_, com_, bullet_, obj_, ...).
+- Listed apart, not counted: gameplay sites whose original function has no FPU instruction of that kind. rand_unitFloat is
+  `(float)(r % 1000000) / 1000000.0`; the original divides in the soft double, and gcc narrows it to a float division, which
+  under truncation gives the same result.
+- Then rendering/other, with the busiest sites.
+
+Native-fight with the table (2026-12-28), both routes pass:
+
+| route | gameplay misses | table hits | rendering/other misses |
+|---|---|---|---|
+| practice | 4 (obj_scriptOpJumpRandom) | 2495321 | 764780 at 68 sites |
+| attract | 249 at 8 sites | 758873 | 122432 at 54 sites |
+
+- Before the table: 7 and 100 gameplay misses (health scale, rolls).
+- What is left is random rolls: `(int)(rand_unitFloat() * (float)n)` with a variable n (choice counts, frame ranges: 4, 256, 240,
+  ...) in com_pickClassScript, com_inputCharCommand, com_rollDecision, com_startRandomOp, com_pickWeightedChoice and
+  obj_scriptOpJump*, plus one in bullet_cmdCreateEffect.
+- The v2 run's rolls (fixed K, inputs where K * x crosses an integer) never changed an integer in 76000 products. No
+  measurement covers the variable n of these sites yet.

@@ -229,4 +229,7 @@ config/fdiv_census.tsv): 194 sites.
   section 6's damage chain, because the hardware's low products and high quotients cancel: with hardware quotients but model
   products, damage differs in 1080 of 8484 rows instead of 21. Everything else stays on ee.py's model; the port counts what
   is at risk there (PORT_EEFLOAT_MISS, reported by `make native-fight`).
+- The console's table (2026-12-28) makes ee.py reproduce the v2 run's damage exactly (8484 of 8484 rows). After it, the
+  gameplay misses of the two native-fight routes are only random rolls with a variable multiplier (4 and 249 products), see
+  docs/PORT.md 'Float table'.
 

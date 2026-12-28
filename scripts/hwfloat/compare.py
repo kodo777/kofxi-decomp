@@ -63,21 +63,34 @@ def _div(a, b):
     neg = (a ^ b) >> 31
     return ((0x80000000 if neg else 0) | EEM.FLT_MAX) if EEM.f2q(b) == 0 else EEM.q2f(EEM.f2q(a) / EEM.f2q(b), neg)
 RU = []; _E = []
+def _table():
+    import eetable
+    return eetable.table()
+def _tdiv(a, b):
+    """div.s as ee.py does it: the float table first (docs/PORT.md 'Float table'), then the model"""
+    r = _table().lookup_div(a, b) if _table() else None
+    return _div(a, b) if r is None else r
+def _tmul(a, b):
+    r = _table().lookup_mul(a, b) if _table() else None
+    return _mul(a, b) if r is None else r
 def _dmg(inp, n):
     """gen.py dmg_stub: q, f, fq, gfq, then the console's mismatch count against the exact floor; ee.py's product is the
     truncated exact product, whose truncation is that floor, so the model's count is 0"""
     out = b''; H = 0x42C80000
     for k in range(n):
         t, c, g, _ = struct.unpack_from('<4I', inp, 16 + 16 * k)
-        q = _div(_cvt(t - (1 << 32) if t >> 31 else t), H)
-        f = 0x3F800000 if c >> 31 else _div(_cvt(c), H)
-        fq = _mul(f, q); gfq = _mul(g, fq)
+        q = _tdiv(_cvt(t - (1 << 32) if t >> 31 else t), H)
+        f = 0x3F800000 if c >> 31 else _tdiv(_cvt(c), H)
+        fq = _tmul(f, q); gfq = _tmul(g, fq)
         out += struct.pack('<5I', q, f, fq, gfq, 0) + b'\0' * (4 * 11)
         ru = {}                                     # the rules the record meets, as ee.py counts them (div_round, mul_low)
+        T = _table()
         for x, y in ((t - (1 << 32) if t >> 31 else t, 100),) + (() if c >> 31 else ((c, 100),)):
-            if Fraction(x, y) != EEM.f2q(_div(_cvt(x), H)): ru['div_round'] = ru.get('div_round', 0) + 1
+            if T and T.lookup_div(_cvt(x), H) is not None: ru['hw_table'] = ru.get('hw_table', 0) + 1
+            elif Fraction(x, y) != EEM.f2q(_div(_cvt(x), H)): ru['div_round'] = ru.get('div_round', 0) + 1
         e = _E[0] if _E else _E.append(EEM.EE(bytearray(0x1000), bytearray(EEM.SPR_SIZE))) or _E[0]
-        e.vu_edge = {}; [e._mulchk(a, b) for a, b in ((f, q), (g, fq)) + tuple((_cvt(s1), gfq) for s1 in range(1, 400))]
+        e.vu_edge = {}; [e._mulchk(a, b) if not (T and T.lookup_mul(a, b) is not None) else e._edge('hw_table') for a, b in ((f, q), (g, fq))]
+        [e._mulchk(a, b) for a, b in tuple((_cvt(s1), gfq) for s1 in range(1, 400))]
         ru.update(e.vu_edge)
         RU.append({'rules': ru})
     return out
