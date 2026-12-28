@@ -7,7 +7,7 @@
 # Used by batch.sh pre-flight (exit 3) and scripts/hooks/pre-commit. Run by hand: scripts/ignoreguard.sh  (prints OK or the misses)
 cd "$(git rev-parse --show-toplevel)" || exit 2
 MUST='build/x build/scripts/00_ASH/cpu.txt orig/x orig/SLPS_256.60 SLPS_256.60 analysis analysis/notes/x x.elf x.iso disc/kofxi.iso x.pnach patches/x.pnach
-asm/x.s asm/data/x.s assets/x x.bin src/x.o x.s out/x logs/x tmp/x .venv/x tools/compilers/mwcc tools/bin/x tools/dl/x tools/mwccgap/x
+asm/x.s asm/data/x.s assets/x x.bin src/x.o x.s out/x logs/x tmp/x .venv/x tools/compilers/mwcc tools/bin/x tools/dl/x tools/mwccgap/x tools/ps2dev tools/ps2dev/ee/bin/x
 tools/wibo include/macro.inc src/auto/x.c calib/gap/asm/x.s'
 MUSTNOT='src/x.c include/x.h scripts/x.py docs/x.md config/x.tsv nonmatching/x.c tools/compilers/.gitkeep .gitignore'
 EX=$(git rev-parse --git-path info/exclude)

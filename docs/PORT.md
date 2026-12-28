@@ -713,7 +713,7 @@ list or other game memory.
   (file offset = address - 0x100000) lists 18, 23, 24 among the ids. Then `mipsdiff.py check fun_0014e3f0 --base
   build/mipsdiff/base.bin --base build/mipsdiff/base-fight.bin --base build/mipsdiff/base-proj.bin --record`.
 
-## Later: real-hardware float test harness (VU0 + EE FPU; planned 2026-12-23, not started)
+## Real-hardware float test harness (VU0 + EE FPU; planned 2026-12-23, built and run in PCSX2 2026-12-28)
 Why: the ee.py VU0 model (decision of 2026-12-23: PCSX2's VU interpreter is the reference; rules taken from COP1 docs are tagged
 "documented for COP1, assumed for VU"; Sony's VU manual is not used) and the FPU rules of FLOAT-AUDIT.md rest on PCSX2 where
 nothing public documents the behaviour. A test ELF run on a real PS2 confirms or corrects each tagged rule. Until the VU0 model
@@ -744,6 +744,43 @@ is validated (fnstat captures first, this harness later), the 9 libvu0 host vers
 - **Target (user, 2026-12-23):** SCPH-50000, homebrew booted from FMCB (Free McBoot). The ELF is started from FMCB's launcher
   (uLaunchELF) off USB or the memory card, so results go to mass:/ (USB, preferred) with mc0:/ as fallback. The model is recorded
   in every result file's header, since results may differ between hardware revisions.
+- **Built (2026-12-28), scripts/hwfloat/.** Toolchain: the prebuilt ps2dev release (github.com/ps2dev/ps2dev, release
+  "latest", ps2dev-ubuntu-latest.tar.gz, 275231997 bytes, sha256 291d0876...: from the GitHub API, user-approved), unpacked to
+  tools/ps2dev/ (gitignored) by `build.sh --unpack`, which checks the pinned hash; EE gcc 15.2.0 runs on Fedora.
+  - `gen.py`: the case list and one MIPS stub per kind (`stub(in, out)` at 0x01800000; input block at 0x01810000, output at
+    0x01820000 prefilled with 0xCD), so the PS2 side does no maths of its own and the PS2, PCSX2 and ee.py run the same bytes.
+    102 cases, 118533 records: the 9 libvu0 functions (48 input sets each, every sixth with edge values), VU0 edge cases
+    (VADD/VSUB/VMUL/VMAX/VMINI on all pairs of 28 edge values, VMADD/VMSUB and their ACC forms, VMULA, VOPMULA+VOPMSUB,
+    VFTOI0/4/12/15, VITOF0/4/12/15, VDIV/VSQRT/VRSQRT; status and MAC after each), the last-bit sweeps (~10^5 pairs each of
+    VADD, VSUB, VMUL, VMADD), the FPU cases (add/sub/mul/div/min/max/sqrt/rsqrt/madd/msub on the same pairs plus 400 random,
+    cvt.w.s, cvt.s.w; FCR31 after each) and the soft double on rand_unitFloat's path (x -> cvt.s.w -> fptodp -> dpdiv(1e6) ->
+    dptofp, 2012 inputs including the five fnstat captures). Reading the ACC goes through ACC + 0 (vmaddx fd, vf0, vf0x) and
+    Q through 1.0 * Q (vmulq.w); an ACC is set as init * 1.0 (vmulaw / mula.s): the same on every side, recorded as such.
+  - Game code: game.bin, from orig/SLPS_256.60 (sha1 checked) at build time: 0x103418-0x104070, 0x116EA0-0x116F08,
+    0x1215E8-0x123140 and three data ranges the address scan found (0x3584A0 sin/cos coefficients; 0x3DB630 the soft double's
+    leading-zero table; 0x3DB730 its NaN result record, returned by 0x122730/0x122CC8). The scan (every j/jal and lui of the
+    copied code) explains all 38 sites, 0 unexplained; the build stops otherwise.
+  - `build.sh [MODEL]`: two ELFs from the same cases.bin, loaded at 0x01000000 (ps2sdk linkfile moved; heap 1 MB; layout
+    checked): build/hwfloat/hwfloat.elf for the console (result to mass:/hwfloat_MODEL.bin, else mc0:/HWFLOAT/) and
+    hwfloat-pcsx2.elf with no file output compiled in. The ELFs hold game bytes and stay in build/.
+  - `pcsx2run.py --close`: runs hwfloat-pcsx2.elf in the flatpak PCSX2 with its current settings (EE interpreter) and reads the
+    result over PINE. `compare.py model` runs every case through ee.py (one EE for the run, so flags carry as on the PS2;
+    per-record VU_EDGE rules in eepy.bin.rules.json); `compare.py A B` compares two results by group, with the rules of the
+    differing records.
+- **PCSX2 run (2026-12-28, PCSX2 2.8.2, BIOS 0170JC20030206, EE interpreter), against ee.py:** two runs identical. 112997 of
+  118533 records same, 4328 differ, 1208 no ee.py model (VMAX, VMINI, VITOF, VRSQRT). Same: all four sweeps (100052 records:
+  round toward zero on normal operands agrees exactly), UnitMatrix, cvt.w.s/cvt.s.w, the soft double (all 2012, the five
+  captures included). The differences, by cause:
+  - exponent 255 in or out: PCSX2 clamps to +-0x7F7FFFFF (and x/0 to +-0x7F7FFFFF); ee.py keeps exponent 255 (the COP1-assumed
+    rules exp255_in/exp255_out/overflow/div_zero): the bulk of every VU and FPU group. The hardware decides.
+  - `vu_flags`: after `ctc2 $0, $vi16` PCSX2 reads status 0 where ee.py keeps the non-sticky bits (CopyVector/CopyMatrix,
+    48 of 48); ee.py's "ctc2 vi16 writes only the sticky bits" is open. The hardware decides.
+  - denormal inputs and zero signs: a few per group (sqrt of -0 is -0 on PCSX2, +0 in ee.py).
+  - ee.py's FPU sqrt.s is wrong for small operands (sqrt(2^-126) = 2^-63 exactly: PCSX2 0x20000000, ee.py 0; sqrt(0x0DA24260):
+    PCSX2 0x26901D7C, ee.py 0x26900000), which also shows in rsqrt.s; rsqrt.s also differs by 1 ulp on normal inputs (PCSX2
+    rounds to nearest there?). To fix in ee.py after the hardware run (84 + 147 records).
+  - madd.s/msub.s near Fmax: 6 records where PCSX2's result is 0 or 1 ulp below ee.py's.
+  Full table: `compare.py build/hwfloat/results/pcsx2-*.bin build/hwfloat/results/eepy.bin`.
 
 ## Speed
 

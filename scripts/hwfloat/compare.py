@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Real-hardware float harness, host side (docs/PORT.md 'Real-hardware float test harness').
+
+    python3 -I scripts/hwfloat/compare.py model [OUT]     run every case of build/hwfloat/cases.bin through ee.py; writes a result
+                                                         file in the harness's format (default build/hwfloat/results/eepy.bin) and
+                                                         OUT.rules.json (per record: the ee.VU_EDGE rules it met, or why ee.py
+                                                         could not run it)
+    python3 -I scripts/hwfloat/compare.py A.bin B.bin [--rules R.json] [--show N] [--only PREFIX]
+                                                         compare two result files record by record: counts per case group, the
+                                                         VU_EDGE rules of the differing records (from R.json, default the eepy
+                                                         one), and the first N differences with their inputs
+
+The stubs run identically on the PS2, in PCSX2 and here (the same bytes, the same inputs), so a difference is the arithmetic.
+Known limits of ee.py, reported rather than counted: the FPU's FCR31 flag bits are not modelled (only the condition bit 23 is
+compared against ee.py), and ops ee.py does not implement (VRSQRT, VITOF, VMAX/VMINI, ...) are 'no model'.
+"""
+import json, os, struct, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'mipsdiff'))
+import ee as EEM
+
+D = 'build/hwfloat'
+STUB_BASE, IN_BASE, OUT_BASE = 0x01800000, 0x01810000, 0x01820000
+
+def die(m): sys.stderr.write('compare.py: %s\n' % m); sys.exit(2)
+
+def load_cases():
+    c = open(os.path.join(D, 'cases.bin'), 'rb').read()
+    if c[:4] != b'KXHC': die('cases.bin: bad magic')
+    ver, n, stubsz = struct.unpack_from('<3I', c, 4)
+    stubs = c[32:32 + stubsz]
+    p = 32 + (stubsz + 15) // 16 * 16
+    meta = json.load(open(os.path.join(D, 'cases.json')))
+    out = []
+    for i in range(n):
+        cid, entry, inl, outl = struct.unpack_from('<4I', c, p)
+        inp = c[p + 48:p + 48 + inl]
+        m = meta[i]; assert m['id'] == cid and m['entry'] == entry
+        out.append(dict(m, inp=inp)); p += (48 + inl + 15) // 16 * 16
+    return c[4:12], c[16:32], stubs, out
+
+def game_ranges():
+    g = open(os.path.join(D, 'game.bin'), 'rb').read(); n = struct.unpack_from('<I', g, 4)[0]; p = 8; out = []
+    for _ in range(n):
+        a, l = struct.unpack_from('<2I', g, p); out.append((a, g[p + 8:p + 8 + l])); p += 8 + l
+    return out
+
+def read_result(path):
+    b = open(path, 'rb').read()
+    if b[:4] != b'KXHR': die('%s: not a harness result' % path)
+    h = dict(version=b[4], cases_ver=struct.unpack_from('<I', b, 8)[0], ncases=struct.unpack_from('<I', b, 12)[0],
+             hash=b[16:32].hex(), model=b[32:48].rstrip(b'\0').decode(errors='replace'), romver=b[48:64].rstrip(b'\0').decode(errors='replace'))
+    recs = {}; p = 64
+    while p + 16 <= len(b):
+        cid, outl, st, _ = struct.unpack_from('<4I', b, p)
+        recs[cid] = (st, b[p + 16:p + 16 + outl]); p += 16 + (outl + 15) // 16 * 16
+    return h, recs
+
+# ---------------------------------------------------------------- ee.py run
+def model(outp):
+    ver, chash, stubs, cs = load_cases()
+    ram = bytearray(EEM.RAM_SIZE)
+    for a, data in game_ranges(): ram[a:a + len(data)] = data
+    ram[STUB_BASE:STUB_BASE + len(stubs)] = stubs
+    # one EE for the whole run: registers and VU0/FPU state carry from record to record and case to case, as on the PS2
+    # (a stub loads what it reads, but flags and untouched registers persist); only gpr, the step count and the rule counts reset
+    e = EEM.EE(ram); e.code_ranges = [(0x100000, 0x358400), (STUB_BASE, IN_BASE)]; e.max_steps = 20_000_000
+    def run(entry, inp, outl):
+        ram[IN_BASE:IN_BASE + len(inp)] = inp
+        ram[OUT_BASE:OUT_BASE + outl] = b'\xCD' * outl
+        e.gpr[:] = [0] * 32; e.gprh[:] = [0] * 32; e.steps = 0; e.vu_edge.clear()   # in place: decoded instructions hold these lists
+        e.call(entry, args=(IN_BASE, OUT_BASE), sp=0x01FF0000)
+        return bytes(ram[OUT_BASE:OUT_BASE + outl]), {k: v for k, v in e.vu_edge.items() if v}
+    res = bytearray(64); res[:4] = b'KXHR'; res[4] = 1; res[8:16] = ver; res[16:32] = chash
+    res[32:48] = b'ee.py'.ljust(16, b'\0'); res[48:64] = b'model'.ljust(16, b'\0')
+    rules = {}
+    for c in cs:
+        n, rec, sweep = c['n'], c['rec'], 'sweep' in c['tags']
+        rr = []
+        if sweep:                                   # one run (the status flag is cumulative); rules for the whole case
+            try: out, ru = run(c['entry'], c['inp'], c['out_len']); rr = [{'rules': ru}]
+            except (EEM.Unsupported, EEM.Hardware, EEM.Fault, EEM.Timeout) as x: out = b'\xCD' * c['out_len']; rr = [{'nomodel': str(x)}]
+        else:                                       # record by record (n = 1), so each record has its own rules
+            out = b''; head = c['inp'][4:16]; size = (len(c['inp']) - 16) // n
+            for k in range(n):
+                one = struct.pack('<I', 1) + head + c['inp'][16 + k * size:16 + (k + 1) * size]
+                try: o, ru = run(c['entry'], one, rec); rr.append({'rules': ru})
+                except (EEM.Unsupported, EEM.Hardware, EEM.Fault, EEM.Timeout) as x: o = b'\xCD' * rec; rr.append({'nomodel': str(x)})
+                out += o
+        rules[c['id']] = rr
+        res += struct.pack('<4I', c['id'], len(out), 0, 0) + out + b'\0' * (-len(out) % 16)
+        nm = sum(1 for r in rr if 'nomodel' in r)
+        sys.stderr.write('  %-34s %5d records%s\n' % (c['name'], n, ', %d no model (%s)' % (nm, next(r['nomodel'] for r in rr if 'nomodel' in r)[:70]) if nm else ''))
+    os.makedirs(os.path.dirname(outp) or '.', exist_ok=True)
+    open(outp, 'wb').write(res)
+    json.dump(rules, open(outp + '.rules.json', 'w'))
+    print('compare.py: ee.py result %s (%d cases), rules %s.rules.json' % (outp, len(cs), outp))
+
+# ---------------------------------------------------------------- comparison
+def fmt_words(b): return ' '.join('%08X' % w for w in struct.unpack('<%dI' % (len(b) // 4), b[:len(b) // 4 * 4]))
+
+def compare(a, b, rules_path, show, only=None):
+    ver, chash, stubs, cs = load_cases()
+    ha, ra = read_result(a); hb, rb = read_result(b)
+    for h, p in ((ha, a), (hb, b)):
+        if h['hash'] != chash.hex(): die('%s was made from another cases.bin (hash %s, current %s): rebuild or regenerate' % (p, h['hash'], chash.hex()))
+    rules = json.load(open(rules_path)) if rules_path and os.path.exists(rules_path) else {}
+    eepy = 'ee.py' in (ha['model'], hb['model'])
+    print('A: %s (%s, ROMVER %s)\nB: %s (%s, ROMVER %s)' % (a, ha['model'], ha['romver'], b, hb['model'], hb['romver']))
+    groups = {}; examples = []; rulecount = {}
+    for c in cs:
+        g = c['name'].rsplit('.', 1)[0]
+        if only and not g.startswith(only): continue
+        G = groups.setdefault(g, [0, 0, 0, 0])   # records, same, differ, no model
+        if c['id'] not in ra or c['id'] not in rb: G[3] += c['n']; continue
+        oa, ob = ra[c['id']][1], rb[c['id']][1]
+        sweep = 'sweep' in c['tags']; rec = c['rec']; n = c['n']
+        rr = rules.get(str(c['id']), [])
+        size = (len(c['inp']) - 16) // n
+        for k in range(n):
+            x, y = oa[k * rec:(k + 1) * rec], ob[k * rec:(k + 1) * rec]
+            info = rr[0] if sweep and rr else (rr[k] if k < len(rr) else {})
+            G[0] += 1
+            if eepy and 'nomodel' in info: G[3] += 1; continue
+            if eepy and 'fpu' in c['tags']:          # FCR31: only the condition bit is modelled by ee.py
+                x = x[:4] + struct.pack('<I', struct.unpack_from('<I', x, 4)[0] & 0x00800000)
+                y = y[:4] + struct.pack('<I', struct.unpack_from('<I', y, 4)[0] & 0x00800000)
+            if x == y: G[1] += 1; continue
+            G[2] += 1
+            for r in (info.get('rules') or {'(none)': 1}): rulecount.setdefault(g, {}).setdefault(r, 0); rulecount[g][r] += 1
+            if len(examples) < show: examples.append((c['name'], k, c['inp'][16 + k * size:16 + (k + 1) * size], x, y, sorted(info.get('rules', {}))))
+        if sweep:                                    # the cumulative status word after the records
+            G[0] += 1
+            if oa[n * rec:n * rec + 4] == ob[n * rec:n * rec + 4]: G[1] += 1
+            else: G[2] += 1
+    print('\n%-30s %8s %8s %8s %8s' % ('group', 'records', 'same', 'differ', 'no model'))
+    for g, (t, s, d, nm) in groups.items():
+        print('%-30s %8d %8d %8d %8d%s' % (g, t, s, d, nm, '   rules of the differing: ' + ', '.join('%s %d' % kv for kv in sorted(rulecount[g].items())) if g in rulecount else ''))
+    tot = [sum(v[i] for v in groups.values()) for i in range(4)]
+    print('%-30s %8d %8d %8d %8d' % ('total', *tot))
+    for name, k, inp, x, y, ru in examples:
+        print('\n%s record %d  rules %s\n  in  %s\n  A   %s\n  B   %s' % (name, k, ','.join(ru) or '-', fmt_words(inp), fmt_words(x), fmt_words(y)))
+    return 1 if tot[2] else 0
+
+def main(argv):
+    if not argv or argv[0].startswith('-'): die(__doc__)
+    if argv[0] == 'model': return model(argv[1] if len(argv) > 1 else os.path.join(D, 'results', 'eepy.bin')) or 0
+    if len(argv) < 2: die(__doc__)
+    rules = os.path.join(D, 'results', 'eepy.bin.rules.json'); show = 12; only = None
+    if '--only' in argv: only = argv[argv.index('--only') + 1]
+    if '--rules' in argv: rules = argv[argv.index('--rules') + 1]
+    if '--show' in argv: show = int(argv[argv.index('--show') + 1])
+    return compare(argv[0], argv[1], rules, show, only)
+
+if __name__ == '__main__': sys.exit(main(sys.argv[1:]))

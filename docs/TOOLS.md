@@ -770,3 +770,9 @@ Measured over the 93 headless items of the 2026-12-21 night: Sonnet median 1.4M 
   and no staged input differs from its working-tree file. Docs-only commits pass; batch.sh's own commits are not tool calls; outside
   a batch item (no KOFXI_ITEM) it does nothing. Denials: build/commitguard_denials.tsv; a guard error allows the call and is logged in
   build/commitguard_errors.log. test-batch group `guards`.
+
+## Real-hardware float harness (scripts/hwfloat/; 2026-12-28)
+A test ELF that runs the 9 libvu0 functions, VU0 edge cases, last-bit sweeps, EE FPU cases and the soft double on the PS2, in
+PCSX2 and in ee.py from the same stubs and inputs: `build.sh [MODEL]` (needs tools/ps2dev, `build.sh --unpack`), `pcsx2run.py
+--close`, `compare.py model`, `compare.py A.bin B.bin [--only PREFIX] [--show N]`. Layout, cases, findings and the console steps:
+docs/PORT.md 'Real-hardware float test harness'. Build outputs and results stay in build/hwfloat/ (they hold game bytes).

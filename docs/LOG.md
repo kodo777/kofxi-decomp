@@ -2086,3 +2086,13 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
 - 2026-12-28: bootcmp.py maps merged units' splat names (func_XXXXXXXX) to their MIPS address; before, their 146 words showed as
   false GAME differences. progress.py strips comments before its definition check: task_destroy (0x155CA0) has a comment with
   parentheses between `)` and `{` and was not counted (make status 3143 -> 3144 of 3148).
+- 2026-12-28: real-hardware float harness built (scripts/hwfloat/: gen.py, harness.c, build.sh, compare.py, pcsx2run.py;
+  docs/PORT.md 'Real-hardware float test harness'). ps2dev toolchain from the official release (sha256 291d0876... from the GitHub
+  API, matching), unpacked to tools/ps2dev/ (gitignored, ignoreguard entry). 102 cases / 118533 records; the address scan found
+  three data ranges the copied code needs (0x3584A0, 0x3DB630, 0x3DB730). PCSX2 run (twice, identical) against ee.py: 112997
+  same, 4328 differ (exponent-255 clamping, ctc2 vi16 flag clearing, denormal/zero-sign cases, an ee.py sqrt.s bug for small
+  operands, 6 madd/msub near Fmax), 1208 no ee.py model. Next: the console run (SCPH-50000 via FMCB).
+- 2026-12-28: the first PCSX2 run used the console ELF and its memory-card fallback wrote HWFLOAT/hwfloat_SCPH-50000.bin to the
+  emulator's memory card 1 (the PINE "no file" flag arrived after the cases were done, and --close stopped only the flatpak
+  launcher). Fixed: the emulator build (hwfloat-pcsx2.elf) has no file output compiled in, and --close uses `flatpak kill`;
+  the rerun left both memory cards byte-identical (sha1 before/after).

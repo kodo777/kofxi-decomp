@@ -17,6 +17,7 @@ __pycache__/
 tools/dl/
 tools/bin/
 tools/mwccgap/
+tools/ps2dev
 calib/gap/asm/
 calib/gap/mix_*.c
 calib/gap/mixpure.c
