@@ -871,18 +871,72 @@ is validated (fnstat captures first, this harness later), the 9 libvu0 host vers
   | exp255_in, exp255_out, overflow, denormal_in, zero_sign | hardware | as modelled (PCSX2 differs: clamps, flushes) |
   | madd_fused | hardware | product rounded first, then the sum (now with the guard-bit adder) |
   | op_vftoi, op_vopm | hardware | values as modelled; FTOI leaves the flags; every OPM difference is a mul_low product |
-  | sqrt_negative | hardware | sqrt(abs(x)); the I flag it also sets is not modelled |
+  | sqrt_negative | hardware | sqrt(abs(x)), and I/IS set, -0 included (I/IS modelled since v2) |
   | addsub_align, rz_ne_rn | hardware-corrected | one guard bit, no sticky, then round toward zero (addq) |
   | overflow (MADD/MSUB product) | hardware-corrected | an overflowing product gives the saturated product |
   | denormal_out | open | flush to signed zero, except one VMSUB record (0x80000002) |
-  | op_vdiv | open | round toward zero or one higher |
+  | op_vdiv | open | round toward zero or one higher (v2, Q read exactly: 2308 of 6784) |
   | div_zero | open | consistent (+-0x7FFFFFFF read back as 0x7FFFFFFE through 1.0 * Q) |
-  | mul_low (new) | open | multiplier: round toward zero or one lower |
-  | vu_flags | open | pipeline in the reads; ctc2 vi16 and FTOI as modelled |
+  | mul_low (new) | open | multiplier: round toward zero or one lower; since v2 counted for the FPU too (best fit 99.55%) |
+| div_round (v2) | open | FPU div.s/rsqrt.s: round toward zero or one higher, depends on both operands |
+| sqrt_round (v2) | open | sqrt.s/rsqrt.s/VSQRT: round toward zero or one higher, fraction above 1/2 only |
+| fcr31_flags (v2) | open | cfc1 $31: the FPU cause/sticky flags are not modelled |
+  | vu_flags | open | v2: no pipeline in the reads; MADD/MSUB product flags in the sticky bits and VSQRT's I added; open: an O bit on exponent-255 ACC lanes (20 records) |
   | op_vmfir | open | not in the run |
 
   The port: port/sdk/pure/libvu0.c adds with the host's round-toward-zero `a + b` (exact sum), so it does not follow the
   hardware adder; the libvu0 rows were rechecked against the corrected model (LOG.md 2026-12-28).
+- **Hardware run v2 (2026-12-28, same console, launcher and build A; result build/hwfloat/results/hw-SCPH-50000-v2-20261228.bin,
+  local; ROMVER 0190JC20030822).** The case hash matches the PCSX2 v2 run. Field by field (scratch fits, numbers below):
+  - **Flags.** Every status and MAC read right after an op equals the read four vnops later, in every v2 record, so v1's
+    reads were not pipeline artifacts. ee.py had two gaps:
+    - VSQRT of a negative-signed operand, -0 included, sets I and IS (1229 of 1229). VDIV and VSQRT update I/D, and FMAC
+      ops keep them. The I seen in every v2 flags record came from v1's VSQRT edge records.
+    - VMADD/VMSUB OR the product's own Z/S/U/O into the sticky bits; the non-sticky bits follow the result. For example, a
+      zero product under a nonzero result sets ZS.
+    With both corrected, ee.py agrees with all 980 v2 flags records and with every status of the Q groups. `vu_flags` stays
+    open: on 20 v1 ACC-destination records (VMULA/VMADDA/VMSUBA) the hardware sets an O bit for an exponent-255 lane that
+    ee.py does not.
+  - **Q, read exactly** (`cfc2 vi22`, and VADDq.x from 0 as a second readout):
+    - VDIV: the truncated quotient or one higher in magnitude (2308 of 6784);
+    - VSQRT: the truncated root or one higher (887 of 3784, only where the fraction is above 1/2);
+    - the same behaviour as the FPU divider below.
+  - **mul.s (37500):**
+    - Inexact products are truncated, except 10 that are one lower.
+    - Of the 15761 exact products, 7599 come out one lower. `1.0 * x` (1.0 in fs) is one lower in 7410 of 7547; `x * 1.0` is
+      exact in all 7561. So the multiplier recodes ft.
+    - Best fit: radix-4 Booth digits of ft; negative partial products in one's complement, with the +1 left out below digit 8;
+      the array truncated below column 12. It matches 37331 of 37500 records (99.55%): not exact. Other forms do worse
+      (carry-save trees with split truncation, correction constants).
+    - Kept as `mul_low` (open). The existing criterion flags every hardware-low product.
+  - **div.s (30000):**
+    - The truncated quotient or one higher (11160), never for an exact quotient.
+    - One higher becomes more likely as the fraction grows: 1% at 1/4, 35% at 1/2, 82% at 3/4. Even for the fixed divisor 100
+      it is not a function of the fraction: it depends on both operands, as an SRT divider with an estimated remainder would.
+    - Round to nearest matches 84%; reciprocal multiplies (2^N/b, ceil/floor/round, N = 24-59) at most 81%.
+    - New open rule `div_round` (div.s, rsqrt.s).
+  - **sqrt.s (10000):** the truncated root or one higher (2357 of 9987 inexact), only where the fraction is above 1/2. New open
+    rule `sqrt_round` (sqrt.s, rsqrt.s, VSQRT).
+  - **FPU gate.** Until this run, FPU arithmetic counted no rule, so a port row could verify through an FPU path the hardware
+    decides differently. ee.py now counts:
+    - `mul_low` for mul.s, mula.s, madd.s and msub.s;
+    - `div_round` and `sqrt_round` for inexact results;
+    - `fcr31_flags` for every `cfc1 $31` read: the FPU cause and sticky bits (U, O, D, I), which the hardware sets in the v1 FPU
+      edge records, are not modelled.
+    Every one of the 40285 records where the hardware and ee.py differ meets an open rule. Self-check step 5 keeps it so.
+  - **Gameplay operands:**
+    - **Damage (8484 rows, s1 = 1..399).** In all 3.4 million products the console's (int)(s1 * gfq) equals the exact floor of
+      s1 * gfq, so the final multiply never moves an integer.
+      - gfq itself differs from ee.py's in 6062 rows: q = tsum/100 is one higher in 2772 of them, the factor c/100 in 1212,
+        and then the products differ.
+      - **The damage differs in 21 rows** (663 (row, s1) pairs). Example: tsum 125, factor (100 - 40)/100, health scale 0.5.
+        The hardware gives 60/100 as 0x3F19999A (one higher), then fq = 0.75 and gfq = 0.25 exactly. Truncation gives
+        0x3F199999 and gfq just below 0.25, so every s1 that is a multiple of 4 loses one point.
+      - So the port's floats (eefloat.c = ee.py) are not PS2-exact for such combos until the divider has a model.
+    - **Health scale:** t = 100 * (h / 112) differs from ee.py in 316 of h = 0..4095. The class (thresholds 40 and 15) differs
+      in none.
+    - **Rolls:** `K * x` (K in fs) is one lower in 13947 of 38000 products; `x * K` never is. (int) of the product differs in
+      none of 76000.
 
 ## Speed
 

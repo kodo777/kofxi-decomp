@@ -62,6 +62,7 @@ def _mul(a, b): return EEM.q2f(EEM.f2q(a) * EEM.f2q(b), (a ^ b) >> 31)
 def _div(a, b):
     neg = (a ^ b) >> 31
     return ((0x80000000 if neg else 0) | EEM.FLT_MAX) if EEM.f2q(b) == 0 else EEM.q2f(EEM.f2q(a) / EEM.f2q(b), neg)
+RU = []; _E = []
 def _dmg(inp, n):
     """gen.py dmg_stub: q, f, fq, gfq, then the console's mismatch count against the exact floor; ee.py's product is the
     truncated exact product, whose truncation is that floor, so the model's count is 0"""
@@ -72,6 +73,13 @@ def _dmg(inp, n):
         f = 0x3F800000 if c >> 31 else _div(_cvt(c), H)
         fq = _mul(f, q); gfq = _mul(g, fq)
         out += struct.pack('<5I', q, f, fq, gfq, 0) + b'\0' * (4 * 11)
+        ru = {}                                     # the rules the record meets, as ee.py counts them (div_round, mul_low)
+        for x, y in ((t - (1 << 32) if t >> 31 else t, 100),) + (() if c >> 31 else ((c, 100),)):
+            if Fraction(x, y) != EEM.f2q(_div(_cvt(x), H)): ru['div_round'] = ru.get('div_round', 0) + 1
+        e = _E[0] if _E else _E.append(EEM.EE(bytearray(0x1000), bytearray(EEM.SPR_SIZE))) or _E[0]
+        e.vu_edge = {}; [e._mulchk(a, b) for a, b in ((f, q), (g, fq)) + tuple((_cvt(s1), gfq) for s1 in range(1, 400))]
+        ru.update(e.vu_edge)
+        RU.append({'rules': ru})
     return out
 PYMODEL = {'damage': _dmg}   # by case tag
 
@@ -100,11 +108,12 @@ def model(outp, quiet=False):
             try: out, ru = run(c['entry'], c['inp'], c['out_len']); rr = [{'rules': ru}]
             except (EEM.Unsupported, EEM.Hardware, EEM.Fault, EEM.Timeout) as x: out = b'\xCD' * c['out_len']; rr = [{'nomodel': str(x)}]
         elif 'pymodel' in c['tags']:                # too many steps for the interpreter: ee.py's float functions directly (PYMODEL),
-            out = PYMODEL[next(t for t in c['tags'] if t in PYMODEL)](c['inp'], n); rr = [{'rules': {}}] * n   # and the stub itself on its first records as a check
+            del RU[:]; out = PYMODEL[next(t for t in c['tags'] if t in PYMODEL)](c['inp'], n); rr = list(RU)   # and the stub itself on its first records as a check
             for k in range(min(3, n)):
                 size = (len(c['inp']) - 16) // n
                 one = struct.pack('<I', 1) + c['inp'][4:16] + c['inp'][16 + k * size:16 + (k + 1) * size]
                 o, ru = run(c['entry'], one, rec)
+                if set(rr[k]['rules']) != set(ru) - {'fcr31_flags'}: die('%s record %d: the Python model meets rules %s, the stub run in ee.py %s' % (c['name'], k, sorted(rr[k]['rules']), sorted(ru)))
                 if o != out[k * rec:(k + 1) * rec]: die('%s record %d: the Python model and the stub run in ee.py differ:\n  py %s\n  ee %s' % (c['name'], k, fmt_words(out[k * rec:(k + 1) * rec]), fmt_words(o)))
         else:                                       # record by record (n = 1), so each record has its own rules
             out = b''; head = c['inp'][4:16]; size = (len(c['inp']) - 16) // n

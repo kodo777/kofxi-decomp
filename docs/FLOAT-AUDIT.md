@@ -196,3 +196,22 @@ products), div and sqrt (one higher). The damage model (section 2) divides `(flo
 would round up; the random-roll table is open for products whose truncated value is an exact integer (`(int)` then drops by
 one when the multiplier comes out one lower). Next: a harness v2 with the gameplay operands themselves (every (tbl + rnd) / 100,
 the combo and health factors, K * x for the table's K at the round fractions), which settles them on hardware directly.
+
+## 6. Harness v2 on the hardware (2026-12-28)
+
+The gameplay operands themselves, on the SCPH-50000 (docs/PORT.md 'Hardware run v2'):
+- **Damage:** the final `(int)((float)s1 * gfq)` is the exact floor of s1 * gfq in all 3.4 million products, so the
+  multiplier's low results never move a damage integer there. The factors do:
+  - the divider rounds `(float)n / 100` up in about a third of the cases;
+  - the damage then differs from a truncating model in 21 of 8484 (tsum, factor, scale) rows, 663 of 3.4 million values,
+    by one point, where the hardware's product lands exactly on an integer multiple (e.g. 0.6 * 1.25 * 0.5 = 0.25 exactly).
+  So the 0.47% estimate of section 2 is obsolete: the hardware has its own answer, and a port matches it only with a model of
+  the divider, which is not known (the `div_round` rule).
+- **Health scale:** the threshold class (40, 15) is the same for every h = 0..4095.
+- **Random rolls:** `(int)(K * x)` is the same for every K and x tested (76000 products), although `K * x` with K in fs is
+  often one ulp low.
+- **Rounding rules, settled as far as the run reaches:**
+  - mul: truncation, or one lower for (near-)exact products, depending on ft's Booth digits (99.55% fit, no exact model);
+  - div and sqrt: truncation or one higher (no model);
+  - add/sub: the guard-bit adder of section 5.
+

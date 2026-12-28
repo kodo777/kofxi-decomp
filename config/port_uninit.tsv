@@ -19,12 +19,12 @@ FUN_00103ac8	0x103AE4	original	333 runs, fill-sensitive yes, 0 set aside, 48d917
 FUN_00103ac8	0x20004AC	attempt	333 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
 FUN_00103b18	0x103B34	original	116 runs, fill-sensitive yes, 0 set aside, 48d917a9ca99	?	the value reaches a result: needs what the PS2 leaves there
 FUN_00103b18	0x20004E8	attempt	116 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
-FUN_00103d90	0x103E28	original	2365 runs, fill-sensitive no, 0 set aside, 48d917a9ca99	unused (auto)	the 0x00 and 0xFF stack fills give identical results
-FUN_00103d90	0x2000178	attempt	2365 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
-FUN_00103e80	0x103F1C	original	2347 runs, fill-sensitive no, 0 set aside, 48d917a9ca99	unused (auto)	the 0x00 and 0xFF stack fills give identical results
-FUN_00103e80	0x2000178	attempt	2347 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
-FUN_00103f78	0x104014	original	1385 runs, fill-sensitive no, 0 set aside, 48d917a9ca99	unused (auto)	the 0x00 and 0xFF stack fills give identical results
-FUN_00103f78	0x2000178	attempt	1385 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
+FUN_00103d90	0x103E28	original	6450 runs, fill-sensitive no, 0 set aside, 48d917a9ca99	unused (auto)	the 0x00 and 0xFF stack fills give identical results
+FUN_00103d90	0x2000178	attempt	6450 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
+FUN_00103e80	0x103F1C	original	6336 runs, fill-sensitive no, 0 set aside, 48d917a9ca99	unused (auto)	the 0x00 and 0xFF stack fills give identical results
+FUN_00103e80	0x2000178	attempt	6336 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
+FUN_00103f78	0x104014	original	1365 runs, fill-sensitive no, 0 set aside, 48d917a9ca99	unused (auto)	the 0x00 and 0xFF stack fills give identical results
+FUN_00103f78	0x2000178	attempt	1365 runs, fill-sensitive -, 0 set aside, 48d917a9ca99	?	attempt-only read: the C reads a local the original does not	-
 FUN_00139d50	0x13A120	original	2 runs, fill-sensitive yes, 0 set aside, 72eb20b26ce9+4402a967655c	unused (real calls)	no real call reaches it: scripts/mipsdiff/uninit_real.py on every dumped call of the attract + practice routes (2 + 2 calls, each on its own call-time base, stack-translated with portsnap --stack2), stack fills none/0x00/0xFF: 0 uninitialised reads, 0 differences (2026-12-26)
 FUN_00139d50	0x13A3C8	original	417 runs, fill-sensitive yes, 0 set aside, 72eb20b26ce9+4402a967655c	unused (real calls)	no real call reaches it: scripts/mipsdiff/uninit_real.py on every dumped call of the attract + practice routes (2 + 2 calls, each on its own call-time base, stack-translated with portsnap --stack2), stack fills none/0x00/0xFF: 0 uninitialised reads, 0 differences (2026-12-26)
 FUN_00139d50	0x2000400	attempt	2 runs, fill-sensitive -, 0 set aside, 72eb20b26ce9+4402a967655c	unused (real calls)	no real call reaches it: scripts/mipsdiff/uninit_real.py on every dumped call of the attract + practice routes (2 + 2 calls, each on its own call-time base, stack-translated with portsnap --stack2), stack fills none/0x00/0xFF: 0 uninitialised reads, 0 differences (2026-12-26); the attempt's copy of the original's read of the same partly filled local	nonmatching/fun_00139d50.c@a0176ca14e91

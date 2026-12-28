@@ -49,13 +49,16 @@ VU_EDGE = {
     'addsub_align':  ('hardware-corrected', 'add/sub whose smaller operand loses bits in alignment: one guard bit kept, the rest dropped, then round toward zero (addq; 100000/100000 sweep lanes)'),
     'madd_fused':    ('hardware', 'MADD/MSUB where one rounding would differ from the two used (product rounded first, then the addq sum)'),
     'zero_sign':     ('hardware', 'exact zero sum: +0, -0 only for -0 + -0 (IEEE under round toward zero)'),
-    'sqrt_negative': ('hardware', 'VSQRT of a negative-signed operand gives sqrt(|x|); the hardware also sets the I flag (status bit 4, sticky bit 10), -0 included, which is not modelled'),
+    'sqrt_negative': ('hardware', 'VSQRT of a negative-signed operand gives sqrt(|x|) and sets I (status bit 4) and IS (bit 10), -0 included (hardware run v2: 1229 of 1229)'),
     'op_vdiv':       ('open',     'VDIV Q = fs.fsf / ft.ftf rounded toward zero; hardware: that or one higher (47 of 784 edge records one higher), like the FPU divider: model not known'),
     'div_zero':      ('open',     'VDIV by a zero (or denormal) divisor gives +-0x7FFFFFFF, sign of fs xor ft; the hardware run is consistent (read back through the lossy 1.0*Q multiply as 0x7FFFFFFE) but cannot prove it; D/I flags as modelled'),
-    'vu_flags':      ('open',     'MAC/status flags read or written by cfc2/ctc2 (vi16 status, vi17 MAC, vi18 clip): set at once by each FMAC result (Z: magnitude 0, -0 included; S: sign bit; U: flushed to zero; O: saturated; fields outside the dest mask cleared), sticky bits 6-11 OR-ed in, VDIV sets D/I; ctc2 vi16 writes the sticky bits only (hardware: the non-sticky bits follow MAC); FTOI leaves the flags (hardware); not settled: the harness read the flags with non-interlocked cfc2 right after the op, and part of what it saw is the pipeline (docs/PORT.md)'),
+    'vu_flags':      ('open',     'MAC/status flags read or written by cfc2/ctc2 (vi16 status, vi17 MAC, vi18 clip): set at once by each FMAC result (Z: magnitude 0, -0 included; S: sign bit; U: flushed to zero; O: saturated; fields outside the dest mask cleared), sticky bits 6-11 OR-ed in, for MADD/MSUB also the product\'s own Z/S/U/O; I/D (bits 4, 5) set by VDIV/VSQRT (a negative-signed VSQRT operand: I) and kept by FMAC ops; ctc2 vi16 writes the sticky bits only; FTOI leaves the flags. Hardware run v2: a read right after the op equals one four vnops later in every record, and this model agrees with all 980 v2 flag records and every status of the Q groups; still open: an O bit the hardware sets for an exponent-255 lane of ACC-destination ops (VMULA/VMADDA/VMSUBA edge records, 20 records)'),
     'op_vftoi':      ('hardware', 'VFTOI0/4/12/15: fs * 2^(0/4/12/15) truncated toward zero, saturated to +-0x7FFFFFFF/0x80000000; the flags are left as they were'),
     'op_vmfir':      ('open',     'VMFIR from vi0: the dest fields get 0 (VI0 reads 0; VI1-15 not modelled) (not in the hardware run)'),
     'op_vopm':       ('hardware', 'VOPMULA/VOPMSUB (outer product: x = fs.y*ft.z, y = fs.z*ft.x, z = fs.x*ft.y; OPMSUB rounds the product first like MSUB): every hardware difference is a mul_low product'),
+    'div_round':     ('open',     'inexact FPU div.s / rsqrt.s quotient: the hardware gives the quotient rounded toward zero or one higher, depending on both operands (v2 sweep: 11160 of 30000 one higher; round to nearest would agree with 84%; exact quotients stay exact); model not known, here round toward zero'),
+    'sqrt_round':    ('open',     'inexact sqrt.s / rsqrt.s / VSQRT root: the hardware gives the root rounded toward zero or one higher, one higher only when the fraction is above 1/2 (v2 sweep: 2357 of 9987); model not known, here round toward zero'),
+    'fcr31_flags':   ('open',     'cfc1 of FCR31: the FPU cause/sticky flags (U, O, D, I) are not modelled (reads give C and the bits 24 and 0 only); the hardware sets them (v1 FPU edge records)'),
     'mul_low':       ('open',     'a product whose exact bits below the result lsb are under 2^-8 ulp (ft not a power of two): the hardware multiplier (Booth recoding, truncated reduction; not commutative) gives round toward zero or one lower, here round toward zero'),
 }
 
@@ -193,7 +196,7 @@ class EE:
         self.vf = [[0, 0, 0, 0] for _ in range(32)]; self.vf[0] = [0, 0, 0, 0x3F800000]
         self.vacc = [0, 0, 0, 0]; self.vq = 0; self.vq_pending = False
         self.vu_edge = {}; self.vu_ops = 0
-        self.vstatus = 0; self.vmac = 0; self.vclip = 0; self._vro = None   # VU0 flags (rule vu_flags); _vro: last rounding's U/O
+        self.vstatus = 0; self._vpst = 0; self.vmac = 0; self.vclip = 0; self._vro = None   # VU0 flags (rule vu_flags); _vro: last rounding's U/O
 
     # memory
     def _where(self, a, n):
@@ -697,7 +700,7 @@ class EE:
             def mtc1(): F[fs] = G[rt] & M32
             return mtc1
         # cfc1: FCR31 bits 24 and 0 read as 1 whatever ctc1 wrote (hardware run 2026-12-28); its flag bits are not modelled
-        if rs == 2: return lambda: S(rt, s32(self.fcc << 23 | 0x01000001) if fs == 31 else (0x2E30 if fs == 0 else 0))
+        if rs == 2: return lambda: (self._edge('fcr31_flags') if fs == 31 else None, S(rt, s32(self.fcc << 23 | 0x01000001) if fs == 31 else (0x2E30 if fs == 0 else 0)))[1]
         if rs == 6:
             def ctc1():
                 if fs == 31: self.fcc = (G[rt] >> 23) & 1
@@ -710,26 +713,27 @@ class EE:
         Q = lambda r: f2q(F[r])
         if fn == 0: return self.fop(lambda: fadd(F[fs], F[ft]), fd)
         if fn == 1: return self.fop(lambda: fadd(F[fs], F[ft], True), fd)
-        if fn == 2: return self.fop(lambda: q2f(Q(fs) * Q(ft), (F[fs] ^ F[ft]) >> 31), fd)
+        if fn == 2: return self.fop(lambda: (self._mulchk(F[fs], F[ft]), q2f(Q(fs) * Q(ft), (F[fs] ^ F[ft]) >> 31))[1], fd)
         if fn == 3:
             def fdiv():
                 a, b = Q(fs), Q(ft); neg = (F[fs] ^ F[ft]) >> 31
                 if b == 0: return (0x80000000 if neg else 0) | FLT_MAX   # x/0 and 0/0: +-FLT_MAX (sign of the xor)
-                return q2f(a / b, neg)
+                return self._divchk(a / b, q2f(a / b, neg))
             return self.fop(fdiv, fd)
-        if fn == 4: return self.fop(lambda: fsqrt(F[ft]), fd)
+        if fn == 4: return self.fop(lambda: self._sqrtchk(F[ft], fsqrt(F[ft])), fd)
         if fn == 5: return self.fop(lambda: F[fs] & 0x7FFFFFFF, fd)
         if fn == 6: return self.fop(lambda: F[fs], fd)
         if fn == 7: return self.fop(lambda: F[fs] ^ 0x80000000, fd)
         if fn == 22:                                    # rsqrt.s fd = fs / sqrt(ft)
             def rsqrt():
-                r = f2q(fsqrt(F[ft]))
+                r = f2q(self._sqrtchk(F[ft], fsqrt(F[ft])))
                 if r == 0: return ((F[fs] >> 31) << 31) | FLT_MAX
-                return q2f(Q(fs) / r, F[fs] >> 31)
+                return self._divchk(Q(fs) / r, q2f(Q(fs) / r, F[fs] >> 31))
             return self.fop(rsqrt, fd)
         if fn in (24, 25, 26, 28, 29, 30, 31):           # adda suba mula madd msub madda msuba
             def accop():
                 a, b = Q(fs), Q(ft)
+                if fn not in (24, 25): self._mulchk(F[fs], F[ft])
                 if fn == 24: self.acc = fadd(F[fs], F[ft]); return None
                 if fn == 25: self.acc = fadd(F[fs], F[ft], True); return None
                 if fn == 26: self.acc = q2f(a * b, (F[fs] ^ F[ft]) >> 31); return None
@@ -842,6 +846,16 @@ class EE:
         p = ((a & 0x7FFFFF) | 0x800000) * mb; low = p.bit_length() - 24
         if (p & ((1 << low) - 1)) < 1 << (low - 8): self._edge('mul_low')
 
+    def _divchk(self, q, r):
+        """count div_round: an inexact quotient (FPU div.s, rsqrt.s): the hardware divider gives round toward zero or one higher"""
+        if abs(f2q(r)) != abs(q) and r & 0x7F800000 and (r & 0x7FFFFFFF) != FLT_MAX: self._edge('div_round')
+        return r
+
+    def _sqrtchk(self, x, r):
+        """count sqrt_round: an inexact root (sqrt.s, rsqrt.s, VSQRT): the hardware gives round toward zero or one higher"""
+        if r & 0x7FFFFFFF and f2q(r) ** 2 != abs(f2q(x)): self._edge('sqrt_round')
+        return r
+
     def _vmul(self, a, b):
         self._mulchk(a, b)
         return self._vround(self._vin(a) * self._vin(b), bool((a ^ b) >> 31))
@@ -852,6 +866,9 @@ class EE:
         self._mulchk(a, b)
         pe = self._vin(a) * self._vin(b); neg = bool((a ^ b) >> 31)
         p = self._vround(pe, neg)
+        # the product's own Z/S/U/O go into the sticky bits (hardware run v2: a zero product sets ZS under a nonzero result);
+        # S is the sign the product is added with (MSUB: negated)
+        self._vpst |= (0 if p & 0x7FFFFFFF else 1) | (2 if (p >> 31) ^ sub else 0) | {'u': 4, 'o': 8}.get(self._vro, 0)
         if abs(pe) >= OVF:        # an overflowing product saturates the result with its own sign, whatever ACC holds (hardware run 2026-12-28)
             self._vin(acc); self._vro = 'o'; return p ^ (0x80000000 if sub else 0)
         r = self._vadd(acc, p, sub)
@@ -918,8 +935,9 @@ class EE:
                 ftf = (w >> 23) & 3
                 def vsqrt():
                     x = VF[ft][ftf]; self._vin(x)
-                    if x >> 31: self._edge('sqrt_negative')
-                    self.vq = fsqrt(x); self.vq_pending = True
+                    self.vstatus &= ~0x30
+                    if x >> 31: self._edge('sqrt_negative'); self.vstatus |= 0x410     # I (bit 4) and IS (bit 10), -0 included
+                    self.vq = self._sqrtchk(x, fsqrt(x)); self.vq_pending = True
                 return vsqrt
             if idx == 0x3B:
                 def vwaitq(): self.vq_pending = False
@@ -980,14 +998,14 @@ class EE:
                 b = [self.vq] * 4
             elif src[0] == 'bc': b = [VF[ft][src[1]]] * 4
             else: b = VF[ft]
-            out = []; uo = []
+            out = []; uo = []; self._vpst = 0
             for i in range(4):
                 if not dest[i]: out.append(None); uo.append(None); continue
                 if kind == 'mul': out.append(self._vmul(a[i], b[i]))
                 elif kind in ('add', 'sub'): out.append(self._vadd(a[i], b[i], kind == 'sub'))
                 else: out.append(self._vmadd(self.vacc[i], a[i], b[i], kind == 'msub'))
                 uo.append(self._vro)
-            self._vflags(out, uo)
+            self._vflags(out, uo); self.vstatus |= self._vpst << 6
             if acc_dst: self.vacc = [o if o is not None else x for o, x in zip(out, self.vacc)]
             elif fd: VF[fd] = [o if o is not None else x for o, x in zip(out, VF[fd])]
         return fmac

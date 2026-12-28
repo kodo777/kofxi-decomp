@@ -2173,3 +2173,16 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   config/port_exact_units.txt and `make -C port exact` removed; `make -C port native-floats` (build/port-native, hard-float
   SSE game code) stays for measurement only. Checked: the default build has no hardware float instruction in any game
   object; native-floats has them in 277; an allowlisted unit binds __nat_.
+- 2026-12-28: harness v2 on the SCPH-50000 (docs/PORT.md 'Hardware run v2', FLOAT-AUDIT.md section 6). Flags: reads right
+  after an op equal reads four vnops later (no pipeline artifacts); ee.py now sets I/IS for VSQRT of a negative-signed
+  operand (-0 included) and ORs the MADD/MSUB product's flags into the sticky bits: all 980 v2 flags records agree;
+  vu_flags stays open (an O bit on exponent-255 ACC lanes, 20 v1 records). mul.s: exact products one lower in 7599 of
+  15761, 1.0 * x (fs) almost always, x * 1.0 never; Booth-array fit 99.55%, no exact model (mul_low open). div.s/sqrt.s:
+  truncation or one higher, depending on both operands (div_round, sqrt_round: new, open). FPU arithmetic now counts its
+  rules (mul_low, div_round, sqrt_round, fcr31_flags for cfc1 $31): before, the gate saw none. Every one of the 40285
+  hardware/ee.py differences meets an open rule (hwfloat self-check step 5; the damage rows carry their rules, checked
+  against the stub's ee.py run). Gameplay: damage differs from the truncating model in 21 of 8484 rows (663 of 3.4M
+  values, one point, from the divider rounding (float)n / 100 up); the health class and the (int) rolls never. Self-check
+  re-recorded against the hardware v2 result. Port rows rechecked: still verified 0x103418 0x1034A8 0x103690 0x1038A8
+  0x1039E0 0x103A48 0x103CC0 0x103F78 0x104320 and the non-VU rows; now pending 0x103D90, 0x103E80 (a branch direction
+  only reached through sqrt_round/mul_low FPU runs); still pending 0x103588 0x103740 0x104148 0x309CA0 0x309D70.

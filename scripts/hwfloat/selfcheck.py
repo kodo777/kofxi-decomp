@@ -14,6 +14,9 @@ Run by scripts/test-batch.sh (quick mode when scripts/hwfloat/ or scripts/mipsdi
      since 2026-12-28; PCSX2 before) gives the recorded same /
      differ / no-model counts per group: an ee.py or compare.py change that moves a count must be recorded on purpose.
   4. port/ps2rt/eefloat.c (the port's EE-exact floats, docs/PORT.md 'Exact floats') still equals ee.py: scripts/eefloat_test.py.
+  5. against a hardware result: every record where the hardware and ee.py differ meets at least one VU_EDGE rule that is not
+     validated (ee.VU0_VALIDATED_RULES), so the port-row gate cannot verify a function through a modelled-wrong path; a rule
+     marked 'hardware' too early, or an operation that counts no rule, fails it (2026-12-28: 40285 differing, all explained).
 Prerequisites (local, never in git): orig/SLPS_256.60, tools/ps2dev (objdump for the scan), build/hwfloat/cases.bin and the
 result named in the record; missing -> exit 3 with the reason (test-batch prints it as a note).
 """
@@ -36,6 +39,21 @@ def known():
         if p[0] == 'group': k['groups'][p[1]] = tuple(int(x) for x in p[2:6])
         else: k[p[0]] = p[1]
     return k
+
+def unexplained(C, res, model):
+    """per group: records where the hardware result and the ee.py model differ while the record meets no unvalidated rule"""
+    import json, struct, ee as EEM
+    _, _, _, cases = C.load_cases(); _, H = C.read_result(res); _, M = C.read_result(model)
+    rules = json.load(open(model + '.rules.json')); out = {}
+    for c in cases:
+        rec, rr = c['rec'], rules.get(str(c['id']), [])
+        one = 'sweep' in c['tags'] or 'batch' in c['tags']
+        for k in range(c['n']):
+            info = rr[0] if one and rr else rr[k] if k < len(rr) else {}
+            if 'nomodel' in info or H[c['id']][1][k * rec:(k + 1) * rec] == M[c['id']][1][k * rec:(k + 1) * rec]: continue
+            if not set(info.get('rules', {})) - EEM.VU0_VALIDATED_RULES:
+                g = c['name'].rsplit('.', 1)[0]; out[g] = out.get(g, 0) + 1
+    return out
 
 def main(argv):
     record = '--record' in argv
@@ -72,6 +90,7 @@ def main(argv):
         groups = {}
         C.compare(res, ee, ee + '.rules.json', 0, quiet=True, result=groups)
         cur = {gname: tuple(v) for gname, v in groups.items()}
+        unexpl = unexplained(C, res, ee) if os.path.basename(res).startswith('hw-') else {}
     tot = [sum(v[i] for v in cur.values()) for i in range(4)]
     if record:
         with open(KNOWN, 'w') as f:
@@ -88,8 +107,10 @@ def main(argv):
     for gname in sorted(set(want) | set(cur)):
         if want.get(gname) != cur.get(gname):
             bad.append('%s: records/same/differ/no model %s, recorded %s' % (gname, '/'.join(map(str, cur.get(gname, ()))) or 'absent', '/'.join(map(str, want.get(gname, ()))) or 'absent'))
+    for gname, n in sorted(unexpl.items()):
+        bad.append('%s: %d records differ from the hardware under validated rules only (a rule marked hardware too early, or an operation that counts no rule)' % (gname, n))
     if bad: fail(bad + (['(an ee.py or compare.py change moved these counts: if intended, selfcheck.py --record)'] if any(not x.startswith('scripts/eefloat_test.py') for x in bad) else []))
-    print('# hwfloat selfcheck: case list %s, address scan clean, ee.py vs %s as recorded (%d same, %d differ, %d no model), eefloat.c = ee.py' % (h, os.path.basename(res), tot[1], tot[2], tot[3]))
+    print('# hwfloat selfcheck: case list %s, address scan clean, ee.py vs %s as recorded (%d same, %d differ, %d no model)%s, eefloat.c = ee.py' % (h, os.path.basename(res), tot[1], tot[2], tot[3], ', every difference under an open rule' if os.path.basename(res).startswith('hw-') else ''))
     return 0
 
 if __name__ == '__main__': sys.exit(main(sys.argv[1:]))
