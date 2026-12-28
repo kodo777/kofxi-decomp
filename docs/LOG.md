@@ -2140,3 +2140,10 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   op_vmfir stay open. ee.VU0_VALIDATED = 'hardware'; every value difference of the run is gated by an open rule.
   FLOAT-AUDIT.md section 5: "round toward zero" holds only in part; the damage and random-roll figures are open again.
   Self-check re-recorded against the hardware result (114803 same, 2522 differ, 1208 no model).
+- 2026-12-28: sceVu0ViewScreenMatrix (0x104320) failed the hardware-model recheck on inputs with zmax or zmin =
+  0x7F7FC99E (exponent 255; three seeds, same inputs): CodeWarrior compiled the port's `c = -zmax * nearz; c = c + zmin *
+  farz` into mula.s/madd.s, the original uses mul.s then add.s. With an overflowing product madd.s gives the product
+  (hardware rule), add.s gives -Fmax + Fmax = 0, so m[10] differed. The old model (product saturated, then added) hid it.
+  The host build was right (-ffp-contract=off). Fix: the products and the sum through vmul/vadd (CodeWarrior then emits
+  no fused op; #pragma fp_contract off and STDC FP_CONTRACT OFF are ignored by it). Focused rerun: 0 differences on three
+  seeds, verified on validated-rule inputs (mul_low runs left out).

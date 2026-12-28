@@ -2,9 +2,12 @@
    host code, and scripts/mipsdiff checks each function against the original library code by compiling it with CodeWarrior
    (`mipsdiff.py check host --src port/sdk/pure/libvu0.c --record`; docs/PORT.md 'VU0 macro mode in ee.py').
    Every VU0 operation is one helper call, in the original's order, so each product and each sum is rounded where the VU rounds it
-   (ACC + fs*ft: the product first, then the sum; docs/PORT.md, rule madd_fused). The FPU and the host round the same way (toward
-   zero, denormals as zero, the port's MXCSR); the one VU0 rule the FPU does not follow is the sign of a zero sum (-0 + -0 = -0),
-   so add/sub decide it explicitly when both operands are zero. Pointers are aligned down to 16 bytes as lq/lqc2 do.
+   (ACC + fs*ft: the product first, then the sum; docs/PORT.md, rule madd_fused). The FPU and the VU0 round the same way (the
+   SCPH-50000 run of 2026-12-28: adder with one guard bit, multiplier and divider without an exact model; docs/FLOAT-AUDIT.md
+   section 5), so mipsdiff's CodeWarrior build of this file runs the same arithmetic as the original; the host build (the port's
+   MXCSR: toward zero, denormals as zero) is not exact there. The sign of a zero sum (-0 only for -0 + -0) is decided explicitly
+   when both operands are zero. Products stay separate statements or helper calls: CodeWarrior fuses `x = x + a * b` into madd.s,
+   whose overflow rule differs from mul.s then add.s. Pointers are aligned down to 16 bytes as lq/lqc2 do.
    The originals bracket the work with the library's interrupt guard (0x116EA0/0x116EF0: DI, then EI if it was enabled); a host
    build has no interrupts, so there is none here. No host headers, no plain `long`. */
 
@@ -278,7 +281,7 @@ void FUN_00104148(float *m, float *p, float *zd, float *yd)
 
 /* sceVu0ViewScreenMatrix(m, scrz, ax, ay, cx, cy, zmin, zmax, nearz, farz) (0x104320; farz is the ninth float, on the stack in
    the EE ABI): FPU arithmetic in the original's order, d = -nearz + farz, a = farz * nearz * (-zmin + zmax) / d,
-   c = (-zmax * nearz + zmin * farz) / d; m = unit with m[0][0] = m[1][1] = scrz, m[2][2] = m[3][3] = 0, m[2][3] = m[3][2] = 1;
+   c = (-zmax * nearz + zmin * farz) / d (two roundings, never a fused madd.s: see below); m = unit with m[0][0] = m[1][1] = scrz, m[2][2] = m[3][3] = 0, m[2][3] = m[3][2] = 1;
    mt = unit with mt[0][0] = ax, mt[1][1] = ay, mt[2][2] = a, mt[3][0] = cx, mt[3][1] = cy, mt[3][2] = c; m = MulMatrix(m, mt, m). */
 void FUN_00104320(float *m, float scrz, float ax, float ay, float cx, float cy, float zmin, float zmax, float nearz, float farz)
 {
@@ -286,11 +289,11 @@ void FUN_00104320(float *m, float scrz, float ax, float ay, float cx, float cy, 
     unsigned int *d = ALIGN16(m);
     float dz = -zmin + zmax;
     float a = farz * nearz;
-    float c = -zmax * nearz;
-    float e = zmin * farz;
+    float c = vmul(-zmax, nearz);   /* through the helpers: CodeWarrior fuses `c = -zmax * nearz; c = c + zmin * farz` */
+    float e = vmul(zmin, farz);     /* into mula.s/madd.s, and an overflowing madd product gives the product (rule madd_fused) */
     float den;
     a = a * dz;
-    c = c + e;
+    c = vadd(c, e);
     den = -nearz + farz;
     a = a / den;
     c = c / den;
