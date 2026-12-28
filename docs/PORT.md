@@ -1183,6 +1183,11 @@ truncate at every step). So the port keeps the float division.
 - Per n it stores the products tested, the mismatches per order and the first mismatching r (16 KB).
 - `rollcheck.py model` runs the stub in ee.py. Equal for n = 1..64, and an injected one-ulp-low product is caught.
   PCSX2 (plumbing): 0 mismatches.
+- The suite also measures single products in both orders (gen.py ROLL_PAIRS, case r.pair). First:
+  bullet_cmdCreateEffect's 65436.0 * 2.0. Its original is `mul.s $f0, $f1, $f0` with fs = (float)(unsigned)a0[3] and
+  ft = the float at a1+0x90. That decides which source operand is ft, but not which of the two integral values it held at
+  runtime. A site with a single at-risk product whose operands are a measured pair, equal to the model in both orders,
+  counts as measured.
 - `rollcheck.py RESULT --record` writes config/eefloat_rolls.txt from a hardware result (hw-roll-*.bin) only.
 - A miss site counts as covered by it when three things hold:
   - every at-risk product there had a roll's operands (eefloat.c `roll_shaped`: an integer 1..1024 and a rand_unitFloat
@@ -1190,8 +1195,7 @@ truncate at every step). So the port keeps the float division.
   - the original's product goes straight to cvt.w.s (`int_only`, CodeWarrior's unsigned conversion included);
   - the recorded run has no mismatch in that order.
 - Covered products are listed apart, not counted.
-- With a clean record the gameplay headline would be 0 (practice) and 1 (attract: bullet_cmdCreateEffect, whose true order
-  ft = 2.0, a power of two, is never low).
+- With a clean record (rolls and the pair) the gameplay headline would be 0 on both routes.
 
 Console steps for the roll check:
 1. copy build/hwfloat/roll/hwfloat.elf to the USB stick and run it from wLaunchELF;

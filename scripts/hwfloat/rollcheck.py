@@ -5,13 +5,14 @@
                                                     per n the products tested and the mismatches of (int)(n * x) (fs = n)
                                                     and (int)(x * n) (fs = x) against the exact floor; --record writes
                                                     config/eefloat_rolls.txt (a hardware result hw-roll-*.bin only)
-    python3 -I scripts/hwfloat/rollcheck.py model [CASES]     run the first CASES cases (default 1: n = 1..64) of the stub in
+    python3 -I scripts/hwfloat/rollcheck.py model [CASES]     run the first CASES cases (default 2: the pairs, n = 1..64) in
                                                     ee.py and check them against the Python count (the model truncates, so 0
                                                     mismatches; the tested counts must equal rolls_tested(n))
 
 The stub (gen.py troll_stub) tests, for every n = 1..ROLL_N and m = 1..n-1, the rand outputs x(r) for r = r0-1, r0, r0+1 with
 r0 = ceil(m * 10^6 / n): the only x where n * x lands on or just above an integer, so the only place a product one ulp off can
-move (int)(n * x). x is computed on the console through the game's own soft double, as rand_unitFloat does. A clean run means
+move (int)(n * x). x is computed on the console through the game's own soft double, as rand_unitFloat does. The suite also
+measures the single products of gen.py ROLL_PAIRS in both orders (miss sites whose operand order the report cannot decide). A clean run means
 no roll (int)(rand_unitFloat() * n) or (int)(n * rand_unitFloat()), n <= ROLL_N, differs from the model on this console."""
 import json, os, struct, sys
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(R)
@@ -44,11 +45,22 @@ def read(path):
 def per_n(cs, rec):
     rows = []
     for c in cs:
+        if 'pair' in c['tags']: continue
         if c['id'] not in rec: die('case %s missing from the result' % c['name'])
         n0 = int(c['name'].rsplit('.', 1)[1])
         for k in range(c['n']):
             t, a, b, first = struct.unpack_from('<3Ii', rec[c['id']], 16 * k); rows.append((n0 + k, t, a, b, first))
     return rows
+
+def pairs(cs, rec):
+    """the r.pair case: per (a, b) of gen.py ROLL_PAIRS, the console's a*b, b*a, their cvt.w.s, and the model's product"""
+    import eetable as T
+    from gen import ROLL_PAIRS
+    c = next(c for c in cs if 'pair' in c['tags']); out = []
+    for k, (a, b, site) in enumerate(ROLL_PAIRS):
+        ab, ba, iab, iba = struct.unpack_from('<4I', rec[c['id']], 16 * k)
+        m = T.model_mul(a, b); out.append((a, b, site, ab, ba, iab, iba, m))
+    return out
 
 def report(path, record):
     _, chash, cs = cases(); h, rec = read(path)
@@ -59,6 +71,9 @@ def report(path, record):
     print('rollcheck: %s (%s, %s): n = 1..%d, %d products per order' % (os.path.basename(path), h['model'], h['romver'], rows[-1][0], tot))
     print('  (int)(n * x), fs = n: %d mismatches; (int)(x * n), fs = x: %d mismatches, in %d n' % (sum(r[2] for r in rows), sum(r[3] for r in rows), len(bad)))
     for r in bad[:20]: print('  n %d: n*x %d, x*n %d, first mismatching r %d' % (r[0], r[2], r[3], r[4]))
+    pr = pairs(cs, rec)
+    for a, b, site, ab, ba, iab, iba, m in pr:
+        print('  pair %s: %08X * %08X: a*b %08X, b*a %08X (model %08X; %s)' % (site, a, b, ab, ba, m, 'both as the model' if ab == ba == m else 'DIFFERS from the model'))
     if record:
         if not os.path.basename(path).startswith('hw-'): die('%s is not a hardware result (hw-roll-*.bin): nothing recorded' % path)
         with open(OUT, 'w') as o:
@@ -66,8 +81,9 @@ def report(path, record):
                     '# result, model, romver, case hash, n max, products per order, mismatches fs = n, mismatches fs = x\n')
             o.write('result %s %s %s %s %d %d %d %d\n' % (os.path.basename(path), h['model'], h['romver'], chash, rows[-1][0], tot, sum(r[2] for r in rows), sum(r[3] for r in rows)))
             for r in bad: o.write('mismatch %d %d %d %d\n' % (r[0], r[2], r[3], r[4]))
+            for a, b, site, ab, ba, iab, iba, m in pr: o.write('pair %08X %08X %08X %08X %08X %s\n' % (a, b, ab, ba, m, site))
         print('  recorded in %s' % OUT)
-    return 1 if bad else 0
+    return 1 if bad or any(not (x[3] == x[4] == x[7]) for x in pr) else 0
 
 def model(ncases):
     import ee as EEM
@@ -84,14 +100,19 @@ def model(ncases):
         if i >= ncases: continue
         ram[0x01810000:0x01810000 + len(inp)] = inp
         e.call(c['entry'], args=(0x01810000, 0x01820000), sp=0x01FF0000)
+        if 'pair' in c['tags']:
+            for a, b, site, ab, ba, iab, iba, m in pairs([c], {c['id']: bytes(ram[0x01820000:0x01820000 + c['out_len']])}):
+                ok = ab == ba == m; bad += not ok
+                print('  %s: %s %08X * %08X: a*b %08X, b*a %08X, model %08X%s' % (c['name'], site, a, b, ab, ba, m, '' if ok else ' DIFFERS'))
+            continue
         rows = per_n([c], {c['id']: bytes(ram[0x01820000:0x01820000 + c['out_len']])})
         for n, t, a, b, first in rows:
             if t != rolls_tested(n) or a or b: bad += 1; print('  n %d: tested %d (expected %d), mismatches %d %d' % (n, t, rolls_tested(n), a, b))
         print('  %s: n %d..%d as the model (%d products per order)' % (c['name'], rows[0][0], rows[-1][0], sum(r[1] for r in rows)))
-    print('rollcheck model: %s' % ('ALL EQUAL' if not bad else '%d n differ' % bad)); return 1 if bad else 0
+    print('rollcheck model: %s' % ('ALL EQUAL' if not bad else '%d differ' % bad)); return 1 if bad else 0
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    if a[:1] == ['model']: sys.exit(model(int(a[1]) if len(a) > 1 else 1))
+    if a[:1] == ['model']: sys.exit(model(int(a[1]) if len(a) > 1 else 2))
     elif a and not a[0].startswith('-'): sys.exit(report(a[0], '--record' in a))
     else: print(__doc__); sys.exit(2)

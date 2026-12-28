@@ -2215,3 +2215,6 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   at every integer crossing, x via the game's soft double): ee.py model and an injected-error test pass, PCSX2 0
   mismatches; awaiting the console run. Roll-shaped sites whose original converts straight to int count as covered once a
   clean hardware record exists (config/eefloat_rolls.txt). pcsx2run.py retries PINE reads while the VM boots.
+- 2026-12-28: roll suite also measures bullet_cmdCreateEffect's 65436.0 * 2.0 in both orders (gen.py ROLL_PAIRS, case r.pair;
+  the original's mul.s fixes ft as the a1+0x90 field but not which value it held). With a clean console record the
+  gameplay miss headline is 0 on both native-fight routes. PCSX2 plumbing run clean.

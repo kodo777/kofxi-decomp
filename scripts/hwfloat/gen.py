@@ -949,8 +949,39 @@ def troll_stub(name):
 	addiu $29, $29, 160
 """.format(name=name)
 
+# single gameplay products a miss report left undecided (scripts/eefloat_misses.py): (a, b, the site), measured in both orders
+ROLL_PAIRS = ((0x477F9C00, 0x40000000, 'bullet_cmdCreateEffect'),)    # 65436.0, 2.0
+
+def tpair_stub(name):
+    """a * b and b * a with their cvt.w.s: in: (n, 0, 0, 0), n records (a, b, 0, 0); out per record 16 bytes: a*b, b*a (bits),
+    cvt.w.s of each"""
+    return """{name}:
+	.set noreorder
+	lw $9, 0($4)
+	addiu $4, $4, 16
+1:	lwc1 $f0, 0($4)
+	lwc1 $f1, 4($4)
+	mul.s $f2, $f0, $f1
+	mul.s $f3, $f1, $f0
+	cvt.w.s $f4, $f2
+	cvt.w.s $f5, $f3
+	swc1 $f2, 0($5)
+	swc1 $f3, 4($5)
+	swc1 $f4, 8($5)
+	swc1 $f5, 12($5)
+	addiu $4, $4, 16
+	addiu $9, $9, -1
+	bnez $9, 1b
+	addiu $5, $5, 16
+	jr $31
+	nop
+""".format(name=name)
+
 def roll_cases():
-    out = []; S = [troll_stub('troll')]
+    out = []; S = [troll_stub('troll'), tpair_stub('tpair')]
+    recs = b''.join(struct.pack('<4I', a, b, 0, 0) for a, b, _ in ROLL_PAIRS)
+    out.append(dict(name='r.pair', stub='tpair', inp=struct.pack('<I', len(ROLL_PAIRS)) + b'\0' * 12 + recs,
+                    out_len=16 * len(ROLL_PAIRS), rec=16, n=len(ROLL_PAIRS), tags=['roll', 'pair']))
     for n0 in range(1, ROLL_N + 1, ROLL_PER):
         k = min(ROLL_PER, ROLL_N + 1 - n0)
         inp = struct.pack('<I', k) + b'\0' * 12 + struct.pack('<4I', n0, 0, 0, 0)

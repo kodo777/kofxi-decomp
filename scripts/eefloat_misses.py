@@ -118,6 +118,15 @@ def roll_record():
         if f and f[0] == 'result': return int(f[7]), int(f[8])
     return None
 
+def pair_record():
+    """config/eefloat_rolls.txt's measured pairs: {(a, b): (a*b, b*a, model)} (the roll suite's r.pair case)"""
+    p = os.environ.get('EEFLOAT_ROLLS', os.path.join(R, 'config', 'eefloat_rolls.txt')); out = {}
+    if os.path.exists(p):
+        for l in open(p):
+            f = l.split()
+            if f and f[0] == 'pair': out[(int(f[1], 16), int(f[2], 16))] = tuple(int(x, 16) for x in f[3:6])
+    return out
+
 def census_gameplay():
     p = os.path.join(R, 'config', 'fdiv_census.tsv'); out = set()
     if os.path.exists(p):
@@ -134,7 +143,7 @@ def main(a):
     hits = lines[0].split('table hits ')[1] if 'table hits ' in lines[0] else '?'
     rows = [l.split() for l in lines[1:] if l.strip()]
     names = subprocess.run(['addr2line', '-f', '-e', a[1]] + [r[0] for r in rows], capture_output=True, text=True).stdout.splitlines()[0::2] if rows else []
-    gp = census_gameplay(); G, O, N, Z, C = [], [], [], [], []; kinds = fpu_kinds(); kc = {}
+    gp = census_gameplay(); G, O, N, Z, C, P = [], [], [], [], [], []; kinds = fpu_kinds(); kc = {}
     for r, fn in zip(rows, names):
         x = (int(r[2]), fn, r[1], r[3], r[4], ' '.join(r[5:7]) or '?')
         if not (fn.startswith(GAMEPLAY) or fn in gp): O.append(x); continue
@@ -151,6 +160,11 @@ def main(a):
                 rec = roll_record(); mis = None if rec is None else (rec[0] if fsn is True and o else rec[1] if o else rec[0] + rec[1])
                 if mis == 0: C.append(x); continue
                 x = x[:5] + (x[5] + ('; a roll: the console\'s roll check %s' % ('not run yet' if rec is None else 'has mismatches')),)
+        if r[1] == 'mul' and int(r[2]) == 1 and len(r) >= 7:
+            # one at-risk product (its operands logged): a pair the roll suite measured in both orders settles it
+            a_, b_ = int(r[5], 16), int(r[6], 16); pr = pair_record(); v = pr.get((a_, b_)) or pr.get((b_, a_))
+            if v and v[0] == v[1] == v[2]: P.append(x); continue
+            if not v: x = x[:5] + (x[5] + '; not in the roll suite\'s pairs' + ('' if pr else ' (no console record yet)'),)
         G.append(x)
     def agg(xs):
         d = {}
@@ -162,6 +176,7 @@ def main(a):
     for n, fn, op, fi, la, ab in g: print('     %s %s x%d (frames %s-%s; first operands %s)' % (fn, op, n, fi, la, ab))
     if C: print('   (covered by the console\'s roll check, config/eefloat_rolls.txt: %d roll products (int)(n * rand) at %s)'
                 % (sum(x[0] for x in C), ', '.join(sorted({x[1] for x in C}))))
+    if P: print('   (measured on the console in both orders, as the model: %s)' % ', '.join('%s %s (%s)' % (x[1], x[2], x[5].split(';')[0]) for x in P))
     if Z: print('   (not counted: %d products at risk only in the other operand order than the original\'s: %s)'
                 % (sum(x[0] for x in Z), ', '.join(sorted({x[1] for x in Z}))))
     if N: print('   (not counted: %d in gameplay functions whose original has no FPU %s: the original computes them another way, e.g. the soft double: %s)'
