@@ -79,6 +79,10 @@ def trace_f(word, a, reg, lo):
                 return trace_g(word, p, ft, lo, float_bits=True)
             if rs == 20 and fn == 32 and fd == reg:                           # cvt.s.w reg, fs
                 return ('int',) + trace_int_in_f(word, p, fs, lo)
+            if rs == 16 and fd == reg and fn == 0 and fs == ft == reg:        # add.s r, r, r of an integer: CodeWarrior's
+                t = trace_f(word, p, fs, lo)                                  # unsigned conversion (x >> 1 | x & 1, cvt, double)
+                if t[0] == 'int': return ('int', 'u32', None)
+                return ('float', 'op 0')
             if rs == 16 and fd == reg and fn not in (24, 25, 26, 28, 29, 30, 31) and fn < 48:
                 if fn == 6: reg = fs; p -= 4; continue                        # mov.s: follow
                 return ('float', 'op %d' % fn)

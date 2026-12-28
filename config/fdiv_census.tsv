@@ -51,7 +51,7 @@
 0x14AA48	div.s	FUN_0014aa00	0x14AA00	unclassified	const 0x4479C000 (999) / const 0x437F0000 (255)	finite 1, float table group div
 0x14AB0C	div.s	FUN_0014aaf0	0x14AAF0	unclassified	float(gpr ?) / const 0x437F0000 (255)	model
 0x14AB98	div.s	FUN_0014ab80	0x14AB80	unclassified	float(gpr ?) / const 0x437F0000 (255)	model
-0x14D6B8	div.s	snd_calcStagePan	0x14D660	rendering	int(arith) / float(op 0)	model
+0x14D6B8	div.s	snd_calcStagePan	0x14D660	rendering	int(arith) / int(u32)	model
 0x150E78	div.s	stage_setQuadUvs	0x150E70	rendering	float(?) / float(?)	model
 0x150E7C	div.s	stage_setQuadUvs	0x150E70	rendering	float(?) / float(?)	model
 0x150E84	div.s	stage_setQuadUvs	0x150E70	rendering	float(?) / float(?)	model
@@ -60,10 +60,10 @@
 0x151BF4	div.s	stage_getParallaxScroll	0x151AF0	rendering	float(op 1) / float(?)	model
 0x151D04	div.s	stage_drawPanelQuad	0x151CB0	rendering	float(op 1) / int(lh)	model
 0x151DE8	div.s	stage_drawPanelQuad	0x151CB0	rendering	float(op 1) / float(?)	model
-0x152D38	div.s	stage_loadShadowParams	0x152CC0	rendering	float(op 0) / const 0x42C80000 (100)	model
+0x152D38	div.s	stage_loadShadowParams	0x152CC0	rendering	int(u32) / const 0x42C80000 (100)	model
 0x153A58	div.s	FUN_00153930	0x153930	unclassified	int(lh) / const 0x44600000 (896)	finite 65536, float table group div
 0x153B38	div.s	FUN_00153930	0x153930	unclassified	int(arith) / int(arith)	model
-0x1570A8	div.s	fx_opRampDimLevel	0x156FC0	rendering	float(op 0) / const 0x42C80000 (100)	model
+0x1570A8	div.s	fx_opRampDimLevel	0x156FC0	rendering	int(u32) / const 0x42C80000 (100)	model
 0x15752C	div.s	fx_opRecenterFighters	0x157460	rendering	int(lh) / float(call/jump)	model
 0x15E854	div.s	FUN_0015e5d0	0x15E5D0	unclassified	float(?) / float(?)	model
 0x166394	div.s	actor_payCmdGaugeCost	0x1662D0	gameplay	int(arith) / const 0x40800000 (4)	exact (divisor a power of two)
@@ -80,8 +80,8 @@
 0x18FF90	div.s	FUN_0018feb0	0x18FEB0	unclassified	int(arith) / const 0x42E00000 (112)	model
 0x190160	div.s	FUN_001900c0	0x1900C0	unclassified	int(lh) / const 0x42E00000 (112)	finite 65536, float table group div
 0x1914A8	div.s	FUN_00190f30	0x190F30	unclassified	float(op 1) / const 0x40000000 (2)	exact (divisor a power of two)
-0x1A0510	div.s	sys_getFrameElapsedMs	0x1A04B0	rendering	float(op 0) / const 0x447A0000 (1000)	model
-0x1A05C4	div.s	fx_fixed88ToFloat	0x1A0580	rendering	float(op 0) / const 0x43800000 (256)	exact (divisor a power of two)
+0x1A0510	div.s	sys_getFrameElapsedMs	0x1A04B0	rendering	int(u32) / const 0x447A0000 (1000)	model
+0x1A05C4	div.s	fx_fixed88ToFloat	0x1A0580	rendering	int(u32) / const 0x43800000 (256)	exact (divisor a power of two)
 0x1A0644	div.s	math_fixed16ToFloat	0x1A0630	rendering	int(?) / const 0x47800000 (65536)	exact (divisor a power of two)
 0x1A68E8	div.s	FUN_001a68a0	0x1A68A0	lib	const 0x4D0CA000 (1.47456e+08) / float(op 0)	model
 0x1A6914	div.s	FUN_001a68a0	0x1A68A0	lib	const 0x4D0CA000 (1.47456e+08) / float(call/jump)	model
@@ -173,25 +173,25 @@
 0x323BF4	div.s	director_setQuadUv	0x323BA0	rendering	int(?) / int(?)	model
 0x323C04	div.s	director_setQuadUv	0x323BA0	rendering	int(arith) / int(?)	model
 0x323C14	div.s	director_setQuadUv	0x323BA0	rendering	int(arith) / int(?)	model
-0x323EE8	div.s	FUN_00323c60	0x323C60	unclassified	float(op 0) / const 0x42C80000 (100)	model
+0x323EE8	div.s	FUN_00323c60	0x323C60	unclassified	int(u32) / const 0x42C80000 (100)	model
 0x324DF0	div.s	director_drawShape	0x324260	rendering	float(call/jump) / const 0x40000000 (2)	exact (divisor a power of two)
 0x324EE8	div.s	FUN_00324e30	0x324E30	unclassified	float(load) / int(lh)	model
 0x324EF8	div.s	FUN_00324e30	0x324E30	unclassified	float(load) / int(lh)	model
-0x327528	div.s	FUN_00327240	0x327240	unclassified	float(load) / float(op 0)	model
-0x3275BC	div.s	FUN_00327240	0x327240	unclassified	float(load) / float(op 0)	model
+0x327528	div.s	FUN_00327240	0x327240	unclassified	float(load) / int(u32)	model
+0x3275BC	div.s	FUN_00327240	0x327240	unclassified	float(load) / int(u32)	model
 0x3279AC	div.s	FUN_00327240	0x327240	unclassified	float(load) / const 0x40000000 (2)	exact (divisor a power of two)
 0x3279C0	div.s	FUN_00327240	0x327240	unclassified	float(load) / const 0x40000000 (2)	exact (divisor a power of two)
-0x327A08	div.s	FUN_00327240	0x327240	unclassified	float(load) / float(op 0)	model
-0x327A4C	div.s	FUN_00327240	0x327240	unclassified	float(load) / float(op 0)	model
-0x341104	div.s	FUN_003410b0	0x3410B0	unclassified	const 0x44200000 (640) / float(op 0)	model
-0x34114C	div.s	FUN_003410b0	0x3410B0	unclassified	const 0x43E00000 (448) / float(op 0)	model
-0x341994	div.s	scene_GalleryViewerDrawPicture	0x341910	rendering	float(op 0) / const 0x40000000 (2)	exact (divisor a power of two)
-0x341A3C	div.s	scene_GalleryViewerDrawPicture	0x341910	rendering	float(op 0) / const 0x40000000 (2)	exact (divisor a power of two)
-0x341AD0	div.s	scene_GalleryViewerDrawPicture	0x341910	rendering	float(op 0) / const 0x40000000 (2)	exact (divisor a power of two)
-0x341F14	div.s	scene_GalleryViewerUpdate	0x341CC0	rendering	float(op 0) / const 0x40000000 (2)	exact (divisor a power of two)
-0x341F90	div.s	scene_GalleryViewerUpdate	0x341CC0	rendering	float(op 0) / const 0x40000000 (2)	exact (divisor a power of two)
-0x342010	div.s	scene_GalleryViewerUpdate	0x341CC0	rendering	float(op 0) / const 0x40000000 (2)	exact (divisor a power of two)
-0x342090	div.s	scene_GalleryViewerUpdate	0x341CC0	rendering	float(op 0) / const 0x40000000 (2)	exact (divisor a power of two)
+0x327A08	div.s	FUN_00327240	0x327240	unclassified	float(load) / int(u32)	model
+0x327A4C	div.s	FUN_00327240	0x327240	unclassified	float(load) / int(u32)	model
+0x341104	div.s	FUN_003410b0	0x3410B0	unclassified	const 0x44200000 (640) / int(u32)	model
+0x34114C	div.s	FUN_003410b0	0x3410B0	unclassified	const 0x43E00000 (448) / int(u32)	model
+0x341994	div.s	scene_GalleryViewerDrawPicture	0x341910	rendering	int(u32) / const 0x40000000 (2)	exact (divisor a power of two)
+0x341A3C	div.s	scene_GalleryViewerDrawPicture	0x341910	rendering	int(u32) / const 0x40000000 (2)	exact (divisor a power of two)
+0x341AD0	div.s	scene_GalleryViewerDrawPicture	0x341910	rendering	int(u32) / const 0x40000000 (2)	exact (divisor a power of two)
+0x341F14	div.s	scene_GalleryViewerUpdate	0x341CC0	rendering	int(u32) / const 0x40000000 (2)	exact (divisor a power of two)
+0x341F90	div.s	scene_GalleryViewerUpdate	0x341CC0	rendering	int(u32) / const 0x40000000 (2)	exact (divisor a power of two)
+0x342010	div.s	scene_GalleryViewerUpdate	0x341CC0	rendering	int(u32) / const 0x40000000 (2)	exact (divisor a power of two)
+0x342090	div.s	scene_GalleryViewerUpdate	0x341CC0	rendering	int(u32) / const 0x40000000 (2)	exact (divisor a power of two)
 0x3BAF38	sqrt.s	FUN_00359a28	0x359A28	lib	float(call/jump)	model
 0x3C4708	sqrt.s	FUN_00359a28	0x359A28	lib	float(call/jump)	model
 0x3CE7C4	rsqrt.s	FUN_00359a28	0x359A28	lib	float(?) / float(?)	model

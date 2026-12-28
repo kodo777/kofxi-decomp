@@ -1159,3 +1159,42 @@ Native-fight with the table (2026-12-28), both routes pass:
   obj_scriptOpJump*, plus one in bullet_cmdCreateEffect.
 - The v2 run's rolls (fixed K, inputs where K * x crosses an integer) never changed an integer in 76000 products. No
   measurement covers the variable n of these sites yet.
+
+**rand_unitFloat** (`scripts/randfloat_check.py`, 2026-12-28): `(float)(rand() % 1000000) / 1000000.0`. The original computes it
+in the soft double (cvt.s.w, __extendsfdf2, __divdf3 by 1e6, __truncdfsf2). gcc narrows the port's expression to
+`__ee_divsf3(__ee_floatsisf(r), 1e6f)`. rand() is `(state >> 32) & 0x7FFFFFFF`, so r takes the values 0..999999. The check runs
+the original's three helpers in ee.py (their MIPS code) and the port's two calls for all 1000000 values: **all equal** (both
+truncate at every step). So the port keeps the float division.
+
+**The original's operand order per site** (eefloat_misses.py `operand_order`):
+- Every product instruction of the original function has fs and ft traced: a constant, an integer converted by cvt.s.w
+  (CodeWarrior's unsigned conversion included: x >> 1 | x & 1, cvt, add.s r, r, r), or a float.
+- An instruction decides the order when exactly one mapping of the logged operands fits it.
+- eefloat.c logs per site how many products were at risk in the call's order and how many reversed. The report counts the
+  ones of the decided order, or either when undecided.
+- Result: 7 of the 8 roll sites decided, all `n (fs) * rand (ft)` or `rand (fs) * n (ft)` as the source reads.
+  bullet_cmdCreateEffect (65436.0 * 2.0, both operands integral) stays undecided and counted.
+
+**Roll check** (harness suite `roll`: `build.sh --suite roll`, `pcsx2run.py --suite roll`, `scripts/hwfloat/rollcheck.py`):
+- For every n = 1..1024 (eetable.ROLL_N) and m = 1..n-1, the console takes r = r0-1, r0, r0+1 with r0 = ceil(m * 10^6 / n). These
+  are the only rand outputs where n * x lands on or just above an integer, so the only place one ulp can move `(int)(n * x)`.
+- It computes x through the game's own soft double, multiplies both n * x (fs = n) and x * n (fs = x), and compares cvt.w.s of
+  each with the exact floor (integer arithmetic): 1571328 products per order.
+- Per n it stores the products tested, the mismatches per order and the first mismatching r (16 KB).
+- `rollcheck.py model` runs the stub in ee.py. Equal for n = 1..64, and an injected one-ulp-low product is caught.
+  PCSX2 (plumbing): 0 mismatches.
+- `rollcheck.py RESULT --record` writes config/eefloat_rolls.txt from a hardware result (hw-roll-*.bin) only.
+- A miss site counts as covered by it when three things hold:
+  - every at-risk product there had a roll's operands (eefloat.c `roll_shaped`: an integer 1..1024 and a rand_unitFloat
+    output);
+  - the original's product goes straight to cvt.w.s (`int_only`, CodeWarrior's unsigned conversion included);
+  - the recorded run has no mismatch in that order.
+- Covered products are listed apart, not counted.
+- With a clean record the gameplay headline would be 0 (practice) and 1 (attract: bullet_cmdCreateEffect, whose true order
+  ft = 2.0, a power of two, is never low).
+
+Console steps for the roll check:
+1. copy build/hwfloat/roll/hwfloat.elf to the USB stick and run it from wLaunchELF;
+2. bring back mass:/hwfloat_roll_SCPH-50000.bin (16.7 KB) as build/hwfloat/results/hw-roll-SCPH-50000-<date>.bin;
+3. `rollcheck.py` it with --record;
+4. then `make native-fight`.

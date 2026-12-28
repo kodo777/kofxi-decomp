@@ -2207,3 +2207,11 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   and counts at-risk products in either order. native-fight's miss report split (scripts/eefloat_misses.py): gameplay first,
   non-FPU sites in the original apart (rand_unitFloat: soft double, gcc-narrowed). Gameplay misses after the table: 4
   (practice), 249 (attract), all random rolls rand * (float)n with variable n; both routes pass.
+- 2026-12-28: rand_unitFloat: the original's soft double (helpers run in ee.py) and the port's gcc-narrowed float division
+  agree for all 1000000 rand outputs (scripts/randfloat_check.py); the port keeps the float division. The miss report now
+  works out each site's original operand order from the original's product instructions (eefloat.c logs risk per order;
+  the census tracer knows CodeWarrior's unsigned conversion, census refined, coverage unchanged): 7 of 8 roll sites decided,
+  counts unchanged (the rolls are at risk in their own order). Harness suite `roll` (1571328 products per order, n = 1..1024
+  at every integer crossing, x via the game's soft double): ee.py model and an injected-error test pass, PCSX2 0
+  mismatches; awaiting the console run. Roll-shaped sites whose original converts straight to int count as covered once a
+  clean hardware record exists (config/eefloat_rolls.txt). pcsx2run.py retries PINE reads while the VM boots.

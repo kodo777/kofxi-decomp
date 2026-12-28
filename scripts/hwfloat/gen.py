@@ -4,8 +4,9 @@
     python3 -I scripts/hwfloat/gen.py OUTDIR            writes OUTDIR/stubs.S, OUTDIR/cases.json (gen pass 1)
     python3 -I scripts/hwfloat/gen.py OUTDIR --pack     after build.sh assembled the stubs: writes OUTDIR/cases.bin and OUTDIR/game.bin
     python3 -I scripts/hwfloat/gen.py OUTDIR --hash     the address scan, then print the case-list hash (stub sources + cases)
-    ... [--suite v2|table]                               table: the float-table suite (scripts/mipsdiff/eetable.py's groups;
-                                                         build.sh --suite table writes build/hwfloat/table/)
+    ... [--suite v2|table|roll]                          table: the float-table suite (scripts/mipsdiff/eetable.py's groups;
+                                                         build.sh --suite table writes build/hwfloat/table/); roll: the roll
+                                                         check (troll_stub, build/hwfloat/roll/)
 
 Every case is a MIPS stub `void stub(u8 *in, u8 *out)` run at STUB_BASE + its offset, with its input block copied to IN_BASE and the
 output block (OUT_BASE, prefilled with 0xCD) recorded. The PS2 side does nothing else: no float maths of its own, so the hardware,
@@ -816,6 +817,146 @@ def tchain_stub(name, gs, s1max):
 	nop
 """.format(name=name, gl=gl, blocks=blocks)
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'mipsdiff'))
+from eetable import ROLL_N   # the roll check: every multiplier n = 1..ROLL_N (gameplay rolls are rand_unitFloat() * (float)n)
+ROLL_PER = 64            # n per case
+
+def troll_stub(name):
+    """(int)(n * x) and (int)(x * n) against the exact floor, for every n of the case, every m = 1..n-1 and r = r0-1, r0, r0+1
+    with r0 = ceil(m * 10^6 / n) (0 <= r < 10^6): x is rand_unitFloat's value for r, through the game's soft double as the
+    original computes it (cvt.s.w, fptodp, dpdiv by 10^6, dptofp). These are the only x where n * x lands on or just above an
+    integer m, the one place a product one ulp off can move the integer. in: (count, 0, 0, 0), (n0, 0, 0, 0); out per n
+    16 bytes: products tested (per order), mismatches n * x (fs = n), mismatches x * n (fs = x), first mismatching r (-1)"""
+    return """{name}:
+	.set noreorder
+	addiu $29, $29, -160
+	sd $31, 0($29)
+	sq $16, 16($29)
+	sq $17, 32($29)
+	sq $18, 48($29)
+	sq $19, 64($29)
+	sq $20, 80($29)
+	sq $21, 96($29)
+	sq $22, 112($29)
+	sq $23, 128($29)
+	move $16, $4
+	move $17, $5
+	lw $18, 16($16)
+	lw $19, 0($16)
+	addu $19, $19, $18
+1:	sw $0, 0($17)
+	sw $0, 4($17)
+	sw $0, 8($17)
+	li $8, -1
+	sw $8, 12($17)
+	li $20, 1
+2:	slt $8, $20, $18
+	beqz $8, 7f
+	nop
+	lui $8, 0xf
+	ori $8, $8, 0x4240
+	multu $20, $8
+	mflo $9
+	addu $9, $9, $18
+	addiu $9, $9, -1
+	divu $0, $9, $18
+	mflo $21
+	addiu $22, $21, 2
+	addiu $21, $21, -1
+3:	slt $8, $21, $22
+	beqz $8, 6f
+	nop
+	bltz $21, 5f
+	nop
+	lui $8, 0xf
+	ori $8, $8, 0x4240
+	sltu $8, $21, $8
+	beqz $8, 5f
+	nop
+	mtc1 $21, $f0
+	jal 0x1224c0
+	cvt.s.w $f12, $f0
+	lui $3, 0x412e
+	daddu $4, $2, $0
+	ori $2, $3, 0x8480
+	jal 0x122c28
+	dsll32 $5, $2, 0
+	jal 0x123048
+	daddu $4, $2, $0
+	mfc1 $23, $f0
+	nop
+	mtc1 $18, $f1
+	nop
+	cvt.s.w $f1, $f1
+	mul.s $f2, $f1, $f0
+	mul.s $f3, $f0, $f1
+	cvt.w.s $f2, $f2
+	cvt.w.s $f3, $f3
+	mfc1 $10, $f2
+	mfc1 $11, $f3
+	nop
+	srl $14, $23, 23
+	andi $14, $14, 0xff
+	beqz $14, 4f
+	move $8, $0
+	lui $15, 0x7f
+	ori $15, $15, 0xffff
+	and $15, $23, $15
+	lui $24, 0x80
+	or $15, $15, $24
+	li $24, 150
+	subu $14, $24, $14
+	multu $18, $15
+	mflo $8
+	mfhi $24
+	dsll32 $8, $8, 0
+	dsrl32 $8, $8, 0
+	dsll32 $24, $24, 0
+	or $8, $8, $24
+	dsrlv $8, $8, $14
+4:	lw $9, 0($17)
+	addiu $9, $9, 1
+	sw $9, 0($17)
+	beq $10, $8, 8f
+	nop
+	lw $9, 4($17)
+	addiu $9, $9, 1
+	sw $9, 4($17)
+	sw $21, 12($17)
+8:	beq $11, $8, 5f
+	nop
+	lw $9, 8($17)
+	addiu $9, $9, 1
+	sw $9, 8($17)
+	sw $21, 12($17)
+5:	b 3b
+	addiu $21, $21, 1
+6:	b 2b
+	addiu $20, $20, 1
+7:	addiu $18, $18, 1
+	bne $18, $19, 1b
+	addiu $17, $17, 16
+	ld $31, 0($29)
+	lq $16, 16($29)
+	lq $17, 32($29)
+	lq $18, 48($29)
+	lq $19, 64($29)
+	lq $20, 80($29)
+	lq $21, 96($29)
+	lq $22, 112($29)
+	lq $23, 128($29)
+	jr $31
+	addiu $29, $29, 160
+""".format(name=name)
+
+def roll_cases():
+    out = []; S = [troll_stub('troll')]
+    for n0 in range(1, ROLL_N + 1, ROLL_PER):
+        k = min(ROLL_PER, ROLL_N + 1 - n0)
+        inp = struct.pack('<I', k) + b'\0' * 12 + struct.pack('<4I', n0, 0, 0, 0)
+        out.append(dict(name='r.roll.%d' % n0, stub='troll', inp=inp, out_len=16 * k, rec=16, n=k, tags=['roll']))
+    return out, S
+
 def table_cases():
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'mipsdiff')); import eetable as T
     out = []; S = [tdiv_stub('tdiv'), thp_stub('thp'), tp9_stub('tp9'), tchain_stub('tchain', T.G, T.S1_MAX)]
@@ -842,8 +983,8 @@ def main(argv):
     open(os.path.join(od, 'scan.txt'), 'w').write(''.join(x + '\n' for x in notes) + ''.join('BAD ' + x + '\n' for x in bad))
     if bad: die('address scan: %d unexplained (%s/scan.txt):\n  %s' % (len(bad), od, '\n  '.join(bad)))
     suite = argv[argv.index('--suite') + 1] if '--suite' in argv else 'v2'
-    if suite not in ('v2', 'table'): die('--suite v2 or table')
-    cs, S = cases() if suite == 'v2' else table_cases()
+    if suite not in ('v2', 'table', 'roll'): die('--suite v2, table or roll')
+    cs, S = cases() if suite == 'v2' else table_cases() if suite == 'table' else roll_cases()
     # case-list hash: the stub sources and every case (name, stub, sizes, input bytes); no toolchain needed. Recorded in
     # config/hwfloat_known.tsv (scripts/hwfloat/selfcheck.py): a change of the case list must be an explicit --record
     hh = hashlib.sha1(('\n'.join(S)).encode())

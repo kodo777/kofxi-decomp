@@ -24,8 +24,8 @@ def main(a):
     t = T.Table(p) if p != 'none' and os.path.exists(p) else None
     o.append('#define EET_PRESENT %d\n' % (1 if t else 0))
     o.append('#define EET_N_LO (%d)\n#define EET_N_HI %d\n#define EET_HP_LO (%d)\n#define EET_HP_HI %d\n#define EET_S0_HI %d\n'
-             '#define EET_D_LO (%d)\n#define EET_D_HI %d\n#define EET_TS_LO (%d)\n#define EET_TS_HI %d\n#define EET_NF %d\n#define EET_NG %d\n'
-             % (T.N_LO, T.N_HI, T.HP_LO, T.HP_HI, T.S0_HI, T.D_LO, T.D_HI, T.TS_LO, T.TS_HI, T.NF, len(T.G)))
+             '#define EET_ROLL_N %d\n#define EET_D_LO (%d)\n#define EET_D_HI %d\n#define EET_TS_LO (%d)\n#define EET_TS_HI %d\n#define EET_NF %d\n#define EET_NG %d\n'
+             % (T.N_LO, T.N_HI, T.HP_LO, T.HP_HI, T.S0_HI, T.ROLL_N, T.D_LO, T.D_HI, T.TS_LO, T.TS_HI, T.NF, len(T.G)))
     o.append(arr('eet_divs', 'uint32_t', ['0x%08Xu' % T.F(float(d)) for d in T.DIVS]))
     o.append(arr('eet_g', 'uint32_t', ['0x%08Xu' % g for g in T.G]))
     o.append(arr('eet_nc', 'int16_t', list(T.NC)))

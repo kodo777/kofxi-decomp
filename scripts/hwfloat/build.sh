@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Real-hardware float harness: build build/hwfloat/hwfloat.elf (console) and hwfloat-pcsx2.elf (docs/PORT.md 'Real-hardware float test harness').
-#   scripts/hwfloat/build.sh [--with-b] [--suite v2|table] [MODEL]   suite table: build/hwfloat/table/ (the float table, result
-#                                                 hwfloat_table_MODEL.bin; docs/PORT.md 'Float table'). MODEL goes into the result header and file name (default SCPH-50000); --with-b also builds
+#   scripts/hwfloat/build.sh [--with-b] [--suite v2|table|roll] [MODEL]   suite table: build/hwfloat/table/ (the float table, result
+#                                                 hwfloat_table_MODEL.bin; docs/PORT.md 'Float table'); roll: build/hwfloat/roll/
+#                                                 (the roll check, hwfloat_roll_MODEL.bin). MODEL goes into the result header and file name (default SCPH-50000); --with-b also builds
 #                                                 hwfloat-B.elf (IOP reset + wLaunchELF_ISR's USB modules, build/hwfloat/wle-irx/)
 #   scripts/hwfloat/build.sh --unpack       unpack tools/dl/ps2dev-ubuntu-latest.tar.gz into tools/ps2dev/ after checking its sha256
 # The toolchain is the prebuilt ps2dev release (github.com/ps2dev/ps2dev, release "latest", asset ps2dev-ubuntu-latest.tar.gz,
@@ -23,7 +24,7 @@ if [ "${1:-}" = --unpack ]; then
 fi
 WITH_B=0; [ "${1:-}" = --with-b ] && { WITH_B=1; shift; }
 SUITE=v2; [ "${1:-}" = --suite ] && { SUITE=${2:-}; shift 2; }
-case $SUITE in v2) O=build/hwfloat; TAG=;; table) O=build/hwfloat/table; TAG=table_;; *) die "suite '$SUITE': v2 or table";; esac
+case $SUITE in v2) O=build/hwfloat; TAG=;; table) O=build/hwfloat/table; TAG=table_;; roll) O=build/hwfloat/roll; TAG=roll_;; *) die "suite '$SUITE': v2, table or roll";; esac
 MODEL=${1:-SCPH-50000}
 [[ $MODEL =~ ^[A-Za-z0-9-]{1,15}$ ]] || die "model '$MODEL': letters, digits and '-', at most 15"
 PS2DEV=$(readlink -f tools/ps2dev 2>/dev/null) || die "tools/ps2dev missing: scripts/hwfloat/build.sh --unpack"

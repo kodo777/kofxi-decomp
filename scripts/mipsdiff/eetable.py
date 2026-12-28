@@ -31,6 +31,7 @@ NCIDX = {c: i for i, c in enumerate(NC)}
 TS_LO, TS_HI = -4, 260
 G = (0x3F800000, 0x3F400000, 0x3F000000)                     # 1.0 (also the fall-through), 0.75, 0.5
 ONE, HUNDRED = 0x3F800000, 0x42C80000
+ROLL_N = 1024                                                # the roll check (gen.py troll_stub): multipliers 1..ROLL_N
 S1_MAX = 1023                                                # the console's check of (int)(s1 * gfq), s1 = 1..S1_MAX
 NF = 1 + len(NC); NTS = TS_HI - TS_LO
 SIZES = (('div', len(DIVS) * (N_HI - N_LO)), ('hp', HP_HI - HP_LO), ('p9', S0_HI * (D_HI - D_LO)), ('fq', NF * NTS),

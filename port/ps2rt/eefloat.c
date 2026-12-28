@@ -45,13 +45,15 @@ static void lg_hit(void *ra, const char *op)
 /* PORT_EEFLOAT_MISS=FILE (docs/PORT.md 'Float table'): at exit, one line per call site of an at-risk operation the float table
    does not hold, where the hardware may differ from the model (scripts/mipsdiff/ee.py's rules): an inexact division (div_round),
    every inexact sqrt (sqrt_round), a product under the mul_low criterion: the return address, the operation, the count, the
-   first and last frame, the first operands' bits; a first line "# misses N sites M table hits H" */
+   first and last frame, the first operands' bits, and for a product how many were at risk with the call's order as the
+   original's (fs, ft) and how many reversed (scripts/eefloat_misses.py picks the original's order per site), and how many
+   had a roll's operands (roll_shaped); a first line "# misses N sites M table hits H" */
 static int ms = -1; static FILE *msf; static unsigned long long ms_total, ms_hits, ms_swapped;
-static struct { void *ra; const char *op; unsigned n, first, last; uint32_t a, b; } msite[NSITE]; static unsigned nmsite;
+static struct { void *ra; const char *op; unsigned n, first, last, nab, nba, nroll; uint32_t a, b; } msite[NSITE]; static unsigned nmsite;
 static void ms_dump(void)
 {
     fprintf(msf, "# misses %llu sites %u table hits %llu (operands reversed %llu)\n", ms_total, nmsite, ms_hits, ms_swapped);
-    for (unsigned i = 0; i < nmsite; i++) fprintf(msf, "%p %s %u %u %u %08X %08X\n", msite[i].ra, msite[i].op, msite[i].n, msite[i].first, msite[i].last, msite[i].a, msite[i].b);
+    for (unsigned i = 0; i < nmsite; i++) fprintf(msf, "%p %s %u %u %u %08X %08X %u %u %u\n", msite[i].ra, msite[i].op, msite[i].n, msite[i].first, msite[i].last, msite[i].a, msite[i].b, msite[i].nab, msite[i].nba, msite[i].nroll);
     fclose(msf);
 }
 static int ms_on(void)
@@ -59,15 +61,16 @@ static int ms_on(void)
     if (ms < 0) { const char *e = getenv("PORT_EEFLOAT_MISS"); ms = 0; if (e && (msf = fopen(e, "w"))) { ms = 1; atexit(ms_dump); } }
     return ms;
 }
-static void ms_hit(void *ra, const char *op, uint32_t a, uint32_t b)
+static void ms_hit(void *ra, const char *op, uint32_t a, uint32_t b, int ab, int ba, int roll)
 {
     unsigned i;
     ms_total++;
     for (i = 0; i < nmsite; i++) if (msite[i].ra == ra && msite[i].op == op) break;
     if (i == nmsite) { if (nmsite == NSITE) return; nmsite++; msite[i].ra = ra; msite[i].op = op; msite[i].first = port_frames; msite[i].a = a; msite[i].b = b; }
-    msite[i].n++; msite[i].last = port_frames;
+    msite[i].n++; msite[i].last = port_frames; msite[i].nab += ab; msite[i].nba += ba; msite[i].nroll += roll;
 }
-#define MISS(op, a, b) do { if (ms_on()) ms_hit(__builtin_return_address(0), op, a, b); } while (0)
+#define MISS(op, a, b) MISS2(op, a, b, 1, 1, 0)
+#define MISS2(op, a, b, ab, ba, roll) do { if (ms_on()) ms_hit(__builtin_return_address(0), op, a, b, ab, ba, roll); } while (0)
 #define HIT() do { if (ms_on()) ms_hits++; } while (0)
 unsigned long long __ee_miss_count(int hits) { return hits == 2 ? ms_swapped : hits ? ms_hits : ms_total; }   /* scripts/eefloat_test.py */
 static int nat_cmp(uint32_t a, uint32_t b);
@@ -253,8 +256,25 @@ static int eet_lookup_mul(uint32_t a, uint32_t b, uint32_t *r)
     }
     return 0;
 }
+/* a roll's operands, in either order: an integer n = 1..EET_ROLL_N and a value rand_unitFloat returns, (float)r / 1e6 truncated
+   for some r = 0..999999 (the original's soft double gives the same: scripts/randfloat_check.py), as the roll check
+   (scripts/hwfloat/rollcheck.py) measured them */
+static int rand_output(uint32_t x)
+{
+    double v = eet_val(x) * 1e6; int32_t r0, r;
+    if (x >> 31 || v >= 1e6) return 0;
+    r0 = (int32_t)v;
+    for (r = r0 - 1; r <= r0 + 1; r++) if (r >= 0 && r < 1000000 && ee_divsf3(ee_floatsisf(r), 0x49742400u) == x) return 1;
+    return 0;
+}
+static int roll_shaped(uint32_t a, uint32_t b)
+{
+    int32_t n;
+    return (eet_integral(a, 1, EET_ROLL_N + 1, &n) && rand_output(b)) || (eet_integral(b, 1, EET_ROLL_N + 1, &n) && rand_output(a));
+}
 #else
 static int eet_lookup_div(uint32_t a, uint32_t b, uint32_t *r) { (void)a; (void)b; (void)r; return 0; }
+static int roll_shaped(uint32_t a, uint32_t b) { (void)a; (void)b; return 0; }
 static int eet_lookup_mul(uint32_t a, uint32_t b, uint32_t *r) { (void)a; (void)b; (void)r; return 0; }
 #endif
 
@@ -328,7 +348,7 @@ uint32_t __ee_mulsf3(uint32_t a, uint32_t b)
        and keeps the exact order, so native-fight shows any site where the reversal would be wrong */
     if (eet_lookup_mul(a, b, &r)) HIT();
     else if (eet_lookup_mul(b, a, &r)) { HIT(); if (ms_on()) ms_swapped++; }
-    else { r = ee_mulsf3(a, b); if (mul_risk(a, b) || mul_risk(b, a)) MISS("mul", a, b); }
+    else { int ab = mul_risk(a, b), ba = mul_risk(b, a); r = ee_mulsf3(a, b); if (ab || ba) MISS2("mul", a, b, ab, ba, ms_on() && roll_shaped(a, b)); }
     CHECK("mul", r, __nat_mulsf3(a, b)); return r;
 }
 uint32_t __ee_divsf3(uint32_t a, uint32_t b)
