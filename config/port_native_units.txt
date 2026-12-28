@@ -1,0 +1,3 @@
+# Game units the port builds with native (host SSE) floats instead of PS2-exact ones (docs/PORT.md 'Exact floats').
+# Human-only: an entry is a decision by the user, with its reason; batch.sh reverts agent edits. Paths relative to the repo
+# root (e.g. src/fun_00314180.c), one per line, a reason in a comment line above. Empty: all game C is exact (2026-12-28).

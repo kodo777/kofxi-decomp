@@ -6,7 +6,7 @@ R      := $(abspath ..)
 B      := $(R)/build/port
 CC     := gcc
 PY     := python3 -I
-# game: gnu99 as written; SSE floats with the EE's layout and rounding rules; implicit declarations are errors (port_protos.h),
+# game: gnu99 as written; floats PS2-exact through eefloat.c (FLOATS below), doubles SSE with the EE's layout and rounding rules; implicit declarations are errors (port_protos.h),
 # so are a missing return value (return-mismatch, return-type: docs/PORT.md 'Rules'); other warnings go to the object's .warn file
 # `long` is 64-bit under CodeWarrior's EE ABI (sizeof 8) and 32-bit here: game C is preprocessed, every plain `long` (not
 # already `long long`) becomes `long long` in the preprocessed text, then compiled (-malign-double gives it the EE's 8-byte
@@ -23,25 +23,28 @@ HOSTFLAGS := -std=gnu11 -m32 -D_FILE_OFFSET_BITS=64 -D_TIME_BITS=64 -fno-pie -O2
 LDFLAGS   := -m32 -no-pie -rdynamic -Wl,-Ttext-segment=0x40000000
 LDLIBS    := -lm -lSDL3
 
-# exact floats (docs/PORT.md 'Exact floats'): `make -C port exact [EXACT=all]` builds build/port-exact/kofxi with every game unit
-# compiled -msoft-float (each float operation a libgcc call; the float calling convention is then the same in every unit) and the
-# calls renamed per object: units in config/port_exact_units.txt (every unit with EXACT=all) to port/ps2rt/eefloat.c's EE-exact
-# __ee_ functions, the others to its __nat_ wrappers (the port's native arithmetic); doubles and their conversions native in both
-FLOATS ?= native
+# floats (docs/PORT.md 'Exact floats'; decision 2026-12-28: PS2-exact for all game C): every game unit is compiled -msoft-float
+# (each float operation a libgcc call; the float calling convention is then the same in every game unit) and the calls are
+# renamed per object to port/ps2rt/eefloat.c's EE-exact __ee_ functions; a unit listed in config/port_native_units.txt
+# (human-only, empty so far) gets its __nat_ wrappers (the port's native SSE arithmetic) instead. Doubles and their conversions
+# are native in both. FLOATS=native is a measurement build only, never shipped: `make -C port native-floats` builds
+# build/port-native/kofxi with the hard-float SSE game code (docs/PORT.md 'Exact floats', measurement)
+.DEFAULT_GOAL := all   # the floatsyms rule below comes before `all:`
+FLOATS ?= exact
 ifeq ($(FLOATS),exact)
 GAMECC := $(filter-out -msse2 -mfpmath=sse,$(GAMECC)) -msoft-float
-EXACT_UNITS := $(if $(filter all,$(EXACT)),,$(shell grep -v '^\#' $(R)/config/port_exact_units.txt 2>/dev/null))
+NATIVE_UNITS := $(shell grep -v '^\#' $(R)/config/port_native_units.txt 2>/dev/null)
 SFOPS := addsf3 subsf3 mulsf3 divsf3 negsf2 eqsf2 nesf2 ltsf2 lesf2 gtsf2 gesf2 unordsf2 fixsfsi fixunssfsi fixsfdi fixunssfdi \
          floatsisf floatunsisf floatdisf floatundisf
 DFOPS := extendsfdf2 truncdfsf2 adddf3 subdf3 muldf3 divdf3 negdf2 eqdf2 nedf2 ltdf2 ledf2 gtdf2 gedf2 unorddf2 fixdfsi fixunsdfsi \
          fixdfdi fixunsdfdi floatsidf floatunsidf floatdidf floatundidf
-floatkind = $(if $(or $(filter all,$(EXACT)),$(filter $(1),$(EXACT_UNITS))),ee,nat)
+floatkind = $(if $(filter $(1),$(NATIVE_UNITS)),nat,ee)
 FLOATFIX = && objcopy --redefine-syms=$(B)/floatsyms.$(call floatkind,$*.c) $@
 $(B)/floatsyms.ee $(B)/floatsyms.nat: $(R)/port/Makefile
 	@mkdir -p $(B)
 	@{ for o in $(SFOPS); do echo "__$$o __ee_$$o"; done; for o in $(DFOPS); do echo "__$$o __nat_$$o"; done; echo "sqrtf __ee_sqrtf"; } > $(B)/floatsyms.ee
 	@{ for o in $(SFOPS) $(DFOPS); do echo "__$$o __nat_$$o"; done; echo "sqrtf __nat_sqrtf"; } > $(B)/floatsyms.nat
-FLOATDEP = $(B)/floatsyms.ee
+FLOATDEP = $(B)/floatsyms.ee $(R)/config/port_native_units.txt
 endif
 UNITS  := $(shell cd $(R) && $(PY) scripts/portgen.py units)
 GOBJS  := $(patsubst %.c,$(B)/gobj/%.o,$(UNITS))
@@ -115,9 +118,9 @@ $(B)/obj/port/probe_gen.o: $(GOBJS) $(R)/scripts/probegen.py
 endif
 FORCE:
 .PHONY: probe FORCE
-exact:
-	$(MAKE) B=$(R)/build/port-exact FLOATS=exact EXACT='$(EXACT)' $(R)/build/port-exact/kofxi
-.PHONY: exact
+native-floats:
+	$(MAKE) B=$(R)/build/port-native FLOATS=native $(R)/build/port-native/kofxi
+.PHONY: native-floats
 
 clean:
 	rm -rf $(B)/obj $(B)/gobj $(GEN) $(B)/kofxi

@@ -940,32 +940,46 @@ runs to 4700 (see docs/LOG.md).
 
 ## Exact floats
 
-Decision (2026-12-28): PS2-exact float semantics for gameplay state (damage, rolls, movement, anything feeding fight outcomes),
-native floats for pure rendering (VU matrices, projection, effects). The shared C is not changed.
+Decisions (2026-12-28):
+- First: PS2-exact float semantics for gameplay state, native for pure rendering.
+- Then, after the measurement below: **PS2-exact for all game C**. That is the simplest, leaves no classification to get wrong,
+  and costs nothing measurable.
+- config/port_native_units.txt is a human-only allowlist of units built native, empty so far. batch.sh and commitguard revert
+  agent edits to it.
+- Native-vs-exact is a measurement tool, not a build mode that ships. The shared C is not changed.
 
-Mechanism, built and measured, gameplay set not yet chosen:
-- `make -C port exact [EXACT=all]` builds build/port-exact/kofxi. Every game unit is compiled `-msoft-float` instead of
-  `-msse2 -mfpmath=sse`, so gcc turns each float operation into a libgcc call (`__addsf3`, `__mulsf3`, `__ltsf2`, `__fixsfsi`,
-  `__floatsisf`, ...). The calling convention is then the same in every game unit: under -msoft-float a float is returned in
-  eax, not in st(0). Mixing hard- and soft-float units would break every float-returning call between them; no port runtime
-  function returns a float to game C, and `sqrtf` is renamed too.
-- After compiling, `objcopy --redefine-syms` renames the calls per object: a unit in config/port_exact_units.txt (every unit with
-  EXACT=all) gets port/ps2rt/eefloat.c's `__ee_` functions, every other unit its `__nat_` wrappers (native SSE arithmetic under
-  the port's MXCSR, as today). Doubles and their conversions are native in both, `sqrtf` is `__ee_sqrtf` (CodeWarrior inlines
-  sqrtf as sqrt.s) or `__nat_sqrtf`.
-- eefloat.c is integer code with ee.py's semantics, operation by operation: the guard-bit adder, truncated mul/div/sqrt,
-  denormals as zero, exponent 255 ordinary, saturation, x/0 = +-Fmax, cvt.w.s saturation, compares with -0 == +0.
-  scripts/eefloat_test.py compares it with ee.py (random, edge and cancellation operands; part of the hwfloat self-check, so an
-  ee.py change that eefloat.c does not follow fails it).
+Mechanism (port/Makefile, FLOATS):
+- Every game unit is compiled `-msoft-float` instead of `-msse2 -mfpmath=sse`, so gcc turns each float operation into a libgcc
+  call (`__addsf3`, `__mulsf3`, `__ltsf2`, `__fixsfsi`, `__floatsisf`, ...).
+- The calling convention is then the same in every game unit: under -msoft-float a float is returned in eax, not in st(0).
+  Mixing hard- and soft-float units would break every float-returning call between them. No port runtime function returns
+  a float to game C, and `sqrtf` is renamed too.
+- After compiling, `objcopy --redefine-syms` renames the calls per object:
+  - by default to port/ps2rt/eefloat.c's `__ee_` functions;
+  - for a unit in config/port_native_units.txt, to its `__nat_` wrappers (native SSE arithmetic under the port's MXCSR).
+- Doubles and their conversions stay native everywhere. `sqrtf` becomes `__ee_sqrtf` (CodeWarrior inlines sqrtf as sqrt.s) or
+  `__nat_sqrtf`.
+- `make -C port native-floats` (measurement only) builds build/port-native/kofxi with the old hard-float SSE game code.
+- eefloat.c is integer code with ee.py's semantics, operation by operation:
+  - the guard-bit adder;
+  - truncated mul/div/sqrt;
+  - denormals as zero and exponent 255 ordinary;
+  - saturation, and x/0 = +-Fmax;
+  - cvt.w.s saturation;
+  - compares with -0 == +0.
+- scripts/eefloat_test.py compares eefloat.c with ee.py on random, edge and cancellation operands. It is part of the hwfloat
+  self-check, so an ee.py change that eefloat.c does not follow fails it.
 - Limits:
-  - The hardware multiplier is sometimes one lower, and div/sqrt one higher (rules mul_low, op_vdiv: no exact model yet; harness v2).
+  - The hardware multiplier is sometimes one lower, and div/sqrt one higher (rules mul_low, op_vdiv). There is no exact model
+    yet; harness v2 has the material.
   - CodeWarrior's fused mula.s/madd.s become two calls. The result is the same except for an overflowing product (madd_fused).
   - CodeWarrior's own unsigned conversions are modelled from C semantics (`__ee_fixunssfsi`, `__ee_floatunsisf`).
-- `PORT_EEFLOAT_LOG=FILE` (measurement): every `__ee_` operation also computes the native result. At exit it writes one line per
-  call site where they differed (return address, operation, count, first and last frame; addr2line names the function).
-  `PORT_HASHLOG_MASK=1` makes the per-frame hash log ignore host code and stack addresses, so two binaries compare.
+- Measurement switches:
+  - `PORT_EEFLOAT_LOG=FILE`: every `__ee_` operation also computes the native result. At exit it writes one line per call site
+    where they differed (return address, operation, count, first and last frame; addr2line names the function).
+  - `PORT_HASHLOG_MASK=1`: the per-frame hash log ignores host code and stack addresses, so two binaries compare.
 
-Measurement (2026-12-28, EXACT=all against the native build, the two native-fight routes):
+Measurement (2026-12-28: every unit exact against the hard-float native build, the two native-fight routes):
 
 | route | frames | GS local memory | arena (host addresses masked) | ops differing (all add/sub) |
 |---|---|---|---|---|
@@ -988,13 +1002,3 @@ Measurement (2026-12-28, EXACT=all against the native build, the two native-figh
   - The hardware's own mul/div deviations, which no model has yet. The gameplay operands of harness v2 settle those.
   - Inputs the two routes do not reach.
 - Run time: 141.9 s (exact) against 141.5 s (native) for the attract route; the rasterizer dominates.
-
-Proposal: build every game unit -msoft-float, and list the gameplay units in config/port_exact_units.txt, e.g.:
-- the actor/damage/hit files;
-- rand_unitFloat's callers;
-- com_ script ops;
-- bullet_ movement and the practice code.
-
-Leave the drawing units on `__nat_`. A unit whose float output feeds both gameplay and drawing goes exact. The cost is nil
-at this measurement, so "exact unless known rendering" is also viable and the safer default. A port_fixes-style census
-(scripts/hwcensus.py's pattern: function names by prefix and callers) can draft the list for review.

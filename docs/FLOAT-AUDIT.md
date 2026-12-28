@@ -90,7 +90,8 @@ The EE FPU rounds every single-precision operation toward zero. A PC rounds to n
 
 ## 3. What this means for a port (and for the statcheck)
 
-1. **Compile game C with SSE scalar float** (`-msse2 -mfpmath=sse` on i386; never x87, which uses extended precision). Run with MXCSR set to round-toward-zero plus FTZ/DAZ. In the model this makes the single-precision results equal the EE's (damage 0 differences instead of 0.47%).
+1. (Superseded 2026-12-28: the port builds all game C with PS2-exact floats, port/ps2rt/eefloat.c; docs/PORT.md 'Exact floats'.)
+   **Compile game C with SSE scalar float** (`-msse2 -mfpmath=sse` on i386; never x87, which uses extended precision). Run with MXCSR set to round-toward-zero plus FTZ/DAZ. In the model this makes the single-precision results equal the EE's (damage 0 differences instead of 0.47%).
 2. **The 25 software-double functions round toward zero too** (corrected 2026-12-13; section 4). They are the callers of the
    helpers at 0x1215e8-0x123140: FUN_0019c130, FUN_0019f060, FUN_00205960, FUN_0020aa20, FUN_0020ebb0, FUN_00302f50,
    FUN_003034b0, FUN_00304290, FUN_003046e0, FUN_003112f0, FUN_00313590, FUN_00353890, actor_flushDrawQueue,

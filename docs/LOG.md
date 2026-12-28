@@ -2167,3 +2167,9 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   (7 with validated inputs, mul_low runs left out). sceVu0OuterProduct (0x1034A8) moves from pending to verified;
   sceVu0ViewScreenMatrix (0x104320) verifies with the mul.s/add.s fix. Still pending: 0x103588, 0x103740 (op_vdiv, div_zero,
   denormal_out), 0x104148 (op_vdiv, mul_low), FUN_00309CA0, FUN_00309D70.
+- 2026-12-28: decision (user): PS2-exact floats for all game C, no classification. port/Makefile builds every game unit
+  -msoft-float with the calls bound to eefloat.c's __ee_ functions; config/port_native_units.txt (human-only, empty;
+  guarded by batch.sh's doc_strays/commit_doc_guard and commitguard.py like gap_pad.tsv) lists units to build native.
+  config/port_exact_units.txt and `make -C port exact` removed; `make -C port native-floats` (build/port-native, hard-float
+  SSE game code) stays for measurement only. Checked: the default build has no hardware float instruction in any game
+  object; native-floats has them in 277; an allowlisted unit binds __nat_.
