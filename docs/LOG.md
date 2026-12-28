@@ -2154,3 +2154,11 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   effect/stage-object task floats (1-4 ulp) from frame 2297; all differing ops are add/sub (the guard-bit adder) in drawing
   and effect code, none in damage, rolls, movement or AI; run time +0.3%. PORT_HASHLOG_MASK and PORT_EEFLOAT_LOG added for
   the measurement. native-fight passes under the hardware ee.py (practice 47 same, attract 40 same).
+- 2026-12-28: harness v2 (docs/PORT.md 'Harness v2'): 50 new cases (152 in all, v1 unchanged): flags read immediately and
+  after four vnops; Q read exactly (cfc2 vi22; ee.py models that read now) plus VADDq.x from 0; mul.s/div.s/sqrt.s sweeps
+  with near-exact operands and both orders of 1.0 * x; the gameplay operands: actor_calcAttackDamage's sequence (8484 rows,
+  s1 = 1..399 checked on the console against the exact floor), the health scale (h = 0..4095) and the random rolls (K = 2..256
+  at the round fractions, K * x and x * K). gen.py chunks cases by output size too; compare.py gains `batch` (one run per
+  case) and Python-model cases (checked against the stub in ee.py). PCSX2: FPU sweeps and game groups equal to ee.py. The
+  self-check is recorded against that PCSX2 run (selfcheck --record now takes only results of the current cases.bin).
+  Build A's USB path is the default console ELF (build/hwfloat/hwfloat.elf).

@@ -287,12 +287,230 @@ def softdouble_stub(name):
 	addiu $17, $17, 32
 ''' + EPI_CALL
 
+# ---------------------------------------------------------------- harness v2 stubs (2026-12-28, after the SCPH-50000 run)
+VNOP4 = '\tvnop\n\tvnop\n\tvnop\n\tvnop\n'
+
+def vu_bin2_stub(name, op, mode='3op'):
+    """v2 flags: as vu_bin_stub, but status/MAC read twice: right after the op (16, 20: as v1, the pipeline included) and after
+    four vnops (24, 28: the op's own flags). in: n, records (fs, ft, acc init) 48 bytes; out per record 32 bytes"""
+    body = {'3op': '\t%s.xyzw $vf3xyzw, $vf1xyzw, $vf2xyzw\n' % op,
+            'acc': '\tvmulaw.xyzw $ACCxyzw, $vf4xyzw, $vf0w\n\t%s.xyzw $vf3xyzw, $vf1xyzw, $vf2xyzw\n' % op}[mode]
+    return """{name}:
+	.set noreorder
+	lw $9, 0($4)
+	addiu $4, $4, 16
+1:	lqc2 $vf1, 0($4)
+	lqc2 $vf2, 16($4)
+	lqc2 $vf4, 32($4)
+	lqc2 $vf3, 32($4)
+	ctc2 $0, $vi16
+{body}	sqc2 $vf3, 0($5)
+	cfc2 $8, $vi16
+	sw $8, 16($5)
+	cfc2 $8, $vi17
+	sw $8, 20($5)
+{vnop}	cfc2 $8, $vi16
+	sw $8, 24($5)
+	cfc2 $8, $vi17
+	sw $8, 28($5)
+	addiu $9, $9, -1
+	addiu $4, $4, 48
+	bnez $9, 1b
+	addiu $5, $5, 32
+	jr $31
+	nop
+""".format(name=name, body=body, vnop=VNOP4)
+
+def vu_q2_stub(name, op):
+    """v2 Q readout: Q's bits with cfc2 of vi22 (exact: v1 read 1.0 * Q, and the multiplier is not exact for 1.0 * x), status
+    right after vwaitq and after four vnops, MAC after them, then VADDq.x from VF0.x = 0 (0 + Q is exact) into vf3 (ft otherwise).
+    in: n, records (fs, ft) 32 bytes, op on fs.x and ft.y; out per record: Q, status, status (delayed), MAC (delayed), vf3"""
+    ins = {'vdiv': '\tvdiv $Q, $vf1x, $vf2y\n', 'vsqrt': '\tvsqrt $Q, $vf2y\n', 'vrsqrt': '\tvrsqrt $Q, $vf1x, $vf2y\n'}[op]
+    return """{name}:
+	.set noreorder
+	lw $9, 0($4)
+	addiu $4, $4, 16
+1:	lqc2 $vf1, 0($4)
+	lqc2 $vf2, 16($4)
+	lqc2 $vf3, 16($4)
+	ctc2 $0, $vi16
+{ins}	vwaitq
+	cfc2 $8, $vi22
+	sw $8, 0($5)
+	cfc2 $8, $vi16
+	sw $8, 4($5)
+{vnop}	cfc2 $8, $vi16
+	sw $8, 8($5)
+	cfc2 $8, $vi17
+	sw $8, 12($5)
+	vaddq.x $vf3x, $vf0x, $Q
+	sqc2 $vf3, 16($5)
+	addiu $9, $9, -1
+	addiu $4, $4, 32
+	bnez $9, 1b
+	addiu $5, $5, 32
+	jr $31
+	nop
+""".format(name=name, ins=ins, vnop=VNOP4)
+
+DMG_MIS = 11       # mismatch words kept per damage row
+def dmg_stub(name):
+    """actor_calcAttackDamage's float sequence (0x18C428..0x18C450, operand order as the original): q = (float)tsum / 100,
+    f = (float)c / 100 (c < 0: the constant 1.0), fq = f * q, gfq = g * fq, then for s1 = 1..399 v = (int)((float)s1 * gfq),
+    checked on the console against the exact floor of s1 * gfq (integer multiply and shift of gfq's mantissa).
+    in: n, records (tsum, c, g bits, 0) 16 bytes; out per record 64 bytes: q, f, fq, gfq, mismatch count, then up to 11
+    mismatches (s1 << 16 | v & 0xFFFF). gfq <= 0 (sign set or exponent 0): no check (count 0)"""
+    zero = ''.join('\tsw $0, %d($5)\n' % (20 + 4 * i) for i in range(DMG_MIS))
+    return """{name}:
+	.set noreorder
+	lw $9, 0($4)
+	addiu $4, $4, 16
+	lui $10, 0x42c8
+	mtc1 $10, $f10
+	lui $10, 0x3f80
+	mtc1 $10, $f11
+1:	lw $10, 0($4)
+	lw $11, 4($4)
+	lw $12, 8($4)
+{zero}	mtc1 $10, $f1
+	nop
+	cvt.s.w $f2, $f1
+	div.s $f3, $f2, $f10
+	bltz $11, 2f
+	mov.s $f4, $f11
+	mtc1 $11, $f1
+	nop
+	cvt.s.w $f1, $f1
+	div.s $f4, $f1, $f10
+2:	mul.s $f5, $f4, $f3
+	mtc1 $12, $f6
+	nop
+	mul.s $f7, $f6, $f5
+	swc1 $f3, 0($5)
+	swc1 $f4, 4($5)
+	swc1 $f5, 8($5)
+	swc1 $f7, 12($5)
+	li $25, 0
+	mfc1 $13, $f7
+	nop
+	bltz $13, 5f
+	srl $14, $13, 23
+	andi $14, $14, 0xff
+	beqz $14, 5f
+	lui $15, 0x7f
+	ori $15, $15, 0xffff
+	and $15, $13, $15
+	lui $24, 0x80
+	or $15, $15, $24
+	li $24, 150
+	subu $14, $24, $14
+	li $11, 1
+3:	mtc1 $11, $f1
+	nop
+	cvt.s.w $f1, $f1
+	mul.s $f8, $f1, $f7
+	cvt.w.s $f8, $f8
+	mfc1 $12, $f8
+	nop
+	multu $11, $15
+	mflo $10
+	mfhi $24
+	dsll32 $10, $10, 0
+	dsrl32 $10, $10, 0
+	dsll32 $24, $24, 0
+	or $10, $10, $24
+	dsrlv $10, $10, $14
+	beq $10, $12, 4f
+	nop
+	sltiu $24, $25, {mis}
+	beqz $24, 6f
+	sll $24, $25, 2
+	addu $24, $24, $5
+	sll $10, $11, 16
+	andi $12, $12, 0xffff
+	or $10, $10, $12
+	sw $10, 20($24)
+6:	addiu $25, $25, 1
+4:	addiu $11, $11, 1
+	slti $24, $11, 400
+	bnez $24, 3b
+	nop
+5:	sw $25, 16($5)
+	addiu $9, $9, -1
+	addiu $4, $4, 16
+	bnez $9, 1b
+	addiu $5, $5, 64
+	jr $31
+	nop
+""".format(name=name, zero=zero, mis=DMG_MIS)
+
+def hp_stub(name):
+    """actor_getHealthDamageScale's float sequence (0x18C24C..0x18C274): q = (float)h / 112, t = 100 * q (100.0 first).
+    in: n, records (h, 0, 0, 0); out per record: q, t (8 bytes)"""
+    return """{name}:
+	.set noreorder
+	lw $9, 0($4)
+	addiu $4, $4, 16
+	lui $10, 0x42e0
+	mtc1 $10, $f10
+	lui $10, 0x42c8
+	mtc1 $10, $f11
+1:	lw $10, 0($4)
+	mtc1 $10, $f1
+	nop
+	cvt.s.w $f1, $f1
+	div.s $f1, $f1, $f10
+	mul.s $f2, $f11, $f1
+	swc1 $f1, 0($5)
+	swc1 $f2, 4($5)
+	addiu $9, $9, -1
+	addiu $4, $4, 16
+	bnez $9, 1b
+	addiu $5, $5, 8
+	jr $31
+	nop
+""".format(name=name)
+
+ROLL_K = (2, 5, 9, 11, 16, 20, 30, 48, 255, 256)
+def roll_stub(name):
+    """random rolls (int)(K * rand_unitFloat()): x from rand_unitFloat's float path after the RNG (as softdouble_stub: cvt.s.w,
+    fptodp, dpdiv by 10^6, dptofp), then for every K of ROLL_K both K * x and x * K (the multiplier is not commutative; the game
+    writes both orders, e.g. 9.0f * rand_unitFloat()). in: n, records (n, 0, 0, 0); out per record: x, then K*x, x*K per K"""
+    rout = 4 + 8 * len(ROLL_K)
+    ks = ''.join("""	lui $2, 0x%04x
+	mtc1 $2, $f1
+	nop
+	mul.s $f2, $f1, $f0
+	mul.s $f3, $f0, $f1
+	swc1 $f2, %d($17)
+	swc1 $f3, %d($17)
+""" % (struct.unpack('<I', struct.pack('<f', float(k)))[0] >> 16, 4 + 8 * i, 8 + 8 * i) for i, k in enumerate(ROLL_K))
+    return '{name}:\n\t.set noreorder\n'.format(name=name) + PRO_CALL + """	lw $18, 0($16)
+	addiu $16, $16, 16
+1:	lw $2, 0($16)
+	mtc1 $2, $f0
+	jal 0x1224c0
+	cvt.s.w $f12, $f0
+	lui $3, 0x412e
+	daddu $4, $2, $0
+	ori $2, $3, 0x8480
+	jal 0x122c28
+	dsll32 $5, $2, 0
+	jal 0x123048
+	daddu $4, $2, $0
+	swc1 $f0, 0($17)
+""" + ks + """	addiu $18, $18, -1
+	addiu $16, $16, 16
+	bnez $18, 1b
+	addiu $17, $17, %d
+""" % rout + EPI_CALL
+
 # ---------------------------------------------------------------- the case list
 def cases():
     r = random.Random(20261228)
     out = []     # dict(name, stub, inp(bytes), out_len, tags)
     def add(name, stub, recs, rec_out, tags, head=b''):
-        for k, part in enumerate(chunks(recs, max(1, (IN_MAX - 16) // max(1, len(recs[0]))))):
+        for k, part in enumerate(chunks(recs, max(1, min((IN_MAX - 16) // max(1, len(recs[0])), (OUT_MAX - 16) // rec_out)))):
             n = len(part); ol = n * rec_out + (16 if 'sweep' in tags else 0)
             assert ol <= OUT_MAX, name
             hdr = struct.pack('<I', n) + (head or b'\0' * 12)
@@ -363,6 +581,62 @@ def cases():
     st = 'sd_unit'; S.append(softdouble_stub(st))
     xs = [247572, 457033, 804669, 795726, 921566, 0, 1, 999999, 500000, 2, 3, 7] + [r.randrange(10**6) for _ in range(2000)]
     add('softdouble.rand_unitFloat', st, [struct.pack('<4I', x, 0, 0, 0) for x in xs], 32, ['softdouble', 'rand_unitFloat'])
+    # ---------------- harness v2 (2026-12-28): exact Q and delayed flags, mul/div/sqrt sweeps, the gameplay operands
+    def near_exact(bits):     # an operand whose mantissa has only its top `bits` bits set: products of two are exact or nearly
+        e = r.randint(110, 140); m = r.getrandbits(bits) << (23 - bits) if bits < 23 else r.getrandbits(23)
+        return (r.getrandbits(1) << 31) | (e << 23) | (m & 0x7FFFFF)
+    def ulp(x, d): return (x & 0x80000000) | max(0x00800000, min(0x7F7FFFFF, (x & 0x7FFFFFFF) + d))
+    for op in ('vadd', 'vsub', 'vmul'):
+        st = 'e2_%s' % op; S.append(vu_bin2_stub(st, op)); add('v2.vu0.flags.%s' % op, st, lanes(pairs), 32, ['vu0', op, 'v2', 'vu_flags'])
+    for op in ('vmadd', 'vmsub'):
+        st = 'e2_%s' % op; S.append(vu_bin2_stub(st, op, mode='acc'))
+        add('v2.vu0.flags.%s' % op, st, lanes(pairs, lambda: r.choice(EDGE)), 32, ['vu0', op, 'v2', 'vu_flags', 'madd_fused'])
+    for op, n in (('vdiv', 6000), ('vsqrt', 3000), ('vrsqrt', 3000)):
+        st = 'q2_%s' % op; S.append(vu_q2_stub(st, op))
+        recs = [vec(a, 0, 0, 0) + vec(0, b, 0, 0) for a, b in pairs]
+        for i in range(n):
+            if i % 3 == 0:   # exact quotients / squares and their neighbours
+                b = near_exact(12); c = near_exact(11); a = struct.unpack('<I', struct.pack('<f', struct.unpack('<f', struct.pack('<I', b))[0] * struct.unpack('<f', struct.pack('<I', c))[0]))[0]
+                a = ulp(a, r.choice((-1, 0, 0, 1))) if a & 0x7F800000 not in (0, 0x7F800000) else rnd_float(r)
+                if op != 'vdiv': b = a & 0x7FFFFFFF
+            else: a, b = rnd_float(r, -30, 30), rnd_float(r, -30, 30)
+            recs.append(vec(a, 0, 0, 0) + vec(0, b, 0, 0))
+        add('v2.vu0.q.%s' % op, st, recs, 32, ['vu0', op, 'v2', 'op_vdiv' if op == 'vdiv' else op])
+    one = F(1.0)
+    for op, n in (('mul.s', 30000), ('div.s', 30000), ('sqrt.s', 10000)):
+        st = 'f_%s' % op.replace('.', '_'); src = []
+        for i in range(n):
+            k = i % 4
+            if op == 'mul.s' and k == 0: x = rnd_float(r, -40, 40); src += [(one, x), (x, one)]
+            elif k == 1:     # near-exact products / quotients / squares
+                b, c = near_exact(r.choice((4, 8, 12, 16))), near_exact(r.choice((4, 8, 12)))
+                if op == 'mul.s': src.append((ulp(b, r.choice((-1, 0, 1))), ulp(c, r.choice((-1, 0, 1)))))
+                else:
+                    pr = struct.unpack('<f', struct.pack('<I', b))[0] * struct.unpack('<f', struct.pack('<I', c))[0]
+                    a = struct.unpack('<I', struct.pack('<f', pr))[0]
+                    if a & 0x7F800000 in (0, 0x7F800000): a = rnd_float(r)
+                    src.append((ulp(a, r.choice((-1, 0, 1))), c) if op == 'div.s' else (0, ulp(a & 0x7FFFFFFF, r.choice((-1, 0, 1)))))
+            else: src.append((rnd_float(r, -40, 40), rnd_float(r, -40, 40)) if op != 'sqrt.s' else (0, rnd_float(r, -60, 60) & 0x7FFFFFFF))
+        recs = [struct.pack('<4I', a, b, 0, one) for a, b in src]
+        add('v2.fpu.sweep.%s' % op, st, recs, 8, ['fpu', op, 'v2', 'batch'])
+    # gameplay operands: damage (actor_calcAttackDamage), health scale, random rolls (docs/FLOAT-AUDIT.md section 2)
+    sha_, read_ = elf_image()
+    tbl = struct.unpack('<6I', read_(0x364270, 24))       # actor_getHealthDamageScale's table: (threshold, scale) x 3
+    gs = sorted({tbl[1], tbl[3], tbl[5], one})
+    combos = [-1] + [100 - (h * 5 + 25) for h in range(1, 28)]   # -1: the constant 1.0 (fewer than 3 hits); then hits/2 = 1..27
+    st = 'dmg'; S.append(dmg_stub(st))
+    recs = [struct.pack('<4I', t, c & 0xFFFFFFFF, g, 0) for g in gs for c in combos for t in range(50, 151)]
+    add('v2.game.damage', st, recs, 64, ['game', 'damage', 'v2', 'pymodel'])
+    st = 'hp'; S.append(hp_stub(st))
+    add('v2.game.health', st, [struct.pack('<4I', h, 0, 0, 0) for h in range(0, 4096)], 8, ['game', 'health', 'v2', 'batch'])
+    st = 'roll'; S.append(roll_stub(st))
+    ns = set()
+    for K in ROLL_K:
+        for j in range(1, K):
+            n0 = -(-j * 10**6 // K)
+            ns.update(x for x in range(n0 - 2, n0 + 2) if 0 <= x < 10**6)
+    ns = sorted(ns) + [r.randrange(10**6) for _ in range(1500)]
+    add('v2.game.rolls', st, [struct.pack('<4I', x, 0, 0, 0) for x in ns], 4 + 8 * len(ROLL_K), ['game', 'rolls', 'v2'])
     return out, S
 
 def main(argv):

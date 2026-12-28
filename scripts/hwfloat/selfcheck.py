@@ -51,9 +51,13 @@ def main(argv):
         if record:
             rd = os.path.join(D, 'results'); files = sorted(os.listdir(rd)) if os.path.isdir(rd) else []
             arg = [a for a in sys.argv[1:] if a != '--record']
-            cands = arg or [os.path.join(rd, f) for f in files if f.startswith('hw-') and f.endswith('.bin')][-1:] or \
-                [os.path.join(rd, f) for f in files if f.startswith('pcsx2-') and f.endswith('.bin')][-1:]
-            if not cands: skip('no build/hwfloat/results/hw-*.bin or pcsx2-*.bin to record (a console run, or pcsx2run.py --close)')
+            ch = open(os.path.join(D, 'cases.bin'), 'rb').read(32)[24:32].hex() if os.path.exists(os.path.join(D, 'cases.bin')) else ''
+            def same_list(f):     # a result of the current cases.bin (header bytes 24-32: its hash)
+                try: return open(f, 'rb').read(32)[24:32].hex() == ch
+                except OSError: return False
+            cands = arg or [os.path.join(rd, f) for f in files if f.startswith('hw-') and f.endswith('.bin') and same_list(os.path.join(rd, f))][-1:] or \
+                [os.path.join(rd, f) for f in files if f.startswith('pcsx2-') and f.endswith('.bin') and same_list(os.path.join(rd, f))][-1:]
+            if not cands: skip('no build/hwfloat/results/hw-*.bin or pcsx2-*.bin of the current cases.bin to record (a console run, or pcsx2run.py --close)')
             res = cands[0]
         bad = []
         if not record and h != k.get('case_hash'): bad.append('case-list hash %s, recorded %s: the cases changed; if on purpose: build.sh, pcsx2run.py --close, then selfcheck.py --record' % (h, k.get('case_hash')))

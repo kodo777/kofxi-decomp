@@ -898,6 +898,10 @@ class EE:
                     elif rd == 18: self.vclip = v & 0xFFFFFF
                     else: raise Unsupported('ctc2 to the MAC flag (vi17) at 0x%X: read-only' % pc)
                 return ctc2
+            if fmt == 2 and rd == 22:                   # cfc2 of vi22: the Q register's bits (the hwfloat harness reads Q this way, exactly)
+                def cfc2q():
+                    if rt: G[rt] = s32(self.vq); H[rt] = H[rt]
+                return cfc2q
             raise Unsupported('COP2 move/branch 0x%08X at 0x%X (bc2, VI registers 0-15: not modelled)' % (w, pc))
         dest = [(w >> (24 - i)) & 1 for i in range(4)]       # x y z w
         ft, fs, fd, fn = (w >> 16) & 31, (w >> 11) & 31, (w >> 6) & 31, w & 63

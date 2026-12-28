@@ -14,6 +14,7 @@ The stubs run identically on the PS2, in PCSX2 and here (the same bytes, the sam
 Known limits of ee.py, reported rather than counted: the FPU's FCR31 flag bits are not modelled (only the condition bit 23 is
 compared against ee.py), and ops ee.py does not implement (VRSQRT, VITOF, VMAX/VMINI, ...) are 'no model'.
 """
+from fractions import Fraction
 import json, os, struct, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'mipsdiff'))
 import ee as EEM
@@ -55,6 +56,25 @@ def read_result(path):
         recs[cid] = (st, b[p + 16:p + 16 + outl]); p += 16 + (outl + 15) // 16 * 16
     return h, recs
 
+# ---------------------------------------------------------------- Python models (ee.py's float functions, operation by operation)
+def _cvt(i): return EEM.q2f(Fraction(i))
+def _mul(a, b): return EEM.q2f(EEM.f2q(a) * EEM.f2q(b), (a ^ b) >> 31)
+def _div(a, b):
+    neg = (a ^ b) >> 31
+    return ((0x80000000 if neg else 0) | EEM.FLT_MAX) if EEM.f2q(b) == 0 else EEM.q2f(EEM.f2q(a) / EEM.f2q(b), neg)
+def _dmg(inp, n):
+    """gen.py dmg_stub: q, f, fq, gfq, then the console's mismatch count against the exact floor; ee.py's product is the
+    truncated exact product, whose truncation is that floor, so the model's count is 0"""
+    out = b''; H = 0x42C80000
+    for k in range(n):
+        t, c, g, _ = struct.unpack_from('<4I', inp, 16 + 16 * k)
+        q = _div(_cvt(t - (1 << 32) if t >> 31 else t), H)
+        f = 0x3F800000 if c >> 31 else _div(_cvt(c), H)
+        fq = _mul(f, q); gfq = _mul(g, fq)
+        out += struct.pack('<5I', q, f, fq, gfq, 0) + b'\0' * (4 * 11)
+    return out
+PYMODEL = {'damage': _dmg}   # by case tag
+
 # ---------------------------------------------------------------- ee.py run
 def model(outp, quiet=False):
     ver, chash, stubs, cs = load_cases()
@@ -76,9 +96,16 @@ def model(outp, quiet=False):
     for c in cs:
         n, rec, sweep = c['n'], c['rec'], 'sweep' in c['tags']
         rr = []
-        if sweep:                                   # one run (the status flag is cumulative); rules for the whole case
+        if sweep or 'batch' in c['tags']:           # one run (sweep: the status flag is cumulative; batch: speed); rules for the whole case
             try: out, ru = run(c['entry'], c['inp'], c['out_len']); rr = [{'rules': ru}]
             except (EEM.Unsupported, EEM.Hardware, EEM.Fault, EEM.Timeout) as x: out = b'\xCD' * c['out_len']; rr = [{'nomodel': str(x)}]
+        elif 'pymodel' in c['tags']:                # too many steps for the interpreter: ee.py's float functions directly (PYMODEL),
+            out = PYMODEL[next(t for t in c['tags'] if t in PYMODEL)](c['inp'], n); rr = [{'rules': {}}] * n   # and the stub itself on its first records as a check
+            for k in range(min(3, n)):
+                size = (len(c['inp']) - 16) // n
+                one = struct.pack('<I', 1) + c['inp'][4:16] + c['inp'][16 + k * size:16 + (k + 1) * size]
+                o, ru = run(c['entry'], one, rec)
+                if o != out[k * rec:(k + 1) * rec]: die('%s record %d: the Python model and the stub run in ee.py differ:\n  py %s\n  ee %s' % (c['name'], k, fmt_words(out[k * rec:(k + 1) * rec]), fmt_words(o)))
         else:                                       # record by record (n = 1), so each record has its own rules
             out = b''; head = c['inp'][4:16]; size = (len(c['inp']) - 16) // n
             for k in range(n):
@@ -119,7 +146,7 @@ def compare(a, b, rules_path, show, only=None, quiet=False, result=None):
         size = (len(c['inp']) - 16) // n
         for k in range(n):
             x, y = oa[k * rec:(k + 1) * rec], ob[k * rec:(k + 1) * rec]
-            info = rr[0] if sweep and rr else (rr[k] if k < len(rr) else {})
+            info = rr[0] if (sweep or 'batch' in c['tags']) and rr else (rr[k] if k < len(rr) else {})
             G[0] += 1
             if eepy and 'nomodel' in info: G[3] += 1; continue
             if eepy and 'fpu' in c['tags']:          # FCR31: only the condition bit is modelled by ee.py

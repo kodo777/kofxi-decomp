@@ -765,12 +765,12 @@ is validated (fnstat captures first, this harness later), the 9 libvu0 host vers
     0x1215E8-0x123140 and three data ranges the address scan found (0x3584A0 sin/cos coefficients; 0x3DB630 the soft double's
     leading-zero table; 0x3DB730 its NaN result record, returned by 0x122730/0x122CC8). The scan (every j/jal and lui of the
     copied code) explains all 38 sites, 0 unexplained; the build stops otherwise.
-  - `build.sh [MODEL]`: three ELFs from the same cases.bin, loaded at 0x01000000 (ps2sdk linkfile moved; heap 1 MB; layout
+  - `build.sh [--with-b] [MODEL]`: ELFs from the same cases.bin, loaded at 0x01000000 (ps2sdk linkfile moved; heap 1 MB; layout
     checked). For the console, result to mass:/hwfloat_MODEL.bin only, no memory-card code at all (memory card slot 1 is the
     FMCB card, user 2026-12-28; a USB failure is shown on screen with every return code and the run stops):
-    hwfloat-A.elf (no IOP reset, no module loading: the USB drivers the launcher left running, found by binding the fileXio
-    RPC server; wLaunchELF does not reset the IOP when starting an ELF unless its "reset IOP on ELF load" setting is on) and
-    hwfloat-B.elf (IOP reset, then wLaunchELF_ISR's USB setup: its precompiled iomanX, fileXio, bdm, bdmfs_fatfs and
+    hwfloat.elf, the default since build A wrote the SCPH-50000 result on 2026-12-28 (until then hwfloat-A.elf: no IOP reset, no module loading: the USB drivers the launcher left running, found by binding the fileXio
+    RPC server; wLaunchELF does not reset the IOP when starting an ELF unless its "reset IOP on ELF load" setting is on) and, with
+    --with-b only, hwfloat-B.elf (IOP reset, then wLaunchELF_ISR's USB setup: its precompiled iomanX, fileXio, bdm, bdmfs_fatfs and
     usbmass_bd, ps2sdk builds from 2023 in its iop/__precompiled/ at commit 74550d86c08b, copied by hand to
     build/hwfloat/wle-irx/ and pinned by sha256 in build.sh, plus ps2sdk's usbd; its load order and its delay(3) busy wait
     before the first access). Both list the IOP's resident modules (smod) and, after a 30 s wait, mass0:..mass3:.
@@ -798,6 +798,28 @@ is validated (fnstat captures first, this harness later), the 9 libvu0 host vers
     rounds to nearest there?). To fix in ee.py after the hardware run (84 + 147 records).
   - madd.s/msub.s near Fmax: 6 records where PCSX2's result is 0 or 1 ulp below ee.py's.
   Full table: `compare.py build/hwfloat/results/pcsx2-*.bin build/hwfloat/results/eepy.bin`.
+- **Harness v2 (2026-12-28, after the hardware run; groups `v2.*`, added to the v1 cases, which are unchanged):**
+  - `v2.vu0.flags.*` (VADD, VSUB, VMUL, VMADD, VMSUB on the edge pairs): status and MAC read right after the op (as v1) and again
+    after four vnops, to separate the op's own flags from the pipeline (rule vu_flags).
+  - `v2.vu0.q.*` (VDIV 6784, VSQRT 3784, VRSQRT 3784 records: the edge pairs, random pairs and exact quotients/squares +-1 ulp):
+    Q read exactly with `cfc2 $8, $vi22` (v1 read 1.0 * Q, and the multiplier is not exact for 1.0 * x), status immediate and
+    delayed, MAC delayed, and VADDq.x from VF0.x = 0 as a second exact readout (rules op_vdiv, the VSQRT readout).
+  - `v2.fpu.sweep.*`: mul.s 37500 (random, near-exact products from short mantissas +-1 ulp, 1.0 * x and x * 1.0), div.s 30000
+    (random, exact quotients +-1 ulp), sqrt.s 10000 (random, exact squares +-1 ulp): material for a multiplier/divider model
+    (rules mul_low, op_vdiv).
+  - `v2.game.damage`: actor_calcAttackDamage's float sequence in the original's operand order (q = (float)(s0 + s2) / 100,
+    f = (float)(100 - t) / 100 or the constant 1.0, fq = f * q, gfq = g * fq, v = (int)((float)s1 * gfq)) for tsum 50..150,
+    the constant and 27 combo factors, the health scales of actor_getHealthDamageScale's table (0x364270) and 1.0: 8484 rows.
+    Each row checks s1 = 1..399 on the console against the exact floor of s1 * gfq (integer multiply and shift) and keeps the
+    mismatches (up to 11 per row, and their count), so the 3.4 million products need 64 bytes per row. compare.py models
+    the rows with ee.py's float functions directly (the interpreter would need ~10^8 steps) and checks that model against
+    the stub run in ee.py on the first records of every chunk.
+  - `v2.game.health`: q = (float)h / 112, t = 100 * q for h = 0..4095 (actor_getHealthDamageScale's thresholds).
+  - `v2.game.rolls`: x = rand_unitFloat's float path for n = the round fractions of K = 2, 5, 9, 11, 16, 20, 30, 48, 255, 256
+    (+-2) and 1500 random n, then K * x and x * K for each K (3800 records; the game writes both orders, e.g. 9.0f * x).
+  - PCSX2 (2026-12-28): the FPU sweeps and all three game groups agree with ee.py in every record (8484 damage rows with no
+    console mismatch); the VU groups differ where v1 did (exponent 255, the adder, flags). The self-check is recorded against
+    this PCSX2 result until the console has run v2 (`selfcheck.py --record` then takes the hardware result).
 - **Hardware run (2026-12-28, SCPH-50000, ROMVER 0190JC20030822, launched from wLaunchELF 4.43x_isr, build A: the launcher's
   USB drivers; result build/hwfloat/results/hw-SCPH-50000-20261228.bin, local).** Same cases.bin hashes as the PCSX2 run.
   Against the ee.py of that morning: 58831 of 118533 records same; against PCSX2: 49302. Field by field
