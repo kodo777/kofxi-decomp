@@ -760,10 +760,21 @@ is validated (fnstat captures first, this harness later), the 9 libvu0 host vers
     0x1215E8-0x123140 and three data ranges the address scan found (0x3584A0 sin/cos coefficients; 0x3DB630 the soft double's
     leading-zero table; 0x3DB730 its NaN result record, returned by 0x122730/0x122CC8). The scan (every j/jal and lui of the
     copied code) explains all 38 sites, 0 unexplained; the build stops otherwise.
-  - `build.sh [MODEL]`: two ELFs from the same cases.bin, loaded at 0x01000000 (ps2sdk linkfile moved; heap 1 MB; layout
-    checked): build/hwfloat/hwfloat.elf for the console (result to mass:/hwfloat_MODEL.bin only; no memory-card code at all:
-    memory card slot 1 is the FMCB card, user 2026-12-28; a USB failure is shown on screen and the run stops) and
-    hwfloat-pcsx2.elf with no file output compiled in. The ELFs hold game bytes and stay in build/.
+  - `build.sh [MODEL]`: three ELFs from the same cases.bin, loaded at 0x01000000 (ps2sdk linkfile moved; heap 1 MB; layout
+    checked). For the console, result to mass:/hwfloat_MODEL.bin only, no memory-card code at all (memory card slot 1 is the
+    FMCB card, user 2026-12-28; a USB failure is shown on screen with every return code and the run stops):
+    hwfloat-A.elf (no IOP reset, no module loading: the USB drivers the launcher left running, found by binding the fileXio
+    RPC server; wLaunchELF does not reset the IOP when starting an ELF unless its "reset IOP on ELF load" setting is on) and
+    hwfloat-B.elf (IOP reset, then wLaunchELF_ISR's USB setup: its precompiled iomanX, fileXio, bdm, bdmfs_fatfs and
+    usbmass_bd, ps2sdk builds from 2023 in its iop/__precompiled/ at commit 74550d86c08b, copied by hand to
+    build/hwfloat/wle-irx/ and pinned by sha256 in build.sh, plus ps2sdk's usbd; its load order and its delay(3) busy wait
+    before the first access). Both list the IOP's resident modules (smod) and, after a 30 s wait, mass0:..mass3:.
+    hwfloat-pcsx2.elf has no file output compiled in. The ELFs hold game bytes and stay in build/.
+  - Console USB runs: (1) one write to mass: after the drivers were loaded with no real wait: failed; (2) wait 15 s, own
+    ps2sdk 2026 modules: all start 0, mass0:/mass: -12 for 15 s; (3) ps2_drivers' order, 30 s, module lists: IOP reset clean
+    (24 ROM modules), ours resident, mass0-3 -12, getstat mass:/ -6, replugging the stick during the wait froze the console.
+    wLaunchELF 4.43x_isr (BDM drivers) reads the same stick on the same console: builds A and B separate "the launcher's
+    drivers work after the launch" from "its 2023 module builds and setup work after our reset".
   - `pcsx2run.py --close`: runs hwfloat-pcsx2.elf in the flatpak PCSX2 with its current settings (EE interpreter) and reads the
     result over PINE. `compare.py model` runs every case through ee.py (one EE for the run, so flags carry as on the PS2;
     per-record VU_EDGE rules in eepy.bin.rules.json); `compare.py A B` compares two results by group, with the rules of the

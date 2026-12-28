@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Real-hardware float harness: build build/hwfloat/hwfloat.elf (docs/PORT.md 'Real-hardware float test harness').
+# Real-hardware float harness: build build/hwfloat/hwfloat-{A,B,pcsx2}.elf (docs/PORT.md 'Real-hardware float test harness').
 #   scripts/hwfloat/build.sh [MODEL]        MODEL goes into the result header and file name (default SCPH-50000)
 #   scripts/hwfloat/build.sh --unpack       unpack tools/dl/ps2dev-ubuntu-latest.tar.gz into tools/ps2dev/ after checking its sha256
 # The toolchain is the prebuilt ps2dev release (github.com/ps2dev/ps2dev, release "latest", asset ps2dev-ubuntu-latest.tar.gz,
@@ -34,21 +34,37 @@ $B-objcopy -O binary -j .text $O/stubs.elf $O/stubs.bin
 $B-nm $O/stubs.elf | awk '$2 ~ /^[tT]$/' > $O/stubs.sym
 python3 -I scripts/hwfloat/gen.py $O --pack
 
+# wLaunchELF_ISR's precompiled IOP modules (github.com/israpps/wLaunchELF_ISR commit 74550d86c08b, iop/__precompiled/: ps2sdk
+# builds from 2023), copied by hand to build/hwfloat/wle-irx/ (never committed); their sha256 pinned here
+WLE_SHA256='d658f84662f3e23b468d5c84f18c7f2c53e320068cdbd744ed48730fbba3831b  bdm.irx
+d10d9b45ffe01347ed91fbc30ee17de569f0fe23a85dd53cb58e6fd73352c9d1  bdmfs_fatfs.irx
+08f5b20c70d1498f8cd735a4803b5f30e09f378a201b739ad0954681bdf1aa23  usbmass_bd.irx
+1c1b42414fb4c894c57a26538074a5d75dc5e8dfe84d79f8bfc28964db8b0504  iomanX.irx
+a40e4b4ba0b5424067ebac533a4fc676f99090e681fc5afba50465248694a94a  fileXio.irx'
+(cd build/hwfloat/wle-irx 2>/dev/null && echo "$WLE_SHA256" | sha256sum -c --quiet -) || die "build/hwfloat/wle-irx/: missing or not the pinned wLaunchELF_ISR modules (docs/PORT.md)"
 # blobs: cases.bin, game.bin and the IOP modules for the USB output
 {
   echo '  .section .rodata'
   for f in cases game; do printf '  .align 4\n  .globl %s_bin\n%s_bin:\n  .incbin "%s"\n  .align 2\n  .globl %s_bin_size\n%s_bin_size: .word . - %s_bin\n' $f $f "$(readlink -f $O/$f.bin)" $f $f $f; done
-  for m in iomanX fileXio usbd bdm bdmfs_fatfs usbmass_bd; do printf '  .align 4\n  .globl %s_irx\n%s_irx:\n  .incbin "%s"\n  .align 2\n  .globl %s_irx_size\n%s_irx_size: .word . - %s_irx\n' $m $m "$PS2SDK/iop/irx/$m.irx" $m $m $m; done
+  # build B: wLaunchELF_ISR's precompiled modules (build/hwfloat/wle-irx/, local only, pinned below) and ps2sdk's usbd
+  for m in iomanX fileXio bdm bdmfs_fatfs usbmass_bd usbd; do
+    if [ $m = usbd ]; then f=$PS2SDK/iop/irx/usbd.irx; else f=$(readlink -f build/hwfloat/wle-irx/$m.irx); fi
+    printf '  .align 4\n  .globl %s_irx\n%s_irx:\n  .incbin "%s"\n  .align 2\n  .globl %s_irx_size\n%s_irx_size: .word . - %s_irx\n' $m $m "$f" $m $m $m
+  done
 } > $O/blobs.S
 # the ps2sdk linkfile with the ELF moved to 0x01000000 (0x100000-0x400000 stay free for the game ranges); heap 1 MB
 sed 's/\.text 0x00100000:/.text 0x01000000:/' $PS2SDK/ee/startup/linkfile > $O/linkfile
 grep -q '.text 0x01000000:' $O/linkfile || die "linkfile: .text address not replaced"
 CF="-D_EE -G0 -O2 -Wall -I$PS2SDK/ee/include -I$PS2SDK/common/include"
 $B-gcc -G0 -c $O/blobs.S -o $O/blobs.o
-# two ELFs from the same cases.bin: hwfloat.elf for the console (result to mass:/ only, never a memory card) and hwfloat-pcsx2.elf for the
-# emulator (no file output compiled in: pcsx2run.py reads the result over PINE)
-for v in console pcsx2; do
-  if [ $v = console ]; then elf=$O/hwfloat.elf; X=("-DMODEL=\"$MODEL\""); else elf=$O/hwfloat-pcsx2.elf; X=('-DMODEL="PCSX2"' -DNO_FILE_OUTPUT); fi
+# three ELFs from the same cases.bin: hwfloat-A.elf and hwfloat-B.elf for the console (result to mass:/ only, never a memory card; A uses the
+# launcher's USB drivers, B resets the IOP and loads wLaunchELF_ISR's) and hwfloat-pcsx2.elf for the emulator (no file output compiled in:
+# pcsx2run.py reads the result over PINE)
+for v in A B pcsx2; do
+  case $v in
+    A|B) elf=$O/hwfloat-$v.elf; X=("-DMODEL=\"$MODEL\"" "-DUSB_MODE='$v'");;
+    pcsx2) elf=$O/hwfloat-pcsx2.elf; X=('-DMODEL="PCSX2"' -DNO_FILE_OUTPUT);;
+  esac
   $B-gcc $CF "${X[@]}" -c scripts/hwfloat/harness.c -o $O/harness-$v.o
   $B-gcc -T$O/linkfile -L$PS2SDK/ee/lib -Wl,-zmax-page-size=128 -Wl,--defsym,_heap_size=0x100000 -o $elf \
     $O/harness-$v.o $O/blobs.o -lfileXio -lpatches -ldebug

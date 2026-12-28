@@ -2120,3 +2120,11 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   (usbd, bdm, bdmfs_fatfs, usbmass_bd, after iomanX and fileXio); ps2_drivers itself not used: its objects embed the
   memory-card IRX images too. Wait 30 s; then the device list (Dopen mass0:..mass3:, getstat mass:). PCSX2: 24 ROM modules
   after the reset, ours resident after loading, devices -12, memory cards unchanged.
+- 2026-12-28: third console run: IOP reset clean (24 ROM modules), all modules start 0 and stay resident, mass0-3 -12 after
+  30 s, getstat mass:/ -6; replugging the stick during the wait froze the console. The user's launcher is wLaunchELF 4.43x_isr
+  with BDM, which reads the stick. Its source (github.com/israpps/wLaunchELF_ISR, master 74550d86c08b; read only): BDM USB
+  only in its EXFAT builds, from precompiled 2023 ps2sdk modules in iop/__precompiled/ (all five differ from our 2026
+  ps2sdk builds by sha256), usbd from ps2sdk, no module arguments, order usbd, bdm, bdmfs_fatfs, usbmass_bd, then delay(3);
+  its ELF loader resets the IOP only with "-r" (setting reboot_iop_elf_load, default 0). Two console builds now: A (no reset,
+  no loading, the launcher's drivers via its fileXio server) and B (our reset + wLE's module set, order and delay). PCSX2:
+  A reports no fileXio server and stops; B loads all six (start 0), -12 without a stick; memory cards unchanged.

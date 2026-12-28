@@ -44,6 +44,17 @@ extern unsigned char cases_bin[], game_bin[];
 extern unsigned int cases_bin_size, game_bin_size;
 #define IRX(n) extern unsigned char n##_irx[]; extern unsigned int n##_irx_size;
 IRX(iomanX) IRX(fileXio) IRX(usbd) IRX(bdm) IRX(bdmfs_fatfs) IRX(usbmass_bd)
+#include <fileXio.h>   /* FILEXIO_IRX, the fileXio RPC server id */
+
+/* USB build (build.sh makes both):
+ *   A  no IOP reset, no module loading: writes through the drivers the launcher (wLaunchELF, which by default does not reset
+ *      the IOP when it starts an ELF) left running, if they survived the launch;
+ *   B  IOP reset, then wLaunchELF_ISR's own USB setup: its precompiled iomanX, fileXio, bdm, bdmfs_fatfs, usbmass_bd (its
+ *      iop/__precompiled/, build/hwfloat/wle-irx/) and ps2sdk's usbd, loaded in its order (iomanX, fileXio; usbd, bdm,
+ *      bdmfs_fatfs, usbmass_bd), all without arguments, then its delay(3) busy wait (~1 s) before the first access. */
+#ifndef USB_MODE
+#define USB_MODE 'B'
+#endif
 
 static volatile unsigned int *const mb = (volatile unsigned int *)MAILBOX;
 static unsigned char *const res = (unsigned char *)RESULT_BASE;
@@ -63,7 +74,7 @@ static unsigned int rd32(const unsigned char *p) { return p[0] | p[1] << 8 | p[2
 static void put(const void *p, unsigned int n) { memcpy(res + rlen, p, n); rlen += n; while (rlen & 15) res[rlen++] = 0; }
 
 static int reset_tries, sync_tries;
-static void iop_reset(void)
+__attribute__((unused)) static void iop_reset(void)
 {
     SifInitRpc(0);
     while (!SifIopReset("", 0)) reset_tries++;
@@ -99,7 +110,7 @@ static void romver(char *out)
 
 /* load an embedded IRX; prints the load id and the module's own start result (a module that fails its start returns
  * MODULE_NO_RESIDENT_END = 1 and is gone): both must be fine */
-static int load(const char *name, unsigned char *p, unsigned int n)
+__attribute__((unused)) static int load(const char *name, unsigned char *p, unsigned int n)
 {
     int r = -999, id = SifExecModuleBuffer(p, n, 0, NULL, &r);
     say("  %-12s id %d, start %d%s\n", name, id, r, id < 0 || r == 1 ? "  <- FAILED" : "");
@@ -130,7 +141,21 @@ static int write_mass(char *where, unsigned int where_len)
 {
     static const char *const dev[2] = {"mass0:", "mass:"};
     int ok = 0, i, t;
-    say("USB output: loading modules\n");
+#if USB_MODE == 'A'
+    /* no loading: is a fileXio RPC server there at all? (fileXioInit would wait for one for ever) */
+    say("USB output: the launcher's drivers\n");
+    SifRpcClientData_t cd; memset(&cd, 0, sizeof cd);
+    for (t = 0; t < 30; t++) {                       /* 30 x 100 ms */
+        int b = SifBindRpc(&cd, FILEXIO_IRX, 0);
+        if (b < 0) { say("  SifBindRpc fileXio -> %d\n", b); return -1; }
+        if (cd.server) break;
+        DelayThread(100 * 1000);
+    }
+    if (!cd.server) { say("  no fileXio RPC server after 3 s: the launcher's drivers did not survive the ELF launch\n"); return -1; }
+    say("  fileXio RPC server found after %d ms\n", t * 100);
+    (void)ok;
+#else
+    say("USB output: loading wLaunchELF_ISR's modules\n");
     ok |= load("iomanX", iomanX_irx, iomanX_irx_size);
     ok |= load("fileXio", fileXio_irx, fileXio_irx_size);
     ok |= load("usbd", usbd_irx, usbd_irx_size);
@@ -138,6 +163,8 @@ static int write_mass(char *where, unsigned int where_len)
     ok |= load("bdmfs_fatfs", bdmfs_fatfs_irx, bdmfs_fatfs_irx_size);
     ok |= load("usbmass_bd", usbmass_bd_irx, usbmass_bd_irx_size);
     if (ok) say("  a module failed to load or start (above); trying anyway\n");
+    for (i = 0; i < 3; i++) { volatile int n = 0x01000000; while (n--) __asm__ volatile("nop\nnop\nnop\nnop"); }   /* wLE's delay(3) */
+#endif
     t = fileXioInit();
     say("  fileXioInit %d\n", t);
     /* poll: each name, the root (Dopen) and the file itself (open for create: a driver whose root cannot be listed still counts) */
@@ -183,9 +210,16 @@ int main(void)
     mb[5] = 0; mb[0] = 0x4D48584B; mb[1] = 1; mb[2] = 0; mb[3] = 0; mb[4] = 0;
     init_scr();
     say("kofxi hwfloat harness (" MODEL ")\n");
+#if USB_MODE == 'A'
+    say("build A: no IOP reset, no module loading (uses the launcher's USB drivers)\n");
+    SifInitRpc(0);
+    iop_modules("left by the launcher");
+#else
+    say("build B: IOP reset, then wLaunchELF_ISR's USB modules, order and delay\n");
     iop_reset();
     say("IOP reset: SifIopReset retries %d, SifIopSync waits %d\n", reset_tries, sync_tries);
     iop_modules("after reset");
+#endif
     romver(rv);
     say("ROMVER %s\n", rv);
 
