@@ -2223,3 +2223,5 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   multipliers up to 1536). Roll suite extended: n <= 2048, every mismatch recorded with the console's product bits;
   ee.py (ordered, rule hw_roll) and eefloat.c (fs = n list, unordered) return them; eefloat_test checks both on a synthetic
   record. Awaiting the second console run; the first run's record (no full list) is not used.
+- 2026-12-28: second console roll run (n <= 2048) recorded in config/eefloat_rolls.txt: 718 exceptions (fs = n 70),
+  n <= 1024 identical to the first run. native-fight: gameplay float misses 0 on practice and attract (pass).

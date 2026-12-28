@@ -1214,6 +1214,12 @@ truncate at every step). So the port keeps the float division.
     would be wrong.
 - A roll site converted straight to int then counts as covered, the mismatching products included.
 - PCSX2 plumbing run: 6288384 products per order, 0 mismatches, 165 KB.
+- **Second console run (SCPH-50000, 2026-12-28, n = 1..2048), recorded in config/eefloat_rolls.txt:**
+  - 718 exceptions (fs = n 70 at 49 n, fs = x 648, all at r = 250000/500000/750000).
+  - For n <= 1024 it matches the first run exactly (per-n counts and last r).
+  - bullet_cmdCreateEffect's pair: both orders as the model.
+  - native-fight with the record: gameplay misses 0 on both routes. No listed exception came up on either route
+    (roll exceptions 0); the roll sites count as covered.
 
 Console steps for the roll check:
 1. copy build/hwfloat/roll/hwfloat.elf to the USB stick and run it from wLaunchELF;
