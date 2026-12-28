@@ -2186,3 +2186,7 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   re-recorded against the hardware v2 result. Port rows rechecked: still verified 0x103418 0x1034A8 0x103690 0x1038A8
   0x1039E0 0x103A48 0x103CC0 0x103F78 0x104320 and the non-VU rows; now pending 0x103D90, 0x103E80 (a branch direction
   only reached through sqrt_round/mul_low FPU runs); still pending 0x103588 0x103740 0x104148 0x309CA0 0x309D70.
+- 2026-12-28: roadmap decision (user), docs/PORT-DESIGN.md decision 13: this repo is the faithful edition (decomp and PS2-exact
+  port: M1, M2 audio, M3 frame-exact fights); a separate PC Edition repo (UI, QOL, balance, netplay) follows with this repo as
+  upstream. No PC Edition features here; port design choices prefer clean hook points (input, menus, rendering options, state
+  save/restore for rollback) without touching matched C.

@@ -304,8 +304,9 @@ used by the next milestone until its level-2 or level-3 check passes.
 - **Done when**: frame-level statcheck on a recorded PCSX2 fight (a save state in a loaded fight, the same inputs) matches for every
   frame to the KO; a human-played fight at full speed.
 
-**M4 and later.** Statcheck over many recordings and all modes, then a GPU renderer, widescreen/resolution, `step_frame` and
-rollback netplay, and the 64-bit build.
+**M4 and later (this repo).** Statcheck over many recordings and all modes, and the faithful-port work that keeps it exact
+(PS2-exact floats: docs/PORT.md 'Exact floats'). GPU renderer, widescreen/resolution, `step_frame` and rollback netplay are PC
+Edition features (decision 13), built on the hook points this repo leaves.
 
 ---
 
@@ -343,3 +344,13 @@ rollback netplay, and the 64-bit build.
     pointer classification as the port's code-pointer relocations (item 11, scripts/portcensus.py) applied to the data segments too,
     plus a test that inserts padding and checks the build still runs. Prerequisite for modding and for matched-C changes that move
     code; not needed for the port, which already runs with its own layout.
+13. **Roadmap** (2026-12-28): this repo is the faithful edition: the matching decompilation and a PS2-exact port. Its milestones
+    are M1, M2 (audio) and M3 (frame-exact fights against the PS2). Afterwards a separate **PC Edition** repo (UI, quality of
+    life, balance, netplay) is built on this one as its upstream. Consequences for this repo:
+    - **No PC Edition features here**: no new UI, options the original lacks, balance changes, netplay or rollback.
+    - **Clean hook points**: where a port design choice comes up, prefer the option that leaves a clean seam for the PC Edition
+      without touching matched C. The seams are input (the libpad layer), menus (scene and menu entry points as the original
+      calls them), rendering options (the GS/renderer backend behind the GIF/GS interpreter) and state save/restore for rollback
+      (all game state in the arena, scratchpad and GS memory, plus platform state that can be listed and serialised; nothing
+      hidden in host statics that a snapshot would miss).
+    - The matched C in src/ stays as matched. Port-side behaviour lives in port/ (platform, ps2rt, sdk), as now.
