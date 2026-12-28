@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Real-hardware float harness: the PCSX2 run (docs/PORT.md 'Real-hardware float test harness').
 
-    python3 -I scripts/hwfloat/pcsx2run.py [--timeout S]
+    python3 -I scripts/hwfloat/pcsx2run.py [--timeout S] [--close] [--console]
+    (--console: run the console build instead, through its USB step, and print its screen log)
 
 Starts PCSX2 (flatpak net.pcsx2.PCSX2) on build/hwfloat/hwfloat-pcsx2.elf (the emulator build: no file output compiled in, so
 nothing can reach the emulator's memory card), then, inside the flatpak sandbox (where the PINE socket is; `flatpak enter`),
@@ -12,13 +13,13 @@ Inner mode (run by the outer one inside the sandbox): pcsx2run.py --pine OUT TIM
 """
 import os, struct, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
-MAILBOX, RESULT_BASE = 0x018FFF00, 0x01900000
+MAILBOX, RESULT_BASE, LOG_BASE = 0x018FFF00, 0x01900000, 0x01830000
 APP = 'net.pcsx2.PCSX2'
 INI = os.path.expanduser('~/.var/app/%s/config/PCSX2/inis/PCSX2.ini' % APP)
 
 def die(m): sys.stderr.write('pcsx2run.py: %s\n' % m); sys.exit(2)
 
-def inner(out, timeout):
+def inner(out, timeout, console=False):
     sys.path.insert(0, os.path.join(HERE, '..', 'fnstat')); import pine
     t0 = time.time(); p = None
     while p is None:
@@ -34,10 +35,15 @@ def inner(out, timeout):
     while True:
         st, done = p.read32(MAILBOX + 4), p.read32(MAILBOX + 16)
         if done != last: print('  cases done: %d' % done, flush=True); last = done
-        if st >= 2: break
+        if st >= (3 if console else 2): break
         if time.time() - t0 > timeout: die('timeout: state %d after %d s' % (st, timeout))
         time.sleep(2)
     if st == 5: die('the harness stopped on a bad case')
+    ln = p.read32(MAILBOX + 20)
+    if 0 < ln <= 0x10000:
+        log = p.read(LOG_BASE, (ln + 7) // 8 * 8)[:ln].decode(errors='replace').replace('\r', '\n')
+        open(out + '.screen.txt', 'w').write(log)
+        if console: print('--- screen ---\n' + '\n'.join(l for l in log.split('\n') if l.strip() and not l.strip()[0].isdigit()) + '\n--- state %d ---' % st)
     n = p.read32(MAILBOX + 12)
     b = p.read(RESULT_BASE, n)
     if b[:4] != b'KXHR': die('result at 0x%X does not start with KXHR' % RESULT_BASE)
@@ -45,7 +51,8 @@ def inner(out, timeout):
     print('read %d bytes -> %s' % (n, out))
 
 def outer(argv):
-    elf = os.path.abspath('build/hwfloat/hwfloat-pcsx2.elf')
+    console = '--console' in argv   # the console build (USB output path; no memory-card code), e.g. to test the USB stack's loading
+    elf = os.path.abspath('build/hwfloat/hwfloat.elf' if console else 'build/hwfloat/hwfloat-pcsx2.elf')
     if not os.path.exists(elf): die('%s missing: scripts/hwfloat/build.sh' % elf)
     timeout = int(argv[argv.index('--timeout') + 1]) if '--timeout' in argv else 1800
     ini = open(INI).read() if os.path.exists(INI) else ''
@@ -64,13 +71,13 @@ def outer(argv):
             if APP in l: inst = l.split()[0]
         if inst: break
     if not inst: die('PCSX2 did not start (build/hwfloat/results/pcsx2-run.log)')
-    r = subprocess.run(['flatpak', 'enter', inst, 'python3', '-I', os.path.abspath(__file__), '--pine', out, str(timeout)])
+    r = subprocess.run(['flatpak', 'enter', inst, 'python3', '-I', os.path.abspath(__file__), '--pine', out, str(timeout)] + (['--console'] if console else []))
     if '--close' in argv: subprocess.run(['flatpak', 'kill', APP]); emu.wait(timeout=30)   # the launcher alone is not the emulator
-    if r.returncode: die('inner run failed (exit %d)' % r.returncode)
+    if r.returncode or not os.path.exists(out): die('inner run failed (exit %d; flatpak enter may not pass the exit code on)' % r.returncode)
     print('next: python3 -I scripts/hwfloat/compare.py %s build/hwfloat/results/eepy.bin' % os.path.relpath(out))
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    if a[:1] == ['--pine']: inner(a[1], int(a[2]))
-    elif a and a[0] not in ('--timeout', '--close'): die(__doc__)
+    if a[:1] == ['--pine']: inner(a[1], int(a[2]), '--console' in a)
+    elif a and a[0] not in ('--timeout', '--close', '--console'): die(__doc__)
     else: outer(a)

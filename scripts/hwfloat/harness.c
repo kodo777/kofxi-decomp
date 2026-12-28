@@ -7,7 +7,7 @@
  * Result (RESULT_BASE, also written to mass:/ only: never to a memory card, slot 1 being the FMCB card): header 'KXHR', version, case count, the cases.bin hash (game sha1
  * prefix + case-list hash), model, ROMVER, then per case: id, out_len, out bytes (padded to 16).
  * Mailbox (MAILBOX), words: [0] magic 'KXHM', [1] state (1 running, 2 cases done, 3 file written, 4 no file (USB failed, or the emulator build), 5 bad case),
- * [2] unused, [3] result length, [4] cases done. The emulator build (-DNO_FILE_OUTPUT, hwfloat-pcsx2.elf) writes no file at
+ * [2] unused, [3] result length, [4] cases done, [5] length of the screen log at LOG_BASE. The emulator build (-DNO_FILE_OUTPUT, hwfloat-pcsx2.elf) writes no file at
  * all: scripts/hwfloat/pcsx2run.py reads the result over PINE, and nothing can reach the emulator's memory card.
  */
 #define NEWLIB_PORT_AWARE   /* fio/fileXio called directly; no newlib file I/O in this program */
@@ -22,6 +22,8 @@
 #include <string.h>
 #include <stdio.h>
 #include <unistd.h>
+#include <delaythread.h>
+#include <stdarg.h>
 
 #ifndef MODEL
 #define MODEL "SCPH-50000"
@@ -30,6 +32,8 @@
 #define IN_BASE     0x01810000u
 #define OUT_BASE    0x01820000u
 #define IO_MAX      0x10000u
+#define LOG_BASE    0x01830000u   /* a copy of every screen line (log_len in mailbox word 5), for reading over PINE */
+#define LOG_MAX     0x10000u
 #define MAILBOX     0x018FFF00u
 #define RESULT_BASE 0x01900000u
 #define RESULT_MAX  0x00600000u
@@ -42,6 +46,16 @@ IRX(iomanX) IRX(fileXio) IRX(usbd) IRX(bdm) IRX(bdmfs_fatfs) IRX(usbmass_bd)
 static volatile unsigned int *const mb = (volatile unsigned int *)MAILBOX;
 static unsigned char *const res = (unsigned char *)RESULT_BASE;
 static unsigned int rlen;
+
+/* screen output, also appended to the RAM log (LOG_BASE; length in mailbox word 5) */
+static void say(const char *fmt, ...)
+{
+    static char buf[256];
+    va_list ap; va_start(ap, fmt); vsnprintf(buf, sizeof buf, fmt, ap); va_end(ap);
+    scr_printf("%s", buf);
+    unsigned int n = strlen(buf), l = mb[5];
+    if (l + n <= LOG_MAX) { memcpy((char *)LOG_BASE + l, buf, n); mb[5] = l + n; }
+}
 
 static unsigned int rd32(const unsigned char *p) { return p[0] | p[1] << 8 | p[2] << 16 | (unsigned int)p[3] << 24; }
 static void put(const void *p, unsigned int n) { memcpy(res + rlen, p, n); rlen += n; while (rlen & 15) res[rlen++] = 0; }
@@ -64,39 +78,75 @@ static void romver(char *out)
     for (int i = 0; i < 16; i++) if (out[i] == '\n' || out[i] == '\r') out[i] = 0;
 }
 
+/* load an embedded IRX; prints the load id and the module's own start result (a module that fails its start returns
+ * MODULE_NO_RESIDENT_END = 1 and is gone): both must be fine */
 static int load(const char *name, unsigned char *p, unsigned int n)
 {
-    int r = 0, id = SifExecModuleBuffer(p, n, 0, NULL, &r);
-    if (id < 0) scr_printf("  module %s: error %d\n", name, id);
-    return id;
+    int r = -999, id = SifExecModuleBuffer(p, n, 0, NULL, &r);
+    say("  %-12s id %d, start %d%s\n", name, id, r, id < 0 || r == 1 ? "  <- FAILED" : "");
+    return id < 0 || r == 1 ? -1 : 0;
 }
 
-static int write_mass(const char *path)
+/* USB only (memory card slot 1 is the FMCB card: no memory-card code). The IOP was reset at start, so the harness brings its
+ * own stack: iomanX, fileXio, then BDM (bdm, its FAT driver, usbd, the USB mass-storage block driver). The stick enumerates
+ * a few seconds after usbmass_bd starts: every 250 ms for up to 15 s try mass0: then mass: (Dopen of the root, for the screen,
+ * and an open-for-create of the result file, which decides), then write in
+ * 64 KB pieces. Every return code goes on screen. */
+static int write_mass(char *where, unsigned int where_len)
 {
-    int fd = -1;
-    if (load("iomanX", iomanX_irx, iomanX_irx_size) < 0 || load("fileXio", fileXio_irx, fileXio_irx_size) < 0) return -1;
-    load("usbd", usbd_irx, usbd_irx_size); load("bdm", bdm_irx, bdm_irx_size);
-    load("bdmfs_fatfs", bdmfs_fatfs_irx, bdmfs_fatfs_irx_size); load("usbmass_bd", usbmass_bd_irx, usbmass_bd_irx_size);
-    fileXioInit();
-    for (int t = 0; t < 10 && fd < 0; t++) {          /* the stick needs a few seconds to show up */
-        sleep(1);
-        fd = fileXioOpen(path, FIO_O_WRONLY | FIO_O_CREAT | FIO_O_TRUNC, 0666);
+    static const char *const dev[2] = {"mass0:", "mass:"};
+    int ok = 0, i, t;
+    say("USB output: loading modules\n");
+    ok |= load("iomanX", iomanX_irx, iomanX_irx_size);
+    ok |= load("fileXio", fileXio_irx, fileXio_irx_size);
+    ok |= load("bdm", bdm_irx, bdm_irx_size);
+    ok |= load("bdmfs_fatfs", bdmfs_fatfs_irx, bdmfs_fatfs_irx_size);
+    ok |= load("usbd", usbd_irx, usbd_irx_size);
+    ok |= load("usbmass_bd", usbmass_bd_irx, usbmass_bd_irx_size);
+    if (ok) say("  a module failed to load or start (above); trying anyway\n");
+    t = fileXioInit();
+    say("  fileXioInit %d\n", t);
+    /* poll: each name, the root (Dopen) and the file itself (open for create: a driver whose root cannot be listed still counts) */
+    int lastd[2] = {0, 0}, lasto[2] = {0, 0}, fd = -1;
+    for (t = 0; t < 60 && fd < 0; t++) {             /* 60 x 250 ms */
+        for (i = 0; i < 2 && fd < 0; i++) {
+            char root[16]; snprintf(root, sizeof root, "%s/", dev[i]);
+            int dd = fileXioDopen(root);
+            lastd[i] = dd;
+            if (dd >= 0) fileXioDclose(dd);
+            snprintf(where, where_len, "%s/hwfloat_%s.bin", dev[i], MODEL);
+            fd = fileXioOpen(where, FIO_O_WRONLY | FIO_O_CREAT | FIO_O_TRUNC, 0666);
+            lasto[i] = fd;
+        }
+        if (fd < 0) DelayThread(250 * 1000);
     }
-    if (fd < 0) return -1;
-    int w = fileXioWrite(fd, res, rlen);
-    fileXioClose(fd);
-    return w == (int)rlen ? 0 : -1;
+    if (fd < 0) {
+        say("  no USB file after 15 s: mass0: Dopen %d, open %d; mass: Dopen %d, open %d\n", lastd[0], lasto[0], lastd[1], lasto[1]);
+        return -1;
+    }
+    say("  %s open after %d ms (fd %d)\n", where, (t - 1) * 250, fd);
+    unsigned int off = 0; int w = 0;
+    while (off < rlen) {
+        unsigned int n = rlen - off > 0x10000 ? 0x10000 : rlen - off;
+        w = fileXioWrite(fd, res + off, n);
+        if (w != (int)n) { say("  write at %u: %d of %u\n", off, w, n); break; }
+        off += n;
+    }
+    int c = fileXioClose(fd);
+    if (off == rlen && c >= 0) return 0;
+    say("  %u of %u bytes written, close -> %d\n", off, rlen, c);
+    return -1;
 }
 
 int main(void)
 {
     char rv[16];
+    mb[5] = 0; mb[0] = 0x4D48584B; mb[1] = 1; mb[2] = 0; mb[3] = 0; mb[4] = 0;
     init_scr();
-    scr_printf("kofxi hwfloat harness (" MODEL ")\n");
-    mb[0] = 0x4D48584B; mb[1] = 1; mb[2] = 0; mb[3] = 0; mb[4] = 0;
+    say("kofxi hwfloat harness (" MODEL ")\n");
     iop_reset();
     romver(rv);
-    scr_printf("ROMVER %s\n", rv);
+    say("ROMVER %s\n", rv);
 
     /* game ranges and stubs */
     const unsigned char *g = game_bin + 8;
@@ -116,11 +166,11 @@ int main(void)
     rlen = 0; put(h, 64);
 
     const unsigned char *p = c + hdr + ((stubsz + 15) & ~15u);
-    scr_printf("%u cases\n", ncases);
+    say("%u cases\n", ncases);
     for (unsigned int i = 0; i < ncases; i++) {
         unsigned int id = rd32(p), entry = rd32(p + 4), inl = rd32(p + 8), outl = rd32(p + 12);
         const unsigned char *in = p + 48;
-        if (inl > IO_MAX || outl > IO_MAX || rlen + 16 + outl > RESULT_MAX) { scr_printf("case %u: bad sizes\n", id); mb[1] = 5; for (;;) ; }
+        if (inl > IO_MAX || outl > IO_MAX || rlen + 16 + outl > RESULT_MAX) { say("case %u: bad sizes\n", id); mb[1] = 5; for (;;) ; }
         memcpy((void *)IN_BASE, in, inl);
         memset((void *)OUT_BASE, 0xCD, outl);
         FlushCache(0);
@@ -128,21 +178,21 @@ int main(void)
         unsigned int rec[4] = {id, outl, 0, 0};
         put(rec, 16); put((void *)OUT_BASE, outl);
         mb[4] = i + 1;
-        if ((i & 7) == 7 || i + 1 == ncases) scr_printf("\r  %u / %u", i + 1, ncases);
+        if ((i & 7) == 7 || i + 1 == ncases) say("\r  %u / %u", i + 1, ncases);
         p += (48 + inl + 15) & ~15u;
     }
     mb[3] = rlen; mb[1] = 2;
-    scr_printf("\ncases done, %u bytes\n", rlen);
+    say("\ncases done, %u bytes\n", rlen);
     FlushCache(0);
 
 #ifdef NO_FILE_OUTPUT
-    scr_printf("emulator build: no file written (read over PINE)\n"); mb[1] = 4; for (;;) ;
+    say("emulator build: no file written (read over PINE)\n"); mb[1] = 4; for (;;) ;
 #endif
     /* USB only: memory card slot 1 is the FMCB card on the target console, so nothing is ever written to a memory card */
-    const char *where = "mass:/hwfloat_" MODEL ".bin";
-    if (write_mass(where) == 0) { scr_printf("done: %s (%u bytes)\nYou can switch the console off.\n", where, rlen); mb[1] = 3; }
+    char where[64] = "mass:/hwfloat_" MODEL ".bin";
+    if (write_mass(where, sizeof where) == 0) { say("done: %s (%u bytes)\nYou can switch the console off.\n", where, rlen); mb[1] = 3; }
     else {
-        scr_printf("\nFAILED: could not write %s.\nNothing was written anywhere (no memory card is used).\n"
+        say("\nFAILED: could not write the result to USB (codes above; last tried %s).\nNothing was written anywhere (no memory card is used).\n"
                    "Check the stick (FAT32, MBR, front USB port) and run the ELF again.\n", where);
         mb[1] = 4;
     }

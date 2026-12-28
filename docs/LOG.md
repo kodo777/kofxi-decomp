@@ -2105,3 +2105,11 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   every full run). Negative tests: a changed edge value -> hash failure; a dropped data range -> scan failure; ee.py fsqrt at 200
   bits instead of 60 -> sqrt.s 308 -> 196, rsqrt.s 504 -> 462, VSQRT 364 -> 280 differing: the fixed 60-bit shift in ee.fsqrt
   is the small-operand sqrt bug, and it also affects VSQRT (RotMatrix*'s sin/cos path). To fix after the console run.
+- 2026-12-28: first console run (SCPH-50000, FMCB, uLaunchELF): all 102 cases ran, the USB write failed on both front ports.
+  The harness did load its own stack, but waited with sleep(1) (probably no wait at all in this program), never checked a
+  module's start result, tried only mass:, and wrote 1.9 MB in one call. Now: iomanX, fileXio, bdm, bdmfs_fatfs, usbd,
+  usbmass_bd, each with its load id and start code on screen (start 1 = the module unloaded itself); then every 250 ms for
+  up to 15 s (DelayThread) mass0: and mass: are tried (root Dopen for the screen, open-for-create of the file decides); 64 KB
+  writes; every return code shown. Still no memory-card code. Every screen line is also kept in RAM (0x01830000, length in
+  mailbox word 5) so `pcsx2run.py --console` can run the console build in PCSX2 and print it: there all six modules start
+  (code 0) and, PCSX2 having no USB stick, the poll ends after 15 s with Dopen/open -12; memory cards unchanged.
