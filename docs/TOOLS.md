@@ -474,10 +474,15 @@ members (include/actor.h, name and comment) at offsets its code uses when it wor
 full when a function is next to or calls into the com_/bullet_cmd* VMs, a pointer to it otherwise), runs one agent (NAMING_MODEL: opus
 since round 3, sonnet before; the commit trailer follows it; NAMING_TIMEOUT 1800 s,
 NAMING_TURNS 80; tools Read/Grep/Glob/Write and `fn.py info` only) that writes build/scratch/naming-ID.tsv
-(`ADDR<TAB>name<TAB>confirmed|likely|guess<TAB>reason`) and nothing else, applies the usual stray/tracked-file checks (a tracked edit ->
-exit 4, nothing applied), then `KOFXI_NAMING_APPLY=1 naming.py apply ID FILE`: each line is validated (address in the bundle and still
-unnamed, prefix_camelCase, not reserved, name unused), renamed with `fn.py rename --no-split`, then one make split + make verify; MATCH ->
-commit `naming: bundle ID (subsystem): n renamed, m rejected`, else every touched file is restored and the bundle is marked failed. Result
+(`ADDR<TAB>name<TAB>confirmed|likely<TAB>evidence<TAB>reason`, or `ADDR<TAB>skip<TAB><TAB><TAB>what is missing`; format since the
+readability-tier approval of 2026-12-28) and nothing else, applies the usual stray/tracked-file checks (a tracked edit -> exit 4,
+nothing applied), then `KOFXI_NAMING_APPLY=1 naming.py apply ID FILE`: each line is validated (address in the bundle and still unnamed,
+confidence confirmed or likely (no guess: a skip line instead), at least one evidence item `string:` `caller:` `member:` `table:` `task:`
+`pattern:` `trace:` separated by ` ; ` (a caller: must name one of the function's callers, a pattern: an existing function, a trace: a
+function the runtime trace saw run), prefix_camelCase, not reserved, name unused), renamed with `fn.py rename --no-split`, then one make
+split + make verify; MATCH -> commit `naming: UNIT[, UNIT...] (bundle ID, subsystem): n renamed, m rejected, k skipped` (the evidence of
+each name in the body and in the result file), else every touched file is restored and the bundle is marked failed. Each function's
+context carries its runtime trace line when build/trace/fntrace.tsv exists (Runtime trace below). Result
 per bundle: build/naming/ID.result.txt. `naming.py status` counts bundles; `naming.py build` adds the next round (functions still unnamed and not in a
 todo bundle) as new bundles numbered after the highest id, keeping every existing row and its build/naming/ files. Tested by test-batch scenarios `naming` and `namingedit`.
 Persisted per name (2026-11-30): the confidence in calib/symbols.tsv (column 3, written by fn.py rename) and the agent's reason as
@@ -494,6 +499,61 @@ scripts/naming.py (it goes into every bundle's context):
 - scene_change(fn, task) only sets task->fn, so handlers are task states: <stem>Task = the function given to task_create; <stem>Loop =
   a later per-frame state; <stem>Exit = the last state; other states <stem><Phase>; <stem>Init / <stem>Release = direct calls, never
   states; creators <prefix>_create<Thing>Task (result_createTask).
+
+## Runtime trace (scripts/fntrace.py; 2026-12-29)
+The naming tier's `trace:` evidence. `fntrace.py run` builds a probe binary (port/tools/probe.c, scripts/probegen.py) of every matched
+function still named FUN_/func_ in game code in build/port-trace/ (names the probe build refuses, static or struct by value, are dropped
+and listed), runs the practice and attract routes from boot (native_fight.sh's pads; practice: title, menus, character select, a Practice
+fight, frames to 6790; attract: title and the attract demo's CPU fight, frames to 4410) with PORT_PROBE_TRACE (every probed call counted
+per function and caller return address, first and last frame; no captures) and writes build/trace/fntrace.tsv (local, never in git:
+addr, name, route, calls, first, last, callers by count). `fntrace.py show ADDR` prints a function's line. naming.py context adds it per
+function ("not reached on the routes" when probed and never called). About 22 min (the probe build of ~400 names is most of it). Run it
+in the checkout the nightly uses after new functions are matched or renamed (the file is per checkout).
+probegen since 2026-12-29: a definition that calls itself or takes its own address keeps a prototype under the original name; the
+trampoline copies only the argument words the function takes (a 64-bit one two, variadic 32) into a zeroed buffer in its own frame and
+passes that to probe.c and the real call (32 words read past the arguments ran off the top of a thread's stack: FUN_001a7b70, frame 151).
+
+## Struct layout rows (config/struct_layout.tsv, scripts/layoutcheck.py; 2026-12-29)
+`TYPE<TAB>FIELD<TAB>OFFSET<TAB>SIZE` (hex) for struct fields the code relies on, append only (`layoutcheck.py add TYPE FIELD` takes the
+values from the header). Checked three ways: `layoutcheck.py model` against scripts/struct_ranges.py's model of include/*.h
+(build/struct_members.tsv); CodeWarrior compiles `layoutcheck.py gen`'s assertion file (one negative-array typedef per row) before
+slps.elf is linked (build/layout/mwcc.ok, through scripts/gap.sh: a wrong row is an "illegal constant expression"); the port build
+compiles it with the game units' rule (GAMECPP, LONGFIX: long is 8 bytes, -malign-double) before kofxi is linked
+(build/port/layout.ok). Two seed rows (Actor.posY, Task.fn).
+
+## Struct tier (scripts/structtier.py, `batch.sh --tier struct`; 2026-12-29)
+Raw-offset accesses in matched C (`*(int *)(o + 0x238)`, `((short *)(p + 8))[i]`) replaced with struct fields, one source file per item,
+the code byte-identical (prompt approved 2026-12-28). `structtier.py build` writes config/struct_items.tsv (id, unit, accesses, status
+todo|done|nochange|failed, converted, note): one item per matched unit (every queue function in it matched, no nonmatching/ attempt, no
+INCLUDE_ASM, no port_verified/port_pending row) with at least 3 raw accesses, 3..80 accesses first by count, bigger units after (253
+items). Per item batch.sh writes the context (`structtier.py context ID` -> build/structtier/ID.md: the rules; every access with its
+line, type, base and offset; candidate structs of include/*.h whose size covers the largest offset, with their members at those
+offsets; the current layout rows; the other users: every raw access in src/ with the same access type and offset; the source), runs one
+agent (READ_MODEL opus, READ_TIMEOUT 3600 s, READ_TURNS 150; tools Read/Grep/Glob/Edit/Write, `fn.py check`/`info`, `make verify`,
+`layoutcheck.py add`/`model`), then `KOFXI_TIER_APPLY=1 structtier.py gate ID PRE`: only src/UNIT.c, the item's candidate headers and
+appended layout rows may change; fewer raw accesses than at PRE; then layoutcheck model, make verify MATCH (with the CodeWarrior layout
+check), structguard, passthrough census --check (portstale too), the port build (gcc layout check) and native-fight. Pass -> commit
+`struct: UNIT N accesses -> fields`; otherwise every touched file is restored and only the item's status is committed (`struct: UNIT
+item ID failed|nochange (...)`). An agent interrupted by a timeout or usage limit: its edits restored, the item stays todo. Result per
+item: build/structtier/ID.result.txt. TIER_NATIVE=0 / TIER_PORT=0 skip native-fight / the port build (test-batch.sh only).
+
+## Permclean tier (scripts/permcleantier.py, `batch.sh --tier permclean`; 2026-12-29)
+One function of docs/PERM-CLEANUP.md per item rewritten as plain C, byte-identical (prompt approved 2026-12-28). `permcleantier.py peek`
+takes the worst-scoring row with artifacts, not done, in a matched unit (as the struct tier), not tried before (config/permclean_attempts.tsv:
+addr, name, date, result, note). Context (build/permclean/ADDR.md): the rules, each artifact with its line, the function, three done
+functions' permclean comments as examples. Same agent setup as the struct tier (no layoutcheck). Gate: only src/UNIT.c, and in it only the
+function and the comments directly above it (the rest of the file compared with the function cut out); a `/* permclean: ... */` comment
+at the function; fn.py check MATCH, make verify MATCH, census, port build, native-fight. Pass -> docs/PERM-CLEANUP.md regenerated, commit
+`permclean: UNIT NAME (ADDR)`; otherwise the unit restored and the try committed (`permclean: UNIT NAME (ADDR) failed (...)`).
+
+## Readability tiers at night (overnight.sh; 2026-12-29)
+After the naming and member naming phases overnight.sh runs `--tier struct` then `--tier permclean`, each up to tonight's cap:
+NAMING_NIGHT (1 bundle = 40 names), STRUCT_NIGHT (5 files), PERMCLEAN_NIGHT (5 functions); the user's start values, raised only after a
+review of the first morning's commits. A cap counts this overnight run's `<tier>: ` commits since its start (restarts after a usage limit
+keep the count). A tier at its cap counts as empty for the permuter-only fallback. Every commit of a tier starts with `<tier>: `, so a
+night can be reverted per tier (`git log --since=... --grep '^struct: '`). Tested by test-batch scenario group `readtier` (struct: a
+code-identical conversion committed, a breaking one and an edit outside the item restored; permclean: a comment-only rewrite committed,
+an edit outside the function restored) and `naming` (evidence rules).
 
 ## .gitignore guard (scripts/ignoreguard.sh; 2026-12-09)
 The ignore rules are what keeps the ELF, ISO, game data dumps (build/scripts/), extracted assets, asm/, PCSX2 .pnach files and the

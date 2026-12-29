@@ -2228,3 +2228,11 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
 - 2026-12-28: native-fight step 3, a constructed roll: the probe build forces a recorded console roll exception at
   bullet_cmdSetVarRandom (n 541, r 909427: console 491, model 492); port and ee.py both store 491, nativediff same;
   the EEFLOAT_ROLLS=none control differs.
+- 2026-12-29: readability tiers implemented after the user's approval of 2026-12-28 (with changes): naming evidence (at least
+  one of string/caller/member/table/task/pattern/trace, confirmed|likely, skip lines; commit `naming: UNIT ... (bundle ...)`),
+  runtime trace (scripts/fntrace.py, probe.c PORT_PROBE_TRACE: 403 unnamed functions probed, 157 reached on attract), struct
+  tier (scripts/structtier.py, 253 items; layout rows config/struct_layout.tsv checked by CodeWarrior, gcc and the header
+  model), permclean tier (scripts/permcleantier.py); both gated (make verify, layout, census, port build, native-fight),
+  `<tier>: UNIT` commits; overnight caps 1 naming bundle, 5 struct files, 5 permclean functions per night. probegen fixes:
+  self-referencing definitions keep a prototype; the trampoline copies only the argument words (stack-top crash). 31 new
+  naming bundles (n124-n154). test-batch group readtier; naming scenario updated.
