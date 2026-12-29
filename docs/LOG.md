@@ -2236,3 +2236,8 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   `<tier>: UNIT` commits; overnight caps 1 naming bundle, 5 struct files, 5 permclean functions per night. probegen fixes:
   self-referencing definitions keep a prototype; the trampoline copies only the argument words (stack-top crash). 31 new
   naming bundles (n124-n154). test-batch group readtier; naming scenario updated.
+- 2026-12-29: full test-batch on readtiers: one failure, the overnight "all tiers empty" scenario (it emptied only the tiers it named;
+  the new struct/permclean tiers were open). Now config/nightly_tiers.tsv is the one tier list (tier, peek, cap variable, test-only
+  empty command): overnight.sh's all_empty and its log line read it, the scenario empties every row by its own command, and a check
+  fails if the list and `batch.sh --tier` disagree. The run ended 80 s under the 2 h cap: the default cap is now 3 h, and the
+  real-tree checks (port determinism, native fight, port guard) run in the background from the start (user approval 2026-12-29).
