@@ -1,0 +1,10 @@
+# nightly tiers (scripts/overnight.sh all_empty; test-batch "all tiers empty" scenario). One row per tier batch.sh --tier accepts
+# (plus todo); test-batch checks the two lists agree. Tab-separated: tier, peek (prints `none` when the tier is empty), cap's
+# variable in overnight.sh (`-`: no nightly cap), empty (test worktree only: a command that leaves the tier with nothing to do).
+todo	python3 -I scripts/fn.py peek	-	python3 -I scripts/tb_tierstub.py queue-skip todo
+retry	python3 -I scripts/fn.py peek --tier retry	-	python3 -I scripts/tb_tierstub.py queue-skip retry
+parked	python3 -I scripts/fn.py peek --tier parked	-	printf '# test: phase done\nonly\n' > config/parked_order.txt
+naming	python3 -I scripts/naming.py peek	NAMING_NIGHT	sed -i 's/\ttodo\t/\tdone\t/' config/naming_bundles.tsv
+members	python3 -I scripts/membername.py peek	-	sed -i 's/\ttodo\t/\tdone\t/' config/member_bundles.tsv
+struct	python3 -I scripts/structtier.py peek	STRUCT_NIGHT	sed -i 's/\ttodo\t/\tdone\t/' config/struct_items.tsv
+permclean	python3 -I scripts/permcleantier.py peek	PERMCLEAN_NIGHT	python3 -I scripts/tb_tierstub.py permclean-tryall

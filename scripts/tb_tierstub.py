@@ -9,6 +9,8 @@
   tb_tierstub.py struct-break CTX         the same, the field 4 bytes further on: different code (make verify fails)
   tb_tierstub.py permclean-ok CTX         a `/* permclean: ... */` comment above the function of CTX (nothing else)
   tb_tierstub.py permclean-outside CTX    the comment, and a line appended after the function (outside it: the gate rejects)
+  tb_tierstub.py queue-skip STATUS        every docs/QUEUE.md row with STATUS (todo, retry) becomes `skip` (config/nightly_tiers.tsv)
+  tb_tierstub.py permclean-tryall         every open permclean function recorded as tried (`skip`) (config/nightly_tiers.tsv)
 """
 import os, re, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R)
@@ -58,6 +60,19 @@ def permclean(ctx, outside):
     open(p, 'w').write(s)
 
 
+def queue_skip(st):
+    L = open('docs/QUEUE.md').read().split('\n')
+    for i, l in enumerate(L):
+        c = [x.strip() for x in l.split('|')]
+        if len(c) > 9 and c[1].isdigit() and c[8] == st: c[8] = 'skip'; L[i] = ' | '.join(c).strip()
+    open('docs/QUEUE.md', 'w').write('\n'.join(L))
+
+
+def permclean_tryall():
+    import permcleantier as T
+    for r in T.rows(): T.record(r[2], r[3], 'skip', 'test: tier emptied')
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a == ['struct-pick']: sys.exit(struct_pick())
@@ -65,4 +80,6 @@ if __name__ == '__main__':
     elif len(a) == 2 and a[0] == 'struct-break': struct_edit(a[1], 4)
     elif len(a) == 2 and a[0] == 'permclean-ok': permclean(a[1], False)
     elif len(a) == 2 and a[0] == 'permclean-outside': permclean(a[1], True)
+    elif len(a) == 2 and a[0] == 'queue-skip': queue_skip(a[1])
+    elif a == ['permclean-tryall']: permclean_tryall()
     else: print(__doc__, file=sys.stderr); sys.exit(2)

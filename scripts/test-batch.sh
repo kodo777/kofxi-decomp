@@ -1167,21 +1167,19 @@ if [ -f "$BASE/pq.save" ]; then mv "$BASE/pq.save" build/permuter_queue.tsv; els
 if [ -f "$BASE/pt.bak" ]; then mv "$BASE/pt.bak" $PT; else rm -f $PT; fi
 fi  # permute
 if tb_group overnight; then
-# overnight.sh: every tier empty (no todo/retry rows, parked phase done: an `only` order file listing no row, naming and member bundles done)
+# overnight.sh: every tier empty (config/nightly_tiers.tsv; the parked one: an `only` order file listing no row)
 # with time left on the cap -> permuter only until the cap (stub worker), no Claude call, exit 0
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv "$BASE/fw.log"
-python3 -I - <<'PY2'
-L = open('docs/QUEUE.md').read().split('\n')
-for i, l in enumerate(L):
-    c = [x.strip() for x in l.split('|')]
-    if len(c) > 9 and c[1].isdigit() and c[8] in ('todo', 'retry'): c[8] = 'skip'; L[i] = ' | '.join(c).strip()
-open('docs/QUEUE.md', 'w').write('\n'.join(L))
-PY2
-for f in config/naming_bundles.tsv config/member_bundles.tsv; do [ -f $f ] && sed -i 's/\ttodo\t/\tdone\t/' $f; done   # a queued naming round (e.g. n103-n123) is not 'empty'
-printf '# test: phase done\nonly\n' > config/parked_order.txt; git add config/parked_order.txt docs/QUEUE.md config/naming_bundles.tsv config/member_bundles.tsv; git commit -qm "test: no todo/retry rows, parked phase done (only, no rows), naming/member bundles done"
+# every tier of config/nightly_tiers.tsv (the list overnight.sh's all_empty reads) emptied by its own `empty` command: no tier named here
+TL=config/nightly_tiers.tsv; tiers=$(grep -v '^#' $TL | cut -f1 | sort | paste -sd' ')
+bt=$(sed -n 's/.*usage: scripts\/batch.sh --tier \([a-z|]*\) N.*/\1/p' scripts/batch.sh | head -1 | tr '|' '\n' | sort | paste -sd' ')
+[ -n "$bt" ] && [ "$bt" = "$tiers" ] && ok "tier list: $TL has every tier batch.sh --tier accepts ($tiers)" || bad "tier list: $TL has '$tiers', batch.sh --tier accepts '$bt'"
+ebad=; while IFS=$'\t' read -r t pk cap em; do case $t in ''|'#'*) continue;; esac; eval "$em" </dev/null || ebad="$ebad $t"; done < $TL
+[ -z "$ebad" ] || bad "tier list: empty command failed for:$ebad"
+git add -u; nf=$(git ls-files -o --exclude-standard -- config docs); [ -n "$nf" ] && git add -- $nf; git commit -qm "test: every tier of $TL emptied (its empty command)"
 printf 'zero\nzero\n' > "$BASE/actions"; echo "scenario overnight all tiers empty (stub worker, 20 s permuter-only)"; t0=$(date +%s)
-EMP="$(python3 -I scripts/fn.py peek) $(python3 -I scripts/fn.py peek --tier retry) $(python3 -I scripts/fn.py peek --tier parked) $(python3 -I scripts/naming.py peek) $(python3 -I scripts/membername.py peek)"
-[ "$EMP" = "none none none none none" ] || bad "all-empty setup: peeks are '$EMP' (todo retry parked naming members), not all none"
+EMP=; while IFS=$'\t' read -r t pk cap em; do case $t in ''|'#'*) continue;; esac; v=$(eval "$pk" </dev/null); [ "$v" = none ] || EMP="$EMP $t=$v"; done < $TL
+[ -z "$EMP" ] && ok "all-empty setup: every tier's peek is none ($tiers)" || bad "all-empty setup: not empty:$EMP"
 PPH0=$(cat config/parked_phase.txt)
 out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 PERMUTE_ONLY_MAX=20 PERMUTE_WORKER="$BASE/bin/fakeworker" PARKED_PHASE_DAYS=0 T scripts/overnight.sh 3 2>&1); rc=$?
 # rule 3 with PARKED_PHASE_DAYS=0: an automatic phase is tried once, opens no row (the `only` order file lists none) and is put back

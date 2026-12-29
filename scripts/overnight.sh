@@ -71,11 +71,18 @@ cap_left() { local c; c=$(night_count "$1"); echo $(( $2 - c )); }
 tier_open() {   # tier_open TIER TOOL CAP: items left and tonight's cap not reached
   [ "$(python3 -I "$2" peek)" != none ] && [ "$(cap_left "$1" "$3")" -gt 0 ]
 }
-all_empty() {   # every tier empty (or at tonight's cap): nothing for Claude to do until a new phase, new bundles or the next night
-  [ "$(python3 -I scripts/fn.py peek)" = none ] && [ "$(python3 -I scripts/fn.py peek --tier retry)" = none ] && [ "$(python3 -I scripts/fn.py peek --tier parked)" = none ] \
-    && ! tier_open naming scripts/naming.py "$NAMING_NIGHT" && [ "$(python3 -I scripts/membername.py peek)" = none ] \
-    && ! tier_open struct scripts/structtier.py "$STRUCT_NIGHT" && ! tier_open permclean scripts/permcleantier.py "$PERMCLEAN_NIGHT"
+all_empty() {   # every tier of config/nightly_tiers.tsv empty (or at tonight's cap): nothing for Claude to do until a new phase, new bundles or the next night
+  local t pk cap em
+  [ -f config/nightly_tiers.tsv ] || { log "config/nightly_tiers.tsv missing: tiers not known, not treated as empty"; return 1; }
+  while IFS=$'\t' read -r t pk cap em; do
+    case $t in ''|'#'*) continue;; esac
+    [ "$(eval "$pk" </dev/null)" = none ] && continue
+    [ "$cap" != - ] && [ "$(cap_left "$t" "${!cap}")" -le 0 ] && continue
+    return 1
+  done < config/nightly_tiers.tsv
+  return 0
 }
+tier_names() { grep -v '^#' config/nightly_tiers.tsv 2>/dev/null | cut -f1 | paste -sd, | sed 's/,/, /g'; }
 # items the newest batch summary started ([i/N] lines)
 items_run() { grep -c '^\[[0-9]*/[0-9]*\] 0x' "$(ls -t logs/batch-*.txt 2>/dev/null | head -1)" 2>/dev/null || echo 0; }
 while :; do
@@ -134,7 +141,7 @@ while :; do
       else git checkout -q -- config/parked_phase.txt; log "automatic parked phase: no row would be reopened (none with a gain), phase $old kept"; fi
     else log "automatic parked phase: $am"; fi
   fi
-  if [ "$code" -eq 0 ] && [ $(( $(date +%s) - START )) -lt "$MAX_RUNTIME" ] && all_empty; then permute_rest "every tier empty or at tonight's cap (todo, retry, parked phase $(python3 -I scripts/fn.py parked-phase), naming, members, struct, permclean) with time left on the cap"; break; fi
+  if [ "$code" -eq 0 ] && [ $(( $(date +%s) - START )) -lt "$MAX_RUNTIME" ] && all_empty; then permute_rest "every tier empty or at tonight's cap ($(tier_names); parked phase $(python3 -I scripts/fn.py parked-phase)) with time left on the cap"; break; fi
   [ "$code" -eq 7 ] || { log "stopping: exit $code (0 = done; anything but 7 needs a look)"; break; }
   if [ "$restarts" -ge "$MAX_RESTARTS" ]; then log "stopping: $MAX_RESTARTS restarts used"; break; fi
   ilog=$(ls -t logs/2*.txt 2>/dev/null | grep -v '\.verify$' | head -1)   # the newest item log (a function, naming bundle, struct or permclean item)
