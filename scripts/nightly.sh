@@ -13,8 +13,8 @@
 set -u
 cd "$(dirname "$0")/.." || exit 1
 # permuter turn lengths (hours, decimals allowed; batch.sh/permute_all.sh defaults 0.5 and 2): passed into the unit when set,
-# e.g. PERM_PARKED_H=1 make nightly-start
-PENV=(); for v in PERM_PARKED_H PERM_PARKED_H2; do x=${!v:-}; [ -z "$x" ] && continue
+# e.g. PERM_PARKED_H=1 make nightly-start; the readability tiers' nightly caps the same way (STRUCT_NIGHT=5 make nightly-start)
+PENV=(); for v in PERM_PARKED_H PERM_PARKED_H2 NAMING_NIGHT STRUCT_NIGHT PERMCLEAN_NIGHT; do x=${!v:-}; [ -z "$x" ] && continue
   [[ "$x" =~ ^[0-9]+(\.[0-9]+)?$ ]] || { echo "$v must be a number of hours (got '$x')"; exit 2; }; PENV+=(--setenv=$v="$x"); done
 UNIT=kofxi-batch; PUNIT=kofxi-permute
 TOKENF=${KOFXI_CLAUDE_ENV:-$HOME/.config/kofxi/claude.env}   # optional: CLAUDE_CODE_OAUTH_TOKEN=<token from `claude setup-token`>, mode 600

@@ -3,7 +3,7 @@
 # Loops `scripts/batch.sh N`; each round first runs `batch.sh --tier retry N` when retry rows exist, then `batch.sh <rest of N>` (todo), then,
 # once todo and retry are empty, `batch.sh --tier parked <rest>` (parked phase), and when that is done too `batch.sh --tier naming <rest>`,
 # then `batch.sh --tier members <rest>` (struct member names), then `--tier struct` and `--tier permclean` (readability tiers, each
-# up to tonight's cap: NAMING_NIGHT 1 bundle, STRUCT_NIGHT 5 files, PERMCLEAN_NIGHT 5 functions). On exit 7 (usage limit) it parses "resets [Mon D, ]H[:MM]am|pm (Australia/Melbourne)" from the newest item log,
+# up to tonight's cap: NAMING_NIGHT 1 bundle, STRUCT_NIGHT 0 files (held until its files are consolidated), PERMCLEAN_NIGHT 5 functions). On exit 7 (usage limit) it parses "resets [Mon D, ]H[:MM]am|pm (Australia/Melbourne)" from the newest item log,
 # sleeps until 5 minutes after that time, and restarts. Exit 10 (claude sign-in/auth failure, scripts/authcheck.py) stops at once with a loud line: no sleep, no restart.
 # If that time is past the runtime cap (e.g. the weekly limit), it does not stop: it keeps
 # the permuter worker on the parked tier until the cap (scripts/permute_only.sh, no Claude calls; the next pre-flight ports score-0 results).
@@ -65,7 +65,8 @@ permute_rest() {
 # readability tiers' per-night caps (user decision 2026-12-28: start small, raise after the first morning's review): naming
 # bundles (40 names each), struct files, permclean functions. Counted as this run's `<tier>: ` commits since START, so a
 # restart after a usage limit keeps the night's count.
-NAMING_NIGHT=${NAMING_NIGHT:-1}; STRUCT_NIGHT=${STRUCT_NIGHT:-5}; PERMCLEAN_NIGHT=${PERMCLEAN_NIGHT:-5}
+# STRUCT_NIGHT 0 (user decision 2026-12-29): the struct tier waits until the files it works on are consolidated (docs/CONSOLIDATION.md)
+NAMING_NIGHT=${NAMING_NIGHT:-1}; STRUCT_NIGHT=${STRUCT_NIGHT:-0}; PERMCLEAN_NIGHT=${PERMCLEAN_NIGHT:-5}
 night_count() { git log --since="@$START" --format=%s | grep -c "^$1: "; }
 cap_left() { local c; c=$(night_count "$1"); echo $(( $2 - c )); }
 tier_open() {   # tier_open TIER TOOL CAP: items left and tonight's cap not reached
