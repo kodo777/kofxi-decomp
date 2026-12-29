@@ -512,6 +512,14 @@ in the checkout the nightly uses after new functions are matched or renamed (the
 probegen since 2026-12-29: a definition that calls itself or takes its own address keeps a prototype under the original name; the
 trampoline copies only the argument words the function takes (a 64-bit one two, variadic 32) into a zeroed buffer in its own frame and
 passes that to probe.c and the real call (32 words read past the arguments ran off the top of a thread's stack: FUN_001a7b70, frame 151).
+Scenes and input (2026-12-29, user request): the probe also counts calls per (function, scene), g_sceneId at the call, with the
+number of active frames and up to 16 spans of consecutive frames (more counted), and samples g_sceneId every frame (port_probe_frame)
+for the scene timeline. fntrace.py writes build/trace/fnscenes.tsv, build/trace/scenes.tsv and build/trace/fnsummary.tsv (every
+probed function's line; `fntrace.py summary` rewrites it). The line adds, per route, the scenes a function ran in (the label from the
+local analysis/notes/SCENES.md where present): "1 call on each of N active frames (range a-b, S spans)" or "N calls on F active
+frames, x per active frame (...)", "active on every frame of the scene" only when it was (from the per-frame timeline; at >= 95%
+"active on F of the scene's S frames"), and `input: k of m spans start within 8 frames of a scripted press (buttons)` when at least
+3 spans and 60% of them follow a press of the route's pad script. naming.py's context describes these fields for `trace:` items.
 
 ## Struct layout rows (config/struct_layout.tsv, scripts/layoutcheck.py; 2026-12-29)
 `TYPE<TAB>FIELD<TAB>OFFSET<TAB>SIZE` (hex) for struct fields the code relies on, append only (`layoutcheck.py add TYPE FIELD` takes the

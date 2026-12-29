@@ -56,28 +56,69 @@ static void init(void)
 }
 
 /* PORT_PROBE_TRACE=FILE (scripts/fntrace.py, the naming tier's runtime evidence): every probed call counted per (function,
-   caller's return address), with its first and last frame; FILE written at exit: `idx<TAB>name<TAB>ra<TAB>calls<TAB>first<TAB>last`.
+   caller's return address), with its first and last frame; FILE written at exit: `idx<TAB>name<TAB>ra<TAB>calls<TAB>first<TAB>last`,
+   then the per-scene lines `S<TAB>idx<TAB>name<TAB>scene<TAB>calls<TAB>frames<TAB>more<TAB>spans` and `T<TAB>frame<TAB>scene` (every change of g_sceneId, sampled each frame once tracing has started).
    No captures unless PORT_PROBE_DIR is set too. */
 #define TR_N (1u << 16)
 struct tr { unsigned int idx, ra, n, first, last; };
 static struct tr *trt; static const char *trpath; static int trinit; static unsigned int trused;
+/* per (function, scene: g_sceneId at the call): calls, distinct frames, and up to TS_SP spans of consecutive frames (`more`: spans
+   past those, counted); and the scene timeline (ts_frame: g_sceneId sampled every frame). Lines `S` and `T`. */
+extern unsigned short g_sceneId;
+#define TS_N (1u << 15)
+#define TS_SP 16
+struct ts { unsigned int idx, scene, n, frames, lastf, nsp, more, sp[2 * TS_SP]; };
+static struct ts *tst; static unsigned int tsused;
+#define TT_N 4096
+static unsigned int ttf[TT_N], tts[TT_N], ttn; static unsigned int tscene = 0xFFFFFFFFu;
+static void ts_note(unsigned int idx)
+{
+    unsigned int sc = g_sceneId, f = port_frames;
+    unsigned int h = ((idx * 0x9E3779B1u) ^ (sc * 0xC2B2AE35u)) & (TS_N - 1);
+    while (tst[h].n && (tst[h].idx != idx || tst[h].scene != sc)) h = (h + 1) & (TS_N - 1);
+    struct ts *e = &tst[h];
+    if (!e->n) { if (tsused >= TS_N - TS_N / 8) return; tsused++; e->idx = idx; e->scene = sc; }
+    if (!e->n || f != e->lastf) {
+        int cont = e->n && f == e->lastf + 1;            /* the frame after the last one seen: the same span */
+        e->frames++;
+        if (cont && e->sp[2 * e->nsp - 1] == e->lastf) e->sp[2 * e->nsp - 1] = f;   /* extends the last stored span */
+        else if (!cont) { if (e->nsp < TS_SP) { e->sp[2 * e->nsp] = e->sp[2 * e->nsp + 1] = f; e->nsp++; } else e->more++; }
+        e->lastf = f;                                     /* (cont in an overflow span: nothing to store) */
+    }
+    e->n++;
+}
+static void ts_frame(void)   /* every frame (port_probe_frame): the scene timeline, independent of which functions are probed */
+{
+    unsigned int sc = g_sceneId;
+    if (sc != tscene) { tscene = sc; if (ttn < TT_N) { ttf[ttn] = port_frames; tts[ttn] = sc; ttn++; } }
+}
 static void tr_write(void)
 {
     FILE *f = fopen(trpath, "w");
     if (!f) { port_log("probe: cannot write %s", trpath); return; }
     for (unsigned int i = 0; i < TR_N; i++)
         if (trt[i].n) fprintf(f, "%u\t%s\t0x%X\t%u\t%u\t%u\n", trt[i].idx, port_probe_names[trt[i].idx], trt[i].ra, trt[i].n, trt[i].first, trt[i].last);
+    for (unsigned int i = 0; i < TS_N; i++) {
+        struct ts *e = &tst[i];
+        if (!e->n) continue;
+        fprintf(f, "S\t%u\t%s\t0x%X\t%u\t%u\t%u\t", e->idx, port_probe_names[e->idx], e->scene, e->n, e->frames, e->more);
+        for (unsigned int k = 0; k < e->nsp; k++) fprintf(f, "%s%u-%u", k ? "," : "", e->sp[2 * k], e->sp[2 * k + 1]);
+        fputc('\n', f);
+    }
+    for (unsigned int k = 0; k < ttn; k++) fprintf(f, "T\t%u\t0x%X\n", ttf[k], tts[k]);
     fclose(f);
+}
+static void tr_init(void)   /* at the first probed call or the first frame, whichever comes first */
+{
+    trinit = 1; trpath = getenv("PORT_PROBE_TRACE");
+    if (trpath) {
+        if (!(trt = calloc(TR_N, sizeof *trt)) || !(tst = calloc(TS_N, sizeof *tst))) { port_log("probe: out of memory"); exit(2); }
+        atexit(tr_write); port_log("probe: tracing %u functions to %s", port_probe_count, trpath);
+    }
 }
 static void tr_note(unsigned int idx, unsigned int ra)
 {
-    if (!trinit) {
-        trinit = 1; trpath = getenv("PORT_PROBE_TRACE");
-        if (trpath) {
-            if (!(trt = calloc(TR_N, sizeof *trt))) { port_log("probe: out of memory"); exit(2); }
-            atexit(tr_write); port_log("probe: tracing %u functions to %s", port_probe_count, trpath);
-        }
-    }
+    if (!trinit) tr_init();
     if (!trt) return;
     unsigned int h = ((idx * 0x9E3779B1u) ^ (ra * 0x85EBCA6Bu)) & (TR_N - 1);
     while (trt[h].n && (trt[h].idx != idx || trt[h].ra != ra)) h = (h + 1) & (TR_N - 1);
@@ -86,6 +127,7 @@ static void tr_note(unsigned int idx, unsigned int ra)
         trused++; trt[h].idx = idx; trt[h].ra = ra; trt[h].first = port_frames;
     }
     trt[h].n++; trt[h].last = port_frames;
+    ts_note(idx);
 }
 
 int port_probe_enter(unsigned int idx, const unsigned int *args) __attribute__((used));
@@ -131,6 +173,8 @@ int port_probe_enter(unsigned int idx, const unsigned int *args)
 extern int bullet_cmdSetVarRandom(unsigned short *p, char *b);
 void port_probe_frame(void)
 {
+    if (!trinit) tr_init();
+    if (tst) ts_frame();
     static int parsed; static unsigned int rf, rn, rr, ri; static int on;
     if (!parsed) {
         const char *e = getenv("PORT_ROLLTEST");

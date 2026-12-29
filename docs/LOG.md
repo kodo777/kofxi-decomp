@@ -2236,3 +2236,7 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   `<tier>: UNIT` commits; overnight caps 1 naming bundle, 5 struct files, 5 permclean functions per night. probegen fixes:
   self-referencing definitions keep a prototype; the trampoline copies only the argument words (stack-top crash). 31 new
   naming bundles (n124-n154). test-batch group readtier; naming scenario updated.
+- 2026-12-29: runtime trace with scenes and input (branch fntrace-scenes): per (function, scene) calls, active frames and spans,
+  a per-frame g_sceneId timeline, and the link to the routes' scripted pad presses; wording "1 call on each of N active frames
+  (range a-b)" (user correction: never readable as every frame), "active on every frame of the scene" only when the timeline shows
+  it. Full run: 403 probed, 173 reached on practice, 157 on attract; the scene timeline matches the CRI log's (m2-audio).
