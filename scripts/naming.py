@@ -208,7 +208,8 @@ def context(bid):
            '  object script ops g_opTable / bullet_cmd*). %s' % ('It is included in full at the end of this file.' if near_com else 'Read it if a function touches these.'),
            '- Other docs worth a look when relevant: docs/ACTOR-CENSUS.md, docs/SCENES.md if present, and src/ around the neighbours.',
            '- trace (where given): the port ran the routes with this function probed (scripts/fntrace.py): calls, first and last frame and',
-           '  the callers that called it; in [...] the scenes it ran in (g_sceneId, with a label where one is known), calls per frame, its',
+           '  the callers that called it; in [...] the scenes it ran in (g_sceneId; a quoted label is from the notes and unverified: a hint',
+           '  only, never the evidence by itself: cite the scene id and what the function does there), calls per active frame, its',
            '  spans of consecutive frames, `active on every frame of the scene` (from a per-frame scene timeline), and `input:` when its spans start just after the route\'s scripted',
            '  pad presses (buttons listed). Cite these in a `trace:` item (e.g. `trace:every frame of scene 0x303 GAME PLAY`). `not reached`',
            '  means it never ran on those routes (it may still run elsewhere).', '']

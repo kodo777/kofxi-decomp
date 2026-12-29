@@ -516,7 +516,7 @@ Scenes and input (2026-12-29, user request): the probe also counts calls per (fu
 number of active frames and up to 16 spans of consecutive frames (more counted), and samples g_sceneId every frame (port_probe_frame)
 for the scene timeline. fntrace.py writes build/trace/fnscenes.tsv, build/trace/scenes.tsv and build/trace/fnsummary.tsv (every
 probed function's line; `fntrace.py summary` rewrites it). The line adds, per route, the scenes a function ran in (the label from the
-local analysis/notes/SCENES.md where present): "1 call on each of N active frames (range a-b, S spans)" or "N calls on F active
+local analysis/notes/SCENES.md where present, quoted and marked "label from notes, unverified": a hint, user decision 2026-12-29): "1 call on each of N active frames (range a-b, S spans)" or "N calls on F active
 frames, x per active frame (...)", "active on every frame of the scene" only when it was (from the per-frame timeline; at >= 95%
 "active on F of the scene's S frames"), and `input: k of m spans start within 8 frames of a scripted press (buttons)` when at least
 3 spans and 60% of them follow a press of the route's pad script. naming.py's context describes these fields for `trace:` items.

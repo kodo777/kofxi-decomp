@@ -13,7 +13,8 @@
 fntrace.tsv (local, never in git: derived from a run of the game): addr, name, route, calls, first frame, last frame, callers
 (name:calls, most first). fnscenes.tsv: addr, name, route, scene (g_sceneId at the call), calls, frames, spans past the 16 stored,
 spans of consecutive frames; scenes.tsv: route, frame, scene (every change of g_sceneId, sampled each frame). The trace line per function
-gives, per route, the scenes it ran in (label from analysis/notes/SCENES.md when present: local notes), calls per frame, whether it
+gives, per route, the scenes it ran in (with the label of analysis/notes/SCENES.md when present, marked "label from notes,
+unverified": a hint, not evidence), calls per frame, whether it
 ran on every frame of the scene, and whether its spans start just after the route's scripted pad presses (config/port_routes/*.pads:
 `input:` when at least 3 spans and 60% start within INPUT_LAG frames of a press). A name the probe build refuses (static, struct by value) is dropped and listed. The routes: practice
 = boot, title, menus, character select, a Practice fight (frames to 6790); attract = boot, title, the attract demo's CPU fight
@@ -156,7 +157,7 @@ def scene_text(route, rows, tl, lab):
     """the per-scene part of a route's trace text"""
     frames = next(r[1] for r in ROUTES if r[0] == route); sf = scene_frames(tl, route, frames); parts = []
     for _, s_, n, fr, more, sp in sorted(rows, key=lambda r: -r[2])[:3]:
-        nsp = len(sp) + more; name = '0x%x%s' % (s_, ' %s' % lab[s_] if s_ in lab else '')
+        nsp = len(sp) + more; name = '0x%x%s' % (s_, ' ("%s": label from notes, unverified)' % lab[s_] if s_ in lab else '')
         rng = 'range %d-%d, %d span%s' % (sp[0][0], sp[-1][1], nsp, '' if nsp == 1 else 's')
         if n == fr: t = 'scene %s: 1 call on each of %d active frame%s (%s)' % (name, fr, '' if fr == 1 else 's', rng)
         else: t = 'scene %s: %d calls on %d active frames, %.2g per active frame (%s)' % (name, n, fr, n / fr, rng)
