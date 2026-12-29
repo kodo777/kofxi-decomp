@@ -2245,3 +2245,9 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   empty command): overnight.sh's all_empty and its log line read it, the scenario empties every row by its own command, and a check
   fails if the list and `batch.sh --tier` disagree. The run ended 80 s under the 2 h cap: the default cap is now 3 h, and the
   real-tree checks (port determinism, native fight, port guard) run in the background from the start (user approval 2026-12-29).
+- 2026-12-29: consolidation wave plan approved (wave 0 filemerge fix, wave 1 layout-proven files smallest first then the earlier
+  failures, wave 2 layout + file-list evidence after a full run; 0x309CA0 consolidated with its 3 asm functions as INCLUDE_ASM).
+  Wave 0: filemerge.py gathers every unit's rename-outs (`#define X X_shared_h`) before the one `#include "symbols.h"` and the
+  `#undef`s right after it, deduplicated; one name renamed to two targets, or renamed and declared differently, is refused.
+  Scenario mergerename (merge group). Struct tier held: STRUCT_NIGHT 0 by default in overnight.sh until its files are consolidated;
+  nightly.sh passes NAMING_NIGHT/STRUCT_NIGHT/PERMCLEAN_NIGHT into the unit when set.
