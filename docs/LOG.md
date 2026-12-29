@@ -2240,3 +2240,8 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   a per-frame g_sceneId timeline, and the link to the routes' scripted pad presses; wording "1 call on each of N active frames
   (range a-b)" (user correction: never readable as every frame), "active on every frame of the scene" only when the timeline shows
   it. Full run: 403 probed, 173 reached on practice, 157 on attract; the scene timeline matches the CRI log's (m2-audio).
+- 2026-12-29: full test-batch on readtiers: one failure, the overnight "all tiers empty" scenario (it emptied only the tiers it named;
+  the new struct/permclean tiers were open). Now config/nightly_tiers.tsv is the one tier list (tier, peek, cap variable, test-only
+  empty command): overnight.sh's all_empty and its log line read it, the scenario empties every row by its own command, and a check
+  fails if the list and `batch.sh --tier` disagree. The run ended 80 s under the 2 h cap: the default cap is now 3 h, and the
+  real-tree checks (port determinism, native fight, port guard) run in the background from the start (user approval 2026-12-29).

@@ -46,7 +46,7 @@
 #   (every stub item log starts with the routine "sign-in ends between" warning: the usage-limit scenarios must still exit 7)
 # Exit status 0 only if every scenario behaved as listed.
 set -u
-# hang guard: the whole run under `timeout` (TB_TIMEOUT s, default 7200 = 2 h; a full run takes ~80 min (2026-12-07; was ~55) (doccommit edits config/gap_pad.tsv: two full rebuilds; naming applies a rename: split + verify); on expiry its whole process group is killed, sleeps included),
+# hang guard: the whole run under `timeout` (TB_TIMEOUT s, default 10800 = 3 h since 2026-12-29: a full run took 1 h 58 min that day, ~80 min on 2026-12-07, ~55 before; the real-tree checks (port determinism, native fight, port guard) run in the background from the start (doccommit edits config/gap_pad.tsv: two full rebuilds; naming applies a rename: split + verify); on expiry its whole process group is killed, sleeps included),
 # and every batch.sh/overnight.sh/permute_only.sh call under SCEN_TIMEOUT s (default 600, function T), so a hang fails loudly
 # The outer run (this block) holds the lock, pauses the permuter, runs the inner run in a session of its own and, whatever way that ends
 # (pass, fail, timeout, Ctrl-C/TERM), kills every process left in that session: a scenario's `timeout` puts batch.sh in a process group of its
@@ -135,13 +135,13 @@ if [ -z "${TB_INNER:-}" ]; then
     resume log; rm -f $LK
   }
   trap 'finish; exit 130' INT; trap 'finish; exit 143' TERM
-  TB_INNER=1 setsid -w timeout -k 30 "${TB_TIMEOUT:-7200}" "$ROOT/scripts/$(basename "$0")" "$@" & bg=$!
+  TB_INNER=1 setsid -w timeout -k 30 "${TB_TIMEOUT:-10800}" "$ROOT/scripts/$(basename "$0")" "$@" & bg=$!
   for i in $(seq 50); do   # the session id: $bg itself once setsid has run in it, or its child if setsid had to fork
     s=$(ps -o sid= -p $bg 2>/dev/null | tr -d ' '); [ "$s" = "$bg" ] && { sp=$bg; break; }
     c=$(pgrep -P $bg | head -1); [ -n "$c" ] && [ "$(ps -o sid= -p "$c" 2>/dev/null | tr -d ' ')" = "$c" ] && { sp=$c; break; }; sleep 0.1; done
   [ -n "$sp" ] || echo "WARNING: test-batch could not find the run's session id: leftovers will not be killed at exit"
   wait $bg; r=$?
-  if [ $r = 124 ] || [ $r = 137 ]; then echo "!!!!!! test-batch.sh TIMED OUT after ${TB_TIMEOUT:-7200} s (a scenario hung): SOME FAILED"; r=124; fi
+  if [ $r = 124 ] || [ $r = 137 ]; then echo "!!!!!! test-batch.sh TIMED OUT after ${TB_TIMEOUT:-10800} s (a scenario hung): SOME FAILED"; r=124; fi
   finish; exit $r
 fi
 SCEN_TIMEOUT=${SCEN_TIMEOUT:-600}
@@ -225,6 +225,18 @@ if [ "$(python3 -I scripts/fn.py peek --tier parked)" = none ]; then
 fi
 PPHASE=$(python3 -I scripts/fn.py parked-phase)
 [[ "$PPHASE" =~ ^[0-9]+$ ]] && ok "parked phase is $PPHASE" || bad "parked phase is '$PPHASE' (config/parked_phase.txt empty or broken)"
+
+# ---- real-tree checks, started now in the background (2026-12-29: run one after another at the end they took ~15 min of a run at the
+# 2 h cap): port determinism, then (full runs) the native fight check, one after the other in the real tree (both build the port there);
+# the port-row guard from the test worktree at WTHEAD (test-portguard.sh adds its own worktree from that HEAD at once: waited for here,
+# so no scenario commit can move HEAD first). Results collected after the scenarios; a check with no result fails the run. ----
+RTC=$BASE/rtc; rm -rf "$RTC"; mkdir -p "$RTC"; git -C "$WT" worktree remove --force "$WT/build/scratch/pguard" 2>/dev/null   # a killed run's leftover: the wait below must see the new one
+# at nice 10: the scenarios' own builds and SCEN_TIMEOUT come first (2026-12-29: restart scenarios timed out on a loaded machine)
+( cd "$ROOT" || exit 1; nice -n 10 scripts/portdet.sh > "$RTC/pd.out" 2>&1; echo $? > "$RTC/pd.rc"
+  if [ "$TB_GROUPS" = all ]; then nice -n 10 scripts/native_fight.sh > "$RTC/nf.out" 2>&1; echo $? > "$RTC/nf.rc"; fi ) & RTC_PID1=$!
+( nice -n 10 scripts/test-portguard.sh > "$RTC/pg.out" 2>&1; echo $? > "$RTC/pg.rc" ) & RTC_PID2=$!
+for i in $(seq 240); do [ -e "$WT/build/scratch/pguard/.git" ] || [ -s "$RTC/pg.rc" ] && break; sleep 0.5; done
+[ -e "$WT/build/scratch/pguard/.git" ] || [ -s "$RTC/pg.rc" ] || bad "port guard: its worktree did not appear within 2 min"
 
 # ---- stub claude ----
 mkdir -p "$BASE/bin"; cat > "$BASE/bin/claude" <<'EOF'
@@ -1424,7 +1436,9 @@ hw=$(python3 -I scripts/hwcensus.py --check 2>&1); rc=$?
 [ $rc = 0 ] && ok "hw census: ${hw##*# hw census: }" || { bad "hw census: raw or computed EE hardware accesses in game C (exit $rc):"; echo "$hw" | grep -v '^#' | head -20 | sed 's/^/    /'; }
 # ---- every run (~35 s): the port is deterministic (scripts/portdet.sh: two runs of 600 frames, identical arena/GS hashes every frame;
 #      skipped without port/local.cfg) ----
-pd=$(scripts/portdet.sh 2>&1); rc=$?
+wait $RTC_PID1 $RTC_PID2 2>/dev/null
+rtc() { cat "$RTC/$1.out" 2>/dev/null; }   # a background check's output (its exit status: $RTC/NAME.rc, `noresult` if it never wrote one)
+pd=$(rtc pd); rc=$(cat "$RTC/pd.rc" 2>/dev/null || echo noresult)
 case $rc in 0) ok "port determinism: ${pd##*# port determinism: }";; 3) echo "  note: ${pd##*# }";; *) bad "port determinism: ${pd##*# port determinism: }";; esac
 # ---- every run: fix-up range proofs (scripts/mipsdiff/fixup.py: its positive/negative self-test, and every fix-up row of config/port_unreachable.tsv re-derived) ----
 fx=$({ python3 -I scripts/mipsdiff/fixup.py --test && python3 -I scripts/mipsdiff/fixup.py check; } 2>&1); rc=$?
@@ -1433,12 +1447,12 @@ fx=$({ python3 -I scripts/mipsdiff/fixup.py --test && python3 -I scripts/mipsdif
 # a harmless one stands, an unchanged one does nothing) ----
 # from the test worktree at the fixture commit (its pguard row, scripts/tb_fixture.py): the real tree has no open row left once the
 # queue is matched out (2026-12-28); test-portguard.sh makes its own worktree from that checkout's HEAD
-pg=$(cd "$WT" && [ "$(git rev-parse --show-toplevel)" = "$WT" ] && git reset -q --hard "$WTHEAD" && git clean -qfd -- src nonmatching config docs && scripts/test-portguard.sh 2>&1); rc=$?
+pg=$(rtc pg); rc=$(cat "$RTC/pg.rc" 2>/dev/null || echo noresult)
 case $rc in 0) ok "port guard: $(echo "$pg" | grep -c 'PASS:') checks";; 3) echo "  note: ${pg##*# }";; *) bad "port guard (exit $rc):"; echo "$pg" | grep FAIL | head -8 | sed 's/^/    /';; esac
 # ---- full runs only (~9 min): matched fight-path C built natively against the original MIPS (scripts/native_fight.sh, config/native_fightpath.txt;
 #      docs/PORT.md 'Native checks'): a differing function or a build/route failure fails the run; skipped without port/local.cfg ----
 if [ "$TB_GROUPS" = all ]; then
-  nf=$(scripts/native_fight.sh 2>&1); rc=$?
+  nf=$(rtc nf); rc=$(cat "$RTC/nf.rc" 2>/dev/null || echo noresult)
   case $rc in 0) ok "native fight: $(echo "$nf" | grep -c '^nativediff:') routes, $(echo "$nf" | grep '^nativediff:' | sed 's/^nativediff: //' | paste -sd';')";;
     3) echo "  note: ${nf##*# }";;
     1) bad "native fight: a matched function behaves differently natively:"; echo "$nf" | grep -E 'DIFF|first difference' | head -12 | sed 's/^/    /';;
