@@ -756,6 +756,57 @@ echo "$out" | sed 's/^/    | /' | cut -c1-200 | head -2
 [ "$rc" = 2 ] && echo "$out" | grep -q "^REFUSED: the merged file would drop 1 comment" && ok "filemerge refuses a merge that loses a comment (exit 2)" || bad "filemerge on lost comment: exit $rc, $(echo "$out" | head -1)"
 [ -z "$(git status --porcelain)" ] && ok "units untouched after the refusal" || { bad "tree dirty after the refusal:"; dirty; }
 make -s split >/dev/null 2>&1
+# rename-outs across units (docs/CONSOLIDATION.md "Blockers"): both units of the pair rename names out of symbols.h
+# (`#define X X_shared_h` before the include, `#undef X` after), one name in both, one in each -> the merged file has every pair once,
+# the defines before its one #include "symbols.h" and the undefs right after, make verify MATCH. Then two units renaming one name to
+# different targets -> REFUSED, units untouched.
+git reset -q --hard "$mhead"; make -s split >/dev/null 2>&1
+RNS=$(python3 -I - "src/$MCA.c" "src/$MCB.c" <<'PY3'
+import re, sys
+used = open(sys.argv[1]).read() + open(sys.argv[2]).read()
+ns = [n for n in re.findall(r'^extern [^;(]*\b(\w+)\s*\(', open('src/symbols.h').read(), re.M) if not re.search(r'\b%s\b' % n, used)]
+print(' '.join(ns[:3]))
+PY3
+)
+read -r RN1 RN2 RN3 <<< "$RNS"
+if [ -z "$RN3" ]; then bad "mergerename: fewer than 3 unused function names in src/symbols.h"; else
+python3 -I - "src/$MCA.c" "$RN1 $RN2" <<'PY3'
+import sys
+p, ns = sys.argv[1], sys.argv[2].split(); t = open(p).read()
+t = t.replace('#include "symbols.h"\n', ''.join('#define %s %s_shared_h\n' % (n, n) for n in ns) + '#include "symbols.h"\n' + ''.join('#undef %s\n' % n for n in ns), 1)
+open(p, 'w').write(t)
+PY3
+python3 -I - "src/$MCB.c" "$RN1 $RN3" <<'PY3'
+import sys
+p, ns = sys.argv[1], sys.argv[2].split(); t = open(p).read()
+t = t.replace('#include "symbols.h"\n', ''.join('#define %s %s_shared_h\n' % (n, n) for n in ns) + '#include "symbols.h"\n' + ''.join('#undef %s\n' % n for n in ns), 1)
+open(p, 'w').write(t)
+PY3
+make -s verify 2>/dev/null | grep -q 'MATCH: image is byte-identical' || bad "mergerename: fixture does not verify before the merge"
+git add "src/$MCA.c" "src/$MCB.c"; git commit -qm "test: rename-out fixture"; rhead=$(git rev-parse HEAD)
+echo "scenario mergerename (real filemerge, rename-outs $RN1 (both) $RN2 $RN3)"
+out=$(T python3 -I scripts/filemerge.py "$MCS" "$MCE" 2>&1); rc=$?
+echo "$out" | sed 's/^/    | /' | cut -c1-200 | head -2
+[ "$rc" = 0 ] && echo "$out" | grep -q '^MATCH:' && ok "filemerge with rename-outs in both units: MATCH" || bad "filemerge with rename-outs: exit $rc"
+python3 -I - "src/$MCA.c" "$RN1 $RN2 $RN3" <<'PY3' && ok "each rename-out once, defines before the one #include, undefs right after" || bad "rename-outs misplaced in src/$MCA.c"
+import re, sys
+L = open(sys.argv[1]).read().split('\n'); ns = sys.argv[2].split()
+inc = [i for i, l in enumerate(L) if l.strip() == '#include "symbols.h"']
+d = {n: [i for i, l in enumerate(L) if re.match(r'#define %s %s_shared_h\b' % (n, n), l)] for n in ns}
+u = {n: [i for i, l in enumerate(L) if re.match(r'#undef %s\s*$' % n, l)] for n in ns}
+ok = len(inc) == 1 and all(len(d[n]) == 1 and len(u[n]) == 1 for n in ns)
+ok = ok and all(d[n][0] < inc[0] for n in ns) and sorted(u[n][0] for n in ns) == list(range(inc[0] + 1, inc[0] + 1 + len(ns)))
+sys.exit(0 if ok else 1)
+PY3
+make -s verify 2>/dev/null | grep -q 'MATCH: image is byte-identical' && ok "make verify MATCH after the rename-out merge" || bad "make verify not MATCH after the rename-out merge"
+git reset -q --hard "$rhead"; make -s split >/dev/null 2>&1
+sed -i "s/^#define $RN1 ${RN1}_shared_h/#define $RN1 ${RN1}_other_shared_h/" "src/$MCB.c"
+git add "src/$MCB.c"; git commit -qm "test: conflicting rename-out"
+out=$(T python3 -I scripts/filemerge.py "$MCS" "$MCE" 2>&1); rc=$?
+[ "$rc" = 2 ] && echo "$out" | grep -q "^REFUSED: $RN1 renamed to" && ok "two rename targets for one name refused (exit 2)" || bad "conflicting rename-out: exit $rc, $(echo "$out" | head -1)"
+[ -z "$(git status --porcelain)" ] && ok "units untouched after the refusal" || { bad "tree dirty after the rename refusal:"; dirty; }
+make -s split >/dev/null 2>&1
+fi
 fi
 
 fi  # merge

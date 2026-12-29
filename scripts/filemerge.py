@@ -96,8 +96,23 @@ DSTRIP = re.compile(r'^#ifdef __MWERKS__\n(?:[ \t]*/\*(?:[^*]|\*(?!/))*\*/[ \t]*
 dstrip_kept = {}
 heads, bodies, seen = [], [], set()
 allc = []                                    # every comment of every unit: each must be in the merged file (checked below)
+# rename-outs (2026-12-29, docs/CONSOLIDATION.md "Blockers"): a unit that keeps its own declaration of a name symbols.h also declares
+# renames the shared one out of the way: `#define X X_shared_h` / `#include "symbols.h"` / `#undef X`. The merged file keeps one
+# #include, so every unit's pairs are gathered here and put around it (defines before, undefs right after, deduplicated); two units
+# renaming one name to different targets, or keeping different own declarations of a renamed name, are refused.
+RENAME = re.compile(r'^\s*#define\s+(\w+)\s+(\w+_shared_h)\b')
+renames, rdefs, rundefs = {}, [], []
 def keep(d):                                 # one header statement, deduplicated: comments by their text, code by norm()
     s = d.strip()
+    m = RENAME.match(s)
+    if m:
+        if m.group(1) in renames and renames[m.group(1)] != m.group(2): die('%s renamed to %s and to %s by two units' % (m.group(1), renames[m.group(1)], m.group(2)))
+        if m.group(1) not in renames: renames[m.group(1)] = m.group(2); rdefs.append(d)
+        return
+    m = re.match(r'^\s*#undef\s+(\w+)\s*$', s)
+    if m and m.group(1) in renames:
+        if m.group(1) not in {re.match(r'\s*#undef\s+(\w+)', u).group(1) for u in rundefs}: rundefs.append(d)
+        return
     if s.startswith('#') and not s.startswith('#include'):   # #pragma/#define/#undef/#if change state: each unit's stays where it is
         heads.append(d); return                                 # (a second `#pragma pack(1)` ... `#pragma pack()` pair dropped as a
     k = ('c', cnorm(s)) if not CM.sub('', d).strip() else norm(d)   # duplicate left its struct unpacked, 2026-12-08)
@@ -171,6 +186,7 @@ def fkey(h):   # a function declaration compares by its types (`extern`, paramet
 for k, ds in by.items():
     if len(ds) < 2: continue
     forms = {fkey(h) for h, _ in ds}
+    if k in renames and len(forms) > 1: die('%s: renamed out of symbols.h and declared differently by two units: %s' % (k, ' | '.join(norm(h) for h, _ in ds)))
     if len(forms) < 2: drop |= {h for h, _ in ds[1:]}; continue
     if all(f for _, f in ds):
         proto = [h for h, _ in ds if not re.search(r'\(\s*\)\s*;', h)]
@@ -181,6 +197,10 @@ for k, ds in by.items():
     conflicts.append((k, alts))
 heads = [h for h in heads if h not in drop]
 heads = [h for h in heads if not ident(h)[1]] + [h for h in heads if ident(h)[1]]   # function declarations after every type they may use
+if rdefs:   # the gathered rename-outs around the one #include "symbols.h" (see keep())
+    inc = [i for i, h in enumerate(heads) if re.match(r'\s*#include\s+"symbols\.h"', h)]
+    if not inc: die('rename-outs (#define X X_shared_h) but no #include "symbols.h" in the units')
+    i = inc[0]; heads = heads[:i] + rdefs + [heads[i]] + rundefs + heads[i + 1:]
 import itertools
 choices = list(itertools.islice(itertools.product(*[range(len(a)) for _, a in conflicts]), 16))
 if len(choices) == 16 and conflicts: print('note: more than 16 declaration combinations, trying the first 16')
