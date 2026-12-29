@@ -231,9 +231,10 @@ PPHASE=$(python3 -I scripts/fn.py parked-phase)
 # the port-row guard from the test worktree at WTHEAD (test-portguard.sh adds its own worktree from that HEAD at once: waited for here,
 # so no scenario commit can move HEAD first). Results collected after the scenarios; a check with no result fails the run. ----
 RTC=$BASE/rtc; rm -rf "$RTC"; mkdir -p "$RTC"; git -C "$WT" worktree remove --force "$WT/build/scratch/pguard" 2>/dev/null   # a killed run's leftover: the wait below must see the new one
-( cd "$ROOT" || exit 1; scripts/portdet.sh > "$RTC/pd.out" 2>&1; echo $? > "$RTC/pd.rc"
-  if [ "$TB_GROUPS" = all ]; then scripts/native_fight.sh > "$RTC/nf.out" 2>&1; echo $? > "$RTC/nf.rc"; fi ) & RTC_PID1=$!
-( scripts/test-portguard.sh > "$RTC/pg.out" 2>&1; echo $? > "$RTC/pg.rc" ) & RTC_PID2=$!
+# at nice 10: the scenarios' own builds and SCEN_TIMEOUT come first (2026-12-29: restart scenarios timed out on a loaded machine)
+( cd "$ROOT" || exit 1; nice -n 10 scripts/portdet.sh > "$RTC/pd.out" 2>&1; echo $? > "$RTC/pd.rc"
+  if [ "$TB_GROUPS" = all ]; then nice -n 10 scripts/native_fight.sh > "$RTC/nf.out" 2>&1; echo $? > "$RTC/nf.rc"; fi ) & RTC_PID1=$!
+( nice -n 10 scripts/test-portguard.sh > "$RTC/pg.out" 2>&1; echo $? > "$RTC/pg.rc" ) & RTC_PID2=$!
 for i in $(seq 240); do [ -e "$WT/build/scratch/pguard/.git" ] || [ -s "$RTC/pg.rc" ] && break; sleep 0.5; done
 [ -e "$WT/build/scratch/pguard/.git" ] || [ -s "$RTC/pg.rc" ] || bad "port guard: its worktree did not appear within 2 min"
 
