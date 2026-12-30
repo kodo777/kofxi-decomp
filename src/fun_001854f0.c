@@ -42,63 +42,63 @@ extern unsigned short tbl_363e90[];
 /* FUN_001854f0 0x1854F0, 560 bytes */
 #pragma push
 #pragma opt_rebuildconditionals off
+/* permclean: removed the new_var alias, the pointer q (both writes are now arg->b0a[idx]) and the reuse of idx for arg->b16 in the
+   last if; kept: the byte-offset accesses to g_sides (as g_sides[side].member the four member addresses are built differently)
+   and the long form of the 0x80 clear (as a compound assignment it becomes one andi) */
 void FUN_001854f0(F1854f0Arg *arg, short v)
 {
   unsigned char hi = (v & 0xf0) >> 4;
-  unsigned char *new_var;
-  int s = arg->side * 0x248;
-  F1854f0Obj **mp = (F1854f0Obj **) (((char *) (&g_sides[0].memberPtr[0])) + s);
-  unsigned char idx = *((unsigned char *) ((v & 0xf) + ((int) (((char *) (&g_sides[0].b28)) + s))));
-  F1854f0Inner *s2 = mp[*(((unsigned char *) (&g_sides[0].b03)) + s)]->inner;
-  F1854f0Obj *o2 = mp[idx];
-  F1854f0Inner *s1 = o2->inner;
-  unsigned char *q;
-  if ((((int *) (((char *) (&g_sides[0].w64[2])) + s))[idx] != 0) && (o2 != 0))
+  /* byte offset of g_sides[arg->side]: each member's address is formed on its own, then the offset is added */
+  int sideOff = arg->side * 0x248;
+  F1854f0Obj **members = (F1854f0Obj **) (((char *) (&g_sides[0].memberPtr[0])) + sideOff);
+  unsigned char idx = *((unsigned char *) ((v & 0xf) + ((int) (((char *) (&g_sides[0].b28)) + sideOff))));
+  F1854f0Inner *cur = members[*(((unsigned char *) (&g_sides[0].b03)) + sideOff)]->inner;
+  F1854f0Obj *obj = members[idx];
+  F1854f0Inner *inner = obj->inner;
+  if ((((int *) (((char *) (&g_sides[0].w64[2])) + sideOff))[idx] != 0) && (obj != 0))
   {
-    new_var = arg->b0a;
-    q = new_var + idx;
-    *q = 7;
-    s1->hf2 = tbl_363e90[hi];
-    s1->h3a4 |= 0x20;
-    s1->h3a4 &= ~0x20;
-    s1->h3a4 = s1->h3a4 & (~0x80);
-    s1->b35d = 0;
-    s1->b35f = 0;
-    s1->b36d = 0;
-    s1->b36f = 0;
+    arg->b0a[idx] = 7;
+    inner->hf2 = tbl_363e90[hi];
+    inner->h3a4 |= 0x20;
+    inner->h3a4 &= ~0x20;
+    inner->h3a4 = inner->h3a4 & (~0x80);  /* not &=: keeps the mask in a register (and, not andi) */
+    inner->b35d = 0;
+    inner->b35f = 0;
+    inner->b36d = 0;
+    inner->b36f = 0;
     {
-      short *p = side_getOpponentPointTask(s1->dc)->p;
-      int d;
-      arg->b13 = s2->b8c;
-      arg->h14 = *p;
-      d = -0x4e0;
+      short *point = side_getOpponentPointTask(inner->dc)->p;
+      int dx;
+      arg->b13 = cur->b8c;
+      arg->h14 = *point;
+      dx = -0x4e0;
       if (arg->b13 & 2)
       {
-        d = 0x4e0;
+        dx = 0x4e0;
       }
-      s1->x0 = arg->h14 + ((short) d);
+      inner->x0 = arg->h14 + ((short) dx);
     }
-    s1->x2 = 0x2a0;
-    s1->i48 = 0;
-    s1->i4c = 0;
+    inner->x2 = 0x2a0;
+    inner->i48 = 0;
+    inner->i4c = 0;
     arg->b13 ^= 2;
-    s1->b8c = arg->b13;
-    if ((idx = arg->b16) & 2)
+    inner->b8c = arg->b13;
+    if (arg->b16 & 2)
     {
-      *q = 6;
-      s1->hf2 = arg->h1c;
-      if (!(s2->b8c & 2))
+      arg->b0a[idx] = 6;
+      inner->hf2 = arg->h1c;
+      if (!(cur->b8c & 2))
       {
         arg->h18 = -arg->h18;
       }
-      if (!(s2->b8c & 1))
+      if (!(cur->b8c & 1))
       {
         arg->h1a = -arg->h1a;
       }
-      s1->x0 = s2->x0 + arg->h18;
-      s1->x2 = s2->x2 + arg->h1a;
-      s1->i48 = 0;
-      s1->i4c = 0;
+      inner->x0 = cur->x0 + arg->h18;
+      inner->x2 = cur->x2 + arg->h1a;
+      inner->i48 = 0;
+      inner->i4c = 0;
     }
   }
 }
