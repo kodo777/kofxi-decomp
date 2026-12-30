@@ -406,7 +406,7 @@ members (include/actor.h: s002, b8c, ...; 207 members in 11 bundles of 20, confi
 - test-batch scenario `members`.
 
 ## Merge tier (scripts/mergetier.py; 2026-12-04)
-CPU only, run by batch.sh pre-flight after permport (`MERGE_TIER=0` skips it; by hand: `python3 -I scripts/mergetier.py [--dry-run] [--retry]`).
+CPU only, run by batch.sh pre-flight after permport (`MERGE_TIER=0` skips it; by hand: `python3 -I scripts/mergetier.py [--dry-run] [--retry] [--only START END]`).
 - Auto-merges only layout evidence: scripts/filesplit.py candidates (shared constants/strings, inverted data order) whose functions are all
   matched C units, spanning 2+ units, with no conflict listed. Each goes through scripts/filemerge.py (split + verify, restored on DIFFERENT);
   MATCH is committed as `merge: START-END, N units -> one file (filesplit ...)`.
@@ -429,6 +429,19 @@ CPU only, run by batch.sh pre-flight after permport (`MERGE_TIER=0` skips it; by
   desc was dropped; the six merges up to 2026-12-05 were repaired by hand (LOG 2026-12-06).
 - test-batch scenario `merge` (stub filemerge, injected candidates) and `mergecomments` (the real filemerge on two small matched units with
   comments of every kind; and the refusal); every other scenario runs with MERGE_TIER=0.
+- Rename-outs (2026-12-29): every unit's `#define X X_..._h` (X_shared_h, X_symbols_h, X_funcs_h, X_h) goes before the one
+  `#include "symbols.h"`, its `#undef` after the last `#include` (port.h or funcs.h may declare the name), deduplicated. A name renamed to
+  two targets, or renamed and declared differently by two units (two private types of one global), is refused. Definitions spelled
+  `PORT_TYPE(t) name(...)` (include/port.h) are recognised. Scenario `mergerename`.
+- String pools (2026-12-30): non-zero bytes between the range's strings are classified by who references them (code references from
+  build/dataref.tsv, plus data words pointing into the bytes, credited to the item that holds the word): used only inside the range
+  (another section order of the same file) or not referenced at all (usually the tail of a table a unit declared as an `s_` string):
+  the strings stay extern and the merge goes on; used by code outside the range: `BOUNDARY:`, refused, recorded as `boundary` in
+  config/merge_attempts.tsv and listed under "Boundary questions" in docs/MERGE-REVIEW.md (the file may extend into that code; user
+  decision 2026-12-30: look before merging). Strings more than 256 bytes apart are separate pools (extern too).
+  `filemerge.py START END --classify` runs only this check.
+- `mergetier.py --only START END` (2026-12-30): one candidate, a recorded failure tried again, an ineligible one refused (exit 2):
+  consolidation waves run by hand in the approved order (docs/CONSOLIDATION.md). Scenario `merge` covers it and the boundary row.
 
 ## Re-test pass (scripts/retest.sh; 2026-12-03)
 `scripts/retest.sh REF [--no-test-batch]` after a naming or struct pass (REF = the commit before it): make verify, make check-nonmatching,

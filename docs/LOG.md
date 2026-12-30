@@ -2251,3 +2251,11 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   `#undef`s right after it, deduplicated; one name renamed to two targets, or renamed and declared differently, is refused.
   Scenario mergerename (merge group). Struct tier held: STRUCT_NIGHT 0 by default in overnight.sh until its files are consolidated;
   nightly.sh passes NAMING_NIGHT/STRUCT_NIGHT/PERMCLEAN_NIGHT into the unit when set.
+- 2026-12-30: power outage during the full run on fntrace-scenes (7 empty loose objects, all of the test worktree; moved aside to
+  build/scratch, branches intact; rerun with --fresh passed) -> fntrace-scenes on master (311cdf3b6). Wave 1a first pass: 0 of 18
+  merged (types 8, string pools 7, other 3; docs/CONSOLIDATION.md 'Waves'). Revised and approved: types first, then merge.
+  Branch consolidate: filemerge classifies string-pool interleaving (inside/unreferenced -> extern strings; outside -> BOUNDARY,
+  listed in MERGE-REVIEW "Boundary questions"), `--classify`; rename-outs of every X_..._h spelling, undefs after the last #include,
+  PORT_TYPE definitions; mergetier `--only START END` and the boundary result. Classification of the 9 pool cases: 8 extern
+  (0x34E1E0, 0x352030, 0x1537D0, 0x30D830, 0x3392E0, 0x3476E0, 0x131170 two pools, 0x19B790), 1 boundary (0x14B090: its pool
+  holds data used by 0x14BA80-0x14BD10).

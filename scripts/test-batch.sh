@@ -686,6 +686,32 @@ grep -qE "^0x(EEE|111)	" config/merge_attempts.tsv && bad "ineligible candidate 
 [ -z "$(git status --porcelain)" ] && ok "tree clean after the merge tier" || { bad "tree dirty after the merge tier:"; dirty; }
 out=$(MERGE_TIER=1 MERGE_TOOL="$BASE/merge/stub.sh" MERGE_CANDIDATES="$BASE/merge/cand.tsv" STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= T scripts/batch.sh 0 2>&1)
 echo "$out" | grep -q "0 eligible to try (2 already tried)" && ok "second pre-flight tries nothing again" || bad "second pre-flight: $(echo "$out" | grep 'merge:' | head -2)"
+# --only START END (hand-run waves): only that candidate is tried, a recorded failure again; an ineligible one is refused (exit 2).
+# A filemerge BOUNDARY: result (string pool shared with code outside the range) is recorded as `boundary` and listed under
+# "Boundary questions" in docs/MERGE-REVIEW.md, not merged.
+cat > "$BASE/merge/stub2.sh" <<'MEOF'
+#!/bin/bash
+case "$1" in
+  0x1A1) printf '# stub merge %s\n' "$1" >> config/cfiles.tsv; echo "MATCH: stub $1-$2"; exit 0;;
+  0x1C1) echo "BOUNDARY: string pool 0x9000-0x9100: 0x9010-0x9020 outside (used by 0x1D10)"; echo "REFUSED: string pool interleaved with data used outside the range"; exit 2;;
+esac
+echo "DIFFERENT: stub $1-$2"; exit 1
+MEOF
+chmod +x "$BASE/merge/stub2.sh"
+printf 'start\tend\tfunctions\tall_matched_c\tunits\tconflict\tevidence\n0x1A1\t0x1B1\t2\tTrue\tv1 v2\t\tshared/strong rodata\n0x1C1\t0x1D1\t2\tTrue\tv3 v4\t\tshared/strong rodata\n0x1E1\t0x1F1\t2\tFalse\tv5 v6\t\tshared/strong rodata\n' > "$BASE/merge/cand2.tsv"
+mhead=$(git rev-parse HEAD)
+out=$(MERGE_TOOL="$BASE/merge/stub2.sh" MERGE_CANDIDATES="$BASE/merge/cand2.tsv" T python3 -I scripts/mergetier.py --only 0x1C1 0x1D1 2>&1); rc=$?
+echo "$out" | sed 's/^/    | /' | cut -c1-160 | head -3
+[ "$rc" = 0 ] && ok "mergetier --only: exit 0" || bad "mergetier --only: exit $rc"
+grep -q "^0x1C1	0x1D1	v3 v4	.*	boundary	BOUNDARY: string pool" config/merge_attempts.tsv && ok "BOUNDARY result recorded as boundary" || bad "no boundary row for 0x1C1 in config/merge_attempts.tsv"
+grep -q "^0x1A1	" config/merge_attempts.tsv && bad "--only tried another candidate" || ok "--only tried that candidate only"
+sed -n '/^## Boundary questions/,$p' docs/MERGE-REVIEW.md | grep -q '^| 0x1C1-0x1D1 | 2 | string pool 0x9000' && ok "boundary question listed in docs/MERGE-REVIEW.md" || bad "0x1C1 not under 'Boundary questions' in docs/MERGE-REVIEW.md"
+git log --format=%s "$mhead"..HEAD | grep -q '^merge: ' && bad "boundary candidate committed as a merge" || ok "boundary candidate not merged"
+out=$(MERGE_TOOL="$BASE/merge/stub2.sh" MERGE_CANDIDATES="$BASE/merge/cand2.tsv" T python3 -I scripts/mergetier.py --only 0x1E1 0x1F1 2>&1); rc=$?
+[ "$rc" = 2 ] && echo "$out" | grep -q 'not all matched' && ok "--only on an ineligible candidate refused (exit 2)" || bad "--only ineligible: exit $rc, $out"
+out=$(MERGE_TOOL="$BASE/merge/stub2.sh" MERGE_CANDIDATES="$BASE/merge/cand2.tsv" T python3 -I scripts/mergetier.py --only 0x1A1 0x1B1 2>&1); rc=$?
+git log --format=%s "$mhead"..HEAD | grep -q '^merge: 0x1A1-0x1B1' && ok "--only on a matching candidate commits it" || bad "--only 0x1A1: no merge commit (exit $rc)"
+[ -z "$(git status --porcelain)" ] && ok "tree clean after --only runs" || { bad "tree dirty after --only:"; dirty; }
 
 # merge tier with the REAL scripts/filemerge.py: two adjacent small matched units (picked here: no strings, statics, types or pragmas) with
 # comments of every kind (a multi-line /* desc: */ above the function, the units' name lines, a header comment shared by both, a two-line
@@ -779,23 +805,25 @@ PY3
 python3 -I - "src/$MCB.c" "$RN1 $RN3" <<'PY3'
 import sys
 p, ns = sys.argv[1], sys.argv[2].split(); t = open(p).read()
-t = t.replace('#include "symbols.h"\n', ''.join('#define %s %s_shared_h\n' % (n, n) for n in ns) + '#include "symbols.h"\n' + ''.join('#undef %s\n' % n for n in ns), 1)
+sfx = {ns[0]: 'shared_h', ns[1]: 'symbols_h'}   # the second spelling in use in src/ (X_symbols_h)
+t = t.replace('#include "symbols.h"\n', ''.join('#define %s %s_%s\n' % (n, n, sfx[n]) for n in ns) + '#include "symbols.h"\n' + ''.join('#undef %s\n' % n for n in ns), 1)
 open(p, 'w').write(t)
 PY3
 make -s verify 2>/dev/null | grep -q 'MATCH: image is byte-identical' || bad "mergerename: fixture does not verify before the merge"
 git add "src/$MCA.c" "src/$MCB.c"; git commit -qm "test: rename-out fixture"; rhead=$(git rev-parse HEAD)
-echo "scenario mergerename (real filemerge, rename-outs $RN1 (both) $RN2 $RN3)"
+echo "scenario mergerename (real filemerge, rename-outs $RN1 (both) $RN2 $RN3 (X_symbols_h))"
 out=$(T python3 -I scripts/filemerge.py "$MCS" "$MCE" 2>&1); rc=$?
 echo "$out" | sed 's/^/    | /' | cut -c1-200 | head -2
 [ "$rc" = 0 ] && echo "$out" | grep -q '^MATCH:' && ok "filemerge with rename-outs in both units: MATCH" || bad "filemerge with rename-outs: exit $rc"
-python3 -I - "src/$MCA.c" "$RN1 $RN2 $RN3" <<'PY3' && ok "each rename-out once, defines before the one #include, undefs right after" || bad "rename-outs misplaced in src/$MCA.c"
+python3 -I - "src/$MCA.c" "$RN1 $RN2 $RN3" <<'PY3' && ok "each rename-out once, defines before the one #include \"symbols.h\", undefs right after the last #include" || bad "rename-outs misplaced in src/$MCA.c"
 import re, sys
 L = open(sys.argv[1]).read().split('\n'); ns = sys.argv[2].split()
 inc = [i for i, l in enumerate(L) if l.strip() == '#include "symbols.h"']
-d = {n: [i for i, l in enumerate(L) if re.match(r'#define %s %s_shared_h\b' % (n, n), l)] for n in ns}
+d = {n: [i for i, l in enumerate(L) if re.match(r'#define %s %s_\w*h\b' % (n, n), l)] for n in ns}
 u = {n: [i for i, l in enumerate(L) if re.match(r'#undef %s\s*$' % n, l)] for n in ns}
 ok = len(inc) == 1 and all(len(d[n]) == 1 and len(u[n]) == 1 for n in ns)
-ok = ok and all(d[n][0] < inc[0] for n in ns) and sorted(u[n][0] for n in ns) == list(range(inc[0] + 1, inc[0] + 1 + len(ns)))
+last = max(i for i, l in enumerate(L) if l.startswith('#include'))   # undefs right after the last #include
+ok = ok and all(d[n][0] < inc[0] for n in ns) and sorted(u[n][0] for n in ns) == list(range(last + 1, last + 1 + len(ns)))
 sys.exit(0 if ok else 1)
 PY3
 make -s verify 2>/dev/null | grep -q 'MATCH: image is byte-identical' && ok "make verify MATCH after the rename-out merge" || bad "make verify not MATCH after the rename-out merge"
