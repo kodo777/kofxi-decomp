@@ -11,8 +11,10 @@ extern void gfx_queueUiQuad(int, int, int, int, int, int, int, int, int, int, in
 extern void FUN_00302f50(int, int, int, int, int, int, int, int, int, int, int, int, int);
 extern int pad_readButtons(int, int, int);
 
-/* FUN_00353890 0x353890, 880 bytes */
-void FUN_00353890(void *arg)
+/* challenge_resultBannerTask 0x353890, 880 bytes */
+/* desc: Opens a dark band across the screen and shrinks the cleared or failed sprite into place, then starts the closing bars
+ * after 300 frames or a button press unless the match has already ended. */
+void challenge_resultBannerTask(void *arg)
 {
     S353890 *s;
     T353890 *t;

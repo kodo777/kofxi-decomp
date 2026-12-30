@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00353890(void);
+extern void challenge_resultBannerTask(void);
 #include "challenge.h"
 #include "settings.h"
 
@@ -34,7 +34,7 @@ void challenge_updateFight(void)
             r = g_1dfbf20();
             g_challenge.b0b = r;
             if (r) {
-                void *q = task_create(FUN_00353890, s_405580, 0, 0x34, 0)->work;
+                void *q = task_create(challenge_resultBannerTask, s_405580, 0, 0x34, 0)->work;
                 ((TaskP *)q)->b1 = 0;
                 ((TaskP *)q)->w14 = 0;
                 g_1dfbf28 = 2.0f;

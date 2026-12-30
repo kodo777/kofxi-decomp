@@ -1,8 +1,10 @@
 #include "symbols.h"
 #include "challenge.h"
 
-/* FUN_00353f20 0x353F20, 160 bytes */
-int FUN_00353f20(int arg)
+/* challenge_finishIfDecided 0x353F20, 160 bytes */
+/* desc: At the end of a round, switches the task to challenge_closeBarsTask and returns 1 if the challenge is decided or its
+ * remaining count is used up, otherwise returns 0. */
+int challenge_finishIfDecided(int arg)
 {
     int r;
     if (g_challenge.b0b & 3) {

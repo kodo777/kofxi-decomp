@@ -1,6 +1,6 @@
 #include "symbols.h"
 extern int g_1d11db8;
-extern void FUN_00358350();
+extern void scene_NewChallengerNoticeTask();
 
 /* scene_NewChallenger 0x358030, 272 bytes */
 /* desc: Takes the next pending unlock, loads its PLUS\NEW%02X.DAT image and creates the NEW_CHALLENGER task. */
@@ -23,7 +23,7 @@ void scene_NewChallenger(int a)
     }
     FUN_001297c8(buf, "PLUS\\NEW%02X.DAT", i);
     file_loadDataSync(buf, g_1d11db8);
-    *(int *)task_create(FUN_00358350, "NEW_CHALLENGER", 2, 4, 0)->work = 0;
+    *(int *)task_create(scene_NewChallengerNoticeTask, "NEW_CHALLENGER", 2, 4, 0)->work = 0;
     g_9ba220 = 0;
     scene_change((SceneFn)scene_NewChallengerWait, a);
 }
@@ -36,7 +36,7 @@ void scene_NewChallengerAllUnlocked(int a)
     g_1d11db8 = heap_allocFirstFit64(0x140000);
     FUN_001297c8(buf, "PLUS\\NEW%02X.DAT", 16);
     file_loadDataSync(buf, g_1d11db8);
-    *(int *)task_create(FUN_00358350, "NEW_CHALLENGER", 2, 4, 0)->work = 0;
+    *(int *)task_create(scene_NewChallengerNoticeTask, "NEW_CHALLENGER", 2, 4, 0)->work = 0;
     g_9ba220 = 0;
     scene_change((SceneFn)scene_NewChallengerAllUnlockedWait, a);
 }

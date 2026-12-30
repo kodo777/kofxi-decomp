@@ -2923,3 +2923,6 @@
 1798644095	sym	FUN_003503f0	net_roomReadyStartFade	fn.py rename 0x3503f0
 1798644095	sym	FUN_00352b30	scene_ChallengeSelectItemTask	fn.py rename 0x352b30
 1798644096	sym	FUN_00352ee0	scene_ChallengeSelectDrawHeader	fn.py rename 0x352ee0
+1798644590	sym	FUN_00353890	challenge_resultBannerTask	fn.py rename 0x353890
+1798644590	sym	FUN_00353f20	challenge_finishIfDecided	fn.py rename 0x353f20
+1798644590	sym	FUN_00358350	scene_NewChallengerNoticeTask	fn.py rename 0x358350

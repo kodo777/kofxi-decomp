@@ -5374,3 +5374,6 @@
 0x3414a0	scene_GalleryViewerDrawTile	confirmed
 0x352b30	scene_ChallengeSelectItemTask	confirmed
 0x352ee0	scene_ChallengeSelectDrawHeader	likely
+0x353890	challenge_resultBannerTask	likely
+0x353f20	challenge_finishIfDecided	likely
+0x358350	scene_NewChallengerNoticeTask	confirmed
