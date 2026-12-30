@@ -19,11 +19,11 @@ void pause_drawPracticeConfirm(int a, int b, int c) {
         goto tail;
     case 2:
         if (G_SEL != 0) {
-            FUN_003396f0(0xF8, 0xDC, s_404d68, 0);
-            FUN_003396f0(0x10A, 0xDC, s_404d70, 1);
+            menu_drawText(0xF8, 0xDC, s_404d68, 0);
+            menu_drawText(0x10A, 0xDC, s_404d70, 1);
         } else {
-            FUN_003396f0(0xF8, 0xDC, s_404d78, 1);
-            FUN_003396f0(0x10A, 0xDC, s_404d80, 0);
+            menu_drawText(0xF8, 0xDC, s_404d78, 1);
+            menu_drawText(0x10A, 0xDC, s_404d80, 0);
         }
         return;
     default:

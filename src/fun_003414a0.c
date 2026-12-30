@@ -18,10 +18,9 @@ typedef struct {
 
 extern View3414a0 g_1ddea60;
 
-/* FUN_003414a0 0x3414A0, 416 bytes */
-/* desc: Builds the packet of picture tile (a, b): 128-pixel tiles scaled by the zoom, centred on 2048 and moved by the view
- * position; a tile left of x 0x400 gets size 0. */
-void FUN_003414a0(unsigned int a, unsigned int b)
+/* scene_GalleryViewerDrawTile 0x3414A0, 416 bytes */
+/* desc: Computes the screen position and size of one picture tile from the zoom and pan and adds its packet. */
+void scene_GalleryViewerDrawTile(unsigned int a, unsigned int b)
 {
     int n, w, h;
 

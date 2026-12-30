@@ -23,7 +23,7 @@
 #undef scene_GamePlayStartBgm
 #undef slots_releaseFirstSix
 
-void FUN_0030f970(Task *t);
+void scene_GamePlayFightStartLoop(Task *t);
 typedef struct {
     float x;
     float y;
@@ -99,10 +99,10 @@ extern char s_4036f8[];
 extern char s_403708[];
 extern char s_403710[];
 
-/* FUN_0030f970 0x30F970, 1456 bytes */
-/* desc: Fight start: on the first frame clears the HUD state and creates the HUD tasks (TIMER, HPBAR, POWBAR, READY, HitCombo,
- * 1P/2P TELOP, 1P/2P INFO), then changes the scene to the fight loop. */
-void FUN_0030f970(Task *t)
+/* scene_GamePlayFightStartLoop 0x30F970, 1456 bytes */
+/* desc: Gameplay state that waits for the fight start flag, then clears the HUD state, creates the HUD tasks and switches to the
+ * fight loop. */
+void scene_GamePlayFightStartLoop(Task *t)
 {
     Task *tk;
     int u36;

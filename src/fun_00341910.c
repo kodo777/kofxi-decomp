@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_003414a0(int, int);
+extern void scene_GalleryViewerDrawTile(int, int);
 #include "divcheck.h"
 
 extern char g_1dde9d0[];
@@ -51,7 +51,7 @@ void scene_GalleryViewerDrawPicture(void)
             FUN_0010cee0(0);
             FUN_001017f0(g_1dde9d0, (char *)g_1ddea58 + (((j + i * g_1ddeaa0) << 14) + 4) * 4);
             FUN_00101150(0, 0);
-            FUN_003414a0(j, i);
+            scene_GalleryViewerDrawTile(j, i);
             g_1dde900 = g_1dde900 + 1;
             if (g_1dde900 == 2) {
                 FUN_00341860();

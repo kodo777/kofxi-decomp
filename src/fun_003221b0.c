@@ -1,11 +1,11 @@
 /* shared declarations renamed out of the way: this unit keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_003221b0 FUN_003221b0_shared_h
+#define director_registerSpriteBank FUN_003221b0_shared_h
 #define g_1dcf028 g_1dcf028_shared_h
 #define g_1dcf018 g_1dcf018_shared_h
 #define g_1dcf010 g_1dcf010_shared_h
 #define g_1dcd810 g_1dcd810_shared_h
 #include "symbols.h"
-#undef FUN_003221b0
+#undef director_registerSpriteBank
 #undef g_1dcf028
 #undef g_1dcf018
 #undef g_1dcf010
@@ -31,10 +31,10 @@ extern int g_1dcf018[3];
 extern unsigned short g_1dcf010;
 extern Entry3221b0 g_1dcd810[256];
 
-/* FUN_003221b0 0x3221B0, 1072 bytes */
-/* desc: Registers the entries of bank data (a count, then 24-bit offsets) from start on into g_1dcd810 with the three given words, and
- * records the bank in slot: its data, its first entry index and its count. */
-void FUN_003221b0(int *data, int start, int b, int d, int f, int slot, int count)
+/* director_registerSpriteBank 0x3221B0, 1072 bytes */
+/* desc: Records a director bank's data and first sprite slot and adds a sprite slot for each entry of the bank from the start
+ * index. */
+void director_registerSpriteBank(int *data, int start, int b, int d, int f, int slot, int count)
 {
     int i;
     int k;

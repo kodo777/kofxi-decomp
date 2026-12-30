@@ -7,7 +7,7 @@ extern int g_9bda40;
 extern unsigned char g_9bda50;
 extern unsigned char g_415d20;
 extern char s_403718[], s_403720[];
-extern void FUN_003112f0(void);
+extern void scene_GamePlayDrawModeInfo(void);
 extern void side_applyPendingTaskStates(int);
 extern void FUN_0014e3f0(int, int);
 extern int side_judgeMatchWinner(void);
@@ -18,7 +18,7 @@ extern int side_judgeMatchWinner(void);
 void scene_GamePlayFightLoop(int arg)
 {
     FUN_0033ae30();
-    FUN_003112f0();
+    scene_GamePlayDrawModeInfo();
     gfx_resetDepthCounters();
     side_applyPendingTaskStates(arg);
     challenge_updateFight();

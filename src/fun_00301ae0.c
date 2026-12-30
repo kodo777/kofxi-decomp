@@ -11,8 +11,10 @@ extern char D_01011480[], D_00F90480[], D_0105E880[];
 
 extern unsigned char D_01CB0C7C;
 
-/* FUN_00301ae0 0x301AE0, 1264 bytes */
-void FUN_00301ae0(unsigned char a, unsigned char mode)
+/* menu_loadGraphics 0x301AE0, 1264 bytes */
+/* desc: Loads the menu background, sprite sheet or challenge image file chosen by the mode argument, in most modes skipping a file
+ * that is already loaded. */
+void menu_loadGraphics(unsigned char a, unsigned char mode)
 {
     char buf[32];
     char *p;

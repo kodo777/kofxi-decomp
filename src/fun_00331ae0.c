@@ -6,7 +6,7 @@ typedef struct { signed char id; char pad; short x; short y; } SelEnt;
 extern void menu_updateItemExit(void *a);
 extern void gfx_drawUiPart(void *, int, int);
 extern void gfx_drawUiPartAlpha(void *, int, int, int);
-extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
+extern void gfx_queueUiQuad(int, int, int, int, int, int, int, int, int, int, int, int);
 extern char g_3d1a60[];
 extern char g_3d1ac0[];
 extern char g_3d1ad8[];
@@ -34,14 +34,14 @@ void scene_OptionMenuItemTask(int *obj)
     if (g_1dde800 == e->id) {
         gfx_drawUiPart(g_3d1ae4, x, y);
         c = (volatile Col *)&g_3d1af0;
-        FUN_00302ea0(x + 32, y - 16, -22477, w, 32, c->a, c->b, c->c, c->d, 255, 0, 1);
+        gfx_queueUiQuad(x + 32, y - 16, -22477, w, 32, c->a, c->b, c->c, c->d, 255, 0, 1);
         gfx_drawUiPart(g_3d1afc, x + 32 + w, y);
         gfx_drawUiPart(g_3d1a60 + e->id * 12, x, y);
         return;
     } else {
         gfx_drawUiPartAlpha(g_3d1ac0, x, y, 160);
         c = (volatile Col *)&g_3d1acc;
-        FUN_00302ea0(x + 32, y - 16, -22477, w, 32, c->a, c->b, c->c, c->d, 160, 0, 1);
+        gfx_queueUiQuad(x + 32, y - 16, -22477, w, 32, c->a, c->b, c->c, c->d, 160, 0, 1);
         gfx_drawUiPartAlpha(g_3d1ad8, x + 32 + w, y, 160);
     }
     gfx_drawUiPart(g_3d1a60 + e->id * 12, x, y);

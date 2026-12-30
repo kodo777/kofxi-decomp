@@ -3,8 +3,8 @@
 
 extern unsigned char g_9e9730;
 
-void FUN_0033ba50(void), pause_practiceSettingsPage(void), pause_practiceMenuPage(void), pause_openCommandListDirect(void), pause_versusMenuPage(void), pause_challengeMenuPage(void), pause_defaultMenuPage(void);
-#define D_33BA50 ((void *)FUN_0033ba50)
+void practice_inputPaletteOpenTask(void), pause_practiceSettingsPage(void), pause_practiceMenuPage(void), pause_openCommandListDirect(void), pause_versusMenuPage(void), pause_challengeMenuPage(void), pause_defaultMenuPage(void);
+#define D_33BA50 ((void *)practice_inputPaletteOpenTask)
 #define D_337E70 ((void *)pause_practiceSettingsPage)
 #define D_33C510 ((void *)pause_practiceMenuPage)
 #define D_3070A0 ((void *)pause_openCommandListDirect)

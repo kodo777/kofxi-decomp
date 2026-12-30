@@ -1,12 +1,12 @@
 #include "symbols.h"
-extern void FUN_00301ae0(int, int);
+extern void menu_loadGraphics(int, int);
 extern void pause_setPage(void *a);
 
 /* pause_returnToMenuPage 0x306C90, 192 bytes */
 /* desc: Goes back from a sub page to the top pause menu page that matches the game mode. */
 void pause_returnToMenuPage(void)
 {
-    FUN_00301ae0(0, 9);
+    menu_loadGraphics(0, 9);
     g_1dde818 = 0;
     switch (g_gameMode) {
     case 14:

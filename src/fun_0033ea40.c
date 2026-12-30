@@ -4,12 +4,12 @@ extern char s_404f08[];
 extern int g_1ddea6c;
 extern unsigned char g_3d3f08[];
 extern void stage_stopCameraAnim(void);
-extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
+extern void gfx_queueUiQuad(int, int, int, int, int, int, int, int, int, int, int, int);
 extern void menu_createItemTask(void (*fn)(void), int b, signed char c, int d, int e, int f);
 extern void scene_createGalleryItemTask(void (*fn)(void), int a1, signed char a2, int a3, int t0,
                          int t1, int t2, int t3, int s0, int s8);
 extern void scene_GalleryListItemTask(void);
-extern void FUN_0033e400(void);
+extern void scene_GalleryMenu(void);
 
 /* desc: Gallery thumbnail list screen that builds the item tasks, pages through entries and opens the viewer. */
 void scene_GallerySelect(void)
@@ -131,13 +131,13 @@ void scene_GallerySelect(void)
             g_1ddea60 = 2;
             scene_setCurrent((int)scene_GalleryViewer);
             g_1dde818 = 0;
-            FUN_00302ea0(0, -16, -1, 640, 480, 0, 0, 16, 16, *(unsigned char *)&g_1dde7e8, 0, 0);
+            gfx_queueUiQuad(0, -16, -1, 640, 480, 0, 0, 16, 16, *(unsigned char *)&g_1dde7e8, 0, 0);
             g_1dde820 = 18;
         }
         break;
     case 10:
         if ((g_1dde810 & 1) && (g_1dde810 & 2)) {
-            scene_setCurrent((int)FUN_0033e400);
+            scene_setCurrent((int)scene_GalleryMenu);
             g_1dde820 = 14;
             g_1dde818 = 0;
             g_1dde800 = 1;

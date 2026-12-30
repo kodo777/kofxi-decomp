@@ -6,7 +6,7 @@
 void pause_challengeRetryPage(void)
 {
     fx_resetScreenDimState_2();
-    scene_setCurrent((int)FUN_0030da70);
+    scene_setCurrent((int)scene_GamePlayFightSetup);
     snd_loadActiveCharaBanks();
     practice_clearInputPlayFlags();
     challenge_resetForRetry();

@@ -30,7 +30,7 @@ extern unsigned short g_1dcf010;
 extern Entry3225e0 g_1dcd810[256];
 
 /* FUN_003225e0 0x3225E0, 1168 bytes */
-/* desc: As FUN_003221b0 for banks whose entry words also carry two 4-bit fields; the slot counts as loaded only when registered from 0. */
+/* desc: As director_registerSpriteBank for banks whose entry words also carry two 4-bit fields; the slot counts as loaded only when registered from 0. */
 void FUN_003225e0(int *data, int start, int b, int slot, int count)
 {
     int i;

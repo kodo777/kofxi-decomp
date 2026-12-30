@@ -280,7 +280,7 @@ void scene_LeaderSelectDirectorTask(int arg)
         }
         break;
     case 0x30:
-        FUN_003221b0(file_getPackEntry(2, 0), 0, s_35d838, s_35d450, s_35d470, 0, 0);
+        director_registerSpriteBank(file_getPackEntry(2, 0), 0, s_35d838, s_35d450, s_35d470, 0, 0);
         file_clearLoadBuffers();
         g_4158c0 = 0x40;
         snd_cancelAfsRead();

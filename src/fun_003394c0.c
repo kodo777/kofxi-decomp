@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern int FUN_0012a0f8(char *);
-extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
+extern void gfx_queueUiQuad(int, int, int, int, int, int, int, int, int, int, int, int);
 
 static inline int conv(int c)
 {
@@ -32,7 +32,7 @@ static inline int conv(int c)
 static inline int drawChar(int x, int y, int c)
 {
     if (c != -1) {
-        FUN_00302ea0(x, y,-22477, 16, 32, (c % 16) * 16, (c / 16) * 32 + 416, 16, 32, 255, 0, 1);
+        gfx_queueUiQuad(x, y,-22477, 16, 32, (c % 16) * 16, (c / 16) * 32 + 416, 16, 32, 255, 0, 1);
         return x + 16;
     }
     return x + 16;
@@ -40,8 +40,9 @@ static inline int drawChar(int x, int y, int c)
 
 #pragma push
 #pragma opt_propagation off
-/* FUN_003394c0 0x3394C0, 560 bytes */
-void FUN_003394c0(int x, int y, char *s)
+/* practice_drawCenteredText 0x3394C0, 560 bytes */
+/* desc: Draws a string centred on x with the 16x32 font of the practice settings page. */
+void practice_drawCenteredText(int x, int y, char *s)
 {
   int n;
   int c;

@@ -15,7 +15,7 @@ extern void gfx_drawUiPart(void *, int, int);
 extern void gfx_drawUiPartAlpha(void *, int, int, unsigned char);
 extern void FUN_0033c460(int);
 
-/* FUN_0033bb40 0x33BB40, 1728 bytes */
+/* practice_drawInputSequence 0x33BB40, 1728 bytes */
 struct L33 { unsigned short a, cnt, e[1]; };
 static inline void drawBtn(unsigned short i)
 {
@@ -23,12 +23,14 @@ static inline void drawBtn(unsigned short i)
     int y = D_3D3410[i * 4 + 2];
     gfx_drawUiPart(D_3D30B0 + D_3D3460[i] * 12, x, y);
     if (g_1dde818 == 3) {
-        FUN_003396f0((unsigned short)x + 36, (unsigned short)y, D_3D35C0 + i * 32, 0);
+        menu_drawText((unsigned short)x + 36, (unsigned short)y, D_3D35C0 + i * 32, 0);
     } else {
-        FUN_003396f0((unsigned short)x + 36, (unsigned short)y, D_3D3480 + i * 32, 0);
+        menu_drawText((unsigned short)x + 36, (unsigned short)y, D_3D3480 + i * 32, 0);
     }
 }
-void FUN_0033bb40(struct L33 *p, unsigned char flag)
+/* desc: Draws the practice input list around the cursor: the current entry with its parts and up to 14 earlier and 15 later
+ * entries. */
+void practice_drawInputSequence(struct L33 *p, unsigned char flag)
 {
     int a;
     unsigned char pct;

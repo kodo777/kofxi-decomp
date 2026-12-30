@@ -11,10 +11,12 @@ extern void menu_updateItemExit(void *a);
 extern void gfx_drawUiPart(E352b30 *, int, int);
 extern void gfx_drawUiPartSizedZAlpha(E352b30 *, int, int, int, int, int, int);
 extern void gfx_drawUiPartZAlpha(E352b30 *, int, int, int, int);
-extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
+extern void gfx_queueUiQuad(int, int, int, int, int, int, int, int, int, int, int, int);
 
-/* FUN_00352b30 0x352B30, 656 bytes */
-void FUN_00352b30(S352b30 *a)
+/* scene_ChallengeSelectItemTask 0x352B30, 656 bytes */
+/* desc: Task that draws one item of the challenge select screen: a row of ten numbered challenge cells or one of the two bottom
+ * items. */
+void scene_ChallengeSelectItemTask(S352b30 *a)
 {
     signed char *q;
     int y, x, i, k, ym;
@@ -35,7 +37,7 @@ void FUN_00352b30(S352b30 *a)
         for (; i < 10; i++) {
             k = q[0] * 10 + i;
             gfx_drawUiPart(&g_3d9700[g_3d9800[g_9bec50[k]]], x + i * 48, y);
-            FUN_00302ea0(x + i * 48, ym, -22477, 32, 32, (k % 8) * 32, (k / 8) * 32 + 192, 32, 32, 255, 0, 1);
+            gfx_queueUiQuad(x + i * 48, ym, -22477, 32, 32, (k % 8) * 32, (k / 8) * 32 + 192, 32, 32, 255, 0, 1);
         }
         )
         break;

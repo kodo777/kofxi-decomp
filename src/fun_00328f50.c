@@ -13,7 +13,7 @@ extern void director_resetBanks(float *);
 extern int file_unpackLzToNewBlock(int);
 extern void file_resetLoadStatus(void);
 extern int gfx_isTexUploadDone(float *);
-extern void FUN_003221b0(int, int, char *, char *, char *, int, int);
+extern void director_registerSpriteBank(int, int, char *, char *, char *, int, int);
 
 /* scene_GameOverDirectorTask 0x328F50, 416 bytes */
 /* desc: First state of the director task created by scene_GameOver, which loads its data and files and then switches to the loop. */
@@ -53,7 +53,7 @@ void scene_GameOverDirectorTask(int arg)
         break;
     case 48:
         if (file_loadListStep((int *)p, 1) != 0) {
-            FUN_003221b0(g_9bbb70[0], 0, s_3d1618, s_3d0e00, s_3d0e10, 0, 0);
+            director_registerSpriteBank(g_9bbb70[0], 0, s_3d1618, s_3d0e00, s_3d0e10, 0, 0);
             g_1dcf058 = 0;
             file_clearLoadBuffers();
             scene_change((SceneFn)scene_GameOverDirectorLoop, arg);

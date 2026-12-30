@@ -4,14 +4,14 @@
 #define g_1dde810 g_1dde810_shared_h
 #define g_gameMode g_gameMode_shared_h
 #define task_destroy task_destroy_shared_h
-#define FUN_00352ee0 FUN_00352ee0_shared_h
+#define scene_ChallengeSelectDrawHeader FUN_00352ee0_shared_h
 #include "symbols.h"
 #undef g_1dde818
 #undef g_1dde820
 #undef g_1dde810
 #undef g_gameMode
 #undef task_destroy
-#undef FUN_00352ee0
+#undef scene_ChallengeSelectDrawHeader
 
 typedef struct {
     unsigned short x;
@@ -44,10 +44,11 @@ extern R330970 s_3d18cc;
 extern unsigned char g_gameMode;
 void task_destroy(void *);
 void gfx_drawUiPartZ(R330970 *, int, int, int);
-void FUN_00352ee0(int, unsigned int);
+void scene_ChallengeSelectDrawHeader(int, unsigned int);
 
-/* FUN_00330970 0x330970, 976 bytes */
-void FUN_00330970(K330970 *t)
+/* menu_headerTask 0x330970, 976 bytes */
+/* desc: Task that slides the menu header down from the top, draws the title of the current menu screen and slides it out again. */
+void menu_headerTask(K330970 *t)
 {
     W330970 *w = t->w;
     short x = w->x;
@@ -117,7 +118,7 @@ void FUN_00330970(K330970 *t)
         gfx_drawUiPartZ(&s_3d18e4, x + 0x40, y, -0x57B9);
         gfx_drawUiPartZ(&s_3d18a8, x + 0x120, y, -0x57B9);
     } else if (g_gameMode == 7) {
-        FUN_00352ee0(x, y);
+        scene_ChallengeSelectDrawHeader(x, y);
     } else {
         gfx_drawUiPartZ(&s_3d189c, w->x, y, -0x57B9);
         switch (g_1dde820) {

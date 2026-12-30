@@ -8,7 +8,7 @@ extern int scene_GamePlayLoadMemberStep(int, int);
 extern void charRes_get(int);
 extern void gfx_setTextureInfoStub(void *dst, void *src, int a, int w, int h);
 extern void gfx_loadTextureStub(void *a, void *b, int c, int d);
-extern void FUN_0019f760(void *);
+extern void gfx_uploadTextureListStub(void *);
 extern int gfx_isTexUploadDone(void);
 extern char g_9b9dd0[];
 extern char g_9b6dd0[];
@@ -91,7 +91,7 @@ int scene_GamePlayLoadResources(unsigned char *s)
         for (i = 0; i < 1024; i++)
             gfx_loadTextureStub(g_9b6dd0 + i * 12, g_9b9dd0, i + 256, 0x8800000);
         s_3636e8.n = 1024;
-        FUN_0019f760(&s_3636e8);
+        gfx_uploadTextureListStub(&s_3636e8);
         *s = 11;
         break;
     case 11:

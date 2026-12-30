@@ -1,6 +1,6 @@
 #include "symbols.h"
-extern void FUN_00301ae0(int, int);
-extern void FUN_00331180(void);
+extern void menu_loadGraphics(int, int);
+extern void menu_backgroundTask(void);
 
 typedef struct TData { int p0, p4, p8, pC, p10, p14; } TData;
 
@@ -17,14 +17,14 @@ void scene_GalleryReturnFromDemo(void)
     TData *d;
     pool_resetSlots9eb900();
     file_resetSceneResources();
-    FUN_00301ae0(0, 6);
-    FUN_00301ae0(2, 12);
+    menu_loadGraphics(0, 6);
+    menu_loadGraphics(2, 12);
     scene_setInitial(scene_GalleryDemoSelect, 0, 0, 0, 0);
     task_initPool();
     g_1dde7e8 = 255;
     g_1ddea60 = 1;
     g_1dde820 = 17;
-    d = task_create(FUN_00331180, s_404f08, 0, 52, 0)->work;
+    d = task_create(menu_backgroundTask, s_404f08, 0, 52, 0)->work;
     d->p8 = g_1ddea78;
     d->p10 = 90;
     d->pC = 1;

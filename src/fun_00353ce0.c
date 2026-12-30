@@ -1,11 +1,11 @@
 #include "symbols.h"
-extern void FUN_00301ae0(int, int);
+extern void menu_loadGraphics(int, int);
 #include "challenge.h"
 
 extern unsigned char g_9e9730;
 extern void challenge_queuePlayCountUnlocks(int, int);
 extern void pause_setPage(void *);
-extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
+extern void gfx_queueUiQuad(int, int, int, int, int, int, int, int, int, int, int, int);
 /* caller-side view: the original call site sign-extends (short), the callee matches as unsigned short */
 void unlock_queueFlag(short a);
 
@@ -36,13 +36,13 @@ void challenge_closeBarsTask(int a)
             g_9e9738 = 1;
             g_9e9730 = g_9e9720;
             *(int *)&g_1dde8e8 = 1;
-            FUN_00301ae0(0, 9);
+            menu_loadGraphics(0, 9);
             pause_setPage((void *)pause_challengeRetryPromptPage);
         }
     }
     if (g_1dde7e0 > 32) {
         g_1dde7e0 = 32;
     }
-    FUN_00302ea0(0, -16, -2, 640, g_1dde7e0 * 8, 0, 0, 32, 32, 255, 0, 1);
-    FUN_00302ea0(0, 464 - g_1dde7e0 * 8, -2, 640, g_1dde7e0 * 8, 0, 0, 32, 32, 255, 0, 1);
+    gfx_queueUiQuad(0, -16, -2, 640, g_1dde7e0 * 8, 0, 0, 32, 32, 255, 0, 1);
+    gfx_queueUiQuad(0, 464 - g_1dde7e0 * 8, -2, 640, g_1dde7e0 * 8, 0, 0, 32, 32, 255, 0, 1);
 }

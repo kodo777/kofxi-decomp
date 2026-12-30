@@ -30,7 +30,7 @@ extern int file_unpackLzToNewBlock(int a);
 extern void file_resetLoadStatus(void);
 extern void director_resetBanks();
 extern int gfx_isTexUploadDone(void);
-extern void FUN_003221b0(int a, int b, char *c, char *d, char *e, int f, int g);
+extern void director_registerSpriteBank(int a, int b, char *c, char *d, char *e, int f, int g);
 int director_isCtrlDone(int a, int b);
 unsigned short pad_getSlotInput(int a, int b);
 extern void debug_nameStub(char *s);
@@ -87,7 +87,7 @@ void scene_ContinueDirectorTask(int p)
         break;
     case 0x30:
         if (file_loadListStep((int *)pf, 1) != 0) {
-            FUN_003221b0(g_9bbb70[0], 0, s_363420, s_363340, s_363350, 0, 0);
+            director_registerSpriteBank(g_9bbb70[0], 0, s_363420, s_363340, s_363350, 0, 0);
             g_9b4850 = 0;
             file_clearLoadBuffers();
             scene_change(scene_ContinueCountdownLoop, p);
@@ -216,7 +216,7 @@ void scene_CntDemoBDirectorTask(int p)
             q = g_9bbb70;
             i = 0;
             do {
-                FUN_003221b0(*q, 0, s_3635c0, s_363428, s_363430, 0, 0);
+                director_registerSpriteBank(*q, 0, s_3635c0, s_363428, s_363430, 0, 0);
                 q++;
             } while (++i == 0);
             file_clearLoadBuffers();

@@ -7,7 +7,7 @@ typedef struct { S353890 *s; } A353890;
 
 extern T353890 g_3d97b4[];
 extern char s_405580[];
-extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
+extern void gfx_queueUiQuad(int, int, int, int, int, int, int, int, int, int, int, int);
 extern void FUN_00302f50(int, int, int, int, int, int, int, int, int, int, int, int, int);
 extern int pad_readButtons(int, int, int);
 
@@ -28,14 +28,14 @@ void FUN_00353890(void *arg)
     s = *(S353890 **)((char *)arg + 0x10);
     switch (s->st) {
     case 0:
-        FUN_00302ea0(0, 224 - g_1dde7e0 / 2, -22497, 640, g_1dde7e0, 0, 0, 32, 32, 160, 0, 65);
+        gfx_queueUiQuad(0, 224 - g_1dde7e0 / 2, -22497, 640, g_1dde7e0, 0, 0, 32, 32, 160, 0, 65);
         v = g_1dde7e0 + 3;
         g_1dde7e0 = v;
         if (v > 128)
             s->st++;
         break;
     case 1:
-        FUN_00302ea0(0, 160, -22497, 640, 128, 0, 0, 32, 32, 160, 0, 65);
+        gfx_queueUiQuad(0, 160, -22497, 640, 128, 0, 0, 32, 32, 160, 0, 65);
         s->cnt++;
         if (s->cnt >= 301 || pad_readButtons(g_9e9720, 0, 0x2000)) {
             if (!(g_1d4d918 & 0x100) && !(g_1d4d918 & 0x10000)) {
@@ -47,7 +47,7 @@ void FUN_00353890(void *arg)
         }
         break;
     case 2:
-        FUN_00302ea0(0, 160, -22497, 640, 128, 0, 0, 32, 32, 160, 0, 65);
+        gfx_queueUiQuad(0, 160, -22497, 640, 128, 0, 0, 32, 32, 160, 0, 65);
         break;
     }
     if (g_challenge.b0b & 1)

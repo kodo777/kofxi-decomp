@@ -23,9 +23,9 @@ static inline void drawDigits(int n, int x, int y)
     gfx_drawUiPart(&g_3d1b10[g_3d1e58[n % 10]], x + 0x38, y);
 }
 
-/* FUN_00334c10 0x334C10, 496 bytes */
-/* desc: Draws the signed value k as a sign part (none for 0) and two digits at (x, y). */
-void FUN_00334c10(signed char k, int x, unsigned int y)
+/* scene_DisplaySettingsDrawSignedValue 0x334C10, 496 bytes */
+/* desc: Draws a signed value as a sign part (none for zero) and two digits. */
+void scene_DisplaySettingsDrawSignedValue(signed char k, int x, unsigned int y)
 {
     if (k == 0) {
         drawDigits(0, x, y);

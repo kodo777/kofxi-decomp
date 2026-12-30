@@ -1,4 +1,4 @@
-/* FUN_0030da70 0x30DA70, 3664 bytes: battle scene init (scene fn, called through scene_change)
+/* scene_GamePlayFightSetup 0x30DA70, 3664 bytes: battle scene init (scene fn, called through scene_change)
  * Matched 2026-12-15: in the task loop `s = &g_sides[i]` comes after the id/base computation, so the s IV is
  * initialised after the i and i<<2 IVs in the preheader (lui s5; move s2; move s7; addiu s5). Fixed 2026-12-11: g_415c58/50 block regs by
  * indexing g_3c0730[g_415c58] (stored value forwarded, no o local); `or s0` operands via id = (i<<2)&0xc;
@@ -146,9 +146,11 @@ extern void side_updateTeamId(int side);
 extern void practice_applySideControl(void);
 extern void practice_applyGaugeMode(void);
 extern void practice_resetMemberHealth(void);
-extern void FUN_0030f970(int);
+extern void scene_GamePlayFightStartLoop(int);
 
-void FUN_0030da70(int arg)
+/* desc: Gameplay state run once after loading that resets the round state, sets the round time and difficulty and creates the
+ * fight tasks and both sides' actors. */
+void scene_GamePlayFightSetup(int arg)
 {
     unsigned char o;
     Side *s;
@@ -431,5 +433,5 @@ void FUN_0030da70(int arg)
     }
     if (g_gameMode == 4 || g_gameMode == 5)
         snd_loadActiveCharaBanks();
-    scene_change(FUN_0030f970, arg);
+    scene_change(scene_GamePlayFightStartLoop, arg);
 }

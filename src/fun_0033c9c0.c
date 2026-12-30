@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_0033bb40(char *, int);
+extern void practice_drawInputSequence(char *, int);
 
 typedef struct { unsigned short x, y; char d[40]; } SelEnt;
 extern SelEnt g_404a00[];
@@ -35,7 +35,7 @@ void practice_menuOverlayTask(void *task)
     case 2:
         x = g_404a00[g_1dde8f0].x + 180;
         y = g_404a00[g_1dde8f0].y;
-        FUN_003396f0(x, y, g_3d2f90 + (g_1dde8f0 << 5), 0);
+        menu_drawText(x, y, g_3d2f90 + (g_1dde8f0 << 5), 0);
         menu_drawYesNoAt(x + 36, y + 18, g_1dde8e8);
         break;
     case 3:
@@ -52,7 +52,7 @@ void practice_menuOverlayTask(void *task)
         }
         break;
     case 4:
-        FUN_0033bb40(p, 1);
+        practice_drawInputSequence(p, 1);
         return;
     case 9:
         task_destroy(task);
@@ -64,11 +64,11 @@ void practice_menuOverlayTask(void *task)
         i = 0;
         do {
             g_1dde8e0 = g_1dde8f0 != i;
-            FUN_003396f0(f->x, f->y, e->d, g_1dde8f0 != i);
+            menu_drawText(f->x, f->y, e->d, g_1dde8f0 != i);
             i++, e++, f++;
         } while (i < 9);
     }
-    FUN_003396f0(g_404a00[g_1dde8f0].x - 18, g_404a00[g_1dde8f0].y, g_404e68, 0);
-    FUN_0033bb40(p, 0);
+    menu_drawText(g_404a00[g_1dde8f0].x - 18, g_404a00[g_1dde8f0].y, g_404e68, 0);
+    practice_drawInputSequence(p, 0);
 }
 #pragma pop

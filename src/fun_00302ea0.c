@@ -25,8 +25,9 @@ typedef struct {
 extern int g_1cb0c68;
 extern RectEnt g_1cb0d00[];
 
-/* FUN_00302ea0 0x302EA0, 176 bytes */
-void FUN_00302ea0(int a0, int a1, int a2, int a3, int t0, int t1, int t2, int t3, int s0, unsigned char s1, int s2, unsigned char s3)
+/* gfx_queueUiQuad 0x302EA0, 176 bytes */
+/* desc: Appends one textured quad (position, depth, size, source rectangle, alpha and flags) to the UI quad queue. */
+void gfx_queueUiQuad(int a0, int a1, int a2, int a3, int t0, int t1, int t2, int t3, int s0, unsigned char s1, int s2, unsigned char s3)
 {
     RectEnt *p = &g_1cb0d00[g_1cb0c68];
     int x1 = a0 + a3;

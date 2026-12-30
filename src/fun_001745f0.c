@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern void pad_getCoinSettingsStub(void *);
-extern void FUN_0019f700(void *);
+extern void pad_getCoinStatusStub(void *);
 extern void pad_getCreditsStub(int, void *);
 extern int pad_readButtons(int, int, int);
 
@@ -16,7 +16,7 @@ int pad_checkPauseRequest(int slot)
     int v;
 
     pad_getCoinSettingsStub(sp60);
-    FUN_0019f700(sp30);
+    pad_getCoinStatusStub(sp30);
     if (sp60[1] == 0) {
         i = slot & 0xff;
         pad_getCreditsStub(0, s60.t[i]);

@@ -29,10 +29,10 @@ extern char result_hasClearResGroup(unsigned char kind);
 extern char *result_getClearResGroupId(char kind, char no);
 extern void file_loadResGroupStub(char *a, char *name, int b);
 
-/* result_loadResource 0x176DB0, 784 bytes */
-/* desc: Finds the file for a result/demo resource kind (and clear variant), loads it into a new arena and sets the data pointer to
- * its first pack entry. */
-void result_loadResource(char *arg)
+/* result_loadDemoFile 0x176DB0, 784 bytes */
+/* desc: Loads the demo or clear-demo file for the given kind (DEMO\OPENING.GRC) into a new arena and sets the data pointer; the
+ * DMO_CLEAR_TASK (0x177DE0) tears it down. */
+void result_loadDemoFile(char *arg)
 {
     Res176db0 *o = (Res176db0 *)arg;
     unsigned int i;

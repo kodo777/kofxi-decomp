@@ -14,7 +14,7 @@ extern char s_3642a0[];
 extern char s_3642b0[];
 extern int gfx_isTexUploadDone(void);
 extern void file_resetLoadStatus(void);
-extern void FUN_003221b0(int a, int b, char *c, char *d, char *e, int f, int g);
+extern void director_registerSpriteBank(int a, int b, char *c, char *d, char *e, int f, int g);
 
 /* scene_GamePlayLoadPackImagesStep 0x18F5F0, 416 bytes */
 /* desc: Non-blocking multi-frame version of the pack image load, returning 1 when done. */
@@ -47,7 +47,7 @@ int scene_GamePlayLoadPackImagesStep(void)
         }
         break;
     case 0x30:
-        FUN_003221b0(file_getPackEntry(5, 0), 0, s_364290, s_3642a0, s_3642b0, 2, 0);
+        director_registerSpriteBank(file_getPackEntry(5, 0), 0, s_364290, s_3642a0, s_3642b0, 2, 0);
         file_clearLoadBuffers();
         g_9bced0 = 0x40;
         break;

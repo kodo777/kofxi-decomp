@@ -7,10 +7,10 @@ extern char D_0105E880[];
 void stage_stopCameraAnim(void);
 void menu_createItemTask(void *a, int b, signed char c, int d, int e, int f);
 void scene_createGalleryItemTask(void *a, int b, int c, int d, int e, int f, int g, int h, int i, int j);
-void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
+void gfx_queueUiQuad(int, int, int, int, int, int, int, int, int, int, int, int);
 
 void scene_GalleryListItemTask(void);
-void FUN_0033e400(void);
+void scene_GalleryMenu(void);
 extern char s_404f08[];
 #define F940 ((void *)scene_GalleryListItemTask)
 
@@ -109,13 +109,13 @@ void scene_GalleryDemoSelect(void)
             g_1ddea60 = 2;
             scene_setCurrent((int)scene_GalleryViewer);
             g_1dde818 = 0;
-            FUN_00302ea0(0, -16, -1, 640, 480, 0, 0, 16, 16, (unsigned char)g_1dde7e8, 0, 0);
+            gfx_queueUiQuad(0, -16, -1, 640, 480, 0, 0, 16, 16, (unsigned char)g_1dde7e8, 0, 0);
             g_1dde820 = 0x12;
         }
         break;
     case 10:
         if ((g_1dde810 & 1) && (g_1dde810 & 2)) {
-            scene_setCurrent((int)FUN_0033e400);
+            scene_setCurrent((int)scene_GalleryMenu);
             g_1dde820 = 14;
             g_1dde818 = 0;
             g_1dde800 = 2;

@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_003410b0 0x3410B0, 192 bytes */
-void FUN_003410b0(void)
+/* scene_GalleryViewerFitPicture 0x3410B0, 192 bytes */
+/* desc: Resets the gallery viewer's pan and sets the zoom so that the whole picture fits the screen. */
+void scene_GalleryViewerFitPicture(void)
 {
     float b, a;
     g_1ddea98 = 0;

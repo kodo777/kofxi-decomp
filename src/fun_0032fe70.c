@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
+extern void gfx_queueUiQuad(int, int, int, int, int, int, int, int, int, int, int, int);
 
 /* menu_closeBarsTask 0x32FE70, 256 bytes */
 /* desc: Task that grows bars from the top and bottom of the screen and then sets a done flag. */
@@ -15,6 +15,6 @@ void menu_closeBarsTask(Task *task)
         task_destroy(task);
         g_1dde810 |= 8;
     }
-    FUN_00302ea0(0, -16, -1, 640, g_1dde7e8 * 8, 0, 0, 16, 16, 255, 0, 0);
-    FUN_00302ea0(0, 464 - g_1dde7e8 * 8, -1, 640, g_1dde7e8 * 8, 0, 0, 16, 16, 255, 0, 0);
+    gfx_queueUiQuad(0, -16, -1, 640, g_1dde7e8 * 8, 0, 0, 16, 16, 255, 0, 0);
+    gfx_queueUiQuad(0, 464 - g_1dde7e8 * 8, -1, 640, g_1dde7e8 * 8, 0, 0, 16, 16, 255, 0, 0);
 }

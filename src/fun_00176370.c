@@ -6,7 +6,7 @@ void result_loadCheckData(int *arg)
 {
     int s0 = arg[4];
     result_resetLoadState();
-    result_loadResource((char *)s0);
+    result_loadDemoFile((char *)s0);
     if (result_isDataLoaded() == 0) {
         g_9ba220 = 1;
         *(int *)g_9ba240 = 0;

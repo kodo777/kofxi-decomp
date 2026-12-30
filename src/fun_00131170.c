@@ -104,7 +104,7 @@ void scene_CharaSelectDirectorTask(int arg)
         g_415958 = 0x30;
         break;
     case 0x30:
-        FUN_003221b0(file_getPackEntry(1, 0), 0, s_35d840, s_35c8a0, s_35c960, 0, 0);
+        director_registerSpriteBank(file_getPackEntry(1, 0), 0, s_35d840, s_35c8a0, s_35c960, 0, 0);
         file_clearLoadBuffers();
         g_415958 = 0x40;
         snd_cancelAfsRead();

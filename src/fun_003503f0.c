@@ -2,14 +2,14 @@
 
 extern void net_startScreenExitFade(void (*)(void));
 extern void file_invalidateLoadCache(void);
-extern void FUN_00301ae0(int, int);
+extern void menu_loadGraphics(int, int);
 extern void gfx_initUiQuadBuffers(void);
 extern void net_startMatchModeSetup(int);
 void FUN_00350400(void);
 
-/* FUN_003503f0 0x3503F0, 16 bytes */
-/* desc: Starts the screen's exit fade with FUN_00350400 to run after it. */
-void FUN_003503f0(void)
+/* net_roomReadyStartFade 0x3503F0, 16 bytes */
+/* desc: Handles the reply to the 0x1120 request by starting the screen exit fade that leads to the online match mode setup. */
+void net_roomReadyStartFade(void)
 {
     net_startScreenExitFade(FUN_00350400);
 }
@@ -24,7 +24,7 @@ void FUN_00350400(void)
     g_9bdae0 |= 2;
     g_gameMode = 14;
     file_invalidateLoadCache();
-    FUN_00301ae0(0, 9);
+    menu_loadGraphics(0, 9);
     gfx_initUiQuadBuffers();
     net_startMatchModeSetup(0);
 }

@@ -16,9 +16,9 @@ typedef struct {
 extern UiPart3404d0 g_3d3830[];
 extern void gfx_drawUiPart(UiPart3404d0 *part, int x, int y);
 
-/* FUN_003404d0 0x3404D0, 432 bytes */
-/* desc: Draws n page markers 32 pixels apart from (x, y), marker a highlighted; 32 pixels further left in viewer mode 2. */
-void FUN_003404d0(unsigned char a, unsigned char n, int x, unsigned int y)
+/* scene_GalleryDrawPageIndicator 0x3404D0, 432 bytes */
+/* desc: Draws a row of page marks for the gallery list with the current page highlighted. */
+void scene_GalleryDrawPageIndicator(unsigned char a, unsigned char n, int x, unsigned int y)
 {
     int i;
 

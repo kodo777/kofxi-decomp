@@ -13,7 +13,7 @@ extern void director_resetBanks(float *p);
 extern int file_unpackLzToNewBlock(int a);
 extern void file_resetLoadStatus(void);
 extern int gfx_isTexUploadDone(float *p);
-extern void FUN_003221b0(int a, int b, char *c, char *d, char *e, int f, int g);
+extern void director_registerSpriteBank(int a, int b, char *c, char *d, char *e, int f, int g);
 
 /* scene_Id30ALoadTask 0x193AC0, 400 bytes */
 /* desc: Task created by scene 0x30A that loads its resources and file, then switches to the fade state. */
@@ -51,7 +51,7 @@ void scene_Id30ALoadTask(int arg)
         break;
     case 0x30:
         if (file_loadListStep((int *)p, 1)) {
-            FUN_003221b0(g_9bbb70[0], 0, s_365bb0, s_364e38, s_364e40, 0, 0);
+            director_registerSpriteBank(g_9bbb70[0], 0, s_365bb0, s_364e38, s_364e40, 0, 0);
             g_9bcf28 = 0;
             file_clearLoadBuffers();
             scene_change((SceneFn)scene_Id30AFadeLoop, arg);

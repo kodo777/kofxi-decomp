@@ -4,7 +4,7 @@ extern int g_9bda38;
 extern int g_9bda40;
 extern unsigned char g_9bda50;
 extern void side_applyPendingTaskStates(int);
-extern void FUN_003112f0(int);
+extern void scene_GamePlayDrawModeInfo(int);
 extern unsigned char *side_getPointActorByIndex(int);
 
 /* scene_GamePlayFinishPoseLoop 0x3101B0, 560 bytes */
@@ -14,7 +14,7 @@ void scene_GamePlayFinishPoseLoop(int arg)
     unsigned char *o;
     int t;
 
-    FUN_003112f0(arg);
+    scene_GamePlayDrawModeInfo(arg);
     gfx_resetDepthCounters();
     side_applyPendingTaskStates(arg);
     if (g_sceneId == 0x102) {
