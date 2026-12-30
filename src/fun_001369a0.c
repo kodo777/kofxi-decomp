@@ -35,8 +35,10 @@ extern unsigned char g_4158c0;
 extern unsigned char g_4158b8;
 extern Task *g_415c48;
 
-/* FUN_001369a0 0x1369A0, 1808 bytes */
-void FUN_001369a0(void)
+/* scene_LeaderSelectNoCursorDirectorLoop 0x1369A0, 1808 bytes */
+/* desc: Leader select director loop used when playStyle is not 0: creates the side and member tasks but no leader cursor, sets
+ * both leaders to 0xFF and sets the done flag. */
+void scene_LeaderSelectNoCursorDirectorLoop(void)
 {
     int tabC[6][3] = { 0x34, 0, 0, 0x96, 0x96, 0, 0x96, 0x34, 0x96, 0x1bc, 0, 0, 0x15a, 0x15a, 0, 0x15a, 0x1bc, 0x15a };
     int tabB[6][3] = { 0x89, 0, 0, 0x20, 0xf1, 0, 0x20, 0x89, 0xf1, 0x89, 0, 0, 0x20, 0xf1, 0, 0x20, 0x89, 0xf1 };

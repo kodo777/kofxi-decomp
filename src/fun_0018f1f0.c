@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0018f1f0 0x18F1F0, 192 bytes */
-void FUN_0018f1f0(unsigned short id)
+/* file_freeCharRes 0x18F1F0, 192 bytes */
+/* desc: Frees the heap blocks of a character's resource, clears its record and marks its slot unused. */
+void file_freeCharRes(unsigned short id)
 {
     unsigned char *p = &g_9bbc40[id];
     unsigned char i = *p;

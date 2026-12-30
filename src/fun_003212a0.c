@@ -1,7 +1,7 @@
 #include "symbols.h"
 extern int FUN_0014b730(int, int, int);
 
-extern int FUN_0018e810(int);
+extern int file_loadCharResStep(int);
 extern int gfx_tryLoadCharaPalettes(unsigned char *p, int kind);
 extern int snd_pollMemberLoadStub(int, int, int);
 
@@ -14,7 +14,7 @@ int scene_GamePlayLoadMemberStep(unsigned char *p, int a1)
     id = p[1];
     switch (g_1dc03d8) {
     case 0:
-        if (FUN_0018e810(id)) g_1dc03d8++;
+        if (file_loadCharResStep(id)) g_1dc03d8++;
         break;
     case 1:
         if (g_3663c0 == -1) {

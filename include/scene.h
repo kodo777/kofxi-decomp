@@ -76,7 +76,7 @@ typedef struct Side {
     int           i4c;         /* 0x04C lw/sw; += g_9bda90[side] when bit side of g_9bdb00 is set, copied to i44 by FUN_0030da70 (confirmed int) */
     unsigned char b50;         /* 0x050 bit 1 copied to g_4158a0[side] by menu_saveLeaderDoneFlags (confirmed) */
     unsigned char pad51[0x54 - 0x51];
-    int           i54, i58, i5c, i60; /* 0x054..0x060 lw, copied to the result globals g_9b4158/4160/4164/415c by FUN_0015e5d0 when playStyle != 0 (confirmed int) */
+    int           i54, i58, i5c, i60; /* 0x054..0x060 lw, copied to the result globals g_9b4158/4160/4164/415c by scene_WinQuoteCalcSideBonus when playStyle != 0 (confirmed int) */
     int           w64[3];      /* 0x064 cleared by side_clearStats (confirmed int) */
     unsigned char pad70[0x78 - 0x70];
     int          *memberPtr[3];/* 0x078 one per member, returned by side_getMemberTask (confirmed) */

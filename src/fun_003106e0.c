@@ -206,7 +206,7 @@ void scene_GamePlayRoundResultLoop(int arg0)
         if ((t & 2) && g_sides[0].b06 != 0) {
             scene_GamePlayRecordMembers(1);
         }
-        FUN_0019d1a0();
+        scene_advanceBattleIndex();
     }
     scene_getBattleOutcome();
     scene_change(scene_GamePlayNextRoundLoop, arg0);

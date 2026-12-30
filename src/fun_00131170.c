@@ -25,8 +25,10 @@ extern int  gfx_isTexUploadDone(void);
 extern void gfx_requestTexUploadStub(char *);
 
 #pragma opt_unroll_loops off
-/* FUN_00131170 0x131170, 784 bytes */
-void FUN_00131170(int arg)
+/* scene_CharaSelectDirectorTask 0x131170, 784 bytes */
+/* desc: First state of the CharaDirector task: resets the select globals, loads PACK\PS.GRC and its images, then changes to
+ * scene_CharaSelectDirectorLoop. */
+void scene_CharaSelectDirectorTask(int arg)
 {
     int i;
     Side *s;

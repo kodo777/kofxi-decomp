@@ -6,8 +6,10 @@ extern void file_parseCharResSections(int a, int b);
 
 #define F78(s) (*(int *)((char *)&g_charRes[0].f78 + (unsigned char)(s) * 0x98))
 
-/* FUN_0018ea60 0x18EA60, 512 bytes */
-int FUN_0018ea60(int a)
+/* file_loadCharResNow 0x18EA60, 512 bytes */
+/* desc: Loads one character's resource file into a free resource slot in a single call, using pack entries or cached data where
+ * available. */
+int file_loadCharResNow(int a)
 {
     char buf[64];
     unsigned short id;

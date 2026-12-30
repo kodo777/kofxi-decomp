@@ -232,7 +232,7 @@ extern void obj_applyWorldShiftWithCam(void);
 extern void FUN_0031ff90(void);
 extern void FUN_00161680(void);
 extern void actor_updateStageHalfFlags(void);
-extern void FUN_0017f2d0(void);
+extern void actor_resolveContactLinksTask(void);
 extern void actor_updateListedFacing(void);
 extern void obj_applyWorldShiftAndClear(void);
 extern void actor_runCollisionPass(void);
@@ -535,7 +535,7 @@ void FUN_0030e8d0(int arg)
     task_create(FUN_0031ff90, s_403628, 36, 0, 0);
     task_create(FUN_00161680, s_403628, 36, 0, 0);
     task_create(actor_updateStageHalfFlags, s_403628, 36, 0, 0);
-    task_create(FUN_0017f2d0, s_403628, 36, 0, 0);
+    task_create(actor_resolveContactLinksTask, s_403628, 36, 0, 0);
     task_create(actor_updateListedFacing, s_403628, 38, 0, 0);
     task_create(obj_applyWorldShiftAndClear, s_403628, 56, 0, 0);
     task_create(actor_runCollisionPass, s_403628, 56, 0, 0);

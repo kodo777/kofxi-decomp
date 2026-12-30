@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00131170(void);
+extern void scene_CharaSelectDirectorTask(void);
 
 extern unsigned char g_4158c0;
 extern int           g_415950;
@@ -25,7 +25,7 @@ void scene_CharaSelect(int p)
     scene_setNext(scene_LeaderSelect);
     g_415958 = 0;
     g_415950 = 0;
-    task_create(FUN_00131170, s_3dc4e0, 9, 4, 0);
+    task_create(scene_CharaSelectDirectorTask, s_3dc4e0, 9, 4, 0);
     scene_change(scene_CharaSelectLoop, p);
     g_4158c0 = 0;
     menu_resetSelectTimers();

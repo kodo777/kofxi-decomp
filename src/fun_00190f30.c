@@ -62,8 +62,10 @@ void gfx_drawSpriteList(void *tex, void *v, int n, float x, float y, float z);
 typedef struct { int count; void *ptr; } Bat190f30;
 extern char s_364290[];
 
-/* FUN_00190f30 0x190F30, 2192 bytes */
-void FUN_00190f30(Task190f30 *t)
+/* hud_timerTask 0x190F30, 2192 bytes */
+/* desc: TIMER task that counts down the round time, starts its director controls and draws the timer sprite at an angle moved by
+ * both sides' actor values. */
+void hud_timerTask(Task190f30 *t)
 {
  Timework190f30 *w; short x; char data[0x248]; int i; short y; short s; int d; int u36; short ww; int u48; int u12; int col; int u32v; int j; Bat190f30 batch; short hh; Hitgauge190f30 *f; int draw; short u54; char lvl; short tgt;
  u54 = 0;

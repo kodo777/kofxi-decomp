@@ -13,8 +13,9 @@ typedef struct Fun1902f0Obj {
     Fun1902f0Work *work;
 } Fun1902f0Obj;
 
-/* FUN_001902f0 0x1902F0, 704 bytes */
-void FUN_001902f0(Fun1902f0Obj *obj)
+/* hud_hpBarCtrlTask 0x1902F0, 704 bytes */
+/* desc: Per-side HPBAR task that starts the life bar's director controls for the side's team size and state. */
+void hud_hpBarCtrlTask(Fun1902f0Obj *obj)
 {
     Fun1902f0Work *w = obj->work;
 

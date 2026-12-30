@@ -249,7 +249,7 @@ actor_getCharBattleTable  one-at-a-time retest: fun_0012e830.c: compile error at
 actor_getAttackParam  one-at-a-time retest: fun_0016abf0.c: code changes; fun_0016af30.c: code changes; fun_0018bc80.c: code changes
 actor_getCharFrameAttrEntry  one-at-a-time retest: fun_0018e180.c: compile error at `11: p = FUN_0018e310(id & 0xff, 0);` (illegal implicit conversion from 'int' to 'unsigned short *')
 actor_getCharBattleTableEntry  one-at-a-time retest: fun_0015f340.c: compile error at `29: FUN_0018e360(*(unsigned short *)(p + 0xea), 1, *(unsigned short *)` (illegal implicit conversion from 'unsigned char *' to 'unsigned short *')
-FUN_0018ea60  one-at-a-time retest: fun_00321490.c: code changes
+file_loadCharResNow  one-at-a-time retest: fun_00321490.c: code changes
 hud_showSideMsgFlag8  one-at-a-time retest: fun_001918c0.c: compile error at `17: if (g_sides[*p].flags0c & 0x8) FUN_00191c40(t);` (function call 'FUN_00191c40(void *)' does not match 'FUN_00191c40()')
 hud_showSideMsgFlag10  one-at-a-time retest: fun_001918c0.c: compile error at `16: if (g_sides[*p].flags0c & 0x10) FUN_00191c70(t);` (function call 'FUN_00191c70(void *)' does not match 'FUN_00191c70()')
 hud_showSideMsgFlag1  one-at-a-time retest: fun_001918c0.c: compile error at `18: if (g_sides[*p].flags0c & 0x1) FUN_00191ca0(t);` (function call 'FUN_00191ca0(void *)' does not match 'FUN_00191ca0()')
@@ -290,7 +290,7 @@ snd_startSeStub  one-at-a-time retest: fun_0014dfb0.c: compile error at `25: FUN
 snd_setSeParamStub  one-at-a-time retest: fun_0014dfb0.c: compile error at `26: FUN_0019f6a0(*q, ((unsigned int)p[4] >> 1) - 127);` (function call 'FUN_0019f6a0(int, unsigned int)' does not match 'FUN_0019f6a0()')
 snd_setVolumeStub  one-at-a-time retest: fun_0014dfb0.c: compile error at `28: FUN_0019f6b0(*q, 127, 0);` (function call 'FUN_0019f6b0(int, int, int)' does not match 'FUN_0019f6b0()')
 pad_getCreditsStub  one-at-a-time retest: fun_001745f0.c: compile error at `20: FUN_0019f6e0(0, s60.t[i]);` (function call 'FUN_0019f6e0(int, unsigned char[3])' does not match 'FUN_0019f6e0()')
-FUN_0019f6f0  one-at-a-time retest: fun_001745f0.c: compile error at `15: FUN_0019f6f0(sp60);` (function call 'FUN_0019f6f0(unsigned char[24])' does not match 'FUN_0019f6f0()')
+pad_getCoinSettingsStub  one-at-a-time retest: fun_001745f0.c: compile error at `15: FUN_0019f6f0(sp60);` (function call 'FUN_0019f6f0(unsigned char[24])' does not match 'FUN_0019f6f0()')
 FUN_0019f700  one-at-a-time retest: fun_001745f0.c: compile error at `17: FUN_0019f700(sp30);` (function call 'FUN_0019f700(unsigned char[48])' does not match 'FUN_0019f700()')
 result_writeRecordNull  one-at-a-time retest: fun_001502a0.c: compile error at `14: FUN_0019f720(1, g_92ef40, 12);` (function call 'FUN_0019f720(int, char[], int)' does not match 'FUN_0019f720()')
 side_onJoinStub  one-at-a-time retest: fun_00155780.c: compile error at `28: FUN_0019f740((unsigned char)side);` (function call 'FUN_0019f740(unsigned char)' does not match 'FUN_0019f740()')

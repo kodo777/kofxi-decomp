@@ -86,7 +86,7 @@ void scene_dispatch(void)
                     }
                     if (g_9bd9d0 != 0xFF) {
                         side_hideEntryPrompts();
-                        scene_setCurrent(FUN_0017baa0);
+                        scene_setCurrent(scene_Id04Exit);
                     }
                 }
                 break;

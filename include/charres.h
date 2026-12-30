@@ -1,6 +1,6 @@
 /* Character resource slots at 0x9BBD50: 19 records of 0x98 bytes (docs/PASS-PLAN.md, second pass).
  * charRes_resetAll clears g_charSlot[128] / g_9bbc40[128] to 0xFF, calls charRes_clear on each of the 19 records and zeroes
- * g_charResCount; FUN_0018e810 (todo) fills a record and bumps the count. The accessors actor_getCharFrameAttrTable..com_getCharDecisionData take a
+ * g_charResCount; file_loadCharResStep (todo) fills a record and bumps the count. The accessors actor_getCharFrameAttrTable..com_getCharDecisionData take a
  * character/resource id, map it through g_charSlot[id] and return one member.
  * Layout confirmed by charRes_clear (27 ints, 6 shorts, 7 ints, 1 byte; 0x98 stride from charRes_resetAll/charRes_get).
  * Meanings are guesses: 0x28/0x30/0x38 (int) + 0x2C/0x34/0x3C (offset tables) are picked by the object flag classes

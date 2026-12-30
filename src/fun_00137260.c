@@ -33,8 +33,10 @@ extern SlotObj *g_415c30[][3];
 extern SlotObj *g_415c48[];
 extern int director_isCtrlDone(int a, int b);
 
-/* FUN_00137260 0x137260, 1200 bytes */
-void FUN_00137260(SlotObj *obj)
+/* scene_LeaderSelectSideDirectorTask 0x137260, 1200 bytes */
+/* desc: Per-side leader select task that highlights the member under the cursor and, once the leader is confirmed, removes the
+ * member tasks and starts the picked leader's director controls. */
+void scene_LeaderSelectSideDirectorTask(SlotObj *obj)
 {
     unsigned char tA[3][3] = { { 1, 0, 0 }, { 0, 2, 0 }, { 0, 1, 2 } };
     int tB[2][3][3] = { { { 14, 14, 14 }, { 17, 17, 16 }, { 21, 19, 20 } }, { { 43, 43, 43 }, { 46, 46, 45 }, { 50, 48, 49 } } };

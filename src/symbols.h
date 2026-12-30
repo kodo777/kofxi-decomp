@@ -717,7 +717,7 @@ extern int g_9bd514; /* 0x9BD514 */
 extern int g_9bda70; /* 0x9BDA70 */
 void hud_drawStartPrompt(int a, int b, int c);
 void hud_drawGameEntryPrompts();
-void FUN_00176db0(char *a);  /* 0x176DB0 */
+void result_loadResource(char *a);  /* 0x176DB0 */
 int  result_isDataLoaded(void);    /* 0x1770C0 */
 void result_resetLoadState(void);    /* 0x177F30 */
 extern unsigned char g_9bda58[];  /* 0x9BDA58 */

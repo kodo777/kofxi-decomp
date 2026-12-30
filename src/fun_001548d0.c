@@ -10,10 +10,12 @@ extern unsigned char g_9bd9e0;
 extern unsigned short g_92f350;
 extern unsigned short g_9bdab0_dummy;
 
-/* FUN_001548d0 0x1548D0, 224 bytes */
+/* scene_resetAttractState 0x1548D0, 224 bytes */
 #pragma push
 #pragma opt_propagation off
-void FUN_001548d0(void)
+/* desc: Clears the game progress globals, the scene id, the ranking pages and record ranks, then applies the continue limit and
+ * resets all sides. */
+void scene_resetAttractState(void)
 {
     int i;
 

@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_0019adf0(void);
+extern void gfx_mesTextTask(void);
 
 typedef struct {
     short a;
@@ -25,7 +25,7 @@ void result_createMessTask(void)
         g_9bb578 = 1;
         g_9bd510 = base + *off;
         g_9bae00 = g_9bae00 & 0x7fffffff;
-        t = task_create(FUN_0019adf0, s_3dd6c8, 65, 1596, 0);
+        t = task_create(gfx_mesTextTask, s_3dd6c8, 65, 1596, 0);
         d = t->work;
         g_9ba344 = t;
         d->a = 16;

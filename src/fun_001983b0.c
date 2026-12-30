@@ -10,10 +10,9 @@ typedef struct {
 void *heap_allocFirstFit64(unsigned int size);
 extern const unsigned char g_lzLenTbl[16];
 
-/* FUN_001983b0 0x1983B0, 544 bytes */
-/* desc: LZ decompression of a packed resource into a new heap block (size rounded up to 32): a flags byte per 8 codes, a literal
- * byte or a back-reference of up to 16 bytes (length from g_lzLenTbl), copied by a fall-through switch. Returns the block (0 on failure). */
-void *FUN_001983b0(Packed1983b0 *p)
+/* file_unpackLzToNewBlock 0x1983B0, 544 bytes */
+/* desc: Allocates a heap block of the unpacked size and LZ-decompresses a packed resource into it in one call. */
+void *file_unpackLzToNewBlock(Packed1983b0 *p)
 {
     void *buf = 0;
     char *src;

@@ -3,8 +3,9 @@
 extern signed char g_9bcf28;
 extern char s_3de8f0[];
 
-/* FUN_00193970 0x193970, 12 bytes */
-void FUN_00193970(void)
+/* hud_createAttractDemoCtrl 0x193970, 12 bytes */
+/* desc: Creates director control 79 when the attract demo fight starts. */
+void hud_createAttractDemoCtrl(void)
 {
     director_createCtrlTask(79, 1, 2);
 }

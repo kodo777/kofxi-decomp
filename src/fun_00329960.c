@@ -11,7 +11,7 @@ extern short g_3d16ca;    /* 0x3D16CA */
 extern int g_1dcf2b0[9];/* 0x1DCF2B0 */
 extern char g_1dcf2e0[];  /* 0x1DCF2E0, 9 x 12 bytes */
 extern char g_1dcf0a0[];
-extern int FUN_001983b0(int a);
+extern int file_unpackLzToNewBlock(int a);
 extern void gfx_loadTextureStub(char *a, int b, int c, int d);
 extern void director_resetBanks(void);
 extern int gfx_isTexUploadDone(void);
@@ -60,7 +60,7 @@ void scene_HowToDirectorTask(int a)
                 t = file_loadDataToNewBlock((void *)g_3d1630[i]);
                 break;
             }
-            g_1dcf2b0[i] = FUN_001983b0(t);
+            g_1dcf2b0[i] = file_unpackLzToNewBlock(t);
             heap_freeAndClear(&t);
         }
         g_1dcf2a8 = 32;

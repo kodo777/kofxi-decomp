@@ -13,8 +13,9 @@ extern void file_parseCharResSections(int a, int b);
 
 #define ST(r) (*(unsigned char *)&(r)->f94)
 
-/* FUN_0018e810 0x18E810, 592 bytes */
-int FUN_0018e810(int a)
+/* file_loadCharResStep 0x18E810, 592 bytes */
+/* desc: Staged loader for one character's resource file into a free resource slot; returns 1 when loaded. */
+int file_loadCharResStep(int a)
 {
   char buf[64];
   int off;

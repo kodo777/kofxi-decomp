@@ -64,14 +64,14 @@ typedef struct {
     char b03;
     unsigned char b04;
 } Ocursorwork139d50;
-void FUN_00139d50(Task *t);
+void scene_OrderSelectPickedCtrlTask(Task *t);
 extern Task *g_415c48[2];
 extern Task *g_415c18[2];
 
-/* FUN_00139d50 0x139D50, 1968 bytes */
-/* desc: Character select cursor task of one player: the state machine over the name and face panels (sprite ids by player,
- * row and choice). */
-void FUN_00139d50(Task *t)
+/* scene_OrderSelectPickedCtrlTask 0x139D50, 1968 bytes */
+/* desc: Per-side order select task that waits for each pick of the side's cursor task and starts the director controls for the
+ * picked member. */
+void scene_OrderSelectPickedCtrlTask(Task *t)
 {
     int j;
     Task *nt;

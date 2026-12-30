@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00137260(void);
+extern void scene_LeaderSelectSideDirectorTask(void);
 
 typedef struct Pa { unsigned char b0; signed char b1; int w4; } Pa;
 typedef struct Pb { unsigned char b0; signed char b1; signed char b2; } Pb;
@@ -100,13 +100,13 @@ void scene_LeaderSelectDirectorLoop(void)
         {
             Task *t0;
             Pa *pa;
-            t0 = task_create(FUN_00137260, s_3dc650, 10, 12, 0);
+            t0 = task_create(scene_LeaderSelectSideDirectorTask, s_3dc650, 10, 12, 0);
             pa = t0->work;
             pa->b0 = 0;
             pa->b1 = 0;
             pa->w4 = 0;
             g_415c20[pa->b0] = t0;
-            t0 = task_create(FUN_00137260, s_3dc650, 10, 12, 0);
+            t0 = task_create(scene_LeaderSelectSideDirectorTask, s_3dc650, 10, 12, 0);
             pa = t0->work;
             pa->b0 = 1;
             pa->b1 = 0;

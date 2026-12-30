@@ -4,8 +4,8 @@ extern char g_3d0a18[];
 extern char g_403ec8[];
 extern char g_1dc7010[];
 extern char g_1dc0410[];
-int FUN_0018e810(unsigned char a);
-extern int FUN_0018ea60(unsigned char);
+int file_loadCharResStep(unsigned char a);
+extern int file_loadCharResNow(unsigned char);
 int scene_GamePlayLoadCommonSpriteStep(int a);
 
 /* scene_GamePlayLoadCommonSpriteStep 0x321490, 320 bytes */
@@ -15,8 +15,8 @@ int scene_GamePlayLoadCommonSpriteStep(int a)
     int st = g_9bd9a0;
     switch (st) {
     case 0:
-        if (FUN_0018e810(a)) {
-            FUN_0018efc0((unsigned char)a, (int *)g_3d0a18, g_1dc7010, g_1dc0410, (char *)0x4000);
+        if (file_loadCharResStep(a)) {
+            file_loadCharResTextures((unsigned char)a, (int *)g_3d0a18, g_1dc7010, g_1dc0410, (char *)0x4000);
             g_9bd9a0++;
         }
         break;
@@ -47,8 +47,8 @@ int scene_GamePlayLoadCommonSpriteStep(int a)
 /* desc: Loads the common sprite data and sets up its textures in one call. */
 int scene_GamePlayLoadCommonSprite(int a)
 {
-    FUN_0018ea60(a);
-    FUN_0018efc0((unsigned char)a, (int *)g_3d0a18, g_1dc7010, g_1dc0410, (char *)0x4000);
+    file_loadCharResNow(a);
+    file_loadCharResTextures((unsigned char)a, (int *)g_3d0a18, g_1dc7010, g_1dc0410, (char *)0x4000);
     gfx_requestTexUploadStub(g_3d0a18);
     FUN_00303610(g_403ec8);
     return 1;

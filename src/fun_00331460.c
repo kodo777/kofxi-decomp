@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00154800(void);
+extern void scene_resetGameState(void);
 extern void FUN_002fd0b0(void);
 extern void FUN_002fd260(void);
 extern void FUN_00301ae0(int, int);
@@ -19,7 +19,7 @@ void scene_MainMenuStartMode(signed char p)
     case 4:
     case 6:
         gfx_initUiQuadBuffers();
-        FUN_00154800();
+        scene_resetGameState();
         side_join(p);
         g_9bdae0 |= 2;
         g_9e9718 = 0;

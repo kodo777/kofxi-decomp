@@ -19,7 +19,9 @@ typedef struct ResultWork {
 extern ResultWork g_9b4150;
 
 /* FUN_0015E5D0 0x15E5D0, 1040 bytes */
-void FUN_0015e5d0(int side)
+/* desc: Fills the win quote result record for one side (members, opponents and bonus values) and adds the total to the side's
+ * score. */
+void scene_WinQuoteCalcSideBonus(int side)
 {
     int mul = 0;
     float a = 0.0f;

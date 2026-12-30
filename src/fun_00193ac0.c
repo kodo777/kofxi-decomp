@@ -10,7 +10,7 @@ extern char s_364e38[];
 extern char s_364e40[];
 extern int g_9bbb70[];
 extern void director_resetBanks(float *p);
-extern int FUN_001983b0(int a);
+extern int file_unpackLzToNewBlock(int a);
 extern void file_resetLoadStatus(void);
 extern int gfx_isTexUploadDone(float *p);
 extern void FUN_003221b0(int a, int b, char *c, char *d, char *e, int f, int g);
@@ -32,7 +32,7 @@ void scene_Id30ALoadTask(int arg)
         g_9bcf28 = 0x10;
     case 0x10:
         t = file_loadDataToNewBlock((void *)g_365ba8);
-        g_9bcf30 = FUN_001983b0(t);
+        g_9bcf30 = file_unpackLzToNewBlock(t);
         heap_freeAndClear(&t);
         g_9bcf28 = 0x20;
         break;

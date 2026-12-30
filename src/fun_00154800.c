@@ -10,10 +10,11 @@ extern unsigned char g_9bdaf8;
 extern unsigned char g_9bd9e0;
 extern unsigned short g_92f350;
 
-/* FUN_00154800 0x154800, 208 bytes */
+/* scene_resetGameState 0x154800, 208 bytes */
 #pragma push
 #pragma opt_propagation off
-void FUN_00154800(void)
+/* desc: Clears the game progress globals and record ranks, applies the continue limit and resets all sides. */
+void scene_resetGameState(void)
 {
     int i;
     int n;

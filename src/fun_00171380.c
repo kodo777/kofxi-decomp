@@ -12,8 +12,10 @@ extern void FUN_0014e3f0(int, int);
 extern void snd_startFade0(void);
 extern int pad_getSlotInput(int a, int b);
 
-/* FUN_00171380 0x171380, 1040 bytes */
-void FUN_00171380(int **a)
+/* scene_CntDemoBDirectorLoop 0x171380, 1040 bytes */
+/* desc: Main state of the scene_CntDemoB director: runs the intro and countdown, stores the button choice in g_9bd9d8 and sets the
+ * done flag after the closing control. */
+void scene_CntDemoBDirectorLoop(int **a)
 {
     unsigned short pad = 0;
     int tbl[3][7] = {

@@ -8,34 +8,20 @@ static inline unsigned char *FUN_00205250_inline(int arg0, int arg1, int arg2)
   return (unsigned char *) ((arg0 + arg1) + arg2);
 }
 
+/* permclean: the aliases (new_var, new_var2), the ^= 0 store, the do/while(0), the if/else with identical arms and the inline
+   helper call removed (address formed as in FUN_002054b0, store as in FUN_002052e0); kept: nothing */
 void FUN_00205250(void)
 {
-  MenuCtx **new_var2;
-  int new_var3;
   unsigned int v;
-  int a;
-  int i;
+  MenuCtx *c = g_menuCtx;
+  unsigned int col = c->f65;
+  unsigned char *p = (unsigned char *) (col + (unsigned int) c);
+  int row = c->f5C << 4;
+  int a = *(p + row + 0x524);
   char *base;
-  int t = g_menuCtx->f65 + ((int) g_menuCtx);
-  int new_var;
-  if (g_9eb7d0)
-  {
-    a = *FUN_00205250_inline(g_menuCtx->f5C * 16, t, 0x524);
-  }
-  else
-  {
-    a = *FUN_00205250_inline(g_menuCtx->f5C * 16, t, 0x524);
-  }
-  do
-  {
-  }
-  while (0);
-  new_var2 = &g_menuCtx;
-  FUN_00203a70(&v, a, g_menuCtx->f64 + 1);
+  char *dst;
+  FUN_00203a70(&v, a, c->f64 + 1);
   base = g_9eb7d0 + 0x20400;
-  new_var = a;
-  i = FUN_00205130(new_var, (*new_var2)->f64 + 1);
-  new_var3 = 0;
-  ((unsigned int *) base)[i] = v;
-  ((unsigned int *) base)[i] ^= new_var3;
+  dst = base + FUN_00205130(a, g_menuCtx->f64 + 1) * 4;
+  *(unsigned int *) dst = v;
 }
