@@ -5,9 +5,9 @@
 int menu_findScoreRank(unsigned arg)
 {
     int i;
-    Ent16 *p4;
+    RankRow *p4;
     int new_var;
-    Ent16 *p2, *p0, *t;
+    RankRow *p2, *p0, *t;
 
     switch (g_gameMode) {
     case 1:
@@ -32,7 +32,7 @@ int menu_findScoreRank(unsigned arg)
                 t = p2;
             else
                 t = p0;
-            new_var = t->thr <= arg;
+            new_var = t->score <= arg;
             if (new_var)
                 return i;
             p4++;

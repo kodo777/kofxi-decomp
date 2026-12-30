@@ -1,7 +1,5 @@
 #include "symbols.h"
 
-typedef struct { short x, y, z; char c6, c7, c8, c9; int w; } RecA;
-typedef struct { short x, y, z; char c6, c7, c8, c9; unsigned short w; } RecB;
 
 /* scene_NameEntryInsertRecord 0x17CFF0, 624 bytes */
 /* desc: Shifts the ranking tables down and inserts the side's new record at its rank. */
@@ -18,64 +16,64 @@ void scene_NameEntryInsertRecord(unsigned char id)
     int lo = g_9bb820[id];
     unsigned char *f = &g_9bda58[id];
     int j;
-    RecA *a;
-    RecB *b;
+    RankRow *a;
+    RankRowShort *b;
     if (*f & 1) {
         if (g_gameMode == 4)
-            a = (RecA *)g_92edf0;
+            a = g_92edf0;
         else if (g_gameMode == 2)
-            a = (RecA *)g_92ed50;
+            a = g_92ed50;
         else
-            a = (RecA *)g_92ee90;
+            a = g_92ee90;
         for (j = 9; j > -1; j--) {
             if (j < 9 && j >= 0) {
-                a[j + 1].x = a[j].x;
-                a[j + 1].y = a[j].y;
-                a[j + 1].z = a[j].z;
-                a[j + 1].c6 = a[j].c6;
-                a[j + 1].c7 = a[j].c7;
-                a[j + 1].c8 = a[j].c8;
-                a[j + 1].c9 = 0;
-                a[j + 1].w = a[j].w;
+                a[j + 1].chara[0] = a[j].chara[0];
+                a[j + 1].chara[1] = a[j].chara[1];
+                a[j + 1].chara[2] = a[j].chara[2];
+                a[j + 1].initials[0] = a[j].initials[0];
+                a[j + 1].initials[1] = a[j].initials[1];
+                a[j + 1].initials[2] = a[j].initials[2];
+                a[j + 1].initials[3] = 0;
+                a[j + 1].score = a[j].score;
             }
             if (j == hi)
                 break;
         }
-        a[hi].x = x;
-        a[hi].y = y;
-        a[hi].z = z;
-        a[hi].c6 = 32;
-        a[hi].c7 = 32;
-        a[hi].c8 = 32;
-        a[hi].c9 = 32;
-        a[hi].w = wa;
+        a[hi].chara[0] = x;
+        a[hi].chara[1] = y;
+        a[hi].chara[2] = z;
+        a[hi].initials[0] = 32;
+        a[hi].initials[1] = 32;
+        a[hi].initials[2] = 32;
+        a[hi].initials[3] = 32;
+        a[hi].score = wa;
     }
     if (*f & 2) {
         if (g_gameMode == 6)
-            b = (RecB *)g_92ec50;
+            b = g_92ec50;
         else
-            b = (RecB *)g_92ecd0;
+            b = g_92ecd0;
         for (j = 9; j > -1; j--) {
             if (j < 9 && j >= 0) {
-                b[j + 1].x = b[j].x;
-                b[j + 1].y = b[j].y;
-                b[j + 1].z = b[j].z;
-                b[j + 1].c6 = b[j].c6;
-                b[j + 1].c7 = b[j].c7;
-                b[j + 1].c8 = b[j].c8;
-                b[j + 1].c9 = 0;
-                b[j + 1].w = b[j].w;
+                b[j + 1].chara[0] = b[j].chara[0];
+                b[j + 1].chara[1] = b[j].chara[1];
+                b[j + 1].chara[2] = b[j].chara[2];
+                b[j + 1].initials[0] = b[j].initials[0];
+                b[j + 1].initials[1] = b[j].initials[1];
+                b[j + 1].initials[2] = b[j].initials[2];
+                b[j + 1].initials[3] = 0;
+                b[j + 1].value = b[j].value;
             }
             if (j == lo)
                 break;
         }
-        b[lo].x = x;
-        b[lo].y = y;
-        b[lo].z = z;
-        b[lo].c6 = 32;
-        b[lo].c7 = 32;
-        b[lo].c8 = 32;
-        b[lo].c9 = 0;
-        b[lo].w = wb;
+        b[lo].chara[0] = x;
+        b[lo].chara[1] = y;
+        b[lo].chara[2] = z;
+        b[lo].initials[0] = 32;
+        b[lo].initials[1] = 32;
+        b[lo].initials[2] = 32;
+        b[lo].initials[3] = 0;
+        b[lo].value = wb;
     }
 }

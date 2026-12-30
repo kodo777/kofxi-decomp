@@ -1,40 +1,12 @@
 /* shared declarations renamed out of the way: this unit keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define g_92ee90 g_92ee90_shared_h
-#define g_92ecd0 g_92ecd0_shared_h
 #define g_9bda70 g_9bda70_shared_h
 #define FUN_0017c4c0 FUN_0017c4c0_shared_h
 #define scene_NameEntryCheckBannedName scene_NameEntryCheckBannedName_shared_h
-#define g_92edf0 g_92edf0_shared_h
-#define g_92ed50 g_92ed50_shared_h
-#define g_92ec50 g_92ec50_shared_h
-#define g_92edf0 g_92edf0_shared_h
-#define g_92ed50 g_92ed50_shared_h
-#define g_92ec50 g_92ec50_shared_h
 #include "symbols.h"
-#undef g_92ee90
-#undef g_92ecd0
 #undef g_9bda70
 #undef FUN_0017c4c0
 #undef scene_NameEntryCheckBannedName
-#undef g_92edf0
-#undef g_92ed50
-#undef g_92ec50
-#undef g_92edf0
-#undef g_92ed50
-#undef g_92ec50
 
-/* a records row with a 4-byte score, 16 bytes: three character ids, initials, score */
-typedef struct {
-    short chara[3];
-    char initials[4];
-    unsigned int score;
-} Row16_17c4c0;
-/* a records row with a win count, 12 bytes */
-typedef struct {
-    short chara[3];
-    char initials[4];
-    unsigned short wins;
-} Row12_17c4c0;
 typedef struct {
     unsigned char b00;
     char unk1;
@@ -60,17 +32,12 @@ typedef struct {
     short w;
     short h;
 } Cell17c4c0;
-extern Row16_17c4c0 g_92ee90[10];
-extern Row12_17c4c0 g_92ecd0[10];
 extern unsigned int g_9bda70;
 void FUN_0017c4c0(unsigned char side);
 char scene_NameEntryCheckBannedName(char *name);
 void scene_NameEntryUpdateRepeatKeys(void);
 extern Naming17c4c0 g_9bb6d0[4];
 extern unsigned short g_9bb6b0[4];
-extern Row16_17c4c0 g_92edf0[10];
-extern Row16_17c4c0 g_92ed50[10];
-extern Row12_17c4c0 g_92ec50[10];
 extern short g_363888[4];
 extern short g_363890[4];
 extern char g_3638f0[64];

@@ -2,10 +2,8 @@
 
 /* Returns the sprite/glyph number shown for HUD element `id`; `def` when the id draws nothing new. */
 
-typedef struct { short v[3]; signed char w[3]; char pad[3]; int t; } Rec16;
-typedef struct { short v[3]; signed char w[3]; char pad; unsigned short t; } Rec12;
-#define R16 ((Rec16 *)&g_92ee90)
-#define R12 ((Rec12 *)&g_92ecd0)
+#define R16 g_92ee90
+#define R12 g_92ecd0
 
 extern unsigned char g_9b4172, g_9b4173, g_9b4174;
 extern int g_9b4158, g_9b415c, g_9b4160, g_9b4164, g_9b4168, g_9b416c, g_9b4860;
@@ -56,13 +54,13 @@ extern short g_9bda60, g_9bda62, g_415970, g_415978;
         r = x >= 41 ? x + 495 : x + 1; \
         break;
 
-#define VALS(k, A, i) VAL(k, A[i].v[0]) VAL(k + 1, A[i].v[1]) VAL(k + 2, A[i].v[2])
+#define VALS(k, A, i) VAL(k, A[i].chara[0]) VAL(k + 1, A[i].chara[1]) VAL(k + 2, A[i].chara[2])
 
 #define WID(k, x) SET(k, x + 41)
 
-#define WIDS(k, A, i) WID(k, A[i].w[0]) WID(k + 1, A[i].w[1]) WID(k + 2, A[i].w[2])
+#define WIDS(k, A, i) WID(k, A[i].initials[0]) WID(k + 1, A[i].initials[1]) WID(k + 2, A[i].initials[2])
 
-#define TIME2(k, i) D(k, R12[i].t, 0, 89) D(k + 1, R12[i].t, 1, 89)
+#define TIME2(k, i) D(k, R12[i].value, 0, 89) D(k + 1, R12[i].value, 1, 89)
 
 unsigned short FUN_003250e0(int id, unsigned short def) {
     unsigned short r = def;
@@ -116,16 +114,16 @@ unsigned short FUN_003250e0(int id, unsigned short def) {
     WIDS(105, R16, 7)
     WIDS(108, R16, 8)
     WIDS(111, R16, 9)
-    D8(114, R16[0].t, 89)
-    D8(122, R16[1].t, 89)
-    D8(130, R16[2].t, 89)
-    D8(138, R16[3].t, 89)
-    D8(146, R16[4].t, 89)
-    D8(154, R16[5].t, 89)
-    D8(162, R16[6].t, 89)
-    D8(170, R16[7].t, 89)
-    D8(178, R16[8].t, 89)
-    D8(186, R16[9].t, 89)
+    D8(114, R16[0].score, 89)
+    D8(122, R16[1].score, 89)
+    D8(130, R16[2].score, 89)
+    D8(138, R16[3].score, 89)
+    D8(146, R16[4].score, 89)
+    D8(154, R16[5].score, 89)
+    D8(162, R16[6].score, 89)
+    D8(170, R16[7].score, 89)
+    D8(178, R16[8].score, 89)
+    D8(186, R16[9].score, 89)
     VALS(194, R12, 0)
     VALS(197, R12, 1)
     VALS(200, R12, 2)

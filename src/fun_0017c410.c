@@ -15,8 +15,8 @@ int menu_findStreakRank(unsigned short a)
         return 10;
     }
     for (i = 0; i <= 9; i++) {
-        Ent12 *t = (g_gameMode == 6) ? &g_92ec50[i] : &g_92ecd0[i];
-        if (t->thr <= a)
+        RankRowShort *t = (g_gameMode == 6) ? &g_92ec50[i] : &g_92ecd0[i];
+        if (t->value <= a)
             return i;
     }
     return 10;

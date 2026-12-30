@@ -64,13 +64,12 @@ extern int            g_1dfbec0;
 extern int            g_9bea38;         /* 0x9BEA38 */
 extern int            g_9bea3c;         /* 0x9BEA3C */
 extern unsigned char  g_gameMode;      /* 0x9E9780 */
-typedef struct { unsigned short a[5]; unsigned short thr; } Ent12;
-extern Ent12 g_92ec50[];      /* 0x92EC50 */
-extern Ent12 g_92ecd0[];      /* 0x92ECD0 */
-typedef struct { unsigned a[3]; unsigned thr; } Ent16;
-extern Ent16 g_92ed50[];      /* 0x92ED50 */
-extern Ent16 g_92edf0[];      /* 0x92EDF0 */
-extern Ent16 g_92ee90[];      /* 0x92EE90 */
+#include "records.h"
+extern RankRowShort g_92ec50[];      /* 0x92EC50 */
+extern RankRowShort g_92ecd0[];      /* 0x92ECD0 */
+extern RankRow g_92ed50[];      /* 0x92ED50 */
+extern RankRow g_92edf0[];      /* 0x92EDF0 */
+extern RankRow g_92ee90[];      /* 0x92EE90 */
 extern unsigned char  g_9cb286;      /* 0x9CB286 */
 extern unsigned char  g_9e9720;       /* 0x9E9720 */
 int  FUN_00169cd0();            /* 0x169CD0 */

@@ -1,18 +1,5 @@
-/* shared declarations renamed out of the way: this unit keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define g_92ed50 g_92ed50_shared_h
-#define g_92edf0 g_92edf0_shared_h
-#define g_92ee90 g_92ee90_shared_h
-#define g_92ec50 g_92ec50_shared_h
-#define g_92ecd0 g_92ecd0_shared_h
-#define scene_RecordsDrawInitials scene_RecordsDrawInitials_shared_h
 #include "symbols.h"
 #include "task.h"
-#undef g_92ed50
-#undef g_92edf0
-#undef g_92ee90
-#undef g_92ec50
-#undef g_92ecd0
-#undef scene_RecordsDrawInitials
 
 /* a UI part: a rectangle of the UI texture (12 bytes) */
 typedef struct {
@@ -36,34 +23,16 @@ typedef struct {
     int i14;
     int i18;
 } Item3356c0;
-/* a records row with a 4-byte score, 16 bytes: three character ids, initials, score */
-typedef struct {
-    unsigned short chara[3];
-    signed char initials[6];
-    int score;
-} Row16_3356c0;
-/* a records row with a 2-byte value, 12 bytes */
-typedef struct {
-    unsigned short chara[3];
-    signed char initials[4];
-    unsigned short value;
-} Row12_3356c0;
-extern Row16_3356c0 g_92ed50[];
-extern Row16_3356c0 g_92edf0[];
-extern Row16_3356c0 g_92ee90[];
 extern UiPart3356c0 g_3d2290[];
 extern UiPart3356c0 g_3d22e4;
 extern UiPart3356c0 g_3d22f0;
 extern UiPart3356c0 g_3d22fc;
-extern Row12_3356c0 g_92ec50[];
-extern Row12_3356c0 g_92ecd0[];
 extern unsigned char g_3d2630[];
 void gfx_drawUiPart(UiPart3356c0 *, int, int);
 void gfx_drawUiPartZ(UiPart3356c0 *, int, int, int);
 void gfx_drawUiPartSized(UiPart3356c0 *, int, int, unsigned int, int);
 void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 void menu_updateItemExit(void *);
-void scene_RecordsDrawInitials(int, int, signed char *);
 
 /* FUN_003356c0 0x3356C0, 1120 bytes */
 /* desc: Records screen item task: draws the title (id 0) or one row (ids 1..10) of the table chosen by g_1dde820: character icons,
@@ -114,7 +83,7 @@ void FUN_003356c0(Task *t)
         gfx_drawUiPart(&b[n + 0x41], x2, y + 0x10);
         switch (g_1dde820) {
         case 8: {
-            Row16_3356c0 *p = g_92ee90 + n;
+            RankRow *p = g_92ee90 + n;
             scene_RecordsDrawCharaIcon(x, y, p->chara[0]);
             scene_RecordsDrawCharaIcon(x + 0x28, y, p->chara[1]);
             scene_RecordsDrawCharaIcon(x + 0x50, y, p->chara[2]);
@@ -122,7 +91,7 @@ void FUN_003356c0(Task *t)
             scene_RecordsDrawScore(x + 0x88, y + 0x20, p->score);
         } break;
         case 10: {
-            Row16_3356c0 *p;
+            RankRow *p;
             p = n + g_92edf0;
             scene_RecordsDrawCharaIcon(x, y, p->chara[0]);
             scene_RecordsDrawCharaIcon(x + 0x28, y, p->chara[1]);
@@ -131,7 +100,7 @@ void FUN_003356c0(Task *t)
             scene_RecordsDrawScore(x + 0x88, y + 0x20, p->score);
         } break;
         case 9: {
-            Row12_3356c0 *p;
+            RankRowShort *p;
             p = g_92ecd0 + n;
             scene_RecordsDrawCharaIcon(x, y, p->chara[0]);
             scene_RecordsDrawCharaIcon(x + 0x28, y, p->chara[1]);
@@ -141,13 +110,13 @@ void FUN_003356c0(Task *t)
             scene_RecordsDrawScore(x + 0x88, y + 0x20, p->value);
         } break;
         case 11: {
-            Row16_3356c0 *p = g_92ed50 + n;
+            RankRow *p = g_92ed50 + n;
             scene_RecordsDrawCharaIcon(x + 0x50, y, p->chara[0]);
             scene_RecordsDrawInitials(x + 0xD8, y + 0x10, p->initials);
             scene_RecordsDrawScore(x + 0x88, y + 0x20, p->score);
         } break;
         case 12: {
-            Row12_3356c0 *p;
+            RankRowShort *p;
             p = &n[g_92ec50];
             scene_RecordsDrawCharaIcon(x + 0x50, y, p->chara[0]);
             scene_RecordsDrawInitials(x + 0xD8, y + 0x10, p->initials);
