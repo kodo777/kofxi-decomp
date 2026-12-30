@@ -908,7 +908,7 @@ extern void FUN_0031b310(void *, int, int, int);
 extern void FUN_0031f4c0(void);
 extern char s_366118[], s_366120[], s_366128[], s_366130[]; /* 0x366118.. */
 extern char g_364c70[][8];   /* 0x364C70 */
-extern char s_3de8c8[], s_3de8d0[], s_3de8d8[];
+extern char s_3de8c8[], s_3de8d0[], s_3de8d8[];   /* "%02d", "%03d", "%08d" */
 extern int g_9bda10;         /* 0x9BDA10 */
 /* scene input handler (0x154AB0) */
 extern int  pad_checkPauseRequest(int);        /* 0x1745F0 */
