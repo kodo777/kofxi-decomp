@@ -11,3 +11,4 @@
 0x349A30	net_listSelectLoop	2026-12-31	done	native-fight: ok; score 18 -> 0
 0x167A00	actor_checkCmdFlagMasks	2026-12-31	done	native-fight: ok; score 17 -> 6
 0x161680	FUN_00161680	2026-12-31	failed	src/fun_00161680.c changed outside FUN_00161680 and its comment
+0x1852A0	side_checkPartnerCallRequest	2026-12-31	done	native-fight: ok; score 12 -> 0
