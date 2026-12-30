@@ -1,19 +1,19 @@
 """Merge consecutive matched C units into one source file (a candidate original file from scripts/filesplit.py) and verify it.
 
-  python3 -I scripts/filemerge.py START END [--name UNIT] [--keep-on-fail] [--no-strings]
+  python3 -I scripts/filemerge.py START END [--name UNIT] [--keep-on-fail] [--no-strings] [--classify]
 START..END must be covered exactly by consecutive config/cfiles.tsv units whose functions are all `matched`.
 The merged file gets the first unit's name (or --name), every unit's header lines once (in order) and the function bodies
 in address order; every comment is kept (the comment block above a function stays with it; a merge that would lose one is refused). String literals: `extern char s_xxxxxx[];` strings used only by functions inside the range become C literals,
 (`#pragma readonly_strings on` is the build default, src/symbols.h: CW emits them as .rodata, one section per string, deduplicated, 8-aligned or
 16-aligned when longer than 16 bytes, in order of first use; that reproduces the original string pools), and the
 merged unit owns the pool's address range. Then `make split` + `make -s verify`. On a DIFFERENT image the change is undone
-(git restore of the touched files) unless --keep-on-fail. Prints a one-line result; exit 0 = MATCH, 1 = different, 2 = refused.
+(git restore of the touched files) unless --keep-on-fail. --classify: only the string-pool check (prints BOUNDARY/POOL OK), nothing changed. Prints a one-line result; exit 0 = MATCH, 1 = different, 2 = refused.
 Run it in a scratch worktree (it edits config/cfiles.tsv, src/, docs/QUEUE.md notes)."""
 import bisect, collections, os, re, subprocess, sys
 
 def die(msg, code=2): print('REFUSED: ' + msg); sys.exit(code)
 a = [x for x in sys.argv[1:] if not x.startswith('--')]
-if len(a) < 2: die('usage: filemerge.py START END [--name UNIT] [--keep-on-fail] [--no-strings]')
+if len(a) < 2: die('usage: filemerge.py START END [--name UNIT] [--keep-on-fail] [--no-strings] [--classify]')
 START, END = int(a[0], 0), int(a[1], 0)
 NAME = sys.argv[sys.argv.index('--name') + 1] if '--name' in sys.argv else None
 elf = open(os.environ.get('ORIG', 'orig/SLPS_256.60'), 'rb').read()
@@ -100,7 +100,7 @@ allc = []                                    # every comment of every unit: each
 # renames the shared one out of the way: `#define X X_shared_h` / `#include "symbols.h"` / `#undef X`. The merged file keeps one
 # #include, so every unit's pairs are gathered here and put around it (defines before, undefs right after, deduplicated); two units
 # renaming one name to different targets, or keeping different own declarations of a renamed name, are refused.
-RENAME = re.compile(r'^\s*#define\s+(\w+)\s+(\w+_shared_h)\b')
+RENAME = re.compile(r'^\s*#define\s+(\w+)\s+(\1_\w*h)\b')   # X_shared_h, X_symbols_h, X_funcs_h, X_h
 renames, rdefs, rundefs = {}, [], []
 def keep(d):                                 # one header statement, deduplicated: comments by their text, code by norm()
     s = d.strip()
@@ -126,7 +126,7 @@ for p in srcs:
         elif norm(dstrip_kept[dm.group(1)]) != norm(dm.group(0)): die('%s: %s differs from the one in an earlier unit' % (p, dm.group(1)))
     for d in ds: dstrip_kept[DSTRIP.match(d).group(1)] = d
     if 'dstrip_' in CM.sub('', t): die(p + ': a dstrip_ name outside a dead-stripped stand-in block (#ifdef __MWERKS__ ... #endif)')
-    m = re.search(r'^(?!extern|typedef|#)[A-Za-z_][\w \*]*\b\w+\s*\([^;{]*\)\s*\{', t, re.M)
+    m = re.search(r'^(?!extern|typedef|#)(?:PORT_TYPE\(\w+\)\s*\**\s*\w+|[A-Za-z_][\w \*]*\b\w+)\s*\([^;{]*\)\s*\{', t, re.M)   # PORT_TYPE(t): include/port.h
     if not m: die('no function definition found in ' + p)
     # the comment block directly above the first function (its name line, its desc, over one or several lines) goes with the body
     blk = re.search(r'(?:^[ \t]*/\*(?:[^*]|\*(?!/))*\*/[ \t]*\n)*\Z', t[:m.start()], re.M)
@@ -146,13 +146,66 @@ if '--no-strings' not in sys.argv:
         lit, e = cstring(x); lits[s] = lit; strs.append((x, e))
 strs.sort()
 ranges = []
+# string pool check (2026-12-30): the pool must be exactly these strings, only zero padding between them. Non-zero bytes between
+# them are classified by who references them (build/dataref.tsv):
+#   inside  - every reference comes from a function inside the range: the same file's data in another section order. The strings
+#             stay extern (as --no-strings): the bytes stay where they are, the merge goes on.
+#   outside - some reference comes from code outside the range: the file boundary may be wrong. Refused with `BOUNDARY:`
+#             (mergetier lists it in docs/MERGE-REVIEW.md), no merge.
+#   unreferenced - no code reference and no data pointer into it: usually the tail of an item a unit declared as an s_ string (a
+#             table whose first byte is 0, 2026-12-30). No evidence about the boundary: treated like inside (strings extern), named.
+# Bytes reached only through a pointer in data (a `char *tbl[]` of strings) have no code reference: a data word pointing into the
+# gap counts as a reference by the users of the item that holds the word (the nearest referenced address at or below it, 4 KB at most).
+# Strings far apart (a gap over POOL_GAP bytes) are separate pools, not interleaving: their strings stay extern, the merge goes on.
+POOL_GAP = 0x100
+DK = sorted(users)
+_ptr = None
+def ptr_words():
+    global _ptr
+    if _ptr is None:
+        _ptr = collections.defaultdict(list)
+        lo, hi = strs[0][0], strs[-1][1]
+        for off in range(0, len(elf) - 3, 4):
+            w = int.from_bytes(elf[off:off + 4], 'little')
+            if lo <= w < hi: _ptr[w].append(off + 0xFFF00)
+    return _ptr
+def gap_refs(lo, hi):
+    refs = {d: set(users[d]) for d in DK[bisect.bisect_left(DK, lo):bisect.bisect_left(DK, hi)]}
+    for w, locs in ptr_words().items():
+        if lo <= w < hi:
+            for loc in locs:
+                i = bisect.bisect_right(DK, loc) - 1
+                if i >= 0 and loc - DK[i] < 0x1000: refs.setdefault(w, set()).update(users[DK[i]])
+    return refs
 if strs:
-    # the pool must be exactly these strings: walking from the first, only zero padding between them
-    pos = strs[0][0]
+    pos, gaps, far = strs[0][0], [], []
     for x, e in strs:
-        if any(B(y) for y in range(pos, x)): die('string pool 0x%X-0x%X has non-zero bytes at 0x%X-0x%X not referenced by the range (another string, a data table?)' % (strs[0][0], strs[-1][1], pos, x))
+        if x - pos > POOL_GAP: far.append((pos, x))
+        elif any(B(y) for y in range(pos, x)): gaps.append((pos, x))
         pos = e
+    if far and not gaps:
+        print('note: strings in %d separate pools (gaps %s): strings kept extern' % (len(far) + 1, ' '.join('0x%X-0x%X' % g for g in far)))
+        lits, strs = {}, []
+    elif gaps:
+        kinds = []
+        for lo, hi in gaps:
+            refs = gap_refs(lo, hi)
+            fr = set().union(*refs.values()) if refs else set()
+            out = sorted(f for f in fr if not START <= f < END)
+            nz = [y for y in range(lo, hi) if B(y)]
+            unref = [y for y in nz if not any(d <= y for d in refs if refs[d])]   # non-zero bytes before the first referenced item
+            kinds.append(('outside' if out else 'unreferenced' if not fr or unref else 'inside', lo, hi, out))
+        if any(k == 'outside' for k, _, _, _ in kinds):
+            print('BOUNDARY: string pool 0x%X-0x%X: %s' % (strs[0][0], strs[-1][1], '; '.join(
+                '0x%X-0x%X %s%s' % (lo, hi, k, (' (used by %s)' % ' '.join('0x%X' % f for f in out[:6])) if out else '') for k, lo, hi, out in kinds if k != 'inside')))
+            die('string pool interleaved with data used outside the range: the file boundary may be wrong; listed for review, not merged')
+        print('note: string pool 0x%X-0x%X interleaved with data %s%s: strings kept extern' % (strs[0][0], strs[-1][1], '; '.join(
+            '0x%X-0x%X %s' % (lo, hi, 'used only inside the range' if k == 'inside' else 'no reference (the tail of an item declared as a string, a table?)')
+            for k, lo, hi, _ in kinds), ', and %d separate pools' % (len(far) + 1) if far else ''))
+        lits, strs = {}, []
+if strs:
     ranges.append((strs[0][0], (strs[-1][1] + 3) & ~3))
+if '--classify' in sys.argv: print('POOL OK: %s' % ('%d string literal(s) from one pool' % len(lits) if lits else 'strings kept extern or none')); sys.exit(0)
 if any(x >= 0x405700 for u in U for x in u[4]): die('a unit owns a .bss range (scripts/bssplace.py): merging such units is not supported yet')
 for u in U: ranges += [(u[4][k], u[4][k + 1]) for k in range(0, len(u[4]), 2)]
 ranges.sort(); mr = []
@@ -167,7 +220,7 @@ for s, lit in lits.items(): text = re.sub(r'\b%s\b' % s, lambda m, lit=lit: lit,
 # functions defined in the merged file: their own signature replaces every unit's extern for them (an extern may disagree
 # with the definition in another unit, e.g. `unsigned char f(void *)` vs `int f(char *a)`); verify decides if the calls still match
 defs = {}
-for m in re.finditer(r'^((?:static\s+)?(?:inline\s+)?[A-Za-z_][\w \*]*?\b(\w+)\s*\((?:[^;{()]|\([^;{()]*\))*\))\s*\{', text, re.M):   # (one nesting: PORT_REGW(long) a)
+for m in re.finditer(r'^((?:static\s+)?(?:inline\s+)?(?:PORT_TYPE\(\w+\)\s*\**\s*|[A-Za-z_][\w \*]*?\b)(\w+)\s*\((?:[^;{()]|\([^;{()]*\))*\))\s*\{', text, re.M):   # (one nesting: PORT_REGW(long) a)
     defs.setdefault(m.group(2), re.sub(r'\s+', ' ', m.group(1)) + ';')
 heads = [h for h in heads if ident(h)[0] not in defs]
 _late = set(re.findall(r'\}\s*(\w+)\s*;', text)) | set(re.findall(r'\btypedef\s+[^;{}]*?\b(\w+)\s*;', text))   # types defined between functions
@@ -200,7 +253,8 @@ heads = [h for h in heads if not ident(h)[1]] + [h for h in heads if ident(h)[1]
 if rdefs:   # the gathered rename-outs around the one #include "symbols.h" (see keep())
     inc = [i for i, h in enumerate(heads) if re.match(r'\s*#include\s+"symbols\.h"', h)]
     if not inc: die('rename-outs (#define X X_shared_h) but no #include "symbols.h" in the units')
-    i = inc[0]; heads = heads[:i] + rdefs + [heads[i]] + rundefs + heads[i + 1:]
+    j = max(k for k, h in enumerate(heads) if re.match(r'\s*#include\b', h))   # undefs after the last #include (port.h, funcs.h may declare it)
+    i = inc[0]; heads = heads[:i] + rdefs + heads[i:j + 1] + rundefs + heads[j + 1:]
 import itertools
 choices = list(itertools.islice(itertools.product(*[range(len(a)) for _, a in conflicts]), 16))
 if len(choices) == 16 and conflicts: print('note: more than 16 declaration combinations, trying the first 16')

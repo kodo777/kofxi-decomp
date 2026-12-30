@@ -2265,3 +2265,26 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   agents' merges: 333 (234 set by every direct caller, 99 by some); it finds all 8 the agents fixed by hand
   (result_loadPackDirectory, result_getNextReadIndex, hud_showSideMsgFlag8/10/1/2/40, hud_syncComboTaskPause). Candidates to read
   (linear scan, no control flow), fixed per types range: the parameters at the definition, fn.py check + make verify.
+- 2026-12-30: power outage during the full run on fntrace-scenes (7 empty loose objects, all of the test worktree; moved aside to
+  build/scratch, branches intact; rerun with --fresh passed) -> fntrace-scenes on master (311cdf3b6). Wave 1a first pass: 0 of 18
+  merged (types 8, string pools 7, other 3; docs/CONSOLIDATION.md 'Waves'). Revised and approved: types first, then merge.
+  Branch consolidate: filemerge classifies string-pool interleaving (inside/unreferenced -> extern strings; outside -> BOUNDARY,
+  listed in MERGE-REVIEW "Boundary questions"), `--classify`; rename-outs of every X_..._h spelling, undefs after the last #include,
+  PORT_TYPE definitions; mergetier `--only START END` and the boundary result. Classification of the 9 pool cases: 8 extern
+  (0x34E1E0, 0x352030, 0x1537D0, 0x30D830, 0x3392E0, 0x3476E0, 0x131170 two pools, 0x19B790), 1 boundary (0x14B090: its pool
+  holds data used by 0x14BA80-0x14BD10).
+- 2026-12-30: naming review of bundle n124 (user): good overall; three rules: no id-only names, Stub only for empty/constant bodies,
+  existing knowledge in the context. naming.py: ID_RE and Stub (original's instructions) checks in apply, prompt bullets, `known:`
+  excerpts (docs/PORT*.md, docs/LOG.md) and `note:` (queue row) per function; config/naming_fixes.tsv applied with the next
+  bundle: 0x176DB0 result_loadResource -> result_loadDemoFile (the demo/clear-demo loader: DMO_CLEAR_TASK, DEMO\OPENING.GRC),
+  0x17BAA0 scene_Id04Exit -> back to FUN_ (scene 4: no setter in the C, not reached on the routes). The third name: n124's only
+  Stub name, pad_getCoinSettingsStub (0x19F6F0), has an empty body (jr ra): asked the user which name was meant.
+- 2026-12-30: permclean "artifact score 0 -> 0" on every commit (user question): the score was broken, not the choice. The gate read
+  the "before" score with find(), which scans the file on disk, after the agent's edit, so both sides were the edited text's. Fixed:
+  score_of() scores the function in the unit at PRE (same kinds and weights as permclean.scan()). Last night's real scores:
+  0x205250 29 -> 0, 0x14B730 24 -> 0, 0x18A630 24 -> 0 (the 68-line change), 0x1A0580 21 -> 0; 0x20E990 failed and was restored.
+  readtier scenario checks the before score is > 0. 0x176DB0's rename (user): result_loadDemoFile, in config/naming_fixes.tsv.
+- 2026-12-30: test-batch found testing an old commit: reusing build/test-batch/wt, `git checkout` of the new HEAD failed (an untracked
+  leftover the new HEAD tracks) with its error sent to /dev/null, so the tools-branch full run tested 150440a18's scripts (the new
+  namingrules scenario failed: none of the new code was there). Fixed: clean before the checkout, exit 2 if the checkout fails or the
+  test worktree is not at HEAD. The recorded pass of 311cdf3b6 was a --fresh run (new worktree), so it is not affected.

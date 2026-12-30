@@ -45,6 +45,16 @@ def rows():
     return [r for r in rs if not r[0] and r[6] and r[4] in ok and r[2] not in tried]
 
 
+def score_of(src, name, a):
+    """permclean.py's artifact score of NAME's body in the text SRC (the same kinds and weights as permclean.scan()), or None"""
+    bb = P.body(src, name)
+    if bb is None: return None
+    bl = P.blank(src[bb[0]:bb[1]])
+    bl = re.sub(r'\bfor\s*\([^()]*(?:\([^()]*\)[^()]*)*\)', lambda m: re.sub(r'[^\n]', ' ', m.group(0)), bl)
+    sc = sum(sc * max(1, len(list(rx.finditer(bl)))) for _, sc, rx in P.KINDS if rx.search(bl))
+    return sc + (3 if a in P.NOTES else 0)
+
+
 def find(a):
     rs, _ = P.scan()
     return next((r for r in rs if r[2] == a), None)
@@ -111,6 +121,10 @@ def gate(a, pre):
     files = sorted(set(sh(['git', 'diff', '--name-only', pre, '--']).stdout.split()) |
                    set(sh(['git', 'ls-files', '--others', '--exclude-standard', 'src', 'include', 'config', 'nonmatching']).stdout.split()))
     before = sh(['git', 'show', '%s:%s' % (pre, p)]).stdout; now = open(p).read()
+    # the score before the agent's edits, from the unit at PRE (find() reads the edited file: before 2026-12-30 both sides of
+    # "artifact score A -> B" were the edited text's, so every commit said 0 -> 0)
+    sb = score_of(before, name, a)
+    if sb is not None: s0 = -sb
     log = []; status = None
     if os.environ.get('TIER_FORCE_FAIL') == '1':                   # interrupted (timeout, usage limit): restore, not recorded as a try
         for f in files:

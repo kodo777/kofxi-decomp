@@ -57,6 +57,7 @@ this file; the larger risk is elsewhere: attempts (not matched files) declare pa
 definitions (0x176DB0, item 8), so consolidation is for fully matched files only.
 
 ## Blockers (fix before the consolidation work starts)
+- Fixed 2026-12-29 (wave 0; docs/TOOLS.md 'Merge tier'), recorded here for the history:
 - **filemerge.py: rename-out #defines of a later unit land after the shared #include** (found 2026-12-26, merging 0x304290 + 0x3046E0).
   A unit that keeps its own declaration renames the shared one out of the way (`#define X X_shared_h` / `#include "symbols.h"` /
   `#undef X`). In a merged file the `#include` is kept once, from the first unit, so a later unit's `#define`/`#undef` pairs come after
@@ -79,3 +80,16 @@ definitions (0x176DB0, item 8), so consolidation is for fully matched files only
   has no join edge yet), so both are adjacent but not proven to be in that file; 0x324E30 is 0x9000 further on, a separate region
   with no evidence for the same file. Check each against the layout evidence before merging, and verify the merged file with the
   single stand-in (or none) before dropping the per-unit entries from config/dstrip_units.txt.
+
+## Waves (approved 2026-12-29, revised 2026-12-30)
+- Wave 0: the rename-out blocker (above). Wave 1: layout-proven ranges, smallest first, by `mergetier.py --only` in this order;
+  wave 2: single-range files with layout + file-list evidence, after a full test-batch. One file per commit, byte-identical.
+- First wave 1a pass (2026-12-30): 0 of 18 merged. 8 failed on types (units of one file declaring one global or struct differently),
+  7 on string pools, 1 DIFFERENT (0x330970), 1 .bss range (0x1983B0), 1 parse (PORT_TYPE definition, 0x166EB0).
+- Revised order (user, 2026-12-30): types first. Each global/struct the units declare differently gets one shared include/*.h type,
+  every user switched to it (fn.py check + make verify, layout rows in config/struct_layout.tsv), committed `types: ...`; then the merge.
+- String pools: classified before falling back to extern strings (docs/TOOLS.md 'Merge tier'): data used inside the range or by
+  nothing -> extern; used by code outside -> a boundary question in docs/MERGE-REVIEW.md, not merged. First classification: 0x14B090
+  shares its pool with 0x14BA80-0x14BD10 (the next candidate, whose merge failed too): possibly one file.
+- 0x3177C0 (two dead-strip stand-ins): the exact config/dstrip_units.txt change (collapse to one stand-in) goes to the user first.
+

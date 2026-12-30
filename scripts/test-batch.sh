@@ -191,11 +191,14 @@ T() {   # T CMD... : run CMD under SCEN_TIMEOUT; on expiry say so loudly (fd 3 r
 
 # ---- worktree ----
 if [ $REUSE = 1 ] && [ -d "$WT/.git" -o -f "$WT/.git" ]; then
-  echo "reusing $WT"; git -C "$WT" reset -q --hard && git -C "$WT" checkout -q --detach "$(git rev-parse HEAD)" 2>/dev/null
+  echo "reusing $WT"; git -C "$WT" reset -q --hard
+  # (an interrupted run may also have left untracked files: cleaned like between scenarios, BEFORE the checkout: an untracked file that
+  # the new HEAD tracks makes the checkout fail, and until 2026-12-30 that failure was silent and the run tested the old commit)
+  git -C "$WT" clean -fdq -e build -e logs -e tmp
+  git -C "$WT" checkout -q --detach "$(git rev-parse HEAD)" || { echo "checkout of $(git rev-parse --short HEAD) failed in the reused $WT (try --fresh)"; exit 2; }
+  [ "$(git -C "$WT" rev-parse HEAD)" = "$(git rev-parse HEAD)" ] || { echo "the reused $WT is not at $(git rev-parse --short HEAD) (try --fresh)"; exit 2; }
   # its ignored asm/ and build/ come from an older HEAD (renames since then change symbol names): split again, and drop objects a killed
   # compile left empty, before the pre-build
-  # (an interrupted run may also have left untracked files: cleaned like between scenarios)
-  git -C "$WT" clean -fdq -e build -e logs -e tmp
   (cd "$WT" && find build -name '*.o' -size 0 -delete 2>/dev/null; make -s split > /dev/null 2>&1) || { echo "make split failed in the reused $WT (try --fresh)"; exit 2; }
 else
   [ -e "$WT" ] && { git worktree remove --force "$WT" 2>/dev/null || rm -rf "$WT"; }; git worktree prune
@@ -288,6 +291,11 @@ case "$act" in
             c=$(grep -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | sed -n 3p | grep -o '0x[0-9a-f]*'); d=$(grep -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | sed -n 4p | grep -o '0x[0-9a-f]*')
             # valid (string: evidence); no evidence column; bad style; Alt; a caller: that is not a caller; a skip line
             printf '%s\ttest_namedByStub\tlikely\tstring:stub evidence\tstub description\n%s\ttest_noEvidence\tlikely\tno evidence column\n0x1\tbad name\tlikely\tstring:x\tx\n%s\ttest_namedAlt\tlikely\tstring:y\tsecond caller\n%s\ttest_wrongCaller\tlikely\tcaller:tb_noSuchFunction calls it\twrong caller\n%s\tskip\t\t\tno string, caller or trace evidence\n' "$a" "$b" "$c" "$d" "$a" > "$out";;
+  namingrules) ctx=$(printf '%s' "$*" | sed -n 's/.*Read \([^ ]*\) and follow.*/\1/p'); out=$(printf '%s' "$*" | sed -n 's/.*proposals to \([^ ]*\) and nothing.*/\1/p')
+            # valid; a name that only restates an id; `Stub` on a function with a body (the first of the bundle over 32 bytes, not the first two)
+            a=$(grep -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | sed -n 1p | grep -o '0x[0-9a-f]*'); b=$(grep -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | sed -n 2p | grep -o '0x[0-9a-f]*')
+            c=$(grep -E '^## [A-Za-z0-9_]+ \(0x[0-9a-f]+, [0-9]+ bytes' "$ctx" | sed -n '3,$p' | awk '{gsub(/[(,]/, "", $3); if ($4 + 0 > 32) {print $3; exit}}')
+            printf '%s\ttest_ruleValid\tlikely\tstring:rule evidence\tvalid one\n%s\tscene_Id04Exit2\tlikely\tstring:id\trestates an id\n%s\ttest_bodyStub\tlikely\tstring:stub\thas a body\n' "$a" "$b" "$c" > "$out";;
   members)  ctx=$(printf '%s' "$*" | sed -n 's/.*Read \([^ ]*\) and follow.*/\1/p'); out=$(printf '%s' "$*" | sed -n 's/.*proposals to \([^ ]*\) and nothing.*/\1/p')
             m1=$(grep -o '^## [a-z][A-Za-z0-9]* (0x' "$ctx" | sed -n 1p | awk '{print $2}'); m2=$(grep -o '^## [a-z][A-Za-z0-9]* (0x' "$ctx" | sed -n 2p | awk '{print $2}')
             printf '%s\ttestMemberStub\tguess\tstub description\nzz\tBad_Name\tguess\tx\n%s\tstate\tguess\tclash with an existing member\n' "$m1" "$m2" > "$out";;
@@ -686,6 +694,32 @@ grep -qE "^0x(EEE|111)	" config/merge_attempts.tsv && bad "ineligible candidate 
 [ -z "$(git status --porcelain)" ] && ok "tree clean after the merge tier" || { bad "tree dirty after the merge tier:"; dirty; }
 out=$(MERGE_TIER=1 MERGE_TOOL="$BASE/merge/stub.sh" MERGE_CANDIDATES="$BASE/merge/cand.tsv" STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= T scripts/batch.sh 0 2>&1)
 echo "$out" | grep -q "0 eligible to try (2 already tried)" && ok "second pre-flight tries nothing again" || bad "second pre-flight: $(echo "$out" | grep 'merge:' | head -2)"
+# --only START END (hand-run waves): only that candidate is tried, a recorded failure again; an ineligible one is refused (exit 2).
+# A filemerge BOUNDARY: result (string pool shared with code outside the range) is recorded as `boundary` and listed under
+# "Boundary questions" in docs/MERGE-REVIEW.md, not merged.
+cat > "$BASE/merge/stub2.sh" <<'MEOF'
+#!/bin/bash
+case "$1" in
+  0x1A1) printf '# stub merge %s\n' "$1" >> config/cfiles.tsv; echo "MATCH: stub $1-$2"; exit 0;;
+  0x1C1) echo "BOUNDARY: string pool 0x9000-0x9100: 0x9010-0x9020 outside (used by 0x1D10)"; echo "REFUSED: string pool interleaved with data used outside the range"; exit 2;;
+esac
+echo "DIFFERENT: stub $1-$2"; exit 1
+MEOF
+chmod +x "$BASE/merge/stub2.sh"
+printf 'start\tend\tfunctions\tall_matched_c\tunits\tconflict\tevidence\n0x1A1\t0x1B1\t2\tTrue\tv1 v2\t\tshared/strong rodata\n0x1C1\t0x1D1\t2\tTrue\tv3 v4\t\tshared/strong rodata\n0x1E1\t0x1F1\t2\tFalse\tv5 v6\t\tshared/strong rodata\n' > "$BASE/merge/cand2.tsv"
+mhead=$(git rev-parse HEAD)
+out=$(MERGE_TOOL="$BASE/merge/stub2.sh" MERGE_CANDIDATES="$BASE/merge/cand2.tsv" T python3 -I scripts/mergetier.py --only 0x1C1 0x1D1 2>&1); rc=$?
+echo "$out" | sed 's/^/    | /' | cut -c1-160 | head -3
+[ "$rc" = 0 ] && ok "mergetier --only: exit 0" || bad "mergetier --only: exit $rc"
+grep -q "^0x1C1	0x1D1	v3 v4	.*	boundary	BOUNDARY: string pool" config/merge_attempts.tsv && ok "BOUNDARY result recorded as boundary" || bad "no boundary row for 0x1C1 in config/merge_attempts.tsv"
+grep -q "^0x1A1	" config/merge_attempts.tsv && bad "--only tried another candidate" || ok "--only tried that candidate only"
+sed -n '/^## Boundary questions/,$p' docs/MERGE-REVIEW.md | grep -q '^| 0x1C1-0x1D1 | 2 | string pool 0x9000' && ok "boundary question listed in docs/MERGE-REVIEW.md" || bad "0x1C1 not under 'Boundary questions' in docs/MERGE-REVIEW.md"
+git log --format=%s "$mhead"..HEAD | grep -q '^merge: ' && bad "boundary candidate committed as a merge" || ok "boundary candidate not merged"
+out=$(MERGE_TOOL="$BASE/merge/stub2.sh" MERGE_CANDIDATES="$BASE/merge/cand2.tsv" T python3 -I scripts/mergetier.py --only 0x1E1 0x1F1 2>&1); rc=$?
+[ "$rc" = 2 ] && echo "$out" | grep -q 'not all matched' && ok "--only on an ineligible candidate refused (exit 2)" || bad "--only ineligible: exit $rc, $out"
+out=$(MERGE_TOOL="$BASE/merge/stub2.sh" MERGE_CANDIDATES="$BASE/merge/cand2.tsv" T python3 -I scripts/mergetier.py --only 0x1A1 0x1B1 2>&1); rc=$?
+git log --format=%s "$mhead"..HEAD | grep -q '^merge: 0x1A1-0x1B1' && ok "--only on a matching candidate commits it" || bad "--only 0x1A1: no merge commit (exit $rc)"
+[ -z "$(git status --porcelain)" ] && ok "tree clean after --only runs" || { bad "tree dirty after --only:"; dirty; }
 
 # merge tier with the REAL scripts/filemerge.py: two adjacent small matched units (picked here: no strings, statics, types or pragmas) with
 # comments of every kind (a multi-line /* desc: */ above the function, the units' name lines, a header comment shared by both, a two-line
@@ -779,23 +813,25 @@ PY3
 python3 -I - "src/$MCB.c" "$RN1 $RN3" <<'PY3'
 import sys
 p, ns = sys.argv[1], sys.argv[2].split(); t = open(p).read()
-t = t.replace('#include "symbols.h"\n', ''.join('#define %s %s_shared_h\n' % (n, n) for n in ns) + '#include "symbols.h"\n' + ''.join('#undef %s\n' % n for n in ns), 1)
+sfx = {ns[0]: 'shared_h', ns[1]: 'symbols_h'}   # the second spelling in use in src/ (X_symbols_h)
+t = t.replace('#include "symbols.h"\n', ''.join('#define %s %s_%s\n' % (n, n, sfx[n]) for n in ns) + '#include "symbols.h"\n' + ''.join('#undef %s\n' % n for n in ns), 1)
 open(p, 'w').write(t)
 PY3
 make -s verify 2>/dev/null | grep -q 'MATCH: image is byte-identical' || bad "mergerename: fixture does not verify before the merge"
 git add "src/$MCA.c" "src/$MCB.c"; git commit -qm "test: rename-out fixture"; rhead=$(git rev-parse HEAD)
-echo "scenario mergerename (real filemerge, rename-outs $RN1 (both) $RN2 $RN3)"
+echo "scenario mergerename (real filemerge, rename-outs $RN1 (both) $RN2 $RN3 (X_symbols_h))"
 out=$(T python3 -I scripts/filemerge.py "$MCS" "$MCE" 2>&1); rc=$?
 echo "$out" | sed 's/^/    | /' | cut -c1-200 | head -2
 [ "$rc" = 0 ] && echo "$out" | grep -q '^MATCH:' && ok "filemerge with rename-outs in both units: MATCH" || bad "filemerge with rename-outs: exit $rc"
-python3 -I - "src/$MCA.c" "$RN1 $RN2 $RN3" <<'PY3' && ok "each rename-out once, defines before the one #include, undefs right after" || bad "rename-outs misplaced in src/$MCA.c"
+python3 -I - "src/$MCA.c" "$RN1 $RN2 $RN3" <<'PY3' && ok "each rename-out once, defines before the one #include \"symbols.h\", undefs right after the last #include" || bad "rename-outs misplaced in src/$MCA.c"
 import re, sys
 L = open(sys.argv[1]).read().split('\n'); ns = sys.argv[2].split()
 inc = [i for i, l in enumerate(L) if l.strip() == '#include "symbols.h"']
-d = {n: [i for i, l in enumerate(L) if re.match(r'#define %s %s_shared_h\b' % (n, n), l)] for n in ns}
+d = {n: [i for i, l in enumerate(L) if re.match(r'#define %s %s_\w*h\b' % (n, n), l)] for n in ns}
 u = {n: [i for i, l in enumerate(L) if re.match(r'#undef %s\s*$' % n, l)] for n in ns}
 ok = len(inc) == 1 and all(len(d[n]) == 1 and len(u[n]) == 1 for n in ns)
-ok = ok and all(d[n][0] < inc[0] for n in ns) and sorted(u[n][0] for n in ns) == list(range(inc[0] + 1, inc[0] + 1 + len(ns)))
+last = max(i for i, l in enumerate(L) if l.startswith('#include'))   # undefs right after the last #include
+ok = ok and all(d[n][0] < inc[0] for n in ns) and sorted(u[n][0] for n in ns) == list(range(last + 1, last + 1 + len(ns)))
 sys.exit(0 if ok else 1)
 PY3
 make -s verify 2>/dev/null | grep -q 'MATCH: image is byte-identical' && ok "make verify MATCH after the rename-out merge" || bad "make verify not MATCH after the rename-out merge"
@@ -1287,6 +1323,45 @@ awk -F'\t' -v b="$NB" '$1 == b && $3 == "done" && $4 == "1"' config/naming_bundl
 run_naming namingedit 1 "namingedit" 4
 echo "$LAST_OUT" | grep -q "the agent changed tracked files" && ok "tracked edit by the naming agent: stopped" || bad "no 'agent changed tracked files' line"
 git log -1 --format=%s | grep -q '^naming:' && bad "a naming commit was made after a tracked edit" || ok "no naming commit after the tracked edit"
+# review rules (user, 2026-12-30): an id-only name and a `Stub` name for a function with a body are rejected; config/naming_fixes.tsv
+# rows (one rename, one back to FUN_) are applied with the next bundle, in its commit, and marked done. Fixtures picked at runtime:
+# two named matched functions outside the bundle (fixture rule).
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; make -s split >/dev/null 2>&1
+NB=$(python3 -I scripts/naming.py peek)
+FXP=$(python3 -I - "$NB" <<'PY3'
+import re, sys
+B = {l.split('\t')[0]: l.rstrip('\n').split('\t') for l in open('config/naming_bundles.tsv') if not l.startswith('#')}
+inb = {int(x, 16) for x in B.get(sys.argv[1], ['', '', '', '', ''])[-1].split(',') if x.startswith('0x')}
+C = {l.split('\t')[1].lower() for l in open('calib/symbols.tsv') if '\t' in l}
+out = []
+for l in open('config/symbol_addrs.txt'):
+    m = re.match(r'([a-z]+_[A-Za-z]\w*) = 0x([0-9A-Fa-f]+); // type:func', l)
+    if m and int(m.group(2), 16) not in inb and int(m.group(2), 16) >= 0x130000 and m.group(1).lower() in C: out.append('0x%x %s' % (int(m.group(2), 16), m.group(1)))
+    if len(out) == 2: break
+print(' '.join(out))
+PY3
+)
+read -r FXA FXN FXB FXM <<< "$FXP"
+if [ -z "$FXM" ]; then bad "namingrules: fewer than 2 named functions for the fixes fixture"; else
+printf '# test fixes\n%s\t%s\ttest_fixedByReview\tdesc from the review\ttodo\n%s\t%s\t-\tback to unnamed\ttodo\n' "$FXA" "$FXN" "$FXB" "$FXM" > config/naming_fixes.tsv
+git add config/naming_fixes.tsv; git commit -qm "test: naming fixes fixture"
+echo "scenario namingrules (naming tier, bundle $NB, fixes: $FXN -> test_fixedByReview, $FXM -> FUN_)"
+: > "$BASE/actions"; echo namingrules >> "$BASE/actions"
+LAST_OUT=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 KOFXI_NIGHTLY= T scripts/batch.sh --tier naming 1 2>&1); rc=$?
+echo "$LAST_OUT" | sed 's/^/    | /' | grep -E 'naming|stopped|dirty' | cut -c1-200 | head -4
+[ "$rc" = 0 ] && ok "naming with review rules: exit 0" || bad "naming with review rules: exit $rc"
+grep -q 'scene_Id04Exit2: name only restates an id' build/naming/$NB.result.txt && ok "id-only name rejected" || bad "id-only name not rejected: $(grep Id04 build/naming/$NB.result.txt)"
+grep -q 'test_bodyStub: Stub name for a function that is not empty' build/naming/$NB.result.txt && ok "Stub name on a function with a body rejected" || bad "Stub name not rejected: $(grep bodyStub build/naming/$NB.result.txt)"
+git log -1 --format=%s | grep -q "^naming: .*bundle $NB.*1 renamed, 2 rejected, 0 skipped, 2 fixed" && ok "commit: 1 renamed, 2 rejected, 2 fixed" || bad "naming commit: $(git log -1 --format=%s)"
+git log -1 --format=%b | grep -q "$FXN -> test_fixedByReview (user review" && ok "the fix is listed in the bundle's commit" || bad "fix not in the commit body"
+grep -q '^test_fixedByReview = ' config/symbol_addrs.txt && ok "fix applied: renamed" || bad "test_fixedByReview not in config/symbol_addrs.txt"
+grep -q "^$FXM = " config/symbol_addrs.txt && bad "fix to FUN_ not applied: $FXM still named" || ok "fix applied: $FXM back to unnamed"
+grep -qi "^$FXB	$FXM	" calib/symbols.tsv && bad "$FXM still in calib/symbols.tsv" || ok "its calib/symbols.tsv row dropped"
+grep -B1 -h '^[a-z].*\btest_fixedByReview *(' src/*.c | grep -q '^/\* desc: desc from the review \*/' && ok "the fix's desc above the function" || bad "no fix desc above test_fixedByReview"
+[ "$(awk -F'\t' '!/^#/ && $5 == "done"' config/naming_fixes.tsv | wc -l)" = 2 ] && ok "both fixes marked done" || bad "fixes file: $(grep -v '^#' config/naming_fixes.tsv | cut -f1,3,5)"
+make -s verify 2>/dev/null | grep -q 'MATCH: image is byte-identical' && ok "make verify MATCH after the fixes" || bad "make verify not MATCH after the fixes"
+[ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty"; dirty; }
+fi
 fi  # naming
 if tb_group members; then
 # member naming tier (batch.sh --tier members, scripts/membername.py): same flow as naming, for struct Actor's offset-named members
@@ -1350,6 +1425,9 @@ git diff --quiet HEAD~1 -- include/padslot.h "src/$RU.c" && ok "struct: every to
 run_readtier permclean permok 0
 git log -1 --format=%s | grep -q "^permclean: $RU .* ($RID)$" && ok "permclean commit: $(git log -1 --format=%s)" || bad "permclean commit: $(git log -1 --format=%s)"
 grep -q "^$RID	.*	done	" config/permclean_attempts.tsv && ok "permclean try recorded done" || bad "permclean attempts: $(tail -1 config/permclean_attempts.tsv)"
+# the score before the edit is the unit's at the item's start (a row is picked for its artifacts, so it is never 0; until 2026-12-30
+# both sides were measured on the edited file and every commit said "0 -> 0")
+git log -1 --format=%b | grep -qE "artifact score [1-9][0-9]* -> [0-9]+" && ok "permclean commit: score before the edit > 0 ($(git log -1 --format=%b | grep -o 'artifact score [0-9]* -> [0-9]*'))" || bad "permclean score: $(git log -1 --format=%b | grep -o 'artifact score.*')"
 [ "$(python3 -I scripts/permcleantier.py peek)" != "$RID" ] && ok "permclean: the next peek moves on" || bad "permclean peek still $RID"
 run_readtier permclean permoutside 0
 grep -q "changed outside" build/permclean/$RID.result.txt && ok "permclean: an edit outside the function rejected" || bad "permclean outside: $(head -2 build/permclean/$RID.result.txt)"
