@@ -6,3 +6,4 @@
 0x1A0580	fx_fixed88ToFloat	2026-12-30	done	native-fight: ok; score 0 -> 0
 0x205390	FUN_00205390	2026-12-31	done	native-fight: ok; score 19 -> 0
 0x1482E0	bullet_cmdJumpIfActorSideMemberValue	2026-12-31	done	native-fight: ok; score 18 -> 0
+0x14DAB0	snd_resolveSurfaceSeByCode	2026-12-31	done	native-fight: ok; score 18 -> 0

@@ -4,12 +4,11 @@ Functions matched by the permuter (or noted below) whose C still has permuter ar
 byte-identical (`fn.py check UNIT`, `make verify` MATCH), worst first; an artifact the compiler needs stays with a comment
 saying why, and the function gets a `/* permclean: what was tried, what stayed */` comment so it is listed as done.
 
-84 functions: 42 with artifacts, 9 done, 33 with none found.
+84 functions: 41 with artifacts, 10 done, 33 with none found.
 
 | addr | function | unit | matched | score | artifacts (kind: source lines) |
 |---|---|---|---|---|---|
 | 0x20E990 | FUN_0020e990 | fun_0020e990 | permuter 8aa9416d4 2026-12-09 | 24 | alias name: 17,20,34,35,45,46,50,51 |
-| 0x14DAB0 | snd_resolveSurfaceSeByCode | fun_0014dab0 | permuter fe336c554 2026-11-23 | 18 | alias name: 9,28,29,32,33,37 |
 | 0x20E500 | FUN_0020e500 | fun_0020e500 | permuter 9803aca1f 2026-11-13 | 18 | alias name: 10,15,17,35,51,52 |
 | 0x349A30 | net_listSelectLoop | fun_00349a30 | permuter bb9b6b4cf 2026-11-11 | 18 | alias name: 22,25,48,49,51,51 |
 | 0x167A00 | actor_checkCmdFlagMasks | fun_00167a00 | permuter 92e0730b0 2026-11-25 | 17 | alias name: 7,20; assignment inside an expression: 10,20,25; register keyword: 8,9 |
@@ -58,6 +57,7 @@ saying why, and the function gets a `/* permclean: what was tried, what stayed *
 | 0x147040 | bullet_cmdJumpIfOwnerXCrossed | fun_00147040 | the permuter aliases (new_var = obj, obj + (new_var2 = 4)) were not load-bearing: plain C, byte-identical |
 | 0x1482E0 | bullet_cmdJumpIfActorSideMemberValue | fun_001482e0 | removed the new_var/new_var2 aliases, off and the reuse of i as a member offset (case 0 is now a sum of two s08 * fields); kept: ix through FUN_001482e0_inline in case 0, as in cases 1 and 2 (it forms the address of b29 first; as a plain * g_sides[i].b29 index the b29 and s08 addresses swap registers, 99.6%) |
 | 0x14B730 | FUN_0014b730 | fun_0014b730 | removed the new_var[2] aliases (now file and fc itself), the empty statement and the redundant casts of a; kept: a & 0xffff (without it the andi 0xffff is gone, 98.2%) and slot, the int copy of second (without it the slot is masked again at each use and the s registers move, 97.1%) |
+| 0x14DAB0 | snd_resolveSurfaceSeByCode | fun_0014dab0 | removed the new_var alias name and its second assignment, 3 * 0 and the casts of the * 5 sums; kept: surface, the byte copy of type (without it the * 5 reads a0 instead of v1, 99.6%), and the cast of type - 1 (without it an andi 0xff is gone, 97.8%) |
 | 0x155A10 | task_initPool | fun_00155a10 | the loop alias was not load-bearing; the two copies of b (q = p = b) and the unused result of mem_setWords are: without them the stores fold back to absolute g_92f7c0 addresses and b leaves s0 (86.8-88.0%) |
 | 0x1761C0 | side_pushDamageRecord | fun_001761c0 | the loop aliases (new_var = g, new_var2 = i) were not load-bearing; the byte arithmetic for d is: d = &g->r[n] gives addu a2,v1,a2 for the target's addu a2,a2,v1 |
 | 0x18A630 | side_getShiftMember | fun_0018a630 | removed new_var (0xFF), the two volatile pads and the 8 * (73 * x) spelling of the stride; new_var2 is now member; * kept: off and member with the raw g_sides[0] addressing (plain g_sides[i] indexing moves the registers, 98.8%; without member * 98.5%), one member shared by both cases (one per case: 98.8%) and its unsigned char * cast (without it 0x2a/0x29 fold into the * lbu offset, 99.8%) |
