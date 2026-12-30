@@ -1,14 +1,10 @@
-/* shared declarations renamed out of the way: this unit keeps its own (docs/TOOLS.md, check-nonmatching) */
 #include "symbols.h"
 
 int director_isCtrlDone(int a, int b);
 void *side_getMemberField10(int side, int m);
-typedef struct {
-    int count;
-    void *ptr;
-    char data[576];
-} Batch190f30;
-void gfx_addSpriteEntryEx(Batch190f30 *batch, short n, short x, short y, float z, unsigned short u, unsigned short v, short w, short h, unsigned short a4, unsigned short a5, unsigned char a6, float sx, float sy, unsigned short tw, unsigned short th, int c0, int c1, int c2, int c3, short cx, short cy, short a76, short a80, short a84, short a88, int a92);
+/* the sprite entry list gfx_addSpriteEntryEx appends to (EntList in its definition): count, entry buffer */
+typedef struct { int count; void *ptr; } Bat190f30;
+void gfx_addSpriteEntryEx(Bat190f30 *batch, short n, short x, short y, float z, unsigned short u, unsigned short v, short w, short h, unsigned short a4, unsigned short a5, unsigned char a6, float sx, float sy, unsigned short tw, unsigned short th, int c0, int c1, int c2, int c3, short cx, short cy, short a76, short a80, short a84, short a88, int a92);
 typedef struct {
     char unk0[1260];
     short h4ec;
@@ -21,8 +17,6 @@ extern unsigned char g_9bcec0;
 extern short g_364ca0[][9];
 extern char s_364290[];
 void gfx_drawSpriteList(void *tex, void *v, int n, float x, float y, float z);
-typedef struct { int count; void *ptr; } Bat190f30;
-extern char s_364290[];
 
 /* hud_timerTask 0x190F30, 2192 bytes */
 /* desc: TIMER task that counts down the round time, starts its director controls and draws the timer sprite at an angle moved by
@@ -194,11 +188,11 @@ void hud_timerTask(Task *t)
     }
     if (draw) {
         if (g_settings.opt3 == 1) {
-            gfx_addSpriteEntryEx((Batch190f30 *)&batch, 1, x, y, 0.0f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f, 128, 128, -1, -1, -1, -1, 64, 64, 0, 0, 0, (short)w->angle, 8192);
-            gfx_addSpriteEntryEx((Batch190f30 *)&batch, 1, x, y + hh, 0.01f, 0, 64, 128, 64, 0, 0, 0, 1.0f, 1.0f, 128, 128, col, col, col, col, 64, 0, 0, 0, 0, (short)w->angle, 8192);
-            gfx_addSpriteEntryEx((Batch190f30 *)&batch, 3, x, y + hh, 0.01f, 0, 64, 128, 64, 0, 0, 0, 1.0f, 1.0f, 128, 128, -1, -1, -1, -1, 64, 0, 0, 0, 0, (short)w->angle, 0);
+            gfx_addSpriteEntryEx(&batch, 1, x, y, 0.0f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f, 128, 128, -1, -1, -1, -1, 64, 64, 0, 0, 0, (short)w->angle, 8192);
+            gfx_addSpriteEntryEx(&batch, 1, x, y + hh, 0.01f, 0, 64, 128, 64, 0, 0, 0, 1.0f, 1.0f, 128, 128, col, col, col, col, 64, 0, 0, 0, 0, (short)w->angle, 8192);
+            gfx_addSpriteEntryEx(&batch, 3, x, y + hh, 0.01f, 0, 64, 128, 64, 0, 0, 0, 1.0f, 1.0f, 128, 128, -1, -1, -1, -1, 64, 0, 0, 0, 0, (short)w->angle, 0);
         } else {
-            gfx_addSpriteEntryEx((Batch190f30 *)&batch, 1, x, y, 0.0f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f, 128, 128, -1, -1, -1, -1, 64, 64, 0, 0, 0, 0, 8192);
+            gfx_addSpriteEntryEx(&batch, 1, x, y, 0.0f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f, 128, 128, -1, -1, -1, -1, 64, 64, 0, 0, 0, 0, 8192);
         }
     }
     w->offY += 4;

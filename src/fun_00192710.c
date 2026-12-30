@@ -1,4 +1,3 @@
-/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #include "symbols.h"
 
 extern int director_isCtrlDone(int a, int b);
