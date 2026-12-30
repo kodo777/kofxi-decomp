@@ -1,7 +1,6 @@
 #include "symbols.h"
 
 extern short g_3637d8;
-extern void *file_createUnpackLzTask(void *packed, int budget, void *pool, void (*done)(void));
 
 /* FUN_001775a0 0x1775A0, 432 bytes */
 /* desc: Starts unpacking result slot i (or, for -1, the first loaded slot not yet unpacked) when the unpacker is idle; marks the slot

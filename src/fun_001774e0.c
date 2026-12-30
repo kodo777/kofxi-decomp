@@ -2,7 +2,6 @@
 
 extern short g_3637d8;
 extern short g_3637f0;
-extern void heap_arenaFree(int *id, unsigned addr);
 
 /* result_onUnpackDone 0x1774e0, 192 bytes */
 /* desc: Unpack completion callback that frees the packed data, updates the entry flags and advances the read cursor. */

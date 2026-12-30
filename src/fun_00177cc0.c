@@ -2,7 +2,6 @@
 
 extern void gfx_setTextureInfoStub(void *dst, void *src, int a, int w, int h);
 extern void gfx_loadTextureStub(void *a, void *b, int c, int d);
-void FUN_00177cf0(ResTexHdr *h, NjTexName *out);
 
 /* result_loadVtransTexture 0x177CC0 */
 /* desc: Loads a texture for an entry from the data of the resource its flags link to. */

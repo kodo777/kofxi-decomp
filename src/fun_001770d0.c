@@ -1,15 +1,10 @@
-/* shared declarations renamed out of the way: this unit keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_0019f390 FUN_0019f390_shared_h
 #include "symbols.h"
-#undef FUN_0019f390
 
 extern unsigned short g_9ba7c0;
 extern unsigned short g_9ba7c8;
 extern unsigned short g_9ba7b8;
 extern unsigned short g_363800;
 extern void gfx_bindTextureStub(NjTexList *list);
-extern void FUN_0019f390(int i);
-extern void result_freeHeapPtr(void *p);
 
 /* FUN_001770d0 0x1770D0, 640 bytes: frees the textures of the result slots marked for release, resuming at
  * g_9ba7c0 (slot) and g_9ba7b8 (texture) and stopping when the frame's time budget g_9ba7d8 is spent */

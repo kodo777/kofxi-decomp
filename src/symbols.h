@@ -793,7 +793,7 @@ extern char s_3d7720[], s_3d7b50[], s_3d7950[], s_3d7c30[];
 extern int g_1de42c0[];
 extern void FUN_0020e500(int a, int b, char *c, unsigned short *d);
 extern unsigned char g_9bdab9;
-typedef struct { int v; unsigned char k0; unsigned char k1; short pad; } KeyEnt8;
+typedef struct { char *v; unsigned char k0; unsigned char k1; short pad; } KeyEnt8;  /* v: resource group name (string address) */
 extern KeyEnt8 g_3dd770[];
 extern char s_3ef8e0[];
 extern char s_3ef8e8[];

@@ -1,11 +1,10 @@
 #include "symbols.h"
 
-extern int heap_arenaAlloc(void *, int);
 
 #pragma push
 #pragma opt_propagation off
 /* desc: Allocates an entry's transfer buffer from its unpacked header if it does not have one. */
-int result_allocVtransBuffer(unsigned short idx) {
+char result_allocVtransBuffer(unsigned short idx) {
     ResTexHdr *s;
     ResSlot *e;
     int n;

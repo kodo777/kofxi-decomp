@@ -1,12 +1,5 @@
-/* shared declarations renamed out of the way: this unit keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define result_hasClearResGroup result_hasClearResGroup_shared_h
-#define result_getClearResGroupId result_getClearResGroupId_shared_h
-#define file_loadResGroupStub file_loadResGroupStub_shared_h
 #include "symbols.h"
 #include "settings.h"
-#undef result_hasClearResGroup
-#undef result_getClearResGroupId
-#undef file_loadResGroupStub
 
 /* the result screen object, as far as this function reads it */
 typedef struct {
@@ -15,13 +8,8 @@ typedef struct {
     unsigned char variant;      /* 0xBD */
 } Res176db0;
 
-extern void *heap_arenaAlloc(void *pool, unsigned int size);
-extern void FUN_001a5130(void *pool, void *mem, int size);
-extern int file_loadDataFile(char *name, void *buf, int size);
+extern int file_loadDataFile(char *path, int base, int off);
 extern int FUN_001284a8(char *fmt, ...);
-extern char result_hasClearResGroup(unsigned char kind);
-extern char *result_getClearResGroupId(char kind, char no);
-extern void file_loadResGroupStub(char *a, char *name, int b);
 
 /* result_loadResource 0x176DB0, 784 bytes */
 /* desc: Finds the file for a result/demo resource kind (and clear variant), loads it into a new arena and sets the data pointer to
@@ -87,15 +75,15 @@ void result_loadResource(char *arg)
     if (!g_9ba780) {
         return;
     }
-    FUN_001a5130(&g_9bad78, g_9ba780, size);
+    FUN_001a5130(&g_9bad78, (int)g_9ba780, size);
     if (result_hasClearResGroup(kind)) {
-        x = result_getClearResGroupId(kind, no);
+        x = result_getClearResGroupId((char)kind, (char)no);
         file_resetLoadStatus();
         file_loadResGroupStub(g_3dd858, x, 3);
     }
-    buf = heap_arenaAlloc(&g_9bad78, size);
+    buf = (void *)heap_arenaAlloc(&g_9bad78, size);
     if (g_flagTbl[kind]) {
-        n = file_loadDataFile(name, buf, size);
+        n = file_loadDataFile(name, (int)buf, size);
     } else {
         n = file_loadDataSync(name, (int)buf);
     }

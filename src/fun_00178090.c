@@ -1,7 +1,6 @@
 #include "symbols.h"
 
 extern void debug_nameStub(void *p);
-extern void result_freeHeapPtr(void *p);
 
 /* result_freeResEntry 0x178090, 224 bytes */
 /* desc: Frees all buffers of one resource index and clears its state flags. */

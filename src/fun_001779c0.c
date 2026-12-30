@@ -2,9 +2,6 @@
 
 extern short g_3637e0;
 extern unsigned short g_9ba7c8;
-extern char result_allocVtransBuffer(unsigned short);
-extern void result_loadVtransTexture(ResSlot *);
-extern void result_freeHeapPtr(void *);
 
 /* result_behindVtransTask 0x1779C0, 480 bytes */
 /* desc: DEMO_BEHIND_VTRANS task that processes unpacked resources within a per-frame time budget. */

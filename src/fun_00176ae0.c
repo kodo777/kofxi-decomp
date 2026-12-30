@@ -2,7 +2,6 @@
 
 extern short g_9ba7d0;
 extern char *g_9ba7a0p;
-extern void *heap_arenaAlloc(void *, int);
 extern void mem_setHalves(void *, int, int);
 
 /* result_allocResIndexTable 0x176AE0, 272 bytes */
@@ -32,7 +31,7 @@ int result_allocResIndexTable(char *p)
     } while (c != 0xb);
     a = (a < b) ? b : a;
     sz = (a + 1) * 4;
-    g_9ba7b0 = heap_arenaAlloc(&g_9bad78, sz);
+    g_9ba7b0 = (short *)heap_arenaAlloc(&g_9bad78, sz);
     mem_setHalves(g_9ba7b0, -1, sz >> 1);
     g_9ba7d0 = a;
     return off;

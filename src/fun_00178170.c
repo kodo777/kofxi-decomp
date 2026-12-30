@@ -8,9 +8,7 @@ extern short g_3637d8;
 extern short g_3637e0;
 extern short g_3637e8;
 extern void gfx_stopTextureLoadStub(void);
-extern void result_freeHeapPtr(void *);
-extern void heap_arenaClear(void *);
-extern void pool_freeBlockCoalesce(void *);
+extern void pool_freeBlockCoalesce(int key);
 
 /* result_clearTask 0x178170, 736 bytes */
 /* desc: Task created as the demo clear task, which unloads the demo data over several frames and then destroys itself. */
@@ -66,7 +64,7 @@ void result_clearTask(int *arg)
     }
     if (g_9ba780) {
         heap_arenaClear(&g_9bad78);
-        pool_freeBlockCoalesce(g_9ba780);
+        pool_freeBlockCoalesce((int)g_9ba780);
         g_9ba780 = 0;
     }
     if (result_usesClearMesData(*(unsigned char *) &g_9bad70)) {
