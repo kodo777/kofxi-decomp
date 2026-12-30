@@ -2299,3 +2299,5 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   (PolyVtx); director_createCtrlTask returns Task *; the HUD task functions take Task * and their prototypes are in funcs.h;
   FUN_00190dd0 / actor_getDamageLevel prototypes taken from their caller. No rename-outs left in the 28 units; whole image
   byte-identical after every step. Findings in docs/MATCHING-TIPS.md.
+- 2026-12-30: nightly caps raised after the user's review of bundle n124 and the permclean score fix: NAMING_NIGHT 3 bundles
+  (was 1), PERMCLEAN_NIGHT 10 functions (was 5); STRUCT_NIGHT stays 0. The user reviews a sample each morning.

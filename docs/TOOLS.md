@@ -582,7 +582,7 @@ at the function; fn.py check MATCH, make verify MATCH, census, port build, nativ
 
 ## Readability tiers at night (overnight.sh; 2026-12-29)
 After the naming and member naming phases overnight.sh runs `--tier struct` then `--tier permclean`, each up to tonight's cap:
-NAMING_NIGHT (1 bundle = 40 names), STRUCT_NIGHT (0 since 2026-12-29: held until its files are consolidated; was 5), PERMCLEAN_NIGHT (5 functions; all three passed into the unit by nightly.sh when set); the user's start values, raised only after a
+NAMING_NIGHT (3 bundles of 40 names since 2026-12-30; was 1), STRUCT_NIGHT (0 since 2026-12-29: held until its files are consolidated; was 5), PERMCLEAN_NIGHT (10 functions since 2026-12-30, was 5; all three passed into the unit by nightly.sh when set); the user's start values, raised only after a
 review of the first morning's commits. A cap counts this overnight run's `<tier>: ` commits since its start (restarts after a usage limit
 keep the count). A tier at its cap counts as empty for the permuter-only fallback. Every commit of a tier starts with `<tier>: `, so a
 night can be reverted per tier (`git log --since=... --grep '^struct: '`). Tested by test-batch scenario group `readtier` (struct: a
