@@ -1422,6 +1422,9 @@ git diff --quiet HEAD~1 -- include/padslot.h "src/$RU.c" && ok "struct: every to
 run_readtier permclean permok 0
 git log -1 --format=%s | grep -q "^permclean: $RU .* ($RID)$" && ok "permclean commit: $(git log -1 --format=%s)" || bad "permclean commit: $(git log -1 --format=%s)"
 grep -q "^$RID	.*	done	" config/permclean_attempts.tsv && ok "permclean try recorded done" || bad "permclean attempts: $(tail -1 config/permclean_attempts.tsv)"
+# the score before the edit is the unit's at the item's start (a row is picked for its artifacts, so it is never 0; until 2026-12-30
+# both sides were measured on the edited file and every commit said "0 -> 0")
+git log -1 --format=%b | grep -qE "artifact score [1-9][0-9]* -> [0-9]+" && ok "permclean commit: score before the edit > 0 ($(git log -1 --format=%b | grep -o 'artifact score [0-9]* -> [0-9]*'))" || bad "permclean score: $(git log -1 --format=%b | grep -o 'artifact score.*')"
 [ "$(python3 -I scripts/permcleantier.py peek)" != "$RID" ] && ok "permclean: the next peek moves on" || bad "permclean peek still $RID"
 run_readtier permclean permoutside 0
 grep -q "changed outside" build/permclean/$RID.result.txt && ok "permclean: an edit outside the function rejected" || bad "permclean outside: $(head -2 build/permclean/$RID.result.txt)"

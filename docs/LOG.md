@@ -2265,3 +2265,8 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   bundle: 0x176DB0 result_loadResource -> result_loadDemoFile (the demo/clear-demo loader: DMO_CLEAR_TASK, DEMO\OPENING.GRC),
   0x17BAA0 scene_Id04Exit -> back to FUN_ (scene 4: no setter in the C, not reached on the routes). The third name: n124's only
   Stub name, pad_getCoinSettingsStub (0x19F6F0), has an empty body (jr ra): asked the user which name was meant.
+- 2026-12-30: permclean "artifact score 0 -> 0" on every commit (user question): the score was broken, not the choice. The gate read
+  the "before" score with find(), which scans the file on disk, after the agent's edit, so both sides were the edited text's. Fixed:
+  score_of() scores the function in the unit at PRE (same kinds and weights as permclean.scan()). Last night's real scores:
+  0x205250 29 -> 0, 0x14B730 24 -> 0, 0x18A630 24 -> 0 (the 68-line change), 0x1A0580 21 -> 0; 0x20E990 failed and was restored.
+  readtier scenario checks the before score is > 0. 0x176DB0's rename (user): result_loadDemoFile, in config/naming_fixes.tsv.
