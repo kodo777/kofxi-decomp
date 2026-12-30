@@ -1,7 +1,6 @@
 #include "symbols.h"
 
 extern short g_9ba7d0;
-extern int g_9baf70[][3];
 
 /* result_getNextVtransIndex 0x177BA0, 288 bytes */
 /* desc: Returns the next resource index ready for transfer, or -1. */
@@ -30,7 +29,7 @@ long result_getNextVtransIndex(void)
     if (g_9bacf0[idx] != 0) {
         return -1;
     }
-    if (g_9baf70[idx][0] != 0) {
+    if (g_9baf70[idx].list.textures != 0) {
         g_3637f8 = cur + 1;
         return -1;
     }

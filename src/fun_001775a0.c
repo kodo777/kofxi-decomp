@@ -1,24 +1,5 @@
-/* shared declarations renamed out of the way: this unit keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define g_9baf68 g_9baf68_shared_h
-#define g_9ba580 g_9ba580_shared_h
 #include "symbols.h"
-#undef g_9baf68
-#undef g_9ba580
 
-/* the result data's header: 0x4 the number of slots */
-typedef struct {
-    int l0;
-    unsigned short count;
-    unsigned short w6;
-    int l8;
-    int l12;
-    int l16;
-    int l20;
-} ResHead1775a0;
-
-extern ResHead1775a0 *g_9baf68;
-extern void *g_9ba380[128];
-extern void *g_9ba580[128];
 extern short g_3637d8;
 extern void *file_createUnpackLzTask(void *packed, int budget, void *pool, void (*done)(void));
 

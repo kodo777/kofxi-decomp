@@ -1,33 +1,20 @@
 #include "symbols.h"
 
-typedef struct {
-    int *out;
-    int base;
-    unsigned int flags;
-    int off;
-    short w;
-    short h;
-    unsigned char cols;
-    unsigned char rows;
-    unsigned char pad[2];
-    unsigned char kind;
-} Hdr;
-
 extern void gfx_setTextureInfoStub(void *dst, void *src, int a, int w, int h);
 extern void gfx_loadTextureStub(void *a, void *b, int c, int d);
-void FUN_00177cf0(Hdr *h, int *out);
+void FUN_00177cf0(ResTexHdr *h, NjTexName *out);
 
 /* result_loadVtransTexture 0x177CC0 */
 /* desc: Loads a texture for an entry from the data of the resource its flags link to. */
-void result_loadVtransTexture(Hdr *h)
+void result_loadVtransTexture(ResSlot *s)
 {
-    int idx = (h->flags >> 12) - 1;
-    Hdr *t = (Hdr *)*(int *)((char *)g_9ba580 + idx * 4);
-    FUN_00177cf0(t, h->out);
+    int idx = (s->info >> 12) - 1;
+    ResTexHdr *t = *(ResTexHdr **)((char *)g_9ba580 + idx * 4);
+    FUN_00177cf0(t, s->list.textures);
 }
 
 /* FUN_00177cf0 0x177CF0 */
-void FUN_00177cf0(Hdr *h, int *out)
+void FUN_00177cf0(ResTexHdr *h, NjTexName *out)
 {
     char buf[9216];
     int i;
@@ -35,11 +22,11 @@ void FUN_00177cf0(Hdr *h, int *out)
     int w = h->w;
     int hh = h->h;
     int stride = w * hh * 2;
-    int base = h->base;
+    int base = h->texBase;
     int fl = h->kind | 0x100;
-    char *src = (char *)h + h->off;
+    char *src = (char *)h + h->dataOff;
     char *p;
-    int *o;
+    NjTexName *o;
     i = 0;
     if (i < n) {
         o = out;
@@ -50,7 +37,7 @@ void FUN_00177cf0(Hdr *h, int *out)
             i++;
             src += stride;
             p += 36;
-            o += 3;
+            o++;
         } while (i < n);
     }
 }

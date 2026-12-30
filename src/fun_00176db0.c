@@ -1,11 +1,9 @@
 /* shared declarations renamed out of the way: this unit keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define g_9baf68 g_9baf68_shared_h
 #define result_hasClearResGroup result_hasClearResGroup_shared_h
 #define result_getClearResGroupId result_getClearResGroupId_shared_h
 #define file_loadResGroupStub file_loadResGroupStub_shared_h
 #include "symbols.h"
 #include "settings.h"
-#undef g_9baf68
 #undef result_hasClearResGroup
 #undef result_getClearResGroupId
 #undef file_loadResGroupStub
@@ -17,7 +15,6 @@ typedef struct {
     unsigned char variant;      /* 0xBD */
 } Res176db0;
 
-extern void *g_9baf68;
 extern void *heap_arenaAlloc(void *pool, unsigned int size);
 extern void FUN_001a5130(void *pool, void *mem, int size);
 extern int file_loadDataFile(char *name, void *buf, int size);
@@ -105,5 +102,5 @@ void result_loadResource(char *arg)
     heap_arenaResize(&g_9bad78, (unsigned int)buf, n);
     heap_arenaSplitPack(&g_9bad78, (unsigned int *)buf);
     file_setPackSlot(0, (int)buf);
-    g_9baf68 = (void *)file_getPackEntry(0, 0);
+    g_9baf68 = (ResData *)file_getPackEntry(0, 0);
 }

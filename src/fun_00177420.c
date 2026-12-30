@@ -1,7 +1,6 @@
 #include "symbols.h"
 extern void FUN_001775a0(int);
 
-extern int g_9ba380[];
 extern short result_getNextReadIndex(int);
 extern void heap_getArenaFreeStats(int *, int *, unsigned *);
 
@@ -15,13 +14,13 @@ void result_behindReadTask(void)
     int s0;
 
     if (g_9baf68 == 0) return;
-    s0 = *(short *)(g_9baf68 + 4);
+    s0 = (short)g_9baf68->count;
     while (1) {
         idx = (short)result_getNextReadIndex(s0);
         if (idx < 0) break;
-        g_9ba380[idx] = file_getPackEntry(0, idx + 1);
+        g_9ba380[idx] = (LzPacked *)file_getPackEntry(0, idx + 1);
         heap_getArenaFreeStats(&g_9bad78, &a, &b);
-        if (**(unsigned **)&g_9ba380[idx] > b) {
+        if (g_9ba380[idx]->size > b) {
             g_9ba380[idx] = 0;
             break;
         }

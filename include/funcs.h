@@ -603,7 +603,7 @@ void result_onUnpackDone(void);                                                 
 void result_behindVtransTask(void);                                                                   /* 0x1779C0 */
 long result_getNextVtransIndex(void);                                                                   /* 0x177BA0 */
 void result_createClearTask(void);                                                                   /* 0x177DE0 */
-int result_getResData(unsigned short);                                                          /* 0x177F10 */
+ResTexHdr *result_getResData(unsigned short);                                                   /* 0x177F10 */
 void result_createReadTasks(void);                                                                   /* 0x177F70 */
 int result_isTimeBudgetSpent(unsigned int);                                                            /* 0x178040 */
 void result_freeResEntry(unsigned short);                                                         /* 0x178090 */

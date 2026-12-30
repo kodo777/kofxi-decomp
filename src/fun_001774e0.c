@@ -2,7 +2,6 @@
 
 extern short g_3637d8;
 extern short g_3637f0;
-extern int g_9ba380[];
 extern void heap_arenaFree(int *id, unsigned addr);
 
 /* result_onUnpackDone 0x1774e0, 192 bytes */
@@ -13,9 +12,9 @@ void result_onUnpackDone(void)
     char *p = g_9bacf0 + idx;
 
     if (*p != 0) {
-        int *q = g_9ba380 + idx;
+        LzPacked **q = g_9ba380 + idx;
         if (*q != 0) {
-            heap_arenaFree(&g_9bad78, *q);
+            heap_arenaFree(&g_9bad78, (unsigned)*q);
             *q = 0;
         }
         {

@@ -17,7 +17,7 @@ void result_createReadTasks(void)
 {
     result_freeHeapPtr((char *)&g_9ba7a8);
     file_setUnpackDone();
-    result_buildResIndexTable(g_9baf68);
+    result_buildResIndexTable((char *)g_9baf68);
     file_setLoadHeap((char *)&g_9bad78);
     g_9ba378 = task_create(result_behindReadTask, s_3de6a0, 0xFE, 0, 0);
     g_9ba37c = task_create(result_behindVtransTask, s_3de6c0, 0xFD, 0, 0);

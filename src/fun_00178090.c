@@ -1,8 +1,6 @@
 #include "symbols.h"
 
-extern int g_9ba380[];
-extern int g_9baf70[][3];
-extern void debug_nameStub(int *p);
+extern void debug_nameStub(void *p);
 extern void result_freeHeapPtr(void *p);
 
 /* result_freeResEntry 0x178090, 224 bytes */
@@ -10,19 +8,19 @@ extern void result_freeHeapPtr(void *p);
 void result_freeResEntry(unsigned short id)
 {
     int idx = id;
-    int *p;
+    ResSlot *p;
     unsigned char *f;
 
     if (idx < 128) {
-        p = g_9baf70[idx];
-        if (p[0] != 0) {
+        p = &g_9baf70[idx];
+        if (p->list.textures != 0) {
             debug_nameStub(p);
-            result_freeHeapPtr(p);
+            result_freeHeapPtr(&p->list.textures);
         }
         f = &g_9bac60[idx];
         *f &= 0xdf;
         if (p != 0) {
-            p[2] = 0;
+            p->info = 0;
         }
         result_freeHeapPtr(&g_9ba580[idx]);
         result_freeHeapPtr(&g_9ba380[idx]);

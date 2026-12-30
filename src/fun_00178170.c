@@ -7,7 +7,6 @@ extern short g_9bad70;
 extern short g_3637d8;
 extern short g_3637e0;
 extern short g_3637e8;
-#define P68 ((int *) g_9baf68)
 extern void gfx_stopTextureLoadStub(void);
 extern void result_freeHeapPtr(void *);
 extern void heap_arenaClear(void *);
@@ -35,18 +34,18 @@ void result_clearTask(int *arg)
         if (result_isTimeBudgetSpent(lim)) return;
     case 2:
         result_freeHeapPtr(&g_9ba7a8);
-        if (P68) {
+        if (g_9baf68) {
             int r = file_getLoadTarget();
-            if (r == (int) P68 && FUN_00163de0() != 1) {
+            if (r == (int) g_9baf68 && FUN_00163de0() != 1) {
                 file_resetAsyncLoad();
                 result_freeHeapPtr(&g_9baf68);
                 break;
             }
-            if (P68[5]) {
+            if (g_9baf68->mesOff) {
                 file_releaseMesData();
                 g_9bd514 = 0;
             }
-            *(unsigned short *) st = ((unsigned short *) P68)[2];
+            *(unsigned short *) st = g_9baf68->count;
             result_freeHeapPtr(&g_9ba7b0);
             result_freeHeapPtr(&g_9baf68);
             st[4] = 3;

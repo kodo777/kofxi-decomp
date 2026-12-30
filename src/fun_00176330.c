@@ -5,9 +5,9 @@
 void result_setDataPointers(int *p)
 {
     if (g_9baf68 != 0) {
-        char *b = g_9baf68 + *(int *)(g_9baf68 + 12);
+        char *b = (char *)g_9baf68 + g_9baf68->off0c;
         p[1] = (int)b;
         p[3] = (int)b;
-        p[4] = (int)(g_9baf68 + *(int *)(g_9baf68 + 16));
+        p[4] = (int)((char *)g_9baf68 + g_9baf68->off10);
     }
 }

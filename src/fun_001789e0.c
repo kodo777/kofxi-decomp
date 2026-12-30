@@ -63,7 +63,7 @@ int FUN_001789e0(Obj1789E0 *o)
             color = c | ((c << 16) | (c << 8));
         }
     }
-    res = result_getResData(id);
+    res = (int)result_getResData(id);
     if (res == 0) {
         return 1;
     }
