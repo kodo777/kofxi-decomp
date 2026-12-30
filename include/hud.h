@@ -63,4 +63,46 @@ typedef struct RoundClock {
 } RoundClock;
 extern RoundClock g_9bda60;
 
+/* Work areas of the fight HUD tasks FUN_0030f970 creates (task_create sizes). */
+
+/* 3 bytes: the director-control tasks (scene_GamePlayStartCtrlTask, hud_sideMessageTask, FUN_00191d00,
+   hud_koMessageTask, hud_roundWinnerTask, hud_hitComboTask) */
+typedef struct HudCtrlWork {
+    unsigned char side;       /* 0x0 the side (hud_sideMessageTask, hud_hitComboTask) (confirmed) */
+    unsigned char state;      /* 0x1 step of the task's switch (confirmed) */
+    unsigned char ctrlId;     /* 0x2 the director control the task waits for (confirmed: director_isCtrlDone(ctrlId, 2)) */
+} HudCtrlWork;
+
+/* 0xBC bytes: hud_timerTask (TIMER) and hud_hpBarCtrlTask (HPBAR) */
+typedef struct HudPanelWork {
+    char unk00[8];            /* 0x00 */
+    int side;                 /* 0x08 the side (hud_hpBarCtrlTask; 0 for the timer) (confirmed) */
+    int i0c;                  /* 0x0C = -1 at creation */
+    unsigned short angle;     /* 0x10 the timer sprite's rotation (confirmed: hud_timerTask) */
+    char pad12[2];            /* 0x12 */
+    short offX;               /* 0x14 256 timer, -296 / 640 the hp bars (guess: x offset) */
+    short offY;               /* 0x16 -128 timer (moved by +4 up to 0 each frame: slide-in), 16 hp bars (likely) */
+    float z;                  /* 0x18 14.0 timer, 14.95 hp bars (guess: depth) */
+    char unk1c[0x9C];         /* 0x1C */
+    unsigned char state;      /* 0xB8 step of the task's switch (confirmed) */
+    unsigned char ctrlId;     /* 0xB9 the director control started / waited for (confirmed: hud_hpBarCtrlTask) */
+    signed char blink;        /* 0xBA ++ while the timer blinks, bit 2 shows it (confirmed: hud_timerTask, lb) */
+} HudPanelWork;
+
+/* 0x14 bytes: hud_stockCtrlTask, one per side */
+typedef struct HudStockWork {
+    unsigned char side;       /* 0x00 (confirmed) */
+    unsigned char state;      /* 0x01 the power stock controls' step (confirmed) */
+    unsigned char powerState; /* 0x02 = 0x10 when the stock count changes (likely) */
+    unsigned char skillState; /* 0x03 the skill gauge controls' step (likely) */
+    unsigned char unk4;       /* 0x04 */
+    unsigned char ctrl5;      /* 0x05 director control ids in use, 255 = none (likely) */
+    unsigned char ctrl6;      /* 0x06 */
+    unsigned char ctrl7;      /* 0x07 */
+    unsigned char ctrl8;      /* 0x08 */
+    char pad9[3];             /* 0x09 */
+    int powerStocks;          /* 0x0C Side.i38 / 112 last seen (confirmed) */
+    int skillStocks;          /* 0x10 Side.i3c / 112 (confirmed) */
+} HudStockWork;
+
 #endif

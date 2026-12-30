@@ -1,10 +1,6 @@
 /* shared declarations renamed out of the way: this unit keeps its own (docs/TOOLS.md, check-nonmatching) */
 #include "symbols.h"
 
-typedef struct {
-    int unk[4];
-    void *work;
-} Task190f30;
 int director_isCtrlDone(int a, int b);
 void *side_getMemberField10(int side, int m);
 typedef struct {
@@ -18,16 +14,6 @@ typedef struct {
     short h4ec;
     short h4ee;
 } Hitgauge190f30;
-typedef struct {
-    char unk0[16];
-    unsigned short angle;
-    char unk18[4];
-    short h16;
-    char unk24[160];
-    unsigned char step;
-    char unk185;
-    char blink;
-} Timework190f30;
 extern unsigned char g_9bda50;
 extern short g_9bd9b8;
 extern signed char g_9bcec8;
@@ -41,9 +27,9 @@ extern char s_364290[];
 /* hud_timerTask 0x190F30, 2192 bytes */
 /* desc: TIMER task that counts down the round time, starts its director controls and draws the timer sprite at an angle moved by
  * both sides' actor values. */
-void hud_timerTask(Task190f30 *t)
+void hud_timerTask(Task *t)
 {
- Timework190f30 *w; short x; char data[0x248]; int i; short y; short s; int d; int u36; short ww; int u48; int u12; int col; int u32v; int j; Bat190f30 batch; short hh; Hitgauge190f30 *f; int draw; short u54; char lvl; short tgt;
+ HudPanelWork *w; short x; char data[0x248]; int i; short y; short s; int d; int u36; short ww; int u48; int u12; int col; int u32v; int j; Bat190f30 batch; short hh; Hitgauge190f30 *f; int draw; short u54; char lvl; short tgt;
  u54 = 0;
     lvl = 0;
     col = 0x80FCB212;
@@ -146,21 +132,21 @@ void hud_timerTask(Task190f30 *t)
     g_415c60 = g_9bda60.seconds;
     if (g_9bda60.prevSeconds != g_9bda60.seconds) {
         if (g_9bda60.seconds <= 10) {
-            w->step = 32;
+            w->state = 32;
         } else {
-            w->step = 16;
+            w->state = 16;
         }
     }
-    switch (w->step) {
+    switch (w->state) {
     case 0:
         director_createCtrlTask(37, 1, 2);
-        w->step = 1;
+        w->state = 1;
     case 1:
         if (director_isCtrlDone(37, 2)) {
             if (g_9bda60.seconds <= 10) {
-                w->step = 32;
+                w->state = 32;
             } else {
-                w->step = 16;
+                w->state = 16;
             }
         }
         break;
@@ -170,7 +156,7 @@ void hud_timerTask(Task190f30 *t)
         } else {
             director_createCtrlTask(41, 1, 2);
         }
-        w->step = 17;
+        w->state = 17;
     case 17:
         break;
     case 32:
@@ -179,7 +165,7 @@ void hud_timerTask(Task190f30 *t)
         } else {
             director_createCtrlTask(42, 1, 2);
         }
-        w->step = 33;
+        w->state = 33;
     case 33:
         break;
     }
@@ -215,9 +201,9 @@ void hud_timerTask(Task190f30 *t)
             gfx_addSpriteEntryEx((Batch190f30 *)&batch, 1, x, y, 0.0f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f, 128, 128, -1, -1, -1, -1, 64, 64, 0, 0, 0, 0, 8192);
         }
     }
-    w->h16 += 4;
-    if (w->h16 >= 0) {
-        w->h16 = 0;
+    w->offY += 4;
+    if (w->offY >= 0) {
+        w->offY = 0;
     }
     gfx_drawSpriteList(s_364290, data, batch.count, 0.0f, 0.0f, g_9bc8a0[0].z);
 }

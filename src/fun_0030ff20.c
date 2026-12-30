@@ -29,7 +29,7 @@ void scene_GamePlayFightLoop(int arg)
         FUN_0014e3f0(0x127, 0);
     }
     if (g_1d4d918 & 0x100) {
-        ((unsigned char *)task_create(hud_koMessageTask, s_403718, 0x39, 3, 0)->work)[1] = 0;
+        ((HudCtrlWork *)task_create(hud_koMessageTask, s_403718, 0x39, 3, 0)->work)->state = 0;
     } else if (g_1d4d918 & 0x10000) {
         ((unsigned char *)task_create(FUN_00191d00, s_403720, 0x39, 3, 0)->work)[1] = 0;
     }

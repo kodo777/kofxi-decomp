@@ -4,7 +4,7 @@ extern int director_isCtrlActive(int a, int b);
 
 /* hud_syncComboTaskPause 0x1924D0, 576 bytes */
 /* desc: Sets or clears a halfword flag on entries 21 to 36 depending on whether entry 7 or 8 is active. */
-void hud_syncComboTaskPause(void)
+void hud_syncComboTaskPause(HudCtrlWork *w)
 {
     if (director_isCtrlActive(7, 2) != 0 || director_isCtrlActive(8, 2) != 0) {
         director_setCtrlHidden(21, 1, 2);
