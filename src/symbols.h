@@ -15,6 +15,7 @@
 #include "actor.h"
 #include "discfile.h"
 #include "padslot.h"
+#include "hud.h"
 typedef void (*SceneFn)(int);
 
 /* scene state (bss) */
@@ -896,9 +897,6 @@ extern void FUN_00103f78(float, void *, void *);
 extern void FUN_00103e80(float, void *, void *);
 extern void stage_getScaledNodePos(char *, char *);
 extern char s_35c960[], s_35d470[], s_3642b0[];
-extern float g_9bc8a0, g_9bc8a4, g_9bc8a8, g_9bc8ac, g_9bc8b0, g_9bc8b4, g_9bc8b8, g_9bc8bc;
-extern float g_9bc8c0, g_9bc8c4, g_9bc8c8, g_9bc8cc, g_9bc8d0, g_9bc8d4;
-extern short g_9bc8dc;
 extern short g_9b4482, g_9b4484, g_9b4486, g_9b4488;
 extern unsigned short FUN_003250e0(int, unsigned short);
 extern void FUN_00323c60(float *, short, short, float, short, short, unsigned short, unsigned short, int, unsigned short);

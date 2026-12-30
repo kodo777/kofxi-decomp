@@ -1,3 +1,6 @@
 # struct layout rows (scripts/layoutcheck.py; docs/TOOLS.md 'Struct tier'): TYPE FIELD OFFSET SIZE, append only
 Actor	posY	0x2	0x2
 Task	fn	0x8	0x4
+HudVec3	x	0x0	0x4
+HudVec3	y	0x4	0x4
+HudVec3	z	0x8	0x4

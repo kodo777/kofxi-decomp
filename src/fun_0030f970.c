@@ -1,7 +1,5 @@
 /* shared declarations renamed out of the way: this unit keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define g_9bc8a0 g_9bc8a0_shared_h
 #define g_1d4d918 g_1d4d918_shared_h
-#define g_9bc8dc g_9bc8dc_shared_h
 #define gfx_resetDepthCounters gfx_resetDepthCounters_shared_h
 #define hud_sideGaugeBarsTask hud_sideGaugeBarsTask_shared_h
 #define FUN_00190d20 FUN_00190d20_shared_h
@@ -11,9 +9,7 @@
 #define scene_GamePlayStartBgm scene_GamePlayStartBgm_shared_h
 #define slots_releaseFirstSix slots_releaseFirstSix_shared_h
 #include "symbols.h"
-#undef g_9bc8a0
 #undef g_1d4d918
-#undef g_9bc8dc
 #undef gfx_resetDepthCounters
 #undef hud_sideGaugeBarsTask
 #undef FUN_00190d20
@@ -68,8 +64,6 @@ typedef struct {
     int i10;
 } Stock30f970;
 extern int g_1d4d918;
-extern Vec30f970 g_9bc8a0[4];
-extern short g_9bc8dc;
 extern Quadx30f970 g_bc11_0[4];
 extern Quad30f970 g_bc1_0[4][3];
 extern Quad30f970 g_bc7_0[4][2];

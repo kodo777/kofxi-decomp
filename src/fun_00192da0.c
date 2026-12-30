@@ -1,19 +1,13 @@
 /* shared declarations renamed out of the way: this unit keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define g_9bc8a0 g_9bc8a0_shared_h
 #define g_3660c0 g_3660c0_shared_h
 #define g_364c70 g_364c70_shared_h
 #include "symbols.h"
 #include "scene.h"
 #include "task.h"
 #include "settings.h"
-#undef g_9bc8a0
 #undef g_3660c0
 #undef g_364c70
 
-typedef struct {
-    float x, y, z;
-} Pos192da0;
-extern Pos192da0 g_9bc8a0[3];
 extern char s_3de8c8[], s_3de8d0[], s_3de8d8[];   /* "%02d", "%03d", "%08d" */
 typedef struct {
     short u, v, w, h;

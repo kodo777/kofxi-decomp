@@ -199,25 +199,25 @@ void FUN_00327240(Obj327240 *o)
         s->s80 = g_9b4482;
         break;
     case 0x119: {
-        g_9bc8a0 = p[0] - (float)g_cam.viewLeft;
-        g_9bc8a4 = p[1] - (float)g_cam.viewTop;
-        g_9bc8a8 = p[2];
-        g_9bc8ac = p[7] - (float)g_cam.viewLeft;
-        g_9bc8b0 = p[8] - (float)g_cam.viewTop;
-        g_9bc8b4 = p[9];
-        g_9bc8b8 = p[14] - (float)g_cam.viewLeft;
-        g_9bc8bc = p[15] - (float)g_cam.viewTop;
-        g_9bc8c0 = p[16];
-        g_9bc8c4 = p[21] - (float)g_cam.viewLeft;
-        g_9bc8c8 = p[22] - (float)g_cam.viewTop;
-        g_9bc8cc = p[23];
+        g_9bc8a0[0].x = p[0] - (float)g_cam.viewLeft;
+        g_9bc8a0[0].y = p[1] - (float)g_cam.viewTop;
+        g_9bc8a0[0].z = p[2];
+        g_9bc8a0[1].x = p[7] - (float)g_cam.viewLeft;
+        g_9bc8a0[1].y = p[8] - (float)g_cam.viewTop;
+        g_9bc8a0[1].z = p[9];
+        g_9bc8a0[2].x = p[14] - (float)g_cam.viewLeft;
+        g_9bc8a0[2].y = p[15] - (float)g_cam.viewTop;
+        g_9bc8a0[2].z = p[16];
+        g_9bc8a0[3].x = p[21] - (float)g_cam.viewLeft;
+        g_9bc8a0[3].y = p[22] - (float)g_cam.viewTop;
+        g_9bc8a0[3].z = p[23];
         g_9bc8dc = o->b1c;
         return;
     }
     }
     if (o->tbl == s_3642b0 && o->st == 3) {
-        g_9bc8d0 = p[0] - (float)g_cam.viewLeft;
-        g_9bc8d4 = p[1] - (float)g_cam.viewTop;
+        g_9bc8a0[4].x = p[0] - (float)g_cam.viewLeft;
+        g_9bc8a0[4].y = p[1] - (float)g_cam.viewTop;
     }
     {
         float *pv = s->v;

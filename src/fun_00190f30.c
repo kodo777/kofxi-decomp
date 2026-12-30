@@ -1,5 +1,4 @@
 /* shared declarations renamed out of the way: this unit keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define g_9bc8a0 g_9bc8a0_shared_h
 #define g_1d4d918 g_1d4d918_shared_h
 #define director_createCtrlTask director_createCtrlTask_shared_h
 #define g_9bdb10 g_9bdb10_shared_h
@@ -7,7 +6,6 @@
 #define g_415c60 g_415c60_shared_h
 #define g_9ba208 g_9ba208_shared_h
 #include "symbols.h"
-#undef g_9bc8a0
 #undef g_1d4d918
 #undef director_createCtrlTask
 #undef g_9bdb10
@@ -22,10 +20,6 @@ typedef struct {
 extern unsigned int g_1d4d918;
 Task190f30 *director_createCtrlTask(int i, int mode, int slot);
 int director_isCtrlDone(int a, int b);
-typedef struct {
-    float x, y, z;
-} Pos3190f30;
-extern Pos3190f30 g_9bc8a0[3];
 void *side_getMemberField10(int side, int m);
 typedef struct {
     int count;
