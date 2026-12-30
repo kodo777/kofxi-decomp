@@ -2259,3 +2259,9 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   UiPart type and prototypes are the next unification. With the strings kept extern: 11 bytes differ, a register choice in
   scene_RecordsDrawScore (0x335BF0), the range's only unit with `#pragma divbyzerocheck on` (in a merged file the pragma moves into
   the shared header): not resolved yet.
+- 2026-12-30: pass-through census kind `void-args` (user, after both types-first agents found it): a definition with no
+  parameters whose direct callers set a0..a3 right before the call (often an unused parameter in the original; the callers' code
+  shows the real signature). Findings list in build/passthrough/census.tsv, not gated by --check. On the types branch before the
+  agents' merges: 333 (234 set by every direct caller, 99 by some); it finds all 8 the agents fixed by hand
+  (result_loadPackDirectory, result_getNextReadIndex, hud_showSideMsgFlag8/10/1/2/40, hud_syncComboTaskPause). Candidates to read
+  (linear scan, no control flow), fixed per types range: the parameters at the definition, fn.py check + make verify.

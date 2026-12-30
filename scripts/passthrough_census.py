@@ -24,6 +24,9 @@ counted recursively; no control flow, so these are candidates to read, not proof
              PORT_UNINIT_MEM, include/port.h) carrying the decided value (none for a decision 'unused'), which makes it uninit-stack-marked; inside a library
              callee (memcpy of a buffer the library half filled) the table's decision is enough (uninit-stack-lib). Either is
              gated by --check while the table's decision is '?'
+  void-args  a definition with no parameters whose direct callers set a0..a3 right before the call: often an unused parameter
+             in the original, the callers' code showing the real signature (both types-first agents, 2026-12-30). A findings
+             list (build/passthrough/census.tsv), not gated by --check; fix: the parameters at the definition, make verify
   decl-mismatch  a unit's own declaration of a function defined elsewhere disagrees with the definition in the registers
              it implies: integer or float parameter counts, or a float vs integer return; textual, so either may be wrong.
              Not gated by --check (matched code calls many stubs with extra arguments); for sweeping saved attempts
@@ -224,6 +227,16 @@ def main(argv):
                 if junk: found.append((d, f, n, 'uninit-marked' if 'PORT_UNINIT' in body else 'uninit-local', '%s live on entry on some path, but no caller sets it (%s): an '
                     'uninitialized local in the original, or an impossible path' % (','.join(F.regname(x) for x in junk),
                     ' '.join('%s=%s' % (F.regname(x), ','.join(sorted(set(held[x])))) for x in junk))))
+            if nint(params) == 0 and nflt(params) == 0 and not any('...' in p for p in params):
+                # void-args (2026-12-30, both types-first agents): a definition with no parameters whose direct callers set
+                # argument registers right before the call: often an unused parameter in the original (the callers' code shows
+                # the real signature: 0x176DB0's result_loadPackDirectory, the hud_showSideMsgFlag handlers)
+                cs = sorted(set(calls_to.get(a, [])))
+                setr = [x for x in range(4, 8) if any(h.startswith('set') for h in callers_hold(x, a))]
+                if setr:
+                    nset = sum(1 for c in cs if any(at_call(rf, c, a, x).startswith('set') for x in setr))
+                    found.append((d, f, n, 'void-args', '%s set by %d of its %d direct caller(s) before the call; its C definition takes '
+                                  'no parameters (an unused parameter in the original?)' % (','.join(F.regname(x) for x in setr), nset, len(cs))))
             for c, reg in rf.result_uses(a, kinds, kinds.get(n, 'int')):
                 if kinds[c] == 'void':
                     found.append((d, f, n, 'void-used', 'uses the result of %s (%s), whose C definition is void' % (c, F.regname(reg))))
@@ -338,7 +351,7 @@ def main(argv):
             c = l.rstrip('\n').split('\t')
             if len(c) >= 5 and not l.startswith('#'): known[tuple(c[:4])] = c[4]
         gated = {('%s/%s' % (d, f), n, k, subject(k, txt)): txt for d, f, n, k, txt in found
-                 if k not in ('decl-mismatch', 'uninit-marked', 'uninit-stack-marked', 'dual-decl', 'ret-passthrough-marked') and not (k == 'uninit-stack-lib' and 'decided' in txt)}
+                 if k not in ('decl-mismatch', 'void-args', 'uninit-marked', 'uninit-stack-marked', 'dual-decl', 'ret-passthrough-marked') and not (k == 'uninit-stack-lib' and 'decided' in txt)}
         keys = set(gated)
         if '--keys' in argv:   # every gated finding, known or not, with its detail (scripts/portfixes.py diffs two of these)
             for x in sorted(gated): print('\t'.join(x) + '\t' + gated[x].replace('\t', ' '))
