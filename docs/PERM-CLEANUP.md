@@ -4,12 +4,11 @@ Functions matched by the permuter (or noted below) whose C still has permuter ar
 byte-identical (`fn.py check UNIT`, `make verify` MATCH), worst first; an artifact the compiler needs stays with a comment
 saying why, and the function gets a `/* permclean: what was tried, what stayed */` comment so it is listed as done.
 
-84 functions: 44 with artifacts, 7 done, 33 with none found.
+84 functions: 43 with artifacts, 8 done, 33 with none found.
 
 | addr | function | unit | matched | score | artifacts (kind: source lines) |
 |---|---|---|---|---|---|
 | 0x20E990 | FUN_0020e990 | fun_0020e990 | permuter 8aa9416d4 2026-12-09 | 24 | alias name: 17,20,34,35,45,46,50,51 |
-| 0x205390 | FUN_00205390 | fun_00205390 | permuter 66537b1f7 2026-11-13 | 19 | alias name: 15,17,21,22,24,27; goto: 23 |
 | 0x1482E0 | bullet_cmdJumpIfActorSideMemberValue | fun_001482e0 | permuter 5539a658d 2026-11-13 | 18 | alias name: 21,27,40,42,42,44 |
 | 0x14DAB0 | snd_resolveSurfaceSeByCode | fun_0014dab0 | permuter fe336c554 2026-11-23 | 18 | alias name: 9,28,29,32,33,37 |
 | 0x20E500 | FUN_0020e500 | fun_0020e500 | permuter 9803aca1f 2026-11-13 | 18 | alias name: 10,15,17,35,51,52 |
@@ -39,7 +38,7 @@ saying why, and the function gets a `/* permclean: what was tried, what stayed *
 | 0x3417F0 | scene_GalleryViewerOpenPicture | fun_003417f0 | permuter afe984c33 2026-11-03 | 9 | alias name: 8,10,15 |
 | 0x3579C0 | challenge_judgeWinFoeBoostOwnS15a | fun_003579c0 | permuter 354ae0bfc 2026-11-26 | 9 | alias name: 21,26,29 |
 | 0x205EA0 | FUN_00205ea0 | fun_00205ea0 | permuter 50be3cb2c 2026-12-15 | 6 | assignment inside an expression: 51,56 |
-| 0x3394C0 | FUN_003394c0 | fun_003394c0 | permuter f2e786667 2026-12-09 | 5 | assignment inside an expression: 60; do/while(0): 49 |
+| 0x3394C0 | practice_drawCenteredText | fun_003394c0 | permuter f2e786667 2026-12-09 | 5 | assignment inside an expression: 61; do/while(0): 50 |
 | 0x18FEB0 | FUN_0018feb0 | fun_0018feb0 | permuter 0b06768f2 2026-12-10 | 3 | assignment inside an expression: 44 |
 | 0x345420 | net_netcnfSelectLoop | fun_00345420 | permuter c443ad339 2026-11-11 | 3 | assignment inside an expression: 37 |
 | 0x3516E0 | FUN_003516e0 | fun_003516e0 | permuter 7ccbe3b78 2026-12-15 | 3 | assignment inside an expression: 42 |
@@ -64,6 +63,7 @@ saying why, and the function gets a `/* permclean: what was tried, what stayed *
 | 0x18A630 | side_getShiftMember | fun_0018a630 | removed new_var (0xFF), the two volatile pads and the 8 * (73 * x) spelling of the stride; new_var2 is now member; * kept: off and member with the raw g_sides[0] addressing (plain g_sides[i] indexing moves the registers, 98.8%; without member * 98.5%), one member shared by both cases (one per case: 98.8%) and its unsigned char * cast (without it 0x2a/0x29 fold into the * lbu offset, 99.8%) |
 | 0x1A0580 | fx_fixed88ToFloat | fun_001a0580 | removed the new_var2 assignment in the return, the new_var alias (now frac) and the redundant casts; kept: frac set in two steps (as one initializer or inline, the high byte is converted first: 18.5%) |
 | 0x205250 | FUN_00205250 | fun_00205250 | the aliases (new_var, new_var2), the ^= 0 store, the do/while(0), the if/else with identical arms and the inline helper call removed (address formed as in FUN_002054b0, store as in FUN_002052e0); kept: nothing |
+| 0x205390 | FUN_00205390 | fun_00205390 | the aliases (new_var, new_var2), the comma expression, the goto, the if/else with identical arms and the inline helper call removed (table read as g_menuCtx->tbl[a], store as in FUN_002052e0); kept: dst, the named store address (with the address formed inside the store, v and the address swap v1/a0, 99.0%) |
 
 ## No artifact found
 

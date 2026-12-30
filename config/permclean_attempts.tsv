@@ -4,3 +4,4 @@
 0x18A630	side_getShiftMember	2026-12-30	done	native-fight: ok; score 0 -> 0
 0x20E990	FUN_0020e990	2026-12-30	failed	src/fun_0020e990.c changed outside FUN_0020e990 and its comment
 0x1A0580	fx_fixed88ToFloat	2026-12-30	done	native-fight: ok; score 0 -> 0
+0x205390	FUN_00205390	2026-12-31	done	native-fight: ok; score 19 -> 0
