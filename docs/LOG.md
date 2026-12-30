@@ -2251,3 +2251,9 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   `#undef`s right after it, deduplicated; one name renamed to two targets, or renamed and declared differently, is refused.
   Scenario mergerename (merge group). Struct tier held: STRUCT_NIGHT 0 by default in overnight.sh until its files are consolidated;
   nightly.sh passes NAMING_NIGHT/STRUCT_NIGHT/PERMCLEAN_NIGHT into the unit when set.
+- 2026-12-30: types first for the layout-proven file 0x176DB0-0x178560 (22 units; branch types-176db0). New include/result.h (loader
+  globals ResData, ResSlot, ResTexHdr, LzPacked, ResClearWork; per-slot arrays with their [128] bounds) and include/njtex.h
+  (NjTexName/NjTexList); loader and arena prototypes in include/funcs.h from the definitions (definitions given the callers' real
+  parameters where the callers' code shows them: result_loadPackDirectory(char *, int), result_getNextReadIndex(int),
+  FUN_0019f390(int), file_loadResGroupStub(char *, char *, int), result_hasClearResGroup(unsigned char)); all rename-outs of the
+  range gone. A concatenation of the 22 units compiles with CW (build/scratch only); the merge itself is the next step.
