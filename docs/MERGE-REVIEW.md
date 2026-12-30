@@ -244,3 +244,12 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x358030-0x358350 | 3 | scene | scene_NewChallenger .. scene_NewChallengerAllUnlockedWait | 0x358030-0x3581E0 all matched | - |
 
 235 runs, 1989 units; 6 reviewed (config/merge_review.tsv).
+
+## Boundary questions
+
+Layout candidates not merged because their string pool is interleaved with data that code outside the range uses
+(scripts/filemerge.py `BOUNDARY:`): the file may extend into that code, or the candidate boundary is wrong. Look before merging.
+
+| Range | Units | Finding | Reviewed |
+|---|---|---|---|
+(none)
