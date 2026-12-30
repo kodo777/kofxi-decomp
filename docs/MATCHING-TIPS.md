@@ -368,3 +368,8 @@ Probe files compiled with mwccps2.exe through gap.sh (copies in build/scratch/pr
 - Not reproduced on b198: the operand-cost lever (a heavier left side did not move the `lbu`), the shared-tail `result = work` recipe
   (same code as plain returns in the probe).
 - **A single-definition local spilled with `sw`/`lw` (not `sq`/`lq`) needs a type conversion at its uses, not only at its definition** (FUN_00164c60): `unsigned base = (int)p + off;` with plain `base + lo` uses is still replaced by a CSE temporary (sq spill); writing every use as `(int)base + ...` keeps the variable. Diagnose with explain.py `--keep` (diag.log `var base` deg 0 = gone) and `#pragma opt_common_subs off` (keeps it: CSE is what removes it). Spilled temporaries' slots follow creation order, so the order of the two statements that create them swaps their `sq` slots.
+- **Passing a value to a `short` parameter without the caller's `dsll32/dsra32 16`: hold it in a `short` local** (result_behindReadTask
+  -> FUN_001775a0(short), 2026-12-30): with `int idx = (short)f(...)` the call re-extends idx; `short idx = f(...)` (f returning
+  long) gives the original code, including its register choice. A caller's `andi 0xff` / `dsll32 24 + dsra32 24` before a call is
+  the callee's narrow parameter (result_hasClearResGroup(unsigned char) matches in the definition too); when the definition does
+  not match with the narrow type (result_getClearResGroupId(char, char) shifted its registers), keep `int` and cast at the call.

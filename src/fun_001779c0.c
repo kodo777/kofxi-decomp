@@ -1,14 +1,7 @@
 #include "symbols.h"
 
-typedef struct { int a; int cnt; unsigned flags; } Slot;
-extern Slot g_9baf70[];
-extern unsigned char g_9bac60[];
 extern short g_3637e0;
 extern unsigned short g_9ba7c8;
-extern unsigned g_9ba7d8;
-extern char result_allocVtransBuffer(unsigned short);
-extern void result_loadVtransTexture(Slot *);
-extern void result_freeHeapPtr(void *);
 
 /* result_behindVtransTask 0x1779C0, 480 bytes */
 /* desc: DEMO_BEHIND_VTRANS task that processes unpacked resources within a per-frame time budget. */
@@ -23,7 +16,7 @@ void result_behindVtransTask(void)
 
     for (cur = g_3637e0;; cur = g_3637e0) {
         if (cur >= 0) {
-            cnt = g_9baf70[cur].cnt;
+            cnt = g_9baf70[cur].list.nbTexture;
             do {
                 if (!(!result_isTimeBudgetSpent(lim))) goto out;
                 g_9ba7c8++;
@@ -39,14 +32,14 @@ void result_behindVtransTask(void)
         g_3637e0 = n;
         if (n < 0) goto out;
         if (result_allocVtransBuffer(n) == 0) goto out;
-        link = (g_9baf70[n].flags >> 12) - 1;
+        link = (g_9baf70[n].info >> 12) - 1;
         if (link == n) {
             result_loadVtransTexture(&g_9baf70[n]);
         } else {
             g_3637e0 = -1;
             g_9bac60[n] |= 0x80;
             result_freeHeapPtr(&g_9ba580[n]);
-            result_freeHeapPtr(&g_9baf70[n]);
+            result_freeHeapPtr(&g_9baf70[n].list.textures);
             g_3637f8++;
         }
         if (result_isTimeBudgetSpent(lim)) goto out;

@@ -17,13 +17,13 @@ extern unsigned int g_9bae00;
 /* desc: creates MESS TASK from the text offset in the loaded block */
 void result_createMessTask(void)
 {
-    char *base = g_9baf68;
+    ResData *base = g_9baf68;
     TaskData *d;
     Task *t;
-    int *off = (int *)(base + 20);
+    int *off = &base->mesOff;
     if (*off != 0) {
         g_9bb578 = 1;
-        g_9bd510 = base + *off;
+        g_9bd510 = (char *)base + *off;
         g_9bae00 = g_9bae00 & 0x7fffffff;
         t = task_create(gfx_mesTextTask, s_3dd6c8, 65, 1596, 0);
         d = t->work;

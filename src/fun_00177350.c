@@ -2,12 +2,10 @@
 
 extern short g_3637f0;
 extern short g_9ba7d0;
-extern unsigned char g_9bac60[];
-extern int g_9ba380[];
 
 /* result_getNextReadIndex 0x177350, 208 bytes */
 /* desc: Returns the next resource index waiting to be read, or -1. */
-long result_getNextReadIndex(void)
+long result_getNextReadIndex(int count)
 {
     short cur = g_3637f0;
     int idx;

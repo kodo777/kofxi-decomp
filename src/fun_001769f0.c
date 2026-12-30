@@ -8,9 +8,9 @@ signed char result_hasClearVariant(unsigned char c)
 }
 /* result_hasClearResGroup 0x176A20, 48 bytes */
 /* desc: Tests bit 1 of a character's flag byte, which makes the clear demo use and later free resource group 3. */
-char result_hasClearResGroup(int c)
+char result_hasClearResGroup(unsigned char c)
 {
-    return g_ctype_tbl[c & 0xff] & 2;
+    return g_ctype_tbl[c] & 2;
 }
 /* result_hasClearResSecondKey 0x176A50, 48 bytes */
 /* desc: Tests flag bit 2 of a character, which makes the clear resource lookup also match the second key. */

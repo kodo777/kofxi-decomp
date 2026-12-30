@@ -591,26 +591,33 @@ void result_loadWaitBankLoad(int);                                              
 void result_createMessTask(void);                                                                   /* 0x1765D0 */
 void result_objTask(Task *);                                                                 /* 0x176760 */
 void result_createTask(int, long);                                                         /* 0x1768A0 */
+void result_freeHeapPtr(void *);                                                           /* 0x1769B0 */
 signed char result_hasClearVariant(unsigned char);                                                   /* 0x1769F0 */
-char result_hasClearResGroup(int);                                                                    /* 0x176A20 */
+char result_hasClearResGroup(unsigned char);                                                              /* 0x176A20 */
 char result_hasClearResSecondKey(int);                                                                    /* 0x176A50 */
 char result_usesClearMesData(int);                                                                    /* 0x176A80 */
 void result_buildResIndexTable(char *);                                                                 /* 0x176AB0 */
 void result_fillResIndexTable(char *, int);                                                            /* 0x176BF0 */
 void result_initLoadTables(void);                                                                   /* 0x176CB0 */
+long result_getNextReadIndex(int);                                                         /* 0x177350 */
 void result_behindReadTask(void);                                                                   /* 0x177420 */
 void result_onUnpackDone(void);                                                                   /* 0x1774E0 */
+void FUN_001775a0(short);                                                                  /* 0x1775A0 */
+int result_loadPackDirectory(char *, int);                                                 /* 0x177750 */
 void result_behindVtransTask(void);                                                                   /* 0x1779C0 */
 long result_getNextVtransIndex(void);                                                                   /* 0x177BA0 */
+void result_loadVtransTexture(ResSlot *);                                                  /* 0x177CC0 */
+void FUN_00177cf0(ResTexHdr *, NjTexName *);                                               /* 0x177CF0 */
 void result_createClearTask(void);                                                                   /* 0x177DE0 */
-int result_getResData(unsigned short);                                                          /* 0x177F10 */
+char result_allocVtransBuffer(unsigned short);                                             /* 0x177E30 */
+ResTexHdr *result_getResData(unsigned short);                                                   /* 0x177F10 */
 void result_createReadTasks(void);                                                                   /* 0x177F70 */
 int result_isTimeBudgetSpent(unsigned int);                                                            /* 0x178040 */
 void result_freeResEntry(unsigned short);                                                         /* 0x178090 */
 void result_clearTask(int *);                                                                  /* 0x178170 */
 void result_clearFlag(void);                                                               /* 0x178450 */
 signed char result_getClearState(void);                                                            /* 0x178460 */
-int result_getClearResGroupId(int, int);                                                                /* 0x178470 */
+char *result_getClearResGroupId(int, int);                                                 /* 0x178470 */
 int result_getExitScriptPos(void);                                                                    /* 0x178560 */
 void result_setId(short);                                                                  /* 0x1785C0 */
 void gfx_loadImagePalette(char *, int, short);                                                     /* 0x1785D0 */
@@ -795,7 +802,7 @@ short side_getGaugeValue(int, int);                                             
 void side_addI44(int, int);                                                                /* 0x18D3E0 */
 int scene_GamePlayBindPackEntries(void);                                                                    /* 0x18D640 */
 int scene_GamePlayBindPackEntry5(void);                                                                    /* 0x18D6C0 */
-int file_loadResGroupStub(void);                                                                    /* 0x18D6F0 */
+int file_loadResGroupStub(char *, char *, int);                                            /* 0x18D6F0 */
 int actor_getCharSpriteTable(unsigned short);                                                          /* 0x18D780 */
 int actor_getCharScriptBase(unsigned short);                                                          /* 0x18D7C0 */
 int actor_getCharMoveTable(unsigned short, unsigned int);                                            /* 0x18D890 */
@@ -916,6 +923,7 @@ int actor_swapLinkRoles(int, int);                                              
 signed char file_getLoadStatus(unsigned char, unsigned char);                                    /* 0x198080 */
 void file_setUnpackDone(void);                                                                   /* 0x198380 */
 signed char file_isUnpackDone(void);                                                            /* 0x198390 */
+void *file_createUnpackLzTask(LzPacked *, int, int *, void (*)(void));                     /* 0x1985D0 */
 void file_cancelUnpack(void);                                                                   /* 0x1986B0 */
 void file_releaseMesData(void);                                                                   /* 0x19ACB0 */
 void file_freeMesBuffer(void);                                                                   /* 0x19ADB0 */
@@ -1017,7 +1025,7 @@ void FUN_0019f2a0(unsigned int a, int b, int c, unsigned char *d);              
 void FUN_0019f2c0(void);                                                                   /* 0x19F2C0 */
 void gfx_beginOverlayDrawStub(void);                                                                   /* 0x19F2D0 */
 void gfx_endOverlayDrawStub(void);                                                                   /* 0x19F2E0 */
-void FUN_0019f390(void);                                                                   /* 0x19F390 */
+void FUN_0019f390(int);                                                                    /* 0x19F390 */
 void gfx_beginPrimStub(void);                                                                   /* 0x19F3B0 */
 void gfx_drawPrimVerts2dStub(void);                                                                   /* 0x19F3C0 */
 void gfx_endPrimStub(void);                                                                   /* 0x19F3D0 */
@@ -1034,6 +1042,7 @@ int gfx_pollTextureLoadStub(void *);                                            
 void *mem_setBytes(void *, unsigned char, int);                                            /* 0x19F590 */
 void *mem_setBlocks32(void *, int, int);                                                      /* 0x19F5C0 */
 unsigned int time_ticksToMs(int);                                                            /* 0x19F5D0 */
+unsigned int time_msToTicks(unsigned int);                                                 /* 0x19F660 */
 int pad_getScene06RequestStub(void);                                                                    /* 0x19F6C0 */
 int FUN_0019f6d0(void);                                                                    /* 0x19F6D0 */
 int pad_getCoinEventStub(void);                                                                    /* 0x19F710 */
@@ -1094,8 +1103,13 @@ int heap_allocFromTop64(int);                                                   
 int heap_allocArray(int, int);                                                                /* 0x1A4DA0 */
 int heap_relocateBlock(int);                                                                     /* 0x1A4E80 */
 int heap_resizeBlock(int, unsigned int);                                                       /* 0x1A4F20 */
+void FUN_001a5130(int *, int, unsigned int);                                               /* 0x1A5130 */
+void heap_getArenaFreeStats(int *, unsigned int *, unsigned int *);                        /* 0x1A51F0 */
+int heap_arenaAlloc(int *, unsigned int);                                                  /* 0x1A5270 */
+void heap_arenaFree(int *, unsigned int);                                                  /* 0x1A5390 */
 unsigned int heap_arenaResize(int *, unsigned int, unsigned int);                              /* 0x1A54F0 */
 void heap_arenaSplitPack(int *, unsigned int *);                                                  /* 0x1A5710 */
+void heap_arenaClear(int *);                                                               /* 0x1A57F0 */
 void debug_printHeapFree(void);                                                                   /* 0x1A58D0 */
 void FUN_00203940(int, int, int);                                                          /* 0x203940 */
 void FUN_00203a70(unsigned int *, int, int);                                               /* 0x203A70 */

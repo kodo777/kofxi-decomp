@@ -2288,3 +2288,9 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   leftover the new HEAD tracks) with its error sent to /dev/null, so the tools-branch full run tested 150440a18's scripts (the new
   namingrules scenario failed: none of the new code was there). Fixed: clean before the checkout, exit 2 if the checkout fails or the
   test worktree is not at HEAD. The recorded pass of 311cdf3b6 was a --fresh run (new worktree), so it is not affected.
+- 2026-12-30: types first for the layout-proven file 0x176DB0-0x178560 (22 units; branch types-176db0). New include/result.h (loader
+  globals ResData, ResSlot, ResTexHdr, LzPacked, ResClearWork; per-slot arrays with their [128] bounds) and include/njtex.h
+  (NjTexName/NjTexList); loader and arena prototypes in include/funcs.h from the definitions (definitions given the callers' real
+  parameters where the callers' code shows them: result_loadPackDirectory(char *, int), result_getNextReadIndex(int),
+  FUN_0019f390(int), file_loadResGroupStub(char *, char *, int), result_hasClearResGroup(unsigned char)); all rename-outs of the
+  range gone. A concatenation of the 22 units compiles with CW (build/scratch only); the merge itself is the next step.

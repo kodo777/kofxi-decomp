@@ -5,7 +5,6 @@ typedef struct B {
     char p0[0xc]; void *p0c; char p10[0xc]; unsigned int i1c; char p20[0x94];
     unsigned short sB4; char pB6[2]; unsigned int iB8;
 } B;
-extern unsigned char g_9bac60[];
 
 /* desc: Script command that sets flag value 2 on the resource index taken from the object's word at 0x1C. */
 short *result_cmdSetOwnResFlag2(short *a, B *b)

@@ -15,7 +15,6 @@ void gfx_queueSprite(int, int, int, int, int, int, int, int, int, int, int, int,
 #define SPRITE(d, a, b, c, e, f, g, h, i, j, k, l, m) gfx_queueSprite(d, a, b, c, e, f, g, h, i, j, k, l, m)
 #endif
 
-extern unsigned char g_9bac60[];
 extern unsigned char g_9bb581[];
 
 typedef struct {
@@ -64,7 +63,7 @@ int FUN_001789e0(Obj1789E0 *o)
             color = c | ((c << 16) | (c << 8));
         }
     }
-    res = result_getResData(id);
+    res = (int)result_getResData(id);
     if (res == 0) {
         return 1;
     }

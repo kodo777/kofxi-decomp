@@ -15,6 +15,8 @@
 #include "actor.h"
 #include "discfile.h"
 #include "padslot.h"
+#include "njtex.h"
+#include "result.h"
 typedef void (*SceneFn)(int);
 
 /* scene state (bss) */
@@ -50,11 +52,9 @@ extern int g_1dde8f8;                 /* 0x1DDE8F8 */
 extern unsigned char  g_9ba220;
 extern int            g_9b47c0;
 extern unsigned char  g_9b47d0;
-extern int            g_9ba580[];       /* 0x9BA580 */
 extern int            g_9ba228;
 int  pad_isAnyActiveButtonPressed(void);           /* 0x176930 */
 void FUN_0017b9c0(int a);             /* 0x17B9C0 */
-extern char          *g_9baf68;
 extern int            g_9bd560;
 extern unsigned char  g_9ba230;
 extern char           g_9ba240[];
@@ -792,7 +792,7 @@ extern char s_3d7720[], s_3d7b50[], s_3d7950[], s_3d7c30[];
 extern int g_1de42c0[];
 extern void FUN_0020e500(int a, int b, char *c, unsigned short *d);
 extern unsigned char g_9bdab9;
-typedef struct { int v; unsigned char k0; unsigned char k1; short pad; } KeyEnt8;
+typedef struct { char *v; unsigned char k0; unsigned char k1; short pad; } KeyEnt8;  /* v: resource group name (string address) */
 extern KeyEnt8 g_3dd770[];
 extern char s_3ef8e0[];
 extern char s_3ef8e8[];

@@ -1,42 +1,10 @@
-/* shared declarations renamed out of the way: this unit keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_0019f390 FUN_0019f390_shared_h
-#define g_9baf68 g_9baf68_shared_h
 #include "symbols.h"
-#undef FUN_0019f390
-#undef g_9baf68
 
-/* a texture list: its textures and how many */
-typedef struct {
-    void *textures;
-    unsigned int count;
-} TexList;
-
-/* one result-screen texture slot (12 bytes) */
-typedef struct {
-    TexList list;
-    unsigned int loaded;
-} ResTex;
-
-/* the result data's header: 0x4 the number of slots */
-typedef struct {
-    unsigned short w0;
-    unsigned short w2;
-    unsigned short count;
-} ResHead;
-
-extern ResHead *g_9baf68;
-extern ResTex g_9baf70[];
 extern unsigned short g_9ba7c0;
 extern unsigned short g_9ba7c8;
 extern unsigned short g_9ba7b8;
 extern unsigned short g_363800;
-extern int g_9ba7d8;
-extern unsigned char g_9bac60[];
-extern unsigned char g_9babe0[];
-extern int g_9ba380[];
-extern void gfx_bindTextureStub(TexList *list);
-extern void FUN_0019f390(int i);
-extern void result_freeHeapPtr(void *p);
+extern void gfx_bindTextureStub(NjTexList *list);
 
 /* FUN_001770d0 0x1770D0, 640 bytes: frees the textures of the result slots marked for release, resuming at
  * g_9ba7c0 (slot) and g_9ba7b8 (texture) and stopping when the frame's time budget g_9ba7d8 is spent */
@@ -49,8 +17,8 @@ void FUN_001770d0(void)
     int j;
     int max;
     int n;
-    ResTex *slot;
-    TexList *list;
+    ResSlot *slot;
+    NjTexList *list;
     int budget;
     int k;
     unsigned char *flags;
@@ -95,7 +63,7 @@ void FUN_001770d0(void)
             if (i == g_363800) {
                 k = g_9ba7b8;
             }
-            max = list->count;
+            max = list->nbTexture;
             for (j = k; j < max; j++) {
                 if (result_isTimeBudgetSpent(budget)) {
                     g_9ba7b8 = j;
@@ -107,8 +75,8 @@ void FUN_001770d0(void)
         g_363800 = 0xFFFF;
         g_9ba7b8 = 0;
         result_freeHeapPtr(&list->textures);
-        list->count = 0;
-        slot->loaded = 0;
+        list->nbTexture = 0;
+        slot->info = 0;
         g_9babe0[i] = 1;
         if (*flags & 0x02) {
             result_freeHeapPtr(&g_9ba580[i]);
