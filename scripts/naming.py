@@ -26,6 +26,37 @@ PRIO = ['scene', 'hud', 'gfx', 'cam']
 UTIL = {'math', 'rand', 'array', 'pool', 'list', 'max', 'min', 'float', 'sce', 'task', 'slots', 'mem', 'str', 'debug', 'crash'}   # helpers called from everywhere: no subsystem
 NAME_RE = re.compile(r'^[a-z][a-z0-9]*_[A-Za-z][A-Za-z0-9]*(_[2-9])?$')   # NAME_2..9 only for an identical body (reason says so)
 ALT_RE = re.compile(r'Alt(?![a-z])')   # no 'Alt' names: name by usage, or NAME_2 with 'identical body to X'
+# user review of bundle n124 (2026-12-30): no names that only restate an id (scene_Id04Exit: find what the scene/id is, or skip),
+# and `Stub` only for a function whose body is empty or returns a constant (checked on the original's instructions)
+ID_RE = re.compile(r'(?:^|_|[a-z])Id[0-9A-Fa-f]{1,4}(?![a-z])')
+STUB_RE = re.compile(r'Stub(?![a-z])')
+FIXES = 'config/naming_fixes.tsv'   # corrections from the user's reviews, applied with the next bundle (see apply())
+KNOW = ['docs/LOG.md', 'docs/PORT.md'] + sorted(glob.glob('docs/PORT-*.md'))   # existing knowledge quoted per function (context())
+def trivial(a, size):
+    """the original's instructions are only `jr ra`, nops and at most one constant into v0 (li/lui/ori/move from zero)"""
+    e = open(ELF, 'rb').read(); ws = [struct.unpack('<I', e[a - 0xFFF00 + k:a - 0xFFF00 + k + 4])[0] for k in range(0, max(size, 8), 4)]
+    ws = [w for w in ws if w != 0]
+    if not ws or ws[0] == 0x03E00008 and len(ws) == 1: return True
+    jr = [w for w in ws if w == 0x03E00008]
+    rest = [w for w in ws if w != 0x03E00008]
+    const = lambda w: (w >> 16) in (0x2402, 0x3402, 0x3C02, 0x2C02) or w in (0x0000102D, 0x00001021, 0x00001025)
+    return len(jr) == 1 and len(rest) <= 1 and all(const(w) for w in rest)
+def knowledge(a, names):
+    """lines of docs/LOG.md and docs/PORT*.md that mention the function (its address as 0x..., FUN_ name or current name)"""
+    keys = [re.compile(r'(?<![-\w])0x0*%X\b(?!-0x)' % a, re.I), re.compile(r'\bFUN_%08x\b' % a, re.I)] + [re.compile(r'\b%s\b' % re.escape(n)) for n in names if n and not unnamed(n)]
+    out = []   # a range `0x176DB0-0x178560` is a file, not the function: not matched
+    for p in sorted(KNOW, key=lambda p: p == 'docs/LOG.md'):   # the port docs first, then the log
+        if not os.path.exists(p): continue
+        L = open(p).read().split('\n')
+        for k, l in enumerate(L, 1):
+            if not any(r.search(l) for r in keys): continue
+            j = k                                    # a wrapped markdown paragraph: join its continuation lines (indented, not a new item)
+            while j < len(L) and j < k + 3 and re.match(r'^\s+[^\s-]', L[j]): l += ' ' + L[j]; j += 1
+            l = ' '.join(l.split()); m = next((m for r in keys for m in [r.search(l)] if m), None)
+            if m:   # an excerpt around the mention: 120 characters before, 200 after
+                lo, hi = max(0, m.start() - 120), min(len(l), m.end() + 200)
+                out.append('%s:%d: %s%s%s' % (p, k, '...' if lo else '', l[lo:hi], '...' if hi < len(l) else ''))
+    return out
 CONVENTION = '''Naming convention (docs/TOOLS.md "Naming tier"):
 - Prefix = subsystem, from the existing ones: scene hud gfx cam actor side task fx snd file pad stage bullet obj result aft slots menu
   practice ... A new prefix only if none fits.
@@ -50,7 +81,7 @@ def queue():
     out = {}
     for l in open('docs/QUEUE.md'):
         c = [x.strip() for x in l.split('|')]
-        if len(c) > 9 and c[1].isdigit(): out[int(c[2], 16)] = (c[3], int(c[4]) if c[4].isdigit() else 0, c[8])
+        if len(c) > 9 and c[1].isdigit(): out[int(c[2], 16)] = (c[3], int(c[4]) if c[4].isdigit() else 0, c[8], c[9])
     return out
 def symnames():
     n = {}
@@ -197,7 +228,12 @@ def context(bid):
            '  file, so their prefix should normally match the file\'s other names.',
            '- Names must be new (not used by another function) and unique in your file. Do not edit any other file, do not run fn.py rename:',
            '  batch.sh applies and verifies the file after you stop. Tools: read src/, include/, docs/, and `python3 -I scripts/fn.py info ADDR`.',
-           '- reason: one sentence saying what the function does; it is kept as a comment above the function.', ''] + CONVENTION.split('\n') + ['',
+           '- reason: one sentence saying what the function does; it is kept as a comment above the function.',
+           '- No name that only restates an id (scene_Id04Exit, scene_Id307_A): find what the scene or id is (its table entry, its',
+           '  strings, the docs, the trace) and name that, or write a skip line. Rejected by the checker.',
+           '- `Stub` only for a function whose body is empty or only returns a constant (checked on the original\'s instructions).',
+           '- `known:` lines under a function quote what docs/LOG.md and docs/PORT*.md already say about it, and `note:` its queue row',
+           '  note: use that knowledge (it often says what the function is, e.g. which file it loads), but cite real evidence.', ''] + CONVENTION.split('\n') + ['',
            '## Background', '',
            '- Most of these functions were skipped by earlier naming rounds, so look past the body: how the callers use the result, the',
            '  named neighbours (functions next to it by address are usually from the same source file; their descriptions are given), and',
@@ -237,6 +273,10 @@ def context(bid):
                 'callees: %s' % (' '.join(sorted(nm(x) for x in callees[a])[:16]) or '-')]
         tl = fntrace.line(a, nm(a), TR, TRP) if TR is not None else None
         if tl: out.append(tl)
+        for k in knowledge(a, [nm(a)])[:6]: out.append('known: ' + k)
+        rn = Q.get(a, ('', 0, '', ''))[3]
+        rn = re.sub(r'^src/\w+\.c;?\s*', '', rn)          # the note column often holds only the unit's file
+        if rn: out.append('note: ' + rn[:300])
         if strs: out.append('strings: ' + '; '.join(strs[:8]))
         if globs: out.append('globals: ' + ' '.join(globs))
         for x in nbrs(a):
@@ -329,6 +369,7 @@ def apply(bid, path):
     N = symnames(); used = {v for v in N.values()} | set(l.split('\t')[1] for l in open('calib/symbols.tsv') if '\t' in l)
     good, bad, seen, skipped = [], [], set(), []
     callees, callers = callgraph(); evidence = {}
+    QS = {k: v[1] for k, v in queue().items()}
     import fntrace; TR, TRP = fntrace.load()
     for l in (open(path).read().split('\n') if os.path.exists(path) else []):
         if not l.strip() or l.startswith('#'): continue
@@ -346,6 +387,8 @@ def apply(bid, path):
                ep if ep else 'bad name style' if not NAME_RE.match(name) or len(name) > 40 else
                'reserved' if name.lower() in RESERVED else 'name in use' if name in used or name in seen else
                'Alt name: name by usage, or NAME_2 with "identical body to NAME"' if ALT_RE.search(name) else
+               'name only restates an id: name what the scene/id is, or skip' if ID_RE.search(name) else
+               'Stub name for a function that is not empty or a constant return' if STUB_RE.search(name) and not trivial(a, QS.get(a, 0)) else
                '_N suffix without "identical body to" in the reason' if re.search(r'_[2-9]$', name) and 'identical body to' not in (f[3] if len(f) > 3 else '') else '')
         if why: bad.append('0x%x %s: %s' % (a, name, why)); continue
         seen.add(name); good.append((a, name, conf, f[3].strip() if len(f) > 3 else '')); evidence[a] = evid
@@ -354,14 +397,32 @@ def apply(bid, path):
         sh(['git', 'restore', '--source=HEAD', '--staged', '--worktree', '--', 'src', 'include', 'nonmatching', 'calib', 'port', 'docs/QUEUE.md', 'config/symbol_addrs.txt', 'config/funcs_exclude.txt', DESC])
         sh(['make', '-s', 'split'], env=env)
     done = []
+    fixes, FX, notes, fixdesc = [], [], [], []
+    if os.path.exists(FIXES):
+        FX = [l.rstrip('\n').split('\t') for l in open(FIXES)]
+        for r in FX:
+            if len(r) < 5 or r[0].startswith('#') or r[4] != 'todo': continue
+            a, old, new, why = int(r[0], 16), r[1], r[2], r[3]
+            cur = N.get(a, 'FUN_%08x' % a)
+            if cur != old: r[4] = 'stale'; notes.append('fix 0x%x: name is %s, not %s: not applied' % (a, cur, old)); continue
+            tgt = 'FUN_%08x' % a if new == '-' else new
+            if new != '-' and (tgt in used or not NAME_RE.match(tgt)): r[4] = 'refused'; notes.append('fix 0x%x %s: name in use or bad style' % (a, tgt)); continue
+            x = sh([sys.executable, '-I', 'scripts/fn.py', 'rename', hex(a), tgt, 'likely', '--no-split'], env=env)
+            if x.returncode: notes.append('fix 0x%x: rename failed: %s' % (a, (x.stdout + x.stderr).strip()[-80:])); continue
+            if new == '-':   # back to unnamed: drop the row, so the function is in a later bundle again
+                L = [l for l in open('calib/symbols.tsv').read().split('\n') if l.strip() and l.split('\t')[1] != tgt]
+                open('calib/symbols.tsv', 'w').write('\n'.join(L) + '\n')
+            else: fixdesc.append((tgt, why))
+            r[4] = 'done'; fixes.append('0x%x %s -> %s (user review: %s)' % (a, old, tgt, why))
     for a, name, conf, why in good:
         r = sh([sys.executable, '-I', 'scripts/fn.py', 'rename', hex(a), name, conf, '--no-split'], env=env)
         if r.returncode: bad.append('0x%x %s: rename failed: %s' % (a, name, (r.stdout + r.stderr).strip()[-80:])); continue
         done.append((a, name, conf, why))
     before, where = {}, {}
     for a, name, conf, why in done: where[name] = describe(name, why, before)
-    status, msg, notes = 'empty', '', []
-    if done:
+    for name, why in fixdesc: describe(name, why, before)
+    status, msg = 'empty', ''
+    if done or fixes:
         r = sh(['make', '-s', 'split'], env=env)
         v = sh(['make', '-s', 'verify'], env=env)
         moved = desc_guard(before, env) if r.returncode == 0 and 'MATCH' not in v.stdout else []
@@ -374,24 +435,28 @@ def apply(bid, path):
             v = sh(['make', '-s', 'verify'], env=env)
         if r.returncode or 'MATCH' not in v.stdout:
             restore(); status = 'failed'; msg = 'make split/verify failed after %d renames; all restored' % len(done); done = []
+            fixes = []; FX = [r[:4] + ['todo'] if len(r) >= 5 and r[4] == 'done' else r for r in FX]
         else: status = 'done'
     for x in B:
         if x['id'] == bid: x['status'] = status; x['renames'] = str(len(done))
     bundles_write(B)
+    if FX: open(FIXES, 'w').write(''.join('\t'.join(r) + '\n' for r in FX if r != ['']))
     os.makedirs('build/naming', exist_ok=True)
     with open('build/naming/%s.result.txt' % bid, 'w') as f:
         f.write('bundle %s: %s, %d renamed, %d rejected, %d skipped\n' % (bid, status, len(done), len(bad), len(skipped)))
         for a, name, conf, why in done: f.write('renamed 0x%x %s (%s; %s): %s\n' % (a, name, conf, evidence.get(a, ''), why))
         for x in bad: f.write('rejected %s\n' % x)
         for x in skipped: f.write('skipped %s\n' % x)
+        for x in fixes: f.write('fixed %s\n' % x)
         for x in notes: f.write(x + '\n')
         if msg: f.write(msg + '\n')
-    paths = ['src', 'include', 'nonmatching', 'calib', 'port', 'docs/QUEUE.md', 'config/symbol_addrs.txt', 'config/funcs_exclude.txt', DESC, BUN]
+    paths = ['src', 'include', 'nonmatching', 'calib', 'port', 'docs/QUEUE.md', 'config/symbol_addrs.txt', 'config/funcs_exclude.txt', DESC, BUN, FIXES]
     sh(['git', 'add', '--'] + [p for p in paths if os.path.exists(p)])
     body = '\n'.join('0x%x %s (%s; %s)' % (a, n, c, evidence.get(a, '')) for a, n, c, _ in done)
+    if fixes: body += '\n\nFixes from the user\'s review (config/naming_fixes.tsv):\n' + '\n'.join(fixes)
     us = sorted({unit_name(a) for a, *_ in done}) or ['-']
-    sh(['git', 'commit', '-q', '-m', 'naming: %s (bundle %s, %s): %d renamed, %d rejected, %d skipped%s\n\n%s\n\nCo-Authored-By: Claude %s 5.5 <noreply@anthropic.com>' % (
-        ', '.join(us[:4]) + (' +%d' % (len(us) - 4) if len(us) > 4 else ''), bid, b['subsystem'], len(done), len(bad), len(skipped), (' (' + msg + ')') if msg else '', body,
+    sh(['git', 'commit', '-q', '-m', 'naming: %s (bundle %s, %s): %d renamed, %d rejected, %d skipped%s%s\n\n%s\n\nCo-Authored-By: Claude %s 5.5 <noreply@anthropic.com>' % (
+        ', '.join(us[:4]) + (' +%d' % (len(us) - 4) if len(us) > 4 else ''), bid, b['subsystem'], len(done), len(bad), len(skipped), ', %d fixed' % len(fixes) if fixes else '', (' (' + msg + ')') if msg else '', body,
         {'opus': 'Opus', 'haiku': 'Haiku'}.get(os.environ.get('NAMING_MODEL', 'sonnet'), 'Sonnet'))])
     print('bundle %s: %s, %d renamed, %d rejected, %d skipped (build/naming/%s.result.txt)' % (bid, status, len(done), len(bad), len(skipped), bid))
     return 0 if status != 'failed' else 1

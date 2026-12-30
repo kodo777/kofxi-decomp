@@ -288,6 +288,11 @@ case "$act" in
             c=$(grep -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | sed -n 3p | grep -o '0x[0-9a-f]*'); d=$(grep -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | sed -n 4p | grep -o '0x[0-9a-f]*')
             # valid (string: evidence); no evidence column; bad style; Alt; a caller: that is not a caller; a skip line
             printf '%s\ttest_namedByStub\tlikely\tstring:stub evidence\tstub description\n%s\ttest_noEvidence\tlikely\tno evidence column\n0x1\tbad name\tlikely\tstring:x\tx\n%s\ttest_namedAlt\tlikely\tstring:y\tsecond caller\n%s\ttest_wrongCaller\tlikely\tcaller:tb_noSuchFunction calls it\twrong caller\n%s\tskip\t\t\tno string, caller or trace evidence\n' "$a" "$b" "$c" "$d" "$a" > "$out";;
+  namingrules) ctx=$(printf '%s' "$*" | sed -n 's/.*Read \([^ ]*\) and follow.*/\1/p'); out=$(printf '%s' "$*" | sed -n 's/.*proposals to \([^ ]*\) and nothing.*/\1/p')
+            # valid; a name that only restates an id; `Stub` on a function with a body (the first of the bundle over 32 bytes, not the first two)
+            a=$(grep -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | sed -n 1p | grep -o '0x[0-9a-f]*'); b=$(grep -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | sed -n 2p | grep -o '0x[0-9a-f]*')
+            c=$(grep -E '^## [A-Za-z0-9_]+ \(0x[0-9a-f]+, [0-9]+ bytes' "$ctx" | sed -n '3,$p' | awk '{gsub(/[(,]/, "", $3); if ($4 + 0 > 32) {print $3; exit}}')
+            printf '%s\ttest_ruleValid\tlikely\tstring:rule evidence\tvalid one\n%s\tscene_Id04Exit2\tlikely\tstring:id\trestates an id\n%s\ttest_bodyStub\tlikely\tstring:stub\thas a body\n' "$a" "$b" "$c" > "$out";;
   members)  ctx=$(printf '%s' "$*" | sed -n 's/.*Read \([^ ]*\) and follow.*/\1/p'); out=$(printf '%s' "$*" | sed -n 's/.*proposals to \([^ ]*\) and nothing.*/\1/p')
             m1=$(grep -o '^## [a-z][A-Za-z0-9]* (0x' "$ctx" | sed -n 1p | awk '{print $2}'); m2=$(grep -o '^## [a-z][A-Za-z0-9]* (0x' "$ctx" | sed -n 2p | awk '{print $2}')
             printf '%s\ttestMemberStub\tguess\tstub description\nzz\tBad_Name\tguess\tx\n%s\tstate\tguess\tclash with an existing member\n' "$m1" "$m2" > "$out";;
@@ -1315,6 +1320,45 @@ awk -F'\t' -v b="$NB" '$1 == b && $3 == "done" && $4 == "1"' config/naming_bundl
 run_naming namingedit 1 "namingedit" 4
 echo "$LAST_OUT" | grep -q "the agent changed tracked files" && ok "tracked edit by the naming agent: stopped" || bad "no 'agent changed tracked files' line"
 git log -1 --format=%s | grep -q '^naming:' && bad "a naming commit was made after a tracked edit" || ok "no naming commit after the tracked edit"
+# review rules (user, 2026-12-30): an id-only name and a `Stub` name for a function with a body are rejected; config/naming_fixes.tsv
+# rows (one rename, one back to FUN_) are applied with the next bundle, in its commit, and marked done. Fixtures picked at runtime:
+# two named matched functions outside the bundle (fixture rule).
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; make -s split >/dev/null 2>&1
+NB=$(python3 -I scripts/naming.py peek)
+FXP=$(python3 -I - "$NB" <<'PY3'
+import re, sys
+B = {l.split('\t')[0]: l.rstrip('\n').split('\t') for l in open('config/naming_bundles.tsv') if not l.startswith('#')}
+inb = {int(x, 16) for x in B.get(sys.argv[1], ['', '', '', '', ''])[-1].split(',') if x.startswith('0x')}
+C = {l.split('\t')[1].lower() for l in open('calib/symbols.tsv') if '\t' in l}
+out = []
+for l in open('config/symbol_addrs.txt'):
+    m = re.match(r'([a-z]+_[A-Za-z]\w*) = 0x([0-9A-Fa-f]+); // type:func', l)
+    if m and int(m.group(2), 16) not in inb and int(m.group(2), 16) >= 0x130000 and m.group(1).lower() in C: out.append('0x%x %s' % (int(m.group(2), 16), m.group(1)))
+    if len(out) == 2: break
+print(' '.join(out))
+PY3
+)
+read -r FXA FXN FXB FXM <<< "$FXP"
+if [ -z "$FXM" ]; then bad "namingrules: fewer than 2 named functions for the fixes fixture"; else
+printf '# test fixes\n%s\t%s\ttest_fixedByReview\tdesc from the review\ttodo\n%s\t%s\t-\tback to unnamed\ttodo\n' "$FXA" "$FXN" "$FXB" "$FXM" > config/naming_fixes.tsv
+git add config/naming_fixes.tsv; git commit -qm "test: naming fixes fixture"
+echo "scenario namingrules (naming tier, bundle $NB, fixes: $FXN -> test_fixedByReview, $FXM -> FUN_)"
+: > "$BASE/actions"; echo namingrules >> "$BASE/actions"
+LAST_OUT=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 KOFXI_NIGHTLY= T scripts/batch.sh --tier naming 1 2>&1); rc=$?
+echo "$LAST_OUT" | sed 's/^/    | /' | grep -E 'naming|stopped|dirty' | cut -c1-200 | head -4
+[ "$rc" = 0 ] && ok "naming with review rules: exit 0" || bad "naming with review rules: exit $rc"
+grep -q 'scene_Id04Exit2: name only restates an id' build/naming/$NB.result.txt && ok "id-only name rejected" || bad "id-only name not rejected: $(grep Id04 build/naming/$NB.result.txt)"
+grep -q 'test_bodyStub: Stub name for a function that is not empty' build/naming/$NB.result.txt && ok "Stub name on a function with a body rejected" || bad "Stub name not rejected: $(grep bodyStub build/naming/$NB.result.txt)"
+git log -1 --format=%s | grep -q "^naming: .*bundle $NB.*1 renamed, 2 rejected, 0 skipped, 2 fixed" && ok "commit: 1 renamed, 2 rejected, 2 fixed" || bad "naming commit: $(git log -1 --format=%s)"
+git log -1 --format=%b | grep -q "$FXN -> test_fixedByReview (user review" && ok "the fix is listed in the bundle's commit" || bad "fix not in the commit body"
+grep -q '^test_fixedByReview = ' config/symbol_addrs.txt && ok "fix applied: renamed" || bad "test_fixedByReview not in config/symbol_addrs.txt"
+grep -q "^$FXM = " config/symbol_addrs.txt && bad "fix to FUN_ not applied: $FXM still named" || ok "fix applied: $FXM back to unnamed"
+grep -qi "^$FXB	$FXM	" calib/symbols.tsv && bad "$FXM still in calib/symbols.tsv" || ok "its calib/symbols.tsv row dropped"
+grep -B1 -h '^[a-z].*\btest_fixedByReview *(' src/*.c | grep -q '^/\* desc: desc from the review \*/' && ok "the fix's desc above the function" || bad "no fix desc above test_fixedByReview"
+[ "$(awk -F'\t' '!/^#/ && $5 == "done"' config/naming_fixes.tsv | wc -l)" = 2 ] && ok "both fixes marked done" || bad "fixes file: $(grep -v '^#' config/naming_fixes.tsv | cut -f1,3,5)"
+make -s verify 2>/dev/null | grep -q 'MATCH: image is byte-identical' && ok "make verify MATCH after the fixes" || bad "make verify not MATCH after the fixes"
+[ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty"; dirty; }
+fi
 fi  # naming
 if tb_group members; then
 # member naming tier (batch.sh --tier members, scripts/membername.py): same flow as naming, for struct Actor's offset-named members

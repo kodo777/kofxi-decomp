@@ -515,6 +515,17 @@ scripts/naming.py (it goes into every bundle's context):
   a later per-frame state; <stem>Exit = the last state; other states <stem><Phase>; <stem>Init / <stem>Release = direct calls, never
   states; creators <prefix>_create<Thing>Task (result_createTask).
 
+- Review rules (user review of bundle n124, 2026-12-30): a name that only restates an id (`scene_Id04Exit`: `Id` + hex digits) is
+  rejected ("find what the scene/id is, or skip"); `Stub` only for a function whose original body is empty or returns a constant
+  (`jr ra`, nops and at most one constant into v0, read from the ELF). 4 older Stub names have a body (result_commitRecordStub,
+  actor_getCmdMoveOverrideStub, scene_getDispatchChoiceStub, debug_printfStub) and 18 older names restate an id (scene_Id200 ...):
+  listed for the user, not renamed. Existing knowledge goes into the context: per function, excerpts of docs/PORT*.md and
+  docs/LOG.md that mention its address, FUN_ name or name (`known:`, port docs first, ranges like 0x176DB0-0x178560 skipped) and its
+  queue row note (`note:`).
+- config/naming_fixes.tsv (corrections from the user's reviews: addr, current name, new name or `-` for back to FUN_, reason = the
+  new desc, status): `naming.py apply` renames the `todo` rows with the next bundle, in its commit ("N fixed", listed in the body),
+  and marks them done (`stale` when the current name differs, `refused` for a name in use or of a bad style). A `-` row drops the
+  name's calib/symbols.tsv row, so the function is in a later bundle again. Scenario `namingrules` (naming group).
 ## Runtime trace (scripts/fntrace.py; 2026-12-29)
 The naming tier's `trace:` evidence. `fntrace.py run` builds a probe binary (port/tools/probe.c, scripts/probegen.py) of every matched
 function still named FUN_/func_ in game code in build/port-trace/ (names the probe build refuses, static or struct by value, are dropped

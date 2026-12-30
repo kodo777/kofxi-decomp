@@ -2259,3 +2259,9 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   PORT_TYPE definitions; mergetier `--only START END` and the boundary result. Classification of the 9 pool cases: 8 extern
   (0x34E1E0, 0x352030, 0x1537D0, 0x30D830, 0x3392E0, 0x3476E0, 0x131170 two pools, 0x19B790), 1 boundary (0x14B090: its pool
   holds data used by 0x14BA80-0x14BD10).
+- 2026-12-30: naming review of bundle n124 (user): good overall; three rules: no id-only names, Stub only for empty/constant bodies,
+  existing knowledge in the context. naming.py: ID_RE and Stub (original's instructions) checks in apply, prompt bullets, `known:`
+  excerpts (docs/PORT*.md, docs/LOG.md) and `note:` (queue row) per function; config/naming_fixes.tsv applied with the next
+  bundle: 0x176DB0 result_loadResource -> result_loadDemoFile (the demo/clear-demo loader: DMO_CLEAR_TASK, DEMO\OPENING.GRC),
+  0x17BAA0 scene_Id04Exit -> back to FUN_ (scene 4: no setter in the C, not reached on the routes). The third name: n124's only
+  Stub name, pad_getCoinSettingsStub (0x19F6F0), has an empty body (jr ra): asked the user which name was meant.
