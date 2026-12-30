@@ -2251,3 +2251,11 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   `#undef`s right after it, deduplicated; one name renamed to two targets, or renamed and declared differently, is refused.
   Scenario mergerename (merge group). Struct tier held: STRUCT_NIGHT 0 by default in overnight.sh until its files are consolidated;
   nightly.sh passes NAMING_NIGHT/STRUCT_NIGHT/PERMCLEAN_NIGHT into the unit when set.
+- 2026-12-30: types branch (types first, user decision): ranking rows unified (RankRow / RankRowShort, include/records.h, 9 users,
+  7 units changed, each fn.py check MATCH; make verify, layout rows, structguard, census, port build). Trial merge of 0x3356C0 after
+  it (not committed): compiles now; with its one "string" literal the object is 16 bytes larger, because s_3d2620 is not a string but
+  a 12-byte UI part (rectangle of the UI texture) passed to gfx_drawUiPartSized: UI parts are declared as s_ strings, char arrays and
+  three private UiPart types, and 42 files declare the gfx_drawUiPart* calls themselves (void * / char * / unsigned short *): a shared
+  UiPart type and prototypes are the next unification. With the strings kept extern: 11 bytes differ, a register choice in
+  scene_RecordsDrawScore (0x335BF0), the range's only unit with `#pragma divbyzerocheck on` (in a merged file the pragma moves into
+  the shared header): not resolved yet.
