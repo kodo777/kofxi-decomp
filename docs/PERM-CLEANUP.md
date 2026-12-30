@@ -4,12 +4,11 @@ Functions matched by the permuter (or noted below) whose C still has permuter ar
 byte-identical (`fn.py check UNIT`, `make verify` MATCH), worst first; an artifact the compiler needs stays with a comment
 saying why, and the function gets a `/* permclean: what was tried, what stayed */` comment so it is listed as done.
 
-84 functions: 45 with artifacts, 6 done, 33 with none found.
+84 functions: 44 with artifacts, 7 done, 33 with none found.
 
 | addr | function | unit | matched | score | artifacts (kind: source lines) |
 |---|---|---|---|---|---|
 | 0x20E990 | FUN_0020e990 | fun_0020e990 | permuter 8aa9416d4 2026-12-09 | 24 | alias name: 17,20,34,35,45,46,50,51 |
-| 0x1A0580 | fx_fixed88ToFloat | fun_001a0580 | permuter 080504418 2026-11-03 | 21 | alias name: 8,9,11,12,12,13,13 |
 | 0x205390 | FUN_00205390 | fun_00205390 | permuter 66537b1f7 2026-11-13 | 19 | alias name: 15,17,21,22,24,27; goto: 23 |
 | 0x1482E0 | bullet_cmdJumpIfActorSideMemberValue | fun_001482e0 | permuter 5539a658d 2026-11-13 | 18 | alias name: 21,27,40,42,42,44 |
 | 0x14DAB0 | snd_resolveSurfaceSeByCode | fun_0014dab0 | permuter fe336c554 2026-11-23 | 18 | alias name: 9,28,29,32,33,37 |
@@ -63,6 +62,7 @@ saying why, and the function gets a `/* permclean: what was tried, what stayed *
 | 0x155A10 | task_initPool | fun_00155a10 | the loop alias was not load-bearing; the two copies of b (q = p = b) and the unused result of mem_setWords are: without them the stores fold back to absolute g_92f7c0 addresses and b leaves s0 (86.8-88.0%) |
 | 0x1761C0 | side_pushDamageRecord | fun_001761c0 | the loop aliases (new_var = g, new_var2 = i) were not load-bearing; the byte arithmetic for d is: d = &g->r[n] gives addu a2,v1,a2 for the target's addu a2,a2,v1 |
 | 0x18A630 | side_getShiftMember | fun_0018a630 | removed new_var (0xFF), the two volatile pads and the 8 * (73 * x) spelling of the stride; new_var2 is now member; * kept: off and member with the raw g_sides[0] addressing (plain g_sides[i] indexing moves the registers, 98.8%; without member * 98.5%), one member shared by both cases (one per case: 98.8%) and its unsigned char * cast (without it 0x2a/0x29 fold into the * lbu offset, 99.8%) |
+| 0x1A0580 | fx_fixed88ToFloat | fun_001a0580 | removed the new_var2 assignment in the return, the new_var alias (now frac) and the redundant casts; kept: frac set in two steps (as one initializer or inline, the high byte is converted first: 18.5%) |
 | 0x205250 | FUN_00205250 | fun_00205250 | the aliases (new_var, new_var2), the ^= 0 store, the do/while(0), the if/else with identical arms and the inline helper call removed (address formed as in FUN_002054b0, store as in FUN_002052e0); kept: nothing |
 
 ## No artifact found
