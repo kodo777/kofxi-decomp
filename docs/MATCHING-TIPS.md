@@ -368,3 +368,17 @@ Probe files compiled with mwccps2.exe through gap.sh (copies in build/scratch/pr
 - Not reproduced on b198: the operand-cost lever (a heavier left side did not move the `lbu`), the shared-tail `result = work` recipe
   (same code as plain returns in the probe).
 - **A single-definition local spilled with `sw`/`lw` (not `sq`/`lq`) needs a type conversion at its uses, not only at its definition** (FUN_00164c60): `unsigned base = (int)p + off;` with plain `base + lo` uses is still replaced by a CSE temporary (sq spill); writing every use as `(int)base + ...` keeps the variable. Diagnose with explain.py `--keep` (diag.log `var base` deg 0 = gone) and `#pragma opt_common_subs off` (keeps it: CSE is what removes it). Spilled temporaries' slots follow creation order, so the order of the two statements that create them swaps their `sq` slots.
+- **Separate scalar globals vs one object schedule differently** (types pass 0x18FCC0, 2026-12-30): hud_timerTask matches with the
+  round clock at 0x9BDA60 as `short[5]` or a 5-short struct, not as five `extern short`s at the same addresses (loads/stores are
+  reordered: CW lets accesses to distinct objects move past each other, not accesses into one object). A unit that needs a global
+  as one array/struct is evidence for the grouping; the other users then compile the same through members.
+- **Struct-array fields with two variable indices under `opt_addtogetherconstantpartsoftreeexpressions off`** (FUN_0018f8d0):
+  `g[side].m[idx].fld` CSEs the element base and uses the field offset in the load; the original folds each field into its own
+  `%hi/%lo(g+off)` constant. `*(float *)((char *)&g[0].m[0].fld + side * sizeof(S) + idx * sizeof(Q))` keeps the per-field
+  constants. With one constant index (FUN_0018fcc0) plain member access folds anyway.
+- **objdiff 100% is not enough when a relocation addend moves**: `lui/addiu %lo(g)` + `lbu 0x3C(v0)` and `%lo(g+0x3C)` + `lbu 0(v0)`
+  score 100% but the image differs; only fn.py check's "image bytes identical" (or make verify MATCH) counts.
+- **A callee's own parameter extension hides its declared width; the caller shows it**: FUN_00190dd0 (`signed char` param and
+  return) and actor_getDamageLevel (`short` param) re-extend in the callee, so the definition matches with `int` too, but their
+  caller only matches when it sees `int` parameters (no narrowing before the call) and a `short` return. Unify a prototype on
+  the caller's view, with a narrowing local in the definition (`short a = dmg;`).

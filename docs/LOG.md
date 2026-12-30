@@ -2251,3 +2251,8 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   `#undef`s right after it, deduplicated; one name renamed to two targets, or renamed and declared differently, is refused.
   Scenario mergerename (merge group). Struct tier held: STRUCT_NIGHT 0 by default in overnight.sh until its files are consolidated;
   nightly.sh passes NAMING_NIGHT/STRUCT_NIGHT/PERMCLEAN_NIGHT into the unit when set.
+- 2026-12-30: types pass for the layout-proven file 0x18FCC0-0x193970 (branch types-18fcc0, worktree): include/hud.h (HUD
+  geometry g_9bc8a0 / g_bc11_0 / g_bc7_0 / g_bc1_0, the round clock g_9bda60, the HUD task work areas) and include/gfx.h
+  (PolyVtx); director_createCtrlTask returns Task *; the HUD task functions take Task * and their prototypes are in funcs.h;
+  FUN_00190dd0 / actor_getDamageLevel prototypes taken from their caller. No rename-outs left in the 28 units; whole image
+  byte-identical after every step. Findings in docs/MATCHING-TIPS.md.
