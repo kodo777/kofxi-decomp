@@ -4,21 +4,16 @@
    Lerp operand orders x0+d*frac, frac*d+x0, d*frac+x0 all give the same madd.s. */
 #include "symbols.h"
 
-typedef struct GV {
-    float x, y, z;
-    unsigned int c;
-} GV;
 
 extern unsigned int D_364D20[];
 extern unsigned int D_364D24[];
-extern void FUN_00304b30(GV *v, int n, int m);
 
 /* FUN_0018feb0 0x18FEB0, 528 bytes */
 #pragma push
 #pragma opt_dead_assignments off
 void FUN_0018feb0(int i)
 {
-  GV v[8];
+  PolyVtx v[8];
   int t = g_sides[i].i3c;
   int idx = t / 112;
   float x0 = g_bc7_0[i].gauge[1].v[0].x;
@@ -68,18 +63,18 @@ void FUN_0018feb0(int i)
   }
   c1 = D_364D24[idx];
   h = g_bc7_0[i].gauge[1].alpha << 24;
-  v[0].c = c1 | h;
-  v[1].c = v[0].c;
-  v[2].c = v[0].c;
-  v[3].c = v[0].c;
-  v[4].c = D_364D20[idx];
+  v[0].col = c1 | h;
+  v[1].col = v[0].col;
+  v[2].col = v[0].col;
+  v[3].col = v[0].col;
+  v[4].col = D_364D20[idx];
   if (idx != 0)
   {
-    v[4].c |= h;
+    v[4].col |= h;
   }
-  v[5].c = v[4].c;
-  v[6].c = v[4].c;
-  v[7].c = v[4].c;
+  v[5].col = v[4].col;
+  v[6].col = v[4].col;
+  v[7].col = v[4].col;
   FUN_00304b30(v, 8, 1);
 }
 #pragma pop

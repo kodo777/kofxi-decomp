@@ -1,18 +1,13 @@
 #include "symbols.h"
 
-typedef struct GV {
-    float x, y, z;
-    unsigned int c;
-} GV;
 
-extern void FUN_00304b30(GV *v, int n, int m);
 
 /* FUN_001900c0 0x1900C0, 560 bytes */
 #pragma push
 #pragma opt_dead_assignments off
 void FUN_001900c0(int i)
 {
-    GV v[8];
+    PolyVtx v[8];
     int p = i * 0x248;
     float x0 = g_bc11_0[i].v[0].x;
     short s = *(short *)((char *)&g_sides[0].member[0].stunGauge + p
@@ -64,20 +59,20 @@ void FUN_001900c0(int i)
     }
     if (g_bc11_0[i].flashing != 0) {
         if (++g_bc11_0[i].blinkTimer & 4) {
-            v[0].c = 0xffff0000;
+            v[0].col = 0xffff0000;
         } else {
-            v[0].c = 0xffffffff;
+            v[0].col = 0xffffffff;
         }
     } else {
-        v[0].c = 0xffff0000;
+        v[0].col = 0xffff0000;
     }
-    v[1].c = v[0].c;
-    v[2].c = v[0].c;
-    v[3].c = v[0].c;
-    v[4].c = 0;
-    v[5].c = v[4].c;
-    v[6].c = v[4].c;
-    v[7].c = v[4].c;
+    v[1].col = v[0].col;
+    v[2].col = v[0].col;
+    v[3].col = v[0].col;
+    v[4].col = 0;
+    v[5].col = v[4].col;
+    v[6].col = v[4].col;
+    v[7].col = v[4].col;
     FUN_00304b30(v, 8, 1);
 }
 #pragma pop

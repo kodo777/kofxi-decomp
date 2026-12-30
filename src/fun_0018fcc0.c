@@ -1,22 +1,14 @@
 #include "symbols.h"
 
-/* a vertex of the gauge polygon */
-typedef struct {
-    float x;
-    float y;
-    float z;
-    unsigned int col;
-} Vtx18fcc0;
 
 extern unsigned int D_364D00[];
-extern void FUN_00304b30(Vtx18fcc0 *v, int n, int a);
 
 /* FUN_0018fcc0 0x18FCC0, 496 bytes */
 /* desc: Draws side's power gauge: 8 vertices, the filled part (level n + 1 colour) up to the fraction of the current 112-unit
  * stock, the rest in level n's colour. */
 void FUN_0018fcc0(int side)
 {
-    Vtx18fcc0 pv[8];
+    PolyVtx pv[8];
     int i;
     float frac;
     float w;

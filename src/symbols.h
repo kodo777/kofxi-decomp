@@ -16,6 +16,7 @@
 #include "discfile.h"
 #include "padslot.h"
 #include "hud.h"
+#include "gfx.h"
 typedef void (*SceneFn)(int);
 
 /* scene state (bss) */

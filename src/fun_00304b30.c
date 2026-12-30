@@ -6,15 +6,13 @@
 #undef gfx_queuePolygon
 #include "camera.h"
 
-typedef struct { float x, y, z; int w; } V4;
-
-extern void gfx_drawPolygonStub(V4 *v, int n, int c);
-extern void gfx_queuePolygon(V4 *v, int n);
+extern void gfx_drawPolygonStub(PolyVtx *v, int n, int c);
+extern void gfx_queuePolygon(PolyVtx *v, int n);
 
 /* FUN_00304b30 0x304B30, 1248 bytes */
-void FUN_00304b30(V4 *src, int n, int c)
+void FUN_00304b30(PolyVtx *src, int n, int c)
 {
-    V4 buf[56];
+    PolyVtx buf[56];
     int i;
 
     if (g_1d11500) {
@@ -22,7 +20,7 @@ void FUN_00304b30(V4 *src, int n, int c)
             buf[i].x = src->x - (float)g_cam.viewLeft;
             buf[i].y = 480.0f - (src->y - (float)g_cam.viewTop);
             buf[i].z = src->z;
-            buf[i].w = src->w;
+            buf[i].col = src->col;
         }
         gfx_drawPolygonStub(buf, n, c);
     } else {
@@ -30,7 +28,7 @@ void FUN_00304b30(V4 *src, int n, int c)
             buf[i].x = src->x - (float)g_cam.viewLeft;
             buf[i].y = src->y - (float)g_cam.viewTop;
             buf[i].z = src->z;
-            buf[i].w = src->w;
+            buf[i].col = src->col;
         }
         gfx_queuePolygon(buf, n);
     }

@@ -1,6 +1,5 @@
 #include "symbols.h"
 extern void FUN_00303b20(char *a);
-extern void FUN_00304b30(float *a, int b, int c);
 
 extern int fptodp(float f);
 extern void gfx_setDarkenLevelStub(int a);
@@ -33,23 +32,23 @@ void gfx_drawPrimQueue(void)
                 gfx_drawWorldVerts(p + 8, 4, *(int *)(p + 0x7c), 0);
                 break;
             case 1: {
-                float v[16];
-                v[0] = *(float *)(p + 8);
-                v[1] = *(float *)(p + 0xc);
-                v[2] = *(float *)(p + 0x10);
-                *(int *)&v[3] = *(int *)(p + 0x1c);
-                v[4] = *(float *)(p + 0x24);
-                v[5] = *(float *)(p + 0x28);
-                v[6] = *(float *)(p + 0x2c);
-                *(int *)&v[7] = *(int *)(p + 0x38);
-                v[8] = *(float *)(p + 0x40);
-                v[9] = *(float *)(p + 0x44);
-                v[10] = *(float *)(p + 0x48);
-                *(int *)&v[11] = *(int *)(p + 0x54);
-                v[12] = *(float *)(p + 0x5c);
-                v[13] = *(float *)(p + 0x60);
-                v[14] = *(float *)(p + 0x64);
-                *(int *)&v[15] = *(int *)(p + 0x70);
+                PolyVtx v[4];
+                v[0].x = *(float *)(p + 8);
+                v[0].y = *(float *)(p + 0xc);
+                v[0].z = *(float *)(p + 0x10);
+                v[0].col = *(int *)(p + 0x1c);
+                v[1].x = *(float *)(p + 0x24);
+                v[1].y = *(float *)(p + 0x28);
+                v[1].z = *(float *)(p + 0x2c);
+                v[1].col = *(int *)(p + 0x38);
+                v[2].x = *(float *)(p + 0x40);
+                v[2].y = *(float *)(p + 0x44);
+                v[2].z = *(float *)(p + 0x48);
+                v[2].col = *(int *)(p + 0x54);
+                v[3].x = *(float *)(p + 0x5c);
+                v[3].y = *(float *)(p + 0x60);
+                v[3].z = *(float *)(p + 0x64);
+                v[3].col = *(int *)(p + 0x70);
                 FUN_00304b30(v, 4, *(int *)(p + 0x7c));
                 break;
             }

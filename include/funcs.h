@@ -1281,6 +1281,7 @@ int gfx_requestTexUploadStub(char *);                                           
 int gfx_queuePrim(char *, short);                                                           /* 0x3037C0 */
 void gfx_drawPrimQueue(void);                                                                   /* 0x303830 */
 void gfx_drawPrimCircle(float *);                                                                /* 0x303A30 */
+void FUN_00304b30(PolyVtx *, int, int);                                                    /* 0x304B30 */
 void gfx_setSpriteCornerColors(int *, int, int);                                                        /* 0x305060 */
 void pause_leaveCommandList(void);                                                                   /* 0x3058E0 */
 void pause_runPage(void);                                                                   /* 0x3059F0 */

@@ -1,12 +1,7 @@
 #include "symbols.h"
 #include "scene.h"
 
-typedef struct GV {
-    float x, y, z;
-    unsigned int c;
-} GV;
 
-extern void FUN_00304b30(GV *v, int n, int m);
 extern int challenge_isFlag8000Set(void);
 
 #define SIDEB(fld) (*((unsigned char *)&g_sides[0].fld + side * 0x248))
@@ -27,7 +22,7 @@ void FUN_0018f8d0(int side, int idx)
     unsigned char sel;
     unsigned char al;
     float t1, t0, d, e, y1, x0, z;
-    GV v[12];
+    PolyVtx v[12];
 
     if (challenge_isFlag8000Set() != 0) return;
     sel = *(idx + ((unsigned char *)&g_sides[0].b28 + side * 0x248));
@@ -74,10 +69,10 @@ void FUN_0018f8d0(int side, int idx)
         else if (g_settings.playStyle != 0) col = 0x11FD43;
         else col = 0xFCB212;
     }
-    v[0].c = v[1].c = v[2].c = v[3].c = col | (al << 24);
-    v[4].c = (al << 24) | 0xFF0000; v[5].c = (al << 24) | 0xFF0000; v[6].c = (al << 24) | 0xFF0000; v[7].c = (al << 24) | 0xFF0000;
-    v[8].c = 0;
-    v[9].c = v[8].c; v[10].c = v[8].c; v[11].c = v[8].c;
+    v[0].col = v[1].col = v[2].col = v[3].col = col | (al << 24);
+    v[4].col = (al << 24) | 0xFF0000; v[5].col = (al << 24) | 0xFF0000; v[6].col = (al << 24) | 0xFF0000; v[7].col = (al << 24) | 0xFF0000;
+    v[8].col = 0;
+    v[9].col = v[8].col; v[10].col = v[8].col; v[11].col = v[8].col;
     FUN_00304b30(v, 12, 1);
 }
 #pragma pop
