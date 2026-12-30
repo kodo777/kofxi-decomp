@@ -829,7 +829,7 @@ void hud_killStockCtrls(int);                                                   
 void hud_sideGaugeBarsTask(Task *);                                                        /* 0x190C80 */
 void FUN_00190d20(Task *);                                                                 /* 0x190D20 */
 int actor_getDamageLevel(short);                                                                   /* 0x190D70 */
-signed char FUN_00190dd0(unsigned int, signed char);                                       /* 0x190DD0 */
+short FUN_00190dd0(unsigned int, int);                                                     /* 0x190DD0 */
 void hud_timerTask(Task *);                                                                /* 0x190F30 */
 void scene_GamePlayStartCtrlTask(Task *);                                                  /* 0x1917C0 */
 void hud_sideMessageTask(Task *);                                                          /* 0x1918C0 */
