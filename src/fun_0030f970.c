@@ -75,15 +75,15 @@ extern Quad30f970 g_bc1_0[4][3];
 extern Quad30f970 g_bc7_0[4][2];
 extern unsigned char g_9b4820;
 void gfx_resetDepthCounters(void);
-void FUN_00190f30(Task *t);
-void FUN_001902f0(Task *t);
+void hud_timerTask(Task *t);
+void hud_hpBarCtrlTask(Task *t);
 void hud_sideGaugeBarsTask(Task *t);
 void hud_stockCtrlTask(Task *t);
 void FUN_00190d20(Task *t);
 void scene_GamePlayStartCtrlTask(Task *t);
 void hud_hitComboTask(Task *t);
 void hud_sideMessageTask(Task *t);
-void FUN_00192da0(Task *t);
+void hud_sideInfoTask(Task *t);
 void scene_GamePlayFightLoop(Task *t);
 void side_applyPendingTaskStates(Task *t);
 void scene_GamePlayStartBgm(int a);
@@ -150,7 +150,7 @@ void FUN_0030f970(Task *t)
                 g_bc7_0[i][j].h30 = 0;
             }
         }
-        tk = task_create(FUN_00190f30, s_4036b8, 66, 188, 0);
+        tk = task_create(hud_timerTask, s_4036b8, 66, 188, 0);
         w = tk->work;
         w->i08 = 0;
         w->h14 = 256;
@@ -159,7 +159,7 @@ void FUN_0030f970(Task *t)
         w->i0c = -1;
         w->bb8 = 0;
         w->bba = 0;
-        tk = task_create(FUN_001902f0, s_4036c0, 57, 188, 0);
+        tk = task_create(hud_hpBarCtrlTask, s_4036c0, 57, 188, 0);
         w = tk->work;
         w->i08 = 0;
         w->h14 = -296;
@@ -170,7 +170,7 @@ void FUN_0030f970(Task *t)
         tk = task_create(hud_sideGaugeBarsTask, s_4036c8, 66, 4, 0);
         pw = tk->work;
         *pw = 0;
-        tk = task_create(FUN_001902f0, s_4036c0, 57, 188, 0);
+        tk = task_create(hud_hpBarCtrlTask, s_4036c0, 57, 188, 0);
         w = tk->work;
         w->i08 = 1;
         w->h14 = 640;
@@ -232,10 +232,10 @@ void FUN_0030f970(Task *t)
         rw = tk->work;
         rw[0] = 1;
         rw[1] = 0;
-        tk = task_create(FUN_00192da0, s_403708, 66, 4, 0);
+        tk = task_create(hud_sideInfoTask, s_403708, 66, 4, 0);
         iw = tk->work;
         *iw = 0;
-        tk = task_create(FUN_00192da0, s_403710, 66, 4, 0);
+        tk = task_create(hud_sideInfoTask, s_403710, 66, 4, 0);
         iw = tk->work;
         *iw = 1;
         scene_change((SceneFn)scene_GamePlayFightLoop, (int)t);

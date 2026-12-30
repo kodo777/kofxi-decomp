@@ -5,8 +5,9 @@ void gfx_loadTextureStub(char *a, char *b, char *c, int d);
 
 #define F(s, m) ((unsigned short)g_charRes[s].m)
 
-/* FUN_0018efc0 0x18EFC0, 560 bytes */
-void FUN_0018efc0(unsigned short id, int *out, char *p5, char *p4, char *p7)
+/* file_loadCharResTextures 0x18EFC0, 560 bytes */
+/* desc: Sets up the texture descriptors and loads for the image tiles of a loaded character resource and stores their count. */
+void file_loadCharResTextures(unsigned short id, int *out, char *p5, char *p4, char *p7)
 {
     int slot = g_charSlot[id];
     int i, j, k = 0;

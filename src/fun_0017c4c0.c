@@ -65,7 +65,7 @@ extern Row12_17c4c0 g_92ecd0[10];
 extern unsigned int g_9bda70;
 void FUN_0017c4c0(unsigned char side);
 char scene_NameEntryCheckBannedName(char *name);
-void FUN_0017d2e0(void);
+void scene_NameEntryUpdateRepeatKeys(void);
 extern Naming17c4c0 g_9bb6d0[4];
 extern unsigned short g_9bb6b0[4];
 extern Row16_17c4c0 g_92edf0[10];
@@ -101,7 +101,7 @@ void FUN_0017c4c0(unsigned char side)
         n->b00 = 32;
         w->i04 &= ~2;
     }
-    FUN_0017d2e0();
+    scene_NameEntryUpdateRepeatKeys();
     switch (n->b00) {
     case 0:
         scene_NameEntryInsertRecord(side);

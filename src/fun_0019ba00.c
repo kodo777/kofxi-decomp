@@ -27,8 +27,9 @@ extern void pool_freeBlockCoalesce(int p);
     g->b8 = 0; \
     task_destroy(arg);
 
-/* FUN_0019ba00 0x19BA00, 1040 bytes */
-void FUN_0019ba00(void *arg)
+/* file_loadMesFontTask 0x19BA00, 1040 bytes */
+/* desc: Task that loads the message font file chosen by the language setting, uploads its image and loads the glyph cut table. */
+void file_loadMesFontTask(void *arg)
 {
     unsigned char *st = *(unsigned char **)((char *)arg + 16);
     G500 *g = (G500 *)&g_9bd500;

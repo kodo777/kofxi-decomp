@@ -4,8 +4,10 @@ extern unsigned char g_9bdb10;
 extern signed char g_9bd9f8;
 int side_getBattleWinnerType(void);
 
-/* FUN_0019d1a0 0x19D1A0, 176 bytes */
-void FUN_0019d1a0(void)
+/* scene_advanceBattleIndex 0x19D1A0, 176 bytes */
+/* desc: Advances the battle counter that selects the next stage and opponent team, unless side_getBattleWinnerType returns
+ * nonzero. */
+void scene_advanceBattleIndex(void)
 {
     unsigned char i;
     unsigned char j;

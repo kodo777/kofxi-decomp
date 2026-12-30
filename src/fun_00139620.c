@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00139d50(void);
+extern void scene_OrderSelectPickedCtrlTask(void);
 extern void FUN_0013a500(void);
 extern int director_isCtrlDone(int a, int b);
 extern void gfx_setFadeColors();
@@ -84,13 +84,13 @@ void scene_OrderSelectDirectorTask(void)
                 if (director_isCtrlDone(g_415898, 0)) {
                     if (g_gameMode == 13)
                         net_resetTimeout();
-                    t = task_create(FUN_00139d50, s_3dc650, 10, 12, 0);
+                    t = task_create(scene_OrderSelectPickedCtrlTask, s_3dc650, 10, 12, 0);
                     d = t->work;
                     d[0] = 0;
                     d[1] = 0;
                     *(int *)(d + 4) = 0;
                     g_415c10[(unsigned char)d[0]] = t;
-                    t = task_create(FUN_00139d50, s_3dc650, 10, 12, 0);
+                    t = task_create(scene_OrderSelectPickedCtrlTask, s_3dc650, 10, 12, 0);
                     d = t->work;
                     d[0] = 1;
                     d[1] = 0;

@@ -37,8 +37,10 @@ typedef struct P1c { char pad[0x1c]; void *p; } P1c;
 
 #define F(p, o, T) (*(T *)((char *)(p) + (o)))
 
-/* FUN_0017f2d0 0x17F2D0, 1120 bytes */
-void FUN_0017f2d0(void)
+/* actor_resolveContactLinksTask 0x17F2D0, 1120 bytes */
+/* desc: Walks the contact link table applying push offsets between linked actors and compacting it, then places attached actors
+ * and applies the active screen dim colour. */
+void actor_resolveContactLinksTask(void)
 {
   int j;
   signed char col = -2;

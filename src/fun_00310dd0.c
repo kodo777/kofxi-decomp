@@ -28,7 +28,7 @@ void scene_GamePlayNextRoundLoop(int arg0)
         file_freeGamePlayBuffers();
         FUN_0017dbb0();
         fx_resetScreenDimState();
-        FUN_0018f1f0(0x30);
+        file_freeCharRes(0x30);
         heap_freeAndClear((int *)&g_411d10);
         heap_freeAndClear((int *)D_1D11508);
         g_1d4d910 += 1;
@@ -42,7 +42,7 @@ void scene_GamePlayNextRoundLoop(int arg0)
         side_releaseMemberCharRes(&g_sides[1].member[2], 5);
         file_freePackSlot5();
         file_resetGamePlayBufferPtrs();
-        FUN_0018f1f0(0x31);
+        file_freeCharRes(0x31);
         g_1d4d910 += 1;
         break;
     case 3:

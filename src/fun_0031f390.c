@@ -1,7 +1,7 @@
 #include "symbols.h"
 void scene_dispatch(void);
 void FUN_001721e0(void);
-void FUN_00174750(void);
+void hud_updateEntryAndCredits(void);
 
 /* desc: Runs one main-loop frame of game updates, the current scene and tasks, skipping most of them while paused. */
 void sys_updateFrame(void) {
@@ -13,7 +13,7 @@ void sys_updateFrame(void) {
         scene_dispatch();
     }
     if (g_9e9738 == 0) {
-        FUN_00174750();
+        hud_updateEntryAndCredits();
     }
     snd_updateFrame();
     gfx_clearPrimQueue();

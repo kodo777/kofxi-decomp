@@ -25,7 +25,7 @@ extern char g_9bad80[128];
 extern int g_9bad78[12];
 extern char g_9bacf0[128];
 extern int g_9ba7d8;
-extern void *FUN_001985d0(void *packed, int budget, void *pool, void (*done)(void));
+extern void *file_createUnpackLzTask(void *packed, int budget, void *pool, void (*done)(void));
 
 /* FUN_001775a0 0x1775A0, 432 bytes */
 /* desc: Starts unpacking result slot i (or, for -1, the first loaded slot not yet unpacked) when the unpacker is idle; marks the slot
@@ -58,7 +58,7 @@ void FUN_001775a0(short i)
             }
         }
         if (!g_9ba580[i]) {
-            g_9ba580[i] = FUN_001985d0(g_9ba380[i], g_9ba7d8, g_9bad78, result_onUnpackDone);
+            g_9ba580[i] = file_createUnpackLzTask(g_9ba380[i], g_9ba7d8, g_9bad78, result_onUnpackDone);
             if (g_9ba580[i]) {
                 g_9bacf0[i] = 1;
                 g_9bac60[i] |= 0x10;

@@ -10,8 +10,10 @@ typedef struct {
 
 extern int g_92ef58;
 
-/* FUN_00153640 0x153640, 400 bytes */
-int FUN_00153640(void)
+/* stage_loadBccData 0x153640, 400 bytes */
+/* desc: Loads and decompresses the BG\BGnn.BCC file of the current stage into pack slot 4 and sets the stage data pointers from
+ * its entries. */
+int stage_loadBccData(void)
 {
     char buf[32];
     unsigned int n, i;

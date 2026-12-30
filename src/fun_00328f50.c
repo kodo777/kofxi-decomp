@@ -10,7 +10,7 @@ extern char s_3d1618[];
 extern char s_3d0e00[];
 extern char s_3d0e10[];
 extern void director_resetBanks(float *);
-extern int FUN_001983b0(int);
+extern int file_unpackLzToNewBlock(int);
 extern void file_resetLoadStatus(void);
 extern int gfx_isTexUploadDone(float *);
 extern void FUN_003221b0(int, int, char *, char *, char *, int, int);
@@ -33,7 +33,7 @@ void scene_GameOverDirectorTask(int arg)
         g_1dcf058 = 16;
     case 16:
         v = file_loadDataToNewBlock((void *)g_3d1610);
-        g_1dcf080 = FUN_001983b0(v);
+        g_1dcf080 = file_unpackLzToNewBlock(v);
         heap_freeAndClear(&v);
         g_1dcf058 = 32;
         return;

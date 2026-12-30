@@ -28,8 +28,10 @@ extern int g_361f00[];
 extern char s_3dd428[];
 extern char s_3dd438[];
 
-/* FUN_00163290 0x163290, 624 bytes */
-O163290 *FUN_00163290(O163290 *arg, int b, short dx, short dy)
+/* actor_createPartner 0x163290, 624 bytes */
+/* desc: Creates a partner's control task and actor task in a free extra slot of the side, initialises it from the parent and
+ * offsets its position. */
+O163290 *actor_createPartner(O163290 *arg, int b, short dx, short dy)
 {
     unsigned char six = 0;
     char *pd = arg->p;

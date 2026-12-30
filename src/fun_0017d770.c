@@ -17,6 +17,6 @@ extern short g_9bb6c0[];
 extern unsigned char g_9bb6a8[];
 extern unsigned short g_repeatDelayTbl[];
 
-/* FUN_0017d2e0 0x17D2E0 */
+/* scene_NameEntryUpdateRepeatKeys 0x17D2E0 */
 /* desc: identical body to actor_enterMemberState5; entry hook for member state 14. */
 void actor_enterMemberState14(Obj17d *o) { o->f494 &= ~0x8000000; actor_clearShake(o->sub); }

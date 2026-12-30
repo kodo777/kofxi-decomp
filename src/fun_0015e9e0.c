@@ -1,5 +1,5 @@
 #include "symbols.h"
-void FUN_0015e5d0(int);
+void scene_WinQuoteCalcSideBonus(int);
 
 extern unsigned char g_9bda50;
 
@@ -12,17 +12,17 @@ void scene_WinQuoteCalcBonus(void)
 
     switch (g_9bda50) {
     case 0:
-        FUN_0015e5d0(0);
+        scene_WinQuoteCalcSideBonus(0);
         break;
     case 1:
-        FUN_0015e5d0(1);
+        scene_WinQuoteCalcSideBonus(1);
         break;
     case 2:
     case 3:
     default:
         for (i = 0; i < 4; i++) {
             if (g_sides[i].b0a == 2) {
-                FUN_0015e5d0(i);
+                scene_WinQuoteCalcSideBonus(i);
             }
         }
         break;

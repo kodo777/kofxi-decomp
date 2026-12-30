@@ -92,8 +92,10 @@ extern float g_9bd580;
 
 void FUN_0019aed0(Task19adf0 *t);
 
-/* FUN_0019adf0 0x19ADF0, 2416 bytes */
-void FUN_0019adf0(Task19adf0 *t)
+/* gfx_mesTextTask 0x19ADF0, 2416 bytes */
+/* desc: First state of the message text task: sets the default speed, scale, line height and clip box, then changes to the state
+ * that runs the message codes. */
+void gfx_mesTextTask(Task19adf0 *t)
 {
     Messw19adf0 *w;
     Font19adf0 *f;

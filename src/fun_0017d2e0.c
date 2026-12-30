@@ -46,8 +46,9 @@ static inline void pad_update(unsigned char i)
     g_9bb6b0[i] |= a & 0x3000;
 }
 
-/* FUN_0017d2e0 0x17D2E0 */
-void FUN_0017d2e0(void)
+/* scene_NameEntryUpdateRepeatKeys 0x17D2E0 */
+/* desc: Builds each side's name entry keys in g_9bb6b0 from new presses plus auto-repeat of held directions. */
+void scene_NameEntryUpdateRepeatKeys(void)
 {
     unsigned char i;
     for (i = 0; i < g_9bdaa0; i++) {

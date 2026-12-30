@@ -22,10 +22,10 @@ extern Rect192da0 g_3660c0[];
 extern Rect192da0 g_364c70[];
 extern char s_364290[];
 
-/* FUN_00192da0 0x192DA0, 3024 bytes */
-/* desc: HUD task of one side: the win count / streak (challenge, versus or endless) and the score with its digits at the side's
- * corner, depending on the mode and the play style. */
-void FUN_00192da0(Task *t)
+/* hud_sideInfoTask 0x192DA0, 3024 bytes */
+/* desc: Per-side INFO task that draws the side's label and, when nonzero, the two-digit number in Side.h14 at the top of the
+ * screen. */
+void hud_sideInfoTask(Task *t)
 {
     char buf[32];
     Side *p;

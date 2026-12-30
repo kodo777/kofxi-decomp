@@ -20,7 +20,7 @@ void scene_GamePlayStartCtrlTask(void *arg0)
         p[1] = 0x30;
     case 0x30:
         if (g_sceneId == 0x102) {
-            FUN_00193970();
+            hud_createAttractDemoCtrl();
         }
         g_1d4d918 |= 4;
         scene_GamePlayStartBgm(0);

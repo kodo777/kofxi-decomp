@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00171380(int p);
+extern void scene_CntDemoBDirectorLoop(int p);
 extern int g_9b4850;
 extern int g_9b4858;
 extern int g_9b4860;
@@ -26,7 +26,7 @@ extern char s_3635b8[];
 extern char s_3635c0[];
 extern char s_363428[];
 extern char s_363430[];
-extern int FUN_001983b0(int a);
+extern int file_unpackLzToNewBlock(int a);
 extern void file_resetLoadStatus(void);
 extern void director_resetBanks();
 extern int gfx_isTexUploadDone(void);
@@ -58,13 +58,13 @@ void scene_ContinueDirectorTask(int p)
         g_9b4850 = 0x10;
     case 0x10:
         tmp = file_loadDataToNewBlock((void *)g_363418);
-        g_9b4870 = FUN_001983b0(tmp);
+        g_9b4870 = file_unpackLzToNewBlock(tmp);
         heap_freeAndClear(&tmp);
         g_9b4850 = 0x11;
         return;
     case 0x11:
         tmp = file_loadDataToNewBlock((void *)g_36341c);
-        g_9b4874 = FUN_001983b0(tmp);
+        g_9b4874 = file_unpackLzToNewBlock(tmp);
         heap_freeAndClear(&tmp);
         g_9b4850 = 0x20;
         return;
@@ -191,7 +191,7 @@ void scene_CntDemoBDirectorTask(int p)
         g_9b4828 = 0x10;
     case 0x10:
         tmp = file_loadDataToNewBlock((void *)g_3635b0);
-        g_9b4838 = FUN_001983b0(tmp);
+        g_9b4838 = file_unpackLzToNewBlock(tmp);
         heap_freeAndClear(&tmp);
     case 0x20:
         g_9b4848 = g_9b4838;
@@ -221,7 +221,7 @@ void scene_CntDemoBDirectorTask(int p)
             } while (++i == 0);
             file_clearLoadBuffers();
             g_9b4828 = 0;
-            scene_change(FUN_00171380, p);
+            scene_change(scene_CntDemoBDirectorLoop, p);
         }
         return;
     }

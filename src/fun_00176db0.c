@@ -29,11 +29,10 @@ extern char result_hasClearResGroup(unsigned char kind);
 extern char *result_getClearResGroupId(char kind, char no);
 extern void file_loadResGroupStub(char *a, char *name, int b);
 
-/* FUN_00176db0 0x176DB0, 784 bytes */
-/* desc: Loads the result screen's data file for the object's kind (and variant): finds its name in g_loadTbl (kind 11 by the
- * g_settings.b07 choice), frees the cached character data, allocates and fills the pool, loads the resource group, and keeps the
- * pack's first entry in g_9baf68. */
-void FUN_00176db0(char *arg)
+/* result_loadResource 0x176DB0, 784 bytes */
+/* desc: Finds the file for a result/demo resource kind (and clear variant), loads it into a new arena and sets the data pointer to
+ * its first pack entry. */
+void result_loadResource(char *arg)
 {
     Res176db0 *o = (Res176db0 *)arg;
     unsigned int i;

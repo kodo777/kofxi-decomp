@@ -649,7 +649,7 @@ void scene_Id200Exit(int);                                                      
 void scene_TitleMenuLoop(int);                                                                    /* 0x17B770 */
 void scene_Id307_C(int);                                                                   /* 0x17B890 */
 void FUN_0017b920(int);                                                                    /* 0x17B920 */
-void FUN_0017baa0(int);                                                                    /* 0x17BAA0 */
+void scene_Id04Exit(int);                                                                    /* 0x17BAA0 */
 void scene_AttractTitle(int);                                                              /* 0x17BB20 */
 void scene_AttractTitleLoop(int);                                                                    /* 0x17BBD0 */
 void scene_AttractTitleExit(int);                                                                    /* 0x17BCA0 */
@@ -810,8 +810,8 @@ unsigned char actor_getAnimFrameAttr(int, int, int, int, int);                  
 short actor_getCharBattleTable11Value(unsigned char);                                                         /* 0x18E2E0 */
 int file_loadDataToNewBlock(void *);                                                                  /* 0x18E750 */
 int file_findFreeCharResSlot(void);                                                                    /* 0x18E7A0 */
-void FUN_0018efc0(unsigned short, int *, char *, char *, char *);                          /* 0x18EFC0 */
-void FUN_0018f1f0(unsigned short);                                                         /* 0x18F1F0 */
+void file_loadCharResTextures(unsigned short, int *, char *, char *, char *);                          /* 0x18EFC0 */
+void file_freeCharRes(unsigned short);                                                         /* 0x18F1F0 */
 void file_freeResGroup(unsigned short);                                                         /* 0x18F2B0 */
 void file_resetGamePlayBufferPtrs(void);                                                                   /* 0x18F3E0 */
 void heap_freeAndClear(int *);                                                                  /* 0x18F420 */
@@ -835,7 +835,7 @@ void hud_koMessageTask(void *);                                                 
 void hud_roundWinnerTask(char *);                                                                 /* 0x192190 */
 void hud_syncComboTaskPause(void);                                                                   /* 0x1924D0 */
 int hud_isVersusMode(void);                                                                    /* 0x192D60 */
-void FUN_00193970(void);                                                                   /* 0x193970 */
+void hud_createAttractDemoCtrl(void);                                                                   /* 0x193970 */
 void FUN_00193980(int);                                                                    /* 0x193980 */
 void scene_Id30ALoop(int);                                                                    /* 0x193A30 */
 void scene_Id30ALoadTask(int);                                                                    /* 0x193AC0 */
@@ -1003,7 +1003,7 @@ void actor_setFlag49cBit4000000_2(char *);                                      
 void FUN_0019d150(void);                                                                   /* 0x19D150 */
 void actor_setFlagFCBit5(unsigned char *);                                                        /* 0x19D180 */
 void FUN_0019d190(void);                                                                   /* 0x19D190 */
-void FUN_0019d1a0(void);                                                                   /* 0x19D1A0 */
+void scene_advanceBattleIndex(void);                                                                   /* 0x19D1A0 */
 int scene_getBattleOutcome(void);                                                                    /* 0x19D250 */
 void scene_dispatchAfterBattle(int);                                                                    /* 0x19D430 */
 void scene_dispatchNext(int);                                                                    /* 0x19D740 */

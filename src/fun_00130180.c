@@ -7,7 +7,7 @@ extern int g_415604;
 extern int s_35c430[];
 extern char s_35c438[];
 extern void fillFloatRamp(unsigned short lo, unsigned short hi, float a, float b);
-extern int FUN_001983b0();
+extern int file_unpackLzToNewBlock();
 extern void FUN_003225e0();
 extern void director_resetBanks();
 extern int gfx_isTexUploadDone();
@@ -27,7 +27,7 @@ void scene_AttractRankingLoadTask(int arg)
     case 1:
         for (i = 0; i < 2; i++) {
             tmp = file_loadDataToNewBlock((void *)s_35c430[i]);
-            g_4155e0[i] = FUN_001983b0(tmp);
+            g_4155e0[i] = file_unpackLzToNewBlock(tmp);
             heap_freeAndClear(&tmp);
         }
     case 2:

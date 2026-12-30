@@ -2,7 +2,7 @@
 
 extern void FUN_0019f380();
 extern void snd_resetSideCharaBanks(void);
-extern int FUN_0018e810(int);
+extern int file_loadCharResStep(int);
 extern void heap_getFreeStats(int *a, int *b);
 extern int scene_GamePlayLoadMemberStep(int, int);
 extern void charRes_get(int);
@@ -41,7 +41,7 @@ int scene_GamePlayLoadResources(unsigned char *s)
             *s = 3;
         break;
     case 3:
-        if (FUN_0018e810(0x31)) {
+        if (file_loadCharResStep(0x31)) {
             heap_getFreeStats(&a, &b);
             g_1dc0390 = a;
             g_1dc03d8 = 0;

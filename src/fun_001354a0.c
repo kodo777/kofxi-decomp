@@ -35,13 +35,15 @@ extern void side_resetTeamRandom(int);
 extern int snd_pollCommonBankLoad(int);
 extern void snd_cancelAfsRead(void);
 extern void scene_LeaderSelectDirectorLoop(int);
-extern void FUN_001369a0(int);
+extern void scene_LeaderSelectNoCursorDirectorLoop(int);
 extern void side_clearBonusCounters(int);
 extern unsigned char menu_colorFromButtons(unsigned short);
 extern unsigned char FUN_0013b010(unsigned char, unsigned char);
 
-/* FUN_001354a0 0x1354A0, 2976 bytes */
-void FUN_001354a0(int arg)
+/* scene_LeaderSelectDirectorTask 0x1354A0, 2976 bytes */
+/* desc: First state of the LeaderDirector task: fills in random and CPU teams, loads the leader select pack, then changes to one
+ * of the two director loops by playStyle. */
+void scene_LeaderSelectDirectorTask(int arg)
 {
     int i, j;
     unsigned char c;
@@ -289,7 +291,7 @@ void FUN_001354a0(int arg)
             if (g_settings.playStyle == 0)
                 scene_change(scene_LeaderSelectDirectorLoop, arg);
             else
-                scene_change(FUN_001369a0, arg);
+                scene_change(scene_LeaderSelectNoCursorDirectorLoop, arg);
         }
         break;
     }

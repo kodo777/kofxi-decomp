@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_0018ea60(int);
+extern void file_loadCharResNow(int);
 extern int scene_GamePlayLoadMemberNow(unsigned char *p, int a);
 extern unsigned char *g_1dc03c0[6];
 extern unsigned char g_1dc03a0[24];
@@ -10,7 +10,7 @@ int scene_GamePlayLoadCharaAssetsAll(void)
 {
     scene_GamePlayLoadCommonSprite(0x30);
     snd_loadBank(2);
-    FUN_0018ea60(0x31);
+    file_loadCharResNow(0x31);
     scene_GamePlayLoadMemberNow(g_1dc03c0[0], g_1dc03a0[0]);
     scene_GamePlayLoadMemberNow(g_1dc03c0[1], g_1dc03a0[4]);
     scene_GamePlayLoadMemberNow(g_1dc03c0[2], g_1dc03a0[8]);

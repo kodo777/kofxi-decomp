@@ -1,6 +1,6 @@
 #include "symbols.h"
 extern void FUN_00134970(void);
-extern void FUN_001354a0(void);
+extern void scene_LeaderSelectDirectorTask(void);
 extern unsigned char g_4158c0;
 extern unsigned char g_4158b8;
 extern unsigned char g_9bda98;
@@ -39,7 +39,7 @@ void scene_AttractLeaderSel(int p)
     g_settings.playStyle = 0;
     g_settings.arcadeMode = g_gameOpts.arcadeMode;
     g_settings.opt3 = g_gameOpts.o3;
-    task_create(FUN_001354a0, "LeaderDirector", 9, 4, 0);
+    task_create(scene_LeaderSelectDirectorTask, "LeaderDirector", 9, 4, 0);
     setSceneId(0x104);
     scene_setNext(scene_AttractDemoFight);
     side_setReady();
@@ -77,7 +77,7 @@ void scene_LeaderSelect(int p)
         scene_change(scene_GamePlay, p);
         return;
     }
-    task_create(FUN_001354a0, "LeaderDirector", 9, 4, 0);
+    task_create(scene_LeaderSelectDirectorTask, "LeaderDirector", 9, 4, 0);
     setSceneId(0x302);
     menu_resetSelectTimers();
     menu_saveLeaderDoneFlags();

@@ -14,7 +14,7 @@ typedef struct Obj1631A0 {
 
 
 extern unsigned char D_361DF0[];
-extern Task *FUN_00163290();
+extern Task *actor_createPartner();
 
 /* actor_createStartPartners 0x1631A0, 240 bytes */
 /* desc: Creates up to two partner actors listed for the character in a table and sets their facing and draw depth. */
@@ -26,7 +26,7 @@ void actor_createStartPartners(Task *a0)
     Task *r;
     for (i = 0; i < 2; i++, off += 2) {
         if ((D_361DF0 + p->id * 4)[off] != 255) {
-            r = FUN_00163290(a0, (D_361DF0 + p->id * 4)[off], 0, 0);
+            r = actor_createPartner(a0, (D_361DF0 + p->id * 4)[off], 0, 0);
             if (r != 0) {
                 p = ((Obj1631A0 *)r->work);
                 p->f0 = 0;

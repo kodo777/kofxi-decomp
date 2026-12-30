@@ -6,11 +6,13 @@ extern void *heap_arenaAlloc(void *, unsigned);
 extern void file_unpackLzTask(void);
 extern void *mem_setBlocks32(void *p, int v, int n);
 
-/* FUN_001985d0 0x1985D0, 224 bytes */
+/* file_createUnpackLzTask 0x1985D0, 224 bytes */
 typedef struct H1985d0 { int sz; char data[1]; } H1985d0;
 #pragma push
 #pragma opt_propagation off
-void *FUN_001985d0(H1985d0 *a0, int a1, void *a2, int a3)
+/* desc: Allocates the output from an arena and creates the task that LZ-decompresses the data into it over several frames; returns
+ * the output block. */
+void *file_createUnpackLzTask(H1985d0 *a0, int a1, void *a2, int a3)
 {
     int b = a1;
     int d = a3;

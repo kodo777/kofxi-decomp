@@ -89,18 +89,18 @@ int pad_getScene06RequestStub(void);
 unsigned char pad_getCoinEventStub(void);
 void snd_playSe13eFullVolume(void);
 void result_commitRecordStub(int);
-void FUN_00174750(void);
+void hud_updateEntryAndCredits(void);
 void hud_drawEntryPrompts(Set174750 *, Cre174750 *);
 void hud_updateCredits(Set174750 *, Cre174750 *);
 void scene_requestId06(void);
 void scene_NameEntryStepSides(void);
-void FUN_0019f6f0(Set174750 *);
+void pad_getCoinSettingsStub(Set174750 *);
 void FUN_0019f700(Cre174750 *);
 
-/* FUN_00174750 0x174750, 1264 bytes */
-/* desc: Coin and credit handling outside the attract/menu modes: coin events (sound, which sides changed credits), the
- * continue/credit bookkeeping, pending record commits, then name entry or the entry prompts and the credit display. */
-void FUN_00174750(void)
+/* hud_updateEntryAndCredits 0x174750, 1264 bytes */
+/* desc: Per-frame update that handles coin events, steps the name entry or draws the entry prompts, and updates the credit
+ * display. */
+void hud_updateEntryAndCredits(void)
 {
     Set174750 set;
     Cre174750 cr;
@@ -108,7 +108,7 @@ void FUN_00174750(void)
     unsigned char n;
     int k = 0;
 
-    /* set and cr are never written: FUN_0019f6f0/FUN_0019f700 are empty arcade I/O stubs, so the original copies stack leftovers
+    /* set and cr are never written: pad_getCoinSettingsStub/FUN_0019f700 are empty arcade I/O stubs, so the original copies stack leftovers
        into g_9b9e40/g_9b9e10. The PS2's bytes, read back from g_9b9e10 in both PCSX2 snapshots (main menu, Practice; identical):
        config/port_uninit.tsv */
     PORT_UNINIT_MEM({ unsigned char *u = (unsigned char *)&set, *v = (unsigned char *)&cr; int j;
@@ -122,7 +122,7 @@ void FUN_00174750(void)
             k = 1;
         }
         if (!k) {
-            FUN_0019f6f0(&set);
+            pad_getCoinSettingsStub(&set);
             FUN_0019f700(&cr);
             g_9bdad0 = 0;
             g_9b9e58 = pad_getCoinEventStub();
