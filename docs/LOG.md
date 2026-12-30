@@ -2301,3 +2301,9 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   byte-identical after every step. Findings in docs/MATCHING-TIPS.md.
 - 2026-12-30: nightly caps raised after the user's review of bundle n124 and the permclean score fix: NAMING_NIGHT 3 bundles
   (was 1), PERMCLEAN_NIGHT 10 functions (was 5); STRUCT_NIGHT stays 0. The user reviews a sample each morning.
+- 2026-12-31: types branch full run (97aa29861): SOME FAILED, not merged. One scenario: `members` timed out (batch.sh --tier
+  members killed at the 600 s scenario limit while membername.py apply was rebuilding after renaming an Actor member in
+  include/actor.h; the stub agent itself returned at once). Its partial edit (actor.h + 2 units) then failed the scenario's
+  remaining checks (5 FAIL lines follow from it). Every other group passed. Suspected cause, unconfirmed: src/symbols.h now includes
+  17 headers (master 12: records.h, njtex.h, result.h, hud.h, gfx.h), so the header rename rebuilds more units. To do: time the
+  apply on this branch vs master and fix the cause (or the rebuild), then rerun the full run.
