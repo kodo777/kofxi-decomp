@@ -1,17 +1,12 @@
 #include "symbols.h"
 
 extern int g_9ba790;
-extern void *g_9ba7d8;
 extern short g_3637e8;
 extern short g_3637d8;
 extern short g_3637e0;
-extern unsigned char g_9bad80[];
-extern unsigned char g_9bacf0[];
-extern unsigned char g_9bac60[];
-extern unsigned char g_9babe0[];
 extern unsigned char g_9baf70[];
 extern int g_9ba380[];
-extern void *time_msToTicks(int n);
+extern unsigned int time_msToTicks(unsigned int ms);
 
 /* result_initLoadTables 0x176CB0, 240 bytes */
 /* desc: Resets the demo load cursors and clears the per-resource state arrays. */

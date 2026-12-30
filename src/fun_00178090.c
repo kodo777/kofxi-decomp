@@ -1,8 +1,5 @@
 #include "symbols.h"
 
-extern unsigned char g_9bac60[];
-extern char g_9bacf0[];
-extern char g_9bad80[];
 extern int g_9ba380[];
 extern int g_9baf70[][3];
 extern void debug_nameStub(int *p);

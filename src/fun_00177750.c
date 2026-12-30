@@ -1,6 +1,5 @@
 #include "symbols.h"
 
-extern char g_9bad78[];
 extern int g_9ba7e0[];
 extern void *heap_arenaAlloc(void *, int);
 extern void heap_arenaFree(void *, void *);
@@ -32,17 +31,17 @@ int result_loadPackDirectory(void)
   h = FUN_00177750_inline();
   n = file_bytesToSectorsStub(2);
   sz1 = n << 11;
-  p = (unsigned short *) heap_arenaAlloc(g_9bad78, sz1);
+  p = (unsigned short *) heap_arenaAlloc(&g_9bad78, sz1);
   if (p != 0)
   {
     cnt = 0;
     mem_setBlocks32(p, cnt, sz1 >> 5);
     file_readSectorsStub(h, n, p);
     cnt = *p;
-    heap_arenaFree(g_9bad78, p);
+    heap_arenaFree(&g_9bad78, p);
     n2 = file_bytesToSectorsStub((cnt * 12) + 4);
     sz2 = n2 << 11;
-    q = (int *) heap_arenaAlloc(g_9bad78, sz2);
+    q = (int *) heap_arenaAlloc(&g_9bad78, sz2);
     if (q != 0)
     {
       mem_setBlocks32(q, 0, sz2 >> 5);
@@ -56,7 +55,7 @@ int result_loadPackDirectory(void)
         g_9ba7e0[i * 2] = b[i * 3];
       }
 
-      heap_arenaFree(g_9bad78, q);
+      heap_arenaFree(&g_9bad78, q);
       return h;
     }
     return 0;

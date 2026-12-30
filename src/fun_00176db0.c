@@ -18,9 +18,6 @@ typedef struct {
 } Res176db0;
 
 extern void *g_9baf68;
-extern void *g_9ba780;
-extern void *g_9ba7a8;
-extern int g_9bad78[12];
 extern void *heap_arenaAlloc(void *pool, unsigned int size);
 extern void FUN_001a5130(void *pool, void *mem, int size);
 extern int file_loadDataFile(char *name, void *buf, int size);
@@ -93,20 +90,20 @@ void result_loadResource(char *arg)
     if (!g_9ba780) {
         return;
     }
-    FUN_001a5130(g_9bad78, g_9ba780, size);
+    FUN_001a5130(&g_9bad78, g_9ba780, size);
     if (result_hasClearResGroup(kind)) {
         x = result_getClearResGroupId(kind, no);
         file_resetLoadStatus();
         file_loadResGroupStub(g_3dd858, x, 3);
     }
-    buf = heap_arenaAlloc(g_9bad78, size);
+    buf = heap_arenaAlloc(&g_9bad78, size);
     if (g_flagTbl[kind]) {
         n = file_loadDataFile(name, buf, size);
     } else {
         n = file_loadDataSync(name, (int)buf);
     }
-    heap_arenaResize(g_9bad78, (unsigned int)buf, n);
-    heap_arenaSplitPack(g_9bad78, (unsigned int *)buf);
+    heap_arenaResize(&g_9bad78, (unsigned int)buf, n);
+    heap_arenaSplitPack(&g_9bad78, (unsigned int *)buf);
     file_setPackSlot(0, (int)buf);
     g_9baf68 = (void *)file_getPackEntry(0, 0);
 }

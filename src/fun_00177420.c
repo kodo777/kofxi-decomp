@@ -1,7 +1,6 @@
 #include "symbols.h"
 extern void FUN_001775a0(int);
 
-extern int g_9bad78;
 extern int g_9ba380[];
 extern short result_getNextReadIndex(int);
 extern void heap_getArenaFreeStats(int *, int *, unsigned *);

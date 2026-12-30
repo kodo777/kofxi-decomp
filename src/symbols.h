@@ -15,6 +15,7 @@
 #include "actor.h"
 #include "discfile.h"
 #include "padslot.h"
+#include "result.h"
 typedef void (*SceneFn)(int);
 
 /* scene state (bss) */

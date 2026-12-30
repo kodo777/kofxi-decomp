@@ -1,6 +1,5 @@
 #include "symbols.h"
 
-extern int g_9bad78;
 extern void heap_arenaFree(int *id, unsigned addr);
 
 /* result_freeHeapPtr 0x1769B0, 64 bytes */

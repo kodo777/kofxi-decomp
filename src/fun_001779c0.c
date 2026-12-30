@@ -2,10 +2,8 @@
 
 typedef struct { int a; int cnt; unsigned flags; } Slot;
 extern Slot g_9baf70[];
-extern unsigned char g_9bac60[];
 extern short g_3637e0;
 extern unsigned short g_9ba7c8;
-extern unsigned g_9ba7d8;
 extern char result_allocVtransBuffer(unsigned short);
 extern void result_loadVtransTexture(Slot *);
 extern void result_freeHeapPtr(void *);

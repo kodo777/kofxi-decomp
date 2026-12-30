@@ -2,10 +2,7 @@
 
 extern short g_3637d8;
 extern short g_3637f0;
-extern unsigned char g_9bac60[];
-extern char g_9bacf0[];
 extern int g_9ba380[];
-extern int g_9bad78;
 extern void heap_arenaFree(int *id, unsigned addr);
 
 /* result_onUnpackDone 0x1774e0, 192 bytes */

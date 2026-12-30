@@ -1,8 +1,6 @@
 #include "symbols.h"
 
-extern char g_9bacf0[];
 extern int g_9baf70[][3];
-extern int g_9bad78;
 extern int heap_arenaAlloc(void *, int);
 
 #pragma push

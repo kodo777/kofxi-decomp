@@ -20,11 +20,6 @@ extern ResHead1775a0 *g_9baf68;
 extern void *g_9ba380[128];
 extern void *g_9ba580[128];
 extern short g_3637d8;
-extern unsigned char g_9bac60[128];
-extern char g_9bad80[128];
-extern int g_9bad78[12];
-extern char g_9bacf0[128];
-extern int g_9ba7d8;
 extern void *file_createUnpackLzTask(void *packed, int budget, void *pool, void (*done)(void));
 
 /* FUN_001775a0 0x1775A0, 432 bytes */
@@ -58,7 +53,7 @@ void FUN_001775a0(short i)
             }
         }
         if (!g_9ba580[i]) {
-            g_9ba580[i] = file_createUnpackLzTask(g_9ba380[i], g_9ba7d8, g_9bad78, result_onUnpackDone);
+            g_9ba580[i] = file_createUnpackLzTask(g_9ba380[i], g_9ba7d8, &g_9bad78, result_onUnpackDone);
             if (g_9ba580[i]) {
                 g_9bacf0[i] = 1;
                 g_9bac60[i] |= 0x10;

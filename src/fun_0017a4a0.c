@@ -1,6 +1,5 @@
 #include "symbols.h"
 
-extern unsigned char g_9bac60[];
 extern int g_9baf70[][3];
 
 /* result_cmdSetResFlag4 0x17A4A0, 96 bytes */

@@ -1,14 +1,9 @@
 #include "symbols.h"
 
-extern unsigned g_9ba7d8;
 extern char g_9ba788;
-extern int g_9ba7a8;
-extern int g_9ba780;
-extern char g_9bad78[];
 extern int g_9bace0;
 extern int g_9ba790;
 extern short g_9bad70;
-extern signed char g_3dd830[];
 extern short g_3637d8;
 extern short g_3637e0;
 extern short g_3637e8;
@@ -71,8 +66,8 @@ void result_clearTask(int *arg)
         }
     }
     if (g_9ba780) {
-        heap_arenaClear(g_9bad78);
-        pool_freeBlockCoalesce((void *) g_9ba780);
+        heap_arenaClear(&g_9bad78);
+        pool_freeBlockCoalesce(g_9ba780);
         g_9ba780 = 0;
     }
     if (result_usesClearMesData(*(unsigned char *) &g_9bad70)) {

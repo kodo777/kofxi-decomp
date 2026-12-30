@@ -1,9 +1,6 @@
 #include "symbols.h"
 
 extern short g_9ba7d0;
-extern unsigned char g_9bac60[];
-extern char g_9babe0[];
-extern char g_9bacf0[];
 extern int g_9baf70[][3];
 
 /* result_getNextVtransIndex 0x177BA0, 288 bytes */
