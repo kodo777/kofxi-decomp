@@ -4,11 +4,10 @@ Functions matched by the permuter (or noted below) whose C still has permuter ar
 byte-identical (`fn.py check UNIT`, `make verify` MATCH), worst first; an artifact the compiler needs stays with a comment
 saying why, and the function gets a `/* permclean: what was tried, what stayed */` comment so it is listed as done.
 
-84 functions: 48 with artifacts, 3 done, 33 with none found.
+84 functions: 47 with artifacts, 4 done, 33 with none found.
 
 | addr | function | unit | matched | score | artifacts (kind: source lines) |
 |---|---|---|---|---|---|
-| 0x205250 | FUN_00205250 | fun_00205250 | permuter b14d75292 2026-11-13 | 29 | alias name: 13,14,20,33,36,37,37,38,40; do/while(0): 32 |
 | 0x14B730 | FUN_0014b730 | fun_0014b730 | permuter f9b600d9d 2026-12-15 | 24 | alias name: 15,24,25,30,31,38,39,43 |
 | 0x18A630 | side_getShiftMember | fun_0018a630 | permuter d2be0f165 2026-11-13 | 24 | alias name: 12,14,19,22,33,34,43,44 |
 | 0x20E990 | FUN_0020e990 | fun_0020e990 | permuter 8aa9416d4 2026-12-09 | 24 | alias name: 17,20,34,35,45,46,50,51 |
@@ -64,7 +63,8 @@ saying why, and the function gets a `/* permclean: what was tried, what stayed *
 | 0x147040 | bullet_cmdJumpIfOwnerXCrossed | fun_00147040 | the permuter aliases (new_var = obj, obj + (new_var2 = 4)) were not load-bearing: plain C, byte-identical |
 | 0x155A10 | task_initPool | fun_00155a10 | the loop alias was not load-bearing; the two copies of b (q = p = b) and the unused result of mem_setWords are: without them the stores fold back to absolute g_92f7c0 addresses and b leaves s0 (86.8-88.0%) |
 | 0x1761C0 | side_pushDamageRecord | fun_001761c0 | the loop aliases (new_var = g, new_var2 = i) were not load-bearing; the byte arithmetic for d is: d = &g->r[n] gives addu a2,v1,a2 for the target's addu a2,a2,v1 |
+| 0x205250 | FUN_00205250 | fun_00205250 | the aliases (new_var, new_var2), the ^= 0 store, the do/while(0), the if/else with identical arms and the inline helper call removed (address formed as in FUN_002054b0, store as in FUN_002052e0); kept: nothing |
 
 ## No artifact found
 
-0x141280 com_checkJumpOpDone, 0x1462A0 bullet_cmdUpdateHomingToActor, 0x147F90 bullet_cmdJumpIfActorMemberValue, 0x1491E0 FUN_001491e0, 0x14D900 snd_resolveSeRandomGroup2From3, 0x1645E0 bullet_transferToSide, 0x16A220 pad_feedSlotCommand, 0x171810 FUN_00171810, 0x17D830 side_collectMemberStateRequests, 0x17F2D0 FUN_0017f2d0, 0x187E30 FUN_00187e30, 0x188A00 actor_checkAirJump, 0x18B7C0 side_updateTeamId, 0x18C4D0 actor_calcAttackParam9Loss, 0x18E810 FUN_0018e810, 0x194E70 actor_boxCheckFlag10, 0x194F10 actor_boxCheckFlag04, 0x1963B0 actor_boxCheckParam4On, 0x196F10 actor_recordHitPoint, 0x19D050 actor_setEntry100Type40Dur0, 0x1A44B0 file_decompressLzChunk, 0x2076F0 FUN_002076f0, 0x20A6F0 FUN_0020a6f0, 0x20BA90 FUN_0020ba90, 0x308520 stage_allocTextureBuffers, 0x30B260 stage_buildViewMatrices, 0x30BCC0 FUN_0030bcc0, 0x311090 scene_GamePlayStartBgm, 0x31E590 gfx_flushDrawQueue, 0x32A250 FUN_0032a250, 0x32C610 obj_scriptOpJumpIfPlayerCrossedX, 0x351510 net_resolveColorClash, 0x352F40 scene_ChallengeSelectDetailTask
+0x141280 com_checkJumpOpDone, 0x1462A0 bullet_cmdUpdateHomingToActor, 0x147F90 bullet_cmdJumpIfActorMemberValue, 0x1491E0 FUN_001491e0, 0x14D900 snd_resolveSeRandomGroup2From3, 0x1645E0 bullet_transferToSide, 0x16A220 pad_feedSlotCommand, 0x171810 FUN_00171810, 0x17D830 side_collectMemberStateRequests, 0x17F2D0 actor_resolveContactLinksTask, 0x187E30 FUN_00187e30, 0x188A00 actor_checkAirJump, 0x18B7C0 side_updateTeamId, 0x18C4D0 actor_calcAttackParam9Loss, 0x18E810 file_loadCharResStep, 0x194E70 actor_boxCheckFlag10, 0x194F10 actor_boxCheckFlag04, 0x1963B0 actor_boxCheckParam4On, 0x196F10 actor_recordHitPoint, 0x19D050 actor_setEntry100Type40Dur0, 0x1A44B0 file_decompressLzChunk, 0x2076F0 FUN_002076f0, 0x20A6F0 FUN_0020a6f0, 0x20BA90 FUN_0020ba90, 0x308520 stage_allocTextureBuffers, 0x30B260 stage_buildViewMatrices, 0x30BCC0 FUN_0030bcc0, 0x311090 scene_GamePlayStartBgm, 0x31E590 gfx_flushDrawQueue, 0x32A250 FUN_0032a250, 0x32C610 obj_scriptOpJumpIfPlayerCrossedX, 0x351510 net_resolveColorClash, 0x352F40 scene_ChallengeSelectDetailTask
