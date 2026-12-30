@@ -17,6 +17,8 @@
 #include "padslot.h"
 #include "njtex.h"
 #include "result.h"
+#include "hud.h"
+#include "gfx.h"
 typedef void (*SceneFn)(int);
 
 /* scene state (bss) */
@@ -125,7 +127,7 @@ int director_spriteStopChild(void *p);          /* 0x328240 */
 void FUN_00204890(void);
 void FUN_00204490(void);
 void stage_requestDraw(void);
-char *director_createCtrlTask(int a, int b, int c);  /* 0x323890 */
+Task *director_createCtrlTask(int a, int b, int c);  /* 0x323890 */
 
 /* entry pool (task_initPool) */
 typedef struct Ent { char pad[0x22]; char f22; char pad2[0x34 - 0x23]; } Ent;
@@ -567,7 +569,6 @@ extern unsigned char g_92ef50; /* 0x92EF50 */
 extern volatile signed char g_9bdb4e; /* 0x9BDB4E */
 extern ListNode *g_listHead2; /* 0x1D347AC */
 extern ListNode g_listPool2[]; /* 0x1D351C0 */
-extern short g_9bda60; /* 0x9BDA60 */
 extern int g_362fd0[]; /* 0x362FD0 */
 extern int g_1d33a20[32];            /* 0x1D33A20 */
 extern int g_1d33aa0[32];            /* 0x1D33AA0 */
@@ -895,9 +896,6 @@ extern void FUN_00103f78(float, void *, void *);
 extern void FUN_00103e80(float, void *, void *);
 extern void stage_getScaledNodePos(char *, char *);
 extern char s_35c960[], s_35d470[], s_3642b0[];
-extern float g_9bc8a0, g_9bc8a4, g_9bc8a8, g_9bc8ac, g_9bc8b0, g_9bc8b4, g_9bc8b8, g_9bc8bc;
-extern float g_9bc8c0, g_9bc8c4, g_9bc8c8, g_9bc8cc, g_9bc8d0, g_9bc8d4;
-extern short g_9bc8dc;
 extern short g_9b4482, g_9b4484, g_9b4486, g_9b4488;
 extern unsigned short FUN_003250e0(int, unsigned short);
 extern void FUN_00323c60(float *, short, short, float, short, short, unsigned short, unsigned short, int, unsigned short);
@@ -909,7 +907,7 @@ extern void FUN_0031b310(void *, int, int, int);
 extern void FUN_0031f4c0(void);
 extern char s_366118[], s_366120[], s_366128[], s_366130[]; /* 0x366118.. */
 extern char g_364c70[][8];   /* 0x364C70 */
-extern char s_3de8c8[], s_3de8d0[], s_3de8d8[];
+extern char s_3de8c8[], s_3de8d0[], s_3de8d8[];   /* "%02d", "%03d", "%08d" */
 extern int g_9bda10;         /* 0x9BDA10 */
 /* scene input handler (0x154AB0) */
 extern int  pad_checkPauseRequest(int);        /* 0x1745F0 */

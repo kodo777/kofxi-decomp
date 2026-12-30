@@ -137,7 +137,7 @@ int challenge_updateDummy(Obj *o)
         if (g_9bda70 & 0x3f) {
             i = g_9e9720 ^ 1;
             if (*(int *)((char *)&g_sides[0].w100[0] + i * 0x248) == 0 &&
-                *(int *)((char *)&g_sides[0].w100[1] + i * 0x248) == 0 && g_9bda60 > 1) {
+                *(int *)((char *)&g_sides[0].w100[1] + i * 0x248) == 0 && g_9bda60.seconds > 1) {
                 pad_feedSlotCommand(s0, 54, 4096, 1);
             }
         }

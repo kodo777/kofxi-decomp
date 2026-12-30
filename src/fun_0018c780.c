@@ -1,7 +1,5 @@
 /* shared declarations renamed out of the way: this unit keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define mem_setBytes mem_setBytes_shared_h
-#define actor_getDamageLevel actor_getDamageLevel_shared_h
-#define FUN_00190dd0 FUN_00190dd0_shared_h
 #define side_addI44 side_addI44_shared_h
 #define actor_calcAttackDamage actor_calcAttackDamage_shared_h
 #define FUN_0018c600 FUN_0018c600_shared_h
@@ -9,8 +7,6 @@
 #define side_getMemberActor side_getMemberActor_shared_h
 #include "symbols.h"
 #undef mem_setBytes
-#undef actor_getDamageLevel
-#undef FUN_00190dd0
 #undef side_addI44
 #undef actor_calcAttackDamage
 #undef FUN_0018c600
@@ -62,8 +58,6 @@ typedef struct Ftr18c780 {
 int actor_getDamageSourceId(Ftr18c780 *p);
 short actor_getAttackParam(unsigned short chr, unsigned short r, int n);
 void mem_setBytes(void *p, int c, int n);
-int actor_getDamageLevel(int dmg);
-short FUN_00190dd0(unsigned int id, unsigned int n);
 void side_addI44(unsigned int port, unsigned int n);
 void side_pushDamageRecord(int port, void *hit);
 void training_guarded(int side);

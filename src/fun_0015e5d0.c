@@ -65,20 +65,20 @@ void scene_WinQuoteCalcSideBonus(int side)
             g_9b4150.w14 = 0;
         }
         g_9b4150.w10 = *((char *)&g_sides[0].pad1d0[0x72] + side * 0x248) * 100000;
-        if (g_9bda60 >= 90) {
+        if (g_9bda60.seconds >= 90) {
             mul = 1000;
-        } else if (g_9bda60 >= 80) {
+        } else if (g_9bda60.seconds >= 80) {
             mul = 600;
-        } else if (g_9bda60 >= 60) {
+        } else if (g_9bda60.seconds >= 60) {
             mul = 400;
-        } else if (g_9bda60 >= 40) {
+        } else if (g_9bda60.seconds >= 40) {
             mul = 300;
-        } else if (g_9bda60 >= 20) {
+        } else if (g_9bda60.seconds >= 20) {
             mul = 2000;
-        } else if (g_9bda60 >= 0) {
+        } else if (g_9bda60.seconds >= 0) {
             mul = 100;
         }
-        g_9b4150.w0c = g_9bda60 * mul;
+        g_9b4150.w0c = g_9bda60.seconds * mul;
     }
     g_9b4150.w18 = g_9b4150.w0c + (g_9b4150.w10 + (g_9b4150.w08 + g_9b4150.w14));
     if (g_9b4148 == 0) {

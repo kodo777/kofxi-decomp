@@ -6,7 +6,6 @@ extern char s_403618[];
 extern int g_9bda40;
 extern unsigned char g_9bda50;
 extern unsigned char g_9b4820;
-extern short g_9bda68;
 extern unsigned char g_9bdb10;
 extern void side_applyPendingTaskStates(int);
 extern void FUN_003112f0(void);
@@ -40,7 +39,7 @@ void scene_GamePlayRoundResultLoop(int arg0)
         unsigned char c;
         *(int *)(p + 0x4c) = *(int *)(p + 0x44);
         if ((g_9bdb10 & 3) != 3) {
-            *(int *)(p + 0x244) += g_9bda68;
+            *(int *)(p + 0x244) += g_9bda60.frameCount;
             *(signed char *)(p + 0x242) += 1;
         }
         c = p[5];

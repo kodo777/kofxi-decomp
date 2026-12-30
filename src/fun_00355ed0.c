@@ -2,8 +2,6 @@
 #include "challenge.h"
 #include "scene.h"
 
-extern short g_9bda62;
-extern short g_9bda64;
 extern int side_getPointActorByIndex(int);
 
 /* challenge_judgeFoeSideFlag100 0x355ED0, 304 bytes */
@@ -18,8 +16,8 @@ int challenge_judgeFoeSideFlag100(void)
         (*(int *)&g_challenge.flags) |= 0x40;
         (*(int *)&g_challenge.w18) = 7;
         g_challenge.h3a = -1;
-        g_9bda64 = -1;
-        g_9bda62 = -1;
+        g_9bda60.framesPerSec = -1;
+        g_9bda60.frames = -1;
         (*(int *)&g_challenge.w24) = 0;
         (*(unsigned char *)&g_challenge.step) += 1;
         break;

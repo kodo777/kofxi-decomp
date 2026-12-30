@@ -4,34 +4,20 @@
    Lerp operand orders x0+d*frac, frac*d+x0, d*frac+x0 all give the same madd.s. */
 #include "symbols.h"
 
-typedef struct GV {
-    float x, y, z;
-    unsigned int c;
-} GV;
 
-typedef struct GF { float f; char pad[0x7c]; } GF;
-typedef struct GH { unsigned short h; char pad[0x7e]; } GH;
-
-extern GF g_bc9_0[];
-extern GF g_bc9_1[];
-extern GF g_bc9_2[];
-extern GF g_bc9_4[];
-extern GF g_bc9_6[];
-extern GH g_bc9_s[];
 extern unsigned int D_364D20[];
 extern unsigned int D_364D24[];
-extern void FUN_00304b30(GV *v, int n, int m);
 
 /* FUN_0018feb0 0x18FEB0, 528 bytes */
 #pragma push
 #pragma opt_dead_assignments off
 void FUN_0018feb0(int i)
 {
-  GV v[8];
+  PolyVtx v[8];
   int t = g_sides[i].i3c;
   int idx = t / 112;
-  float x0 = g_bc9_0[i].f;
-  float x1 = g_bc9_6[i].f;
+  float x0 = g_bc7_0[i].gauge[1].v[0].x;
+  float x1 = g_bc7_0[i].gauge[1].v[2].x;
   float xm;
   float y0;
   float y1;
@@ -47,8 +33,8 @@ void FUN_0018feb0(int i)
   v[3].x = xm;
   v[4].x = xm;
   v[5].x = xm;
-  v[0].y = g_bc9_1[i].f;
-  y1 = g_bc9_4[i].f;
+  v[0].y = g_bc7_0[i].gauge[1].v[0].y;
+  y1 = g_bc7_0[i].gauge[1].v[1].y;
   v[1].y = y1;
   if (g_9cb280 == 1)
   {
@@ -56,7 +42,7 @@ void FUN_0018feb0(int i)
   }
   y0 = v[0].y;
   y1 = v[1].y;
-  z = g_bc9_2[i].f;
+  z = g_bc7_0[i].gauge[1].v[0].z;
   v[2].y = y0;
   v[3].y = y1;
   v[4].y = y0;
@@ -76,19 +62,19 @@ void FUN_0018feb0(int i)
     idx = 4;
   }
   c1 = D_364D24[idx];
-  h = g_bc9_s[i].h << 24;
-  v[0].c = c1 | h;
-  v[1].c = v[0].c;
-  v[2].c = v[0].c;
-  v[3].c = v[0].c;
-  v[4].c = D_364D20[idx];
+  h = g_bc7_0[i].gauge[1].alpha << 24;
+  v[0].col = c1 | h;
+  v[1].col = v[0].col;
+  v[2].col = v[0].col;
+  v[3].col = v[0].col;
+  v[4].col = D_364D20[idx];
   if (idx != 0)
   {
-    v[4].c |= h;
+    v[4].col |= h;
   }
-  v[5].c = v[4].c;
-  v[6].c = v[4].c;
-  v[7].c = v[4].c;
+  v[5].col = v[4].col;
+  v[6].col = v[4].col;
+  v[7].col = v[4].col;
   FUN_00304b30(v, 8, 1);
 }
 #pragma pop

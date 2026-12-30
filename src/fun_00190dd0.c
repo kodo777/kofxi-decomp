@@ -2,7 +2,7 @@
 
 
 /* FUN_00190dd0 0x190DD0, 352 bytes */
-signed char FUN_00190dd0(unsigned id, signed char v)
+short FUN_00190dd0(unsigned id, int v)
 {
     signed char a[10] = { 0, 2, 8, 16, 32, 0, 3, 12, 24, 32 };
     signed char b[6] = { 0, 0, -1, 1, -2, 0 };

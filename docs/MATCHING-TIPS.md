@@ -373,3 +373,17 @@ Probe files compiled with mwccps2.exe through gap.sh (copies in build/scratch/pr
   long) gives the original code, including its register choice. A caller's `andi 0xff` / `dsll32 24 + dsra32 24` before a call is
   the callee's narrow parameter (result_hasClearResGroup(unsigned char) matches in the definition too); when the definition does
   not match with the narrow type (result_getClearResGroupId(char, char) shifted its registers), keep `int` and cast at the call.
+- **Separate scalar globals vs one object schedule differently** (types pass 0x18FCC0, 2026-12-30): hud_timerTask matches with the
+  round clock at 0x9BDA60 as `short[5]` or a 5-short struct, not as five `extern short`s at the same addresses (loads/stores are
+  reordered: CW lets accesses to distinct objects move past each other, not accesses into one object). A unit that needs a global
+  as one array/struct is evidence for the grouping; the other users then compile the same through members.
+- **Struct-array fields with two variable indices under `opt_addtogetherconstantpartsoftreeexpressions off`** (FUN_0018f8d0):
+  `g[side].m[idx].fld` CSEs the element base and uses the field offset in the load; the original folds each field into its own
+  `%hi/%lo(g+off)` constant. `*(float *)((char *)&g[0].m[0].fld + side * sizeof(S) + idx * sizeof(Q))` keeps the per-field
+  constants. With one constant index (FUN_0018fcc0) plain member access folds anyway.
+- **objdiff 100% is not enough when a relocation addend moves**: `lui/addiu %lo(g)` + `lbu 0x3C(v0)` and `%lo(g+0x3C)` + `lbu 0(v0)`
+  score 100% but the image differs; only fn.py check's "image bytes identical" (or make verify MATCH) counts.
+- **A callee's own parameter extension hides its declared width; the caller shows it**: FUN_00190dd0 (`signed char` param and
+  return) and actor_getDamageLevel (`short` param) re-extend in the callee, so the definition matches with `int` too, but their
+  caller only matches when it sees `int` parameters (no narrowing before the call) and a `short` return. Unify a prototype on
+  the caller's view, with a narrowing local in the definition (`short a = dmg;`).

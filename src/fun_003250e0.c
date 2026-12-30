@@ -7,7 +7,7 @@
 
 extern unsigned char g_9b4172, g_9b4173, g_9b4174;
 extern int g_9b4158, g_9b415c, g_9b4160, g_9b4164, g_9b4168, g_9b416c, g_9b4860;
-extern short g_9bda60, g_9bda62, g_415970, g_415978;
+extern short g_415970, g_415978;
 
 #define DIGIT(x, n) math_getDecimalDigit(x, n)
 
@@ -71,12 +71,12 @@ unsigned short FUN_003250e0(int id, unsigned short def) {
     SET(7, g_sides[1].b09 % 10 + 37)
     SET(8, g_sides[1].b09 / 10 % 10 + 37)
     case 9:
-        r = g_9bda60 % 10 + 21;
-        if (g_9bda62 < 0) r = 177;
+        r = g_9bda60.seconds % 10 + 21;
+        if (g_9bda60.frames < 0) r = 177;
         break;
     case 10:
-        r = g_9bda60 / 10 % 10 + 21;
-        if (g_9bda62 < 0) r = 176;
+        r = g_9bda60.seconds / 10 % 10 + 21;
+        if (g_9bda60.frames < 0) r = 176;
         break;
     MEMBER(11, 0, b28, 80, 121)
     MEMBER(12, 0, b29, 121, 128)

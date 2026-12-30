@@ -35,7 +35,6 @@ extern int actor_isAnimEnd(void *);
 extern void bullet_placeAtOwner(void *, void *);
 extern int side_getOpponentIndex(int);
 extern PEnt *side_getPointActorByIndex(int);
-extern short g_9bda60;
 
 /* fx_opWaitConditions 0x157120, 832 bytes */
 /* desc: script op: 16-bit mask of conditions and per-tick actions, advances when an end condition holds */
@@ -90,7 +89,7 @@ int fx_opWaitConditions(unsigned char *a, PObj *obj)
                 return 3;
             break;
         case 7:
-            if (g_9bda60 == 0)
+            if (g_9bda60.seconds == 0)
                 return 3;
             if (s2->b_4f0 & 0x80)
                 return 3;

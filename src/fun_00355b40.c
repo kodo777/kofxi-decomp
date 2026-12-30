@@ -1,8 +1,6 @@
 #include "symbols.h"
 #include "challenge.h"
 
-extern short g_9bda62;
-extern short g_9bda64;
 extern int side_judgeMatchWinner(void);
 
 /* challenge_judgeWinByTimeOver 0x355B40, 256 bytes */
@@ -16,9 +14,9 @@ int challenge_judgeWinByTimeOver(void)
         (*(unsigned char *)&g_challenge.step) = (*(unsigned char *)&g_challenge.step) + 1;
         break;
     case 1:
-        g_9bda60 = 99;
-        g_9bda64 = 90;
-        g_9bda62 = 90;
+        g_9bda60.seconds = 99;
+        g_9bda60.framesPerSec = 90;
+        g_9bda60.frames = 90;
         (*(unsigned char *)&g_challenge.step) = (*(unsigned char *)&g_challenge.step) + 1;
         break;
     case 2:

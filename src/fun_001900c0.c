@@ -1,30 +1,18 @@
 #include "symbols.h"
 
-typedef struct GV {
-    float x, y, z;
-    unsigned int c;
-} GV;
 
-typedef struct GF { float f; char pad[0x34]; } GF;
-typedef struct GS { short h; char pad[0x36]; } GS;
-typedef struct GB { unsigned char b; char pad[0x37]; } GB;
-
-extern GF g_bc11_0[], g_bc11_1[], g_bc11_2[], g_bc11_4[], g_bc11_6[];
-extern GS g_9bc912[];
-extern GB g_9bc914[];
-extern void FUN_00304b30(GV *v, int n, int m);
 
 /* FUN_001900c0 0x1900C0, 560 bytes */
 #pragma push
 #pragma opt_dead_assignments off
 void FUN_001900c0(int i)
 {
-    GV v[8];
+    PolyVtx v[8];
     int p = i * 0x248;
-    float x0 = g_bc11_0[i].f;
+    float x0 = g_bc11_0[i].v[0].x;
     short s = *(short *)((char *)&g_sides[0].member[0].stunGauge + p
                          + *((unsigned char *)&g_sides[0].b28 + p) * 0x20);
-    float x1 = g_bc11_6[i].f;
+    float x1 = g_bc11_0[i].v[2].x;
     float xm;
     float y0;
     float y1;
@@ -40,15 +28,15 @@ void FUN_001900c0(int i)
     v[3].x = xm;
     v[4].x = xm;
     v[5].x = xm;
-    v[0].y = g_bc11_1[i].f;
-    y1 = g_bc11_4[i].f;
+    v[0].y = g_bc11_0[i].v[0].y;
+    y1 = g_bc11_0[i].v[1].y;
     v[1].y = y1;
     if (g_9cb280 == 1) {
         v[1].y += 1.0f;
     }
     y0 = v[0].y;
     y1 = v[1].y;
-    z = g_bc11_2[i].f;
+    z = g_bc11_0[i].v[0].z;
     v[2].y = y0;
     v[3].y = y1;
     v[4].y = y0;
@@ -64,27 +52,27 @@ void FUN_001900c0(int i)
     v[6].z = z;
     v[7].z = z;
     if (s >= 37) {
-        g_9bc914[i].b = 0;
+        g_bc11_0[i].flashing = 0;
     }
     if (s < 29) {
-        g_9bc914[i].b = 1;
+        g_bc11_0[i].flashing = 1;
     }
-    if (g_9bc914[i].b != 0) {
-        if (++g_9bc912[i].h & 4) {
-            v[0].c = 0xffff0000;
+    if (g_bc11_0[i].flashing != 0) {
+        if (++g_bc11_0[i].blinkTimer & 4) {
+            v[0].col = 0xffff0000;
         } else {
-            v[0].c = 0xffffffff;
+            v[0].col = 0xffffffff;
         }
     } else {
-        v[0].c = 0xffff0000;
+        v[0].col = 0xffff0000;
     }
-    v[1].c = v[0].c;
-    v[2].c = v[0].c;
-    v[3].c = v[0].c;
-    v[4].c = 0;
-    v[5].c = v[4].c;
-    v[6].c = v[4].c;
-    v[7].c = v[4].c;
+    v[1].col = v[0].col;
+    v[2].col = v[0].col;
+    v[3].col = v[0].col;
+    v[4].col = 0;
+    v[5].col = v[4].col;
+    v[6].col = v[4].col;
+    v[7].col = v[4].col;
     FUN_00304b30(v, 8, 1);
 }
 #pragma pop

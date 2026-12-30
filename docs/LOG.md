@@ -2294,3 +2294,8 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   parameters where the callers' code shows them: result_loadPackDirectory(char *, int), result_getNextReadIndex(int),
   FUN_0019f390(int), file_loadResGroupStub(char *, char *, int), result_hasClearResGroup(unsigned char)); all rename-outs of the
   range gone. A concatenation of the 22 units compiles with CW (build/scratch only); the merge itself is the next step.
+- 2026-12-30: types pass for the layout-proven file 0x18FCC0-0x193970 (branch types-18fcc0, worktree): include/hud.h (HUD
+  geometry g_9bc8a0 / g_bc11_0 / g_bc7_0 / g_bc1_0, the round clock g_9bda60, the HUD task work areas) and include/gfx.h
+  (PolyVtx); director_createCtrlTask returns Task *; the HUD task functions take Task * and their prototypes are in funcs.h;
+  FUN_00190dd0 / actor_getDamageLevel prototypes taken from their caller. No rename-outs left in the 28 units; whole image
+  byte-identical after every step. Findings in docs/MATCHING-TIPS.md.

@@ -8,7 +8,7 @@ extern int math_compareOp(int a, int b, int op);
 int bullet_cmdJumpIfRoundTime(unsigned short *p, char *b)
 {
     unsigned short v = p[0];
-    if ((unsigned short)math_compareOp(g_9bda60, p[1], p[2])) {
+    if ((unsigned short)math_compareOp(g_9bda60.seconds, p[1], p[2])) {
         actor_requestScriptJump(b, v);
     }
     return 3;

@@ -826,22 +826,36 @@ int file_loadListStep(int *, int);                                              
 int scene_GamePlayLoadPackImagesStep(void);                                                                    /* 0x18F5F0 */
 int scene_GamePlayLoadPackImages(void);                                                                    /* 0x18F790 */
 void file_resetExtraBlocks(void);                                                                   /* 0x18F880 */
+void FUN_0018f8d0(int, int);                                                               /* 0x18F8D0 */
+void FUN_0018fcc0(int);                                                                    /* 0x18FCC0 */
+void FUN_0018feb0(int);                                                                    /* 0x18FEB0 */
+void FUN_001900c0(int);                                                                    /* 0x1900C0 */
+void hud_hpBarCtrlTask(Task *);                                                            /* 0x1902F0 */
+void hud_stockCtrlTask(Task *);                                                            /* 0x1905B0 */
 void hud_killStockCtrls(int);                                                                    /* 0x190C00 */
-void hud_sideGaugeBarsTask(int *);                                                                  /* 0x190C80 */
-void FUN_00190d20(int *);                                                                  /* 0x190D20 */
-int actor_getDamageLevel(short);                                                                   /* 0x190D70 */
-signed char FUN_00190dd0(unsigned int, signed char);                                       /* 0x190DD0 */
-void scene_GamePlayStartCtrlTask(void *);                                                                 /* 0x1917C0 */
-void hud_sideMessageTask(void *);                                                                 /* 0x1918C0 */
+void hud_sideGaugeBarsTask(Task *);                                                        /* 0x190C80 */
+void FUN_00190d20(Task *);                                                                 /* 0x190D20 */
+int actor_getDamageLevel(int);                                                             /* 0x190D70 */
+short FUN_00190dd0(unsigned int, int);                                                     /* 0x190DD0 */
+void hud_timerTask(Task *);                                                                /* 0x190F30 */
+void scene_GamePlayStartCtrlTask(Task *);                                                  /* 0x1917C0 */
+void hud_sideMessageTask(Task *);                                                          /* 0x1918C0 */
 void hud_showSideMsgFlag20(int);                                                                    /* 0x191B10 */
 void hud_showSideMsgFlag80(int);                                                                    /* 0x191B60 */
 void hud_showSideMsgFlag100(int);                                                                    /* 0x191BB0 */
 void hud_showSideMsgFlag4(int);                                                                    /* 0x191C00 */
+void hud_showSideMsgFlag8(Task *);                                                         /* 0x191C40 */
+void hud_showSideMsgFlag10(Task *);                                                        /* 0x191C70 */
+void hud_showSideMsgFlag1(Task *);                                                         /* 0x191CA0 */
+void hud_showSideMsgFlag2(Task *);                                                         /* 0x191CB0 */
+void hud_showSideMsgFlag40(Task *);                                                        /* 0x191CF0 */
 void FUN_00191d00(Task *);                                                                 /* 0x191D00 */
-void hud_koMessageTask(void *);                                                                 /* 0x191DD0 */
-void hud_roundWinnerTask(char *);                                                                 /* 0x192190 */
-void hud_syncComboTaskPause(void);                                                                   /* 0x1924D0 */
+void hud_koMessageTask(Task *);                                                            /* 0x191DD0 */
+void hud_roundWinnerTask(Task *);                                                          /* 0x192190 */
+void hud_syncComboTaskPause(HudCtrlWork *);                                                /* 0x1924D0 */
+void hud_hitComboTask(Task *);                                                             /* 0x192710 */
 int hud_isVersusMode(void);                                                                    /* 0x192D60 */
+void hud_sideInfoTask(Task *);                                                             /* 0x192DA0 */
 void hud_createAttractDemoCtrl(void);                                                                   /* 0x193970 */
 void FUN_00193980(int);                                                                    /* 0x193980 */
 void scene_Id30ALoop(int);                                                                    /* 0x193A30 */
@@ -1295,6 +1309,7 @@ int gfx_requestTexUploadStub(char *);                                           
 int gfx_queuePrim(char *, short);                                                           /* 0x3037C0 */
 void gfx_drawPrimQueue(void);                                                                   /* 0x303830 */
 void gfx_drawPrimCircle(float *);                                                                /* 0x303A30 */
+void FUN_00304b30(PolyVtx *, int, int);                                                    /* 0x304B30 */
 void gfx_setSpriteCornerColors(int *, int, int);                                                        /* 0x305060 */
 void pause_leaveCommandList(void);                                                                   /* 0x3058E0 */
 void pause_runPage(void);                                                                   /* 0x3059F0 */
