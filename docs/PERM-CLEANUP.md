@@ -4,12 +4,11 @@ Functions matched by the permuter (or noted below) whose C still has permuter ar
 byte-identical (`fn.py check UNIT`, `make verify` MATCH), worst first; an artifact the compiler needs stays with a comment
 saying why, and the function gets a `/* permclean: what was tried, what stayed */` comment so it is listed as done.
 
-84 functions: 41 with artifacts, 10 done, 33 with none found.
+84 functions: 40 with artifacts, 11 done, 33 with none found.
 
 | addr | function | unit | matched | score | artifacts (kind: source lines) |
 |---|---|---|---|---|---|
 | 0x20E990 | FUN_0020e990 | fun_0020e990 | permuter 8aa9416d4 2026-12-09 | 24 | alias name: 17,20,34,35,45,46,50,51 |
-| 0x20E500 | FUN_0020e500 | fun_0020e500 | permuter 9803aca1f 2026-11-13 | 18 | alias name: 10,15,17,35,51,52 |
 | 0x349A30 | net_listSelectLoop | fun_00349a30 | permuter bb9b6b4cf 2026-11-11 | 18 | alias name: 22,25,48,49,51,51 |
 | 0x167A00 | actor_checkCmdFlagMasks | fun_00167a00 | permuter 92e0730b0 2026-11-25 | 17 | alias name: 7,20; assignment inside an expression: 10,20,25; register keyword: 8,9 |
 | 0x161680 | FUN_00161680 | fun_00161680 | permuter 867a27bf9 2026-12-10 | 16 | alias name: 16,86,87,88; no-op arithmetic: 41,76 |
@@ -64,6 +63,7 @@ saying why, and the function gets a `/* permclean: what was tried, what stayed *
 | 0x1A0580 | fx_fixed88ToFloat | fun_001a0580 | removed the new_var2 assignment in the return, the new_var alias (now frac) and the redundant casts; kept: frac set in two steps (as one initializer or inline, the high byte is converted first: 18.5%) |
 | 0x205250 | FUN_00205250 | fun_00205250 | the aliases (new_var, new_var2), the ^= 0 store, the do/while(0), the if/else with identical arms and the inline helper call removed (address formed as in FUN_002054b0, store as in FUN_002052e0); kept: nothing |
 | 0x205390 | FUN_00205390 | fun_00205390 | the aliases (new_var, new_var2), the comma expression, the goto, the if/else with identical arms and the inline helper call removed (table read as g_menuCtx->tbl[a], store as in FUN_002052e0); kept: dst, the named store address (with the address formed inside the store, v and the address swap v1/a0, 99.0%) |
+| 0x20E500 | FUN_0020e500 | fun_0020e500 | removed the new_var alias, the no-op (mode == 4) * 0 and the if + do/while digit count (now a while); kept: entries (was new_var2), the typed copy of base: with a cast at the use the addu operands swap (99.9%) |
 
 ## No artifact found
 
