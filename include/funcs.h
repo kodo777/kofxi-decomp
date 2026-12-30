@@ -828,7 +828,7 @@ void hud_stockCtrlTask(Task *);                                                 
 void hud_killStockCtrls(int);                                                                    /* 0x190C00 */
 void hud_sideGaugeBarsTask(Task *);                                                        /* 0x190C80 */
 void FUN_00190d20(Task *);                                                                 /* 0x190D20 */
-int actor_getDamageLevel(short);                                                                   /* 0x190D70 */
+int actor_getDamageLevel(int);                                                             /* 0x190D70 */
 short FUN_00190dd0(unsigned int, int);                                                     /* 0x190DD0 */
 void hud_timerTask(Task *);                                                                /* 0x190F30 */
 void scene_GamePlayStartCtrlTask(Task *);                                                  /* 0x1917C0 */
