@@ -17,13 +17,12 @@ extern int g_1dfbe80;
 
 /* net_listSelectLoop 0x349A30, 368 bytes */
 /* desc: Selects a slot in a registered name list, opening name entry for an empty slot or the edit popup for a used one. */
+/* permclean: removed the new_var (0) and new_var2 (byte view of e, now e[].b[0x20]) aliases and the redundant & 0xFFFF and & 0xFF on the call results; kept: buttons, the 16-bit copy of pad (without it the second andi 0xffff is gone, 93.4%) */
 void net_listSelectLoop(void)
 {
-  int new_var;
   struct Ent34 *e;
   int pad;
-  unsigned char *new_var2;
-  unsigned short a1;
+  unsigned short buttons;  /* 16-bit copy of pad: forces the second andi 0xffff, into a1 */
   if (g_1dfbe88 == 1)
   {
     e = g_9bef90;
@@ -32,12 +31,12 @@ void net_listSelectLoop(void)
   {
     e = g_9bece0;
   }
-  pad = pad_readButtons(3, 2, 0) & 0xFFFF;
-  g_1de4378 = menu_moveCursorByTable(D_3d6f10, (unsigned char) g_1de4378, pad) & 0xFF;
-  a1 = pad;
-  if (a1 & 0x2000)
+  pad = pad_readButtons(3, 2, 0);
+  g_1de4378 = menu_moveCursorByTable(D_3d6f10, (unsigned char) g_1de4378, pad);
+  buttons = pad;
+  if (buttons & 0x2000)
   {
-    if ((*((unsigned short *) (&e[g_1de4378]))) == 0xFFFF)
+    if (*(unsigned short *)&e[g_1de4378] == 0xFFFF)
     {
       FUN_0014e3f0(0x126, 0);
       net_setPendingScene(net_listNameConfirmInit, net_listSelectRestoreCursor);
@@ -45,10 +44,8 @@ void net_listSelectLoop(void)
       net_startScreenExit(net_nameEntryInit);
       return;
     }
-    new_var2 = (unsigned char *) e;
-    new_var = 0;
     FUN_0014e3f0(0x126, 0);
-    if (new_var2[(g_1de4378 * 34) + 0x20] == new_var)
+    if (e[g_1de4378].b[0x20] == 0)
     {
       g_1de4378 = g_1de4378 + 0x14;
     }
@@ -58,8 +55,7 @@ void net_listSelectLoop(void)
     }
     FUN_002099d0(net_listEditLoop);
   }
-  else
-    if (a1 & 0x4000)
+  else if (buttons & 0x4000)
   {
     FUN_0014e3f0(0x13E, 0);
     net_startScreenExit(net_listMenuReturnInit);
