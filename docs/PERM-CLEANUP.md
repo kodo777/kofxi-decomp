@@ -4,12 +4,11 @@ Functions matched by the permuter (or noted below) whose C still has permuter ar
 byte-identical (`fn.py check UNIT`, `make verify` MATCH), worst first; an artifact the compiler needs stays with a comment
 saying why, and the function gets a `/* permclean: what was tried, what stayed */` comment so it is listed as done.
 
-84 functions: 39 with artifacts, 12 done, 33 with none found.
+84 functions: 38 with artifacts, 13 done, 33 with none found.
 
 | addr | function | unit | matched | score | artifacts (kind: source lines) |
 |---|---|---|---|---|---|
 | 0x20E990 | FUN_0020e990 | fun_0020e990 | permuter 8aa9416d4 2026-12-09 | 24 | alias name: 17,20,34,35,45,46,50,51 |
-| 0x167A00 | actor_checkCmdFlagMasks | fun_00167a00 | permuter 92e0730b0 2026-11-25 | 17 | alias name: 7,20; assignment inside an expression: 10,20,25; register keyword: 8,9 |
 | 0x161680 | FUN_00161680 | fun_00161680 | permuter 867a27bf9 2026-12-10 | 16 | alias name: 16,86,87,88; no-op arithmetic: 41,76 |
 | 0x1852A0 | side_checkPartnerCallRequest | fun_001852a0 | permuter 7e444861a 2026-11-05 | 12 | alias name: 9,12,13,18 |
 | 0x1854F0 | FUN_001854f0 | fun_001854f0 | permuter 41547c49f 2026-12-24 | 12 | alias name: 48,58,59; assignment inside an expression: 86 |
@@ -52,6 +51,7 @@ saying why, and the function gets a `/* permclean: what was tried, what stayed *
 
 | addr | function | unit | note |
 |---|---|---|---|
+| 0x167A00 | actor_checkCmdFlagMasks | fun_00167a00 | removed the new_var alias and register on both masks; kept: the assignments inside the two if conditions (as separate statements the andi 0xff of each mask before its tests is gone, 88.6%) |
 | 0x147040 | bullet_cmdJumpIfOwnerXCrossed | fun_00147040 | the permuter aliases (new_var = obj, obj + (new_var2 = 4)) were not load-bearing: plain C, byte-identical |
 | 0x1482E0 | bullet_cmdJumpIfActorSideMemberValue | fun_001482e0 | removed the new_var/new_var2 aliases, off and the reuse of i as a member offset (case 0 is now a sum of two s08 * fields); kept: ix through FUN_001482e0_inline in case 0, as in cases 1 and 2 (it forms the address of b29 first; as a plain * g_sides[i].b29 index the b29 and s08 addresses swap registers, 99.6%) |
 | 0x14B730 | FUN_0014b730 | fun_0014b730 | removed the new_var[2] aliases (now file and fc itself), the empty statement and the redundant casts of a; kept: a & 0xffff (without it the andi 0xffff is gone, 98.2%) and slot, the int copy of second (without it the slot is masked again at each use and the s registers move, 97.1%) |
