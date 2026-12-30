@@ -570,7 +570,6 @@ extern unsigned char g_92ef50; /* 0x92EF50 */
 extern volatile signed char g_9bdb4e; /* 0x9BDB4E */
 extern ListNode *g_listHead2; /* 0x1D347AC */
 extern ListNode g_listPool2[]; /* 0x1D351C0 */
-extern short g_9bda60; /* 0x9BDA60 */
 extern int g_362fd0[]; /* 0x362FD0 */
 extern int g_1d33a20[32];            /* 0x1D33A20 */
 extern int g_1d33aa0[32];            /* 0x1D33AA0 */

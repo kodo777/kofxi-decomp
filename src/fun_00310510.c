@@ -12,7 +12,7 @@ void scene_GamePlayAddWinBonus(int *p, int mul)
         p[0x5C / 4] += 0x493E0;
     }
     p[0x58 / 4] += 100000;
-    n = g_9bda60;
+    n = g_9bda60.seconds;
     if (n >= 90) {
         mul = 1000;
     } else if (n >= 80) {

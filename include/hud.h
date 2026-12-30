@@ -49,4 +49,18 @@ typedef struct HudSideBars {
 extern HudSideGauges g_bc7_0[4]; /* 0x9BC9C0, 0x200 bytes up to g_bc1_0 */
 extern HudSideBars g_bc1_0[4];   /* 0x9BCBC0, 0x300 bytes up to g_9bcec0 */
 
+/* 0x9BDA60 the round clock (10 bytes): hud_timerTask counts it down while the round runs (g_1d4d918 & 4) and copies the
+   seconds to g_415c60; set up by FUN_0030da70/FUN_0030e8c0 at round start (99 s, framesPerSec by the speed option,
+   -1 = no time limit) */
+typedef struct RoundClock {
+    short seconds;        /* 0x0 seconds left; at <= 10 the timer blinks (confirmed: hud_timerTask) */
+    short frames;         /* 0x2 frames left in this second, < 0 = clock stopped (confirmed: hud_timerTask) */
+    short framesPerSec;   /* 0x4 reload value of frames: 54..134 by option, -1 none (confirmed) */
+    short prevSeconds;    /* 0x6 seconds at the start of the frame (confirmed: hud_timerTask restarts its animation
+                             when they differ) */
+    short frameCount;     /* 0x8 frames run while the clock is counting (confirmed: ++ in hud_timerTask; FUN_0019ef10
+                             tests < 10801) */
+} RoundClock;
+extern RoundClock g_9bda60;
+
 #endif

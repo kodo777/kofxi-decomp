@@ -99,7 +99,6 @@ typedef struct ActorI {
 
 extern int g_1dc0398;
 extern unsigned char g_9bda50;
-extern short g_9bda62, g_9bda64, g_9bda66, g_9bda68;
 extern int g_9ba1f8;
 extern unsigned char g_9bda90[];
 extern unsigned char g_9bb830[];
@@ -170,31 +169,31 @@ void FUN_0030da70(int arg)
     stage_createTasks();
     cam_resetScroll();
     g_9bda50 = 3;
-    g_9bda60 = 99;
-    g_9bda66 = 0;
-    g_9bda68 = 0;
+    g_9bda60.seconds = 99;
+    g_9bda60.prevSeconds = 0;
+    g_9bda60.frameCount = 0;
     if (g_gameMode == 8)
         g_1dde8d0 = 0;
 
     if (g_settings.arcadeMode == 1) {
         switch (g_gameOpts.o2) {
-        case 0: g_9bda64 = 126; g_9bda62 = 126; break;
-        case 1: g_9bda64 = 108; g_9bda62 = 108; break;
+        case 0: g_9bda60.framesPerSec = 126; g_9bda60.frames = 126; break;
+        case 1: g_9bda60.framesPerSec = 108; g_9bda60.frames = 108; break;
         default:
-        case 2: g_9bda64 = 90; g_9bda62 = 90; break;
-        case 3: g_9bda64 = 72; g_9bda62 = 72; break;
-        case 4: g_9bda64 = 54; g_9bda62 = 54; break;
-        case 5: g_9bda64 = -1; g_9bda62 = -1; break;
+        case 2: g_9bda60.framesPerSec = 90; g_9bda60.frames = 90; break;
+        case 3: g_9bda60.framesPerSec = 72; g_9bda60.frames = 72; break;
+        case 4: g_9bda60.framesPerSec = 54; g_9bda60.frames = 54; break;
+        case 5: g_9bda60.framesPerSec = -1; g_9bda60.frames = -1; break;
         }
     } else {
         switch (g_gameOpts.o2) {
-        case 0: g_9bda64 = 134; g_9bda62 = 134; break;
-        case 1: g_9bda64 = 126; g_9bda62 = 126; break;
+        case 0: g_9bda60.framesPerSec = 134; g_9bda60.frames = 134; break;
+        case 1: g_9bda60.framesPerSec = 126; g_9bda60.frames = 126; break;
         default:
-        case 2: g_9bda64 = 108; g_9bda62 = 108; break;
-        case 3: g_9bda64 = 90; g_9bda62 = 90; break;
-        case 4: g_9bda64 = 72; g_9bda62 = 72; break;
-        case 5: g_9bda64 = -1; g_9bda62 = -1; break;
+        case 2: g_9bda60.framesPerSec = 108; g_9bda60.frames = 108; break;
+        case 3: g_9bda60.framesPerSec = 90; g_9bda60.frames = 90; break;
+        case 4: g_9bda60.framesPerSec = 72; g_9bda60.frames = 72; break;
+        case 5: g_9bda60.framesPerSec = -1; g_9bda60.frames = -1; break;
         }
     }
 
@@ -202,31 +201,31 @@ void FUN_0030da70(int arg)
     case 8:
     case 14:
     case 6:
-        g_9bda64 = -1; g_9bda62 = -1;
+        g_9bda60.framesPerSec = -1; g_9bda60.frames = -1;
         break;
     case 7:
         if (g_challenge.h3a == -1) {
-            g_9bda60 = 99;
-            g_9bda64 = -1; g_9bda62 = -1;
+            g_9bda60.seconds = 99;
+            g_9bda60.framesPerSec = -1; g_9bda60.frames = -1;
         } else {
-            g_9bda60 = g_challenge.h3a;
-            g_9bda64 = 90; g_9bda62 = 90;
+            g_9bda60.seconds = g_challenge.h3a;
+            g_9bda60.framesPerSec = 90; g_9bda60.frames = 90;
         }
         break;
     case 13:
         if (g_settings.arcadeMode == 1) {
-            g_9bda64 = 90; g_9bda62 = 90;
+            g_9bda60.framesPerSec = 90; g_9bda60.frames = 90;
         } else {
-            g_9bda64 = 108; g_9bda62 = 108;
+            g_9bda60.framesPerSec = 108; g_9bda60.frames = 108;
         }
         break;
     }
 
     if (g_settings.opt3 == 0 && g_gameMode != 7 && g_sides[0].b05 != g_sides[1].b05) {
-        g_9bda64 = -1; g_9bda62 = -1;
+        g_9bda60.framesPerSec = -1; g_9bda60.frames = -1;
     }
     if (g_sceneId == 0x102) {
-        g_9bda64 = 90; g_9bda62 = 90;
+        g_9bda60.framesPerSec = 90; g_9bda60.frames = 90;
     }
     actor_resetDrawQueue();
     gfx_clearSpriteGroupQueue();

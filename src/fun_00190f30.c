@@ -1,21 +1,10 @@
 /* shared declarations renamed out of the way: this unit keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define g_1d4d918 g_1d4d918_shared_h
-#define g_9bdb10 g_9bdb10_shared_h
-#define g_9bda60 g_9bda60_shared_h
-#define g_415c60 g_415c60_shared_h
-#define g_9ba208 g_9ba208_shared_h
 #include "symbols.h"
-#undef g_1d4d918
-#undef g_9bdb10
-#undef g_9bda60
-#undef g_415c60
-#undef g_9ba208
 
 typedef struct {
     int unk[4];
     void *work;
 } Task190f30;
-extern unsigned int g_1d4d918;
 int director_isCtrlDone(int a, int b);
 void *side_getMemberField10(int side, int m);
 typedef struct {
@@ -40,10 +29,6 @@ typedef struct {
     char blink;
 } Timework190f30;
 extern unsigned char g_9bda50;
-extern unsigned char g_9bdb10;
-extern short g_9bda60[5];
-extern unsigned short g_415c60;
-extern unsigned int g_9ba208[];
 extern short g_9bd9b8;
 extern signed char g_9bcec8;
 extern unsigned char g_9bcec0;
@@ -139,28 +124,28 @@ void hud_timerTask(Task190f30 *t)
         s = 0;
     }
     w->angle = g_9bd9b8 + s;
-    g_9bda60[3] = g_9bda60[0];
+    g_9bda60.prevSeconds = g_9bda60.seconds;
     if (g_1d4d918 & 4) {
         if (!(g_1d4d918 & ~7)) {
-            if (g_9bda60[1] >= 0) {
-                g_9bda60[4]++;
-                if (!(g_9ba208[0] & 16)) {
-                    g_9bda60[1]--;
-                    if (g_9bda60[1] < 0) {
-                        g_9bda60[1] = g_9bda60[2];
-                        g_9bda60[0]--;
+            if (g_9bda60.frames >= 0) {
+                g_9bda60.frameCount++;
+                if (!(g_9ba208 & 16)) {
+                    g_9bda60.frames--;
+                    if (g_9bda60.frames < 0) {
+                        g_9bda60.frames = g_9bda60.framesPerSec;
+                        g_9bda60.seconds--;
                     }
-                    if (g_9bda60[0] < 0) {
+                    if (g_9bda60.seconds < 0) {
                         g_1d4d918 |= 0x40000;
-                        g_9bda60[0] = 0;
+                        g_9bda60.seconds = 0;
                     }
                 }
             }
         }
     }
-    g_415c60 = g_9bda60[0];
-    if (g_9bda60[3] != g_9bda60[0]) {
-        if (g_9bda60[0] <= 10) {
+    g_415c60 = g_9bda60.seconds;
+    if (g_9bda60.prevSeconds != g_9bda60.seconds) {
+        if (g_9bda60.seconds <= 10) {
             w->step = 32;
         } else {
             w->step = 16;
@@ -172,7 +157,7 @@ void hud_timerTask(Task190f30 *t)
         w->step = 1;
     case 1:
         if (director_isCtrlDone(37, 2)) {
-            if (g_9bda60[0] <= 10) {
+            if (g_9bda60.seconds <= 10) {
                 w->step = 32;
             } else {
                 w->step = 16;
@@ -180,7 +165,7 @@ void hud_timerTask(Task190f30 *t)
         }
         break;
     case 16:
-        if (g_9bda60[0] % 10 == 9) {
+        if (g_9bda60.seconds % 10 == 9) {
             director_createCtrlTask(39, 1, 2);
         } else {
             director_createCtrlTask(41, 1, 2);
@@ -189,7 +174,7 @@ void hud_timerTask(Task190f30 *t)
     case 17:
         break;
     case 32:
-        if (g_9bda60[0] % 10 == 9) {
+        if (g_9bda60.seconds % 10 == 9) {
             director_createCtrlTask(40, 1, 2);
         } else {
             director_createCtrlTask(42, 1, 2);
@@ -208,7 +193,7 @@ void hud_timerTask(Task190f30 *t)
     y = g_9bc8a0[0].y;
     hh = (g_9bc8a0[1].y - g_9bc8a0[0].y) / 2.0f;
     draw = 1;
-    if (g_9bda60[0] <= 10) {
+    if (g_9bda60.seconds <= 10) {
         if (!(g_1d4d918 & 0x10100)) {
             if (w->blink & 4) {
                 draw = 1;

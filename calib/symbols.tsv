@@ -733,9 +733,7 @@
 0x9baf70	g_9baf70	-
 0x1d347ac	g_listHead2	-
 0x1d351c0	g_listPool2	-
-0x9bda60	g_9bda60	-
-0x9bda62	g_9bda62	-
-0x9bda64	g_9bda64	-
+0x9bda60	g_9bda60	-	0xA
 0x362fd0	g_362fd0	-
 0x01DE4348	g_frameA	-
 0x009BE680	g_frameB	-
@@ -1795,7 +1793,6 @@
 0x35e930	D_35E930	-
 0x362cf4	g_362cf4	-
 0x362d34	g_362d34	-
-0x9bda68	g_9bda68	-
 0x9be4b0	g_9be4b0	-
 0x9be4b7	g_9be4b7	-
 0x9be4b8	g_9be4b8	-
@@ -2731,7 +2728,6 @@
 0x3d3ef8	g_3d3ef8	-
 0x9bcec8	g_9bcec8	-
 0x9bcec0	g_9bcec0	-
-0x9bda66	g_9bda66	-
 0x364ca0	g_364ca0	-
 0x3DD420	s_3dd420	-
 0x3d9810	g_3d9810	-
