@@ -17,4 +17,36 @@ typedef struct HudVec3 {
 extern HudVec3 g_9bc8a0[5];
 extern short g_9bc8dc;    /* 0x9BC8DC the timer sprite's b1c (FUN_00327240) (guess: its frame) */
 
+/* a HUD gauge sprite's screen quad (0x40 bytes): v[0] top-left (x, y, depth), v[1].y the bottom, v[2].x the right end
+   (FUN_0018fcc0/FUN_0018feb0/FUN_001900c0/FUN_0018f8d0 span their bar polygons over x = v[0].x .. v[2].x,
+   y = v[0].y .. v[1].y at depth v[0].z) (likely). */
+typedef struct HudQuad {
+    HudVec3 v[4];             /* 0x00 corners (FUN_0030f970 clears all four) (confirmed layout) */
+    float unk30[3];           /* 0x30 not read by any matched unit */
+    unsigned short alpha;     /* 0x3C << 24 = the polygon colour's alpha (confirmed: director_drawShape stores the sprite's
+                                 alpha byte; FUN_0018fcc0 lhu; FUN_0018f8d0 reads its low byte with lbu) */
+} HudQuad;
+
+/* the stun gauge's quad (0x38 bytes): corners as HudQuad, then the blink state FUN_001900c0 keeps */
+typedef struct HudStunQuad {
+    HudVec3 v[4];             /* 0x00 corners, as HudQuad.v */
+    short alpha;              /* 0x30 as HudQuad.alpha (likely: director_drawShape stores the sprite's alpha byte here) */
+    short blinkTimer;         /* 0x32 ++ every frame while flashing, bit 2 selects the colour (confirmed: FUN_001900c0) */
+    unsigned char flashing;   /* 0x34 1 when the stun value drops below 29, 0 from 37 up (confirmed: FUN_001900c0) */
+} HudStunQuad;
+
+extern HudStunQuad g_bc11_0[4];   /* 0x9BC8E0 per side: the stun gauge (FUN_001900c0) (likely); 0x38 * 4 up to g_bc7_0 */
+/* per side: the power gauge [0] (FUN_0018fcc0) and the skill gauge [1] (FUN_0018feb0) (likely) */
+typedef struct HudSideGauges {
+    HudQuad gauge[2];         /* 0x00 */
+} HudSideGauges;
+
+/* per side: one bar per team member, drawn by FUN_0018f8d0 (likely) */
+typedef struct HudSideBars {
+    HudQuad member[3];        /* 0x00 */
+} HudSideBars;
+
+extern HudSideGauges g_bc7_0[4]; /* 0x9BC9C0, 0x200 bytes up to g_bc1_0 */
+extern HudSideBars g_bc1_0[4];   /* 0x9BCBC0, 0x300 bytes up to g_9bcec0 */
+
 #endif

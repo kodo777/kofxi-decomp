@@ -21,22 +21,6 @@
 
 void FUN_0030f970(Task *t);
 typedef struct {
-    float x;
-    float y;
-    float z;
-} Vec30f970;
-typedef struct {
-    Vec30f970 v[4];
-    float f30[3];
-    short h30;
-} Quad30f970;
-typedef struct {
-    Vec30f970 v[4];
-    short h30;
-    short h32;
-    char b34;
-} Quadx30f970;
-typedef struct {
     char unk0[8];
     int i08;
     int i0c;
@@ -64,9 +48,6 @@ typedef struct {
     int i10;
 } Stock30f970;
 extern int g_1d4d918;
-extern Quadx30f970 g_bc11_0[4];
-extern Quad30f970 g_bc1_0[4][3];
-extern Quad30f970 g_bc7_0[4][2];
 extern unsigned char g_9b4820;
 void gfx_resetDepthCounters(void);
 void hud_timerTask(Task *t);
@@ -124,24 +105,24 @@ void FUN_0030f970(Task *t)
                 g_bc11_0[i].v[j].y = 0.0f;
                 g_bc11_0[i].v[j].z = 0.0f;
             }
-            g_bc11_0[i].h30 = 0;
-            g_bc11_0[i].h32 = 0;
-            g_bc11_0[i].b34 = 0;
+            g_bc11_0[i].alpha = 0;
+            g_bc11_0[i].blinkTimer = 0;
+            g_bc11_0[i].flashing = 0;
             for (j = 0; j < 3; j++) {
                 for (k = 0; k < 4; k++) {
-                    g_bc1_0[i][j].v[k].x = 0.0f;
-                    g_bc1_0[i][j].v[k].y = 0.0f;
-                    g_bc1_0[i][j].v[k].z = 0.0f;
+                    g_bc1_0[i].member[j].v[k].x = 0.0f;
+                    g_bc1_0[i].member[j].v[k].y = 0.0f;
+                    g_bc1_0[i].member[j].v[k].z = 0.0f;
                 }
-                g_bc1_0[i][j].h30 = 0;
+                g_bc1_0[i].member[j].alpha = 0;
             }
             for (j = 0; j < 2; j++) {
                 for (k = 0; k < 4; k++) {
-                    g_bc7_0[i][j].v[k].x = 0.0f;
-                    g_bc7_0[i][j].v[k].y = 0.0f;
-                    g_bc7_0[i][j].v[k].z = 0.0f;
+                    g_bc7_0[i].gauge[j].v[k].x = 0.0f;
+                    g_bc7_0[i].gauge[j].v[k].y = 0.0f;
+                    g_bc7_0[i].gauge[j].v[k].z = 0.0f;
                 }
-                g_bc7_0[i][j].h30 = 0;
+                g_bc7_0[i].gauge[j].alpha = 0;
             }
         }
         tk = task_create(hud_timerTask, s_4036b8, 66, 188, 0);

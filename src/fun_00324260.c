@@ -7,15 +7,13 @@ typedef struct { unsigned short f0; short f2; unsigned short f4; short pad6; int
 
 typedef struct { float x, y, z; int col; } Out324;
 
-#define DECL(n) extern float g_bc##n##_0, g_bc##n##_1, g_bc##n##_2, g_bc##n##_3, g_bc##n##_4, g_bc##n##_5, g_bc##n##_6, g_bc##n##_7, g_bc##n##_8, g_bc##n##_9, g_bc##n##_10, g_bc##n##_11; extern short g_bc##n##_s;
-DECL(1) DECL(2) DECL(3) DECL(4) DECL(5) DECL(6) DECL(7) DECL(8) DECL(9) DECL(10) DECL(11) DECL(12)
-
-#define CP(n) \
-    g_bc##n##_0 = q->v[0].x; g_bc##n##_1 = q->v[0].y; g_bc##n##_2 = q->v[0].z; \
-    g_bc##n##_3 = q->v[1].x; g_bc##n##_4 = q->v[1].y; g_bc##n##_5 = q->v[1].z; \
-    g_bc##n##_6 = q->v[2].x; g_bc##n##_7 = q->v[2].y; g_bc##n##_8 = q->v[2].z; \
-    g_bc##n##_9 = q->v[3].x; g_bc##n##_10 = q->v[3].y; g_bc##n##_11 = q->v[3].z; \
-    g_bc##n##_s = s->f1c;
+/* copy the quad and its alpha into a HUD geometry slot (include/hud.h) */
+#define CP(d) \
+    (d).v[0].x = q->v[0].x; (d).v[0].y = q->v[0].y; (d).v[0].z = q->v[0].z; \
+    (d).v[1].x = q->v[1].x; (d).v[1].y = q->v[1].y; (d).v[1].z = q->v[1].z; \
+    (d).v[2].x = q->v[2].x; (d).v[2].y = q->v[2].y; (d).v[2].z = q->v[2].z; \
+    (d).v[3].x = q->v[3].x; (d).v[3].y = q->v[3].y; (d).v[3].z = q->v[3].z; \
+    (d).alpha = s->f1c;
 
 extern short *director_getSpriteSlot(int a, int b);
 extern short *director_getCtrlSlot(int a, int b);
@@ -104,18 +102,18 @@ void director_drawShape(S324 *s)
     case 1:
         q->b8b = 1;
         switch (s->f2) {
-        case 1: CP(1) break;
-        case 2: CP(2) break;
-        case 3: CP(3) break;
-        case 4: CP(4) break;
-        case 5: CP(5) break;
-        case 6: CP(6) break;
-        case 7: CP(7) break;
-        case 8: CP(8) break;
-        case 9: CP(9) break;
-        case 10: CP(10) break;
-        case 11: CP(11) break;
-        case 12: CP(12) break;
+        case 1: CP(g_bc1_0[0].member[0]) break;
+        case 2: CP(g_bc1_0[0].member[1]) break;
+        case 3: CP(g_bc1_0[0].member[2]) break;
+        case 4: CP(g_bc1_0[1].member[0]) break;
+        case 5: CP(g_bc1_0[1].member[1]) break;
+        case 6: CP(g_bc1_0[1].member[2]) break;
+        case 7: CP(g_bc7_0[0].gauge[0]) break;
+        case 8: CP(g_bc7_0[1].gauge[0]) break;
+        case 9: CP(g_bc7_0[0].gauge[1]) break;
+        case 10: CP(g_bc7_0[1].gauge[1]) break;
+        case 11: CP(g_bc11_0[0]) break;
+        case 12: CP(g_bc11_0[1]) break;
         case 0:
             ok = 1;
             break;

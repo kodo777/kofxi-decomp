@@ -1,26 +1,19 @@
 #include "symbols.h"
 #include "scene.h"
 
-typedef struct QF { float f; char pad[0x3c]; } QF;
-typedef struct QB { unsigned char b; char pad[0x3f]; } QB;
-
 typedef struct GV {
     float x, y, z;
     unsigned int c;
 } GV;
 
-extern QF g_bc1_0[][3];
-extern QF g_bc1_1[][3];
-extern QF g_bc1_2[][3];
-extern QF g_bc1_3[][3];
-extern QF g_bc1_4[][3];
-extern QF g_bc1_6[][3];
-extern QF g_bc1_9[][3];
-extern QB g_bc1_s[][3];
 extern void FUN_00304b30(GV *v, int n, int m);
 extern int challenge_isFlag8000Set(void);
 
 #define SIDEB(fld) (*((unsigned char *)&g_sides[0].fld + side * 0x248))
+/* the bar's quad g_bc1_0[side].member[idx], its field address formed from &member[0].fld (keeps the original's
+   per-field address constants under opt_addtogetherconstantpartsoftreeexpressions off) */
+#define BAR_AT(fld) ((char *)&g_bc1_0[0].member[0].fld + side * (int)sizeof(HudSideBars) + idx * (int)sizeof(HudQuad))
+#define BAR(fld) (*(float *)BAR_AT(fld))
 #define MEMS(fld) (*(short *)((char *)&g_sides[0].member[0].fld + side * 0x248 + sel * 0x20))
 
 /* FUN_0018f8d0 0x18F8D0, 1008 bytes */
@@ -44,9 +37,9 @@ void FUN_0018f8d0(int side, int idx)
     t1 = sb;
     if (t0 < 0.0f) t0 = 0.0f;
     if (t1 < 0.0f) t1 = 0.0f;
-    x0 = g_bc1_0[side][idx].f;
-    e = g_bc1_6[side][idx].f;
-    y1 = g_bc1_3[side][idx].f;
+    x0 = BAR(v[0].x);
+    e = BAR(v[2].x);
+    y1 = BAR(v[1].x);
     d = e - x0;
     v[0].x = x0;
     v[1].x = y1;
@@ -60,16 +53,16 @@ void FUN_0018f8d0(int side, int idx)
     v[3].x = v[2].x; v[4].x = v[2].x; v[5].x = v[2].x;
     v[6].x = x0 + d * (t1 / 112.0f);
     v[7].x = v[6].x; v[8].x = v[6].x; v[9].x = v[6].x;
-    v[11].x = g_bc1_9[side][idx].f;
-    v[0].y = g_bc1_1[side][idx].f;
-    v[1].y = g_bc1_4[side][idx].f;
+    v[11].x = BAR(v[3].x);
+    v[0].y = BAR(v[0].y);
+    v[1].y = BAR(v[1].y);
     if (g_9cb280 == 1) v[1].y = v[1].y + 1.0f;
     v[2].y = v[0].y; v[3].y = v[1].y; v[4].y = v[0].y; v[5].y = v[1].y;
     v[6].y = v[0].y; v[7].y = v[1].y; v[8].y = v[0].y; v[9].y = v[1].y;
     v[10].y = v[0].y; v[11].y = v[1].y;
-    z = g_bc1_2[0][0].f;
+    z = g_bc1_0[0].member[0].v[0].z;
     for (i = 0; i < 12; i++) v[i].z = z;
-    al = g_bc1_s[side][idx].b;
+    al = *(unsigned char *)BAR_AT(alpha);   /* the low byte of the u16 alpha (lbu) */
     if (idx == 0) {
         if (MEMS(guardGauge) < 12 && (g_9bda70 & 1)) col = 0xFFFFFF;
         else if ((float)MEMS(guardGauge) <= 33.600002f && (g_9bda70 & 4)) col = 0xFFFFFF;
