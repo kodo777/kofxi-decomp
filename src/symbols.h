@@ -128,7 +128,7 @@ int director_spriteStopChild(void *p);          /* 0x328240 */
 void FUN_00204890(void);
 void FUN_00204490(void);
 void stage_requestDraw(void);
-char *director_createCtrlTask(int a, int b, int c);  /* 0x323890 */
+Task *director_createCtrlTask(int a, int b, int c);  /* 0x323890 */
 
 /* entry pool (task_initPool) */
 typedef struct Ent { char pad[0x22]; char f22; char pad2[0x34 - 0x23]; } Ent;

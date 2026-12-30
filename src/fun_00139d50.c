@@ -1,9 +1,7 @@
 /* shared declarations renamed out of the way: this unit keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define g_sides g_sides_shared_h
-#define director_createCtrlTask director_createCtrlTask_shared_h
 #include "symbols.h"
 #undef g_sides
-#undef director_createCtrlTask
 
 typedef struct {
     unsigned char b00;
@@ -37,7 +35,6 @@ typedef struct {
     char unk1AC[156];
 } Player139d50;
 extern Player139d50 g_sides[4];
-Task *director_createCtrlTask(int i, int mode, int slot);
 int director_isCtrlDone(int i, int slot);
 typedef struct {
     unsigned char player;

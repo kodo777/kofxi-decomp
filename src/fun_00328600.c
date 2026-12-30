@@ -28,7 +28,7 @@ int director_spriteOpStartChild(unsigned short *a, T328600 *p)
     case 0:
 
     case 1:
-      t = (Task *) director_createCtrlTask(id & 0xffff, p->fE0, p->fDC);
+      t = director_createCtrlTask(id & 0xffff, p->fE0, p->fDC);
       if (t)
     {
       new_var = p->fE2;
@@ -40,7 +40,7 @@ int director_spriteOpStartChild(unsigned short *a, T328600 *p)
       break;
 
     case 2:
-      t = (Task *) director_createCtrlTask(id & 0xffff, p->fE0, p->fDC);
+      t = director_createCtrlTask(id & 0xffff, p->fE0, p->fDC);
       if (t)
     {
       director_setScriptDepthRamp(id, p->fE0, p->fDC, p->f10, 0.001f);

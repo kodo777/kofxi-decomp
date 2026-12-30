@@ -12,7 +12,7 @@ extern char s_403ed8[];
 
 /* director_createCtrlTask 0x323890, 240 bytes */
 /* desc: Creates the "Director Ctrl" script task for a script id if that script exists. */
-char *director_createCtrlTask(int a, int b, int c)
+Task *director_createCtrlTask(int a, int b, int c)
 {
     Task *t = 0;
     if (*director_getSpriteSlot(a, c) != 0) {
@@ -35,5 +35,5 @@ char *director_createCtrlTask(int a, int b, int c)
             director_setCtrlTask(a, t, c);
         }
     }
-    return (char *)t;
+    return t;
 }
