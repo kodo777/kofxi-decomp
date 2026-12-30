@@ -43,6 +43,13 @@ typedef struct ResSlot {
     unsigned int info;          /* 0x8 ResTexHdr.texBase of the slot's resource; 0 = not set up (confirmed) */
 } ResSlot;
 
+/* DMO_CLEAR_TASK work area (result_createClearTask, result_clearTask). */
+typedef struct ResClearWork {
+    unsigned short count;       /* 0x0 slots to free (ResData.count, saved before the data is freed) (confirmed) */
+    unsigned short next;        /* 0x2 next slot to free, kept across frames (confirmed) */
+    unsigned char state;        /* 0x4 1..5, mirrored in g_9bace8 (result_getClearState) (confirmed) */
+} ResClearWork;
+
 /* --- loader state (bss 0x9BA378-0x9BB570) --- */
 extern LzPacked *g_9ba380[128]; /* 0x9BA380 per slot: packed pack entry (file_getPackEntry), freed once unpacked (confirmed) */
 extern ResTexHdr *g_9ba580[128]; /* 0x9BA580 per slot: unpacked resource (file_createUnpackLzTask) (confirmed) */

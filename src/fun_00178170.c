@@ -16,18 +16,18 @@ void result_clearTask(int *arg)
 {
     int a, b;
     unsigned lim;
-    unsigned char *st;
+    ResClearWork *st;
 
-    st = (unsigned char *) arg[4];
+    st = (ResClearWork *) arg[4];
     lim = g_9ba7d8;
 
-    switch (st[4]) {
+    switch (st->state) {
     case 1:
         file_cancelUnpack();
         gfx_stopTextureLoadStub();
         if (g_9ba788) file_cancelAsyncLoad(&g_9bace0);
         if (g_3dd830[g_9bad70]) file_cancelAsyncLoad(&g_9ba790);
-        st[4] = 2;
+        st->state = 2;
         g_9bace8 = 2;
         if (result_isTimeBudgetSpent(lim)) return;
     case 2:
@@ -43,22 +43,22 @@ void result_clearTask(int *arg)
                 file_releaseMesData();
                 g_9bd514 = 0;
             }
-            *(unsigned short *) st = g_9baf68->count;
+            st->count = g_9baf68->count;
             result_freeHeapPtr(&g_9ba7b0);
             result_freeHeapPtr(&g_9baf68);
-            st[4] = 3;
+            st->state = 3;
             g_9bace8 = 3;
             if (result_isTimeBudgetSpent(lim)) return;
     case 3:
-            a = *(unsigned short *) st;
-            for (b = *(unsigned short *) (st + 2); b < a; b++) {
+            a = st->count;
+            for (b = st->next; b < a; b++) {
                 result_freeResEntry(b);
                 if (result_isTimeBudgetSpent(lim)) {
-                    *(unsigned short *) (st + 2) = b + 1;
+                    st->next = b + 1;
                     return;
                 }
             }
-            st[4] = 4;
+            st->state = 4;
             g_9bace8 = 4;
         }
     }
@@ -77,7 +77,7 @@ void result_clearTask(int *arg)
     g_3637e0 = -1;
     g_9bace0 = 0;
     g_3637e8 = -1;
-    st[4] = 5;
+    st->state = 5;
     g_9bace8 = 5;
     task_destroy(arg);
     file_clearLoadHeap();
