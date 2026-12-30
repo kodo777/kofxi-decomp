@@ -191,11 +191,14 @@ T() {   # T CMD... : run CMD under SCEN_TIMEOUT; on expiry say so loudly (fd 3 r
 
 # ---- worktree ----
 if [ $REUSE = 1 ] && [ -d "$WT/.git" -o -f "$WT/.git" ]; then
-  echo "reusing $WT"; git -C "$WT" reset -q --hard && git -C "$WT" checkout -q --detach "$(git rev-parse HEAD)" 2>/dev/null
+  echo "reusing $WT"; git -C "$WT" reset -q --hard
+  # (an interrupted run may also have left untracked files: cleaned like between scenarios, BEFORE the checkout: an untracked file that
+  # the new HEAD tracks makes the checkout fail, and until 2026-12-30 that failure was silent and the run tested the old commit)
+  git -C "$WT" clean -fdq -e build -e logs -e tmp
+  git -C "$WT" checkout -q --detach "$(git rev-parse HEAD)" || { echo "checkout of $(git rev-parse --short HEAD) failed in the reused $WT (try --fresh)"; exit 2; }
+  [ "$(git -C "$WT" rev-parse HEAD)" = "$(git rev-parse HEAD)" ] || { echo "the reused $WT is not at $(git rev-parse --short HEAD) (try --fresh)"; exit 2; }
   # its ignored asm/ and build/ come from an older HEAD (renames since then change symbol names): split again, and drop objects a killed
   # compile left empty, before the pre-build
-  # (an interrupted run may also have left untracked files: cleaned like between scenarios)
-  git -C "$WT" clean -fdq -e build -e logs -e tmp
   (cd "$WT" && find build -name '*.o' -size 0 -delete 2>/dev/null; make -s split > /dev/null 2>&1) || { echo "make split failed in the reused $WT (try --fresh)"; exit 2; }
 else
   [ -e "$WT" ] && { git worktree remove --force "$WT" 2>/dev/null || rm -rf "$WT"; }; git worktree prune

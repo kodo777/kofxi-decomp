@@ -2270,3 +2270,7 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   score_of() scores the function in the unit at PRE (same kinds and weights as permclean.scan()). Last night's real scores:
   0x205250 29 -> 0, 0x14B730 24 -> 0, 0x18A630 24 -> 0 (the 68-line change), 0x1A0580 21 -> 0; 0x20E990 failed and was restored.
   readtier scenario checks the before score is > 0. 0x176DB0's rename (user): result_loadDemoFile, in config/naming_fixes.tsv.
+- 2026-12-30: test-batch found testing an old commit: reusing build/test-batch/wt, `git checkout` of the new HEAD failed (an untracked
+  leftover the new HEAD tracks) with its error sent to /dev/null, so the tools-branch full run tested 150440a18's scripts (the new
+  namingrules scenario failed: none of the new code was there). Fixed: clean before the checkout, exit 2 if the checkout fails or the
+  test worktree is not at HEAD. The recorded pass of 311cdf3b6 was a --fresh run (new worktree), so it is not affected.
