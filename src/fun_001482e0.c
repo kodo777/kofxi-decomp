@@ -14,17 +14,17 @@ static inline char *FUN_001482e0_inline(char *arg0, int arg1)
 
 /* desc: Script command that jumps when the value of a selected member (or the sum of two) on the linked actor's side passes the
  * comparison. */
+/* permclean: removed the new_var/new_var2 aliases, off and the reuse of i as a member offset (case 0 is now a sum of two s08
+ * fields); kept: ix through FUN_001482e0_inline in case 0, as in cases 1 and 2 (it forms the address of b29 first; as a plain
+ * g_sides[i].b29 index the b29 and s08 addresses swap registers, 99.6%) */
 int bullet_cmdJumpIfActorSideMemberValue(unsigned short *arg0, char *arg1)
 {
   int s1;
   unsigned short s0;
-  unsigned char *new_var;
   unsigned int i;
   unsigned char *ix;
   char *tb;
-  int off;
   short cv;
-  unsigned char *new_var2;
   unsigned short op;
   unsigned short kind;
   i = (side_getPointActor(*((int *) (arg1 + 0xdc)))->id & 0xc) >> 2;
@@ -35,13 +35,8 @@ int bullet_cmdJumpIfActorSideMemberValue(unsigned short *arg0, char *arg1)
   switch (kind)
   {
     case 0:
-      off = i * 0x248;
-      i = (*((unsigned char *) (((char *) (&g_sides[0].b29)) + off))) << 5;
-      new_var2 = &g_sides[0].b2a;
-      tb = ((char *) (&g_sides[0].member[0].s08)) + off;
-      new_var = new_var2;
-      s1 = *((short *) (tb + i));
-      s1 = s1 + (*((short *) (tb + ((*((unsigned char *) FUN_001482e0_inline((char *) new_var, off))) << 5))));
+      ix = (unsigned char *) FUN_001482e0_inline((char *) (&g_sides[0].b29), i * 0x248);
+      s1 = g_sides[i].member[ix[0]].s08 + g_sides[i].member[g_sides[i].b2a].s08;
       break;
 
     case 1:
