@@ -9,8 +9,10 @@ extern int FUN_0019f6d0(int a);
 extern void side_setEntryGameOver(unsigned char idx);
 extern unsigned short pad_getButtons(int a, int b);
 
-/* FUN_00175160 0x175160, 896 bytes */
-void FUN_00175160(int a)
+/* hud_stepContinueCountdown 0x175160, 896 bytes */
+/* desc: Draws a side's prompt label and two-digit seconds count, restarts the count at 20 on a coin event, lets button presses
+ * shorten it, and puts the side in the game over state when it runs out. */
+void hud_stepContinueCountdown(int a)
 {
     int tens, ones;
     float x, y;

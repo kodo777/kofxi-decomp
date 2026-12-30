@@ -5377,3 +5377,4 @@
 0x353890	challenge_resultBannerTask	likely
 0x353f20	challenge_finishIfDecided	likely
 0x358350	scene_NewChallengerNoticeTask	confirmed
+0x175160	hud_stepContinueCountdown	likely

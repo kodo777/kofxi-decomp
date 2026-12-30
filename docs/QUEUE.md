@@ -2986,7 +2986,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2974 | 0x353890 | challenge_resultBannerTask | 880 | rest | calls9,fpu,rodata3 | fptodp dpmul dptoli task_create task_destroy pad_readButtons | matched | src/fun_00353890.c |
 | 2975 | 0x13b910 | com_update | 896 | rest | calls15 | com_resetState com_resetScriptState com_updateSpecialStates | matched | src/fun_0013b910.c |
 | 2976 | 0x1655b0 | actor_checkCmdStateConditions | 896 | rest | calls2 | actor_hasMoveAttrAllowFlag 00167e00 | matched | src/fun_001655b0.c |
-| 2977 | 0x175160 | FUN_00175160 | 896 | rest | calls4,fpu | pad_getButtons gfx_drawString 0019f6d0 side_setEntryGameOver | matched | src/fun_00175160.c |
+| 2977 | 0x175160 | hud_stepContinueCountdown | 896 | rest | calls4,fpu | pad_getButtons gfx_drawString 0019f6d0 side_setEntryGameOver | matched | src/fun_00175160.c |
 | 2978 | 0x204510 | FUN_00204510 | 896 | rest | calls1,fpu | 00204480 | matched | src/fun_00204510.c |
 | 2979 | 0x2067b0 | FUN_002067b0 | 896 | rest | calls6,rodata1 | 0032e0f0 0032e360 0032e5e0 0032ea10 0032ee30 0032f250 | matched | src/fun_002067b0.c |
 | 2980 | 0x2fd760 | save_readFile | 896 | rest | calls3 | 00127120 002099d0 save_verifyChecksums | matched | src/fun_002fd760.c |

@@ -1,6 +1,6 @@
 /* The unfolded -4.0f + 20.0f comes from a function-scope local `base = -4.0f` and a separate `y += 20.0f` statement. */
 #include "symbols.h"
-extern void FUN_00175160(int, float, float);
+extern void hud_stepContinueCountdown(int, float, float);
 
 extern float g_363730[];
 extern float g_363740[];
@@ -36,7 +36,7 @@ void hud_drawGameEntryPrompts()
                 gfx_drawString(s_366148, g_9bd538, x - 28.0f, y, 0, 1, 17.0f, 512.0f, -1, 0);
             }
             if (g_9bdaf0 & bit) {
-                FUN_00175160(i, x, y);
+                hud_stepContinueCountdown(i, x, y);
             } else if (g_9bdaf0 & (bit * 4)) {
                 hud_stepEntryCountdown(i, x, y);
             }

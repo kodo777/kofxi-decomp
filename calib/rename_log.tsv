@@ -2926,3 +2926,4 @@
 1798644590	sym	FUN_00353890	challenge_resultBannerTask	fn.py rename 0x353890
 1798644590	sym	FUN_00353f20	challenge_finishIfDecided	fn.py rename 0x353f20
 1798644590	sym	FUN_00358350	scene_NewChallengerNoticeTask	fn.py rename 0x358350
+1798644667	sym	FUN_00175160	hud_stepContinueCountdown	fn.py rename 0x175160
