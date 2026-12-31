@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00314180(void *p);
+extern void gfx_drawPolygonCallback(void *p);
 
 #pragma pack(1)
 typedef struct { char pad; int v; } Unal;
@@ -21,7 +21,7 @@ void gfx_queuePolygon(void *src, int n)
     }
     e = (Ent312 *)&g_1da4df0[g_1da29e0++];
     e->a = (unsigned)(1000.0f * ((float *)src)[2]) + 0x80000000;
-    e->fn = FUN_00314180;
+    e->fn = gfx_drawPolygonCallback;
     e->id = n;
     FUN_00127120(e->buf, src, n * 16);
 }

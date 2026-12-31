@@ -19,7 +19,7 @@ void gfx_endPrimStub(void);
 void gfx_drawPolygonVertsStub(Njspoint3304290 *p, int n);
 void gfx_drawPolygonVerts2dStub();
 extern unsigned char g_1d11500;
-void FUN_00304290(unsigned int col, int a, float *pts, int n, float w, float z);
+void gfx_drawWorldVerts2d(unsigned int col, int a, float *pts, int n, float w, float z);
 
 #ifdef __MWERKS__
 /* dead-stripped stand-in: the original file compiled double code before this function, which changes its register allocation;
@@ -30,8 +30,10 @@ static int dstrip_isNegative(double x)
 }
 #endif
 
-/* FUN_00304290 0x304290, 1104 bytes */
-void FUN_00304290(unsigned int col, int a, float *pts, int n, float w, float z)
+/* gfx_drawWorldVerts2d 0x304290, 1104 bytes */
+/* desc: Converts 2D world points to camera-relative coordinates, optionally flipping y, and draws them in one colour at a given
+ * depth. */
+void gfx_drawWorldVerts2d(unsigned int col, int a, float *pts, int n, float w, float z)
 {
     Njspoint3304290 p3[16];
     Njspoint2304290 p2[16];

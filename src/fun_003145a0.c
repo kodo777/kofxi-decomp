@@ -38,10 +38,11 @@ float math_sinDeg(int);
 float math_cosDeg(int);
 void FUN_00102810(int, void *);
 void FUN_0010cee0(int);
-void FUN_003145a0(P3145a0 *);
+void gfx_drawCircleCallback(P3145a0 *);
 
-/* FUN_003145a0 0x3145A0, 1296 bytes */
-void FUN_003145a0(P3145a0 *p)
+/* gfx_drawCircleCallback 0x3145A0, 1296 bytes */
+/* desc: Draw-queue callback that draws a filled circle as a fan of the entry's segment count around its centre. */
+void gfx_drawCircleCallback(P3145a0 *p)
 {
     unsigned int c;
     unsigned int i;

@@ -11,8 +11,10 @@ typedef struct { float x, y, z; int w; } V4;
 extern void gfx_drawPolygonStub(V4 *v, int n, int c);
 extern void gfx_queuePolygon(V4 *v, int n);
 
-/* FUN_00304b30 0x304B30, 1248 bytes */
-void FUN_00304b30(V4 *src, int n, int c)
+/* gfx_drawWorldPolygon 0x304B30, 1248 bytes */
+/* desc: Copies coloured vertices into camera-relative coordinates, optionally flipping y, and submits them as an untextured
+ * polygon. */
+void gfx_drawWorldPolygon(V4 *src, int n, int c)
 {
     V4 buf[56];
     int i;

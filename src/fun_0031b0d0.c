@@ -25,7 +25,7 @@ typedef struct {
     void (*fn)(void *);
 } Ent31b;
 
-extern void FUN_0031a090(void *);
+extern void gfx_drawSpriteTilesCallback(void *);
 
 /* FUN_0031b0d0 0x31B0D0, 576 bytes */
 void FUN_0031b0d0(int a0, float depth, float fx, float fy, int a1, int a2, int a3,
@@ -65,5 +65,5 @@ void FUN_0031b0d0(int a0, float depth, float fx, float fy, int a1, int a2, int a
     e->ac = a3;
     e->fx = fx;
     e->fy = fy;
-    e->fn = FUN_0031a090;
+    e->fn = gfx_drawSpriteTilesCallback;
 }

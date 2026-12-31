@@ -12,12 +12,13 @@ typedef struct GB { unsigned char b; char pad[0x37]; } GB;
 extern GF g_bc11_0[], g_bc11_1[], g_bc11_2[], g_bc11_4[], g_bc11_6[];
 extern GS g_9bc912[];
 extern GB g_9bc914[];
-extern void FUN_00304b30(GV *v, int n, int m);
+extern void gfx_drawWorldPolygon(GV *v, int n, int m);
 
-/* FUN_001900c0 0x1900C0, 560 bytes */
+/* hud_drawStunGaugeBar 0x1900C0, 560 bytes */
 #pragma push
 #pragma opt_dead_assignments off
-void FUN_001900c0(int i)
+/* desc: Draws a side's stun gauge bar for its active member, blinking red and white once the gauge is nearly empty. */
+void hud_drawStunGaugeBar(int i)
 {
     GV v[8];
     int p = i * 0x248;
@@ -85,6 +86,6 @@ void FUN_001900c0(int i)
     v[5].c = v[4].c;
     v[6].c = v[4].c;
     v[7].c = v[4].c;
-    FUN_00304b30(v, 8, 1);
+    gfx_drawWorldPolygon(v, 8, 1);
 }
 #pragma pop

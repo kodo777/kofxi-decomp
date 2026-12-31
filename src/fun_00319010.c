@@ -83,7 +83,7 @@ void FUN_001014c8(void *, short, int, int, int, int, short, short);
 void FUN_001017f0(void *, void *);
 void FUN_00102810(int, void *);
 void FUN_0010cee0(int);
-void FUN_00319010(S314e40 *);
+void gfx_drawSpriteEntryRotatedPagedCallback(S314e40 *);
 
 #ifdef __MWERKS__
 /* dead-stripped stand-in: the original file compiled double code before this function, which changes its register allocation;
@@ -94,8 +94,9 @@ static int dstrip_isNegative(double x)
 }
 #endif
 
-/* FUN_00319010 0x319010, 4224 bytes */
-void FUN_00319010(S314e40 *p)
+/* gfx_drawSpriteEntryRotatedPagedCallback 0x319010, 4224 bytes */
+/* desc: Draw-queue callback that draws a rotated sprite from a large texture as 256x256 pages. */
+void gfx_drawSpriteEntryRotatedPagedCallback(S314e40 *p)
 {
     int x0;
     int xs[4];

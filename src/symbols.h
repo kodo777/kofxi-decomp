@@ -771,7 +771,7 @@ extern char g_4158a8;  /* 0x4158A8 */
 extern int g_1da2a10;  /* 0x1DA2A10 */
 extern short g_1da42c0[];  /* 0x1DA42C0 */
 void gfx_resetPrintPacket(void);
-void FUN_0031ea90(void);
+void gfx_flushPrintPacket(void);
 void FUN_0031eb30(short *p);
 extern char s_4045d0[];             /* 0x4045D0 */
 struct Ent34 { unsigned char b[34]; };

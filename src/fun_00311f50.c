@@ -1,6 +1,6 @@
 #include "symbols.h"
 void FUN_00311c00(int, int, int, int, int);
-void FUN_00311eb0(void);
+void pause_flushCommandListPacket(void);
 
 /* pause_renderCommandListPage 0x311F50, 432 bytes */
 /* desc: Lays out and draws the glyph codes of one character's command list page. */
@@ -29,12 +29,12 @@ void pause_renderCommandListPage(int a, int b)
                          (unsigned short)((v % 100 / 10) * 24));
             g_1d4d948++;
             if (g_1d4d948 == 64) {
-                FUN_00311eb0();
+                pause_flushCommandListPacket();
                 g_1d4d948 = 0;
             }
             x += 24;
         }
         p++;
     }
-    FUN_00311eb0();
+    pause_flushCommandListPacket();
 }

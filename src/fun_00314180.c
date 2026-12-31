@@ -34,10 +34,11 @@ extern int g_700000d0[];
 extern volatile unsigned char g_9cb280;
 void FUN_00102810(int, void *);
 void FUN_0010cee0(int);
-void FUN_00314180(P314180 *);
+void gfx_drawPolygonCallback(P314180 *);
 
-/* FUN_00314180 0x314180, 688 bytes */
-void FUN_00314180(P314180 *p)
+/* gfx_drawPolygonCallback 0x314180, 688 bytes */
+/* desc: Draw-queue callback that sends an entry's coloured vertices to the GS as an untextured primitive. */
+void gfx_drawPolygonCallback(P314180 *p)
 {
     unsigned int i;
     E314180 *e;

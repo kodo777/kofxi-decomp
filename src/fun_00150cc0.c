@@ -45,7 +45,7 @@ typedef struct T151820 {
     unsigned char b2c4;
 } T151820;
 extern int FUN_00152e00(void);
-extern void FUN_00153930(void);
+extern void stage_LensFlareTask(void);
 extern void stage_WeatherParticleInit(void *e);
 extern float FUN_00150ba0(int, int);
 extern int stage_getPanelRecord(void *dst, int idx);
@@ -88,7 +88,7 @@ void stage_createTasks(void)
             if (t) stage_WeatherParticleInit((void *)t->work);
         }
         if (g_stageId == 4) {
-            task_create(FUN_00153930, "LensFlare", 39, 0, 0);
+            task_create(stage_LensFlareTask, "LensFlare", 39, 0, 0);
         }
     } else {
         g_9bda20 = 1;

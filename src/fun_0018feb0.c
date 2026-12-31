@@ -20,12 +20,14 @@ extern GF g_bc9_6[];
 extern GH g_bc9_s[];
 extern unsigned int D_364D20[];
 extern unsigned int D_364D24[];
-extern void FUN_00304b30(GV *v, int n, int m);
+extern void gfx_drawWorldPolygon(GV *v, int n, int m);
 
-/* FUN_0018feb0 0x18FEB0, 528 bytes */
+/* hud_drawSkillGaugeBar 0x18FEB0, 528 bytes */
 #pragma push
 #pragma opt_dead_assignments off
-void FUN_0018feb0(int i)
+/* desc: Draws a side's skill gauge bar: the partial stock over the colour of the stocks already filled, blinking when two stocks
+ * are full. */
+void hud_drawSkillGaugeBar(int i)
 {
   GV v[8];
   int t = g_sides[i].i3c;
@@ -89,6 +91,6 @@ void FUN_0018feb0(int i)
   v[5].c = v[4].c;
   v[6].c = v[4].c;
   v[7].c = v[4].c;
-  FUN_00304b30(v, 8, 1);
+  gfx_drawWorldPolygon(v, 8, 1);
 }
 #pragma pop

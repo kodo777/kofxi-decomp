@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_003145a0(void);
+extern void gfx_drawCircleCallback(void);
 
 typedef struct { int col; float x; float y; float z; int s; char pad[0xfc]; int t; void (*fn)(void); } Ent118;
 
@@ -19,5 +19,5 @@ void gfx_queueCircle(float a, float x, float y, float b, float z, int col, short
     e->y = y;
     e->z = z;
     e->s = s;
-    e->fn = FUN_003145a0;
+    e->fn = gfx_drawCircleCallback;
 }

@@ -1,6 +1,6 @@
 #include "symbols.h"
-void FUN_00312cb0(void);
-void FUN_00313590(void);
+void gfx_drawImageTilesCallback(void);
+void gfx_drawImageTilesRotatedCallback(void);
 
 #pragma pack(1)
 typedef struct { char pad; int v; } Unal;
@@ -32,8 +32,8 @@ void gfx_queueSprite(float f, int a0, int a1, int a2, int a3, int t0, int t1, in
     b->w[11] = s2;
     b->w[12] = s3;
     if (s1 == 0) {
-        b->fn = FUN_00312cb0;
+        b->fn = gfx_drawImageTilesCallback;
     } else {
-        b->fn = FUN_00313590;
+        b->fn = gfx_drawImageTilesRotatedCallback;
     }
 }

@@ -46,7 +46,7 @@ typedef struct {
     unsigned int nbTexture;
 } Njstexlist153930;
 extern unsigned short g_92f348;
-void FUN_00153930(Task153930 *t);
+void stage_LensFlareTask(Task153930 *t);
 void gfx_setDrawFlagsStub(int mode);
 void gfx_bindTextureStub(Njstexlist153930 *tl);
 void FUN_0031b310(void *v, int b, int tex, int n);
@@ -61,8 +61,10 @@ extern int g_35e810[6];
 extern Flarekey153930 g_35e830[10];
 extern int g_92ef60;
 
-/* FUN_00153930 0x153930, 1424 bytes */
-void FUN_00153930(Task153930 *t)
+/* stage_LensFlareTask 0x153930, 1424 bytes */
+/* desc: Task created as LensFlare on stage 4 that draws seven flare quads along a line that follows the camera, with alpha
+ * interpolated from the scroll position. */
+void stage_LensFlareTask(Task153930 *t)
 {
     int i;
     int x0;

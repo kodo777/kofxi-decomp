@@ -25,9 +25,10 @@ static inline int e31e_scrY(int y)
     return g_9cb280 != 0 ? (int)(y - 0x8000u) * 448 / 480 + 0x8000 : y;
 }
 
-/* FUN_0031e0f0 0x31E0F0, 1008 bytes */
+/* fx_drawParticleLayerCallback 0x31E0F0, 1008 bytes */
 #pragma push
-void FUN_0031e0f0(A31e *a)
+/* desc: Draw-queue callback that draws those of an emitter's 100 particles whose key equals the entry's as small white squares. */
+void fx_drawParticleLayerCallback(A31e *a)
 {
     int i;
     int n = 0;

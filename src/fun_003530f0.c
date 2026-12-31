@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00302f50(int, int, int, int, int, int, int, int, int, int, int, int, int);
+extern void gfx_queueUiQuadRotated(int, int, int, int, int, int, int, int, int, int, int, int, int);
 
 static inline int center(int c, int s)
 {
@@ -25,6 +25,6 @@ void pause_challengeDetailTask(Task *task)
     h = 512.0f * (1.0f - g_1dfbf28);
     y = center(240, h) - 16;
     x = center(320, w);
-    FUN_00302f50(x, y, -22477, w, h, 32, 0, 192, 512, 208, 0, 0, 90);
-    FUN_00302f50(x, y, -22477, w, h, 32, 0, 192, 512, 255, 0, 1, 90);
+    gfx_queueUiQuadRotated(x, y, -22477, w, h, 32, 0, 192, 512, 208, 0, 0, 90);
+    gfx_queueUiQuadRotated(x, y, -22477, w, h, 32, 0, 192, 512, 255, 0, 1, 90);
 }

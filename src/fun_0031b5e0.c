@@ -67,8 +67,8 @@ void FUN_001014c8(void *, short, int, int, int, int, short, short);
 void FUN_001017f0(void *, void *);
 void FUN_00102810(int, void *);
 void FUN_0010cee0(int);
-void FUN_003034b0(float *, float *, float *);
-void FUN_0031b5e0(P31b5e0 *);
+void cam_getViewOffsetAndScale(float *, float *, float *);
+void gfx_drawPalettedQuadCallback(P31b5e0 *);
 
 #ifdef __MWERKS__
 /* dead-stripped stand-in: the original file compiled double code before this function, which changes its register allocation;
@@ -79,8 +79,10 @@ static int dstrip_isNegative(double x)
 }
 #endif
 
-/* FUN_0031b5e0 0x31B5E0, 1984 bytes */
-void FUN_0031b5e0(P31b5e0 *p)
+/* gfx_drawPalettedQuadCallback 0x31B5E0, 1984 bytes */
+/* desc: Draw-queue callback that draws a quad from a 512x512 8-bit texture with its palette, uploading either when changed and
+ * darkening it while the screen darken flag is set. */
+void gfx_drawPalettedQuadCallback(P31b5e0 *p)
 {
     float fa;
     float fb;
@@ -118,7 +120,7 @@ void FUN_0031b5e0(P31b5e0 *p)
     if (g_9bd9c8 & 2) {
         r = g = b = (int)((1.0 - g_9bd9c0) * 128.0);
     }
-    FUN_003034b0(&fa, &fb, &fc);
+    cam_getViewOffsetAndScale(&fa, &fb, &fc);
     if (fc < 0.999f) {
         x0 = (v[0].x - 0.1) * 16.0;
         x1 = (v[3].x + 0.1) * 16.0;

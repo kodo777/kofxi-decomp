@@ -32,19 +32,20 @@ typedef struct {
     unsigned int z;
     void (*fn)(void);
 } S31a9d0;
-void FUN_00314e40(void);
-void FUN_00315700(void);
-void FUN_00316370(void);
-void FUN_00316bb0(void);
-void FUN_003177c0(void);
-void FUN_00318350(void);
-void FUN_00319010(void);
-void FUN_0031a9d0(T31a9d0 *, int, int, int, float, float, float, int, int, int, int, int, unsigned int, unsigned int, unsigned short);
+void gfx_drawSpriteEntryCallback(void);
+void gfx_drawSpriteEntryRotatedCallback(void);
+void gfx_drawSpriteEntryPalettedCallback(void);
+void gfx_drawSpriteEntryPagedCallback(void);
+void gfx_drawSpriteEntryWideCallback(void);
+void gfx_drawSpriteEntryWideCachedCallback(void);
+void gfx_drawSpriteEntryRotatedPagedCallback(void);
+void gfx_queueTexturedSprite(T31a9d0 *, int, int, int, float, float, float, int, int, int, int, int, unsigned int, unsigned int, unsigned short);
 
 extern S31a9d0 g_1da4df0[400];
-/* FUN_0031a9d0 0x31A9D0, 896 bytes */
-/* desc: Queues a scaled, rotated sprite entry of texture t centred on (x, y): skipped when off screen, the draw function chosen by rotation, texture size and scene. */
-void FUN_0031a9d0(T31a9d0 *t, int i, int a, int b, float z, float sx, float sy, int x, int y, int c, int u, int v, unsigned int w,
+/* gfx_queueTexturedSprite 0x31A9D0, 896 bytes */
+/* desc: Culls a scaled sprite against the screen and adds it to the draw queue with the callback for its texture size, format and
+ * angle. */
+void gfx_queueTexturedSprite(T31a9d0 *t, int i, int a, int b, float z, float sx, float sy, int x, int y, int c, int u, int v, unsigned int w,
                    unsigned int h, unsigned short ang)
 {
     int ww;
@@ -91,21 +92,21 @@ void FUN_0031a9d0(T31a9d0 *t, int i, int a, int b, float z, float sx, float sy, 
     e->sx = sx;
     e->sy = sy;
     e->ang = (ang * 360) / 36000u;
-    e->fn = FUN_00314e40;
+    e->fn = gfx_drawSpriteEntryCallback;
     if (ang) {
-        e->fn = FUN_00315700;
+        e->fn = gfx_drawSpriteEntryRotatedCallback;
     }
     if ((t->w > 0x100) || (t->h > 0x100)) {
-        e->fn = FUN_00316bb0;
+        e->fn = gfx_drawSpriteEntryPagedCallback;
         n = t->b12;
         if ((t->w == 0x400) && (n != 2)) {
-            e->fn = FUN_003177c0;
+            e->fn = gfx_drawSpriteEntryWideCallback;
             if ((g_sceneId == 0x303) || (g_sceneId == 0x102)) {
-                e->fn = FUN_00318350;
+                e->fn = gfx_drawSpriteEntryWideCachedCallback;
             }
         }
         if (ang) {
-            e->fn = FUN_00319010;
+            e->fn = gfx_drawSpriteEntryRotatedPagedCallback;
         }
     }
     if (((*((int *)(&t->b12))) & 0xFF00) == 0x700) {
@@ -113,6 +114,6 @@ void FUN_0031a9d0(T31a9d0 *t, int i, int a, int b, float z, float sx, float sy, 
             *((int *)1) = 1;
         }
         e->k4 = g_1da4380[i];
-        e->fn = FUN_00316370;
+        e->fn = gfx_drawSpriteEntryPalettedCallback;
     }
 }

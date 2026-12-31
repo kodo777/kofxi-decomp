@@ -10,9 +10,9 @@ typedef struct {
 
 extern void gfx_selectQuadSide(int side, unsigned char *out, Vtx15cde0 *v);
 
-/* FUN_0015cde0 0x15CDE0, 400 bytes */
-/* desc: Copies the 4 vertices s to d; for k == 1 the selected side's vertices are mirrored in y about the other side's. */
-void FUN_0015cde0(Vtx15cde0 *d, Vtx15cde0 *s, unsigned char k)
+/* gfx_mirrorQuadVertically 0x15CDE0, 400 bytes */
+/* desc: Copies a four-vertex quad unchanged (mode 0) or reflected in y across its own horizontal edge (mode 1). */
+void gfx_mirrorQuadVertically(Vtx15cde0 *d, Vtx15cde0 *s, unsigned char k)
 {
     int i;
     int n0 = 0;

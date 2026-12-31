@@ -10,7 +10,7 @@
 extern float g_9e9790;
 extern float g_9e9794;
 extern float g_9e9798;
-void FUN_003034b0(float *, float *, float *);
+void cam_getViewOffsetAndScale(float *, float *, float *);
 
 #ifdef __MWERKS__
 /* dead-stripped stand-in: the original file compiled double code before this function, which changes its register allocation;
@@ -21,8 +21,10 @@ static int dstrip_isNegative(double x)
 }
 #endif
 
-/* FUN_003034b0 0x3034B0, 336 bytes */
-void FUN_003034b0(float *a, float *b, float *c)
+/* cam_getViewOffsetAndScale 0x3034B0, 336 bytes */
+/* desc: Returns the eye position's x and y offsets from fixed home values and a scale from its z distance; the stage quad drawers
+ * widen their quads when the scale is below 1. */
+void cam_getViewOffsetAndScale(float *a, float *b, float *c)
 {
     float f;
     *a = g_9e9790 + 7.93951;

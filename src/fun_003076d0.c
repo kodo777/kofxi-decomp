@@ -1,5 +1,5 @@
 #include "symbols.h"
-void FUN_00307630(void);
+void gfx_flushStillPacket(void);
 
 extern int g_1d11db8;
 extern char g_1d11d50[];
@@ -26,7 +26,7 @@ void gfx_drawStillImageTiles(void)
             gfx_drawStillTile(j, i);
             g_1d11db0 = g_1d11db0 + 1;
             if (g_1d11db0 == 2) {
-                FUN_00307630();
+                gfx_flushStillPacket();
                 g_1d11db0 = 0;
             }
             j++;
@@ -34,6 +34,6 @@ void gfx_drawStillImageTiles(void)
         i++;
         off += 5;
     } while (i < 4);
-    FUN_00307630();
+    gfx_flushStillPacket();
     g_1d11db0 = 0;
 }

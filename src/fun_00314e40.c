@@ -1,7 +1,7 @@
 #define g_1dc0370 g_1dc0370_symbols_h
 #include "symbols.h"
 #undef g_1dc0370
-extern int *g_1dc0370;   /* not volatile here, as in FUN_00315700 */
+extern int *g_1dc0370;   /* not volatile here, as in gfx_drawSpriteEntryRotatedCallback */
 
 typedef struct {
     char pad0[0x18];
@@ -33,8 +33,9 @@ typedef struct {
 void FUN_001017f0(void *, void *);
 void FUN_00101150(int, int);
 
-/* FUN_00314e40 0x314E40, 2240 bytes */
-void FUN_00314e40(void *arg)
+/* gfx_drawSpriteEntryCallback 0x314E40, 2240 bytes */
+/* desc: Draw-queue callback that draws an unrotated sprite whose texture is at most 256x256. */
+void gfx_drawSpriteEntryCallback(void *arg)
 {
     int x0, x1;
     int y0, y1;

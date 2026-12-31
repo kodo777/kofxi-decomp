@@ -15,8 +15,9 @@ typedef struct Ctrl {
     char pixels[1];
 } Ctrl;
 
-/* FUN_0030c5b0 0x30C5B0, 336 bytes */
-void FUN_0030c5b0(Ctrl *c)
+/* stage_scrollAnimTexture 0x30C5B0, 336 bytes */
+/* desc: Scrolls a 256x256 stage texture with wrap-around in one of four directions and prepares its upload descriptor again. */
+void stage_scrollAnimTexture(Ctrl *c)
 {
     unsigned int slot;
 

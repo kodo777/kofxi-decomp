@@ -1,11 +1,12 @@
 #include "symbols.h"
 typedef struct { float x, y, z; int c; } V;
 
-/* FUN_0017a360 0x17A360, 112 bytes */
+/* gfx_drawFullScreenQuad 0x17A360, 112 bytes */
 /* desc: Draws a full-screen 640x480 quad at depth 16 in one colour; used by the white and black fades. */
 #pragma push
 #pragma opt_propagation off
-void FUN_0017a360(int c)
+/* desc: Queues a single-colour quad covering the 640x480 screen at depth 16. */
+void gfx_drawFullScreenQuad(int c)
 {
     V v[4];
 

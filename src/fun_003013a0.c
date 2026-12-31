@@ -25,9 +25,9 @@ extern void FUN_0020c110(void *);
 /* the tile index passed as a 64-bit value: the original sets up the arguments in this order only so */
 extern void menu_queueMessageTile(int x, int y, unsigned long tile);
 
-/* FUN_003013a0 0x3013A0, 528 bytes */
-/* desc: Draws message image n: its palette, then its 32x32 tiles column by column, queued 10 at a time. */
-void FUN_003013a0(int n)
+/* menu_drawMessageImage 0x3013A0, 528 bytes */
+/* desc: Uploads one message image's palette and 32x32 tiles and draws them at the image's position in batches of ten. */
+void menu_drawMessageImage(int n)
 {
     char im[0x60];
     short x = g_3c06c0[n].x;
