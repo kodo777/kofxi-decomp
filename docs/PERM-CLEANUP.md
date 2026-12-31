@@ -4,13 +4,12 @@ Functions matched by the permuter (or noted below) whose C still has permuter ar
 byte-identical (`fn.py check UNIT`, `make verify` MATCH), worst first; an artifact the compiler needs stays with a comment
 saying why, and the function gets a `/* permclean: what was tried, what stayed */` comment so it is listed as done.
 
-84 functions: 35 with artifacts, 16 done, 33 with none found.
+84 functions: 34 with artifacts, 17 done, 33 with none found.
 
 | addr | function | unit | matched | score | artifacts (kind: source lines) |
 |---|---|---|---|---|---|
 | 0x20E990 | FUN_0020e990 | fun_0020e990 | permuter 8aa9416d4 2026-12-09 | 24 | alias name: 17,20,34,35,45,46,50,51 |
 | 0x161680 | FUN_00161680 | fun_00161680 | permuter 867a27bf9 2026-12-10 | 16 | alias name: 16,86,87,88; no-op arithmetic: 41,76 |
-| 0x30B980 | stage_applyColorAnim | fun_0030b980 | permuter adfd3ae8d 2026-11-09 | 12 | alias name: 9,19,20; assignment inside an expression: 16 |
 | 0x142D80 | bullet_updateHoming | fun_00142d80 | permuter af06a7c2b 2026-11-23 | 11 | alias name: 16,81,82; no-op arithmetic: 18 |
 | 0x14E3F0 | FUN_0014e3f0 | fun_0014e3f0 | noted | 10 | goto: 401,403,516,525,589,598,662; noted: variable reuse: check whether a clean version (separate n) still matches (the slot number n shares the range-clamp variable lo): - |
 | 0x337CB0 | practice_updateDummyJump | fun_00337cb0 | permuter 4e8be31ab 2026-11-12 | 10 | alias name: 10,56; assignment inside an expression: 56; register keyword: 11 |
@@ -31,7 +30,7 @@ saying why, and the function gets a `/* permclean: what was tried, what stayed *
 | 0x3579C0 | challenge_judgeWinFoeBoostOwnS15a | fun_003579c0 | permuter 354ae0bfc 2026-11-26 | 9 | alias name: 21,26,29 |
 | 0x205EA0 | FUN_00205ea0 | fun_00205ea0 | permuter 50be3cb2c 2026-12-15 | 6 | assignment inside an expression: 51,56 |
 | 0x3394C0 | practice_drawCenteredText | fun_003394c0 | permuter f2e786667 2026-12-09 | 5 | assignment inside an expression: 61; do/while(0): 50 |
-| 0x18FEB0 | FUN_0018feb0 | fun_0018feb0 | permuter 0b06768f2 2026-12-10 | 3 | assignment inside an expression: 44 |
+| 0x18FEB0 | hud_drawSkillGaugeBar | fun_0018feb0 | permuter 0b06768f2 2026-12-10 | 3 | assignment inside an expression: 46 |
 | 0x345420 | net_netcnfSelectLoop | fun_00345420 | permuter c443ad339 2026-11-11 | 3 | assignment inside an expression: 37 |
 | 0x3516E0 | FUN_003516e0 | fun_003516e0 | permuter 7ccbe3b78 2026-12-15 | 3 | assignment inside an expression: 42 |
 | 0x142BB0 | bullet_initHoming | fun_00142bb0 | permuter 577d9ffd5 2026-11-13 | 2 | no-op arithmetic: 14 |
@@ -49,6 +48,7 @@ saying why, and the function gets a `/* permclean: what was tried, what stayed *
 | addr | function | unit | note |
 |---|---|---|---|
 | 0x167A00 | actor_checkCmdFlagMasks | fun_00167a00 | removed the new_var alias and register on both masks; kept: the assignments inside the two if conditions (as separate statements the andi 0xff of each mask before its tests is gone, 88.6%) |
+| 0x30B980 | stage_applyColorAnim | fun_0030b980 | removed the function-scope new_var alias (now frames, set where it is used); kept: frames as a long (as a pointer, or with no variable, the table address and the frame index swap a0/a1, 99.4%) and the assignment inside the if condition (as a separate statement the andi 0xff of target is gone, 90.9%) |
 | 0x147040 | bullet_cmdJumpIfOwnerXCrossed | fun_00147040 | the permuter aliases (new_var = obj, obj + (new_var2 = 4)) were not load-bearing: plain C, byte-identical |
 | 0x1482E0 | bullet_cmdJumpIfActorSideMemberValue | fun_001482e0 | removed the new_var/new_var2 aliases, off and the reuse of i as a member offset (case 0 is now a sum of two s08 * fields); kept: ix through FUN_001482e0_inline in case 0, as in cases 1 and 2 (it forms the address of b29 first; as a plain * g_sides[i].b29 index the b29 and s08 addresses swap registers, 99.6%) |
 | 0x14B730 | FUN_0014b730 | fun_0014b730 | removed the new_var[2] aliases (now file and fc itself), the empty statement and the redundant casts of a; kept: a & 0xffff (without it the andi 0xffff is gone, 98.2%) and slot, the int copy of second (without it the slot is masked again at each use and the s registers move, 97.1%) |
