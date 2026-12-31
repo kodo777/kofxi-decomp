@@ -19,3 +19,4 @@
 0x14E3F0	FUN_0014e3f0	2026-12-31	done	native-fight: ok; score 10 -> 10
 0x337CB0	practice_updateDummyJump	2026-12-31	done	native-fight: ok; score 10 -> 0
 0x12FE90	FUN_0012fe90	2026-12-31	done	native-fight: ok; score 9 -> 0
+0x13D540	com_calcAiLevel	2026-12-31	done	native-fight: ok; score 9 -> 0
