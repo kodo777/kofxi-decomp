@@ -41,15 +41,14 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x1522E0-0x152810 | 4 | stage | stage_drawObjectQueue .. stage_setEnabled | - | - |
 | 0x152840-0x152B10 | 3 | stage | stage_startShake .. stage_getParamSection | - | - |
 | 0x152EE0-0x153260 | 7 | stage | stage_getObjectCount .. stage_getTextureSize | - | - |
-| 0x153640-0x153930 | 4 | stage | stage_loadBccData .. stage_releaseResources | 0x1537D0-0x154680 all matched | - |
-| 0x153EC0-0x154700 | 6 | stage | stage_WeatherParticleTask .. stage_loadRandomOther | 0x1537D0-0x154680 all matched | - |
+| 0x153640-0x154700 | 11 | stage | stage_loadBccData .. stage_loadRandomOther | 0x1537D0-0x154680 all matched | - |
 | 0x1559E0-0x155DA0 | 5 | task | task_getParent .. task_destroy | - | - |
 | 0x156000-0x156280 | 5 | task | task_popFreeSlot .. task_mergeFreeWork | - | - |
 | 0x156280-0x1563D0 | 3 | scene | scene_setInitial .. scene_setLabel | - | - |
 | 0x156520-0x156A90 | 10 | fx | fx_stepFrame .. fx_opBeginScreenDim | - | - |
 | 0x156BE0-0x157980 | 11 | fx | fx_opSetSideFlag12 .. fx_opRespawnPastBottom | - | - |
 | 0x157F40-0x159FA0 | 24 | fx | fx_cmdSpawnSideSlotEffect .. fx_createScreenFlashTask | - | - |
-| 0x15CA40-0x15CDE0 | 3 | gfx | gfx_makeVertex .. gfx_stepQuadSideColor | - | - |
+| 0x15CA40-0x15CF70 | 4 | gfx | gfx_makeVertex .. gfx_mirrorQuadVertically | - | - |
 | 0x15CF70-0x15DA50 | 3 | fx | fx_toolBackStripeTask .. fx_clearSideScreenDim | 0x15D110-0x15D980 all matched | - |
 | 0x15DA50-0x15EAA0 | 8 | scene | scene_WinQuote_A .. scene_WinQuoteCalcBonus | 0x15DA50-0x15DBA0 all matched | - |
 | 0x15ED00-0x15ED90 | 3 | actor | actor_readScriptU16 .. actor_initAnimWork | - | - |
@@ -88,6 +87,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x177350-0x1775A0 | 3 | result | result_getNextReadIndex .. result_onUnpackDone | 0x176DB0-0x178560 all matched | - |
 | 0x177750-0x1785D0 | 17 | result | result_loadPackDirectory .. result_setId | 0x176DB0-0x178560 all matched | - |
 | 0x1785D0-0x1789E0 | 7 | gfx | gfx_loadImagePalette .. gfx_stepFixedToward | - | no (2026-12-08): mixed topic: palette loading and fixed-point stepping |
+| 0x17A360-0x17A430 | 3 | gfx | gfx_drawFullScreenQuad .. gfx_drawBlackFade | - | - |
 | 0x17A430-0x17B040 | 24 | result | result_cmdReleaseSlot .. result_cmdFadeSound | - | - |
 | 0x17B4E0-0x17B920 | 7 | scene | scene_Id200 .. scene_Id307_C | - | - |
 | 0x17BB20-0x17BDB0 | 4 | scene | scene_AttractTitle .. scene_Id307_D | - | - |
@@ -118,7 +118,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x18D740-0x18DA90 | 8 | actor | actor_getCharFrameAttrTable .. actor_getCharAnimAttrTable | - | - |
 | 0x18E750-0x18F420 | 9 | file | file_loadDataToNewBlock .. file_resetGamePlayBufferPtrs | - | - |
 | 0x18F460-0x18F5F0 | 3 | file | file_clearLoadBuffers .. file_freeLoadSlots | - | - |
-| 0x1902F0-0x190D20 | 4 | hud | hud_hpBarCtrlTask .. hud_sideGaugeBarsTask | 0x18FCC0-0x193970 all matched | - |
+| 0x18F8D0-0x190D20 | 8 | hud | hud_drawMemberHealthBar .. hud_sideGaugeBarsTask | 0x18FCC0-0x193970 all matched | - |
 | 0x1918C0-0x193A30 | 17 | hud | hud_sideMessageTask .. hud_createAttractDemoCtrl | 0x18FCC0-0x193970 all matched | - |
 | 0x193A30-0x193D60 | 5 | scene | scene_Id30ALoop .. scene_Id30ARelease | - | - |
 | 0x193D60-0x194560 | 15 | actor | actor_resetCollisionQueue .. actor_resolveMutualCatch | - | - |
@@ -160,29 +160,28 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x2FF640-0x300780 | 17 | save | save_readFiles .. save_argBootCheckData | - | - |
 | 0x3007F0-0x3008E0 | 3 | gfx | gfx_startProgressiveFlow .. gfx_progressiveRevert | - | - |
 | 0x3008E0-0x300EB0 | 8 | net | net_kddiShowMessageConfirm .. net_showBootMenuPrompt | - | - |
-| 0x301110-0x3013A0 | 3 | menu | menu_getMessageImageEntry .. menu_flushMessageTiles | - | - |
+| 0x301110-0x3015B0 | 4 | menu | menu_getMessageImageEntry .. menu_drawMessageImage | - | - |
 | 0x301600-0x301AE0 | 4 | gfx | gfx_initUiTextureSlots .. gfx_resetUiPacketPtr | - | - |
 | 0x302020-0x302D60 | 13 | gfx | gfx_clearUiQuadQueue .. gfx_drawUiFullScreenImage | - | - |
-| 0x302E00-0x302F50 | 3 | gfx | gfx_drawUiPartSized .. gfx_queueUiQuad | - | - |
-| 0x303170-0x303480 | 3 | gfx | gfx_sortUiQuadsByDepth .. gfx_flushUiQuads | - | - |
+| 0x302E00-0x303480 | 7 | gfx | gfx_drawUiPartSized .. gfx_flushUiQuads | - | - |
+| 0x303480-0x303610 | 3 | cam | cam_setEyePosition .. cam_setViewAngle | - | - |
 | 0x303610-0x3036C0 | 4 | gfx | gfx_bindCommonPalettes .. gfx_isTexUploadDone | - | - |
-| 0x3036F0-0x303B20 | 5 | gfx | gfx_initSpriteWork .. gfx_drawPrimCircle | - | - |
-| 0x305010-0x3054D0 | 3 | gfx | gfx_initSpriteWorkWithData .. gfx_copySpriteWorkChecked | - | - |
+| 0x3036F0-0x3046E0 | 8 | gfx | gfx_initSpriteWork .. gfx_drawWorldVerts2d | - | - |
+| 0x304B30-0x3054D0 | 4 | gfx | gfx_drawWorldPolygon .. gfx_copySpriteWorkChecked | - | - |
 | 0x3054D0-0x306D50 | 6 | pause | pause_open .. pause_returnToMenuPage | 0x3059F0-0x306C90 all matched | - |
 | 0x307040-0x307350 | 4 | pause | pause_getCommandListCharaId .. pause_commandListPage | - | - |
-| 0x307350-0x307630 | 3 | gfx | gfx_loadLogoImage .. gfx_resetStillPacket | - | - |
-| 0x3076D0-0x307A00 | 4 | gfx | gfx_drawStillImageTiles .. gfx_drawStillCallback | - | - |
+| 0x307350-0x307A00 | 8 | gfx | gfx_loadLogoImage .. gfx_drawStillCallback | - | - |
 | 0x308800-0x308B70 | 8 | stage | stage_findSiblingByName .. stage_resolveSection8Nodes | - | - |
 | 0x3090F0-0x309CA0 | 9 | stage | stage_parseSection9 .. stage_isBoxCulled | - | - |
 | 0x309EC0-0x30A730 | 6 | stage | stage_drawMeshCulled48 .. stage_collectDrawNodes | 0x309CA0-0x30B940 not all matched | - |
 | 0x30A780-0x30BA50 | 13 | stage | stage_clearOpaqueDrawTable .. stage_applyColorAnim | 0x309CA0-0x30B940 not all matched | - |
 | 0x30D6C0-0x311250 | 15 | scene | scene_AttractDemoFight .. scene_GamePlayStartBgm | 0x30D830-0x310DD0 all matched | - |
-| 0x311F50-0x3122F0 | 7 | pause | pause_renderCommandListPage .. pause_flushCommandListRender | - | - |
-| 0x312930-0x312CB0 | 5 | gfx | gfx_uploadResidentImages .. gfx_texSizeLog2 | - | - |
-| 0x31E4E0-0x31E820 | 4 | gfx | gfx_queueStillDraw .. gfx_setFadeColors | - | - |
-| 0x31EEB0-0x31F1F0 | 3 | gfx | gfx_flushPrintQueue .. gfx_drawBlackOverlay | - | - |
+| 0x311E90-0x3122F0 | 9 | pause | pause_resetCommandListPacket .. pause_flushCommandListRender | - | - |
+| 0x312930-0x31AD50 | 21 | gfx | gfx_uploadResidentImages .. gfx_queueTexturedSprite | 0x3177C0-0x31BDA0 all matched | - |
+| 0x31B5E0-0x31DF90 | 8 | gfx | gfx_drawPalettedQuadCallback .. gfx_drawScaledSpriteCallback | 0x3177C0-0x31BDA0 all matched | - |
+| 0x31E4E0-0x31F1F0 | 12 | gfx | gfx_queueStillDraw .. gfx_drawBlackOverlay | - | - |
 | 0x31F1F0-0x31F460 | 3 | sys | sys_initGame .. sys_updateFrame | - | - |
-| 0x31FB40-0x31FF90 | 7 | cam | cam_getScrollStepY .. cam_getScrollYModePriority | - | - |
+| 0x31F4C0-0x3206C0 | 12 | cam | cam_updateView .. cam_updateScrollTask | - | - |
 | 0x3208D0-0x321890 | 8 | scene | scene_GamePlayResetLoadStep .. scene_GamePlayLoadCommonSpriteStep | 0x321490-0x321890 all matched | - |
 | 0x321890-0x321EC0 | 8 | obj | obj_paramLoadVelScale .. obj_paramStep | - | - |
 | 0x322AE0-0x322C00 | 4 | director | director_getBankSpriteBase .. director_resetSlots | - | - |
@@ -197,6 +196,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x32C610-0x32C790 | 3 | obj | obj_scriptOpJumpIfPlayerCrossedX .. obj_scriptOpJumpIfDirectorDone | - | - |
 | 0x32C790-0x32D0A0 | 10 | file | file_resetPackSlots .. file_buildCharaUniPath | 0x32C930-0x32CDD0 all matched | - |
 | 0x32D1D0-0x32D410 | 7 | file | file_freePackSlot5 .. file_findFreeCharaCacheSlot | - | - |
+| 0x32DC80-0x32FAF0 | 12 | gfx | gfx_uploadSpritePalette .. gfx_drawSpriteOverlayCallback | - | - |
 | 0x32FAF0-0x32FCD0 | 3 | scene | scene_MainMenu_C .. scene_MainMenu_E | - | - |
 | 0x32FCD0-0x330330 | 10 | menu | menu_createBackdropTask .. menu_resetItemAnimState | - | - |
 | 0x331460-0x333300 | 9 | scene | scene_MainMenuStartMode .. scene_KeyConfigCursorTask | 0x331760-0x334E00 all matched | - |
@@ -212,9 +212,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x33B1A0-0x33C3D0 | 9 | practice | practice_handleSelectButton .. practice_drawInputIcon | 0x33BA50-0x33DDA0 all matched | - |
 | 0x33C9C0-0x33DDA0 | 5 | practice | practice_menuOverlayTask .. practice_updateInputComposer | 0x33BA50-0x33DDA0 all matched | - |
 | 0x33DF10-0x33E330 | 4 | practice | practice_releaseUnsharedMemberRes .. practice_applyRandomTeams | - | - |
-| 0x33E330-0x340FB0 | 11 | scene | scene_createGalleryItemTask .. scene_GalleryViewer | 0x33F940-0x340FB0 conflict | - |
-| 0x341080-0x341860 | 9 | scene | scene_GalleryInit .. scene_GalleryViewerOpenPicture | - | - |
-| 0x341910-0x3429B0 | 9 | scene | scene_GalleryViewerDrawPicture .. scene_GalleryIsAllUnlocked | - | - |
+| 0x33E330-0x3429B0 | 31 | scene | scene_createGalleryItemTask .. scene_GalleryIsAllUnlocked | 0x33F940-0x340FB0 conflict | - |
 | 0x342A40-0x342D00 | 5 | menu | menu_moveCursorByTable .. menu_stepValueLeftRight | - | - |
 | 0x342D00-0x342EE0 | 6 | net | net_resetPingPongBar .. net_isCountedLobbyType | - | - |
 | 0x3430A0-0x343330 | 5 | net | net_isInterfaceUp .. net_initState | - | - |
@@ -239,7 +237,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x357EC0-0x358030 | 4 | unlock | unlock_queueFlag .. unlock_queueByGameCount | - | - |
 | 0x358030-0x3583C0 | 4 | scene | scene_NewChallenger .. scene_NewChallengerNoticeTask | 0x358030-0x3581E0 all matched | - |
 
-231 runs, 2028 units; 6 reviewed (config/merge_review.tsv).
+229 runs, 2097 units; 6 reviewed (config/merge_review.tsv).
 
 ## Boundary questions
 

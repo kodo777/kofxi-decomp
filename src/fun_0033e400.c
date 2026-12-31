@@ -7,7 +7,7 @@ extern void menu_createItemTask(int fn, char kind, char item, short x, int y, in
 extern void menu_loadGraphics(int, int);
 extern void stage_playCameraAnimOnce(void);
 extern void stage_stopCameraAnim(void);
-extern void FUN_00340fb0(void);
+extern void scene_GalleryViewerInit(void);
 extern void scene_MainMenu(void);
 
 /* scene_GalleryMenu 0x33E400, 912 bytes */
@@ -19,7 +19,7 @@ void scene_GalleryMenu(void)
     case 0:
         menu_createBackdropTask();
         g_1dde7f8 = (g_1dde808 = 0);
-        FUN_00340fb0();
+        scene_GalleryViewerInit();
         g_1dde818++;
         break;
     case 1:

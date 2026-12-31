@@ -18,7 +18,7 @@ extern void FUN_001b8198(void *p);
 extern void FUN_001b8298(void *p);
 extern void FUN_002fd060(void);
 extern void FUN_00311a40(void);
-extern void FUN_0031e820(void);
+extern void gfx_drawFadeQuad(void);
 extern void FUN_00343980(void);
 typedef struct {
     void *vt;
@@ -158,7 +158,7 @@ void sys_main(int argc, char **argv)
         if (FUN_00101058(g_9be690, g_frameB) != 0)
             FUN_001284a8(s_3df380);
         FUN_00101150(0, 0);
-        FUN_0031e820();
+        gfx_drawFadeQuad();
         gfx_putDrawEnvZTest(g_frameB & 1);
         stage_drawFrame();
         gfx_putDrawEnvNoZTest(g_frameB & 1);

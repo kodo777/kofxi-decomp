@@ -11,10 +11,12 @@ extern int challenge_isFlag8000Set(void);
 #define BAR(fld) (*(float *)BAR_AT(fld))
 #define MEMS(fld) (*(short *)((char *)&g_sides[0].member[0].fld + side * 0x248 + sel * 0x20))
 
-/* FUN_0018f8d0 0x18F8D0, 1008 bytes */
+/* hud_drawMemberHealthBar 0x18F8D0, 1008 bytes */
 #pragma push
 #pragma opt_addtogetherconstantpartsoftreeexpressions off
-void FUN_0018f8d0(int side, int idx)
+/* desc: Draws one member's health bar: the current value, a red section up to the second health value and an empty rest, flashing
+ * white for the first member when its guard gauge is low. */
+void hud_drawMemberHealthBar(int side, int idx)
 {
     unsigned int col;
     int i;
@@ -73,6 +75,6 @@ void FUN_0018f8d0(int side, int idx)
     v[4].col = (al << 24) | 0xFF0000; v[5].col = (al << 24) | 0xFF0000; v[6].col = (al << 24) | 0xFF0000; v[7].col = (al << 24) | 0xFF0000;
     v[8].col = 0;
     v[9].col = v[8].col; v[10].col = v[8].col; v[11].col = v[8].col;
-    FUN_00304b30(v, 12, 1);
+    gfx_drawWorldPolygon(v, 12, 1);
 }
 #pragma pop

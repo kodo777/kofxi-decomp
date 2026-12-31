@@ -11,8 +11,8 @@ typedef struct Obj {
 
 extern short *result_runScript(Obj *o);
 extern void FUN_001789e0(Obj *o);
-extern void FUN_00178cf0(Obj *o);
-extern void FUN_0017a260(Obj *o);
+extern void result_drawObjGradientRect(Obj *o);
+extern void result_drawObjCircle(Obj *o);
 
 /* result_objTask 0x176760, 320 bytes */
 /* desc: DEMO_N_TASK object task that runs its script, dispatches by object kind and destroys itself on the end commands. */
@@ -31,10 +31,10 @@ void result_objTask(Task *t)
             FUN_001789e0(o);
             break;
         case 1:
-            FUN_00178cf0(o);
+            result_drawObjGradientRect(o);
             break;
         case 2:
-            FUN_0017a260(o);
+            result_drawObjCircle(o);
             break;
         }
     }

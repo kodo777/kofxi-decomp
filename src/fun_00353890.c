@@ -8,7 +8,7 @@ typedef struct { S353890 *s; } A353890;
 extern T353890 g_3d97b4[];
 extern char s_405580[];
 extern void gfx_queueUiQuad(int, int, int, int, int, int, int, int, int, int, int, int);
-extern void FUN_00302f50(int, int, int, int, int, int, int, int, int, int, int, int, int);
+extern void gfx_queueUiQuadRotated(int, int, int, int, int, int, int, int, int, int, int, int, int);
 extern int pad_readButtons(int, int, int);
 
 /* challenge_resultBannerTask 0x353890, 880 bytes */
@@ -65,7 +65,7 @@ void challenge_resultBannerTask(void *arg)
     x = 320 - w / 2;
     h = (int)(f * 512.0);
     y = 240 - h / 2;
-    FUN_00302f50(x, y - 16, -22477, w, h, t->a, t->b, t->c, t->d, (unsigned char)g_1dde7e8, 0, t->e, 90);
+    gfx_queueUiQuadRotated(x, y - 16, -22477, w, h, t->a, t->b, t->c, t->d, (unsigned char)g_1dde7e8, 0, t->e, 90);
     v = g_1dde7e8 + 8;
     g_1dde7e8 = v;
     if (v > 255)

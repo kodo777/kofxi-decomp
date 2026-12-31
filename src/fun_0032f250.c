@@ -14,8 +14,9 @@ extern __int128 g_1dde5d0;
 
 #pragma push
 #pragma opt_propagation off
-/* FUN_0032f250 0x32F250, 608 bytes */
-void FUN_0032f250(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+/* gfx_drawSpriteQuadNearest 0x32F250, 608 bytes */
+/* desc: Draws the loaded sprite texture as one rectangle without filtering (TEX1 = 0) and waits for the DMA to finish. */
+void gfx_drawSpriteQuadNearest(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                   int a8, int a9, int a10, int a11)
 {
     Pkt1dde510 *p = (Pkt1dde510 *)g_1dde510;

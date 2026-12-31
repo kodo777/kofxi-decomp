@@ -34,14 +34,16 @@ typedef struct {
 #define CEIL(d, c, e) { float t_ = (e); d = (int)t_; if ((float)c != t_) d++; }
 #define GSY(y) ((int)((y) * 16 + 0x7100 - 0x8000u) * 448 / 480 + 0x8000)
 
-/* the value is computed before the pointer is bumped (as in FUN_00314e40) */
+/* the value is computed before the pointer is bumped (as in gfx_drawSpriteEntryCallback) */
 #define BUMP(n, x) (bp = g_1dc0370, g_1dc0370 = bp + (n), bp[n] = (x))
 
-/* FUN_00316bb0 0x316BB0, 3088 bytes.
+/* gfx_drawSpriteEntryPagedCallback 0x316BB0, 3088 bytes.
  * ue/ve are int sums of int operands with int-only uses ((int) casts on the unsigned i*256 side): CW's
  * propagation then replaces them by the sum itself, a codegen value spilled with sq, as in the target.
  * A conversion at the definition or at any use (unsigned ue, (int)ue, ue - i*256) keeps the variable (sw spill). */
-void FUN_00316bb0(O316b *o)
+/* desc: Draw-queue callback that draws a sprite from a large texture as 256x256 pages, uploading each visible page to one shared
+ * video memory slot. */
+void gfx_drawSpriteEntryPagedCallback(O316b *o)
 {
     int x0, x1, y0, y1;
     unsigned int j;

@@ -63,14 +63,16 @@ void FUN_001014c8(void *, short, int, int, int, int, short, short);
 void FUN_001017f0(void *, void *);
 void FUN_00102810(int, void *);
 void FUN_0010cee0(int);
-void FUN_00312cb0(B312cb0 *);
+void gfx_drawImageTilesCallback(B312cb0 *);
 static inline int scaleScreenY(unsigned int y)
 {
     return g_9cb280 ? (((int)y - 0x8000) * 448 / 480 + 0x8000) & ~0xF : y;
 }
 
-/* FUN_00312cb0 0x312CB0, 2272 bytes */
-void FUN_00312cb0(B312cb0 *p)
+/* gfx_drawImageTilesCallback 0x312CB0, 2272 bytes */
+/* desc: Draw-queue callback that draws an image made of a grid of texture tiles with 8.8 fixed-point scale, flips and colour,
+ * skipping tiles off screen. */
+void gfx_drawImageTilesCallback(B312cb0 *p)
 {
     unsigned int u1;
     unsigned int i;

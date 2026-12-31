@@ -38,9 +38,9 @@ typedef struct {
 typedef struct { int count; unsigned int ofs[1]; } Hdr31b;
 
 extern void FUN_00127120(void *d, void *s, int n);
-extern void FUN_00314180(void *p);
-extern void FUN_0031b5e0(void *p);
-extern void FUN_0031bda0(void *p);
+extern void gfx_drawPolygonCallback(void *p);
+extern void gfx_drawPalettedQuadCallback(void *p);
+extern void gfx_drawDirectColorQuadCallback(void *p);
 
 /* FUN_0031b310 0x31B310, 720 bytes */
 void FUN_0031b310(void *p, int flat, int d, int n)
@@ -72,12 +72,12 @@ void FUN_0031b310(void *p, int flat, int d, int n)
         e->u.s.pal = data + (off & 0xffffff);
         e->u.s.fmt = fmt;
         FUN_00127120(e->u.s.copy, src, 0x70);
-        e->fn = FUN_0031b5e0;
+        e->fn = gfx_drawPalettedQuadCallback;
         if (fmt > 1) {
-            e->fn = FUN_0031bda0;
+            e->fn = gfx_drawDirectColorQuadCallback;
         }
     } else {
-        e->fn = FUN_00314180;
+        e->fn = gfx_drawPolygonCallback;
         e->u.p.type = 4;
         e->u.p.v[0].x = 320.0f + src[0].x;
         e->u.p.v[0].y = 240.0f + src[0].y;

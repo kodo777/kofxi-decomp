@@ -9,8 +9,10 @@
 extern void gfx_drawPolygonStub(PolyVtx *v, int n, int c);
 extern void gfx_queuePolygon(PolyVtx *v, int n);
 
-/* FUN_00304b30 0x304B30, 1248 bytes */
-void FUN_00304b30(PolyVtx *src, int n, int c)
+/* gfx_drawWorldPolygon 0x304B30, 1248 bytes */
+/* desc: Copies coloured vertices into camera-relative coordinates, optionally flipping y, and submits them as an untextured
+ * polygon. */
+void gfx_drawWorldPolygon(PolyVtx *src, int n, int c)
 {
     PolyVtx buf[56];
     int i;

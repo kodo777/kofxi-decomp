@@ -22,8 +22,9 @@ typedef struct S303B20 {
 extern void gfx_setTextureNumStub(int);
 extern void gfx_drawWorldVerts(void *, int, int, int);
 
-/* FUN_00303b20 0x303B20, 576 bytes */
-void FUN_00303b20(S303B20 *a)
+/* gfx_drawPrimTileGrid 0x303B20, 576 bytes */
+/* desc: Draws a primitive entry as a grid of quads, one consecutive texture number per cell, stepping position by the cell size. */
+void gfx_drawPrimTileGrid(S303B20 *a)
 {
     int j, i;
     int id;

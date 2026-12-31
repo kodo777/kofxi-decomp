@@ -1,5 +1,5 @@
 /* shared declarations renamed out of the way: this unit keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_0031c9d0 FUN_0031c9d0_shared_h
+#define gfx_drawMesTextUpperPageCallback FUN_0031c9d0_shared_h
 #define g_9bd500 g_9bd500_shared_h
 #define g_1dc0370 g_1dc0370_shared_h
 #define g_9be688 g_9be688_shared_h
@@ -19,7 +19,7 @@
 #define FUN_0010cee0 FUN_0010cee0_shared_h
 #include "symbols.h"
 #include "ee_hw.h"
-#undef FUN_0031c9d0
+#undef gfx_drawMesTextUpperPageCallback
 #undef g_9bd500
 #undef g_1dc0370
 #undef g_9be688
@@ -98,10 +98,12 @@ void FUN_001014c8(void *, short, int, int, int, int, short, short);
 void FUN_001017f0(void *, void *);
 void FUN_00102810(int, void *);
 void FUN_0010cee0(int);
-void FUN_0031c9d0(P31c9d0 *);
+void gfx_drawMesTextUpperPageCallback(P31c9d0 *);
 
-/* FUN_0031c9d0 0x31C9D0, 1488 bytes */
-void FUN_0031c9d0(P31c9d0 *p)
+/* gfx_drawMesTextUpperPageCallback 0x31C9D0, 1488 bytes */
+/* desc: Draw-queue callback that draws the message glyphs, or the parts of them, that lie in the upper 512 rows of the font
+ * texture. */
+void gfx_drawMesTextUpperPageCallback(P31c9d0 *p)
 {
     signed char *pal;
     F31c9d0 *f;

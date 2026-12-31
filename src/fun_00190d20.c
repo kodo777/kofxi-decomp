@@ -4,8 +4,8 @@
 void FUN_00190d20(Task *t)
 {
     int s0 = *(int *)t->work & 1;
-    FUN_0018fcc0(s0);
+    hud_drawPowerGaugeBar(s0);
     if (g_1d4d918 & 4) {
-        FUN_0018feb0(s0);
+        hud_drawSkillGaugeBar(s0);
     }
 }

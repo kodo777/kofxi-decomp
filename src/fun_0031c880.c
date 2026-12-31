@@ -1,6 +1,6 @@
 #include "symbols.h"
-void FUN_0031c9d0(void);
-void FUN_0031cfa0(void);
+void gfx_drawMesTextUpperPageCallback(void);
+void gfx_drawMesTextLowerPageCallback(void);
 
 #pragma pack(1)
 typedef struct { char pad; int v; } Unal;
@@ -24,7 +24,7 @@ void gfx_queueMesTextDraw(float f, int a0, int a1, int a2)
         b->w[0] = a0;
         b->w[1] = a1;
         b->w[2] = a2;
-        b->fn = FUN_0031c9d0;
+        b->fn = gfx_drawMesTextUpperPageCallback;
         if (g_1da29e0 >= 400) {
             ((Unal *)0)->v = 1;
         }
@@ -33,6 +33,6 @@ void gfx_queueMesTextDraw(float f, int a0, int a1, int a2)
         b->w[0] = a0;
         b->w[1] = a1;
         b->w[2] = a2;
-        b->fn = FUN_0031cfa0;
+        b->fn = gfx_drawMesTextLowerPageCallback;
     }
 }

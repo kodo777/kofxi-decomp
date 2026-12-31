@@ -70,10 +70,12 @@ void FUN_001014c8(void *, short, int, int, int, int, short, short);
 void FUN_001017f0(void *, void *);
 void FUN_00102810(int, void *);
 void FUN_0010cee0(int);
-void FUN_00318350(S314e40 *);
+void gfx_drawSpriteEntryWideCachedCallback(S314e40 *);
 
-/* FUN_00318350 0x318350, 3264 bytes */
-void FUN_00318350(S314e40 *p)
+/* gfx_drawSpriteEntryWideCachedCallback 0x318350, 3264 bytes */
+/* desc: Draw-queue callback that draws a sprite from a 1024-wide texture as 256x256 pages, taking each page's video memory slot
+ * from a table and uploading two vertical pages at once where it can. */
+void gfx_drawSpriteEntryWideCachedCallback(S314e40 *p)
 {
     int x0;
     int x1;

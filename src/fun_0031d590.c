@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_0031d8f0(void *p);
+extern void gfx_drawScaledSpriteCallback(void *p);
 
 #pragma pack(1)
 typedef struct { char pad; int v; } Unal;
@@ -43,5 +43,5 @@ void gfx_queueScaledSprite(unsigned int a, unsigned int b, int c, int d, int e, 
         t->d = d;
         t->f38 = y;
         t->f3c = z;
-        t->fn = FUN_0031d8f0;
+        t->fn = gfx_drawScaledSpriteCallback;
 }

@@ -14,8 +14,10 @@ extern __int128 g_1dde5e0;
 
 #pragma push
 #pragma opt_propagation off
-/* FUN_0032e360 0x32E360, 640 bytes */
-void FUN_0032e360(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+/* gfx_drawSpriteQuadLinearBright 0x32E360, 640 bytes */
+/* desc: Draws the loaded sprite texture as one bilinear-filtered rectangle with 8 added to each colour component, so slightly
+ * brighter. */
+void gfx_drawSpriteQuadLinearBright(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                   int a8, int a9, int a10, int a11)
 {
     Pkt1dde510 *p = (Pkt1dde510 *)g_1dde510;

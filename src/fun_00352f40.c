@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00302f50(int, int, int, int, int, int, int, int, int, int, int, int, int);
+extern void gfx_queueUiQuadRotated(int, int, int, int, int, int, int, int, int, int, int, int, int);
 
 /* scene_ChallengeSelectDetailTask 0x352F40, 432 bytes */
 /* desc: task that zooms in the selected challenge's detail panel while it is being confirmed */
@@ -31,6 +31,6 @@ void scene_ChallengeSelectDetailTask(Task *task)
   y = 240 - (w / 2);
   y2 = y - 16;
   x = 320 - (h / 2);
-  FUN_00302f50(x, y2, -22477, h, w, 32, 0, 192, 512, 208, 0, 2, 90);
-  FUN_00302f50(x, y2, -22477, h, w, 32, 0, 192, 512, 255, 0, 3, 90);
+  gfx_queueUiQuadRotated(x, y2, -22477, h, w, 32, 0, 192, 512, 208, 0, 2, 90);
+  gfx_queueUiQuadRotated(x, y2, -22477, h, w, 32, 0, 192, 512, 255, 0, 3, 90);
 }

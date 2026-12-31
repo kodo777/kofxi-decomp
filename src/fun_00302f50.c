@@ -25,7 +25,7 @@ extern Q302f50 g_1cb0d00[];
 extern int g_1cb0c68;
 float math_sinDeg(int);
 float math_cosDeg(int);
-void FUN_00302f50(int, int, int, unsigned int, unsigned int, int, int, int, int, unsigned char, int, unsigned char, int);
+void gfx_queueUiQuadRotated(int, int, int, unsigned int, unsigned int, int, int, int, int, unsigned char, int, unsigned char, int);
 
 #ifdef __MWERKS__
 /* dead-stripped stand-in: the original file compiled double code before this function, which changes its register allocation;
@@ -36,8 +36,9 @@ static int dstrip_isNegative(double x)
 }
 #endif
 
-/* FUN_00302f50 0x302F50, 544 bytes */
-void FUN_00302f50(int x, int y, int z, unsigned int w, unsigned int h, int a, int b, int c, int d, unsigned char m,
+/* gfx_queueUiQuadRotated 0x302F50, 544 bytes */
+/* desc: Appends one textured quad to the UI quad queue with its corners rotated about the centre by an angle in degrees. */
+void gfx_queueUiQuadRotated(int x, int y, int z, unsigned int w, unsigned int h, int a, int b, int c, int d, unsigned char m,
                    int e, unsigned char r, int ang)
 {
     Q302f50 *q = g_1cb0d00 + g_1cb0c68;

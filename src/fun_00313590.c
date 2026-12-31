@@ -72,7 +72,7 @@ void FUN_001014c8(void *, short, int, int, int, int, short, short);
 void FUN_001017f0(void *, void *);
 void FUN_00102810(int, void *);
 void FUN_0010cee0(int);
-void FUN_00313590(B313590 *);
+void gfx_drawImageTilesRotatedCallback(B313590 *);
 
 #ifdef __MWERKS__
 /* dead-stripped stand-in: the original file compiled double code before this function, which changes its register allocation;
@@ -83,8 +83,9 @@ static int dstrip_isNegative(double x)
 }
 #endif
 
-/* FUN_00313590 0x313590, 3056 bytes */
-void FUN_00313590(B313590 *p)
+/* gfx_drawImageTilesRotatedCallback 0x313590, 3056 bytes */
+/* desc: Draw-queue callback that draws an image made of a grid of texture tiles, each rotated by the entry's angle. */
+void gfx_drawImageTilesRotatedCallback(B313590 *p)
 {
     unsigned int u1;
     unsigned int v1;

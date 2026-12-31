@@ -12,8 +12,9 @@ typedef struct { Tag tag; Tag data[11]; } Packet;
 typedef struct { Tag head; Packet pkt[64]; } CommandList;
 extern CommandList g_1d4d960;
 
-/* FUN_00311eb0 0x311EB0, 160 bytes */
-void FUN_00311eb0(void)
+/* pause_flushCommandListPacket 0x311EB0, 160 bytes */
+/* desc: Terminates the command list packet, sends it by DMA, waits for it to finish and resets the packet. */
+void pause_flushCommandListPacket(void)
 {
     g_1d4d960.head.q = 0;
     g_1d4d960.head.w[0] = g_1d4d948 * 12 + 0x10000000;

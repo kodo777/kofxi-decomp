@@ -16,10 +16,12 @@ static inline char *img(char *base, unsigned short i)
     return base + ((int)i << 6) / 2;
 }
 
-/* FUN_0032dee0 0x32DEE0, 528 bytes */
+/* gfx_uploadSpriteTiles 0x32DEE0, 528 bytes */
 #pragma push
 #pragma opt_propagation off
-void FUN_0032dee0(unsigned short a, unsigned short b, unsigned short *p, char *base)
+/* desc: Uploads a sprite's texture, either as one whole image or as a cleared area filled from a list of 8-pixel-wide tile
+ * columns. */
+void gfx_uploadSpriteTiles(unsigned short a, unsigned short b, unsigned short *p, char *base)
 {
     unsigned short i;
     if (p != g_1da4790) {

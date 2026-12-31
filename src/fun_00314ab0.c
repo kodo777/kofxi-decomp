@@ -61,13 +61,13 @@ typedef struct {
     T314ab0 *t;
 } E314ab0;
 void gfx_queueSpriteEntry(E314ab0 **, O314ab0 *, float, float, float);
-void FUN_00314e40(void);
-void FUN_00315700(void);
-void FUN_00316370(void);
-void FUN_00316bb0(void);
-void FUN_003177c0(void);
-void FUN_00318350(void);
-void FUN_00319010(void);
+void gfx_drawSpriteEntryCallback(void);
+void gfx_drawSpriteEntryRotatedCallback(void);
+void gfx_drawSpriteEntryPalettedCallback(void);
+void gfx_drawSpriteEntryPagedCallback(void);
+void gfx_drawSpriteEntryWideCallback(void);
+void gfx_drawSpriteEntryWideCachedCallback(void);
+void gfx_drawSpriteEntryRotatedPagedCallback(void);
 
 extern S314ab0 g_1da4df0[400];
 /* gfx_queueSpriteEntry 0x314AB0, 752 bytes */
@@ -121,21 +121,21 @@ void gfx_queueSpriteEntry(E314ab0 **l, O314ab0 *o, float px, float py, float pz)
     e->sx = o->sx;
     e->sy = o->sy;
     e->ang = o->ang;
-    e->fn = FUN_00314e40;
+    e->fn = gfx_drawSpriteEntryCallback;
     if (e->ang) {
-        e->fn = FUN_00315700;
+        e->fn = gfx_drawSpriteEntryRotatedCallback;
     }
     if ((t->w > 0x100) || (t->h > 0x100)) {
-        e->fn = FUN_00316bb0;
+        e->fn = gfx_drawSpriteEntryPagedCallback;
         kk = *((unsigned char *)(&t->kind));
         if ((t->w == 0x400) && (kk != 2)) {
-            e->fn = FUN_003177c0;
+            e->fn = gfx_drawSpriteEntryWideCallback;
             if ((g_sceneId == 0x303) || (g_sceneId == 0x102)) {
-                e->fn = FUN_00318350;
+                e->fn = gfx_drawSpriteEntryWideCachedCallback;
             }
         }
         if (e->ang) {
-            e->fn = FUN_00319010;
+            e->fn = gfx_drawSpriteEntryRotatedPagedCallback;
         }
     }
     if ((t->kind & 0xFF00) == 0x700) {
@@ -143,6 +143,6 @@ void gfx_queueSpriteEntry(E314ab0 **l, O314ab0 *o, float px, float py, float pz)
             *((int *)1) = 1;
         }
         e->k4 = g_1da4380[o->n];
-        e->fn = FUN_00316370;
+        e->fn = gfx_drawSpriteEntryPalettedCallback;
     }
 }

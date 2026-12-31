@@ -67,9 +67,10 @@ __declspec(discard) float prev_scaleDepth178CF0(float v)
 }
 #endif
 
-/* FUN_00178cf0 0x178CF0, 5488 bytes */
-/* desc: Draws an object's rectangle as a flat or two-colour gradient quad, darkened under a higher layer, flipped and rotated. */
-void FUN_00178cf0(Obj178CF0 *o)
+/* result_drawObjGradientRect 0x178CF0, 5488 bytes */
+/* desc: Queues an object's rectangle as a polygon, with optional two-colour gradient at a multiple of 45 degrees, flips and
+ * rotation. */
+void result_drawObjGradientRect(Obj178CF0 *o)
 {
     Grad178CF0 *gr;
     short *tm;

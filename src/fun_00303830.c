@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00303b20(char *a);
+extern void gfx_drawPrimTileGrid(char *a);
 
 extern int fptodp(float f);
 extern void gfx_setDarkenLevelStub(int a);
@@ -49,14 +49,14 @@ void gfx_drawPrimQueue(void)
                 v[3].y = *(float *)(p + 0x60);
                 v[3].z = *(float *)(p + 0x64);
                 v[3].col = *(int *)(p + 0x70);
-                FUN_00304b30(v, 4, *(int *)(p + 0x7c));
+                gfx_drawWorldPolygon(v, 4, *(int *)(p + 0x7c));
                 break;
             }
             case 2:
                 gfx_drawPrimCircle((float *)p);
                 break;
             case 3:
-                FUN_00303b20(p);
+                gfx_drawPrimTileGrid(p);
                 break;
             }
         }

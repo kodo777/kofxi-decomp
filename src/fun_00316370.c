@@ -32,7 +32,8 @@ typedef struct {
 
 #define CEIL(d, e) { float t_ = (e); d = (int)t_; if ((float)d != t_) d++; }
 
-void FUN_00316370(void *arg)
+/* desc: Draw-queue callback that uploads the entry's palette and 8-bit texture when they changed and draws the sprite. */
+void gfx_drawSpriteEntryPalettedCallback(void *arg)
 {
     int h, w;
     int x0, x1, y0, y1;

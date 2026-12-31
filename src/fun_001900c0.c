@@ -2,10 +2,11 @@
 
 
 
-/* FUN_001900c0 0x1900C0, 560 bytes */
+/* hud_drawStunGaugeBar 0x1900C0, 560 bytes */
 #pragma push
 #pragma opt_dead_assignments off
-void FUN_001900c0(int i)
+/* desc: Draws a side's stun gauge bar for its active member, blinking red and white once the gauge is nearly empty. */
+void hud_drawStunGaugeBar(int i)
 {
     PolyVtx v[8];
     int p = i * 0x248;
@@ -73,6 +74,6 @@ void FUN_001900c0(int i)
     v[5].col = v[4].col;
     v[6].col = v[4].col;
     v[7].col = v[4].col;
-    FUN_00304b30(v, 8, 1);
+    gfx_drawWorldPolygon(v, 8, 1);
 }
 #pragma pop

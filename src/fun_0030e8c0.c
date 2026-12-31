@@ -225,7 +225,7 @@ extern void practice_resetMemberHealth(void);
 extern void actor_updateLinkedPairs(void);
 extern void actor_applyMirrorOffsets(void);
 extern void obj_applyWorldShiftWithCam(void);
-extern void FUN_0031ff90(void);
+extern void cam_updateScrollTask(void);
 extern void FUN_00161680(void);
 extern void actor_updateStageHalfFlags(void);
 extern void actor_resolveContactLinksTask(void);
@@ -529,7 +529,7 @@ void FUN_0030e8d0(int arg)
     task_create(actor_updateLinkedPairs, s_403628, 36, 0, 0);
     task_create(actor_applyMirrorOffsets, s_403628, 36, 0, 0);
     task_create(obj_applyWorldShiftWithCam, s_403628, 36, 0, 0);
-    task_create(FUN_0031ff90, s_403628, 36, 0, 0);
+    task_create(cam_updateScrollTask, s_403628, 36, 0, 0);
     task_create(FUN_00161680, s_403628, 36, 0, 0);
     task_create(actor_updateStageHalfFlags, s_403628, 36, 0, 0);
     task_create(actor_resolveContactLinksTask, s_403628, 36, 0, 0);

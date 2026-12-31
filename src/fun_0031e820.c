@@ -5,8 +5,9 @@ extern int g_1dc0370;   /* a plain int here, as in FUN_00207cf0: the target sign
 
 #define W(n) (((int *)g_1dc0370)[n])
 
-/* FUN_0031e820 0x31e820, 512 bytes */
-void FUN_0031e820(void)
+/* gfx_drawFadeQuad 0x31e820, 512 bytes */
+/* desc: Draws the full-screen quad with the four corner colours set by gfx_setFadeColors and waits for the transfer. */
+void gfx_drawFadeQuad(void)
 {
     int i;
 

@@ -826,10 +826,10 @@ int file_loadListStep(int *, int);                                              
 int scene_GamePlayLoadPackImagesStep(void);                                                                    /* 0x18F5F0 */
 int scene_GamePlayLoadPackImages(void);                                                                    /* 0x18F790 */
 void file_resetExtraBlocks(void);                                                                   /* 0x18F880 */
-void FUN_0018f8d0(int, int);                                                               /* 0x18F8D0 */
-void FUN_0018fcc0(int);                                                                    /* 0x18FCC0 */
-void FUN_0018feb0(int);                                                                    /* 0x18FEB0 */
-void FUN_001900c0(int);                                                                    /* 0x1900C0 */
+void hud_drawMemberHealthBar(int, int);                                                               /* 0x18F8D0 */
+void hud_drawPowerGaugeBar(int);                                                                    /* 0x18FCC0 */
+void hud_drawSkillGaugeBar(int);                                                                    /* 0x18FEB0 */
+void hud_drawStunGaugeBar(int);                                                                    /* 0x1900C0 */
 void hud_hpBarCtrlTask(Task *);                                                            /* 0x1902F0 */
 void hud_stockCtrlTask(Task *);                                                            /* 0x1905B0 */
 void hud_killStockCtrls(int);                                                                    /* 0x190C00 */
@@ -1309,7 +1309,7 @@ int gfx_requestTexUploadStub(char *);                                           
 int gfx_queuePrim(char *, short);                                                           /* 0x3037C0 */
 void gfx_drawPrimQueue(void);                                                                   /* 0x303830 */
 void gfx_drawPrimCircle(float *);                                                                /* 0x303A30 */
-void FUN_00304b30(PolyVtx *, int, int);                                                    /* 0x304B30 */
+void gfx_drawWorldPolygon(PolyVtx *, int, int);                                                    /* 0x304B30 */
 void gfx_setSpriteCornerColors(int *, int, int);                                                        /* 0x305060 */
 void pause_leaveCommandList(void);                                                                   /* 0x3058E0 */
 void pause_runPage(void);                                                                   /* 0x3059F0 */

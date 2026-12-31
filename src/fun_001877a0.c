@@ -2,54 +2,54 @@
 
 /* actor_applyRecoverableHealthDelta 0x1877A0, 272 bytes */
 /* desc: Applies the pending delta at 0x4b0 to the member's second health value s0a, keeping it at or above health. */
+/* permclean: removed the new_var alias and its assignment inside an expression, the negated > test; kept: nothing */
 void actor_applyRecoverableHealthDelta(char *p)
 {
-  unsigned char new_var;
-  short *m;
+  short *member;
   char *side;
-  unsigned t;
-  unsigned v;
-  short lim;
-  unsigned sid;
-  short d;
-  v = *((unsigned *) (p + 0xdc));
-  t = (v & 0x30) >> 4;
-  side = ((char *) g_sides) + (((v & 0xc) >> 2) * 0x248);
-  m = (short *) ((side + (t * 0x20)) + 0x14c);
-  sid = (new_var = *((unsigned char *) (side + 3)));
-  d = *((short *) (p + 0x4b0));
+  unsigned slot;
+  unsigned flags;
+  short health;
+  unsigned activeSlot;
+  short delta;
+  flags = *((unsigned *) (p + 0xdc));
+  slot = (flags & 0x30) >> 4;
+  side = ((char *) g_sides) + (((flags & 0xc) >> 2) * 0x248);
+  member = (short *) ((side + (slot * 0x20)) + 0x14c);
+  activeSlot = *((unsigned char *) (side + 3));
+  delta = *((short *) (p + 0x4b0));
   *((short *) (p + 0x4b0)) = 0;
-  lim = m[4];
-  if (lim < 0)
+  health = member[4];
+  if (health < 0)
   {
-    m[5] = -1;
+    member[5] = -1;
     return;
   }
   if ((*((unsigned char *) (p + 0x4f0))) & 0x80)
   {
-    m[5] = lim;
+    member[5] = health;
     return;
   }
   if (g_1d4d918 & 0x10100)
   {
-    m[5] = lim;
+    member[5] = health;
     return;
   }
-  if ((sid == t) && (d != 0))
+  if ((activeSlot == slot) && (delta != 0))
   {
-    m[5] += d;
-    lim = m[4];
-    if (!(m[5] > lim))
+    member[5] += delta;
+    health = member[4];
+    if (member[5] <= health)
     {
-      m[5] = lim;
+      member[5] = health;
     }
-    if (m[5] > 0x70)
+    if (member[5] > 0x70)
     {
-      m[5] = 0x70;
+      member[5] = 0x70;
     }
-    if (m[5] < 0)
+    if (member[5] < 0)
     {
-      m[5] = -1;
+      member[5] = -1;
     }
   }
 }

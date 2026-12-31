@@ -3,12 +3,12 @@
 #include "menuctx.h"
 #include "divcheck.h"
 
-extern void FUN_0032e0f0(int, int, int, int, int, int, int, int, int, int, int, int);
-extern void FUN_0032e360(int, int, int, int, int, int, int, int, int, int, int, int);
-extern void FUN_0032e5e0(int, int, int, int, int, int, int, int, int, int, int, int);
-extern void FUN_0032ea10(int, int, int, int, int, int, int, int, int, int, int, int);
-extern void FUN_0032ee30(int, int, int, int, int, int, int, int, int, int, int, int);
-extern void FUN_0032f250(int, int, int, int, int, int, int, int, int, int, int, int);
+extern void gfx_drawSpriteQuadLinear(int, int, int, int, int, int, int, int, int, int, int, int);
+extern void gfx_drawSpriteQuadLinearBright(int, int, int, int, int, int, int, int, int, int, int, int);
+extern void gfx_drawSpriteQuadBlend75(int, int, int, int, int, int, int, int, int, int, int, int);
+extern void gfx_drawSpriteQuadBlend50(int, int, int, int, int, int, int, int, int, int, int, int);
+extern void gfx_drawSpriteQuadBlend25(int, int, int, int, int, int, int, int, int, int, int, int);
+extern void gfx_drawSpriteQuadNearest(int, int, int, int, int, int, int, int, int, int, int, int);
 
 /* FUN_002067b0 0x2067B0, 896 bytes */
 void FUN_002067b0(int x, int y, int w, int h, int a, unsigned char flags)
@@ -94,11 +94,11 @@ void FUN_002067b0(int x, int y, int w, int h, int a, unsigned char flags)
 
     t = (a + 1) >> 1;
     switch (g_9cb281) {
-    case 0: FUN_0032e0f0(x, y, ex, ey, u0, v0, u1, v1, 128, 128, 128, t); break;
-    case 1: FUN_0032e360(x, y, ex, ey, u0, v0, u1, v1, 128, 128, 128, t); break;
-    case 2: FUN_0032e5e0(x, y, ex, ey, u0, v0, u1, v1, 128, 128, 128, t); break;
-    case 3: FUN_0032ea10(x, y, ex, ey, u0, v0, u1, v1, 128, 128, 128, t); break;
-    case 4: FUN_0032ee30(x, y, ex, ey, u0, v0, u1, v1, 128, 128, 128, t); break;
-    case 5: FUN_0032f250(x, y, ex, ey, u0, v0, u1, v1, 128, 128, 128, t); break;
+    case 0: gfx_drawSpriteQuadLinear(x, y, ex, ey, u0, v0, u1, v1, 128, 128, 128, t); break;
+    case 1: gfx_drawSpriteQuadLinearBright(x, y, ex, ey, u0, v0, u1, v1, 128, 128, 128, t); break;
+    case 2: gfx_drawSpriteQuadBlend75(x, y, ex, ey, u0, v0, u1, v1, 128, 128, 128, t); break;
+    case 3: gfx_drawSpriteQuadBlend50(x, y, ex, ey, u0, v0, u1, v1, 128, 128, 128, t); break;
+    case 4: gfx_drawSpriteQuadBlend25(x, y, ex, ey, u0, v0, u1, v1, 128, 128, 128, t); break;
+    case 5: gfx_drawSpriteQuadNearest(x, y, ex, ey, u0, v0, u1, v1, 128, 128, 128, t); break;
     }
 }

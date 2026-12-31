@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_0031e0f0(void);
+extern void fx_drawParticleLayerCallback(void);
 
 #pragma pack(1)
 typedef struct { char pad; int v; } Unal;
@@ -17,12 +17,12 @@ void fx_queueParticleLayers(int id, float f0, float f1)
     }
     e = (Ent118 *)((char *)g_1da4df0 + (g_1da29e0++ * 7) * 0x28);
     e->a = (unsigned)(1000.0f * f0) + 0x80000000;
-    e->fn = FUN_0031e0f0;
+    e->fn = fx_drawParticleLayerCallback;
     e->id = id;
     e->v = f0;
     e = (Ent118 *)((char *)g_1da4df0 + (g_1da29e0++ * 7) * 0x28);
     e->a = (unsigned)(1000.0f * f1) + 0x80000000;
-    e->fn = FUN_0031e0f0;
+    e->fn = fx_drawParticleLayerCallback;
     e->id = id;
     e->v = f1;
 }

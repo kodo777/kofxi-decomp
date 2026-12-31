@@ -22,7 +22,7 @@ extern float g_360d68;
 extern signed char g_9b4070[];
 extern void gfx_makeVertex(float *d, float x, int w, float y, float z);
 extern unsigned char gfx_stepQuadSideColor();
-extern void FUN_0015cde0();
+extern void gfx_mirrorQuadVertically();
 extern void gfx_setDrawOffsetStub();
 extern void gfx_drawVertexStripStub();
 extern void gfx_beginPolygonBatchStub();
@@ -96,8 +96,8 @@ void fx_toolBackTask(int *arg)
         if ((unsigned char)t) {
             o->b40 = -o->b40;
         }
-        FUN_0015cde0(m0, o, 0);
-        FUN_0015cde0(m1, o, 1);
+        gfx_mirrorQuadVertically(m0, o, 0);
+        gfx_mirrorQuadVertically(m1, o, 1);
         gfx_beginOverlayDrawStub();
         gfx_setDrawOffsetStub(0, (g_cam.viewRight + g_cam.viewLeft) / 2, 0, 0);
         gfx_beginPolygonBatchStub(0);

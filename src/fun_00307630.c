@@ -1,5 +1,5 @@
 /* The scratchpad command list is one object: head tag at 0x700000C0, 192-byte packets from 0x700000D0.
-   The declared struct is what makes the packet stores alias the head store (same as FUN_00311eb0). */
+   The declared struct is what makes the packet stores alias the head store (same as pause_flushCommandListPacket). */
 #define g_700000c0 g_700000c0_symbols_h
 #include "symbols.h"
 #undef g_700000c0
@@ -10,8 +10,9 @@ typedef struct { Tag tag; Tag data[11]; } Packet;
 typedef struct { Tag head; Packet pkt[64]; } CommandList;
 extern CommandList g_700000c0;
 
-/* FUN_00307630 0x307630, 160 bytes */
-void FUN_00307630(void)
+/* gfx_flushStillPacket 0x307630, 160 bytes */
+/* desc: Terminates the still image packet, sends it by DMA, waits for it to finish and resets the packet. */
+void gfx_flushStillPacket(void)
 {
     g_700000c0.head.q = 0;
     g_700000c0.head.w[0] = g_1d11db0 * 12 + 0x10000000;

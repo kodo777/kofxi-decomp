@@ -16,12 +16,12 @@ typedef struct {
     unsigned char flags; /* 112 */
 } Cell;
 
-extern void FUN_0032e0f0();
-extern void FUN_0032e360();
-extern void FUN_0032e5e0();
-extern void FUN_0032ea10();
-extern void FUN_0032ee30();
-extern void FUN_0032f250();
+extern void gfx_drawSpriteQuadLinear();
+extern void gfx_drawSpriteQuadLinearBright();
+extern void gfx_drawSpriteQuadBlend75();
+extern void gfx_drawSpriteQuadBlend50();
+extern void gfx_drawSpriteQuadBlend25();
+extern void gfx_drawSpriteQuadNearest();
 
 /* gfx_drawSpriteCell 0x32F4B0, 560 bytes */
 /* desc: Computes a scaled, optionally flipped sprite rectangle and draws it with the routine for the current blend mode. */
@@ -53,17 +53,17 @@ void gfx_drawSpriteCell(Cell *p)
     if (p->mode == 8192) {
         if (n >= 128) {
             switch (g_9cb281) {
-            case 0: FUN_0032e0f0(a, b, x, y, t0, t1, t2, t3, 128, 128, 128, n); break;
-            case 1: FUN_0032e360(a, b, x, y, t0, t1, t2, t3, 128, 128, 128, n); break;
-            case 2: FUN_0032e5e0(a, b, x, y, t0, t1, t2, t3, 128, 128, 128, n); break;
-            case 3: FUN_0032ea10(a, b, x, y, t0, t1, t2, t3, 128, 128, 128, n); break;
-            case 4: FUN_0032ee30(a, b, x, y, t0, t1, t2, t3, 128, 128, 128, n); break;
-            case 5: FUN_0032f250(a, b, x, y, t0, t1, t2, t3, 128, 128, 128, n); break;
+            case 0: gfx_drawSpriteQuadLinear(a, b, x, y, t0, t1, t2, t3, 128, 128, 128, n); break;
+            case 1: gfx_drawSpriteQuadLinearBright(a, b, x, y, t0, t1, t2, t3, 128, 128, 128, n); break;
+            case 2: gfx_drawSpriteQuadBlend75(a, b, x, y, t0, t1, t2, t3, 128, 128, 128, n); break;
+            case 3: gfx_drawSpriteQuadBlend50(a, b, x, y, t0, t1, t2, t3, 128, 128, 128, n); break;
+            case 4: gfx_drawSpriteQuadBlend25(a, b, x, y, t0, t1, t2, t3, 128, 128, 128, n); break;
+            case 5: gfx_drawSpriteQuadNearest(a, b, x, y, t0, t1, t2, t3, 128, 128, 128, n); break;
             }
         } else {
-            FUN_0032e0f0(a, b, x, y, t0, t1, t2, t3, 128, 128, 128, n);
+            gfx_drawSpriteQuadLinear(a, b, x, y, t0, t1, t2, t3, 128, 128, 128, n);
         }
     } else {
-        FUN_0032f250(a, b, x, y, t0, t1, t2, t3, 128, 128, 128, n);
+        gfx_drawSpriteQuadNearest(a, b, x, y, t0, t1, t2, t3, 128, 128, 128, n);
     }
 }

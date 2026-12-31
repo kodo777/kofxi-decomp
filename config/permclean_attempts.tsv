@@ -16,3 +16,13 @@
 0x205410	FUN_00205410	2026-12-31	done	native-fight: ok; score 12 -> 0
 0x20E990	FUN_0020e990	2026-12-31	requeued	user 2026-12-31: refused by the guard's old header rule (a comment above #pragma lines), fixed
 0x161680	FUN_00161680	2026-12-31	requeued	user 2026-12-31: refused by the guard's old header rule (a comment above #pragma lines), fixed
+0x30B980	stage_applyColorAnim	2026-12-31	done	native-fight: ok; score 12 -> 3
+0x142D80	bullet_updateHoming	2026-12-31	done	native-fight: ok; score 11 -> 0
+0x14E3F0	FUN_0014e3f0	2026-12-31	done	native-fight: ok; score 10 -> 10
+0x337CB0	practice_updateDummyJump	2026-12-31	done	native-fight: ok; score 10 -> 0
+0x12FE90	FUN_0012fe90	2026-12-31	done	native-fight: ok; score 9 -> 0
+0x13D540	com_calcAiLevel	2026-12-31	done	native-fight: ok; score 9 -> 0
+0x13DD00	com_isTargetInHeightRange	2026-12-31	done	native-fight: ok; score 9 -> 0
+0x1449B0	bullet_cmdJumpIfOffsetInRange	2026-12-31	done	native-fight: ok; score 9 -> 0
+0x145BB0	bullet_cmdSetHomingSpeed	2026-12-31	done	native-fight: ok; score 9 -> 0
+0x1877A0	actor_applyRecoverableHealthDelta	2026-12-31	done	native-fight: ok; score 9 -> 0

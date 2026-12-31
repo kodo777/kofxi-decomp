@@ -2,8 +2,9 @@
 
 typedef union { __int128 q; int w; char pad[192]; } S192;
 
-/* FUN_00341860 0x341860, 176 bytes */
-void FUN_00341860(void)
+/* scene_GalleryViewerFlushPacket 0x341860, 176 bytes */
+/* desc: Terminates the gallery viewer's tile packet, sends it by DMA, waits for it to finish and resets the packet. */
+void scene_GalleryViewerFlushPacket(void)
 {
     *(__int128 *)g_1ddea48 = 0;
     *(int *)g_1ddea48 = g_1dde900 * 12 + 0x10000000;

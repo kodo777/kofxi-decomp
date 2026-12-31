@@ -3,10 +3,9 @@
 
 extern unsigned int D_364D00[];
 
-/* FUN_0018fcc0 0x18FCC0, 496 bytes */
-/* desc: Draws side's power gauge: 8 vertices, the filled part (level n + 1 colour) up to the fraction of the current 112-unit
- * stock, the rest in level n's colour. */
-void FUN_0018fcc0(int side)
+/* hud_drawPowerGaugeBar 0x18FCC0, 496 bytes */
+/* desc: Draws a side's power gauge bar: the partial stock over the colour of the stocks already filled. */
+void hud_drawPowerGaugeBar(int side)
 {
     PolyVtx pv[8];
     int i;
@@ -49,5 +48,5 @@ void FUN_0018fcc0(int side)
     pv[5].col = pv[4].col;
     pv[6].col = pv[5].col;
     pv[7].col = pv[6].col;
-    FUN_00304b30(pv, 8, 1);
+    gfx_drawWorldPolygon(pv, 8, 1);
 }

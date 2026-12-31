@@ -18,7 +18,7 @@ typedef struct TimerOwner {
     TimerNode *head;
 } TimerOwner;
 
-void FUN_0030c5b0(Ctrl *c);
+void stage_scrollAnimTexture(Ctrl *c);
 
 /* FUN_0030c700 0x30C700, 128 bytes */
 void FUN_0030c700(TimerOwner *o)
@@ -30,7 +30,7 @@ void FUN_0030c700(TimerOwner *o)
                 unsigned int t = n->timer + 1;
                 n->timer = t;
                 if (t >= n->ctrl->count) {
-                    FUN_0030c5b0(n->ctrl);
+                    stage_scrollAnimTexture(n->ctrl);
                     n->timer = 0;
                 }
             }

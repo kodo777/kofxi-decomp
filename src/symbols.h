@@ -771,8 +771,8 @@ extern char g_4158a8;  /* 0x4158A8 */
 extern int g_1da2a10;  /* 0x1DA2A10 */
 extern short g_1da42c0[];  /* 0x1DA42C0 */
 void gfx_resetPrintPacket(void);
-void FUN_0031ea90(void);
-void FUN_0031eb30(short *p);
+void gfx_flushPrintPacket(void);
+void gfx_appendPrintGlyph(short *p);
 extern char s_4045d0[];             /* 0x4045D0 */
 struct Ent34 { unsigned char b[34]; };
 extern struct Ent34 g_9bece0[];  /* 0x9BECE0 */
@@ -904,7 +904,7 @@ extern void director_setQuadAlpha(unsigned int *, unsigned char);
 extern void FUN_0031ad50(int, int, int, int, float, float, float, int, int, int, int, int, int, int, unsigned short, int);
 extern void FUN_0031b0d0(int, float, float, float, int, int, int, int, int, int, int, int, int, int);
 extern void FUN_0031b310(void *, int, int, int);
-extern void FUN_0031f4c0(void);
+extern void cam_updateView(void);
 extern char s_366118[], s_366120[], s_366128[], s_366130[]; /* 0x366118.. */
 extern char g_364c70[][8];   /* 0x364C70 */
 extern char s_3de8c8[], s_3de8d0[], s_3de8d8[];   /* "%02d", "%03d", "%08d" */

@@ -4,7 +4,7 @@
 #undef g_1dc0370
 #undef FUN_001014c8
 void FUN_001014c8(void *p, short a, int b, int c, int d, int e, short f, short g);
-extern int *g_1dc0370;   /* not volatile here, as in FUN_00314e40 */
+extern int *g_1dc0370;   /* not volatile here, as in gfx_drawSpriteEntryCallback */
 
 #pragma pack(1)
 typedef struct {
@@ -55,8 +55,10 @@ static inline int scrY(int y)
     return g_9cb280 ? ((int)(y * 16 + 0x7100 - 0x8000u) * 448 / 480 + 0x8000) & ~0xf : y * 16 + 0x7100;
 }
 
-/* FUN_0031a090 0x31A090, 2368 bytes */
-void FUN_0031a090(void *arg)
+/* gfx_drawSpriteTilesCallback 0x31A090, 2368 bytes */
+/* desc: Draw-queue callback that draws a sprite made of a grid of texture tiles with float scale, flips and colour, skipping tiles
+ * off screen. */
+void gfx_drawSpriteTilesCallback(void *arg)
 {
     unsigned tw;
     unsigned th;

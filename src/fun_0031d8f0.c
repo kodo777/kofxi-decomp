@@ -2,7 +2,7 @@
 #include "symbols.h"
 #include "ee_hw.h"
 #undef g_1dc0370
-extern int *g_1dc0370;   /* not volatile here, as in FUN_00316370 */
+extern int *g_1dc0370;   /* not volatile here, as in gfx_drawSpriteEntryPalettedCallback */
 
 typedef struct {
     int p0, p4, p8;
@@ -18,8 +18,9 @@ typedef struct {
 
 #define CEIL(d, e) { float t_ = (e); d = (int)t_; if ((float)d != t_) d++; }
 
-/* FUN_0031d8f0 0x31D8F0, 1696 bytes */
-void FUN_0031d8f0(void *arg)
+/* gfx_drawScaledSpriteCallback 0x31D8F0, 1696 bytes */
+/* desc: Draw-queue callback that draws a scaled, optionally flipped sprite from a texture already in video memory. */
+void gfx_drawScaledSpriteCallback(void *arg)
 {
     int x0, x1, y0, y1;
     int k;

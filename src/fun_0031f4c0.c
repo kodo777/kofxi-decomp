@@ -18,10 +18,10 @@ extern float g_3d09a0;
 extern float g_3d09a8;
 extern int g_3d09b0;
 
-/* FUN_0031f4c0 0x31F4C0, 336 bytes */
-/* desc: Camera view rectangle from the scroll position, offset (s28, s2a) and scale (640 x 480 scaled), the margins 32 inside it,
- * then the eye position and view angle from the stage camera constants. */
-void FUN_0031f4c0(void)
+/* cam_updateView 0x31F4C0, 336 bytes */
+/* desc: Recomputes the camera view rectangle and its 32 px inner bounds from the scroll position and scale, then sets the view
+ * angle and eye position. */
+void cam_updateView(void)
 {
     Njspoint331f4c0 p;
 

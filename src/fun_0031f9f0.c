@@ -3,8 +3,10 @@
 
 extern int side_getMemberField10(int side, int member);
 
-/* FUN_0031f9f0 0x31F9F0, 336 bytes */
-int FUN_0031f9f0(void)
+/* cam_getMembersScrollStepY 0x31F9F0, 336 bytes */
+/* desc: Returns the Y scroll step, clamped to 16 either way, toward a height derived from the highest member on screen (smallest
+ * Y); the camera task adds it to scrollY in the default Y mode. */
+int cam_getMembersScrollStepY(void)
 {
     int i, j;
     short minY = 672;

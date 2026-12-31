@@ -30,9 +30,9 @@ __declspec(discard) float prev_scaleDepth(float v)
 }
 #endif
 
-/* FUN_0017a260 0x17A260, 256 bytes */
+/* result_drawObjCircle 0x17A260, 256 bytes */
 /* desc: Queues a circle at the object's position, with radius from its size and scale, in its own opaque colour. */
-void FUN_0017a260(Obj17A260 *o)
+void result_drawObjCircle(Obj17A260 *o)
 {
     int r;
     int col;

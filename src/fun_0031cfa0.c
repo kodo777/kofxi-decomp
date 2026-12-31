@@ -96,10 +96,11 @@ void FUN_001014c8(void *, short, int, int, int, int, short, short);
 void FUN_001017f0(void *, void *);
 void FUN_00102810(int, void *);
 void FUN_0010cee0(int);
-void FUN_0031cfa0(P31c9d0 *);
+void gfx_drawMesTextLowerPageCallback(P31c9d0 *);
 
-/* FUN_0031cfa0 0x31CFA0, 1520 bytes */
-void FUN_0031cfa0(P31c9d0 *p)
+/* gfx_drawMesTextLowerPageCallback 0x31CFA0, 1520 bytes */
+/* desc: Draw-queue callback that draws the message glyphs, or the parts of them, that lie below row 512 of the font texture. */
+void gfx_drawMesTextLowerPageCallback(P31c9d0 *p)
 {
     signed char *pal;
     F31c9d0 *f;
