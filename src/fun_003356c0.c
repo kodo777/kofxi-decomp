@@ -31,13 +31,13 @@ extern unsigned char g_3d2630[];
 void gfx_drawUiPart(UiPart3356c0 *, int, int);
 void gfx_drawUiPartZ(UiPart3356c0 *, int, int, int);
 void gfx_drawUiPartSized(UiPart3356c0 *, int, int, unsigned int, int);
-void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
+void gfx_queueUiQuad(int, int, int, int, int, int, int, int, int, int, int, int);
 void menu_updateItemExit(void *);
 
-/* FUN_003356c0 0x3356C0, 1120 bytes */
-/* desc: Records screen item task: draws the title (id 0) or one row (ids 1..10) of the table chosen by g_1dde820: character icons,
- * initials and score or value. */
-void FUN_003356c0(Task *t)
+/* scene_RecordsItemTask 0x3356C0, 1120 bytes */
+/* desc: Task that draws one item of a ranking table screen: the title, an entry with character icons, initials and score, or the
+ * bottom item. */
+void scene_RecordsItemTask(Task *t)
 {
     int x;
     int y;
@@ -128,7 +128,7 @@ void FUN_003356c0(Task *t)
     case 11:
         gfx_drawUiPart(&b[16], x, y);
         gfx_drawUiPartZ(&g_3d22e4, x, y, -0x57D7);
-        FUN_00302ea0(x + 0x20, y - 16, -0x57D7, 0x40, 0x20, ((UiPart3356c0 *)(int)&g_3d22f0)->x,
+        gfx_queueUiQuad(x + 0x20, y - 16, -0x57D7, 0x40, 0x20, ((UiPart3356c0 *)(int)&g_3d22f0)->x,
                       ((UiPart3356c0 *)(int)&g_3d22f0)->y, ((UiPart3356c0 *)(int)&g_3d22f0)->w,
                       ((UiPart3356c0 *)(int)&g_3d22f0)->h, 0xFF, 0, 3);
         gfx_drawUiPartZ(&g_3d22fc, x + 0x60, y, -0x57D7);

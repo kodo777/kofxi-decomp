@@ -40,7 +40,9 @@ def record(a, name, result, note):
 
 def rows():
     import structtier
-    ok = set(structtier.matched_units()); tried = {int(r[0], 16) for r in attempts()}
+    last = {}
+    for r in attempts(): last[int(r[0], 16)] = r[3]
+    ok = set(structtier.matched_units()); tried = {a for a, st in last.items() if st != 'requeued'}   # `requeue ADDR`: tried again
     rs, _ = P.scan()
     return [r for r in rs if not r[0] and r[6] and r[4] in ok and r[2] not in tried]
 
@@ -74,7 +76,7 @@ attempts or port rows.
 2. Plain means: one variable per meaning, named by use; loops as for/while; conditions written as the logic reads. Don't
    change what the function does, its signature, or anything outside it.
 3. An artifact the compiler needs stays, with a comment saying what it forces (e.g. `/* the second copy keeps b in s1 */`).
-4. Finish with the comment above the function:
+4. Finish with the comment directly above the definition line (below any `#pragma` lines; leave the pragmas as they are):
    `/* permclean: <what was removed>; kept: <what stayed and why>, or "nothing" */`
    permclean.py lists a function with this comment as done.
 5. Run `make verify` at the end (must be MATCH). Edit no other file; notes go in `build/scratch/permclean-{addr}.md`. Don't commit.
@@ -102,13 +104,19 @@ def context(a):
     p = 'build/permclean/0x%X.md' % a; open(p, 'w').write('\n'.join(out) + '\n'); print(p)
 
 
+HEADER = re.compile(r'(?:/\*(?:[^*]|\*(?!/))*\*/|#pragma[^\n]*|\s)+$')
 def outside(src, name):
-    """the source with the function and the comment right above it cut out (what the agent may not change)"""
+    """the source with the function and its header cut out (what the agent may not change). The header is the run of comments,
+    blank lines and #pragma lines directly above the definition: its comments are the agent's, its pragma lines must stay as they
+    are (kept in the result). Before 2026-12-31 only comments directly above the definition counted, so a `/* permclean: */`
+    comment put above a `#pragma push` block was "changed outside" (0x20E990, 0x161680)"""
     bb = P.body(src, name)
     if bb is None: return None
     s0 = src[:bb[0]]
-    m = re.search(r'(?:/\*(?:[^*]|\*(?!/))*\*/\s*)+$', s0)                  # comments directly above the definition
-    return (s0[:m.start()] if m else s0) + '@@FUNCTION@@' + src[bb[1]:]
+    m = HEADER.search(s0)
+    if not m: return s0 + '@@FUNCTION@@' + src[bb[1]:]
+    prag = re.findall(r'#pragma[^\n]*', re.sub(r'/\*(?:[^*]|\*(?!/))*\*/', '', m.group(0)))
+    return s0[:m.start()] + '@@HEADER@@' + '\n'.join(x.rstrip() for x in prag) + '@@FUNCTION@@' + src[bb[1]:]
 
 
 def gate(a, pre):
@@ -154,6 +162,10 @@ def gate(a, pre):
             if not good: status = 'failed'; break
         else: status = 'done'
     if status == 'failed' and files:
+        # the refused edit, kept for the morning review (build/, never committed): what the agent changed, before it is restored
+        os.makedirs('build/permclean', exist_ok=True)
+        open('build/permclean/0x%X.rejected.diff' % a, 'w').write(sh(['git', 'diff', pre, '--'] + [f for f in files if os.path.exists(f) or
+             sh(['git', 'cat-file', '-e', '%s:%s' % (pre, f)]).returncode == 0]).stdout)
         for f in files:
             if sh(['git', 'cat-file', '-e', '%s:%s' % (pre, f)]).returncode == 0: sh(['git', 'checkout', pre, '--', f])
             elif os.path.exists(f): os.remove(f)
@@ -182,5 +194,12 @@ if __name__ == '__main__':
         rs = rows(); print('0x%X' % rs[0][2] if rs else 'none')
     elif len(a) == 2 and a[0] == 'context': context(int(a[1], 16))
     elif len(a) == 3 and a[0] == 'gate': sys.exit(gate(int(a[1], 16), a[2]))
+    elif len(a) >= 2 and a[0] == 'requeue':   # requeue ADDR... [-- REASON]: a `requeued` row (the history stays); peek offers it again
+        rs = a[1:a.index('--')] if '--' in a else a[1:]; why = ' '.join(a[a.index('--') + 1:]) if '--' in a else 'requeued by hand'
+        names = {int(r[0], 16): r[1] for r in attempts()}
+        for x in rs:
+            v = int(x, 16)
+            if v not in names: sys.exit('permcleantier: 0x%X has no try to requeue' % v)
+            record(v, names[v], 'requeued', why); print('0x%X %s: requeued' % (v, names[v]))
     elif a == ['status']: print(dict(collections.Counter(r[3] for r in attempts())))
     else: print(__doc__, file=sys.stderr); sys.exit(2)

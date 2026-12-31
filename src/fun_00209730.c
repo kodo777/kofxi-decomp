@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00331180(void);
+extern void menu_backgroundTask(void);
 extern char s_3ef820[];
 
 /* fun_00209730 0x209730, 112 bytes */
@@ -11,5 +11,5 @@ void FUN_00209730(void)
     g_1dde7f8 = 0;
     g_1dde820 = 1;
     scene_setCurrent((int)scene_OptionMenu);
-    task_create(FUN_00331180, s_3ef820, 0, 0x34, 0);
+    task_create(menu_backgroundTask, s_3ef820, 0, 0x34, 0);
 }

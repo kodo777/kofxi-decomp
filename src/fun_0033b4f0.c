@@ -54,7 +54,7 @@ int practice_drawInputDisplay(int side, int in)
         case 1:
             if ((unsigned short)in == 0) {
                 if (g_gameMode == 8) {
-                    FUN_003396f0(side * 0x170 + 0x20, 16, s_404e18, 0);
+                    menu_drawText(side * 0x170 + 0x20, 16, s_404e18, 0);
                 }
                 return in;
             }
@@ -76,8 +76,8 @@ int practice_drawInputDisplay(int side, int in)
             }
             if (g_gameMode == 8) {
                 g_1dde8e0 = 0;
-                FUN_003396f0(side * 0x170 + 0x20, 16, s_404e20, 0);
-                FUN_003396f0(side * 0x170 + 0xE0, 16, s_404df0+ (10 - r->idx / 60) * 3, (signed char)g_1dde8e0);
+                menu_drawText(side * 0x170 + 0x20, 16, s_404e20, 0);
+                menu_drawText(side * 0x170 + 0xE0, 16, s_404df0+ (10 - r->idx / 60) * 3, (signed char)g_1dde8e0);
             }
             return in;
         }
@@ -87,7 +87,7 @@ int practice_drawInputDisplay(int side, int in)
                 break;
             case 3:
                 if (r->st == 0 && g_gameMode == 8) {
-                    FUN_003396f0(side * 0x170 + 0x20, 16, s_404e30, 0);
+                    menu_drawText(side * 0x170 + 0x20, 16, s_404e30, 0);
                 }
                 if (in != 0) {
                     p->st = 0;

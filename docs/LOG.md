@@ -2307,3 +2307,17 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   remaining checks (5 FAIL lines follow from it). Every other group passed. Suspected cause, unconfirmed: src/symbols.h now includes
   17 headers (master 12: records.h, njtex.h, result.h, hud.h, gfx.h), so the header rename rebuilds more units. To do: time the
   apply on this branch vs master and fix the cause (or the rebuild), then rerun the full run.
+- 2026-12-31: permclean refusals 0x20E990 and 0x161680 ("changed outside the function"; user asked what changed). The rejected
+  edits were not kept (restored, no diff saved; the item logs hold only the agents' summaries, both saying only the function
+  changed). Both files have `#pragma push` / `#pragma opt_dead_assignments off` between the header comment and the definition;
+  the guard allowed only comments directly above the definition, and the prompt said "the comment above the function", so a
+  `/* permclean: */` comment above the pragmas counted as outside (0x1854F0, same layout, passed with its comment below the pragmas).
+  Not a declaration need and not wandering: the guard's header rule. Fixed: comments anywhere in the run of comments, blank lines
+  and #pragma lines above the definition are the function's, the pragma lines must stay unchanged; the prompt says where the
+  comment goes; a refused edit is kept as build/permclean/<addr>.rejected.diff. Both functions go back to the worklist (their
+  `failed` rows stay in config/permclean_attempts.tsv until requeued).
+- 2026-12-31: types full run's members timeout explained: not the members tool. After the naming scenarios reset the tree, every
+  unit is out of date (each depends on every include/*.h), and batch.sh's pre-flight `make -s verify` rebuilt them serially: 8.5 min
+  of the scenario's 600 s (16:54:42-17:03:12 in a naming+members rerun); membername.py apply itself took < 1 min. On master the same
+  scenario took 8 m 46 s, just under; the types branch's larger shared headers tipped it over. Fixed: batch.sh's own make verify
+  calls run with -j$(nproc) (a full rebuild ~50 s at -j16); the agent tool string `make -s verify` is unchanged.

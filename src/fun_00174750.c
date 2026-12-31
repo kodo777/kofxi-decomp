@@ -95,7 +95,7 @@ void hud_updateCredits(Set174750 *, Cre174750 *);
 void scene_requestId06(void);
 void scene_NameEntryStepSides(void);
 void pad_getCoinSettingsStub(Set174750 *);
-void FUN_0019f700(Cre174750 *);
+void pad_getCoinStatusStub(Cre174750 *);
 
 /* hud_updateEntryAndCredits 0x174750, 1264 bytes */
 /* desc: Per-frame update that handles coin events, steps the name entry or draws the entry prompts, and updates the credit
@@ -108,7 +108,7 @@ void hud_updateEntryAndCredits(void)
     unsigned char n;
     int k = 0;
 
-    /* set and cr are never written: pad_getCoinSettingsStub/FUN_0019f700 are empty arcade I/O stubs, so the original copies stack leftovers
+    /* set and cr are never written: pad_getCoinSettingsStub/pad_getCoinStatusStub are empty arcade I/O stubs, so the original copies stack leftovers
        into g_9b9e40/g_9b9e10. The PS2's bytes, read back from g_9b9e10 in both PCSX2 snapshots (main menu, Practice; identical):
        config/port_uninit.tsv */
     PORT_UNINIT_MEM({ unsigned char *u = (unsigned char *)&set, *v = (unsigned char *)&cr; int j;
@@ -123,7 +123,7 @@ void hud_updateEntryAndCredits(void)
         }
         if (!k) {
             pad_getCoinSettingsStub(&set);
-            FUN_0019f700(&cr);
+            pad_getCoinStatusStub(&cr);
             g_9bdad0 = 0;
             g_9b9e58 = pad_getCoinEventStub();
             if (g_9b9e58 == 1) {

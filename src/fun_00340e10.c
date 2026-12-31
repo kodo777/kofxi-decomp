@@ -1,7 +1,7 @@
 #include "symbols.h"
-extern void FUN_00301600(int);
-extern void FUN_00301ae0(int, int);
-extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
+extern void gfx_initUiTextureSlots(int);
+extern void menu_loadGraphics(int, int);
+extern void gfx_queueUiQuad(int, int, int, int, int, int, int, int, int, int, int, int);
 extern void gfx_drawUiPartSizedAlpha(char *, int, int, int, int, int);
 extern void gfx_drawUiPart(char *, int, int);
 extern char s_3d3c5c[];
@@ -16,9 +16,9 @@ void scene_GalleryViewer(void)
 {
     if (g_1dde818 == 0) {
         g_1dde818++;
-        FUN_00301ae0(0, 1);
-        FUN_00301600(4);
-        FUN_00302ea0(0, -16, -1, 640, 480, 0, 0, 16, 16, (unsigned char)g_1dde7e8, 0, 0);
+        menu_loadGraphics(0, 1);
+        gfx_initUiTextureSlots(4);
+        gfx_queueUiQuad(0, -16, -1, 640, 480, 0, 0, 16, 16, (unsigned char)g_1dde7e8, 0, 0);
     } else if (g_1dde818 == 1) {
         scene_GalleryViewerOpenPicture(g_1ddea68 + g_1ddea64 * g_3d3ee8[g_1ddea78]);
         g_1dde7e8 = 255;

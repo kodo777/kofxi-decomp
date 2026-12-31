@@ -1,6 +1,6 @@
 /* Fight HUD screen geometry (bss 0x9BC8A0..0x9BCEC0): where the director's HUD sprites were last drawn, in screen
    coordinates (camera view offset removed), read back by the HUD tasks of 0x18F8D0..0x193970 to place their own
-   polygons and strings. FUN_0030f970 (fight start) clears all of it. */
+   polygons and strings. scene_GamePlayFightStartLoop (fight start) clears all of it. */
 #ifndef HUD_H
 #define HUD_H
 
@@ -11,7 +11,7 @@ typedef struct HudVec3 {
     float z;    /* 0x8 depth; 0 = not drawn this frame (likely: hud_timerTask skips drawing) */
 } HudVec3;
 
-/* 0x9BC8A0: the timer sprite (director mode 0x119): its four corners [0..3] (FUN_00327240 writes them, FUN_0030f970
+/* 0x9BC8A0: the timer sprite (director mode 0x119): its four corners [0..3] (FUN_00327240 writes them, scene_GamePlayFightStartLoop
    clears them), [4].x/.y the position of the s_3642b0 state-3 sprite (FUN_00327240; read by hud_sideInfoTask).
    Size 0x3C up to g_9bc8dc (confirmed). */
 extern HudVec3 g_9bc8a0[5];
@@ -21,7 +21,7 @@ extern short g_9bc8dc;    /* 0x9BC8DC the timer sprite's b1c (FUN_00327240) (gue
    (FUN_0018fcc0/FUN_0018feb0/FUN_001900c0/FUN_0018f8d0 span their bar polygons over x = v[0].x .. v[2].x,
    y = v[0].y .. v[1].y at depth v[0].z) (likely). */
 typedef struct HudQuad {
-    HudVec3 v[4];             /* 0x00 corners (FUN_0030f970 clears all four) (confirmed layout) */
+    HudVec3 v[4];             /* 0x00 corners (scene_GamePlayFightStartLoop clears all four) (confirmed layout) */
     float unk30[3];           /* 0x30 not read by any matched unit */
     unsigned short alpha;     /* 0x3C << 24 = the polygon colour's alpha (confirmed: director_drawShape stores the sprite's
                                  alpha byte; FUN_0018fcc0 lhu; FUN_0018f8d0 reads its low byte with lbu) */
@@ -50,7 +50,7 @@ extern HudSideGauges g_bc7_0[4]; /* 0x9BC9C0, 0x200 bytes up to g_bc1_0 */
 extern HudSideBars g_bc1_0[4];   /* 0x9BCBC0, 0x300 bytes up to g_9bcec0 */
 
 /* 0x9BDA60 the round clock (10 bytes): hud_timerTask counts it down while the round runs (g_1d4d918 & 4) and copies the
-   seconds to g_415c60; set up by FUN_0030da70/FUN_0030e8c0 at round start (99 s, framesPerSec by the speed option,
+   seconds to g_415c60; set up by scene_GamePlayFightSetup/scene_GamePlayPracticeNextRound at round start (99 s, framesPerSec by the speed option,
    -1 = no time limit) */
 typedef struct RoundClock {
     short seconds;        /* 0x0 seconds left; at <= 10 the timer blinks (confirmed: hud_timerTask) */
@@ -63,7 +63,7 @@ typedef struct RoundClock {
 } RoundClock;
 extern RoundClock g_9bda60;
 
-/* Work areas of the fight HUD tasks FUN_0030f970 creates (task_create sizes). */
+/* Work areas of the fight HUD tasks scene_GamePlayFightStartLoop creates (task_create sizes). */
 
 /* 3 bytes: the director-control tasks (scene_GamePlayStartCtrlTask, hud_sideMessageTask, FUN_00191d00,
    hud_koMessageTask, hud_roundWinnerTask, hud_hitComboTask) */

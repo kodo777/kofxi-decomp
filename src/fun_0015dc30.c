@@ -39,7 +39,7 @@ extern void gfx_requestTexUploadStub(char *);
 extern int gfx_isTexUploadDone(void);
 extern void director_resetBanks(void);
 extern int file_loadListStep(char *, int);
-extern void FUN_003221b0(int, int, char *, char *, char *, int, int);
+extern void director_registerSpriteBank(int, int, char *, char *, char *, int, int);
 extern void file_resetLoadStatus(void);
 extern void file_createMesFontLoadTask(void);
 extern signed char FUN_0019c100(void);
@@ -120,7 +120,7 @@ void scene_WinQuoteDirectorTask(int p)
             int *q = g_9bbb70;
             i = 0;
             do {
-                FUN_003221b0(*q, 0, s_360d70, s_360d80, s_360f90, 0, 0);
+                director_registerSpriteBank(*q, 0, s_360d70, s_360d80, s_360f90, 0, 0);
                 q++;
             } while (++i == 0);
             file_clearLoadBuffers();

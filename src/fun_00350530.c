@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00301ae0(int, int);
+extern void menu_loadGraphics(int, int);
 
 extern void file_invalidateLoadCache(int, int);
 
@@ -19,7 +19,7 @@ void net_rematchAfterBattle(void)
     g_9bdae0 = t | 2;
     g_gameMode = 14;
     file_invalidateLoadCache(14, t);
-    FUN_00301ae0(0, 9);
+    menu_loadGraphics(0, 9);
     gfx_initUiQuadBuffers();
     net_startMatchModeSetup(0);
 }

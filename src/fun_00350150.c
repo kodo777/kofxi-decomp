@@ -1,5 +1,5 @@
 #include "symbols.h"
-void FUN_003503f0(void);
+void net_roomReadyStartFade(void);
 
 extern unsigned char g_9e94f0;
 extern unsigned char g_1dfbea8;
@@ -38,5 +38,5 @@ void net_createRoomReply(void)
     g_9e9488 = 1;
     FUN_0010f948(s_4050d0);
     FUN_0020fe58(g_1ddeab8, 0x1120, buf, 0x54);
-    net_setAwaitReplyNext(FUN_003503f0);
+    net_setAwaitReplyNext(net_roomReadyStartFade);
 }

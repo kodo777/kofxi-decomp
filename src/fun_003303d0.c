@@ -1,6 +1,6 @@
 #include "symbols.h"
 extern void scene_MainMenuDrawTask(void);
-extern void FUN_00331180(void);
+extern void menu_backgroundTask(void);
 
 extern char g_mainMenuModes[];
 extern char s_404648[];
@@ -27,7 +27,7 @@ void scene_MainMenu(void)
         menu_createBackdropTask();
         g_1dde808 = (g_mainMenuModes + g_1dde7f8 * 6)[g_1dde800];
         g_1dde7c0 = 3;
-        p =(int *)((int *)task_create(FUN_00331180, s_404648, 0, 0x34, 0))[4];
+        p =(int *)((int *)task_create(menu_backgroundTask, s_404648, 0, 0x34, 0))[4];
         s0 = g_1dde808;
         p[2] = s0;
         p[4] = 90;

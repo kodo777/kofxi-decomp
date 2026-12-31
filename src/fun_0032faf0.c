@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00301ae0(int, int);
+extern void menu_loadGraphics(int, int);
 
 /* scene 0x202 init, variant A' (scene_MainMenu_C, 176 bytes) */
 extern void slots_resetGlobals(void);
@@ -22,7 +22,7 @@ void scene_MainMenu_C(void)
     slots_resetGlobals();
     FUN_0014e3f0(294, 0);
     file_invalidateLoadCache();
-    FUN_00301ae0(0, 6);
-    FUN_00301ae0(0, 9);
+    menu_loadGraphics(0, 6);
+    menu_loadGraphics(0, 9);
     snd_loadBank(1);
 }

@@ -281,9 +281,9 @@ extern int g_9eb850[];
 extern unsigned char g_9bbc40[];         /* 0x9BBC40, 128 entries cleared to 0xFF with g_charSlot (charres.h) */
 void charRes_clear(void *p);
 extern char s_404d68[], s_404d70[], s_404d78[], s_404d80[];
-void FUN_003396f0(int a, int b, char *c, int d);  /* 0x3396F0 */
+void menu_drawText(int a, int b, char *c, int d);  /* 0x3396F0 */
 extern char s_404d88[], s_404d90[], s_404da0[], s_404da8[];
-void FUN_003397f0(int a, int b, char *c, int d);  /* 0x3397F0 */
+void menu_drawTextCentered(int a, int b, char *c, int d);  /* 0x3397F0 */
 extern int g_9be8e0;
 extern unsigned short g_9be8d2;
 extern unsigned short g_9be8e4,g_9be8dc, g_9be984, g_9be97c;
@@ -692,7 +692,7 @@ extern int g_1ddea90;  /* 0x1DDEA90 */
 extern int g_1ddeaa0;    /* 0x1DDEAA0 */
 extern int g_1ddeaa4;    /* 0x1DDEAA4 */
 void scene_GalleryViewerLoadPicture(int);  /* 0x341720 */
-void FUN_003410b0(void);  /* 0x3410B0 */
+void scene_GalleryViewerFitPicture(void);  /* 0x3410B0 */
 extern char g_1dedda0[];   /* 0x1DEDDA0 */
 void FUN_0034aa00(void);  /* 0x34AA00 */
 void fx_resetScreenDimState_2(void);  /* 0x15C2F0 */
@@ -700,7 +700,7 @@ void snd_loadActiveCharaBanks(void);  /* 0x14B030 */
 void challenge_resetForRestart(void);  /* 0x353500 */
 void side_setChallengeCpuTripleChara(void);  /* 0x13B720 */
 void pause_close();  /* 0x305940; FUN_00343980 passes (lo, hi, flag) */
-void FUN_0030da70();  /* 0x30DA70, scene fn: takes the scene_change argument */
+void scene_GamePlayFightSetup();  /* 0x30DA70, scene fn: takes the scene_change argument */
 extern int g_415930, g_415934, g_415938, g_41593c, g_415940, g_415944, g_415948;  /* 0x415930.. */
 extern char s_35d838[];  /* 0x35D838 */
 extern int g_415cb0;  /* 0x415CB0 */
@@ -717,7 +717,7 @@ extern int g_9bd514; /* 0x9BD514 */
 extern int g_9bda70; /* 0x9BDA70 */
 void hud_drawStartPrompt(int a, int b, int c);
 void hud_drawGameEntryPrompts();
-void result_loadResource(char *a);  /* 0x176DB0 */
+void result_loadDemoFile(char *a);  /* 0x176DB0 */
 int  result_isDataLoaded(void);    /* 0x1770C0 */
 void result_resetLoadState(void);    /* 0x177F30 */
 extern unsigned char g_9bda58[];  /* 0x9BDA58 */
@@ -854,7 +854,7 @@ extern char g_3d3830[];                /* 0x3D3830, stride 12 */
 extern unsigned char g_3d3e98[];       /* 0x3D3E98 */
 extern unsigned char g_3d3ea0[];       /* 0x3D3EA0 */
 extern int  file_loadFileToNewBlock(char *, int);   /* 0x32CF10 */
-extern void FUN_003221b0(int, int, char *, char *, char *, int, int);  /* 0x3221B0 */
+extern void director_registerSpriteBank(int, int, char *, char *, char *, int, int);  /* 0x3221B0 */
 extern void file_freeLoadSlots(void);       /* 0x18F5A0 */
 extern void file_resetLoadStatus(void);       /* 0x197FF0 */
 extern int  g_1dc0390;                /* 0x1DC0390 */

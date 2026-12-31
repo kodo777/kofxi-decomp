@@ -4,16 +4,16 @@ extern void (*g_3d3790[])(void);
 extern unsigned char g_3d37a0[];
 extern signed char menu_stepSelectionVertical(signed char cur, signed char n);
 extern void menu_createItemTask(int fn, char kind, char item, short x, int y, int w);
-extern void FUN_00301ae0(int, int);
+extern void menu_loadGraphics(int, int);
 extern void stage_playCameraAnimOnce(void);
 extern void stage_stopCameraAnim(void);
 extern void FUN_00340fb0(void);
 extern void scene_MainMenu(void);
 
-/* FUN_0033e400 0x33E400, 912 bytes */
-/* desc: Gallery menu scene: backdrop and viewer reset, the four items brought in one by one, cursor over them (circle opens the
- * picked viewer or, on item 3, leaves; triangle leaves), then the chosen scene once both item animations are done. */
-void FUN_0033e400(void)
+/* scene_GalleryMenu 0x33E400, 912 bytes */
+/* desc: Gallery top menu that slides in its four items, moves the cursor and opens the chosen gallery screen or returns to the
+ * main menu. */
+void scene_GalleryMenu(void)
 {
     switch (g_1dde818) {
     case 0:
@@ -61,7 +61,7 @@ void FUN_0033e400(void)
             if (g_1dde808 == 3) {
                 g_1dde818 = 4;
             } else {
-                FUN_00301ae0(g_1dde808, 12);
+                menu_loadGraphics(g_1dde808, 12);
             }
             g_1dde810 = 0;
         } else if (menu_checkButtonWithSound(0x4000, 3)) {

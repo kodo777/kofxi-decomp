@@ -17,5 +17,5 @@ void scene_GalleryViewerOpenPicture(int a)
   g_1ddeaa4 = p[1];
   g_1ddeaa8 = p[2];
   g_1ddeaac = p[3];
-  FUN_003410b0();
+  scene_GalleryViewerFitPicture();
 }

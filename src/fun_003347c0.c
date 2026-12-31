@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00334c10(int, int, int);
+extern void scene_DisplaySettingsDrawSignedValue(int, int, int);
 #include "menuctx.h"
 
 typedef struct { unsigned short a, b, c, d; } Col;
@@ -9,7 +9,7 @@ typedef struct { int pad[4]; SelEnt *p; } S3347c0;
 extern void menu_updateItemExit(void *);
 extern void gfx_drawUiPart(void *, int, int);
 extern void gfx_drawUiPartZAlpha(void *, int, int, int, int);
-extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
+extern void gfx_queueUiQuad(int, int, int, int, int, int, int, int, int, int, int, int);
 extern char g_3d20d0[];
 extern Col g_3d21d8;
 extern Col g_3d21c0;
@@ -42,7 +42,7 @@ void scene_DisplaySettingsItemTask(S3347c0 *obj)
         break;
     case 1:
         c = (volatile Col *)&g_3d21d8;
-        FUN_00302ea0(x, y - 16, -22477, 256, 288, c->a, c->b, c->c, c->d, 255, 0, 3);
+        gfx_queueUiQuad(x, y - 16, -22477, 256, 288, c->a, c->b, c->c, c->d, 255, 0, 3);
         if (g_1dde818 == 2) {
             FUN_00203940(464, 380, 1);
             g_menuCtx->in.f8c = 0;
@@ -59,13 +59,13 @@ void scene_DisplaySettingsItemTask(S3347c0 *obj)
         gfx_drawUiPart(b + 24, x - 160, y);
         gfx_drawUiPart(b + 36, x - 32, y);
         gfx_drawUiPart(b + 168, x, y);
-        FUN_00334c10(g_9cb283, x + 32, y);
+        scene_DisplaySettingsDrawSignedValue(g_9cb283, x + 32, y);
         break;
     case 4:
         gfx_drawUiPart(b + 24, x - 160, y);
         gfx_drawUiPart(b + 48, x - 32, y);
         gfx_drawUiPart(b + 168, x, y);
-        FUN_00334c10(g_9cb284, x + 32, y);
+        scene_DisplaySettingsDrawSignedValue(g_9cb284, x + 32, y);
         break;
     case 5:
         gfx_drawUiPart(b + 60, x - 96, y);
@@ -92,7 +92,7 @@ void scene_DisplaySettingsItemTask(S3347c0 *obj)
         gfx_drawUiPart(b + 180, x, y);
         gfx_drawUiPartZAlpha(b + 228, x, y, -22488, 160);
         c = (volatile Col *)&g_3d21c0;
-        FUN_00302ea0(x + 32, y - 16, -22488, 64, 32, c->a, c->b, c->c, c->d, 160, 0, 3);
+        gfx_queueUiQuad(x + 32, y - 16, -22488, 64, 32, c->a, c->b, c->c, c->d, 160, 0, 3);
         gfx_drawUiPartZAlpha(g_3d21cc, x + 96, y, -22488, 160);
         break;
     case 9:

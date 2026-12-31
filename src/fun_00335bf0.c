@@ -3,7 +3,7 @@
 #include "divcheck.h"
 
 extern void gfx_drawUiPartSized(void *, int, int, int, int);
-extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
+extern void gfx_queueUiQuad(int, int, int, int, int, int, int, int, int, int, int, int);
 extern char s_3d2620[];
 
 /* scene_RecordsDrawScore 0x335BF0, 336 bytes */
@@ -25,7 +25,7 @@ void scene_RecordsDrawScore(int x, int y, int value)
         value = value % div;
         div = div / 10;
         if (d != 0 || (d == 0 && started != 0)) {
-            FUN_00302ea0(x, ty, -22477, 16, 16, (d % 16) * 16, (d / 16) * 16 + 336, 16, 16, 255, 0, 3);
+            gfx_queueUiQuad(x, ty, -22477, 16, 16, (d % 16) * 16, (d / 16) * 16 + 336, 16, 16, 255, 0, 3);
             started = 1;
         }
         x += 16;

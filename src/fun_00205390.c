@@ -9,25 +9,16 @@ static inline int FUN_00205390_inline(int arg0)
   return arg0 * 4;
 }
 
+/* permclean: the aliases (new_var, new_var2), the comma expression, the goto, the if/else with identical arms and the inline helper
+   call removed (table read as g_menuCtx->tbl[a], store as in FUN_002052e0); kept: dst, the named store address (with the address
+   formed inside the store, v and the address swap v1/a0, 99.0%) */
 void FUN_00205390(int a, int b)
 {
   unsigned int v;
-  char *new_var2;
   char *base;
-  int new_var;
-  int idx;
+  char *dst;
   FUN_00203a70(&v, a, b + 1);
   base = g_9eb7d0 + 0x20400;
-  new_var = a + ((int) g_menuCtx);
-  idx = FUN_00205130((unsigned int) (*((unsigned char *) ((0, ((char *) new_var) + 0x524)))), b + 1);
- goto dummy_label_242940; dummy_label_242940: ;
-  new_var2 = FUN_00205390_inline(idx) + base;
-  if (a)
-  {
-    *((unsigned int *) new_var2) = v;
-  }
-  else
-  {
-    *((unsigned int *) (FUN_00205390_inline(idx) + base)) = v;
-  }
+  dst = base + FUN_00205130(g_menuCtx->tbl[a], b + 1) * 4;
+  *(unsigned int *) dst = v;
 }

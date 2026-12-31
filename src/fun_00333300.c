@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00301ae0(int, int);
+extern void menu_loadGraphics(int, int);
 
 typedef struct { unsigned short a, b, c; char pad[6]; } PEnt;
 
@@ -32,9 +32,9 @@ void pause_keyConfigPage(void)
     switch (g_1dde818) {
     case 0:
         if (g_gameMode != 8) {
-            FUN_00301ae0(0, 5);
+            menu_loadGraphics(0, 5);
         } else {
-            FUN_00301ae0(0, 4);
+            menu_loadGraphics(0, 4);
         }
         g_1dde7f4 = 0;
         g_1dde7f0[0] = 0;
@@ -136,7 +136,7 @@ void pause_keyConfigPage(void)
             if (g_gameMode == 8) {
                 practice_initSettingsMenu(1);
                 pause_setPage(pause_practiceSettingsPage);
-                FUN_00301ae0(0, 3);
+                menu_loadGraphics(0, 3);
                 menu_resetItemAnimState();
                 g_1dde810 |= 1;
                 g_1dde818 = 1;

@@ -1,6 +1,6 @@
 #include "symbols.h"
-extern void FUN_00301ae0(int, int);
-extern void FUN_00352b30(void);
+extern void menu_loadGraphics(int, int);
+extern void scene_ChallengeSelectItemTask(void);
 #include "challenge.h"
 
 extern char s_405580[];
@@ -39,22 +39,22 @@ void s_352240(void)
             switch (g_1dde7c8) {
             case 0:
             case 2:
-                menu_createItemTask(FUN_00352b30, 0, g_1dde7c8, -640, g_1dde7c8 * 64 + 128, 80);
+                menu_createItemTask(scene_ChallengeSelectItemTask, 0, g_1dde7c8, -640, g_1dde7c8 * 64 + 128, 80);
                 g_1dde7c8++;
                 break;
             case 1:
-                menu_createItemTask(FUN_00352b30, 1, g_1dde7c8, 640, g_1dde7c8 * 64 + 128, 96);
+                menu_createItemTask(scene_ChallengeSelectItemTask, 1, g_1dde7c8, 640, g_1dde7c8 * 64 + 128, 96);
                 g_1dde7c8++;
                 break;
             case 3:
-                menu_createLastItemTask(FUN_00352b30, 1, g_1dde7c8, 640, g_1dde7c8 * 64 + 128, 96);
+                menu_createLastItemTask(scene_ChallengeSelectItemTask, 1, g_1dde7c8, 640, g_1dde7c8 * 64 + 128, 96);
                 g_1dde7c8++;
                 break;
             case 4:
-                menu_createItemTask(FUN_00352b30, 0, 4, -288, 400, 96);
+                menu_createItemTask(scene_ChallengeSelectItemTask, 0, 4, -288, 400, 96);
                 g_1dde7c8++;
             case 5:
-                menu_createItemTask(FUN_00352b30, 1, 5, 640, 400, 480);
+                menu_createItemTask(scene_ChallengeSelectItemTask, 1, 5, 640, 400, 480);
                 g_1dde7c8++;
                 break;
             }
@@ -83,7 +83,7 @@ void s_352240(void)
             g_1dde810 = 0;
         } else if (s0 & 0x2000) {
             FUN_0014e3f0(294, 0);
-            FUN_00301ae0(g_1dde808, 10);
+            menu_loadGraphics(g_1dde808, 10);
             task_create(scene_ChallengeSelectDetailTask, s_405580, 0, 0, 0);
             g_1dfbf28 = 0.95f;
             g_1dde818 = 3;
@@ -171,7 +171,7 @@ void s_352240(void)
     case 5:
         g_1dde800 = g_1dde808 % 10;
         g_1dde7f8 = g_1dde808 / 10;
-        FUN_00301ae0(g_1dde808, 10);
+        menu_loadGraphics(g_1dde808, 10);
         task_create(scene_ChallengeSelectDetailTask, s_405580, 0, 0, 0);
         g_1dfbf28 = 0.95f;
         g_1dde818 = 3;

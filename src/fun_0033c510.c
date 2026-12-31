@@ -1,6 +1,6 @@
 #include "symbols.h"
-extern void FUN_00301ae0(int, int);
-extern void FUN_00330970(void);
+extern void menu_loadGraphics(int, int);
+extern void menu_headerTask(void);
 extern void practice_updateCommandRecord(int);
 #include "practice.h"
 
@@ -34,7 +34,7 @@ void pause_practiceMenuPage(void)
     case 0:
         slots_releaseForPause();
         practice_pauseMenuStub();
-        FUN_00301ae0(0, 7);
+        menu_loadGraphics(0, 7);
         menu_resetItemAnimState();
         pause_createOverlayTask();
         practice_clearInputPlayFlags();
@@ -116,9 +116,9 @@ void pause_practiceMenuPage(void)
                     pause_setPage(pause_practiceSettingsPage);
                     g_9e95c0 = 9;
                     g_practice.o0 = g_1dde880;
-                    FUN_00301ae0(0, 3);
+                    menu_loadGraphics(0, 3);
                     menu_resetItemAnimState();
-                    t = task_create(FUN_00330970, s_404b90, 0, 0x34, 0)->work;
+                    t = task_create(menu_headerTask, s_404b90, 0, 0x34, 0)->work;
                     t->h2 = 0;
                     t->h4 = -64;
                     t->b1 = 0;

@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00331180(void);
+extern void menu_backgroundTask(void);
 #include "divcheck.h"
 
 extern void FUN_0014e3f0(int, int);
@@ -67,7 +67,7 @@ void scene_GalleryViewerUpdate(void)
         s2 = pad2;
         if (s2 & 0x2000) {
             FUN_0014e3f0(0x126, 0);
-            FUN_003410b0();
+            scene_GalleryViewerFitPicture();
         }
         if (s2 & 0x4000) {
             FUN_0014e3f0(0x13e, 0);
@@ -84,7 +84,7 @@ void scene_GalleryViewerUpdate(void)
             g_1ddea60 = 1;
             g_1dde820 = g_1ddea78 + 15;
             {
-                int *t = task_create(FUN_00331180, s_404f08, 0, 0x34, 0)->work;
+                int *t = task_create(menu_backgroundTask, s_404f08, 0, 0x34, 0)->work;
                 t[2] = g_1ddea78;
                 t[4] = 0x5A;
                 t[3] = 1;

@@ -237,17 +237,18 @@ extern void com_updateMemberControl(void);
 extern void side_ageH12Flags(void);
 extern void actor_updatePartner(void);
 extern void FUN_00141cf0(void);
-extern void FUN_0030f970(int);
+extern void scene_GamePlayFightStartLoop(int);
 
 void FUN_0030e8d0(int p);
 
-/* FUN_0030e8c0 0x30E8C0: thunk, registers the scene function at 0x30E8D0 */
-void FUN_0030e8c0(int p)
+/* scene_GamePlayPracticeNextRound 0x30E8C0: thunk, registers the scene function at 0x30E8D0 */
+/* desc: Gameplay state used after a practice round that only switches to the next-round setup state at 0x30E8D0. */
+void scene_GamePlayPracticeNextRound(int p)
 {
     scene_change(FUN_0030e8d0, p);
 }
 
-/* 0x30E8D0 scene init, 4256 bytes (sibling of FUN_0030da70)
+/* 0x30E8D0 scene init, 4256 bytes (sibling of scene_GamePlayFightSetup)
  * Registers depend on which loop uses a local first (later loops get compiler temporaries, numbered after all variables):
  * the last 2-side loop has its own k/m/q, and the mode-8 loop uses j (outer), x and z so that i/p/j start later. */
 void FUN_0030e8d0(int arg)
@@ -622,6 +623,6 @@ void FUN_0030e8d0(int arg)
     if (g_gameMode == 4 || g_gameMode == 5) {
         snd_loadActiveCharaBanks();
     }
-    scene_change(FUN_0030f970, arg);
+    scene_change(scene_GamePlayFightStartLoop, arg);
 }
 

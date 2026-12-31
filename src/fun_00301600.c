@@ -31,10 +31,10 @@ extern signed char g_1cc1e80[][0x60];
 extern signed char g_1cc2180[][0x60];
 extern unsigned int g_1cb0c58;
 
-/* FUN_00301600 0x301600, 656 bytes */
-/* desc: Sets up n UI texture pages (GS texture headers at 0x3480 + 0x200 i with their CLUTs, the buffer pointers 0x20400 apart from
- * 0xE2D880) and the two full-screen 640x480 pages, then resets the UI packet and quad queues. */
-void FUN_00301600(unsigned char n)
+/* gfx_initUiTextureSlots 0x301600, 656 bytes */
+/* desc: Sets up the image load packets and the palette and pixel addresses for n UI sprite texture slots and two full-screen
+ * images, then clears the quad queue. */
+void gfx_initUiTextureSlots(unsigned char n)
 {
     signed char *p;
     unsigned int i;

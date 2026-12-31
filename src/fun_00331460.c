@@ -2,9 +2,9 @@
 extern void scene_resetGameState(void);
 extern void FUN_002fd0b0(void);
 extern void FUN_002fd260(void);
-extern void FUN_00301ae0(int, int);
+extern void menu_loadGraphics(int, int);
 extern void menu_resetRandomCharaPool(void);
-extern void FUN_0033e400();
+extern void scene_GalleryMenu();
 extern void s_352240();
 extern unsigned char g_9e9740;
 extern unsigned char g_1dfbf18;
@@ -25,7 +25,7 @@ void scene_MainMenuStartMode(signed char p)
         g_9e9718 = 0;
         stage_releaseResources();
         FUN_002fd260();
-        FUN_00301ae0(0, 9);
+        menu_loadGraphics(0, 9);
         scene_setCurrent((int)scene_ModeSetup);
         break;
     case 1:
@@ -56,9 +56,9 @@ void scene_MainMenuStartMode(signed char p)
         scene_setCurrent((int)scene_ModeSetup);
         if (g_1dde808 == 8) {
             menu_resetRandomCharaPool();
-            FUN_00301ae0(0, 3);
+            menu_loadGraphics(0, 3);
         } else {
-            FUN_00301ae0(0, 9);
+            menu_loadGraphics(0, 9);
         }
         break;
     case 7:
@@ -69,7 +69,7 @@ void scene_MainMenuStartMode(signed char p)
         challenge_resetState();
         g_1dfbf18 = 0;
         FUN_002fd260();
-        FUN_00301ae0(0, 9);
+        menu_loadGraphics(0, 9);
         scene_setCurrent((int)s_352240);
         break;
     case 11:
@@ -85,7 +85,7 @@ void scene_MainMenuStartMode(signed char p)
         g_1dde800 = 0;
         g_1dde7f8 = 0;
         g_1dde820 = 14;
-        scene_setCurrent((int)FUN_0033e400);
+        scene_setCurrent((int)scene_GalleryMenu);
         break;
     case 12:
         gfx_initUiQuadBuffers();

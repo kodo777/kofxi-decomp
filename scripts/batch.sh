@@ -50,6 +50,8 @@ N=${1:?usage: scripts/batch.sh [--tier retry|todo|parked|naming|members|struct|p
 LIMIT=${2:-6}
 ITEM_TIMEOUT=${ITEM_TIMEOUT:-2400}
 NAMING_MODEL=${NAMING_MODEL:-opus}; NAMING_TIMEOUT=${NAMING_TIMEOUT:-1800}; NAMING_TURNS=${NAMING_TURNS:-80}   # naming tier (see --tier naming)
+VJ=-j$(nproc 2>/dev/null || echo 4)   # batch.sh's own make verify runs in parallel: after a header change every unit rebuilds (each depends on
+                                     # every include/*.h), ~8.5 min serial vs ~50 s at -j16 (test-batch members scenario timed out on it, 2026-12-31)
 NTOOL=scripts/naming.py; [ "$TIER" = members ] && NTOOL=scripts/membername.py   # --tier members: struct member names (scripts/membername.py), same flow
 READ_MODEL=${READ_MODEL:-opus}; READ_TIMEOUT=${READ_TIMEOUT:-3600}; READ_TURNS=${READ_TURNS:-150}   # --tier struct / permclean (run_readtier)
 RTOOL=scripts/structtier.py; [ "$TIER" = permclean ] && RTOOL=scripts/permcleantier.py
@@ -200,7 +202,7 @@ fi
 PF_OK='^( M|\?\?) (docs/QUEUE.md|config/queue_pct.tsv|nonmatching/[^ ]*\.c|calib/symbols.tsv|config/symbol_addrs.txt|src/symbols.h)$'
 pf=$(git status --porcelain | grep -E "$PF_OK" | sed 's/^...//')
 if [ -n "$pf" ] && [ -z "$(git status --porcelain | grep -vE "$PF_OK")" ]; then
-  if make -s verify > /dev/null 2>&1; then
+  if make -s $VJ verify > /dev/null 2>&1; then
     say "pre-flight: committing bookkeeping: $(echo $pf | tr '\n' ' ')"; git add $pf && git commit -q -m "queue: pre-flight before batch $STAMP (requeue/park bookkeeping, interrupted attempt's symbols)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
@@ -211,7 +213,7 @@ if ! git -C tools/mwccgap apply --check -R ../../patches/mwccgap-brokenpipe.patc
   say "!!!!!! WARNING: tools/mwccgap is missing patches/mwccgap-brokenpipe.patch (reapply: git -C tools/mwccgap apply ../../patches/mwccgap-brokenpipe.patch; see docs/TOOLS.md 'Local patches') !!!!!!"
 fi
 if [ -n "$(git status --porcelain)" ]; then say "working tree not clean, refusing to start"; git status --short | tee -a "$SUMMARY"; exit 3; fi
-if ! make -s verify > /dev/null 2>&1; then say "make verify FAILED in pre-flight, refusing to start"; exit 3; fi
+if ! make -s $VJ verify > /dev/null 2>&1; then say "make verify FAILED in pre-flight, refusing to start"; exit 3; fi
 # permuter score-0 results are ported automatically (scripts/permport.py: substitute the function, fn.py check, make verify, commit; a failure is rolled back and left pending with a note in build/permuter/<name>/port.txt)
 python3 -I scripts/permport.py 2>&1 | sed 's/^/pre-flight: permport: /' | tee -a "$SUMMARY"
 if [ "${PIPESTATUS[0]}" -ne 0 ]; then say "permport failed or could not roll back, refusing to start"; exit 3; fi
@@ -244,7 +246,7 @@ if [ "${COLOR_TIER_MIN:-20}" != 0 ]; then
   ${COLORTIER:-python3 -I scripts/colortier.py} --max-min "${COLOR_TIER_MIN:-20}" 2>&1 | sed 's/^/pre-flight: colortier: /' | tee -a "$SUMMARY"
   [ "${PIPESTATUS[0]}" -eq 3 ] && { say "colortier could not restore the tree or image, refusing to start"; exit 3; }
 fi
-if [ -n "$(git status --porcelain)" ] || ! make -s verify > /dev/null 2>&1; then say "tree dirty or make verify FAILED after permport, refusing to start"; exit 3; fi
+if [ -n "$(git status --porcelain)" ] || ! make -s $VJ verify > /dev/null 2>&1; then say "tree dirty or make verify FAILED after permport, refusing to start"; exit 3; fi
 pf record pre-flight
 if [ -z "${KOFXI_NIGHTLY:-}" ]; then
   awk -v h="$PERM_PARKED_H" 'BEGIN{exit !(h+0 > 0)}' && say "pre-flight: one-off batch, no permuter started (nightly only; routed rows wait in build/permuter_queue.tsv)"
@@ -317,7 +319,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
     if [ -n "$(git status --porcelain)" ]; then reason="dirty tree after $addr, stopped (git status below)"; code=4; git status --short | tee -a "$SUMMARY"; return 1; fi
   fi
   python3 -I scripts/fn.py inflight clear   # the item ran to its end: its outcome stands
-  if ! make -s verify > "$log.verify" 2>&1; then reason="make verify FAILED after $addr, stopped (see $log.verify)"; code=5; return 1; fi
+  if ! make -s $VJ verify > "$log.verify" 2>&1; then reason="make verify FAILED after $addr, stopped (see $log.verify)"; code=5; return 1; fi
   # port-row guard (scripts/portguard.py): a changed attempt of a unit with a port_verified/port_pending row is kept only if its mipsdiff
   # recheck (stored recipe) finds the original's behaviour; otherwise the previous attempt is restored and the new one saved in build/rejected/
   python3 -I scripts/portguard.py "$pre" "$addr" 2>&1 | sed 's/^/    /' | tee -a "$SUMMARY"
@@ -353,7 +355,7 @@ run_naming() {
   res=$(KOFXI_NAMING_APPLY=1 NAMING_MODEL="$NAMING_MODEL" python3 -I $NTOOL apply "$bid" "$out" 2>&1); say "    $res"
   named_bundles=$((named_bundles + 1)); named=$((named + $(echo "$res" | sed -n 's/.*, \([0-9]*\) renamed.*/\1/p' | head -1 | grep . || echo 0)))
   if [ -n "$(git status --porcelain --untracked-files=no)" ]; then reason="dirty tree after naming bundle $bid, stopped"; code=4; git status --short | tee -a "$SUMMARY"; return 1; fi
-  if ! make -s verify > "$log.verify" 2>&1; then reason="make verify FAILED after naming bundle $bid, stopped (see $log.verify)"; code=5; return 1; fi
+  if ! make -s $VJ verify > "$log.verify" 2>&1; then reason="make verify FAILED after naming bundle $bid, stopped (see $log.verify)"; code=5; return 1; fi
   return 0
 }
 
@@ -390,7 +392,7 @@ run_readtier() {
   read_items=$((read_items + 1)); [ $rc -eq 0 ] && echo "$res" | tail -1 | grep -q ': done' && read_done=$((read_done + 1))
   if [ $rc -eq 3 ]; then reason="$TIER item $id: the gate could not restore the tree (git status below)"; code=4; git status --short | tee -a "$SUMMARY"; return 1; fi
   if [ -n "$(git status --porcelain --untracked-files=no)" ]; then reason="dirty tree after $TIER item $id, stopped"; code=4; git status --short | tee -a "$SUMMARY"; return 1; fi
-  if ! make -s verify > "$log.verify" 2>&1; then reason="make verify FAILED after $TIER item $id, stopped (see $log.verify)"; code=5; return 1; fi
+  if ! make -s $VJ verify > "$log.verify" 2>&1; then reason="make verify FAILED after $TIER item $id, stopped (see $log.verify)"; code=5; return 1; fi
   return 0
 }
 
@@ -520,7 +522,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"; parked=$((parked + 1
 done
 [ "$cur" != none ] && [ "$TIER" != naming ] && [ "$TIER" != members ] && [ "$TIER" != struct ] && [ "$TIER" != permclean ] && [ -z "$(git status --porcelain)" ] && pf record "$cur"
 say "stopped: $reason"
-if make -s verify 2>&1 | tail -1 | tee -a "$SUMMARY" | grep -q MATCH; then :; else say "WARNING: image does not verify"; [ $code -eq 0 ] && code=5; fi
+if make -s $VJ verify 2>&1 | tail -1 | tee -a "$SUMMARY" | grep -q MATCH; then :; else say "WARNING: image does not verify"; [ $code -eq 0 ] && code=5; fi
 say "this batch: $matched matched ($opus_matched by $OPUS_MODEL), $failed not matched, $opus_used $OPUS_MODEL retries, $perm_routed routed to the permuter, $parked parked$({ [ "$TIER" = naming ] || [ "$TIER" = members ]; } && echo ", $TIER: $named_bundles bundles, $named renamed")$({ [ "$TIER" = struct ] || [ "$TIER" = permclean ]; } && echo ", $TIER: $read_items items, $read_done committed")"
 # one commit for the model log (tracked: docs/MODELS.tsv = batch, address, result, model)
 if [ -s "$MODELS" ] && [ -z "$(git status --porcelain)" ]; then

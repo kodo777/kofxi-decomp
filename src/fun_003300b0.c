@@ -14,8 +14,10 @@ typedef struct S3300b0 {
     int flag;
 } S3300b0;
 
-/* FUN_003300b0 0x3300B0, 208 bytes */
-void FUN_003300b0(S3300b0 *p)
+/* menu_slideItemIn 0x3300B0, 208 bytes */
+/* desc: Slides a menu item from the left or right to its target position, then advances its state and flags completion for the
+ * final item. */
+void menu_slideItemIn(S3300b0 *p)
 {
     if (p->dir == 0) {
         { short t = p->step; t = p->h2 + t; p->h2 = t; }

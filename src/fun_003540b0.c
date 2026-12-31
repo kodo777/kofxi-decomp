@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00331180(void);
+extern void menu_backgroundTask(void);
 
 typedef struct {
     int pad0;
@@ -27,7 +27,7 @@ void scene_ChallengeSelectEnter(void)
     file_invalidateLoadCache();
     g_1dde818 = 0;
     g_1dde820 = 19;
-    d = task_create(FUN_00331180, s_405580, 0, 52, 0)->work;
+    d = task_create(menu_backgroundTask, s_405580, 0, 52, 0)->work;
     v = g_1ddea78;
     d->a = v;
     d->c = 90;

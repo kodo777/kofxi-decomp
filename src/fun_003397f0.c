@@ -7,7 +7,7 @@
 #include "symbols.h"
 
 extern int FUN_0012a0f8(char *);
-extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
+extern void gfx_queueUiQuad(int, int, int, int, int, int, int, int, int, int, int, int);
 
 static inline int glyphU(int c)
 {
@@ -21,8 +21,9 @@ static inline int glyphV(int c, int base)
     return (c / 16) * 16 + base;
 }
 
-/* FUN_003397f0 0x3397F0, 320 bytes */
-void FUN_003397f0(int x, int y, char *s, int flag)
+/* menu_drawTextCentered 0x3397F0, 320 bytes */
+/* desc: Draws a string centred on x with the 16x16 menu font, the flag picking one of two font variants. */
+void menu_drawTextCentered(int x, int y, char *s, int flag)
 {
     int len;
     int base;
@@ -40,7 +41,7 @@ void FUN_003397f0(int x, int y, char *s, int flag)
     if ((c = *s) != 0) {
         yy = y - 16;
         do {
-            FUN_00302ea0(x, yy, -1, 16, 16, glyphU(c), glyphV(c, base), 16, 16, 255, 0, 1);
+            gfx_queueUiQuad(x, yy, -1, 16, 16, glyphU(c), glyphV(c, base), 16, 16, 255, 0, 1);
             s++;
             x += 16;
         } while ((c = *s) != 0);

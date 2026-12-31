@@ -1,3 +1,3 @@
 # naming fixes from the user's reviews (scripts/naming.py apply, with the next bundle): addr, current name, new name (- = back to FUN_, unnamed), reason (the new desc), status todo|done|stale|refused
-0x176db0	result_loadResource	result_loadDemoFile	Loads the demo or clear-demo file for the given kind (DEMO\OPENING.GRC) into a new arena and sets the data pointer; the DMO_CLEAR_TASK (0x177DE0) tears it down.	todo
-0x17baa0	scene_Id04Exit	-	the name only restated scene id 4 (no setter in the C, not reached on the routes): unnamed until what scene 4 is is known.	todo
+0x176db0	result_loadResource	result_loadDemoFile	Loads the demo or clear-demo file for the given kind (DEMO\OPENING.GRC) into a new arena and sets the data pointer; the DMO_CLEAR_TASK (0x177DE0) tears it down.	done
+0x17baa0	scene_Id04Exit	-	the name only restated scene id 4 (no setter in the C, not reached on the routes): unnamed until what scene 4 is is known.	done

@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_003404d0(int, int, int, int);
+extern void scene_GalleryDrawPageIndicator(int, int, int, int);
 
 typedef struct XfEnt {
     signed char type;
@@ -118,7 +118,7 @@ void scene_GalleryListItemTask(void **self)
         case 0:
             idx = g_1dde820 - 15;
             gfx_drawUiPart(b + g_3d3e90[idx] * 12, x, y);
-            FUN_003404d0(*(unsigned char *)&g_1ddea64, g_3d3f08[g_1ddea78], x + 168, y);
+            scene_GalleryDrawPageIndicator(*(unsigned char *)&g_1ddea64, g_3d3f08[g_1ddea78], x + 168, y);
             break;
         case 1:
         case 3:
@@ -180,7 +180,7 @@ void scene_GalleryListItemTask(void **self)
         case 0:
             idx = g_1dde820 - 15;
             gfx_drawUiPart(b + g_3d3e90[idx] * 12, x, y);
-            FUN_003404d0(*(unsigned char *)&g_1ddea64, g_3d3f08[g_1ddea78], x + 168, y);
+            scene_GalleryDrawPageIndicator(*(unsigned char *)&g_1ddea64, g_3d3f08[g_1ddea78], x + 168, y);
             break;
         case 1: case 2: case 3: case 4: case 5: case 6:
             n = p->type - 1;

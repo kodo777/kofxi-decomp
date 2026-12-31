@@ -1,7 +1,7 @@
 #include "symbols.h"
-extern void FUN_00301600(int);
-extern void FUN_00301ae0(int, int);
-extern void FUN_00330970(void);
+extern void gfx_initUiTextureSlots(int);
+extern void menu_loadGraphics(int, int);
+extern void menu_headerTask(void);
 
 typedef struct S32fcd0 {
     char pad0[1];
@@ -16,11 +16,11 @@ extern char s_404648[];
 void menu_createBackdropTask(void)
 {
     S32fcd0 *p;
-    FUN_00301ae0(0, 0);
-    FUN_00301ae0(0, 1);
-    FUN_00301600(4);
+    menu_loadGraphics(0, 0);
+    menu_loadGraphics(0, 1);
+    gfx_initUiTextureSlots(4);
     menu_resetItemAnimState();
-    p = task_create(FUN_00330970, s_404648, 0, 0x34, 0)->work;
+    p = task_create(menu_headerTask, s_404648, 0, 0x34, 0)->work;
     p->f2 = 0;
     p->f4 = -0x40;
     p->f1 = 0;

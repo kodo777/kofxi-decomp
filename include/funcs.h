@@ -656,7 +656,7 @@ void scene_Id200Exit(int);                                                      
 void scene_TitleMenuLoop(int);                                                                    /* 0x17B770 */
 void scene_Id307_C(int);                                                                   /* 0x17B890 */
 void FUN_0017b920(int);                                                                    /* 0x17B920 */
-void scene_Id04Exit(int);                                                                    /* 0x17BAA0 */
+void FUN_0017baa0(int);                                                                    /* 0x17BAA0 */
 void scene_AttractTitle(int);                                                              /* 0x17BB20 */
 void scene_AttractTitleLoop(int);                                                                    /* 0x17BBD0 */
 void scene_AttractTitleExit(int);                                                                    /* 0x17BCA0 */
@@ -1303,7 +1303,7 @@ void gfx_renderUiQuads(void);                                                   
 void gfx_flushUiQuads(void);                                                                   /* 0x303440 */
 void cam_setEyePosition(float *);                                                                /* 0x303480 */
 void cam_setViewAngle(void);                                                                   /* 0x303600 */
-int FUN_00303610(char *);                                                                  /* 0x303610 */
+int gfx_bindCommonPalettes(char *);                                                                  /* 0x303610 */
 int gfx_loadResidentImages(void);                                                                    /* 0x303670 */
 int gfx_requestTexUploadStub(char *);                                                                  /* 0x3036D0 */
 int gfx_queuePrim(char *, short);                                                           /* 0x3037C0 */
@@ -1460,7 +1460,7 @@ int director_spriteOpNop(void);                                                 
 int director_spriteOpEnd(void *, unsigned short *);                                                /* 0x328B10 */
 int director_spriteOpHold(void *, unsigned short *);                                                /* 0x328B30 */
 int director_spriteOpLoop(void *, unsigned short *);                                                /* 0x328B50 */
-int FUN_00328c50(unsigned short *, char *);                                                /* 0x328C50 */
+int director_spriteOpSetColor(unsigned short *, char *);                                                /* 0x328C50 */
 void scene_Id307_E(int);                                                                   /* 0x328C70 */
 void FUN_00328d00(int);                                                                    /* 0x328D00 */
 void FUN_00328da0(int);                                                                    /* 0x328DA0 */
@@ -1866,7 +1866,7 @@ void net_bootNf25Init(void);                                                    
 void net_bootNf25DelayLoop(void);                                                                   /* 0x352120 */
 void net_bootNf25Exit(void);                                                                   /* 0x352150 */
 void scene_ChallengeSelectCursorTask(Task *);                                                                   /* 0x352DC0 */
-void FUN_00352ee0(int, int);                                                               /* 0x352EE0 */
+void scene_ChallengeSelectDrawHeader(int, int);                                                               /* 0x352EE0 */
 void scene_ChallengeSelectDetailTask(Task *);                                                                   /* 0x352F40 */
 void pause_challengeDetailTask(Task *);                                                                   /* 0x3530F0 */
 void challenge_updateFight(void);                                                                   /* 0x3532A0 */

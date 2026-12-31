@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00301ae0(int, int);
+extern void menu_loadGraphics(int, int);
 extern int g_9bda40;
 extern unsigned char g_9e9730;
 extern unsigned char g_9bd9f8;
@@ -23,7 +23,7 @@ extern void FUN_0014e3f0(int, int);
 extern signed char menu_moveCursorUpDown(int, int, int);
 extern void pause_setPage(void *);
 extern void file_invalidateLoadCache(void);
-extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
+extern void gfx_queueUiQuad(int, int, int, int, int, int, int, int, int, int, int, int);
 void pause_runPage(void);
 void FUN_00305a00(void);
 void pause_defaultMenuPage(void);
@@ -55,9 +55,9 @@ void FUN_00305a00(void)
     }
     for (i = 0, q = (char *)D_403350, p = D_403350; i < 5; i++, q += 44, p++) {
         g_1dde8e0 = (g_1dde8f0 != i);
-        FUN_003396f0(p->x, p->y, q + 4, g_1dde8e0);
+        menu_drawText(p->x, p->y, q + 4, g_1dde8e0);
         if (g_1dde8f0 == i) {
-            FUN_003396f0(p->x - 18, p->y, D_403598, 0);
+            menu_drawText(p->x - 18, p->y, D_403598, 0);
         }
     }
     pad = pad_readButtons(g_9e9730, 0, 0);
@@ -133,12 +133,12 @@ void pause_defaultMenuPage(void)
     }
     for (i = 0, q = (char *)D_4032A0, p = D_4032A0, r = D_403350; i < 4; i++, q += 44, p++, r++) {
         g_1dde8e0 = (g_1dde8f0 != i);
-        FUN_003396f0(p->x, p->y, q + 4, g_1dde8e0);
+        menu_drawText(p->x, p->y, q + 4, g_1dde8e0);
         if (g_1dde8f0 == i) {
-            FUN_003396f0(r->x - 18, r->y, D_403598, 0);
+            menu_drawText(r->x - 18, r->y, D_403598, 0);
         }
     }
-    FUN_003396f0(D_403540[g_9e9730].x, D_403540[g_9e9730].y, D_403540[g_9e9730].text, 2);
+    menu_drawText(D_403540[g_9e9730].x, D_403540[g_9e9730].y, D_403540[g_9e9730].text, 2);
     pad = pad_readButtons(g_9e9730, 0, 0);
     if (g_1dde818 == 0) {
         if (pad_readButtons(g_9e9730, 1, 0x6000) == 0) {
@@ -196,7 +196,7 @@ void pause_challengeMenuPage(void)
         g_9bda40 = 300;
     }
     if (pad_readButtons(g_9e9730, 0, 8) != 0) {
-        FUN_00301ae0(0, 9);
+        menu_loadGraphics(0, 9);
         pause_close();
         return;
     }
@@ -223,7 +223,7 @@ void pause_challengeMenuPage(void)
                 break;
             case 3:
                 file_invalidateLoadCache();
-                FUN_00301ae0(g_challenge.b00, 0xB);
+                menu_loadGraphics(g_challenge.b00, 0xB);
                 task_create(pause_challengeDetailTask, D_4035A0, 0, 0, 0);
                 g_1dde810 = 0;
                 g_1dfbf28 = 0.95f;
@@ -240,7 +240,7 @@ void pause_challengeMenuPage(void)
         if (g_1dde810 & 2) {
             if (menu_isButtonPressedNoDir(0x2000, (signed char)(g_9e9730 + 1)) != 0 || menu_isButtonPressedNoDir(0x4000, (signed char)(g_9e9730 + 1)) != 0) {
                 file_invalidateLoadCache();
-                FUN_00301ae0(0, 9);
+                menu_loadGraphics(0, 9);
                 g_1dde818 = 0;
             }
         }
@@ -272,9 +272,9 @@ void pause_challengeMenuPage(void)
     p = D_403430;
     for (i = 0; i < 6; i++, q++, p++) {
         g_1dde8e0 = g_1dde8f0 != i;
-        FUN_003396f0(p->x, p->y, q->text, g_1dde8e0);
+        menu_drawText(p->x, p->y, q->text, g_1dde8e0);
         if (g_1dde8f0 == i) {
-            FUN_003396f0(p->x - 18, p->y, D_403598, 0);
+            menu_drawText(p->x - 18, p->y, D_403598, 0);
         }
     }
 }
@@ -296,8 +296,8 @@ void pause_challengeRetryPromptPage(void)
             pause_setPage(scene_MainMenu_B);
         }
     }
-    FUN_00302ea0(-96, -96, -2, 768, 576, 0, 0, 32, 32, 255, 0, 1);
-    FUN_003397f0(320, 164, D_4035A8, 0);
+    gfx_queueUiQuad(-96, -96, -2, 768, 576, 0, 0, 32, 32, 255, 0, 1);
+    menu_drawTextCentered(320, 164, D_4035A8, 0);
     menu_drawYesNoCentered(320, 200, G_SEL);
 }
 /* pause_versusMenuPage 0x306830, 1120 bytes */
@@ -318,12 +318,12 @@ void pause_versusMenuPage(void)
     }
     for (i = 0, q = (char *)D_403350, p = D_403350; i < 5; i++, q += 44, p++) {
         g_1dde8e0 = (g_1dde8f0 != i);
-        FUN_003396f0(p->x, p->y, q + 4, g_1dde8e0);
+        menu_drawText(p->x, p->y, q + 4, g_1dde8e0);
         if (g_1dde8f0 == i) {
-            FUN_003396f0(p->x - 18, p->y, D_403598, 0);
+            menu_drawText(p->x - 18, p->y, D_403598, 0);
         }
     }
-    FUN_003396f0(D_403540[g_9e9730].x, D_403540[g_9e9730].y, D_403540[g_9e9730].text, 2);
+    menu_drawText(D_403540[g_9e9730].x, D_403540[g_9e9730].y, D_403540[g_9e9730].text, 2);
     pad = pad_readButtons(g_9e9730, 0, 0);
     if (g_1dde818 == 0) {
         if (pad_readButtons(g_9e9730, 1, 0x6000) == 0) {

@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_0030e8c0(int);
+extern void scene_GamePlayPracticeNextRound(int);
 extern void FUN_0030e8d0(int);
 
 extern char s_403618[];
@@ -8,7 +8,7 @@ extern unsigned char g_9bda50;
 extern unsigned char g_9b4820;
 extern unsigned char g_9bdb10;
 extern void side_applyPendingTaskStates(int);
-extern void FUN_003112f0(void);
+extern void scene_GamePlayDrawModeInfo(void);
 extern int side_countRemainingMembers(unsigned char);
 extern void scene_GamePlayAddWinBonus(int *p);
 
@@ -26,7 +26,7 @@ void scene_GamePlayRoundResultLoop(int arg0)
     gfx_resetDepthCounters();
     side_applyPendingTaskStates(arg0);
     if (g_gameMode != 7) {
-        FUN_003112f0();
+        scene_GamePlayDrawModeInfo();
     }
     n = g_9bda40 - 1;
     g_9bda40 = n;
@@ -51,7 +51,7 @@ void scene_GamePlayRoundResultLoop(int arg0)
     if (g_gameMode == 8) {
         gfx_setStringColor(-1);
         gfx_drawStringf(14, 14, 15.5, 12, s_403618);
-        scene_change(FUN_0030e8c0, arg0);
+        scene_change(scene_GamePlayPracticeNextRound, arg0);
         return;
     }
     if (g_settings.playStyle != 0) {

@@ -20,10 +20,12 @@ typedef struct ListEnt33ba50 {
     unsigned short v[1];
 } ListEnt33ba50;
 
-/* FUN_0033ba50 0x33BA50, 224 bytes */
+/* practice_inputPaletteOpenTask 0x33BA50, 224 bytes */
 #pragma push
 #pragma opt_common_subs off
-void FUN_0033ba50(int arg)
+/* desc: Task that opens the practice input palette directly: finds the button of the input entry at the cursor and makes the
+ * palette the pause page. */
+void practice_inputPaletteOpenTask(int arg)
 {
     int i;
     int v;

@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern void FUN_00302ea0(int a0, int a1, int a2, int a3, int t0, int t1, int t2, int t3, int s0, int s1, int s2, int s3);
+extern void gfx_queueUiQuad(int a0, int a1, int a2, int a3, int t0, int t1, int t2, int t3, int s0, int s1, int s2, int s3);
 
 #pragma push
 #pragma opt_dead_assignments off
@@ -8,7 +8,7 @@ static inline void drawGlyphI(int x, int y, int ch, int base)
 {
     int c;
     c = (char)ch;
-    FUN_00302ea0(x, y, -22477, 16, 16, ((c - 32) % 16) * 16, base + ((c - 32) / 16) * 16, 16, 16, 255, 0, 1);
+    gfx_queueUiQuad(x, y, -22477, 16, 16, ((c - 32) % 16) * 16, base + ((c - 32) / 16) * 16, 16, 16, 255, 0, 1);
 }
 
 static inline void drawGlyph(int x, int y, char ch, int base)
@@ -16,8 +16,9 @@ static inline void drawGlyph(int x, int y, char ch, int base)
     drawGlyphI(x, y, ch, base);
 }
 
-/* FUN_003396f0 0x3396F0, 256 bytes */
-void FUN_003396f0(int x, int y, char *str, int kind)
+/* menu_drawText 0x3396F0, 256 bytes */
+/* desc: Draws a string with the 16x16 menu font from a start position, the kind argument picking one of three font variants. */
+void menu_drawText(int x, int y, char *str, int kind)
 {
     int base;
     int yy;

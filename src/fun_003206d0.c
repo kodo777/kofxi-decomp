@@ -42,7 +42,7 @@ int scene_GamePlayLoadScreenStep(void)
         }
         break;
     case 0x30:
-        FUN_003221b0(file_getPackEntry(3, 0), 0, s_3d0c60, s_3d0a20, s_3d0a30, 0, 0x180);
+        director_registerSpriteBank(file_getPackEntry(3, 0), 0, s_3d0c60, s_3d0a20, s_3d0a30, 0, 0x180);
         file_clearLoadBuffers();
         g_1dc03f0 = 0x40;
         break;

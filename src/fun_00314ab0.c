@@ -60,7 +60,7 @@ typedef struct {
     unsigned int b;
     T314ab0 *t;
 } E314ab0;
-void FUN_00314ab0(E314ab0 **, O314ab0 *, float, float, float);
+void gfx_queueSpriteEntry(E314ab0 **, O314ab0 *, float, float, float);
 void FUN_00314e40(void);
 void FUN_00315700(void);
 void FUN_00316370(void);
@@ -70,9 +70,10 @@ void FUN_00318350(void);
 void FUN_00319010(void);
 
 extern S314ab0 g_1da4df0[400];
-/* FUN_00314ab0 0x314AB0, 752 bytes */
-/* desc: Queues a sprite entry for object o of list l at (px, py) and depth pz: skipped when off screen, the draw function chosen by rotation, texture size and scene. */
-void FUN_00314ab0(E314ab0 **l, O314ab0 *o, float px, float py, float pz)
+/* gfx_queueSpriteEntry 0x314AB0, 752 bytes */
+/* desc: Culls one sprite record against the screen and appends it to the sprite draw queue with the draw handler for its texture
+ * size, format and angle. */
+void gfx_queueSpriteEntry(E314ab0 **l, O314ab0 *o, float px, float py, float pz)
 {
     int x = ((int)px) + o->x;
     int y = ((int)py) + o->y;

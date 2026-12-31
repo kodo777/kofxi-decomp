@@ -13,7 +13,7 @@
 #undef net_getLobbyType
 
 extern char g_9bd9f8;
-void FUN_003112f0(void);
+void scene_GamePlayDrawModeInfo(void);
 void gfx_setStringColor(int a);
 int gfx_drawStringf(int x, ...);
 extern unsigned char g_9bdb10;
@@ -25,10 +25,9 @@ extern char s_403740[];
 extern char s_403750[];
 extern char s_403760[];
 
-/* FUN_003112f0 0x3112F0, 480 bytes */
-/* desc: Mode line of the HUD (not while both g_9bdb10 bits are set): "NEOGEO nn" (network lobby, mode 13); in challenge mode (7)
- * the time as m'ss"cc (b08 set, from the float at w04) or the count w24/b09; "STAGE nn" when g_9bdb10 has bit 1 or 2 alone. */
-void FUN_003112f0(void)
+/* scene_GamePlayDrawModeInfo 0x3112F0, 480 bytes */
+/* desc: Draws the text line for the current game mode: online lobby number, challenge time or count, or stage number. */
+void scene_GamePlayDrawModeInfo(void)
 {
     float f;
     int n;

@@ -6,13 +6,15 @@
 #undef gfx_drawUiFullScreenImage
 
 extern unsigned char g_1dfbf18;
-extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
+extern void gfx_queueUiQuad(int, int, int, int, int, int, int, int, int, int, int, int);
 extern void gfx_drawUiFullScreenImage(int);
 extern void gfx_drawUiPartRotated(void *, int, int, int, int);
 extern char s_3d1890[];
 
-/* FUN_00331180 0x331180, 736 bytes */
-void FUN_00331180(int *arg0)
+/* menu_backgroundTask 0x331180, 736 bytes */
+/* desc: Task that requests the stage backdrop and draws the dimming quad, full-screen image and rotating part behind the menu
+ * screens. */
+void menu_backgroundTask(int *arg0)
 {
     int *p;
     int v;
@@ -41,11 +43,11 @@ void FUN_00331180(int *arg0)
     switch (g_1dde820) {
     case 2: case 3: case 4: case 5:
     case 8: case 9: case 10: case 11: case 12: case 13:
-        FUN_00302ea0(0, 0, -22497, 640, 448, 0, 0, 32, 32, 112, 0, 0);
+        gfx_queueUiQuad(0, 0, -22497, 640, 448, 0, 0, 32, 32, 112, 0, 0);
         break;
     case 19:
         if (g_1dfbf18 == 0)
-            FUN_00302ea0(0, 0, -22497, 640, 448, 0, 0, 32, 32, 112, 0, 0);
+            gfx_queueUiQuad(0, 0, -22497, 640, 448, 0, 0, 32, 32, 112, 0, 0);
         break;
     }
     if (g_1dde820 != 19)

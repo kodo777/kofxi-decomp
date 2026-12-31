@@ -4,21 +4,12 @@ Functions matched by the permuter (or noted below) whose C still has permuter ar
 byte-identical (`fn.py check UNIT`, `make verify` MATCH), worst first; an artifact the compiler needs stays with a comment
 saying why, and the function gets a `/* permclean: what was tried, what stayed */` comment so it is listed as done.
 
-84 functions: 44 with artifacts, 7 done, 33 with none found.
+84 functions: 35 with artifacts, 16 done, 33 with none found.
 
 | addr | function | unit | matched | score | artifacts (kind: source lines) |
 |---|---|---|---|---|---|
 | 0x20E990 | FUN_0020e990 | fun_0020e990 | permuter 8aa9416d4 2026-12-09 | 24 | alias name: 17,20,34,35,45,46,50,51 |
-| 0x205390 | FUN_00205390 | fun_00205390 | permuter 66537b1f7 2026-11-13 | 19 | alias name: 15,17,21,22,24,27; goto: 23 |
-| 0x1482E0 | bullet_cmdJumpIfActorSideMemberValue | fun_001482e0 | permuter 5539a658d 2026-11-13 | 18 | alias name: 21,27,40,42,42,44 |
-| 0x14DAB0 | snd_resolveSurfaceSeByCode | fun_0014dab0 | permuter fe336c554 2026-11-23 | 18 | alias name: 9,28,29,32,33,37 |
-| 0x20E500 | FUN_0020e500 | fun_0020e500 | permuter 9803aca1f 2026-11-13 | 18 | alias name: 10,15,17,35,51,52 |
-| 0x349A30 | net_listSelectLoop | fun_00349a30 | permuter bb9b6b4cf 2026-11-11 | 18 | alias name: 22,25,48,49,51,51 |
-| 0x167A00 | actor_checkCmdFlagMasks | fun_00167a00 | permuter 92e0730b0 2026-11-25 | 17 | alias name: 7,20; assignment inside an expression: 10,20,25; register keyword: 8,9 |
 | 0x161680 | FUN_00161680 | fun_00161680 | permuter 867a27bf9 2026-12-10 | 16 | alias name: 16,86,87,88; no-op arithmetic: 41,76 |
-| 0x1852A0 | side_checkPartnerCallRequest | fun_001852a0 | permuter 7e444861a 2026-11-05 | 12 | alias name: 9,12,13,18 |
-| 0x1854F0 | FUN_001854f0 | fun_001854f0 | permuter 41547c49f 2026-12-24 | 12 | alias name: 48,58,59; assignment inside an expression: 86 |
-| 0x205410 | FUN_00205410 | fun_00205410 | permuter ba8e25f05 2026-11-06 | 12 | alias name: 10,23,26; if (0)/if (1): 20; empty statement: 23 |
 | 0x30B980 | stage_applyColorAnim | fun_0030b980 | permuter adfd3ae8d 2026-11-09 | 12 | alias name: 9,19,20; assignment inside an expression: 16 |
 | 0x142D80 | bullet_updateHoming | fun_00142d80 | permuter af06a7c2b 2026-11-23 | 11 | alias name: 16,81,82; no-op arithmetic: 18 |
 | 0x14E3F0 | FUN_0014e3f0 | fun_0014e3f0 | noted | 10 | goto: 401,403,516,525,589,598,662; noted: variable reuse: check whether a clean version (separate n) still matches (the slot number n shares the range-clamp variable lo): - |
@@ -39,7 +30,7 @@ saying why, and the function gets a `/* permclean: what was tried, what stayed *
 | 0x3417F0 | scene_GalleryViewerOpenPicture | fun_003417f0 | permuter afe984c33 2026-11-03 | 9 | alias name: 8,10,15 |
 | 0x3579C0 | challenge_judgeWinFoeBoostOwnS15a | fun_003579c0 | permuter 354ae0bfc 2026-11-26 | 9 | alias name: 21,26,29 |
 | 0x205EA0 | FUN_00205ea0 | fun_00205ea0 | permuter 50be3cb2c 2026-12-15 | 6 | assignment inside an expression: 51,56 |
-| 0x3394C0 | FUN_003394c0 | fun_003394c0 | permuter f2e786667 2026-12-09 | 5 | assignment inside an expression: 60; do/while(0): 49 |
+| 0x3394C0 | practice_drawCenteredText | fun_003394c0 | permuter f2e786667 2026-12-09 | 5 | assignment inside an expression: 61; do/while(0): 50 |
 | 0x18FEB0 | FUN_0018feb0 | fun_0018feb0 | permuter 0b06768f2 2026-12-10 | 3 | assignment inside an expression: 44 |
 | 0x345420 | net_netcnfSelectLoop | fun_00345420 | permuter c443ad339 2026-11-11 | 3 | assignment inside an expression: 37 |
 | 0x3516E0 | FUN_003516e0 | fun_003516e0 | permuter 7ccbe3b78 2026-12-15 | 3 | assignment inside an expression: 42 |
@@ -57,13 +48,22 @@ saying why, and the function gets a `/* permclean: what was tried, what stayed *
 
 | addr | function | unit | note |
 |---|---|---|---|
+| 0x167A00 | actor_checkCmdFlagMasks | fun_00167a00 | removed the new_var alias and register on both masks; kept: the assignments inside the two if conditions (as separate statements the andi 0xff of each mask before its tests is gone, 88.6%) |
 | 0x147040 | bullet_cmdJumpIfOwnerXCrossed | fun_00147040 | the permuter aliases (new_var = obj, obj + (new_var2 = 4)) were not load-bearing: plain C, byte-identical |
+| 0x1482E0 | bullet_cmdJumpIfActorSideMemberValue | fun_001482e0 | removed the new_var/new_var2 aliases, off and the reuse of i as a member offset (case 0 is now a sum of two s08 * fields); kept: ix through FUN_001482e0_inline in case 0, as in cases 1 and 2 (it forms the address of b29 first; as a plain * g_sides[i].b29 index the b29 and s08 addresses swap registers, 99.6%) |
 | 0x14B730 | FUN_0014b730 | fun_0014b730 | removed the new_var[2] aliases (now file and fc itself), the empty statement and the redundant casts of a; kept: a & 0xffff (without it the andi 0xffff is gone, 98.2%) and slot, the int copy of second (without it the slot is masked again at each use and the s registers move, 97.1%) |
+| 0x14DAB0 | snd_resolveSurfaceSeByCode | fun_0014dab0 | removed the new_var alias name and its second assignment, 3 * 0 and the casts of the * 5 sums; kept: surface, the byte copy of type (without it the * 5 reads a0 instead of v1, 99.6%), and the cast of type - 1 (without it an andi 0xff is gone, 97.8%) |
 | 0x155A10 | task_initPool | fun_00155a10 | the loop alias was not load-bearing; the two copies of b (q = p = b) and the unused result of mem_setWords are: without them the stores fold back to absolute g_92f7c0 addresses and b leaves s0 (86.8-88.0%) |
 | 0x1761C0 | side_pushDamageRecord | fun_001761c0 | the loop aliases (new_var = g, new_var2 = i) were not load-bearing; the byte arithmetic for d is: d = &g->r[n] gives addu a2,v1,a2 for the target's addu a2,a2,v1 |
+| 0x1852A0 | side_checkPartnerCallRequest | fun_001852a0 | removed the new_var alias (and the short idx it copied); kept: request declared before side (declared after it, s0 and s1 swap, 98.5%) |
+| 0x1854F0 | FUN_001854f0 | fun_001854f0 | removed the new_var alias, the pointer q (both writes are now arg->b0a[idx]) and the reuse of idx for arg->b16 in the last if; kept: the byte-offset accesses to g_sides (as g_sides[side].member the four member addresses are built differently) and the long form of the 0x80 clear (as a compound assignment it becomes one andi) |
 | 0x18A630 | side_getShiftMember | fun_0018a630 | removed new_var (0xFF), the two volatile pads and the 8 * (73 * x) spelling of the stride; new_var2 is now member; * kept: off and member with the raw g_sides[0] addressing (plain g_sides[i] indexing moves the registers, 98.8%; without member * 98.5%), one member shared by both cases (one per case: 98.8%) and its unsigned char * cast (without it 0x2a/0x29 fold into the * lbu offset, 99.8%) |
 | 0x1A0580 | fx_fixed88ToFloat | fun_001a0580 | removed the new_var2 assignment in the return, the new_var alias (now frac) and the redundant casts; kept: frac set in two steps (as one initializer or inline, the high byte is converted first: 18.5%) |
 | 0x205250 | FUN_00205250 | fun_00205250 | the aliases (new_var, new_var2), the ^= 0 store, the do/while(0), the if/else with identical arms and the inline helper call removed (address formed as in FUN_002054b0, store as in FUN_002052e0); kept: nothing |
+| 0x205390 | FUN_00205390 | fun_00205390 | the aliases (new_var, new_var2), the comma expression, the goto, the if/else with identical arms and the inline helper call removed (table read as g_menuCtx->tbl[a], store as in FUN_002052e0); kept: dst, the named store address (with the address formed inside the store, v and the address swap v1/a0, 99.0%) |
+| 0x205410 | FUN_00205410 | fun_00205410 | removed the new_var alias (now dst), if (0), the empty statement, t and the unused idx; kept: dst as its own statement (stored through directly, the volatile v is read before the FUN_00205130 call and needs one more saved register, 77.7%) |
+| 0x20E500 | FUN_0020e500 | fun_0020e500 | removed the new_var alias, the no-op (mode == 4) * 0 and the if + do/while digit count (now a while); kept: entries (was new_var2), the typed copy of base: with a cast at the use the addu operands swap (99.9%) |
+| 0x349A30 | net_listSelectLoop | fun_00349a30 | removed the new_var (0) and new_var2 (byte view of e, now e[].b[0x20]) aliases and the redundant & 0xFFFF and & 0xFF on the call results; kept: buttons, the 16-bit copy of pad (without it the second andi 0xffff is gone, 93.4%) |
 
 ## No artifact found
 

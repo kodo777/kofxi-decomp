@@ -1,6 +1,6 @@
 #include "symbols.h"
-extern void FUN_00301ae0(int, int);
-extern void FUN_00330970(void);
+extern void menu_loadGraphics(int, int);
+extern void menu_headerTask(void);
 extern void practice_updateCommandRecord(int);
 
 typedef struct {
@@ -32,9 +32,9 @@ void pause_practiceSettingsPage(void)
     case 0: {
         TaskData *t;
         slots_releaseForPause();
-        FUN_00301ae0(0, 3);
+        menu_loadGraphics(0, 3);
         menu_resetItemAnimState();
-        t = task_create(FUN_00330970, s_404b90, 0, 52, 0)->work;
+        t = task_create(menu_headerTask, s_404b90, 0, 52, 0)->work;
         t->c = 0;
         t->d = -64;
         t->b = 0;
@@ -129,7 +129,7 @@ void pause_practiceSettingsPage(void)
             pause_setPage(pause_practiceMenuPage);
             menu_resetItemAnimState();
             practice_clearInputPlayFlags();
-            FUN_00301ae0(0, 7);
+            menu_loadGraphics(0, 7);
             practice_updateCommandRecord(10);
             g_1dde818 = 1;
         }
