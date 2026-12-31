@@ -2283,3 +2283,8 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   and #pragma lines above the definition are the function's, the pragma lines must stay unchanged; the prompt says where the
   comment goes; a refused edit is kept as build/permclean/<addr>.rejected.diff. Both functions go back to the worklist (their
   `failed` rows stay in config/permclean_attempts.tsv until requeued).
+- 2026-12-31: types full run's members timeout explained: not the members tool. After the naming scenarios reset the tree, every
+  unit is out of date (each depends on every include/*.h), and batch.sh's pre-flight `make -s verify` rebuilt them serially: 8.5 min
+  of the scenario's 600 s (16:54:42-17:03:12 in a naming+members rerun); membername.py apply itself took < 1 min. On master the same
+  scenario took 8 m 46 s, just under; the types branch's larger shared headers tipped it over. Fixed: batch.sh's own make verify
+  calls run with -j$(nproc) (a full rebuild ~50 s at -j16); the agent tool string `make -s verify` is unchanged.
