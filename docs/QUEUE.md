@@ -2557,8 +2557,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2545 | 0x309770 | stage_uploadMeshTexture | 336 | rest | calls3 | 00101150 001017f0 0010cee0 | matched | src/fun_00309770.c |
 | 2546 | 0x30c5b0 | stage_scrollAnimTexture | 336 | rest | calls5 | 001014c8 0030c350 0030c3f0 0030c490 0030c520 | matched | src/fun_0030c5b0.c |
 | 2547 | 0x31f0a0 | gfx_drawBlackOverlay | 336 | rest | calls2,fpu | 00102810 0010cee0 | matched | src/fun_0031f0a0.c |
-| 2548 | 0x31f4c0 | FUN_0031f4c0 | 336 | rest | calls2,fpu | cam_setEyePosition cam_setViewAngle | matched | src/fun_0031f4c0.c |
-| 2549 | 0x31f9f0 | FUN_0031f9f0 | 336 | rest | calls1 | side_getMemberField10 | matched | src/fun_0031f9f0.c |
+| 2548 | 0x31f4c0 | cam_updateView | 336 | rest | calls2,fpu | cam_setEyePosition cam_setViewAngle | matched | src/fun_0031f4c0.c |
+| 2549 | 0x31f9f0 | cam_getMembersScrollStepY | 336 | rest | calls1 | side_getMemberField10 | matched | src/fun_0031f9f0.c |
 | 2550 | 0x335bf0 | scene_RecordsDrawScore | 336 | rest | calls2 | gfx_drawUiPartSized 00302ea0 | matched | src/fun_00335bf0.c |
 | 2551 | 0x339a90 | pause_practiceSettingsConfirmCharaSelect | 336 | rest | calls8,rodata1 | slots_resetGlobals 0014e3f0 task_create task_destroy scene_c | matched | src/fun_00339a90.c |
 | 2552 | 0x339be0 | pause_practiceSettingsConfirmMainMenu | 336 | rest | calls7,rodata1 | 0014e3f0 task_create task_destroy scene_change pad_readButto | matched | src/fun_00339be0.c |
@@ -2992,7 +2992,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2980 | 0x2fd760 | save_readFile | 896 | rest | calls3 | 00127120 002099d0 save_verifyChecksums | matched | src/fun_002fd760.c |
 | 2981 | 0x331760 | scene_OptionMenu | 896 | rest | calls9 | scene_setCurrentAndNext scene_setCurrent 002fd160 stage_stop | matched | src/fun_00331760.c |
 | 2982 | 0x15f340 | actor_tickAnimScript | 912 | rest | calls8 | 0012fdf0 callQueueB_clear callQueueA_clear actor_decodeAnimF | matched | src/fun_0015f340.c |
-| 2983 | 0x31f660 | FUN_0031f660 | 912 | rest | calls1 | side_getMemberField10 | matched | src/fun_0031f660.c |
+| 2983 | 0x31f660 | cam_getMembersScrollStepX | 912 | rest | calls1 | side_getMemberField10 | matched | src/fun_0031f660.c |
 | 2984 | 0x33e400 | scene_GalleryMenu | 912 | rest | calls9 | scene_setCurrent 00301ae0 stage_playCameraAnimOnce stage_sto | matched | src/fun_0033e400.c |
 | 2985 | 0x1802a0 | actor_pickHitReactionMove | 928 | rest | calls3 | actor_getOpponentSide practice_forceCounterHitType practice_ | matched | src/fun_001802a0.c |
 | 2986 | 0x1a21d0 | pad_pollAll | 928 | rest | calls9 | 0011d3f0 0011d558 0011d5e8 0011d818 0011d950 0011dad0 001a25 | matched | src/fun_001a21d0.c |
@@ -3101,7 +3101,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 3089 | 0x3106e0 | scene_GamePlayRoundResultLoop | 1776 | rest | calls14,rodata1 | gfx_resetDepthCounters scene_change side_applyPendingTaskSta | matched | src/fun_003106e0.c |
 | 3090 | 0x1369a0 | scene_LeaderSelectNoCursorDirectorLoop | 1808 | rest | calls7,rodata7 | task_create side_resetByMode gfx_setFadeColors director_rese | matched | src/fun_001369a0.c |
 | 3091 | 0x139620 | scene_OrderSelectDirectorTask | 1840 | rest | calls6,rodata5 | snd_startFade0 task_create gfx_setFadeColors director_create | matched | src/fun_00139620.c |
-| 3092 | 0x31ff90 | FUN_0031ff90 | 1840 | rest | calls12,rodata2 | side_getOpponentActor side_getMemberField10 0031f4c0 0031f66 | matched | src/fun_0031ff90.c |
+| 3092 | 0x31ff90 | cam_updateScrollTask | 1840 | rest | calls12,rodata2 | side_getOpponentActor side_getMemberField10 0031f4c0 0031f66 | matched | src/fun_0031ff90.c |
 | 3093 | 0x1338a0 | scene_CharaSelectSideSpriteListTask | 1888 | rest | calls2,fpu | gfx_addSpriteEntry gfx_drawSpriteList | matched | src/fun_001338a0.c |
 | 3094 | 0x338b80 | practice_settingsItemTask | 1888 | rest | calls8,rodata2 | side_getPointActorByIndex pad_isAnyPortDisconnected gfx_draw | matched | src/fun_00338b80.c |
 | 3095 | 0x31bda0 | gfx_drawDirectColorQuadCallback | 1904 | rest | calls12,fpu | 00101150 001014c8 001017f0 00102810 0010cee0 fptodp dpadd dp | matched | src/fun_0031bda0.c |

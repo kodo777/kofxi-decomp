@@ -103,7 +103,7 @@ void FUN_00327240(Obj327240 *o)
         case 280:
             g_cam.scrollX = 766 - o->x;
             g_cam.scrollY.v = 352 - o->y;
-            FUN_0031f4c0();
+            cam_updateView();
             break;
         }
         return;

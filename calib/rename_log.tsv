@@ -2978,3 +2978,7 @@
 1798704655	sym	FUN_0032f6e0	gfx_drawSpriteShadow	fn.py rename 0x32f6e0
 1798704655	sym	FUN_00340fb0	scene_GalleryViewerInit	fn.py rename 0x340fb0
 1798704655	sym	FUN_00341860	scene_GalleryViewerFlushPacket	fn.py rename 0x341860
+1798705150	sym	FUN_0031f4c0	cam_updateView	fn.py rename 0x31f4c0
+1798705150	sym	FUN_0031f660	cam_getMembersScrollStepX	fn.py rename 0x31f660
+1798705150	sym	FUN_0031f9f0	cam_getMembersScrollStepY	fn.py rename 0x31f9f0
+1798705150	sym	FUN_0031ff90	cam_updateScrollTask	fn.py rename 0x31ff90

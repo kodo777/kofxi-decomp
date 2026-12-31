@@ -4,10 +4,10 @@
 
 extern int side_getMemberField10(int side, int member);
 
-/* FUN_0031f660 0x31F660, 912 bytes */
-/* desc: Camera push from the fighters near the view edges: flags for members within 32 / 160 of the left and right edges, the
- * deepest overshoot each way, and the scroll step that results (or 0). */
-int FUN_0031f660(void)
+/* cam_getMembersScrollStepX 0x31F660, 912 bytes */
+/* desc: Returns the X scroll step, clamped to 16 either way, that the camera takes when members near or past the left and right
+ * view edges call for it; the camera task adds it to scrollX in the default X mode. */
+int cam_getMembersScrollStepX(void)
 {
     int i;
     int j;

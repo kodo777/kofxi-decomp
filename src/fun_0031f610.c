@@ -4,7 +4,7 @@
 /* Separate scalar views of g_cam members (0x9BDB20/22/24/28/2A). Through g_cam (struct members or casts of &g_cam) CW sinks
  * the constant stores above the scrollX store and loads g_stage.h late; with separate symbols it keeps the source order and
  * hoists both g_stage loads, as in the target (third struct pass, store-order permutation search). */
-extern void FUN_0031f4c0(void);
+extern void cam_updateView(void);
 
 /* cam_resetScroll 0x31F610, 80 bytes */
 void cam_resetScroll(void)
@@ -14,5 +14,5 @@ void cam_resetScroll(void)
     g_cam.scale = 1.0f;                  /* g_cam.scale */
     g_cam.s28 = 0;                     /* g_cam.s28 */
     g_cam.s2a = 0;                     /* g_cam.s2a */
-    FUN_0031f4c0();
+    cam_updateView();
 }

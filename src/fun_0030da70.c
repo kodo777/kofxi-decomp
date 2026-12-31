@@ -125,7 +125,7 @@ extern void director_resetSlots(void);
 extern void fillFloatRamp(int c, int d, float a, float b);
 extern void director_setBattleDepthRamp(int c, int d, float a, float b);
 extern TaskRec *task_create(void *fn, char *name, int a, int b, int c);
-extern void actor_updateLinkedPairs(void), actor_applyMirrorOffsets(void), obj_applyWorldShiftWithCam(void), FUN_0031ff90(void);
+extern void actor_updateLinkedPairs(void), actor_applyMirrorOffsets(void), obj_applyWorldShiftWithCam(void), cam_updateScrollTask(void);
 extern void FUN_00161680(void), actor_updateStageHalfFlags(void), actor_resolveContactLinksTask(void), actor_updateListedFacing(void);
 extern void obj_applyWorldShiftAndClear(void), actor_runCollisionPass(void), actor_updateGuardInputs(void);
 extern void com_updateMemberControl(void), side_ageH12Flags(void), actor_updatePartner(void), FUN_00141cf0(void);
@@ -320,7 +320,7 @@ void scene_GamePlayFightSetup(int arg)
     task_create(actor_updateLinkedPairs, s_403628, 36, 0, 0);
     task_create(actor_applyMirrorOffsets, s_403628, 36, 0, 0);
     task_create(obj_applyWorldShiftWithCam, s_403628, 36, 0, 0);
-    task_create(FUN_0031ff90, s_403628, 36, 0, 0);
+    task_create(cam_updateScrollTask, s_403628, 36, 0, 0);
     task_create(FUN_00161680, s_403628, 36, 0, 0);
     task_create(actor_updateStageHalfFlags, s_403628, 36, 0, 0);
     task_create(actor_resolveContactLinksTask, s_403628, 36, 0, 0);

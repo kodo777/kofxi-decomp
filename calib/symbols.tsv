@@ -5429,3 +5429,7 @@
 0x32f6e0	gfx_drawSpriteShadow	likely
 0x340fb0	scene_GalleryViewerInit	likely
 0x341860	scene_GalleryViewerFlushPacket	confirmed
+0x31f4c0	cam_updateView	confirmed
+0x31f660	cam_getMembersScrollStepX	likely
+0x31f9f0	cam_getMembersScrollStepY	likely
+0x31ff90	cam_updateScrollTask	confirmed

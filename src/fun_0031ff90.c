@@ -23,20 +23,22 @@ typedef struct MemEnt { char pad[0x12]; short s12; char pad2[0x78]; unsigned cha
 typedef struct Ent2 { char pad[0x14]; short s14; } Ent2;
 extern MemEnt *side_getMemberField10(int side, int member);
 extern MemEnt *side_getOpponentActor(int side);
-extern int FUN_0031f660(void);
-extern int FUN_0031f9f0(void);
+extern int cam_getMembersScrollStepX(void);
+extern int cam_getMembersScrollStepY(void);
 extern int cam_getScrollStepY(int a);
 extern long cam_getScrollStepX(int a);
 extern int cam_getMidpointScrollStepX(void);
 extern int cam_getScrollXModePriority(int a);
 extern int cam_getScrollYModePriority(int a);
-extern void FUN_0031f4c0(void);
+extern void cam_updateView(void);
 
 #define SUBF st = (short)((s7->b8c & 2) ? cam_getScrollStepX(s7->s12 - 288) : cam_getScrollStepX(s7->s12 + 288)); cur = g_cam.scrollX; g_cam.scrollX = cur + st
 #define ADDF st = (short)((s7->b8c & 2) ? cam_getScrollStepX(s7->s12 + 288) : cam_getScrollStepX(s7->s12 - 288)); cur = g_cam.scrollX; g_cam.scrollX = cur + st
 
-/* FUN_0031ff90 0x31FF90, 1840 bytes */
-int FUN_0031ff90(void)
+/* cam_updateScrollTask 0x31FF90, 1840 bytes */
+/* desc: Per-frame camera task of a fight: picks the highest-priority X and Y scroll modes requested by the members, moves and
+ * clamps the scroll accordingly and updates the view. */
+int cam_updateScrollTask(void)
 {
     int i, j;
     MemEnt *e;
@@ -93,7 +95,7 @@ int FUN_0031ff90(void)
 
     switch (s2) {
     case 0:
-        g_cam.scrollX += FUN_0031f660();
+        g_cam.scrollX += cam_getMembersScrollStepX();
         cam_clampScrollX();
         break;
     case 1:
@@ -150,14 +152,14 @@ int FUN_0031ff90(void)
         ADDF;
         break;
     default:
-        g_cam.scrollX += FUN_0031f660();
+        g_cam.scrollX += cam_getMembersScrollStepX();
         cam_clampScrollX();
         break;
     }
 
     switch (s1) {
     case 0:
-        g_cam.scrollY.v += FUN_0031f9f0();
+        g_cam.scrollY.v += cam_getMembersScrollStepY();
         cam_clampScrollY();
         break;
     case 1:
@@ -176,10 +178,10 @@ int FUN_0031ff90(void)
         cam_clampScrollY();
         break;
     default:
-        g_cam.scrollY.v += FUN_0031f9f0();
+        g_cam.scrollY.v += cam_getMembersScrollStepY();
         cam_clampScrollY();
         break;
     }
-    FUN_0031f4c0();
+    cam_updateView();
     return 0;
 }
