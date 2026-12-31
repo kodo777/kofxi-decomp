@@ -4,13 +4,12 @@ Functions matched by the permuter (or noted below) whose C still has permuter ar
 byte-identical (`fn.py check UNIT`, `make verify` MATCH), worst first; an artifact the compiler needs stays with a comment
 saying why, and the function gets a `/* permclean: what was tried, what stayed */` comment so it is listed as done.
 
-84 functions: 33 with artifacts, 18 done, 33 with none found.
+84 functions: 32 with artifacts, 19 done, 33 with none found.
 
 | addr | function | unit | matched | score | artifacts (kind: source lines) |
 |---|---|---|---|---|---|
 | 0x20E990 | FUN_0020e990 | fun_0020e990 | permuter 8aa9416d4 2026-12-09 | 24 | alias name: 17,20,34,35,45,46,50,51 |
 | 0x161680 | FUN_00161680 | fun_00161680 | permuter 867a27bf9 2026-12-10 | 16 | alias name: 16,86,87,88; no-op arithmetic: 41,76 |
-| 0x14E3F0 | FUN_0014e3f0 | fun_0014e3f0 | noted | 10 | goto: 401,403,516,525,589,598,662; noted: variable reuse: check whether a clean version (separate n) still matches (the slot number n shares the range-clamp variable lo): - |
 | 0x337CB0 | practice_updateDummyJump | fun_00337cb0 | permuter 4e8be31ab 2026-11-12 | 10 | alias name: 10,56; assignment inside an expression: 56; register keyword: 11 |
 | 0x12FE90 | FUN_0012fe90 | fun_0012fe90 | permuter 2cc92cf0e 2026-12-15 | 9 | alias name: 11,17,18 |
 | 0x13D540 | com_calcAiLevel | fun_0013d540 | permuter de565a651 2026-12-15 | 9 | alias name: 50,60,61 |
@@ -46,6 +45,7 @@ saying why, and the function gets a `/* permclean: what was tried, what stayed *
 
 | addr | function | unit | note |
 |---|---|---|---|
+| 0x14E3F0 | FUN_0014e3f0 | fun_0014e3f0 | removed the bit temporary, the negated // chain on t and the misleading name lo (now slot); kept: slot as both range offset and slot number (a separate variable swaps s2/s4, 99.5%), the gotos fill2/range2/fill3/fill4 (code shared between cases) and found4 (search hit; break plus a k == 6 test adds 16 bytes, 99.3%), the table loops' exit test in the body (as a for condition 98.2%) and i = i + 2 (i += 2 moves the loop registers, 99.5%) |
 | 0x167A00 | actor_checkCmdFlagMasks | fun_00167a00 | removed the new_var alias and register on both masks; kept: the assignments inside the two if conditions (as separate statements the andi 0xff of each mask before its tests is gone, 88.6%) |
 | 0x30B980 | stage_applyColorAnim | fun_0030b980 | removed the function-scope new_var alias (now frames, set where it is used); kept: frames as a long (as a pointer, or with no variable, the table address and the frame index swap a0/a1, 99.4%) and the assignment inside the if condition (as a separate statement the andi 0xff of target is gone, 90.9%) |
 | 0x142D80 | bullet_updateHoming | fun_00142d80 | removed the new_var alias, the no-op p + 0, the reuse of the heading and target angle variables for the distance, and the negated conditions; kept: nothing |

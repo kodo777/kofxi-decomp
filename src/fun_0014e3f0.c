@@ -70,6 +70,10 @@ extern void FUN_001bc260(int, void *, int);
 
 /* FUN_0014e3f0 0x14E3F0, 7856 bytes */
 /* desc: sound request dispatcher: decodes a code (table in bits 8-11, entry in the low byte, flags above), picks a slot and starts the sound */
+/* permclean: removed the bit temporary, the negated || chain on t and the misleading name lo (now slot); kept: slot as both range
+   offset and slot number (a separate variable swaps s2/s4, 99.5%), the gotos fill2/range2/fill3/fill4 (code shared between cases) and
+   found4 (search hit; break plus a k == 6 test adds 16 bytes, 99.3%), the table loops' exit test in the body (as a for condition 98.2%)
+   and i = i + 2 (i += 2 moves the loop registers, 99.5%) */
 int FUN_0014e3f0(unsigned int code, Actor *actor)
 {
     Actor *obj;
@@ -86,16 +90,15 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
     unsigned short j;
     int k;
     int cnt;
-    int bit;
-    unsigned char lo;
+    unsigned char slot;    /* offset in the slot range, then the slot number: one variable keeps it in s4 and start in s2 */
     unsigned char hi;
     unsigned char end;
     unsigned char start;
 
     stageFlag = 0;
     sub = 0;
-    t =(code >> 8) & 0xF;
-    if (!(t == 4 || t == 1 || t == 2 || t == 3 || t == 5 || t == 6 || t == 7)) {
+    t = (code >> 8) & 0xF;
+    if (t != 4 && t != 1 && t != 2 && t != 3 && t != 5 && t != 6 && t != 7) {
         return -1;
     }
     g_92ea20 = 0;
@@ -117,6 +120,7 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
                     code = (code & 0xFF) | 0x30000100;
                 }
             } else {
+                /* exit test in the body and i = i + 2: a for condition or i += 2 changes the code */
                 for (i = 0;; i = i + 2) {
                     if (g_3997e0[i] == 0xFFFF) {
                         break;
@@ -255,22 +259,21 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
     if (mask) {
         f = 0.0f;
         for (k = 0; k < 4; k++) {
-            bit = !(mask & (1 << k));
-            if (bit) {
+            if (!(mask & (1 << k))) {
                 continue;
             }
             switch (k) {
             case 0:
-                f = f + 2.0f * rand_gameUnitFloat();
+                f +=2.0f * rand_gameUnitFloat();
                 break;
             case 1:
-                f = f + 4.0f * rand_gameUnitFloat();
+                f +=4.0f * rand_gameUnitFloat();
                 break;
             case 2:
-                f = f + 8.0f * rand_gameUnitFloat();
+                f +=8.0f * rand_gameUnitFloat();
                 break;
             case 3:
-                f = f + 16.0f * rand_gameUnitFloat();
+                f +=16.0f * rand_gameUnitFloat();
                 break;
             }
             break;
@@ -302,7 +305,7 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
     case 7:
         start = 8;
         end = start;
-        lo = e->b5 & 0x1F;
+        slot = e->b5 & 0x1F;
         hi = (e->b5 >> 5) & 7;
         switch (hi) {
         case 0:
@@ -319,19 +322,19 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
             end += 4;
             break;
         }
-        if (lo != 31) {
-            if (end - start < lo) {
-                lo = end - start;
+        if (slot != 31) {
+            if (end - start < slot) {
+                slot = end - start;
             }
-            start += lo;
+            start += slot;
             end = start;
         }
         if (hi == 1) {
-            lo = snd_checkSeSlotFree(start, end + 1, e->b3);
+            slot = snd_checkSeSlotFree(start, end + 1, e->b3);
         } else {
-            lo = FUN_0014cf30(start, end + 1, e->b3);
+            slot = FUN_0014cf30(start, end + 1, e->b3);
         }
-        if (lo == 0xFF) {
+        if (slot == 0xFF) {
             return -1;
         }
         if (g_stageId == 7 && idx >= 5) {
@@ -348,44 +351,44 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
                 }
             }
         }
-        g_slots[lo].f414c = FUN_0014aa00(code, e->b4);
-        g_slots[lo].f4150 = e->b7;
-        g_slots[lo].pad4154 = e->b6 & 1;
-        FUN_001b9280(g_slots[lo].f4);
-        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
-        FUN_001ba088(g_slots[lo].f4, g_slots[lo].f414c);
-        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
-        FUN_001b9d68(g_slots[lo].f4, 0, g_slots[lo].f4150);
-        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
-        FUN_001bc260(g_slots[lo].f4, FUN_0044f2c0, sid);
-        g_slots[lo].f4140 = (int)obj;
+        g_slots[slot].f414c = FUN_0014aa00(code, e->b4);
+        g_slots[slot].f4150 = e->b7;
+        g_slots[slot].pad4154 = e->b6 & 1;
+        FUN_001b9280(g_slots[slot].f4);
+        FUN_001b4a30(g_slots[slot].f4, (unsigned char)g_slots[slot].pad4154);
+        FUN_001ba088(g_slots[slot].f4, g_slots[slot].f414c);
+        FUN_001b4a30(g_slots[slot].f4, (unsigned char)g_slots[slot].pad4154);
+        FUN_001b9d68(g_slots[slot].f4, 0, g_slots[slot].f4150);
+        FUN_001b4a30(g_slots[slot].f4, (unsigned char)g_slots[slot].pad4154);
+        FUN_001bc260(g_slots[slot].f4, FUN_0044f2c0, sid);
+        g_slots[slot].f4140 = (int)obj;
         if (obj != 0) {
             switch (stageFlag) {
             case 1:
                 if (code & 0x20000000) {
-                    g_slots[lo].f415c = (int)actor;
+                    g_slots[slot].f415c = (int)actor;
                 }
                 if (code & 0x40000000) {
-                    g_slots[lo].f415c = (int)actor;
+                    g_slots[slot].f415c = (int)actor;
                 }
                 break;
             default:
                 if (code & 0x20000000) {
-                    g_slots[lo].f4148 = obj->animId;
+                    g_slots[slot].f4148 = obj->animId;
                 }
                 if (code & 0x40000000) {
-                    g_slots[lo].f4148 = obj->animId;
+                    g_slots[slot].f4148 = obj->animId;
                 }
                 break;
             }
         }
-        g_slots[lo].f0 = 0xAB;
-        g_slots[lo].f4144 = code;
-        g_slots[lo].f414a = e->b3;
-        g_slots[lo].f4156 = stageFlag;
-        g_slots[lo].f4158 = code;
-        g_slots[lo].f4155 = 0;
-        return (signed char)lo;
+        g_slots[slot].f0 = 0xAB;
+        g_slots[slot].f4144 = code;
+        g_slots[slot].f414a = e->b3;
+        g_slots[slot].f4156 = stageFlag;
+        g_slots[slot].f4158 = code;
+        g_slots[slot].f4155 = 0;
+        return (signed char)slot;
 
     case 11:
         start = (obj->id & 0xC) + 1;
@@ -396,8 +399,8 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
                 return -1;
             }
         }
-        lo = snd_findSeSlot(start, end + 1, e->b3);
-        if (lo != 0xFF) {
+        slot = snd_findSeSlot(start, end + 1, e->b3);
+        if (slot != 0xFF) {
             goto fill2;
         }
         goto range2;
@@ -410,7 +413,7 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
     range2:
         start = 8;
         end = start;
-        lo = e->b5 & 0x1F;
+        slot = e->b5 & 0x1F;
         hi = (e->b5 >> 5) & 7;
         switch (hi) {
         case 0:
@@ -426,11 +429,11 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
             end += 4;
             break;
         }
-        if (lo != 31) {
-            if (end - start < lo) {
-                lo = end - start;
+        if (slot != 31) {
+            if (end - start < slot) {
+                slot = end - start;
             }
-            start += lo;
+            start += slot;
             end = start;
         }
         if (idx == 37 || idx == 38 || idx == 56 || idx == 62) {
@@ -443,48 +446,48 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
             }
             g_415d10 = 1;
         }
-        lo = FUN_0014cf30(start, end + 1, e->b3);
-        if (lo == 0xFF) {
+        slot = FUN_0014cf30(start, end + 1, e->b3);
+        if (slot == 0xFF) {
             if (code == 271 || code == 272 || code == 274 || code == 275) {
                 FUN_001284a8(s_3dd040);
             }
             return -1;
         }
-        if (g_slots[lo].f4144 == 271 || g_slots[lo].f4144 == 272 || g_slots[lo].f4144 == 274 || g_slots[lo].f4144 == 275) {
+        if (g_slots[slot].f4144 == 271 || g_slots[slot].f4144 == 272 || g_slots[slot].f4144 == 274 || g_slots[slot].f4144 == 275) {
             return -1;
         }
     fill2:
-        g_slots[lo].f414c = FUN_0014aa00(code, e->b4);
-        g_slots[lo].f4150 = e->b7;
-        g_slots[lo].pad4154 = e->b6 & 1;
-        FUN_001b9280(g_slots[lo].f4);
-        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
-        FUN_001ba088(g_slots[lo].f4, g_slots[lo].f414c);
-        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
-        FUN_001b9d68(g_slots[lo].f4, 0, g_slots[lo].f4150);
-        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
-        FUN_001bc260(g_slots[lo].f4, FUN_0081c2c0, sid);
-        g_slots[lo].f4140 = (int)obj;
+        g_slots[slot].f414c = FUN_0014aa00(code, e->b4);
+        g_slots[slot].f4150 = e->b7;
+        g_slots[slot].pad4154 = e->b6 & 1;
+        FUN_001b9280(g_slots[slot].f4);
+        FUN_001b4a30(g_slots[slot].f4, (unsigned char)g_slots[slot].pad4154);
+        FUN_001ba088(g_slots[slot].f4, g_slots[slot].f414c);
+        FUN_001b4a30(g_slots[slot].f4, (unsigned char)g_slots[slot].pad4154);
+        FUN_001b9d68(g_slots[slot].f4, 0, g_slots[slot].f4150);
+        FUN_001b4a30(g_slots[slot].f4, (unsigned char)g_slots[slot].pad4154);
+        FUN_001bc260(g_slots[slot].f4, FUN_0081c2c0, sid);
+        g_slots[slot].f4140 = (int)obj;
         if (obj != 0) {
             if (code & 0x20000000) {
-                g_slots[lo].f4148 = obj->animId;
+                g_slots[slot].f4148 = obj->animId;
             }
             if (code & 0x40000000) {
-                g_slots[lo].f4148 = obj->animId;
+                g_slots[slot].f4148 = obj->animId;
             }
         }
-        g_slots[lo].f0 = 0xAB;
-        g_slots[lo].f4144 = code;
-        g_slots[lo].f414a = e->b3;
-        g_slots[lo].f4156 = stageFlag;
-        g_slots[lo].f4158 = code;
-        g_slots[lo].f4155 = 0;
-        return (signed char)lo;
+        g_slots[slot].f0 = 0xAB;
+        g_slots[slot].f4144 = code;
+        g_slots[slot].f414a = e->b3;
+        g_slots[slot].f4156 = stageFlag;
+        g_slots[slot].f4158 = code;
+        g_slots[slot].f4155 = 0;
+        return (signed char)slot;
 
     case 9:
         start = (obj->id & 0xC) + 1;
         end = start;
-        lo = e->b5 & 0x1F;
+        slot = e->b5 & 0x1F;
         hi = (e->b5 >> 5) & 7;
         switch (hi) {
         case 0:
@@ -500,15 +503,15 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
             end += 2;
             break;
         }
-        if (lo != 31) {
-            if (end - start < lo) {
-                lo = end - start;
+        if (slot != 31) {
+            if (end - start < slot) {
+                slot = end - start;
             }
-            start += lo;
+            start += slot;
             end = start;
         }
-        lo = FUN_0014cf30(start, end + 1, e->b3);
-        if (lo == 0xFF) {
+        slot = FUN_0014cf30(start, end + 1, e->b3);
+        if (slot == 0xFF) {
             return -1;
         }
         for (k = 0; k < 6; k++) {
@@ -519,7 +522,7 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
         return -1;
 
     case 3:
-        lo = obj->id & 0xC;
+        slot = obj->id & 0xC;
         for (k = 0; k < 6; k++) {
             if (g_415d80[k] == chr) {
                 goto fill3;
@@ -527,37 +530,37 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
         }
         return -1;
     fill3:
-        g_slots[lo].f414c = FUN_0014aaf0(e->b4);
-        g_slots[lo].f4150 = e->b7;
-        g_slots[lo].pad4154 = e->b6 & 1;
-        FUN_001b9280(g_slots[lo].f4);
-        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
-        FUN_001ba088(g_slots[lo].f4, g_slots[lo].f414c);
-        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
-        FUN_001b9d68(g_slots[lo].f4, 0, g_slots[lo].f4150);
-        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
-        FUN_001bc260(g_slots[lo].f4, (void *)g_415d50[k][0], sid);
-        g_slots[lo].f4140 = (int)obj;
+        g_slots[slot].f414c = FUN_0014aaf0(e->b4);
+        g_slots[slot].f4150 = e->b7;
+        g_slots[slot].pad4154 = e->b6 & 1;
+        FUN_001b9280(g_slots[slot].f4);
+        FUN_001b4a30(g_slots[slot].f4, (unsigned char)g_slots[slot].pad4154);
+        FUN_001ba088(g_slots[slot].f4, g_slots[slot].f414c);
+        FUN_001b4a30(g_slots[slot].f4, (unsigned char)g_slots[slot].pad4154);
+        FUN_001b9d68(g_slots[slot].f4, 0, g_slots[slot].f4150);
+        FUN_001b4a30(g_slots[slot].f4, (unsigned char)g_slots[slot].pad4154);
+        FUN_001bc260(g_slots[slot].f4, (void *)g_415d50[k][0], sid);
+        g_slots[slot].f4140 = (int)obj;
         if (obj != 0) {
             if (code & 0x20000000) {
-                g_slots[lo].f4148 = obj->animId;
+                g_slots[slot].f4148 = obj->animId;
             }
             if (code & 0x40000000) {
-                g_slots[lo].f4148 = obj->animId;
+                g_slots[slot].f4148 = obj->animId;
             }
         }
-        g_slots[lo].f0 = 0xAB;
-        g_slots[lo].f4144 = code;
-        g_slots[lo].f414a = e->b3;
-        g_slots[lo].f4156 = stageFlag;
-        g_slots[lo].f4158 = code;
-        g_slots[lo].f4155 = 0;
-        return (signed char)lo;
+        g_slots[slot].f0 = 0xAB;
+        g_slots[slot].f4144 = code;
+        g_slots[slot].f414a = e->b3;
+        g_slots[slot].f4156 = stageFlag;
+        g_slots[slot].f4158 = code;
+        g_slots[slot].f4155 = 0;
+        return (signed char)slot;
 
     case 10:
         start = (obj->id & 0xC) + 1;
         end = start;
-        lo = e->b5 & 0x1F;
+        slot = e->b5 & 0x1F;
         hi = (e->b5 >> 5) & 7;
         switch (hi) {
         case 0:
@@ -573,15 +576,15 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
             end += 2;
             break;
         }
-        if (lo != 31) {
-            if (end - start < lo) {
-                lo = end - start;
+        if (slot != 31) {
+            if (end - start < slot) {
+                slot = end - start;
             }
-            start += lo;
+            start += slot;
             end = start;
         }
-        lo = FUN_0014cf30(start, end + 1, e->b3);
-        if (lo == 0xFF) {
+        slot = FUN_0014cf30(start, end + 1, e->b3);
+        if (slot == 0xFF) {
             return -1;
         }
         for (k = 0; k < 2; k++) {
@@ -592,7 +595,7 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
         return -1;
 
     case 6:
-        lo = obj->id & 0xC;
+        slot = obj->id & 0xC;
         for (k = 0; k < 2; k++) {
             if ((&g_415d40)[k] == chr) {
                 goto fill4;
@@ -600,37 +603,37 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
         }
         return -1;
     fill4:
-        g_slots[lo].f414c = FUN_0014aaf0(e->b4);
-        g_slots[lo].f4150 = e->b7;
-        g_slots[lo].pad4154 = e->b6 & 1;
-        FUN_001b9280(g_slots[lo].f4);
-        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
-        FUN_001ba088(g_slots[lo].f4, g_slots[lo].f414c);
-        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
-        FUN_001b9d68(g_slots[lo].f4, 0, g_slots[lo].f4150);
-        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
-        FUN_001bc260(g_slots[lo].f4, g_47b2c0[k], sid);
-        g_slots[lo].f4140 = (int)obj;
+        g_slots[slot].f414c = FUN_0014aaf0(e->b4);
+        g_slots[slot].f4150 = e->b7;
+        g_slots[slot].pad4154 = e->b6 & 1;
+        FUN_001b9280(g_slots[slot].f4);
+        FUN_001b4a30(g_slots[slot].f4, (unsigned char)g_slots[slot].pad4154);
+        FUN_001ba088(g_slots[slot].f4, g_slots[slot].f414c);
+        FUN_001b4a30(g_slots[slot].f4, (unsigned char)g_slots[slot].pad4154);
+        FUN_001b9d68(g_slots[slot].f4, 0, g_slots[slot].f4150);
+        FUN_001b4a30(g_slots[slot].f4, (unsigned char)g_slots[slot].pad4154);
+        FUN_001bc260(g_slots[slot].f4, g_47b2c0[k], sid);
+        g_slots[slot].f4140 = (int)obj;
         if (obj != 0) {
             if (code & 0x20000000) {
-                g_slots[lo].f4148 = obj->animId;
+                g_slots[slot].f4148 = obj->animId;
             }
             if (code & 0x40000000) {
-                g_slots[lo].f4148 = obj->animId;
+                g_slots[slot].f4148 = obj->animId;
             }
         }
-        g_slots[lo].f0 = 0xAB;
-        g_slots[lo].f4144 = code;
-        g_slots[lo].f414a = e->b3;
-        g_slots[lo].f4156 = stageFlag;
-        g_slots[lo].f4158 = code;
-        g_slots[lo].f4155 = 0;
-        return (signed char)lo;
+        g_slots[slot].f0 = 0xAB;
+        g_slots[slot].f4144 = code;
+        g_slots[slot].f414a = e->b3;
+        g_slots[slot].f4156 = stageFlag;
+        g_slots[slot].f4158 = code;
+        g_slots[slot].f4155 = 0;
+        return (signed char)slot;
 
     case 4:
         start = (obj->id & 0xC) + 1;
         end = start;
-        lo = e->b5 & 0x1F;
+        slot = e->b5 & 0x1F;
         hi = (e->b5 >> 5) & 7;
         switch (hi) {
         case 0:
@@ -646,15 +649,15 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
             end += 2;
             break;
         }
-        if (lo != 31) {
-            if (end - start < lo) {
-                lo = end - start;
+        if (slot != 31) {
+            if (end - start < slot) {
+                slot = end - start;
             }
-            start += lo;
+            start += slot;
             end = start;
         }
-        lo = FUN_0014cf30(start, end + 1, e->b3);
-        if (lo == 0xFF) {
+        slot = FUN_0014cf30(start, end + 1, e->b3);
+        if (slot == 0xFF) {
             return -1;
         }
         for (k = 0; k < 6; k++) {
@@ -666,63 +669,63 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
     found4:
         if (obj->charId == 28) {
             if (idx == 1) {
-                g_slots[lo].f414c = FUN_0014ab80(250);
+                g_slots[slot].f414c = FUN_0014ab80(250);
             } else {
-                g_slots[lo].f414c = FUN_0014aa00(code, e->b4);
+                g_slots[slot].f414c = FUN_0014aa00(code, e->b4);
             }
         } else if (obj->charId == 23) {
             if (idx == 8 || idx == 9) {
-                g_slots[lo].f414c = FUN_0014ab80(250);
+                g_slots[slot].f414c = FUN_0014ab80(250);
             } else if (idx == 12) {
-                g_slots[lo].f414c = FUN_0014ab80(220);
+                g_slots[slot].f414c = FUN_0014ab80(220);
             } else {
-                g_slots[lo].f414c = FUN_0014aa00(code, e->b4);
+                g_slots[slot].f414c = FUN_0014aa00(code, e->b4);
             }
         } else if (obj->charId == 18) {
             if (idx == 13 || idx == 14 || idx == 15) {
-                g_slots[lo].f414c = FUN_0014ab80(250);
+                g_slots[slot].f414c = FUN_0014ab80(250);
             } else {
-                g_slots[lo].f414c = FUN_0014aa00(code, e->b4);
+                g_slots[slot].f414c = FUN_0014aa00(code, e->b4);
             }
         } else if (obj->charId == 24) {
             if (idx == 11 || idx == 7) {
-                g_slots[lo].f414c = FUN_0014ab80(250);
+                g_slots[slot].f414c = FUN_0014ab80(250);
             } else {
-                g_slots[lo].f414c = FUN_0014aa00(code, e->b4);
+                g_slots[slot].f414c = FUN_0014aa00(code, e->b4);
             }
         } else {
-            g_slots[lo].f414c = FUN_0014aa00(code, e->b4);
+            g_slots[slot].f414c = FUN_0014aa00(code, e->b4);
         }
-        g_slots[lo].f4150 = e->b7;
-        g_slots[lo].pad4154 = e->b6 & 1;
-        FUN_001b9280(g_slots[lo].f4);
-        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
-        FUN_001ba088(g_slots[lo].f4, g_slots[lo].f414c);
-        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
-        FUN_001b9d68(g_slots[lo].f4, 0, g_slots[lo].f4150);
-        FUN_001b4a30(g_slots[lo].f4, (unsigned char)g_slots[lo].pad4154);
-        FUN_001bc260(g_slots[lo].f4, (void *)g_415d50[k][0], sid);
-        g_slots[lo].f4140 = (int)obj;
+        g_slots[slot].f4150 = e->b7;
+        g_slots[slot].pad4154 = e->b6 & 1;
+        FUN_001b9280(g_slots[slot].f4);
+        FUN_001b4a30(g_slots[slot].f4, (unsigned char)g_slots[slot].pad4154);
+        FUN_001ba088(g_slots[slot].f4, g_slots[slot].f414c);
+        FUN_001b4a30(g_slots[slot].f4, (unsigned char)g_slots[slot].pad4154);
+        FUN_001b9d68(g_slots[slot].f4, 0, g_slots[slot].f4150);
+        FUN_001b4a30(g_slots[slot].f4, (unsigned char)g_slots[slot].pad4154);
+        FUN_001bc260(g_slots[slot].f4, (void *)g_415d50[k][0], sid);
+        g_slots[slot].f4140 = (int)obj;
         if (obj != 0) {
             if (code & 0x20000000) {
-                g_slots[lo].f4148 = obj->animId;
+                g_slots[slot].f4148 = obj->animId;
             }
             if (code & 0x40000000) {
-                g_slots[lo].f4148 = obj->animId;
+                g_slots[slot].f4148 = obj->animId;
             }
         }
-        g_slots[lo].f0 = 0xAB;
-        g_slots[lo].f4144 = code;
-        g_slots[lo].f414a = e->b3;
-        g_slots[lo].f4156 = stageFlag;
-        g_slots[lo].f4158 = code;
-        g_slots[lo].f4155 = 0;
-        return (signed char)lo;
+        g_slots[slot].f0 = 0xAB;
+        g_slots[slot].f4144 = code;
+        g_slots[slot].f414a = e->b3;
+        g_slots[slot].f4156 = stageFlag;
+        g_slots[slot].f4158 = code;
+        g_slots[slot].f4155 = 0;
+        return (signed char)slot;
 
     case 8:
         start = 0;
         end = 0;
-        lo = e->b5 & 0x1F;
+        slot = e->b5 & 0x1F;
         hi = (e->b5 >> 5) & 7;
         switch (hi) {
         case 0:
@@ -740,41 +743,41 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
             end += 5;
             break;
         }
-        if (lo != 31) {
-            if (end - start < lo) {
-                lo = end - start;
+        if (slot != 31) {
+            if (end - start < slot) {
+                slot = end - start;
             }
-            start += lo;
+            start += slot;
             end = start;
         }
-        lo = FUN_0014cf30(start, end + 1, e->b3);
-        if (lo == 0xFF) {
+        slot = FUN_0014cf30(start, end + 1, e->b3);
+        if (slot == 0xFF) {
             return -1;
         }
-        g_slots[lo].f414c = FUN_0014aa00(code, e->b4);
-        FUN_001b9280(g_slots[lo].f4);
-        FUN_001b4a30(g_slots[lo].f4, e->b6 & 1);
-        FUN_001ba088(g_slots[lo].f4, g_slots[lo].f414c);
-        FUN_001b4a30(g_slots[lo].f4, e->b6 & 1);
-        FUN_001b9d68(g_slots[lo].f4, 0, e->b7);
-        FUN_001b4a30(g_slots[lo].f4, e->b6 & 1);
-        FUN_001bc260(g_slots[lo].f4, FUN_0044f2c0, sid);
-        g_slots[lo].f4140 = (int)obj;
+        g_slots[slot].f414c = FUN_0014aa00(code, e->b4);
+        FUN_001b9280(g_slots[slot].f4);
+        FUN_001b4a30(g_slots[slot].f4, e->b6 & 1);
+        FUN_001ba088(g_slots[slot].f4, g_slots[slot].f414c);
+        FUN_001b4a30(g_slots[slot].f4, e->b6 & 1);
+        FUN_001b9d68(g_slots[slot].f4, 0, e->b7);
+        FUN_001b4a30(g_slots[slot].f4, e->b6 & 1);
+        FUN_001bc260(g_slots[slot].f4, FUN_0044f2c0, sid);
+        g_slots[slot].f4140 = (int)obj;
         if (obj != 0) {
             if (code & 0x20000000) {
-                g_slots[lo].f4148 = obj->animId;
+                g_slots[slot].f4148 = obj->animId;
             }
             if (code & 0x40000000) {
-                g_slots[lo].f4148 = obj->animId;
+                g_slots[slot].f4148 = obj->animId;
             }
         }
-        g_slots[lo].f0 = 0xAB;
-        g_slots[lo].f4144 = code;
-        g_slots[lo].f414a = e->b3;
-        g_slots[lo].f4156 = stageFlag;
-        g_slots[lo].f4158 = code;
-        g_slots[lo].f4155 = 0;
-        return (signed char)lo;
+        g_slots[slot].f0 = 0xAB;
+        g_slots[slot].f4144 = code;
+        g_slots[slot].f414a = e->b3;
+        g_slots[slot].f4156 = stageFlag;
+        g_slots[slot].f4158 = code;
+        g_slots[slot].f4155 = 0;
+        return (signed char)slot;
     }
     return -1;
 }
