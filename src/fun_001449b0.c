@@ -7,39 +7,35 @@ extern void actor_requestScriptJump(char *obj, unsigned short a);
 /* bullet_cmdJumpIfOffsetInRange 0x1449B0, 512 bytes */
 /* desc: Script command that jumps when both values at +0x430 and +0x432 pass their comparisons with the given limits, drawing the
  * range in debug mode. */
+/* permclean: removed the new_var alias of &obj and the assignment inside the call (the debug draw now reads the x/y scale through
+ * a pointer, which gives the same float registers); kept: nothing */
 int bullet_cmdJumpIfOffsetInRange(unsigned short *p, char *obj)
 {
-  unsigned short a;
-  unsigned short b;
-  short w;
-  char **new_var;
-  short h;
-  int r1;
-  int r2;
-  a = p[0];
-  w = (short) (p[3] * (*((float *) (obj + 0x90))));
-  b = p[4];
-  h = (short) (p[5] * (*((float *) (obj + 0x94))));
-  r1 = math_compareOp(*((short *) (obj + 0x430)), w, p[2]) & 0xffff;
-  r2 = math_compareOp(*((short *) (obj + 0x432)), h, b) & 0xffff;
-  if ((r1 != 0) && (r2 != 0))
+  unsigned short target = p[0];
+  short limitX = (short) (p[3] * *(float *) (obj + 0x90));
+  unsigned short opY = p[4];
+  short limitY = (short) (p[5] * *(float *) (obj + 0x94));
+  int passX = math_compareOp(*(short *) (obj + 0x430), limitX, p[2]) & 0xffff;
+  int passY = math_compareOp(*(short *) (obj + 0x432), limitY, opY) & 0xffff;
+  if (passX != 0 && passY != 0)
   {
-    actor_requestScriptJump(*(new_var = &obj), a);
+    actor_requestScriptJump(obj, target);
   }
   if (g_9ba208 & 0x800)
   {
     float v[10];
-    v[0] = *((short *) obj);
-    v[2] = *((short *) obj);
-    v[4] = (*((short *) obj)) + (w * (*((float *) (obj + 0x90))));
-    v[6] = (*((short *) obj)) + (w * (*((float *) (obj + 0x90))));
-    v[8] = *((short *) obj);
-    v[1] = *((short *) (obj + 2));
-    v[3] = (*((short *) (obj + 2))) + (h * (*((float *) (obj + 0x94))));
-    v[5] = (*((short *) (obj + 2))) + (h * (*((float *) (obj + 0x94))));
-    v[7] = *((short *) (obj + 2));
-    v[9] = *((short *) (obj + 2));
-    FUN_003046e0(0xffff00, 0, v, 5, 1.0f, *((float *) (obj + 4)));
+    float *scale = (float *) (obj + 0x90);
+    v[0] = *(short *) obj;
+    v[2] = *(short *) obj;
+    v[4] = *(short *) obj + limitX * scale[0];
+    v[6] = *(short *) obj + limitX * scale[0];
+    v[8] = *(short *) obj;
+    v[1] = *(short *) (obj + 2);
+    v[3] = *(short *) (obj + 2) + limitY * scale[1];
+    v[5] = *(short *) (obj + 2) + limitY * scale[1];
+    v[7] = *(short *) (obj + 2);
+    v[9] = *(short *) (obj + 2);
+    FUN_003046e0(0xffff00, 0, v, 5, 1.0f, *(float *) (obj + 4));
   }
   return 6;
 }
