@@ -2330,3 +2330,6 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   functions with a body and one trivial, lowest addresses first, by property) put first as todo in the test worktree, instead of
   the next live bundle, whose contents the nightly's progress changes. namingrules also checks the other side of the Stub rule:
   a Stub name on the trivial function is accepted (commit: 2 renamed, 2 rejected, 2 fixed).
+- 2026-12-31: batch.sh exports MAKEFLAGS=-j$(nproc) (unless a -j is already set): the tools it runs have serial `make -s verify`
+  calls of their own (naming.py apply took 492 s in one in the naming group; also permcleantier, structtier, mergetier, fn.py,
+  permport), each a full serial rebuild after a header change. No make call in the tools passes two goals, so order is not at stake.

@@ -50,6 +50,9 @@ N=${1:?usage: scripts/batch.sh [--tier retry|todo|parked|naming|members|struct|p
 LIMIT=${2:-6}
 ITEM_TIMEOUT=${ITEM_TIMEOUT:-2400}
 NAMING_MODEL=${NAMING_MODEL:-opus}; NAMING_TIMEOUT=${NAMING_TIMEOUT:-1800}; NAMING_TURNS=${NAMING_TURNS:-80}   # naming tier (see --tier naming)
+# and every make the tools run under it (naming.py, permcleantier.py, structtier.py, mergetier.py, fn.py, permport.py: serial
+# `make -s verify` calls, 2026-12-31) inherits -j through MAKEFLAGS
+case " ${MAKEFLAGS:-} " in *" -j"*) ;; *) export MAKEFLAGS="${MAKEFLAGS:+$MAKEFLAGS }-j$(nproc 2>/dev/null || echo 4)";; esac
 VJ=-j$(nproc 2>/dev/null || echo 4)   # batch.sh's own make verify runs in parallel: after a header change every unit rebuilds (each depends on
                                      # every include/*.h), ~8.5 min serial vs ~50 s at -j16 (test-batch members scenario timed out on it, 2026-12-31)
 NTOOL=scripts/naming.py; [ "$TIER" = members ] && NTOOL=scripts/membername.py   # --tier members: struct member names (scripts/membername.py), same flow
