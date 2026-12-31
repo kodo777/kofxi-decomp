@@ -1,13 +1,15 @@
-/* FUN_0031eb30 0x31EB30: matched 2026-12-11 by scripts/declsweep.py (parked attempt with `hi` declared after `lo4`). */
-/* this attempt keeps its own declaration of FUN_0031eb30 (it clashes with symbols.h): symbols.h's is renamed out of the way */
-#define FUN_0031eb30 FUN_0031eb30_symbols_h
+/* gfx_appendPrintGlyph 0x31EB30: matched 2026-12-11 by scripts/declsweep.py (parked attempt with `hi` declared after `lo4`). */
+/* this attempt keeps its own declaration of gfx_appendPrintGlyph (it clashes with symbols.h): symbols.h's is renamed out of the way */
+#define gfx_appendPrintGlyph FUN_0031eb30_symbols_h
 #include "symbols.h"
-#undef FUN_0031eb30
+#undef gfx_appendPrintGlyph
 
 #define W(o) (*(int *)(g_1da2a98 + (o)))
 
-/* FUN_0031eb30 0x31EB30, 896 bytes */
-void FUN_0031eb30(unsigned short *arg0)
+/* gfx_appendPrintGlyph 0x31EB30, 896 bytes */
+/* desc: Appends the GS packet of one queued print character, a 16x16 glyph picked from the font texture by its index, and counts
+ * it. */
+void gfx_appendPrintGlyph(unsigned short *arg0)
 {
     int a = arg0[0];
     int b = arg0[1];

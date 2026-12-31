@@ -5417,3 +5417,15 @@
 0x31e0f0	fx_drawParticleLayerCallback	confirmed
 0x31e820	gfx_drawFadeQuad	likely
 0x31ea90	gfx_flushPrintPacket	confirmed
+0x31eb30	gfx_appendPrintGlyph	confirmed
+0x32dc80	gfx_uploadSpritePalette	confirmed
+0x32dee0	gfx_uploadSpriteTiles	confirmed
+0x32e0f0	gfx_drawSpriteQuadLinear	confirmed
+0x32e360	gfx_drawSpriteQuadLinearBright	likely
+0x32e5e0	gfx_drawSpriteQuadBlend75	likely
+0x32ea10	gfx_drawSpriteQuadBlend50	likely
+0x32ee30	gfx_drawSpriteQuadBlend25	likely
+0x32f250	gfx_drawSpriteQuadNearest	confirmed
+0x32f6e0	gfx_drawSpriteShadow	likely
+0x340fb0	scene_GalleryViewerInit	likely
+0x341860	scene_GalleryViewerFlushPacket	confirmed

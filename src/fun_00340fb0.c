@@ -9,9 +9,10 @@ extern char D_0105E880[];
 extern char g_1dde910[];
 extern char g_1dde970[];
 
-/* FUN_00340fb0 0x340FB0, 208 bytes */
-/* desc: Gallery viewer reset: buffer pointers laid out from 0x105E880 (+5 MB, +1 MB), both packets reset, two texture slots set up. */
-void FUN_00340fb0(void)
+/* scene_GalleryViewerInit 0x340FB0, 208 bytes */
+/* desc: Resets the gallery page, cursor and viewer flags, lays out the picture and packet buffers and prepares two image upload
+ * descriptors. */
+void scene_GalleryViewerInit(void)
 {
     g_1ddea60 = 1;
     g_1ddea64 = 0;

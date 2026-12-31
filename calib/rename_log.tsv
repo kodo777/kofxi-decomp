@@ -2966,3 +2966,15 @@
 1798704111	sym	FUN_0031e0f0	fx_drawParticleLayerCallback	fn.py rename 0x31e0f0
 1798704112	sym	FUN_0031e820	gfx_drawFadeQuad	fn.py rename 0x31e820
 1798704112	sym	FUN_0031ea90	gfx_flushPrintPacket	fn.py rename 0x31ea90
+1798704654	sym	FUN_0031eb30	gfx_appendPrintGlyph	fn.py rename 0x31eb30
+1798704654	sym	FUN_0032dc80	gfx_uploadSpritePalette	fn.py rename 0x32dc80
+1798704654	sym	FUN_0032dee0	gfx_uploadSpriteTiles	fn.py rename 0x32dee0
+1798704654	sym	FUN_0032e0f0	gfx_drawSpriteQuadLinear	fn.py rename 0x32e0f0
+1798704654	sym	FUN_0032e360	gfx_drawSpriteQuadLinearBright	fn.py rename 0x32e360
+1798704654	sym	FUN_0032e5e0	gfx_drawSpriteQuadBlend75	fn.py rename 0x32e5e0
+1798704654	sym	FUN_0032ea10	gfx_drawSpriteQuadBlend50	fn.py rename 0x32ea10
+1798704655	sym	FUN_0032ee30	gfx_drawSpriteQuadBlend25	fn.py rename 0x32ee30
+1798704655	sym	FUN_0032f250	gfx_drawSpriteQuadNearest	fn.py rename 0x32f250
+1798704655	sym	FUN_0032f6e0	gfx_drawSpriteShadow	fn.py rename 0x32f6e0
+1798704655	sym	FUN_00340fb0	scene_GalleryViewerInit	fn.py rename 0x340fb0
+1798704655	sym	FUN_00341860	scene_GalleryViewerFlushPacket	fn.py rename 0x341860

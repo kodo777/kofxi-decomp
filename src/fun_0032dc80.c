@@ -3,8 +3,10 @@
 extern void FUN_001017f0(void *, void *);
 extern void FUN_00101150(int, int);
 
-/* FUN_0032dc80 0x32DC80, 608 bytes */
-void FUN_0032dc80(unsigned short *pal, unsigned int tint)
+/* gfx_uploadSpritePalette 0x32DC80, 608 bytes */
+/* desc: Converts a sprite's 16-colour 15-bit palette to 32-bit with an additive tint and uploads it, unless the same palette and
+ * tint are already loaded. */
+void gfx_uploadSpritePalette(unsigned short *pal, unsigned int tint)
 {
     int sr, sg, sb;
     int i;

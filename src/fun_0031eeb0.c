@@ -9,7 +9,7 @@ void gfx_flushPrintQueue(void)
         p = g_1da42c0;
         if (g_1da2a10 != 0) {
             do {
-                FUN_0031eb30(p);
+                gfx_appendPrintGlyph(p);
                 p += 3;
                 if (g_1da2a90 >= 32) {
                     gfx_flushPrintPacket();

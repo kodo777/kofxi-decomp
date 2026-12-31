@@ -19,11 +19,13 @@ typedef struct S32f6e0 {
 } S32f6e0;
 
 unsigned char gfx_alphaByStageX(short a);
-void FUN_0032e0f0(int a, int b, int c, int d, int e, int f, int g, int h, int i, int j, int k, int l);
-void FUN_0032f250(int a, int b, int c, int d, int e, int f, int g, int h, int i, int j, int k, int l);
+void gfx_drawSpriteQuadLinear(int a, int b, int c, int d, int e, int f, int g, int h, int i, int j, int k, int l);
+void gfx_drawSpriteQuadNearest(int a, int b, int c, int d, int e, int f, int g, int h, int i, int j, int k, int l);
 
-/* FUN_0032f6e0 0x32F6E0, 816 bytes */
-void FUN_0032f6e0(S32f6e0 *p)
+/* gfx_drawSpriteShadow 0x32F6E0, 816 bytes */
+/* desc: Draws a sprite's floor shadow or reflection: scales it vertically about ground line 672 by the values
+ * stage_loadShadowParams set, flipped in modes 1 and 3, black in modes 0 and 1, with alpha from gfx_alphaByStageX. */
+void gfx_drawSpriteShadow(S32f6e0 *p)
 {
     int x = p->x;
     int y;
@@ -98,9 +100,9 @@ void FUN_0032f6e0(S32f6e0 *p)
             t3 = p->e << 7;
         }
         if (p->f60 == 0x2000) {
-            FUN_0032e0f0(x, y, px, py, s1, t1, s6, t3, s7, s8, s0, a3);
+            gfx_drawSpriteQuadLinear(x, y, px, py, s1, t1, s6, t3, s7, s8, s0, a3);
         } else {
-            FUN_0032f250(x, y, px, py, s1, t1, s6, t3, s7, s8, s0, a3);
+            gfx_drawSpriteQuadNearest(x, y, px, py, s1, t1, s6, t3, s7, s8, s0, a3);
         }
     }
 }

@@ -88,8 +88,8 @@ extern void FUN_0019f2c0(int a);
 extern int gfx_stepAlphaRamp(Ramp *p);
 extern void *FUN_00127120(void *d, const void *s, int n);
 extern void gfx_resetDrawTextureCache(void);
-extern void FUN_0032dc80(void *a, int b);
-extern void FUN_0032dee0(int a, int b, void *c, int d);
+extern void gfx_uploadSpritePalette(void *a, int b);
+extern void gfx_uploadSpriteTiles(int a, int b, void *c, int d);
 extern void FUN_00206b30(int x, int y, int u, int v, int s, unsigned char fl);
 extern void FUN_002067b0(int x, int y, int w, int h, int a, unsigned char flags);
 
@@ -241,8 +241,8 @@ void FUN_00206df0(MenuObj *o)
                 py -= sy * (d * 8);
             }
             gfx_resetDrawTextureCache();
-            FUN_0032dc80(pal, 0);
-            FUN_0032dee0(c, d, p + 4, res);
+            gfx_uploadSpritePalette(pal, 0);
+            gfx_uploadSpriteTiles(c, d, p + 4, res);
             if (g_1dde820 == 5) {
                 FUN_00206b30(px, py, c, d, alpha, fl);
             } else {

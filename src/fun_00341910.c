@@ -3,7 +3,7 @@ extern void scene_GalleryViewerDrawTile(int, int);
 #include "divcheck.h"
 
 extern char g_1dde9d0[];
-extern void FUN_00341860();
+extern void scene_GalleryViewerFlushPacket();
 extern void FUN_001017f0(void *, void *);
 extern void FUN_00101150(int, int);
 
@@ -54,10 +54,10 @@ void scene_GalleryViewerDrawPicture(void)
             scene_GalleryViewerDrawTile(j, i);
             g_1dde900 = g_1dde900 + 1;
             if (g_1dde900 == 2) {
-                FUN_00341860();
+                scene_GalleryViewerFlushPacket();
                 g_1dde900 = 0;
             }
         }
     }
-    FUN_00341860();
+    scene_GalleryViewerFlushPacket();
 }
