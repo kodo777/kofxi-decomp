@@ -40,7 +40,9 @@ def record(a, name, result, note):
 
 def rows():
     import structtier
-    ok = set(structtier.matched_units()); tried = {int(r[0], 16) for r in attempts()}
+    last = {}
+    for r in attempts(): last[int(r[0], 16)] = r[3]
+    ok = set(structtier.matched_units()); tried = {a for a, st in last.items() if st != 'requeued'}   # `requeue ADDR`: tried again
     rs, _ = P.scan()
     return [r for r in rs if not r[0] and r[6] and r[4] in ok and r[2] not in tried]
 
@@ -192,5 +194,12 @@ if __name__ == '__main__':
         rs = rows(); print('0x%X' % rs[0][2] if rs else 'none')
     elif len(a) == 2 and a[0] == 'context': context(int(a[1], 16))
     elif len(a) == 3 and a[0] == 'gate': sys.exit(gate(int(a[1], 16), a[2]))
+    elif len(a) >= 2 and a[0] == 'requeue':   # requeue ADDR... [-- REASON]: a `requeued` row (the history stays); peek offers it again
+        rs = a[1:a.index('--')] if '--' in a else a[1:]; why = ' '.join(a[a.index('--') + 1:]) if '--' in a else 'requeued by hand'
+        names = {int(r[0], 16): r[1] for r in attempts()}
+        for x in rs:
+            v = int(x, 16)
+            if v not in names: sys.exit('permcleantier: 0x%X has no try to requeue' % v)
+            record(v, names[v], 'requeued', why); print('0x%X %s: requeued' % (v, names[v]))
     elif a == ['status']: print(dict(collections.Counter(r[3] for r in attempts())))
     else: print(__doc__, file=sys.stderr); sys.exit(2)

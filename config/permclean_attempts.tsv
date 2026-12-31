@@ -14,3 +14,5 @@
 0x1852A0	side_checkPartnerCallRequest	2026-12-31	done	native-fight: ok; score 12 -> 0
 0x1854F0	FUN_001854f0	2026-12-31	done	native-fight: ok; score 12 -> 0
 0x205410	FUN_00205410	2026-12-31	done	native-fight: ok; score 12 -> 0
+0x20E990	FUN_0020e990	2026-12-31	requeued	user 2026-12-31: refused by the guard's old header rule (a comment above #pragma lines), fixed
+0x161680	FUN_00161680	2026-12-31	requeued	user 2026-12-31: refused by the guard's old header rule (a comment above #pragma lines), fixed
