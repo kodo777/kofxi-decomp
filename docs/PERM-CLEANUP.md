@@ -4,13 +4,12 @@ Functions matched by the permuter (or noted below) whose C still has permuter ar
 byte-identical (`fn.py check UNIT`, `make verify` MATCH), worst first; an artifact the compiler needs stays with a comment
 saying why, and the function gets a `/* permclean: what was tried, what stayed */` comment so it is listed as done.
 
-84 functions: 32 with artifacts, 19 done, 33 with none found.
+84 functions: 31 with artifacts, 20 done, 33 with none found.
 
 | addr | function | unit | matched | score | artifacts (kind: source lines) |
 |---|---|---|---|---|---|
 | 0x20E990 | FUN_0020e990 | fun_0020e990 | permuter 8aa9416d4 2026-12-09 | 24 | alias name: 17,20,34,35,45,46,50,51 |
 | 0x161680 | FUN_00161680 | fun_00161680 | permuter 867a27bf9 2026-12-10 | 16 | alias name: 16,86,87,88; no-op arithmetic: 41,76 |
-| 0x337CB0 | practice_updateDummyJump | fun_00337cb0 | permuter 4e8be31ab 2026-11-12 | 10 | alias name: 10,56; assignment inside an expression: 56; register keyword: 11 |
 | 0x12FE90 | FUN_0012fe90 | fun_0012fe90 | permuter 2cc92cf0e 2026-12-15 | 9 | alias name: 11,17,18 |
 | 0x13D540 | com_calcAiLevel | fun_0013d540 | permuter de565a651 2026-12-15 | 9 | alias name: 50,60,61 |
 | 0x13DD00 | com_isTargetInHeightRange | fun_0013dd00 | permuter 76fc33b4d 2026-11-10 | 9 | alias name: 11,31,32 |
@@ -63,6 +62,7 @@ saying why, and the function gets a `/* permclean: what was tried, what stayed *
 | 0x205390 | FUN_00205390 | fun_00205390 | the aliases (new_var, new_var2), the comma expression, the goto, the if/else with identical arms and the inline helper call removed (table read as g_menuCtx->tbl[a], store as in FUN_002052e0); kept: dst, the named store address (with the address formed inside the store, v and the address swap v1/a0, 99.0%) |
 | 0x205410 | FUN_00205410 | fun_00205410 | removed the new_var alias (now dst), if (0), the empty statement, t and the unused idx; kept: dst as its own statement (stored through directly, the volatile v is read before the FUN_00205130 call and needs one more saved register, 77.7%) |
 | 0x20E500 | FUN_0020e500 | fun_0020e500 | removed the new_var alias, the no-op (mode == 4) * 0 and the if + do/while digit count (now a while); kept: entries (was new_var2), the typed copy of base: with a cast at the use the addu operands swap (99.9%) |
+| 0x337CB0 | practice_updateDummyJump | fun_00337cb0 | removed the new_var alias of p, register on st and the st copy of the 0x214 timer (now read in the condition); kept: nothing |
 | 0x349A30 | net_listSelectLoop | fun_00349a30 | removed the new_var (0) and new_var2 (byte view of e, now e[].b[0x20]) aliases and the redundant & 0xFFFF and & 0xFF on the call results; kept: buttons, the 16-bit copy of pad (without it the second andi 0xffff is gone, 93.4%) |
 
 ## No artifact found
