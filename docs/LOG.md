@@ -2274,3 +2274,12 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   leftover the new HEAD tracks) with its error sent to /dev/null, so the tools-branch full run tested 150440a18's scripts (the new
   namingrules scenario failed: none of the new code was there). Fixed: clean before the checkout, exit 2 if the checkout fails or the
   test worktree is not at HEAD. The recorded pass of 311cdf3b6 was a --fresh run (new worktree), so it is not affected.
+- 2026-12-31: permclean refusals 0x20E990 and 0x161680 ("changed outside the function"; user asked what changed). The rejected
+  edits were not kept (restored, no diff saved; the item logs hold only the agents' summaries, both saying only the function
+  changed). Both files have `#pragma push` / `#pragma opt_dead_assignments off` between the header comment and the definition;
+  the guard allowed only comments directly above the definition, and the prompt said "the comment above the function", so a
+  `/* permclean: */` comment above the pragmas counted as outside (0x1854F0, same layout, passed with its comment below the pragmas).
+  Not a declaration need and not wandering: the guard's header rule. Fixed: comments anywhere in the run of comments, blank lines
+  and #pragma lines above the definition are the function's, the pragma lines must stay unchanged; the prompt says where the
+  comment goes; a refused edit is kept as build/permclean/<addr>.rejected.diff. Both functions go back to the worklist (their
+  `failed` rows stay in config/permclean_attempts.tsv until requeued).

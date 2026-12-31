@@ -1431,6 +1431,20 @@ git log -1 --format=%b | grep -qE "artifact score [1-9][0-9]* -> [0-9]+" && ok "
 [ "$(python3 -I scripts/permcleantier.py peek)" != "$RID" ] && ok "permclean: the next peek moves on" || bad "permclean peek still $RID"
 run_readtier permclean permoutside 0
 grep -q "changed outside" build/permclean/$RID.result.txt && ok "permclean: an edit outside the function rejected" || bad "permclean outside: $(head -2 build/permclean/$RID.result.txt)"
+grep -q "test: outside the function" build/permclean/$RID.rejected.diff 2>/dev/null && ok "permclean: the refused edit kept in build/permclean/$RID.rejected.diff" || bad "permclean: no rejected diff with the outside edit"
+# the function's header (synthetic source): comments anywhere in the run of comments and #pragma lines above the definition are the
+# agent's (0x20E990, 0x161680 were refused for a comment above `#pragma push`, 2026-12-31); a pragma change or an edit before it is not
+python3 -I - <<'PYEOF' && ok "permclean: header comments above #pragma lines allowed, pragma and earlier edits refused" || bad "permclean header rule"
+import sys; sys.path.insert(0, 'scripts'); sys.argv = ['x']
+import permcleantier as T
+b = 'extern int g;\n/* f 0x1 */\n#pragma push\n#pragma opt_dead_assignments off\nvoid f(void)\n{\n  g = 1;\n}\n#pragma pop\n'
+ok = [b.replace('/* f 0x1 */\n', '/* f 0x1 */\n/* permclean: x; kept: nothing */\n'),
+      b.replace('#pragma opt_dead_assignments off\n', '#pragma opt_dead_assignments off\n/* permclean: x */\n').replace('g = 1;', 'g = 2;')]
+no = [b.replace('#pragma opt_dead_assignments off', '#pragma opt_dead_assignments on'), b.replace('extern int g;', 'extern int g, h;'),
+      b.replace('#pragma pop', '#pragma pop\n/* after */'), b.replace('#pragma push\n', '')]
+o = T.outside(b, 'f')
+sys.exit(0 if all(T.outside(x, 'f') == o for x in ok) and all(T.outside(x, 'f') != o for x in no) else 1)
+PYEOF
 git diff --quiet HEAD~1 -- "src/$RU.c" && ok "permclean: the unit restored" || bad "permclean outside: src/$RU.c not restored"
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; make -s split >/dev/null 2>&1
 fi  # readtier
