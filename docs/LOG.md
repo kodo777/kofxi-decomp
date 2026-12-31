@@ -2321,3 +2321,8 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   of the scenario's 600 s (16:54:42-17:03:12 in a naming+members rerun); membername.py apply itself took < 1 min. On master the same
   scenario took 8 m 46 s, just under; the types branch's larger shared headers tipped it over. Fixed: batch.sh's own make verify
   calls run with -j$(nproc) (a full rebuild ~50 s at -j16); the agent tool string `make -s verify` is unchanged.
+- 2026-12-31: combined full run (types + tools fixes + master's nightly, 38e60968e): SOME FAILED, not merged (nightly started on
+  master as it is). Both failures were the tests: (1) the naming stub's name test_namedByStub broke the new Stub rule (a body
+  that is not empty/constant): the earlier passes' fixture bundle happened to start with a trivial function, n128 does not;
+  renamed test_namedByAgent. (2) overnight within-cap limit "no real sleep" was < 120 s; it took 124 s (116 s on 12-30); a real
+  sleep there is ~7 min, so the bound is 300 s. Every other check passed, the members timeout is gone.

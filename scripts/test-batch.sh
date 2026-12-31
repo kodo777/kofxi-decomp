@@ -290,7 +290,7 @@ case "$act" in
             a=$(grep -m1 -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | grep -o '0x[0-9a-f]*'); b=$(grep -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | sed -n 2p | grep -o '0x[0-9a-f]*')
             c=$(grep -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | sed -n 3p | grep -o '0x[0-9a-f]*'); d=$(grep -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | sed -n 4p | grep -o '0x[0-9a-f]*')
             # valid (string: evidence); no evidence column; bad style; Alt; a caller: that is not a caller; a skip line
-            printf '%s\ttest_namedByStub\tlikely\tstring:stub evidence\tstub description\n%s\ttest_noEvidence\tlikely\tno evidence column\n0x1\tbad name\tlikely\tstring:x\tx\n%s\ttest_namedAlt\tlikely\tstring:y\tsecond caller\n%s\ttest_wrongCaller\tlikely\tcaller:tb_noSuchFunction calls it\twrong caller\n%s\tskip\t\t\tno string, caller or trace evidence\n' "$a" "$b" "$c" "$d" "$a" > "$out";;
+            printf '%s\ttest_namedByAgent\tlikely\tstring:stub evidence\tstub description\n%s\ttest_noEvidence\tlikely\tno evidence column\n0x1\tbad name\tlikely\tstring:x\tx\n%s\ttest_namedAlt\tlikely\tstring:y\tsecond caller\n%s\ttest_wrongCaller\tlikely\tcaller:tb_noSuchFunction calls it\twrong caller\n%s\tskip\t\t\tno string, caller or trace evidence\n' "$a" "$b" "$c" "$d" "$a" > "$out";;
   namingrules) ctx=$(printf '%s' "$*" | sed -n 's/.*Read \([^ ]*\) and follow.*/\1/p'); out=$(printf '%s' "$*" | sed -n 's/.*proposals to \([^ ]*\) and nothing.*/\1/p')
             # valid; a name that only restates an id; `Stub` on a function with a body (the first of the bundle over 32 bytes, not the first two)
             a=$(grep -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | sed -n 1p | grep -o '0x[0-9a-f]*'); b=$(grep -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | sed -n 2p | grep -o '0x[0-9a-f]*')
@@ -1313,10 +1313,10 @@ git log -1 --format=%s | grep -q "^naming: .* (bundle $NB, .*): 1 renamed, 4 rej
 grep -q 'test_noEvidence: no evidence column' build/naming/$NB.result.txt && ok "a proposal without evidence rejected" || bad "no-evidence proposal not rejected: $(grep noEvidence build/naming/$NB.result.txt)"
 grep -q 'test_wrongCaller: caller:tb_noSuchFunction is not a caller' build/naming/$NB.result.txt && ok "a caller: evidence naming a non-caller rejected" || bad "wrong caller not rejected: $(grep wrongCaller build/naming/$NB.result.txt)"
 grep -q '^skipped ' build/naming/$NB.result.txt && ok "skip line recorded" || bad "skip line not recorded"
-grep -q 'renamed .* test_namedByStub (likely; string:stub evidence)' build/naming/$NB.result.txt && ok "the evidence is kept in the result" || bad "evidence not in the result: $(grep namedByStub build/naming/$NB.result.txt)"
+grep -q 'renamed .* test_namedByAgent (likely; string:stub evidence)' build/naming/$NB.result.txt && ok "the evidence is kept in the result" || bad "evidence not in the result: $(grep namedByAgent build/naming/$NB.result.txt)"
 grep -q 'test_namedAlt: Alt name' build/naming/$NB.result.txt && ok "Alt name rejected" || bad "Alt name not rejected: $(grep namedAlt build/naming/$NB.result.txt)"
-grep -B1 -h '^[a-z].*\btest_namedByStub *(' src/*.c | grep -q '^/\* desc: stub description \*/' && ok "desc comment above the renamed function" || bad "no desc comment above test_namedByStub"
-grep -q '^test_namedByStub = ' config/symbol_addrs.txt && ok "rename applied (symbol_addrs)" || bad "test_namedByStub not in config/symbol_addrs.txt"
+grep -B1 -h '^[a-z].*\btest_namedByAgent *(' src/*.c | grep -q '^/\* desc: stub description \*/' && ok "desc comment above the renamed function" || bad "no desc comment above test_namedByAgent"
+grep -q '^test_namedByAgent = ' config/symbol_addrs.txt && ok "rename applied (symbol_addrs)" || bad "test_namedByAgent not in config/symbol_addrs.txt"
 awk -F'\t' -v b="$NB" '$1 == b && $3 == "done" && $4 == "1"' config/naming_bundles.tsv | grep -q . && ok "bundle $NB done, 1 rename" || bad "bundle $NB status: $(awk -F'\t' -v b="$NB" '$1 == b' config/naming_bundles.tsv | cut -f1-4)"
 [ "$(python3 -I scripts/naming.py peek)" != "$NB" ] && ok "next peek moves on" || bad "peek still $NB"
 [ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty"; dirty; }
@@ -1553,7 +1553,9 @@ el=$(( $(date +%s) - t0 )); echo "$out" | grep -E 'usage limit|stopping|exited' 
 echo "$out" | grep -q 'sleeping until .*(restart 1/' && ok "within-cap limit: sleep + restart 1" || bad "no 'sleeping until ... (restart 1/' line"
 echo "$out" | grep -q 'past the runtime cap' && bad "within-cap reset treated as past the cap" || ok "not treated as past the cap"
 [ "$(grep -c . "$BASE/actions")" = 0 ] && ok "second Claude call made after the restart" || bad "$(grep -c . "$BASE/actions") action(s) left"
-[ "$el" -lt 120 ] && ok "no real sleep (${el} s)" || bad "took ${el} s"
+# two batch rounds of overhead take ~2 min (116 s on 12-30, 124 s on 12-31); a real sleep (the default 5 min margin after a reset
+# 2 min away) would take ~7 min, so 300 s still tells them apart
+[ "$el" -lt 300 ] && ok "no real sleep (${el} s)" || bad "took ${el} s (a real sleep?)"
 
 fi  # overnight
 if tb_group permute; then
