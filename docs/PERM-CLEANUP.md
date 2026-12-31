@@ -4,13 +4,12 @@ Functions matched by the permuter (or noted below) whose C still has permuter ar
 byte-identical (`fn.py check UNIT`, `make verify` MATCH), worst first; an artifact the compiler needs stays with a comment
 saying why, and the function gets a `/* permclean: what was tried, what stayed */` comment so it is listed as done.
 
-84 functions: 26 with artifacts, 25 done, 33 with none found.
+84 functions: 25 with artifacts, 26 done, 33 with none found.
 
 | addr | function | unit | matched | score | artifacts (kind: source lines) |
 |---|---|---|---|---|---|
 | 0x20E990 | FUN_0020e990 | fun_0020e990 | permuter 8aa9416d4 2026-12-09 | 24 | alias name: 17,20,34,35,45,46,50,51 |
 | 0x161680 | FUN_00161680 | fun_00161680 | permuter 867a27bf9 2026-12-10 | 16 | alias name: 16,86,87,88; no-op arithmetic: 41,76 |
-| 0x1877A0 | actor_applyRecoverableHealthDelta | fun_001877a0 | permuter f468065e9 2026-11-03 | 9 | alias name: 7,19; assignment inside an expression: 19 |
 | 0x1878B0 | actor_regenRecoverableHealth | fun_001878b0 | permuter d1b14ee1f 2026-11-03 | 9 | alias name: 7,16,21 |
 | 0x18BA10 | result_matchClearTeam | fun_0018ba10 | permuter d468ac2f7 2026-11-06 | 9 | alias name: 12,17,21 |
 | 0x18E400 | FUN_0018e400 | fun_0018e400 | permuter 06cc0266c 2026-12-24 | 9 | alias name: 22,83,85 |
@@ -56,6 +55,7 @@ saying why, and the function gets a `/* permclean: what was tried, what stayed *
 | 0x1761C0 | side_pushDamageRecord | fun_001761c0 | the loop aliases (new_var = g, new_var2 = i) were not load-bearing; the byte arithmetic for d is: d = &g->r[n] gives addu a2,v1,a2 for the target's addu a2,a2,v1 |
 | 0x1852A0 | side_checkPartnerCallRequest | fun_001852a0 | removed the new_var alias (and the short idx it copied); kept: request declared before side (declared after it, s0 and s1 swap, 98.5%) |
 | 0x1854F0 | FUN_001854f0 | fun_001854f0 | removed the new_var alias, the pointer q (both writes are now arg->b0a[idx]) and the reuse of idx for arg->b16 in the last if; kept: the byte-offset accesses to g_sides (as g_sides[side].member the four member addresses are built differently) and the long form of the 0x80 clear (as a compound assignment it becomes one andi) |
+| 0x1877A0 | actor_applyRecoverableHealthDelta | fun_001877a0 | removed the new_var alias and its assignment inside an expression, the negated > test; kept: nothing |
 | 0x18A630 | side_getShiftMember | fun_0018a630 | removed new_var (0xFF), the two volatile pads and the 8 * (73 * x) spelling of the stride; new_var2 is now member; * kept: off and member with the raw g_sides[0] addressing (plain g_sides[i] indexing moves the registers, 98.8%; without member * 98.5%), one member shared by both cases (one per case: 98.8%) and its unsigned char * cast (without it 0x2a/0x29 fold into the * lbu offset, 99.8%) |
 | 0x1A0580 | fx_fixed88ToFloat | fun_001a0580 | removed the new_var2 assignment in the return, the new_var alias (now frac) and the redundant casts; kept: frac set in two steps (as one initializer or inline, the high byte is converted first: 18.5%) |
 | 0x205250 | FUN_00205250 | fun_00205250 | the aliases (new_var, new_var2), the ^= 0 store, the do/while(0), the if/else with identical arms and the inline helper call removed (address formed as in FUN_002054b0, store as in FUN_002052e0); kept: nothing |
