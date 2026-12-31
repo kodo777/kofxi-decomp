@@ -2326,3 +2326,7 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   that is not empty/constant): the earlier passes' fixture bundle happened to start with a trivial function, n128 does not;
   renamed test_namedByAgent. (2) overnight within-cap limit "no real sleep" was < 120 s; it took 124 s (116 s on 12-30); a real
   sleep there is ~7 min, so the bound is 300 s. Every other check passed, the members timeout is gone.
+- 2026-12-31: naming scenarios on a fixture bundle (user): `ntest`, from scripts/tb_pick.py namingbundle (four unnamed matched
+  functions with a body and one trivial, lowest addresses first, by property) put first as todo in the test worktree, instead of
+  the next live bundle, whose contents the nightly's progress changes. namingrules also checks the other side of the Stub rule:
+  a Stub name on the trivial function is accepted (commit: 2 renamed, 2 rejected, 2 fixed).

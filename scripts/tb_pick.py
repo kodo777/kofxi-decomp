@@ -24,6 +24,10 @@ exit 1 with the reason on stderr when nothing qualifies (the caller reports a FA
   declorder  scripts/test-batch.sh (group portfix): a function defined in src/ with integer and float parameters (the census's own
              parser), and another matched unit to append a declaration to; PARAMS is the definition's list with its first integer and
              first float parameter swapped (census decl-order).  -> FUNC RET PARAMS TARGET_UNIT N
+  namingbundle  scripts/test-batch.sh (group naming): the fixture bundle `ntest` (fixed composition, so the live bundles' progress
+             cannot change what the naming scenarios test, user 2026-12-31): four unnamed matched game functions over 32 bytes
+             (bodies: the valid, rejected and Stub-with-a-body proposals) and one trivial one (empty or a constant return,
+             naming.trivial: a Stub name it must accept), lowest addresses first, the trivial one last.  -> ADDRS(comma, hex) N
   hostfn     scripts/test-batch.sh (group portfix): a FUN_<addr> function the port's platform layer defines (scripts/portunit.py
              host_functions).  -> FUNC FILE N
 """
@@ -207,7 +211,18 @@ def hostfn():
     return [n, H[n], len(H)]
 
 
+def namingbundle():
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import naming as NM
+    Q = NM.queue(); S = NM.symnames()
+    c = sorted((a, s) for a, (n, s, st, _) in Q.items() if st == 'matched' and NM.unnamed(S.get(a, n)) and NM.game(a))
+    body = [a for a, s in c if s > 32 and not NM.trivial(a, s)][:4]
+    triv = [a for a, s in c if NM.trivial(a, s) and a > (body[-1] if body else 0)][:1] or [a for a, s in c if NM.trivial(a, s)][:1]
+    if len(body) < 4 or not triv: sys.exit('namingbundle: %d unnamed matched functions with a body, %d trivial (4 and 1 needed)' % (len(body), len(triv)))
+    return ','.join('%x' % a for a in body + triv), 5
+
+
 if __name__ == '__main__':
-    K = {'pguard': pguard, 'colortier': colortier, 'rename': rename, 'region': region, 'alias': alias, 'declorder': declorder, 'hostfn': hostfn, 'dupunit': dupunit}
+    K = {'pguard': pguard, 'colortier': colortier, 'rename': rename, 'region': region, 'alias': alias, 'declorder': declorder, 'hostfn': hostfn, 'namingbundle': namingbundle, 'dupunit': dupunit}
     if len(sys.argv) != 2 or sys.argv[1] not in K: print(__doc__, file=sys.stderr); sys.exit(2)
     print('\t'.join(str(x) for x in K[sys.argv[1]]()))

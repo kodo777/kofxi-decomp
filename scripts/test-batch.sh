@@ -295,7 +295,8 @@ case "$act" in
             # valid; a name that only restates an id; `Stub` on a function with a body (the first of the bundle over 32 bytes, not the first two)
             a=$(grep -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | sed -n 1p | grep -o '0x[0-9a-f]*'); b=$(grep -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | sed -n 2p | grep -o '0x[0-9a-f]*')
             c=$(grep -E '^## [A-Za-z0-9_]+ \(0x[0-9a-f]+, [0-9]+ bytes' "$ctx" | sed -n '3,$p' | awk '{gsub(/[(,]/, "", $3); if ($4 + 0 > 32) {print $3; exit}}')
-            printf '%s\ttest_ruleValid\tlikely\tstring:rule evidence\tvalid one\n%s\tscene_Id04Exit2\tlikely\tstring:id\trestates an id\n%s\ttest_bodyStub\tlikely\tstring:stub\thas a body\n' "$a" "$b" "$c" > "$out";;
+            t=$(grep -E '^## [A-Za-z0-9_]+ \(0x[0-9a-f]+, [0-9]+ bytes' "$ctx" | tail -1 | awk '{gsub(/[(,]/, "", $3); print $3}')   # the fixture's trivial one
+            printf '%s\ttest_ruleValid\tlikely\tstring:rule evidence\tvalid one\n%s\tscene_Id04Exit2\tlikely\tstring:id\trestates an id\n%s\ttest_bodyStub\tlikely\tstring:stub\thas a body\n%s\ttest_trivialStub\tlikely\tstring:stub\tan empty or constant body\n' "$a" "$b" "$c" "$t" > "$out";;
   members)  ctx=$(printf '%s' "$*" | sed -n 's/.*Read \([^ ]*\) and follow.*/\1/p'); out=$(printf '%s' "$*" | sed -n 's/.*proposals to \([^ ]*\) and nothing.*/\1/p')
             m1=$(grep -o '^## [a-z][A-Za-z0-9]* (0x' "$ctx" | sed -n 1p | awk '{print $2}'); m2=$(grep -o '^## [a-z][A-Za-z0-9]* (0x' "$ctx" | sed -n 2p | awk '{print $2}')
             printf '%s\ttestMemberStub\tguess\tstub description\nzz\tBad_Name\tguess\tx\n%s\tstate\tguess\tclash with an existing member\n' "$m1" "$m2" > "$out";;
@@ -1297,13 +1298,25 @@ fi  # overnight
 if tb_group naming; then
 # naming tier (batch.sh --tier naming): the stub writes one valid and one bad proposal for the first todo bundle -> batch.sh applies it (fn.py
 # rename, make split + verify, one commit "naming: bundle ..."), the bundle is done, tree clean; an agent that edits a tracked file stops the batch (exit 4)
+# the fixture bundle `ntest` (scripts/tb_pick.py namingbundle: four functions with a body and a trivial one, picked by property), first
+# in config/naming_bundles.tsv as todo and committed in the worktree only: the scenarios no longer take the next live bundle, whose
+# contents the nightly's progress changes (user, 2026-12-31; a bundle starting with a trivial function let a Stub test pass by chance)
+naming_fixture() {
+  NBA=$(python3 -I scripts/tb_pick.py namingbundle | cut -f1) || { bad "naming fixture: $(python3 -I scripts/tb_pick.py namingbundle 2>&1 >/dev/null)"; NB=none; return 1; }
+  python3 -I - "$NBA" <<'PY3'
+import sys; sys.path.insert(0, 'scripts'); sys.argv[0] = 'x'
+import naming as NM
+B = [b for b in NM.bundles_read() if b['id'] != 'ntest']
+NM.bundles_write([dict(id='ntest', subsystem='test', status='todo', renames='0', addrs=sys.argv[1])] + B)
+PY3
+  git add config/naming_bundles.tsv; git commit -qm "test: naming fixture bundle ntest" >/dev/null
+  NB=$(python3 -I scripts/naming.py peek); [ "$NB" = ntest ] || bad "naming fixture: peek gives $NB, not ntest"
+}
 run_naming() {   # run_naming NAME N "actions" EXPECTED_EXIT
   local name=$1 n=$2 acts=$3 want=$4 rc
   git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray; : > "$BASE/actions"; for a in $acts; do echo "$a" >> "$BASE/actions"; done
   make -s split >/dev/null 2>&1   # a previous naming scenario re-split build/ with its rename; the reset does not touch build/
-  if [ "$(python3 -I scripts/naming.py peek)" = none ]; then   # every real bundle done: add the next round's bundles in the test worktree
-    python3 -I scripts/naming.py build >/dev/null && git add config/naming_bundles.tsv && git commit -qm "test: next naming round" >/dev/null; fi
-  NB=$(python3 -I scripts/naming.py peek); echo "scenario $name (naming tier, N=$n, bundle $NB, actions: $acts)"
+  naming_fixture; echo "scenario $name (naming tier, N=$n, bundle $NB, actions: $acts)"
   LAST_OUT=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 KOFXI_NIGHTLY= T scripts/batch.sh --tier naming "$n" 2>&1); rc=$?
   echo "$LAST_OUT" | sed 's/^/    | /' | grep -E 'naming|stopped|dirty' | cut -c1-200 | head -8
   [ "$rc" = "$want" ] && ok "exit $rc" || bad "exit $rc, expected $want"
@@ -1327,7 +1340,7 @@ git log -1 --format=%s | grep -q '^naming:' && bad "a naming commit was made aft
 # rows (one rename, one back to FUN_) are applied with the next bundle, in its commit, and marked done. Fixtures picked at runtime:
 # two named matched functions outside the bundle (fixture rule).
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; make -s split >/dev/null 2>&1
-NB=$(python3 -I scripts/naming.py peek)
+naming_fixture
 FXP=$(python3 -I - "$NB" <<'PY3'
 import re, sys
 B = {l.split('\t')[0]: l.rstrip('\n').split('\t') for l in open('config/naming_bundles.tsv') if not l.startswith('#')}
@@ -1352,7 +1365,8 @@ echo "$LAST_OUT" | sed 's/^/    | /' | grep -E 'naming|stopped|dirty' | cut -c1-
 [ "$rc" = 0 ] && ok "naming with review rules: exit 0" || bad "naming with review rules: exit $rc"
 grep -q 'scene_Id04Exit2: name only restates an id' build/naming/$NB.result.txt && ok "id-only name rejected" || bad "id-only name not rejected: $(grep Id04 build/naming/$NB.result.txt)"
 grep -q 'test_bodyStub: Stub name for a function that is not empty' build/naming/$NB.result.txt && ok "Stub name on a function with a body rejected" || bad "Stub name not rejected: $(grep bodyStub build/naming/$NB.result.txt)"
-git log -1 --format=%s | grep -q "^naming: .*bundle $NB.*1 renamed, 2 rejected, 0 skipped, 2 fixed" && ok "commit: 1 renamed, 2 rejected, 2 fixed" || bad "naming commit: $(git log -1 --format=%s)"
+grep -q 'renamed .* test_trivialStub' build/naming/$NB.result.txt && ok "Stub name on a trivial function accepted" || bad "Stub name on the trivial function not accepted: $(grep trivialStub build/naming/$NB.result.txt)"
+git log -1 --format=%s | grep -q "^naming: .*bundle $NB.*2 renamed, 2 rejected, 0 skipped, 2 fixed" && ok "commit: 2 renamed, 2 rejected, 2 fixed" || bad "naming commit: $(git log -1 --format=%s)"
 git log -1 --format=%b | grep -q "$FXN -> test_fixedByReview (user review" && ok "the fix is listed in the bundle's commit" || bad "fix not in the commit body"
 grep -q '^test_fixedByReview = ' config/symbol_addrs.txt && ok "fix applied: renamed" || bad "test_fixedByReview not in config/symbol_addrs.txt"
 grep -q "^$FXM = " config/symbol_addrs.txt && bad "fix to FUN_ not applied: $FXM still named" || ok "fix applied: $FXM back to unnamed"
