@@ -22,3 +22,4 @@
 0x13D540	com_calcAiLevel	2026-12-31	done	native-fight: ok; score 9 -> 0
 0x13DD00	com_isTargetInHeightRange	2026-12-31	done	native-fight: ok; score 9 -> 0
 0x1449B0	bullet_cmdJumpIfOffsetInRange	2026-12-31	done	native-fight: ok; score 9 -> 0
+0x145BB0	bullet_cmdSetHomingSpeed	2026-12-31	done	native-fight: ok; score 9 -> 0
