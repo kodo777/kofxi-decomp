@@ -15,3 +15,4 @@
 0x1854F0	FUN_001854f0	2026-12-31	done	native-fight: ok; score 12 -> 0
 0x205410	FUN_00205410	2026-12-31	done	native-fight: ok; score 12 -> 0
 0x30B980	stage_applyColorAnim	2026-12-31	done	native-fight: ok; score 12 -> 3
+0x142D80	bullet_updateHoming	2026-12-31	done	native-fight: ok; score 11 -> 0
