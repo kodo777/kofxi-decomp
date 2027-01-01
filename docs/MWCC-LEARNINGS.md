@@ -135,3 +135,7 @@ Operand order (`addu a,b` vs `b,a`) usually follows the other register differenc
   `f(a, b, c) void *a; void *b; int c; {` gives no prototype, so the later callers' int arguments are legal and pass unchanged;
   merged, all three units match (2027-01-01). When a callee's definition and its callers disagree on promotion-stable types
   (int / pointer / unsigned int), try a K&R definition plus K&R declarations before suspecting the file boundary.
+- String literal alignment (readonly_strings, one .rodata section per literal): <= 4 bytes (with the NUL) 4-aligned, 5..16 bytes
+  8-aligned, longer 16-aligned. An original string at an 8-aligned address with a free 4-aligned zero slot before it was >= 5 bytes:
+  0x33C9C0's ">" (0x404E68, after a jump table ending at 0x404E64) matches only as ">\0\0\0"; a static const char[] is 4-aligned too.
+  filemerge pads such strings (2027-01-02).
