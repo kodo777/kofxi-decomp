@@ -3056,7 +3056,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 3044 | 0x1721e0 | FUN_001721e0 | 1232 | rest | calls5 | actor_getPadSlot 00172740 00172a10 side_getOpponentIndex sid | matched | src/fun_001721e0.c |
 | 3045 | 0x34f790 | FUN_0034f790 | 1232 | rest | calls11 | 00127120 001272d8 00129f70 002099d0 0020d6c0 0020fe58 clearB | matched | src/fun_0034f790.c |
 | 3046 | 0x304b30 | gfx_drawWorldPolygon | 1248 | rest | calls2,fpu | gfx_drawPolygonStub gfx_queuePolygon | matched | src/fun_00304b30.c |
-| 3047 | 0x34e2b0 | FUN_0034e2b0 | 1248 | rest | calls9,rodata20 | 0020a460 0020a660 0020db00 0020db80 0020e230 0020e310 0020e4 | matched | src/fun_0034e2b0.c |
+| 3047 | 0x34e2b0 | FUN_0034e2b0 | 1248 | rest | calls9,rodata20 | 0020a460 0020a660 0020db00 0020db80 0020e230 0020e310 0020e4 | matched | src/fun_0034e1e0.c |
 | 3048 | 0x174750 | hud_updateEntryAndCredits | 1264 | rest | calls10 | snd_playSe13eFullVolume result_commitRecordStub hud_drawEntr | matched | src/fun_00174750.c |
 | 3049 | 0x3061f0 | pause_challengeMenuPage | 1264 | rest | calls11,rodata3 | 0014e3f0 task_create pad_readButtons menu_loadGraphics file_ | matched | src/fun_003059f0.c |
 | 3050 | 0x32a250 | FUN_0032a250 | 1264 | rest | calls1 | 0014e3f0 | matched | src/fun_0032a250.c |
@@ -3067,7 +3067,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 3055 | 0x3145a0 | gfx_drawCircleCallback | 1296 | rest | calls4,fpu | 00102810 0010cee0 math_sinDeg math_cosDeg | matched | src/fun_003145a0.c |
 | 3056 | 0x207750 | FUN_00207750 | 1312 | rest | calls5 | 00204480 00204b00 00204b10 002076f0 0020b9b0 | matched | src/fun_00207750.c |
 | 3057 | 0x33b4f0 | practice_drawInputDisplay | 1312 | rest | calls3,rodata4 | gfx_drawUiPart pause_open menu_drawText | matched | src/fun_0033b4f0.c |
-| 3058 | 0x34e790 | net_roomListDrawTask | 1312 | rest | calls9,rodata20 | 0020a460 0020a660 0020db00 0020db80 0020e230 0020e310 0020e4 | matched | src/fun_0034e790.c |
+| 3058 | 0x34e790 | net_roomListDrawTask | 1312 | rest | calls9,rodata20 | 0020a460 0020a660 0020db00 0020db80 0020e230 0020e310 0020e4 | matched | src/fun_0034e1e0.c |
 | 3059 | 0x303d60 | gfx_drawWorldVerts | 1328 | rest | calls2,fpu | gfx_submitWorldVertsStub gfx_submitWorldVertsFlippedStub | matched | src/fun_00303d60.c |
 | 3060 | 0x331ca0 | scene_GameSettings | 1344 | rest | calls10,rodata3 | 0014e3f0 task_create scene_setCurrent pad_readButtons menu_c | matched | src/fun_00331ca0.c |
 | 3061 | 0x1588e0 | fx_cmdSpawnFollowAnimByKind | 1360 | rest | calls6,rodata1 | fx_applyFacingOffset fx_addFollowObject 0015c870 actor_reque | matched | src/fun_001588e0.c |

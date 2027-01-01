@@ -2864,8 +2864,6 @@ segments:
       - [0x24E1E0, c, fun_0034e0e0]   # game
       - [0x24E260, c, fun_0034e160]   # game
       - [0x24E2E0, c, fun_0034e1e0]   # game
-      - [0x24E3B0, c, fun_0034e2b0]   # game
-      - [0x24E890, c, fun_0034e790]   # game
       - [0x24EDB0, c, fun_0034ecb0]   # game
       - [0x24F000, c, fun_0034ef00]   # game
       - [0x24F440, c, fun_0034f340]   # game
