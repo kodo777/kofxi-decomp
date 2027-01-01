@@ -75,6 +75,8 @@ def statements(head):   # split a unit's header into statements (preprocessor li
     if cur: out.append('\n'.join(cur))
     return out
 def ident(stmt):          # declared identifier of a simple extern declaration, else None
+    m = re.match(r'\s*extern\s+[^;{(]*\(\s*\*+\s*(\w+)\s*(?:\[[^\]]*\]\s*)*\)\s*\(', stmt)   # a function pointer (or table of them):
+    if m: return (m.group(1), False)                                                              # `T (*name[])(...)` is an object (2027-01-01)
     m = re.match(r'\s*extern\s+[^;{]*?\b(\w+)\s*(\(|\[|;)', stmt)
     if m: return (m.group(1), m.group(2) == '(')
     m = re.match(r'\s*(?!typedef|struct\b|union\b|enum\b|static\b|#)[A-Za-z_][\w \*]*?\b(\w+)\s*\([^{;]*\)\s*;', stmt, re.S)   # prototype without `extern`
