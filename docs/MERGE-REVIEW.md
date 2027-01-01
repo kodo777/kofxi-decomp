@@ -220,8 +220,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x3440D0-0x3443F0 | 5 | net | net_exchangeInputFrame .. net_bootMenuReturnInit | - | - |
 | 0x344530-0x345850 | 29 | net | net_kddiBootEnter .. net_netcnfDeleteConfirmInit | - | - |
 | 0x345A40-0x3465E0 | 19 | net | net_netcnfDeleteWaitLoop .. net_shutdownExit | - | - |
-| 0x3466F0-0x347AA0 | 29 | net | net_errorConfirmLoop .. net_nameEntryInit | 0x3476E0-0x348250 all matched | - |
-| 0x347DD0-0x348960 | 15 | net | net_serverSelectStoreAddr .. net_categorySelectInit | 0x3476E0-0x348250 all matched | - |
+| 0x3466F0-0x348960 | 36 | net | net_errorConfirmLoop .. net_categorySelectInit | 0x3476E0-0x348250 all matched | - |
 | 0x348BB0-0x34AA00 | 31 | net | net_optionMenuDraw .. net_requestRecentList | 0x349390-0x349950 all matched | - |
 | 0x34ABB0-0x34BAA0 | 18 | net | net_recentListSelectInit .. net_drawInfoPanel | - | - |
 | 0x34E0E0-0x34E2B0 | 3 | net | net_requestRoomList .. net_drawRoomRowFrame | 0x34E1E0-0x34ECB0 all matched | - |
@@ -237,7 +236,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x357EC0-0x358030 | 4 | unlock | unlock_queueFlag .. unlock_queueByGameCount | - | - |
 | 0x358030-0x3583C0 | 4 | scene | scene_NewChallenger .. scene_NewChallengerNoticeTask | 0x358030-0x3581E0 all matched | - |
 
-229 runs, 2094 units; 6 reviewed (config/merge_review.tsv).
+228 runs, 2086 units; 6 reviewed (config/merge_review.tsv).
 
 ## Boundary questions
 
