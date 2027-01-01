@@ -5,8 +5,8 @@
 #undef file_loadDataSync
 
 extern int g_1dde8b0;
-extern signed char s_404e70[];
-extern signed char s_404e80[];
+extern char s_404e70[];
+extern char s_404e80[];
 extern unsigned char g_9e9730;
 extern unsigned char g_9e9740;
 void *FUN_00127120(void *, void *, unsigned int);
