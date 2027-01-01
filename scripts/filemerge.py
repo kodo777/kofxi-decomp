@@ -266,8 +266,9 @@ choices = list(itertools.islice(itertools.product(*[range(len(a)) for _, a in co
 if len(choices) == 16 and conflicts: print('note: more than 16 declaration combinations, trying the first 16')
 name = NAME or U[0][1]
 pre = ''   # readonly_strings is the build default (src/symbols.h)
+KNOWN = 'config/passthrough_known.tsv'   # known census findings, keyed by src/<unit>.c: they follow the merge
 PROTOS = 'port/include/port_protos.h'   # its prototypes are guarded by unit name (PORT_UNIT_<unit>): the merged unit takes them over
-touched = ['config/cfiles.tsv', 'docs/QUEUE.md', 'config/dstrip_units.txt', PROTOS] + srcs + ['src/%s.c' % name]
+touched = ['config/cfiles.tsv', 'docs/QUEUE.md', 'config/dstrip_units.txt', PROTOS, KNOWN] + srcs + ['src/%s.c' % name]
 backup = {p: open(p).read() for p in set(touched) if os.path.exists(p)}
 def clean_objs():
     for u in U:
@@ -293,6 +294,10 @@ if os.path.exists(PROTOS):
         return '#if ' + ' || '.join(seen)
     pp = re.sub(r'^#if ((?:defined\(\w+\)(?: \|\| )?)+)$', _dedupe, pp, flags=re.M)
     open(PROTOS, 'w').write(pp)
+if os.path.exists(KNOWN):
+    kn = open(KNOWN).read()
+    for u in U: kn = kn.replace('src/%s.c\t' % u[1], 'src/%s.c\t' % name)
+    open(KNOWN, 'w').write(kn)
 q = open('docs/QUEUE.md').read()
 for u in U: q = q.replace('src/%s.c' % u[1], 'src/%s.c' % name)
 open('docs/QUEUE.md', 'w').write(q)
