@@ -227,7 +227,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x34E0E0-0x34E2B0 | 3 | net | net_requestRoomList .. net_drawRoomRowFrame | 0x34E1E0-0x34ECB0 all matched | - |
 | 0x34F340-0x34F790 | 8 | net | net_findRoomInit .. net_autoMatchRequestPage | - | - |
 | 0x350150-0x3515D0 | 28 | net | net_createRoomReply .. net_resolveColorClash | - | - |
-| 0x351940-0x352210 | 17 | net | net_startFightSync .. net_bootNf25Exit | 0x352030-0x352210 all matched | - |
+| 0x351940-0x352210 | 14 | net | net_startFightSync .. net_bootNtguiExit | 0x352030-0x352210 all matched | - |
 | 0x352B30-0x3530F0 | 4 | scene | scene_ChallengeSelectItemTask .. scene_ChallengeSelectDetailTask | 0x352240-0x353890 all matched | - |
 | 0x3532A0-0x353FC0 | 10 | challenge | challenge_updateFight .. challenge_finishIfDecided | 0x352240-0x353890 all matched | - |
 | 0x3543F0-0x3551E0 | 7 | challenge | challenge_updateDummy .. challenge_judgeEvent04x10 | - | - |
@@ -237,7 +237,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x357EC0-0x358030 | 4 | unlock | unlock_queueFlag .. unlock_queueByGameCount | - | - |
 | 0x358030-0x3583C0 | 4 | scene | scene_NewChallenger .. scene_NewChallengerNoticeTask | 0x358030-0x3581E0 all matched | - |
 
-229 runs, 2097 units; 6 reviewed (config/merge_review.tsv).
+229 runs, 2094 units; 6 reviewed (config/merge_review.tsv).
 
 ## Boundary questions
 
