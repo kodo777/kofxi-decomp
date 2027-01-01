@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern int menu_isCharaUnavailable(int player, int id, int flag);
+extern int menu_isCharaUnavailable();   /* K&R-style, as its definition (0x131E40) */
 
 #define T(i, k) (((unsigned char *)g_35c550)[(unsigned short)(i) * 10 + (k)])
 

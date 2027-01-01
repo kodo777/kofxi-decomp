@@ -91,7 +91,10 @@ static inline int team(int player, unsigned short id, int r)
 }
 
 /* desc: returns 1 if the chara is locked or already in the side's team */
-int menu_isCharaUnavailable(int player, unsigned short id, int flag)
+int menu_isCharaUnavailable(player, id, flag)   /* K&R-style definition: its callers declare (int, int, int) and pass ids unmasked */
+    int player;
+    unsigned short id;
+    int flag;
 {
     int r;
 
