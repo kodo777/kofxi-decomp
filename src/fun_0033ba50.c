@@ -4,7 +4,7 @@ extern unsigned char g_9e9730;
 extern short g_1dde8a8;
 extern unsigned char g_1dde888;
 extern unsigned short g_3d33f0[];
-extern int FUN_0033c3d0(int a);
+extern int FUN_0033c3d0();   /* K&R-style, as its definition (0x33C3D0) */
 extern void pause_setPage(void *a);
 
 

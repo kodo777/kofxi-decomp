@@ -2,7 +2,8 @@
 
 /* FUN_0033c3d0 0x33C3D0, 144 bytes */
 /* desc: 1 when the key word has both a low byte and a bit of 0x3F00 set, or a 0x3F00 part other than a single bit 8..12; else 0. */
-int FUN_0033c3d0(unsigned short k)
+int FUN_0033c3d0(k)   /* K&R-style definition: its caller (0x33BA50) passes an int unmasked */
+    unsigned short k;
 {
     if ((k & 0xFF) && (k & 0x3F00)) {
         return 1;
