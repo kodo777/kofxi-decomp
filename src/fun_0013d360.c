@@ -1,11 +1,11 @@
 #include "symbols.h"
 
 extern int com_getThreatRangeBand(char *o, short *p);
-extern void com_startJumpOp(void *a, void *b);
+extern void com_startJumpOp(int op, void *o);
 
 /* desc: Counts down and feeds the chosen jump response (com_startJumpOp operand 0, 1, 9 or 10: jump up / forward, super jump up /
  * forward) to get over an incoming attack, abandoning it if the threat is in the closest range band. */
-int com_stepJumpResponse(char *self, short *range, void *p) {
+int com_stepJumpResponse(char *self, short *range, int op) {
     int a;
     int b;
     if (com_getThreatRangeBand(self, range) <= 0) {
@@ -26,7 +26,7 @@ int com_stepJumpResponse(char *self, short *range, void *p) {
     } else {
         *(short *)(self + 0x20c) = 0;
     }
-    com_startJumpOp(p, self);
+    com_startJumpOp(op, self);
     if (*(short *)(self + 0x20c) == 0) {
         *(int *)(self + 0x214) = 1;
     }

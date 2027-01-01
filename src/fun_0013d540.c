@@ -1,31 +1,6 @@
-/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define com_getHealthRank FUN_0013d780_shared_h
-#define com_getHealthCompareRank FUN_0013d7e0_shared_h
-#define com_getTimeRank FUN_0013d860_shared_h
-#define com_getDifficulty FUN_0013e170_shared_h
-#define com_getSkillStep FUN_0013e1a0_shared_h
-#define com_getLostMemberCount FUN_0013e6c0_shared_h
-#define com_getMatchupLevelBonus FUN_0013e6f0_shared_h
-#define com_getCommonParamTable FUN_0018dd20_shared_h
 #include "symbols.h"
-#undef com_getHealthRank
-#undef com_getHealthCompareRank
-#undef com_getTimeRank
-#undef com_getDifficulty
-#undef com_getSkillStep
-#undef com_getLostMemberCount
-#undef com_getMatchupLevelBonus
-#undef com_getCommonParamTable
 
 extern int side_getPointActor(int);
-extern int com_getDifficulty(void);
-extern int com_getSkillStep(void);
-extern int com_getHealthRank(char *);
-extern int com_getHealthCompareRank(char *);
-extern int com_getTimeRank(void);
-extern unsigned char com_getLostMemberCount(int);
-extern unsigned char com_getMatchupLevelBonus(char *, int);
-extern int com_getCommonParamTable(int idx);
 extern unsigned char g_415c78;
 extern unsigned char g_415c80;
 extern unsigned char g_415c88;
@@ -66,7 +41,7 @@ int com_calcAiLevel(char *obj)
   timeRank = com_getTimeRank();
   lost = com_getLostMemberCount(side);
   enemyLost = com_getLostMemberCount(enemySide);
-  matchupBonus = com_getMatchupLevelBonus(obj, enemy);
+  matchupBonus = com_getMatchupLevelBonus(obj, (char *)enemy);
   level = 0;
 
   table = com_getCommonParamTable(0);

@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-extern char *side_getPointActor(int p);
-int actor_getHealth(unsigned int a);
+extern int side_getPointActor(int p);
+short actor_getHealth(unsigned int a);
 
 /* fun_0013d7e0 0x13D7E0, 128 bytes */
 /* desc: Returns 1 or 2 depending on whether the actor has more health than the opponent. */
@@ -10,7 +10,7 @@ int com_getHealthCompareRank(char *a)
     char *o;
     int v;
 
-    o = side_getPointActor(*(int *)(a + 220));
+    o = (char *)side_getPointActor(*(int *)(a + 220));
     if (o == 0) {
         return 1;
     }

@@ -3,7 +3,7 @@
 extern int com_getThreatRangeBand();
 extern int com_getThreatRangeLimit();
 extern int com_stepCounterRoll();
-extern int com_stepJumpResponse();
+extern int com_stepJumpResponse(char *self, short *range, int op);
 extern void com_applyGuardInput();
 
 /* com_executeGuardResponse 0x13D150, 384 bytes */
