@@ -7,7 +7,6 @@ extern int director_isCtrlDone(int a, int b);
 extern void fillFloatRamp(int c, int d, float a, float b);
 extern void side_resetByMode(void);
 extern int stage_loadData(void);
-extern void FUN_001284a8(char *, ...);
 extern char s_403e10[];
 extern short g_1dcf370;
 extern unsigned char g_9bced0;
@@ -104,7 +103,7 @@ int scene_GamePlayLoadStep(void)
     case 12:
         g_1dc0388 = 0;
         debug_printHeapFree();
-        FUN_001284a8(s_403e10, g_1dc0380);
+        debug_printf(s_403e10, g_1dc0380);
         return 1;
     case 13:
         if (snd_pollStageBankLoad(g_stageId)) g_1dc03e0 = 3;

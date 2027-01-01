@@ -50,7 +50,6 @@ extern void FUN_0044f2c0(void);
 extern void FUN_0081c2c0(void);
 extern void FUN_00886cc0(void);
 
-extern void FUN_001284a8(char *, ...);
 extern int FUN_0014aa00(unsigned int, unsigned char);
 extern int FUN_0014aaf0(unsigned char);
 extern int FUN_0014ab80(int);
@@ -176,7 +175,7 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
                     cnt++;
                 }
             }
-            FUN_001284a8(s_3dcfd0, cnt);
+            debug_printf(s_3dcfd0, cnt);
             if (cnt > 6) {
                 g_415d18 = 0xCD;
                 for (k = 8; k < 13; k++) {
@@ -289,7 +288,7 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
             return -1;
         }
         if (idx == 104) {
-            FUN_001284a8(s_3dd000, g_415d30++);
+            debug_printf(s_3dd000, g_415d30++);
         }
         g_87ead0 = FUN_0014aaf0(e->b4);
         g_87eac8 = e->b7;
@@ -407,7 +406,7 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
 
     case 2:
         if (idx != 37 && idx != 38 && idx != 56 && idx != 62 && g_415d18 != 0) {
-            FUN_001284a8(s_3dd020, code);
+            debug_printf(s_3dd020, code);
             return -1;
         }
     range2:
@@ -449,7 +448,7 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
         slot = FUN_0014cf30(start, end + 1, e->b3);
         if (slot == 0xFF) {
             if (code == 271 || code == 272 || code == 274 || code == 275) {
-                FUN_001284a8(s_3dd040);
+                debug_printf(s_3dd040);
             }
             return -1;
         }

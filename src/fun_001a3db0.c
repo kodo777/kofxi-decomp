@@ -2,7 +2,6 @@
 #pragma pack(1)
 typedef struct { char pad; int v; } Unal;
 #pragma pack()
-extern void FUN_001284a8();
 int FUN_00129e28(char *a, int b);
 void FUN_0011c188(int a);
 int FUN_0011c3a8(int a, int b, int c, char *d);
@@ -35,7 +34,7 @@ int file_loadDataSync(void *path, int base)
             *p = '\\';
         }
     }
-    FUN_001284a8("%s opening...", buf);
+    debug_printf("%s opening...", buf);
     arg[0] = 30;
     arg[1] = 1;
     arg[2] = 0;
@@ -48,10 +47,10 @@ int file_loadDataSync(void *path, int base)
             ent++;
             if (i >= 920) break;
         }
-        FUN_001284a8("Not Found DVD-ROM to %s\n", buf);
+        debug_printf("Not Found DVD-ROM to %s\n", buf);
     }
 found:
-    FUN_001284a8("done for new-DVD\n");
+    debug_printf("done for new-DVD\n");
     do {
         FUN_0011c188(0);
         while (FUN_0011c3a8(g_366de0[i].lsn & 0xFFFFFFFF, (int)g_366de0[i].nsect.d, base, arg) == 0) {}
@@ -81,7 +80,7 @@ int file_loadDataFile(char *path, int base, int off)
             *p = '\\';
         }
     }
-    FUN_001284a8(new_var3 = "%s opening...", buf);
+    debug_printf(new_var3 = "%s opening...", buf);
     arg[0] = 30;
     arg[1] = 1;
     i = 0;
@@ -93,12 +92,12 @@ int file_loadDataFile(char *path, int base, int off)
         i++;
         ent++;
         if (i >= (new_var2 = 920)) {
-            FUN_001284a8("Not Found DVD-ROM to %s\n", buf);
+            debug_printf("Not Found DVD-ROM to %s\n", buf);
             *(int *)1 = 1;
             return new_var;
         }
     }
-    FUN_001284a8("done for new-DVD\n");
+    debug_printf("done for new-DVD\n");
     adr = base + off - (g_366de0[i].nsect.w << 11);
     new_var5 = i;
     do {
@@ -126,7 +125,7 @@ int file_loadCompressedDataSync(char *path, int base, int off)
             *p = '\\';
         }
     }
-    FUN_001284a8("%s opening...", buf);
+    debug_printf("%s opening...", buf);
     arg[0] = 30;
     arg[1] = 1;
     i = 0;
@@ -137,12 +136,12 @@ int file_loadCompressedDataSync(char *path, int base, int off)
         i++;
         ent++;
         if (i >= 920) {
-            FUN_001284a8("Not Found DVD-ROM to %s\n", buf);
+            debug_printf("Not Found DVD-ROM to %s\n", buf);
             ((Unal *)0)->v = 1;
             return 0;
         }
     }
-    FUN_001284a8("done for new-DVD\n");
+    debug_printf("done for new-DVD\n");
     adr = base + off - (g_366de0[i].nsect.w << 11);
     new_var5 = i;
     do {

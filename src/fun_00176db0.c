@@ -9,7 +9,6 @@ typedef struct {
 } Res176db0;
 
 extern int file_loadDataFile(char *path, int base, int off);
-extern int FUN_001284a8(char *fmt, ...);
 
 /* result_loadDemoFile 0x176DB0, 784 bytes */
 /* desc: Loads the demo or clear-demo file for the given kind (DEMO\OPENING.GRC) into a new arena and sets the data pointer; the
@@ -69,7 +68,7 @@ void result_loadDemoFile(char *arg)
     }
     scene_GalleryUnlockClearEntry(kind, no);
     file_freeAllCachedCharaData();
-    FUN_001284a8(g_3de670);
+    debug_printf(g_3de670);
     size = (g_sizeTbl[kind] + 31) & (~31);
     g_9ba780 = (void *)heap_allocFirstFit64(size);
     if (!g_9ba780) {

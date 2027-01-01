@@ -37,7 +37,6 @@ extern int FUN_0011c658();
 extern int FUN_0011c3a8();
 extern int FUN_0011c188();
 extern int file_findDiscEntry();
-extern void FUN_001284a8(char *, ...);
 extern int file_decompressLzChunk(int, int, int, char *);
 extern void pool_freeBlockCoalesce(int p);
 extern void debug_printHeapFree();
@@ -56,7 +55,7 @@ void file_LoadFileLoop(int *a0)
 	o->v38 = o->v38 + 1;
 	if (FUN_0011b970(1) == 0) {
 		if (FUN_0011c658() != 0) {
-			FUN_001284a8("%s load error! retry...\n", o->name);
+			debug_printf("%s load error! retry...\n", o->name);
 			file_findDiscEntry(o->name, &sp3c, &sp38, &sp34);
 			sp30[2] = 0;
 			sp30[0] = 30;
@@ -71,7 +70,7 @@ void file_LoadFileLoop(int *a0)
 			if (g_9bd3a0 != 0) {
 				g_9bd3a0 -= 1;
 			}
-			FUN_001284a8("%s load time: %i\n", o->name, o->v38);
+			debug_printf("%s load time: %i\n", o->name, o->v38);
 		}
 	}
 }
@@ -136,7 +135,7 @@ void file_LoadBcccFileDecodeLoop(int *arg)
 		if (c->p28 != 0) {
 			*c->p28 = c->v30;
 		}
-		FUN_001284a8(s_4045d0, c->name, c->cnt);
+		debug_printf(s_4045d0, c->name, c->cnt);
 		pool_freeBlockCoalesce(c->f3c);
 		task_destroy(arg);
 	}
@@ -164,7 +163,7 @@ void file_LoadBcccFileReadLoop(int *a0)
 		if (g_9bd3a0 != 0) {
 			g_9bd3a0 -= 1;
 		}
-		FUN_001284a8("%s load time: %i\n", o->name, o->v38);
+		debug_printf("%s load time: %i\n", o->name, o->v38);
 		s0 = *o->p3c;
 		if ((s0 & 0x7ff) != 0) {
 			s0 = (s0 & ~0x7ff) + 0x800;

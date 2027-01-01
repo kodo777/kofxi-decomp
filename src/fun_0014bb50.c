@@ -2,7 +2,6 @@
 
 extern void snd_startAfsRead();
 extern int snd_pollAfsRead();
-extern void FUN_001284a8();
 extern void FUN_0044f2c0();
 extern char s_3dce38[];
 extern int g_415d08;
@@ -40,7 +39,7 @@ int snd_pollBankLoad(unsigned char a, unsigned char b)
         if (snd_pollAfsRead(0, 0) == 0) {
             return 0;
         }
-        FUN_001284a8(s_3dce38);
+        debug_printf(s_3dce38);
         return 1;
     }
 }

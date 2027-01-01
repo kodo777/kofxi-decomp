@@ -37,7 +37,6 @@ extern char g_9be690[];
 extern long long g_9be790, g_9be880;
 extern int g_9be470, g_9be490, g_9be498, g_frameB, g_9bda28, g_9bda70, g_9be688;
 extern char s_3df380[], s_3df3b8[], s_3df3c8[], s_3df3d8[], s_3df3e0[], s_3df3e8[], s_3df3f0[];
-extern void FUN_001284a8();
 extern int FUN_00129e28();
 extern void FUN_001a5908(int);
 extern void pool_resetSlots9eb900(void);
@@ -79,16 +78,16 @@ void sys_main(int argc, char **argv)
     int sp[2];
     int i;
 
-    FUN_001284a8(s_3df3b8);
+    debug_printf(s_3df3b8);
     sys_initBootDrawEnv();
     FUN_0011ca10(sp);
     FUN_00128ee0(sp[0] / 256);
     FUN_001a5908(2);
     EE_HW_W32(T0_MODE, 0x83);
     EE_HW_W32(T0_COUNT, 0);
-    FUN_001284a8(s_3df3c8);
+    debug_printf(s_3df3c8);
     for (i = 0; i < argc; i++)
-        FUN_001284a8(s_3df3d8, i, *(int *)(argv + i));
+        debug_printf(s_3df3d8, i, *(int *)(argv + i));
     g_9be470 = 0;
     if (argc > 1) {
         if (FUN_00129e28(argv[1], s_3df3e0) == 0)
@@ -156,7 +155,7 @@ void sys_main(int argc, char **argv)
         FUN_0010cee0(0);
         FUN_00101150(0, 0);
         if (FUN_00101058(g_9be690, g_frameB) != 0)
-            FUN_001284a8(s_3df380);
+            debug_printf(s_3df380);
         FUN_00101150(0, 0);
         gfx_drawFadeQuad();
         gfx_putDrawEnvZTest(g_frameB & 1);

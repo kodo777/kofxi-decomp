@@ -2982,3 +2982,4 @@
 1798705150	sym	FUN_0031f660	cam_getMembersScrollStepX	fn.py rename 0x31f660
 1798705150	sym	FUN_0031f9f0	cam_getMembersScrollStepY	fn.py rename 0x31f9f0
 1798705150	sym	FUN_0031ff90	cam_updateScrollTask	fn.py rename 0x31ff90
+1798776536	sym	FUN_001284a8	debug_printf	fn.py rename 0x1284a8

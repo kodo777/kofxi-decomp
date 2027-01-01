@@ -2,7 +2,6 @@
 extern void FUN_002fda10(void);
 
 extern void FUN_0011ee38(int, int, int *, int *, int);
-extern void FUN_001284a8(char *, ...);
 extern void FUN_002099d0(void (*)(void));
 extern char s_403150[];
 
@@ -33,7 +32,7 @@ void save_bootCheckData(void)
         menu_showChoiceDefaultSecond(0, 0, (void (*)(void))(int)save_bootDetectCard);
         return;
     }
-    FUN_001284a8(s_403150, s_4030e0);
+    debug_printf(s_403150, s_4030e0);
     FUN_0011f028(0, 0, s_4030e0, 0, -1, 0);
     FUN_0011ed18(0, 0, &c);
     if (c > 0) {

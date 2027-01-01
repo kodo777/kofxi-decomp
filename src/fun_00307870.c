@@ -8,7 +8,7 @@ extern void pool_freeBlockCoalesce(int p);
 void FUN_001010b8(int a);
 int FUN_00101058(char *p, int a);
 int FUN_00101150(int a, int b);
-void FUN_001284a8(char *, ...);
+void debug_printf(char *, ...);
 
 /* gfx_playLogoSequence 0x307870, 320 bytes */
 /* desc: Shows the five logo images in turn, each with a fade in and out. */
@@ -27,7 +27,7 @@ void gfx_playLogoSequence(void)
             FUN_0010cee0(0);
             FUN_00101150(0, 0);
             if (FUN_00101058(g_9be690, j) != 0) {
-                FUN_001284a8(s_4035c8);
+                debug_printf(s_4035c8);
             }
             FUN_00101150(0, 0);
             gfx_setStillFadeByFrame(j);

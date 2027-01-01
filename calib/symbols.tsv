@@ -2348,7 +2348,7 @@
 0x1A5710	heap_arenaSplitPack	likely
 0x342800	scene_GalleryUnlockClearEntry	guess
 0x32D220	file_freeAllCachedCharaData	likely
-0x1284A8	FUN_001284a8	-
+0x1284A8	debug_printf	likely
 0x178470	result_getClearResGroupId	guess
 0x17A530	result_selectClearVariant	guess
 0x1769F0	result_hasClearVariant	guess

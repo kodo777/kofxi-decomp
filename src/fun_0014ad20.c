@@ -1,7 +1,6 @@
 #include "symbols.h"
 extern int FUN_001b1328();
 extern int FUN_001b12c0();
-extern void FUN_001284a8(char *, ...);
 extern void snd_startAfsRead(unsigned short, int);
 extern int g_415d08;
 extern int g_415d00;
@@ -25,11 +24,11 @@ int snd_pollAfsRead(unsigned short a, int b)
         if (r == 4) {
             FUN_001b04a0(g_415d08);
             g_415d08 = 0;
-            FUN_001284a8("\nADXF : ADXF_ReadNw Read Err!!\n");
+            debug_printf("\nADXF : ADXF_ReadNw Read Err!!\n");
             snd_startAfsRead(a, b);
             return 0;
         }
-        FUN_001284a8(".");
+        debug_printf(".");
         return 0;
     }
     g_415d00 = FUN_001b12c0(g_415d08);
@@ -53,7 +52,7 @@ unsigned long file_loadAfsSync(unsigned short a, int b)
     while (st != 3) {
         if (st == 4) {
             FUN_001b04a0(h);
-            FUN_001284a8("\nADXF : ADXF_ReadNw Read Err!!\n");
+            debug_printf("\nADXF : ADXF_ReadNw Read Err!!\n");
             h = FUN_001b0348(0, a);
             s = FUN_001b1048(h) << 11;
             FUN_001b0a60(h, s / 2048, b);

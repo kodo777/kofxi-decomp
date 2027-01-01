@@ -419,6 +419,7 @@ extern unsigned int g_9b47e0[];     /* 0x9B47E0, 2-bit counters, 16 per word */
 extern unsigned char g_9bb830[]; /* 0x9BB830 */
 extern unsigned char g_9bb831; /* 0x9BB831, separate symbol in original */
 extern int g_363c40[]; /* 0x363C40 table of words, indexed by g_9bb830[i] & 0x7F */
+extern void debug_printf(char *fmt, ...);   /* 0x1284A8: debug printf (formats such as "SOUND : [%1d:%02X] %s", "ADXF : ADXF_ReadNw Read Err!!") */
 extern char *g_392090[];   /* 0x392090: character names by chara id (Ash, Oswald, Shen, ...); the sound-bank debug print (snd_*) */
 extern unsigned short g_39a390[284];
 

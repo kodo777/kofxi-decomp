@@ -8,7 +8,6 @@
 
 extern unsigned char g_415d18;
 extern int FUN_001b9370(int);
-extern void FUN_001284a8(char *, ...);
 extern void slots_clearEntry(int);
 extern float snd_calcStagePan(int);
 extern void FUN_0014d700(int, float);
@@ -47,7 +46,7 @@ int FUN_0014c760(void)
             h = &s->f4;
             r = FUN_001b9370(*h);
             if (r == 6) {
-                FUN_001284a8(s_3dcf40);
+                debug_printf(s_3dcf40);
             }
             if (r == 5 || r == 0) {
                 slots_clearEntry(i);

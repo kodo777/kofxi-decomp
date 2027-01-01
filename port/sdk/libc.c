@@ -14,7 +14,7 @@ char *FUN_00129f70(char *d, const char *s) { return strcpy(d, s); }             
 int FUN_0012a0f8(const char *s) { return (int)strlen(s); }                                   /* strlen */
 
 /* printf: the game's debug output goes to the log */
-int FUN_001284a8(const char *fmt, ...)
+int debug_printf(const char *fmt, ...)
 {
     char b[1024]; va_list v; va_start(v, fmt); int n = vsnprintf(b, sizeof b, fmt, v); va_end(v);
     size_t l = strlen(b); while (l && b[l - 1] == '\n') b[--l] = 0;

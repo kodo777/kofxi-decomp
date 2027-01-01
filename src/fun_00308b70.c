@@ -30,7 +30,6 @@ typedef struct S308b70 {
 extern S308b70 g_nodes307c60[];
 extern int g_nodes2_307c60;
 extern char s_4035e0[];
-extern void FUN_001284a8(char *, int);
 
 #define Q(i) (((unsigned long long *)out)[i])
 
@@ -135,5 +134,5 @@ void FUN_00308b70(void)
     }
     if ((int)out > g_1d31e58 + 0x180000)
         ((Unal308b70 *)0)->v = 1;
-    FUN_001284a8(s_4035e0, (int)out - g_1d31e58);
+    debug_printf(s_4035e0, (int)out - g_1d31e58);
 }

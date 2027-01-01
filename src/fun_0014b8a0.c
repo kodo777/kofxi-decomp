@@ -3,7 +3,6 @@
 #include "symbols.h"
 #undef g_415d40
 
-extern int FUN_001284a8(char *fmt, ...);
 extern void snd_startAfsRead(unsigned short file, void *buf);
 extern int snd_pollAfsRead(unsigned short file, void *buf);
 extern char s_3dce00[], s_3dce20[], s_3dce38[];
@@ -20,7 +19,7 @@ void FUN_0014b8a0(unsigned short a, unsigned char b)
 {
     a = (a & 0xFFFF) & 0x3F;
     if (a >= 48) {
-        FUN_001284a8(s_3dce00, a);
+        debug_printf(s_3dce00, a);
         a = 0x30;
     }
     switch (g_415d20) {
@@ -34,13 +33,13 @@ void FUN_0014b8a0(unsigned short a, unsigned char b)
         FUN_001b04a0(g_415d08);
         g_415d08 = 0;
         snd_startAfsRead(g_35e180[a], g_47b2c0[b]);
-        FUN_001284a8(s_3dce20, b, a, g_392090[a]);
+        debug_printf(s_3dce20, b, a, g_392090[a]);
         g_415d40[b] = a;
         g_415d20++;
         break;
     case 2:
         if (snd_pollAfsRead(g_35e180[a], g_47b2c0[b])) {
-            FUN_001284a8(s_3dce38);
+            debug_printf(s_3dce38);
             g_415d20 = 0;
         }
         break;

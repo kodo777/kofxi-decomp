@@ -7,7 +7,6 @@ extern unsigned long long g_415d50[];
 extern unsigned char g_415d80[];
 extern unsigned short g_35e110[];
 extern char s_3dce00[], s_3dce20[], s_3dce38[], s_3dce50[];
-extern void FUN_001284a8(char *, ...);
 extern void snd_startAfsRead(unsigned short, int);
 extern int snd_pollAfsRead(unsigned short, int);
 
@@ -20,26 +19,26 @@ int snd_pollMemberBankLoad(unsigned short a, int b, int c)
 
     a = a & 0x3f;
     if ((int)a >= 48) {
-        FUN_001284a8(s_3dce00, a);
+        debug_printf(s_3dce00, a);
         a = 48;
     }
     for (i = 0; i < 6; i++) {
         if (g_415d80[i] == (unsigned short)a) {
             g_415d80[b & 0xff] = a;
             g_415d50[b & 0xff] = g_415d50[i];
-            FUN_001284a8(s_3dce50, (unsigned short)a);
+            debug_printf(s_3dce50, (unsigned short)a);
             return 1;
         }
     }
     if (g_415d08 == 0) {
         snd_startAfsRead(g_35e110[(unsigned short)a], g_415d48);
-        FUN_001284a8(s_3dce20, c & 0xff, (unsigned short)a, g_392090[(unsigned short)a]);
+        debug_printf(s_3dce20, c & 0xff, (unsigned short)a, g_392090[(unsigned short)a]);
         return 0;
     }
     if (snd_pollAfsRead(g_35e110[(unsigned short)a], g_415d48) == 0)
         return 0;
     n = g_415d00 << 11;
-    FUN_001284a8(s_3dce38);
+    debug_printf(s_3dce38);
     {
         g_415d80[(unsigned char)b] = a;
         g_415d50[(unsigned char)b] = (unsigned int)g_415d48;
