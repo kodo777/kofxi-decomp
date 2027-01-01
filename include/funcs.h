@@ -26,7 +26,7 @@ void scene_ModeSetupLoop(int);                                                  
 void scene_ModeSetupExit(int);                                                                    /* 0x130E70 */
 void scene_CharaSelectLoop(int);                                                                    /* 0x130FA0 */
 void scene_CharaSelectExit(int);                                                                    /* 0x131100 */
-void scene_CharaSelectDirectorLoop(void);                                                                   /* 0x131480 */
+void scene_CharaSelectDirectorLoop(int);                                                                    /* 0x131480 */
 int menu_hasAnyCharaUnlock(void);                                                                    /* 0x131CD0 */
 void menu_clearRandomTeamWork(void);                                                                   /* 0x132240 */
 unsigned int scene_CharaSelectMoveCursor(int, unsigned short, int);                                       /* 0x132290 */

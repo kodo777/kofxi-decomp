@@ -24,7 +24,7 @@ extern void scene_CharaSelectSetChallengeChara(int, void *);
 
 /* scene_CharaSelectDirectorLoop 0x131480, 2032 bytes */
 /* desc: chara select state machine; creates the 1P CTRL and 2P CTRL tasks and runs the timers */
-void scene_CharaSelectDirectorLoop(void)
+void scene_CharaSelectDirectorLoop(int arg)
 {
     int i, j;
     unsigned short *p;
