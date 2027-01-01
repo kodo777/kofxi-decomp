@@ -1,8 +1,8 @@
 #include "symbols.h"
 #include "challenge.h"
 
-extern void (*g_3d9870[])(void);
-extern void (*g_1dfbf20)(void);
+extern unsigned char (*g_3d9870[])(void);
+extern unsigned char (*g_1dfbf20)(void);
 
 #pragma opt_unroll_loops off
 /* challenge_resetForRetry 0x3536A0, 496 bytes */

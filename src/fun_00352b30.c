@@ -3,14 +3,12 @@
 #include "perm.h"
 
 typedef struct { int pad[4]; unsigned char *p; } S352b30;
-typedef struct { unsigned short s[6]; } E352b30;
-extern E352b30 g_3d9700[];
-extern E352b30 g_3d970c, g_3d9718, g_3d9778;
+extern UiPart g_3d9700[];          /* the challenge select screen's UI parts */
 extern int g_3d9800[];
 extern void menu_updateItemExit(void *a);
-extern void gfx_drawUiPart(E352b30 *, int, int);
-extern void gfx_drawUiPartSizedZAlpha(E352b30 *, int, int, int, int, int, int);
-extern void gfx_drawUiPartZAlpha(E352b30 *, int, int, int, int);
+extern void gfx_drawUiPart(UiPart *, int, int);
+extern void gfx_drawUiPartSizedZAlpha(UiPart *, int, int, int, int, int, int);
+extern void gfx_drawUiPartZAlpha(UiPart *, int, int, int, int);
 extern void gfx_queueUiQuad(int, int, int, int, int, int, int, int, int, int, int, int);
 
 /* scene_ChallengeSelectItemTask 0x352B30, 656 bytes */
@@ -53,10 +51,10 @@ void scene_ChallengeSelectItemTask(S352b30 *a)
         }
         break;
     case 5:
-        gfx_drawUiPart(&g_3d9778, x, y);
+        gfx_drawUiPart(&g_3d9700[10], x, y);
         gfx_drawUiPartZAlpha(g_3d9700, x, y, -22488, 160);
-        gfx_drawUiPartSizedZAlpha(&g_3d970c, x + 32, y, -22488, 64, 32, 160);
-        gfx_drawUiPartZAlpha(&g_3d9718, x + 96, y, -22488, 160);
+        gfx_drawUiPartSizedZAlpha(&g_3d9700[1], x + 32, y, -22488, 64, 32, 160);
+        gfx_drawUiPartZAlpha(&g_3d9700[2], x + 96, y, -22488, 160);
         break;
     }
 }

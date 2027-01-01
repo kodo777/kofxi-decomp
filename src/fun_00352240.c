@@ -1,15 +1,15 @@
 #include "symbols.h"
 extern void menu_loadGraphics(int, int);
-extern void scene_ChallengeSelectItemTask(void);
+extern void scene_ChallengeSelectItemTask();
 #include "challenge.h"
 
 extern char s_405580[];
 extern unsigned char g_1dfbf18;
 extern signed char g_3d9810[][2];
-extern void (*g_3d9870[])(void);
-extern void (*g_1dfbf20)(void);
-extern void menu_createItemTask(void (*fn)(void), int a, signed char b, int c, int d, int e);
-extern void menu_createLastItemTask(void (*fn)(void), int a, signed char b, int c, int d, int e);
+extern unsigned char (*g_3d9870[])(void);
+extern unsigned char (*g_1dfbf20)(void);
+extern void menu_createItemTask(void (*fn)(), int a, signed char b, int c, int d, int e);
+extern void menu_createLastItemTask(void (*fn)(), int a, signed char b, int c, int d, int e);
 extern int menu_stepSelectionVertical(signed char a, int b);
 extern int menu_stepSelectionHorizontal(signed char a, int b);
 extern int pad_readButtons(int a, int b, int c);
