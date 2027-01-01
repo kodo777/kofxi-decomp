@@ -11,10 +11,11 @@ extern char s_3dc4f0[], s_35d840[], s_35c8a0[], s_35c960[];
 extern void director_resetBanks(void);
 extern int  gfx_isTexUploadDone(void);
 
-#pragma opt_unroll_loops off
 /* scene_CharaSelectDirectorTask 0x131170, 784 bytes */
 /* desc: First state of the CharaDirector task: resets the select globals, loads PACK\PS.GRC and its images, then changes to
  * scene_CharaSelectDirectorLoop. */
+#pragma push
+#pragma opt_unroll_loops off
 void scene_CharaSelectDirectorTask(int arg)
 {
     int i;
@@ -104,3 +105,4 @@ void scene_CharaSelectDirectorTask(int arg)
         break;
     }
 }
+#pragma pop
