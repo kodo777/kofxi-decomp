@@ -45,6 +45,8 @@
 #              function, MATCH; a merge that would drop a comment -> REFUSED, exit 2, units untouched
 #   mergekr    real filemerge with a K&R definition, a unit's #pragma push/pop, a PORT_UNIT_ guard and a known census row ->
 #              MATCH, no forward prototype, pragma stays with its function, guard and row renamed to the merged unit
+#   mergezeropad real filemerge on an adjacent pair whose data ranges are only zero padding apart (picked at runtime) -> MATCH,
+#              one joined data range in the merged cfiles row
 #   (every stub item log starts with the routine "sign-in ends between" warning: the usage-limit scenarios must still exit 7)
 # Exit status 0 only if every scenario behaved as listed.
 set -u
@@ -922,6 +924,52 @@ PY3
 grep -q "^#if defined(PORT_UNIT_$KRA)\$" port/include/port_protos.h && ! grep -q "PORT_UNIT_$KRB\b" port/include/port_protos.h && ok "port_protos.h guard renamed to the merged unit, deduplicated" || bad "mergekr: guard not renamed: $(grep -n 'PORT_UNIT_'"$KRA"'\|PORT_UNIT_'"$KRB" port/include/port_protos.h | head -2)"
 grep -qP "^src/$KRA\.c\ttbkr_fn\t" config/passthrough_known.tsv && ok "known census row follows the merge" || bad "mergekr: census row not renamed"
 make -s verify 2>/dev/null | grep -q 'MATCH: image is byte-identical' && ok "make verify MATCH after the K&R merge" || bad "make verify not MATCH after the K&R merge"
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; make -s split >/dev/null 2>&1
+fi
+
+# real filemerge on two adjacent matched units whose data ranges are only zero padding apart (< 16 bytes, picked here: the smallest
+# pairs whose units have no per-unit settings in gap_pad.tsv / size_*.txt / dstrip_units.txt; up to 3 tried) -> MATCH, the merged
+# unit's cfiles row has ONE data range from the first unit's start to the second's end (one object has one .rodata section).
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; make -s split >/dev/null 2>&1
+ZPS=$(python3 -I - <<'PY3'
+import os
+e = open('orig/SLPS_256.60', 'rb').read()
+Q = {}
+for l in open('docs/QUEUE.md'):
+    c = [x.strip() for x in l.split('|')]
+    if len(c) > 9 and c[1].isdigit(): Q[int(c[2], 16)] = c[8]
+skip = set()
+for f in ('config/gap_pad.tsv', 'config/size_small.txt', 'config/size_large.txt', 'config/dstrip_units.txt'):
+    if os.path.exists(f): skip |= {l.split()[0] for l in open(f) if l.strip() and not l.startswith('#')}
+U = sorted((int(r[1], 16), int(r[2], 16), r[0], [(int(r[i], 16), int(r[i + 1], 16)) for i in range(3, len(r) - 1, 2)])
+           for r in (l.rstrip('\n').split('\t') for l in open('config/cfiles.tsv')) if len(r) >= 3 and r[1].startswith('0x'))
+C = []
+for a, b in zip(U, U[1:]):
+    if a[1] != b[0] or len(a[3]) != 1 or len(b[3]) != 1 or a[2] in skip or b[2] in skip: continue
+    ea, sb = a[3][0][1], b[3][0][0]
+    if not (ea < sb < ea + 16) or any(e[ea - 0xFFF00:sb - 0xFFF00]): continue
+    fs = [x for x in Q if a[0] <= x < b[1]]
+    if not fs or not all(Q[x] == 'matched' for x in fs): continue
+    C.append((os.path.getsize('src/%s.c' % a[2]) + os.path.getsize('src/%s.c' % b[2]), a, b))
+for _, a, b in sorted(C)[:3]:
+    print('0x%x 0x%x %s 0x%x 0x%x' % (a[0], b[1], a[2], a[3][0][0], b[3][0][1]))
+PY3
+)
+echo "scenario mergezeropad ($(echo "$ZPS" | grep -c .) candidate pair(s))"
+if [ -z "$ZPS" ]; then bad "mergezeropad: no adjacent matched pair with data ranges only zero padding apart (and no per-unit settings)"; else
+zpok=
+while read -r ZS ZE ZU ZRS ZRE; do
+  out=$(T python3 -I scripts/filemerge.py "$ZS" "$ZE" </dev/null 2>&1); rc=$?
+  echo "$out" | grep -E '^(MATCH|DIFFERENT|REFUSED)' | sed 's/^/    | /' | cut -c1-160
+  if [ "$rc" = 0 ]; then zpok=1
+    row=$(grep -P "^$ZU\t" config/cfiles.tsv)
+    [ "$(echo "$row" | cut -f4-)" = "$(printf '%s\t%s' "$ZRS" "$ZRE")" ] && ok "zero-padded data ranges joined into one ($ZRS-$ZRE) for $ZU" || bad "mergezeropad: cfiles row not one joined range: $row"
+    make -s verify 2>/dev/null | grep -q 'MATCH: image is byte-identical' && ok "make verify MATCH after the zero-padding merge" || bad "make verify not MATCH after the zero-padding merge"
+    break
+  fi
+  git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; make -s split >/dev/null 2>&1
+done <<< "$ZPS"
+[ -n "$zpok" ] || bad "mergezeropad: none of the candidate pairs merged (see the lines above)"
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; make -s split >/dev/null 2>&1
 fi
 
