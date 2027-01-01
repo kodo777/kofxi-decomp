@@ -15,7 +15,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x130B80-0x134660 | 11 | scene | scene_ModeSetup .. scene_CharaSelectPickedTeamTask | 0x131170-0x1325D0 all matched | - |
 | 0x1354A0-0x137130 | 4 | scene | scene_LeaderSelectDirectorTask .. scene_LeaderSelectRelease | 0x136040-0x1370B0 all matched | - |
 | 0x137260-0x13A500 | 12 | scene | scene_LeaderSelectSideDirectorTask .. scene_OrderSelectPickedCtrlTask | - | - |
-| 0x13B890-0x1419A0 | 92 | com | com_resetState .. com_checkCondOpDone | 0x13C980-0x13DA20 all matched; 0x13E1D0-0x13E6C0 all matched | - |
+| 0x13B890-0x1419A0 | 72 | com | com_resetState .. com_checkCondOpDone | 0x13C980-0x13DA20 all matched; 0x13E1D0-0x13E6C0 all matched | - |
 | 0x1427D0-0x142BB0 | 4 | math | math_vectorAngleDeg .. math_wrapDegrees | - | - |
 | 0x142BB0-0x143500 | 6 | bullet | bullet_initHoming .. bullet_isPastTopEdge | - | - |
 | 0x1439C0-0x143C10 | 7 | bullet | bullet_cmdCreateEffect .. bullet_cmdNop | - | - |
@@ -232,7 +232,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x357EC0-0x358030 | 4 | unlock | unlock_queueFlag .. unlock_queueByGameCount | - | - |
 | 0x358030-0x3583C0 | 4 | scene | scene_NewChallenger .. scene_NewChallengerNoticeTask | 0x358030-0x3581E0 all matched | - |
 
-224 runs, 2075 units; 6 reviewed (config/merge_review.tsv).
+224 runs, 2055 units; 6 reviewed (config/merge_review.tsv).
 
 ## Boundary questions
 
