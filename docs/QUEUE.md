@@ -139,7 +139,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 127 | 0x19f290 | gfx_setDrawFlagsStub | 16 | leaf | - |  | matched | src/fun_0019f290.c |
 | 128 | 0x19f2a0 | FUN_0019f2a0 | 16 | leaf | - |  | matched | src/fun_0019f2a0.c |
 | 129 | 0x19f2b0 | gfx_setRenderStateStub | 16 | leaf | - |  | matched | src/fun_0019f2b0.c |
-| 130 | 0x19f2c0 | FUN_0019f2c0 | 16 | leaf | - |  | matched | src/fun_0019f2c0.c |
+| 130 | 0x19f2c0 | gfx_beginSpriteLayersStub | 16 | leaf | - |  | matched | src/fun_0019f2c0.c |
 | 131 | 0x19f2d0 | gfx_beginOverlayDrawStub | 16 | leaf | - |  | matched | src/fun_0019f2d0.c |
 | 132 | 0x19f2e0 | gfx_endOverlayDrawStub | 16 | leaf | - |  | matched | src/fun_0019f2e0.c |
 | 133 | 0x19f2f0 | gfx_setDrawOffsetStub | 16 | leaf | - |  | matched | src/fun_0019f2f0.c |
@@ -881,7 +881,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 869 | 0x151af0 | stage_getParallaxScroll | 448 | leaf | fpu |  | matched | src/fun_00151af0.c |
 | 870 | 0x301130 | menu_queueMessageTile | 448 | leaf | - |  | matched | src/fun_00301130.c |
 | 871 | 0x18b5f0 | side_getCharaFlagIndex | 464 | leaf | - |  | matched | src/fun_0018b5f0.c |
-| 872 | 0x1a3240 | FUN_001a3240 | 480 | leaf | - |  | matched | src/fun_001a3240.c |
+| 872 | 0x1a3240 | pad_startDamageVibration | 480 | leaf | - |  | matched | src/fun_001a3240.c |
 | 873 | 0x150f20 | stage_calcParallaxPos | 496 | leaf | fpu |  | matched | src/fun_00150cc0.c |
 | 874 | 0x1a7b70 | FUN_001a7b70 | 496 | leaf | - |  | matched | src/fun_001a7b70.c |
 | 875 | 0x20be50 | FUN_0020be50 | 496 | leaf | - |  | matched | src/fun_0020be50.c |
@@ -2022,7 +2022,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2010 | 0x19b8c0 | gfx_drawStringf | 176 | rest | calls2 | 0012e610 gfx_queuePrintf | matched | src/fun_0019b8c0.c |
 | 2011 | 0x19c670 | actor_setEntry100Type203WithAfterimage | 176 | rest | calls2 | array_setS16 aft_start | matched | src/fun_0019c670.c |
 | 2012 | 0x19ca50 | actor_selectCharRes | 176 | rest | calls2 | side_getMemberM01 charRes_get | matched | src/fun_0019ca50.c |
-| 2013 | 0x19cf40 | FUN_0019cf40 | 176 | rest | calls2 | array_setS16 00167e00 | matched | src/fun_0019cf40.c |
+| 2013 | 0x19cf40 | actor_setVisibleCutTimersOnCancel | 176 | rest | calls2 | array_setS16 00167e00 | matched | src/fun_0019cf40.c |
 | 2014 | 0x19d1a0 | scene_advanceBattleIndex | 176 | rest | calls1 | side_getBattleWinnerType | matched | src/fun_0019d1a0.c |
 | 2015 | 0x1a0a20 | side_setContinueStates | 176 | rest | calls1 | side_setEntryContinue | matched | src/fun_001a0a20.c |
 | 2016 | 0x1a0ad0 | side_setGameOverStates | 176 | rest | calls1 | side_setEntryGameOver | matched | src/fun_001a0ad0.c |

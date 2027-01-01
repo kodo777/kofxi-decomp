@@ -2,13 +2,13 @@
 #define actor_selectColorEffect FUN_0012eef0_shared_h
 #define gfx_nextLayerDepth FUN_0012fb50_shared_h
 #define actor_getCharSpriteTable FUN_0018d780_shared_h
-#define FUN_0019f2c0 FUN_0019f2c0_shared_h
+#define gfx_beginSpriteLayersStub FUN_0019f2c0_shared_h
 #include "symbols.h"
 #include "port.h"
 #undef actor_selectColorEffect
 #undef gfx_nextLayerDepth
 #undef actor_getCharSpriteTable
-#undef FUN_0019f2c0
+#undef gfx_beginSpriteLayersStub
 #include "camera.h"
 
 typedef struct Out {
@@ -66,7 +66,7 @@ extern float gfx_nextLayerDepth(float f, int fl, int sel);
 #endif
 extern int actor_selectPalette(unsigned char *o, unsigned char *e, int a, int b);
 extern void actor_selectColorEffect(unsigned char *o);
-extern void FUN_0019f2c0(int a);
+extern void gfx_beginSpriteLayersStub(int a);
 extern void gfx_stepAlphaRamp(unsigned char *p);
 extern void FUN_001a0560(void);
 extern void gfx_queueSpriteWithOverlay(float a, float b, float c, short d, short e, int f, int g, int h, int i, int j, int k, char *l, Out *m, int n, int o, int p, int q);
@@ -116,7 +116,7 @@ void actor_drawSpriteLayers(unsigned char *o)
     out.a = s6;
     actor_selectColorEffect(o);
     if (!(*(int *)(o + 0x270) & 4)) {
-        FUN_0019f2c0(0x18000);
+        gfx_beginSpriteLayersStub(0x18000);
         o[0x29a] &= 0xfe;
         for (i = 0; i < 3; i++) {
             unsigned short mode;

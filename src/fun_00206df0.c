@@ -2,14 +2,14 @@
 #define actor_selectColorEffect FUN_0012eef0_shared_h
 #define gfx_nextLayerDepth FUN_0012fb50_shared_h
 #define actor_getCharSpriteTable FUN_0018d780_shared_h
-#define FUN_0019f2c0 FUN_0019f2c0_shared_h
+#define gfx_beginSpriteLayersStub FUN_0019f2c0_shared_h
 #define FUN_00206b30 FUN_00206b30_shared_h
 #define gfx_resetDrawTextureCache FUN_0031e550_shared_h
 #include "symbols.h"
 #undef actor_selectColorEffect
 #undef gfx_nextLayerDepth
 #undef actor_getCharSpriteTable
-#undef FUN_0019f2c0
+#undef gfx_beginSpriteLayersStub
 #undef FUN_00206b30
 #undef gfx_resetDrawTextureCache
 #include "menuctx.h"
@@ -84,7 +84,7 @@ extern void actor_selectColorEffect(MenuObj *o);
 extern float gfx_nextLayerDepth(float x, unsigned int a, unsigned char b);
 extern unsigned int *actor_getCharSpriteTable(unsigned short a);
 extern int *charRes_get(unsigned short a);
-extern void FUN_0019f2c0(int a);
+extern void gfx_beginSpriteLayersStub(int a);
 extern int gfx_stepAlphaRamp(Ramp *p);
 extern void *FUN_00127120(void *d, const void *s, int n);
 extern void gfx_resetDrawTextureCache(void);
@@ -153,7 +153,7 @@ void FUN_00206df0(MenuObj *o)
     s = o->spr;
     actor_selectColorEffect(o);
     if (!(o->f270 & 4)) {
-    FUN_0019f2c0(0x18000);
+    gfx_beginSpriteLayersStub(0x18000);
     bx = x;
     by = y;
     o->f29a &= 0xfe;

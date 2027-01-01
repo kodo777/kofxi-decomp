@@ -3062,3 +3062,6 @@
 1798791379	sym	FUN_0019ce00	actor_endEntry100CountStub	fn.py rename 0x19ce00
 1798791379	sym	FUN_0019ce90	actor_endEntry100CountIfIdBit200Stub	fn.py rename 0x19ce90
 1798791379	sym	FUN_0019cee0	actor_endFlag49cBit4000000Stub	fn.py rename 0x19cee0
+1798791521	sym	FUN_0019cf40	actor_setVisibleCutTimersOnCancel	fn.py rename 0x19cf40
+1798791521	sym	FUN_0019f2c0	gfx_beginSpriteLayersStub	fn.py rename 0x19f2c0
+1798791521	sym	FUN_001a3240	pad_startDamageVibration	fn.py rename 0x1a3240

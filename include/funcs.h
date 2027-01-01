@@ -1011,7 +1011,7 @@ void actor_setEntry100Type203(char *, unsigned short);                          
 void actor_setFlag49cBit4000000(int *);                                                                  /* 0x19CEC0 */
 void actor_endFlag49cBit4000000Stub(void);                                                                   /* 0x19CEE0 */
 void actor_setEntry100Type243(char *, unsigned short);                                                 /* 0x19CEF0 */
-void FUN_0019cf40(char *);                                                                 /* 0x19CF40 */
+void actor_setVisibleCutTimersOnCancel(char *);                                                                 /* 0x19CF40 */
 void actor_clearVisibleFlag_4(char *);                                                                 /* 0x19CFF0 */
 void actor_setEntry100Type243Dur480(char *, unsigned short);                                                 /* 0x19D010 */
 void actor_setArray28CEntry0To23(char *);                                                                 /* 0x19D030 */
@@ -1036,7 +1036,7 @@ int side_pickRouteEvent(int);                                                   
 void rand_fillFloatTable(void);                                                            /* 0x19F180 */
 float rand_nextTableFloat(void);                                                                  /* 0x19F1E0 */
 void FUN_0019f2a0(unsigned int a, int b, int c, unsigned char *d);                                                                /* 0x19F2A0 */
-void FUN_0019f2c0(void);                                                                   /* 0x19F2C0 */
+void gfx_beginSpriteLayersStub(void);                                                                   /* 0x19F2C0 */
 void gfx_beginOverlayDrawStub(void);                                                                   /* 0x19F2D0 */
 void gfx_endOverlayDrawStub(void);                                                                   /* 0x19F2E0 */
 void FUN_0019f390(int);                                                                    /* 0x19F390 */

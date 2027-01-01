@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_001a3240(int, int);
+extern void pad_startDamageVibration(int, int);
 extern float actor_getHealthDamageScale(int);
 
 /* actor_calcAttackDamage 0x18C2D0, 512 bytes */
@@ -15,7 +15,7 @@ int actor_calcAttackDamage(unsigned int a0, unsigned short a1, int a2, unsigned 
     int v;
     float f;
     float g;
-    FUN_001a3240(s0, (char)((a0 & 0xc) >> 2));
+    pad_startDamageVibration(s0, (char)((a0 & 0xc) >> 2));
     v = (short) actor_scaleChallengeDamage((short)(((short) s0 * (short) actor_getDamageTableValue(a3, (unsigned short) t0, 1)) / 100), a0);
     s1 = v;
     s0 = (short) actor_getDamageTableValue(a0, (unsigned short) a1, 0);

@@ -5318,3 +5318,6 @@
 0x19ce00	actor_endEntry100CountStub	likely
 0x19ce90	actor_endEntry100CountIfIdBit200Stub	likely
 0x19cee0	actor_endFlag49cBit4000000Stub	likely
+0x19cf40	actor_setVisibleCutTimersOnCancel	likely
+0x19f2c0	gfx_beginSpriteLayersStub	likely
+0x1a3240	pad_startDamageVibration	likely
