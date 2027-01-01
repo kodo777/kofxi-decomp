@@ -2,7 +2,7 @@
 # 930 and matches at the pad, with the evidence as the reason; a merged file has one pad (its unit); agents never edit this file (batch.sh reverts it).
 fun_00207750	1800	fails at 930 (99.2%), byte-identical at 1800 (fn.py check, 2026-12-27); approved by the user 2026-12-27
 fun_00186220	1296	fails at 930 at every source size; byte-identical at 1296 with size 225280 (fn.py check, 2026-12-27); approved by the user 2026-12-27
-fun_00352b30	1296	fails at 930 at every source size; byte-identical at 1296 with size 225280 and its jump table range (fn.py check, 2026-12-27); approved by the user 2026-12-27
+fun_00352240	1296	fails at 930 at every source size; byte-identical at 1296 with size 225280 and its jump table range (fn.py check, 2026-12-27); approved by the user 2026-12-27; moved from fun_00352b30 when 0x352240-0x353890 was merged (approved by the user 2027-01-01)
 fun_00330970	1296	fails at 930 at every source size; byte-identical at 1296 with size 225280 (fn.py check, 2026-12-27); approved by the user 2026-12-27
 fun_0018c780	1296	fails at 930 at every source size; byte-identical at 1296 with size 225280 (fn.py check, 2026-12-27); approved by the user 2026-12-27
 fun_00190f30	1296	fails at 930; byte-identical at 1296 at the default size (fn.py check, 2026-12-27); approved by the user 2026-12-27
