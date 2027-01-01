@@ -3,7 +3,7 @@ extern void scene_DisplaySettingsDrawSignedValue(int, int, int);
 #include "menuctx.h"
 
 typedef struct { unsigned short a, b, c, d; } Col;
-typedef struct { signed char id; char pad; short x; short y; } SelEnt;
+typedef struct { signed char id; char pad; short x; short y; char pad2[0x16]; int f; } SelEnt;   /* f: key config row */
 typedef struct { int pad[4]; SelEnt *p; } S3347c0;
 
 extern void menu_updateItemExit(void *);

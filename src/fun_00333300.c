@@ -7,7 +7,7 @@ extern int g_1dde7f0[];
 extern int g_1dde7f4;
 #define g_9bea20x ((PEnt *)&g_9bea20)
 extern unsigned char g_9cb250[];
-extern void scene_KeyConfigItemTask(void);
+extern void scene_KeyConfigItemTask();   /* K&R-style, as its definition (0x332F20) */
 extern void pause_returnToMenuPage(void);
 extern void practice_initSettingsMenu(int arg);
 extern void pause_setPage(void (*)(void));

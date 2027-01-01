@@ -7,7 +7,7 @@ typedef struct TData {
 
 
 extern char s_404648[];
-extern void scene_KeyConfigItemTask(void);
+extern void scene_KeyConfigItemTask();   /* K&R-style, as its definition (0x332F20) */
 extern void menu_createItemTask(void (*fn)(), int a, signed char b, int c, int d, int e);
 extern void menu_createLastItemTask(void (*fn)(), int a, signed char b, int c, int d, int e);
 extern void pause_createItemTask(void (*fn)(void), int v, int a, int b, int c, int d);

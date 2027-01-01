@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 typedef struct { unsigned short a, b, c, d; } Col;
-typedef struct { signed char id; char pad; short x; short y; } SelEnt;
+typedef struct { signed char id; char pad; short x; short y; char pad2[0x16]; int f; } SelEnt;   /* f: key config row */
 
 extern void menu_updateItemExit(void *);
 extern void gfx_drawUiPart(void *, int, int);

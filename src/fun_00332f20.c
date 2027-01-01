@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 typedef struct { unsigned short a, b, c, d; } Col;
-typedef struct { signed char id; char pad; short x; short y; char pad2[0x16]; int f; } SelEnt;
+typedef struct { signed char id; char pad; short x; short y; char pad2[0x16]; int f; } SelEnt;   /* f: key config row */
 
 extern void menu_updateItemExit(void *a);
 extern void gfx_drawUiPart(void *, int, int);
@@ -15,7 +15,8 @@ extern char g_3d2088[];
 
 /* scene_KeyConfigItemTask 0x332F20, 608 bytes */
 /* desc: Item task of the key config screen that draws a row's button, assigned function or vibration setting. */
-void scene_KeyConfigItemTask(int *obj)
+void scene_KeyConfigItemTask(obj)   /* K&R-style definition: it is passed as a void (*)() item-task callback */
+    int *obj;
 {
     char *base = g_3d1ef0;
     SelEnt *e;
