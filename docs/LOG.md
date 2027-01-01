@@ -2337,3 +2337,13 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   permclean note saying why each remaining artifact is needed; the function is done), a code change that lowers no score is
   refused before the build. 0x14E3F0 (12-31, "score 10 -> 10") was the second case: real code changes (the bit temporary and
   the negated || chain removed, lo renamed slot, f += ...) that the score does not count; under the rule it would be refused.
+- 2027-01-01: consolidation. Combined 0x14B090-0x14BD10 (user): BOUNDARY again, the pool 0x3DCE00-0x3DCED0 holds data used by
+  0x14BD50 (snd_pollCommonBankLoad); the smallest range closing the pool is 0x14B090-0x14BE50 (+0x14BD10, 0x14BD50; every end up
+  to 0x14C760 also classifies OK). Built on the tools branch only: g_392090 unified first (the character-name table, `char *[]`
+  in symbols.h, 5 users MATCH), then still refused at compile: g_47b2c0 (char[] vs char[][0x46000]), FUN_001284a8 (debug printf,
+  void/int, variadic/old-style), file_loadAfsSync / snd_startAfsRead / snd_pollAfsRead (second parameter int in the definitions,
+  a buffer at the calls; funcs_exclude.txt rows), 0x44F2C0 named FUN_ but data, and snd_pollBankLoad (0x14BB50) calls
+  snd_startAfsRead with three arguments (everyone else two). Waiting for the user: the 0x14BE50 boundary, and whether an old-style
+  shared declaration is acceptable for snd_startAfsRead.
+  Wave 1a with --only on the five pool ranges classified extern-OK without type errors: merged 0x352030-0x352210 (4 units) and
+  0x3476E0-0x348250 (10 units); 0x34E1E0, 0x131170, 0x3392E0 fail to compile (types-first next).
