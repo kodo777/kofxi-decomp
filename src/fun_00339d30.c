@@ -7,7 +7,11 @@ extern unsigned short g_3d264c[];
 extern void gfx_drawUiPart(unsigned short *, int, int);
 
 /* desc: Draws the practice settings confirmation graphic or YES/NO text according to the current choice. */
-void pause_drawPracticeConfirm(int a, int b, int c) {
+void pause_drawPracticeConfirm(a, b, c)   /* K&R-style definition: its callers pass only a (b and c are scratch) */
+    int a;
+    int b;
+    int c;
+{
     switch (a) {
     case 0:
         b = g_3d2830[g_1dde8f0 * 2] + 0x120;

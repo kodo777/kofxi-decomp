@@ -2,7 +2,7 @@
 
 extern int pad_readButtons(int, int, int);
 extern void FUN_0014e3f0(int, int);
-extern void pause_drawPracticeConfirm(int);
+extern void pause_drawPracticeConfirm();   /* K&R-style, as its definition (0x339D30) */
 extern char s_404b90[];
 #define G_SEL (*(int *)&g_1dde8e8)
 
