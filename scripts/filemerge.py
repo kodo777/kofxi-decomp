@@ -264,7 +264,8 @@ choices = list(itertools.islice(itertools.product(*[range(len(a)) for _, a in co
 if len(choices) == 16 and conflicts: print('note: more than 16 declaration combinations, trying the first 16')
 name = NAME or U[0][1]
 pre = ''   # readonly_strings is the build default (src/symbols.h)
-touched = ['config/cfiles.tsv', 'docs/QUEUE.md', 'config/dstrip_units.txt'] + srcs + ['src/%s.c' % name]
+PROTOS = 'port/include/port_protos.h'   # its prototypes are guarded by unit name (PORT_UNIT_<unit>): the merged unit takes them over
+touched = ['config/cfiles.tsv', 'docs/QUEUE.md', 'config/dstrip_units.txt', PROTOS] + srcs + ['src/%s.c' % name]
 backup = {p: open(p).read() for p in set(touched) if os.path.exists(p)}
 def clean_objs():
     for u in U:
@@ -280,6 +281,16 @@ keep = {u[0] for u in U}; first = U[0][0]
 rows = [new if i == first else l for i, l in enumerate(rows) if i == first or i not in keep]
 open('config/cfiles.tsv', 'w').write('\n'.join(rows))
 for p in srcs: os.remove(p)
+if os.path.exists(PROTOS):
+    pp = open(PROTOS).read()
+    for u in U: pp = re.sub(r'\bPORT_UNIT_%s\b' % u[1], 'PORT_UNIT_' + name, pp)
+    def _dedupe(m):   # `defined(PORT_UNIT_x) || defined(PORT_UNIT_x)` -> once
+        seen = []
+        for d in re.findall(r'defined\(\w+\)', m.group(1)):
+            if d not in seen: seen.append(d)
+        return '#if ' + ' || '.join(seen)
+    pp = re.sub(r'^#if ((?:defined\(\w+\)(?: \|\| )?)+)$', _dedupe, pp, flags=re.M)
+    open(PROTOS, 'w').write(pp)
 q = open('docs/QUEUE.md').read()
 for u in U: q = q.replace('src/%s.c' % u[1], 'src/%s.c' % name)
 open('docs/QUEUE.md', 'w').write(q)

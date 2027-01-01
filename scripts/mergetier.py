@@ -89,14 +89,21 @@ for c, units, key in todo:
         v = sh(['make', '-s', 'verify'], env=env)
         if 'MATCH' not in v.stdout:
             print('mergetier: %s-%s reported MATCH but make verify does not; restoring' % (c['start'], c['end']))
-            sh(['git', 'restore', '--source=HEAD', '--staged', '--worktree', '--', 'src', 'config/cfiles.tsv', 'config/splat.yaml', 'docs/QUEUE.md', 'config/dstrip_units.txt']); sh(['git', 'clean', '-fq', '--', 'src'])
+            sh(['git', 'restore', '--source=HEAD', '--staged', '--worktree', '--', 'src', 'config/cfiles.tsv', 'config/splat.yaml', 'docs/QUEUE.md', 'config/dstrip_units.txt', 'port/include/port_protos.h']); sh(['git', 'clean', '-fq', '--', 'src'])
             sh(['make', '-s', 'split'], env=env); res = 'different'; line = 'MATCH from filemerge, make verify DIFFERENT afterwards (restored)'
+        elif os.environ.get('MERGE_PORT', '1') != '0' and os.path.exists('port/Makefile'):   # the port must still build (a guard or
+            pb = sh(['make', '-s', '-C', 'port', '-j%d' % (os.cpu_count() or 4)], env=env)   # a declaration the merged file loses)
+            if pb.returncode != 0:
+                err = next((l for l in (pb.stdout + pb.stderr).split('\n') if 'error' in l), 'port build failed')
+                print('mergetier: %s-%s matches but the port does not build; restoring' % (c['start'], c['end']))
+                sh(['git', 'restore', '--source=HEAD', '--staged', '--worktree', '--', 'src', 'config/cfiles.tsv', 'config/splat.yaml', 'docs/QUEUE.md', 'config/dstrip_units.txt', 'port/include/port_protos.h']); sh(['git', 'clean', '-fdq', '--', 'src'])
+                sh(['make', '-s', 'split'], env=env); res = 'different'; line = 'MATCH, port build fails (restored): ' + err.split('/src/')[-1]
     detail = re.sub(r'\s+', ' ', line)[:300]
     A = [x for x in A if (x[0], x[1], x[2]) != key] + [[key[0], key[1], key[2], datetime.date.today().isoformat(), res, detail]]
     att_write(A)
     print('%s-%s (%d units): %s: %s' % (c['start'], c['end'], len(units), res, detail[:160]))
     if res == 'match':
-        sh(['git', 'add', '--', 'src', 'config/cfiles.tsv', 'config/splat.yaml', 'docs/QUEUE.md', 'config/dstrip_units.txt', ATT])
+        sh(['git', 'add', '--', 'src', 'config/cfiles.tsv', 'config/splat.yaml', 'docs/QUEUE.md', 'config/dstrip_units.txt', 'port/include/port_protos.h', ATT])
         sh(['git', 'commit', '-q', '-m', 'merge: %s-%s, %d units -> one file (filesplit %s)\n\n%s\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>' % (
             c['start'], c['end'], len(units), ev, detail)])
         merged += 1
