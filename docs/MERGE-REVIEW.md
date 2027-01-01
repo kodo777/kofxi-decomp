@@ -195,8 +195,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x32DC80-0x32FAF0 | 12 | gfx | gfx_uploadSpritePalette .. gfx_drawSpriteOverlayCallback | - | - |
 | 0x32FAF0-0x32FCD0 | 3 | scene | scene_MainMenu_C .. scene_MainMenu_E | - | - |
 | 0x32FCD0-0x330330 | 10 | menu | menu_createBackdropTask .. menu_resetItemAnimState | - | - |
-| 0x331460-0x333300 | 9 | scene | scene_MainMenuStartMode .. scene_KeyConfigCursorTask | 0x331760-0x334E00 all matched | - |
-| 0x333930-0x336500 | 15 | scene | scene_SoundSettings .. scene_SaveDataMenuCursorTask | 0x331760-0x334E00 all matched; 0x334F60-0x335420 all matched; 0x3356C0-0x335D40 all matched | - |
+| 0x331460-0x336500 | 11 | scene | scene_MainMenuStartMode .. scene_SaveDataMenuCursorTask | 0x331760-0x334E00 all matched; 0x334F60-0x335420 all matched; 0x3356C0-0x335D40 all matched | - |
 | 0x336500-0x336880 | 5 | menu | menu_enterCsetScreen .. menu_stepSelectionHorizontal | - | - |
 | 0x3369A0-0x336C10 | 3 | menu | menu_isButtonPressed .. menu_checkButtonWithSound | - | - |
 | 0x336CA0-0x336E10 | 3 | opts | opts_resetDisplay .. opts_resetAllDefaults | - | - |
@@ -228,7 +227,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x357EC0-0x358030 | 4 | unlock | unlock_queueFlag .. unlock_queueByGameCount | - | - |
 | 0x358030-0x3583C0 | 4 | scene | scene_NewChallenger .. scene_NewChallengerNoticeTask | 0x358030-0x3581E0 all matched | - |
 
-220 runs, 2020 units; 6 reviewed (config/merge_review.tsv).
+219 runs, 2007 units; 6 reviewed (config/merge_review.tsv).
 
 ## Boundary questions
 
