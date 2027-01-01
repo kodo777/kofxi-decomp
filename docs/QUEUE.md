@@ -1596,7 +1596,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1584 | 0x344d10 | net_netcnfNextEntry | 96 | rest | calls2 | 002099d0 net_netcnfRequestEntry | matched | src/fun_00344d10.c |
 | 1585 | 0x345df0 | net_getIfState | 96 | rest | calls4 | net_loadMessageFile 002099d0 task_setOrCreate 00221a58 | matched | src/fun_00345df0.c |
 | 1586 | 0x3474f0 | net_serverSelectReturn | 96 | rest | calls3 | task_setOrCreate net_destroyPromptTasks net_startScreenEnter | matched | src/fun_003474f0.c |
-| 1587 | 0x347dd0 | net_serverSelectStoreAddr | 96 | rest | calls2 | 00129f70 scene_setCurrentAndNext | matched | src/fun_00347dd0.c |
+| 1587 | 0x347dd0 | net_serverSelectStoreAddr | 96 | rest | calls2 | 00129f70 scene_setCurrentAndNext | matched | src/fun_003476e0.c |
 | 1588 | 0x3499d0 | net_listEditInit | 96 | rest | calls2 | task_setOrCreate net_startScreenEnter | matched | src/fun_003499d0.c |
 | 1589 | 0x349d20 | net_listNameConfirmInit | 96 | rest | calls3 | net_loadMessageFile 002099d0 task_setOrCreate | matched | src/fun_00349d20.c |
 | 1590 | 0x34a160 | net_listDeleteConfirmInit | 96 | rest | calls3 | net_loadMessageFile 002099d0 task_setOrCreate | matched | src/fun_0034a160.c |
@@ -1702,9 +1702,9 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1690 | 0x344ca0 | net_netcnfRequestEntry | 112 | rest | calls2,rodata1 | scene_setCurrentAndNext 001a82e0 | matched | src/fun_00344ca0.c |
 | 1691 | 0x3457e0 | net_netcnfDeleteConfirmInit | 112 | rest | calls3 | net_loadMessageFile 002099d0 task_setOrCreate | matched | src/fun_003457e0.c |
 | 1692 | 0x3469c0 | net_reconnectPromptInit | 112 | rest | calls4 | net_loadMessageFile 002099d0 task_setOrCreate net_isLinkLost | matched | src/fun_003469c0.c |
-| 1693 | 0x347a30 | net_nameEntryInit | 112 | rest | calls3 | 001272d8 task_setOrCreate net_startScreenEnter | matched | src/fun_00347a30.c |
-| 1694 | 0x347e30 | net_serverDeleteConfirmInit | 112 | rest | calls3 | net_loadMessageFile 002099d0 task_setOrCreate | matched | src/fun_00347e30.c |
-| 1695 | 0x347fb0 | net_serverSelectQuitConfirmInit | 112 | rest | calls3 | net_loadMessageFile 002099d0 task_setOrCreate | matched | src/fun_00347fb0.c |
+| 1693 | 0x347a30 | net_nameEntryInit | 112 | rest | calls3 | 001272d8 task_setOrCreate net_startScreenEnter | matched | src/fun_003476e0.c |
+| 1694 | 0x347e30 | net_serverDeleteConfirmInit | 112 | rest | calls3 | net_loadMessageFile 002099d0 task_setOrCreate | matched | src/fun_003476e0.c |
+| 1695 | 0x347fb0 | net_serverSelectQuitConfirmInit | 112 | rest | calls3 | net_loadMessageFile 002099d0 task_setOrCreate | matched | src/fun_003476e0.c |
 | 1696 | 0x348340 | net_sendNewServerEntry | 112 | rest | calls4 | 001272d8 0020d910 0020fe58 net_setAwaitReplyNext | matched | src/fun_00348340.c |
 | 1697 | 0x3487c0 | net_requestCategoryList | 112 | rest | calls3 | 001272d8 0020fe58 net_setAwaitReplyNext | matched | src/fun_003487c0.c |
 | 1698 | 0x348d80 | net_optionMenuSetup | 112 | rest | calls4 | sys_setMemoryLayout net_loadBbmMenuData task_setOrCreate net | matched | src/fun_00348d80.c |
@@ -2147,7 +2147,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2135 | 0x3441d0 | net_bootMenuEnter | 192 | rest | calls9 | 0010caf0 0010cb50 task_initPool scene_setCurrentAndNext sys_ | matched | src/fun_003441d0.c |
 | 2136 | 0x3448d0 | net_netcnfPromptLoop | 192 | rest | calls4 | 0014e3f0 scene_setCurrentAndNext pad_readButtons 002099d0 | matched | src/fun_003448d0.c |
 | 2137 | 0x346040 | net_getConnState | 192 | rest | calls6 | 002099d0 002245e8 00224c60 net_awaitStatusChange net_getConn | matched | src/fun_00346040.c |
-| 2138 | 0x348020 | net_serverSelectQuitConfirmLoop | 192 | rest | calls4 | 0014e3f0 scene_setCurrentAndNext pad_readButtons 002099d0 | matched | src/fun_00348020.c |
+| 2138 | 0x348020 | net_serverSelectQuitConfirmLoop | 192 | rest | calls4 | 0014e3f0 scene_setCurrentAndNext pad_readButtons 002099d0 | matched | src/fun_003476e0.c |
 | 2139 | 0x348590 | net_lobbyConnectStart | 192 | rest | calls6,rodata1 | 00127120 001272d8 00129f70 scene_setCurrentAndNext 0020fe58 | matched | src/fun_00348590.c |
 | 2140 | 0x348af0 | FUN_00348af0 | 192 | rest | calls4,rodata1 | 001272d8 00129f70 0020fe58 net_setAwaitReplyNext | matched | src/fun_00348af0.c |
 | 2141 | 0x34a710 | net_findNameListIndex | 192 | rest | calls1 | net_compareWideStrings | matched | src/fun_0034a710.c |
@@ -2410,7 +2410,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2398 | 0x32c930 | file_LoadFileLoop | 272 | rest | calls6,rodata2 | 0011b970 0011c3a8 0011c658 001284a8 task_destroy file_findDi | matched | src/fun_0032c930.c |
 | 2399 | 0x339930 | practice_initSettingsMenu | 272 | rest | calls1 | practice_clearInputPlayFlags | matched | src/fun_00339930.c |
 | 2400 | 0x3465e0 | FUN_003465e0 | 272 | rest | calls6,rodata1 | 0010f948 scene_setCurrentAndNext net_loadMessageFile 002099d | matched | src/fun_003465e0.c |
-| 2401 | 0x347ea0 | net_serverDeleteConfirmLoop | 272 | rest | calls7 | 00127120 001272d8 0014e3f0 pad_readButtons 002099d0 0020fe58 | matched | src/fun_00347ea0.c |
+| 2401 | 0x347ea0 | net_serverDeleteConfirmLoop | 272 | rest | calls7 | 00127120 001272d8 0014e3f0 pad_readButtons 002099d0 0020fe58 | matched | src/fun_003476e0.c |
 | 2402 | 0x349280 | net_listMenuLoop | 272 | rest | calls4 | 0014e3f0 pad_readButtons menu_stepIndexUpDown net_startScree | matched | src/fun_00349280.c |
 | 2403 | 0x34b420 | net_lobbyMenuLoop | 272 | rest | calls4 | 0014e3f0 pad_readButtons menu_stepIndexUpDown net_startScree | matched | src/fun_0034b420.c |
 | 2404 | 0x350250 | net_sendCreateRoomRequest | 272 | rest | calls5,rodata3 | 0010f948 001272d8 00129f70 0020fe58 net_setAwaitReplyNext | matched | src/fun_00350250.c |
@@ -2613,7 +2613,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2601 | 0x206530 | FUN_00206530 | 368 | rest | calls3 | 00204480 00204f50 00204fa0 | matched | src/fun_00206530.c |
 | 2602 | 0x2ffd60 | save_autoShowSaving | 368 | rest | calls9,rodata1 | 0011ed18 0011ee38 0011f028 menu_showMessageBrief menu_showMe | matched | src/fun_002ffd60.c |
 | 2603 | 0x3212a0 | scene_GamePlayLoadMemberStep | 368 | rest | calls5,rodata1 | gfx_tryLoadCharaPalettes snd_pollMemberLoadStub 0014b730 act | matched | src/fun_003212a0.c |
-| 2604 | 0x3480e0 | net_serverSelectLoop | 368 | rest | calls5,rodata1 | 0014e3f0 pad_readButtons menu_moveCursorByTable net_startScr | matched | src/fun_003480e0.c |
+| 2604 | 0x3480e0 | net_serverSelectLoop | 368 | rest | calls5,rodata1 | 0014e3f0 pad_readButtons menu_moveCursorByTable net_startScr | matched | src/fun_003476e0.c |
 | 2605 | 0x349a30 | net_listSelectLoop | 368 | rest | calls6,rodata1 | 0014e3f0 pad_readButtons 002099d0 menu_moveCursorByTable net | matched | src/fun_00349a30.c |
 | 2606 | 0x349d80 | net_listNameConfirmLoop | 368 | rest | calls8 | 0014e3f0 pad_readButtons net_loadMessageFile 002099d0 task_s | matched | src/fun_00349d80.c |
 | 2607 | 0x34d130 | FUN_0034d130 | 368 | rest | calls4 | 00127120 002099d0 0020d730 0034d2a0 | matched | src/fun_0034d130.c |
@@ -2877,7 +2877,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2865 | 0x32dc80 | gfx_uploadSpritePalette | 608 | rest | calls4 | 00101150 001014c8 001017f0 0010cee0 | matched | src/fun_0032dc80.c |
 | 2866 | 0x32f250 | gfx_drawSpriteQuadNearest | 608 | rest | calls2 | 00102810 0010cee0 | matched | src/fun_0032f250.c |
 | 2867 | 0x332f20 | scene_KeyConfigItemTask | 608 | rest | calls4,rodata1 | gfx_drawUiPart gfx_drawUiPartZAlpha gfx_queueUiQuad menu_upd | matched | src/fun_00332f20.c |
-| 2868 | 0x3477d0 | net_nameEntryDraw | 608 | rest | calls7,rodata12 | 0020a460 0020a660 0020db00 0020e230 0020e310 0020e910 net_dr | matched | src/fun_003477d0.c |
+| 2868 | 0x3477d0 | net_nameEntryDraw | 608 | rest | calls7,rodata12 | 0020a460 0020a660 0020db00 0020e230 0020e310 0020e910 net_dr | matched | src/fun_003476e0.c |
 | 2869 | 0x3516e0 | FUN_003516e0 | 608 | rest | calls5 | 00127120 002099d0 002ed2f0 002ed460 net_tickTimeout | matched | src/fun_003516e0.c |
 | 2870 | 0x12e9c0 | gfx_loadCharaPalettePair | 624 | rest | calls1 | gfx_copyPaletteColors | matched | src/fun_0012e9c0.c |
 | 2871 | 0x14be50 | snd_stepMatchBankLoad | 624 | rest | calls3 | snd_resetMemberBanks snd_pollMemberBankLoad snd_pollStageBan | matched | src/fun_0014be50.c |
@@ -2965,7 +2965,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2953 | 0x327f10 | director_spriteTask | 816 | rest | calls9 | task_destroy 001a0560 director_getCtrlSlot director_clearSpr | matched | src/fun_00327f10.c |
 | 2954 | 0x32f6e0 | gfx_drawSpriteShadow | 816 | rest | calls3,fpu | gfx_alphaByStageX gfx_drawSpriteQuadLinear gfx_drawSpriteQua | matched | src/fun_0032f6e0.c |
 | 2955 | 0x33cc90 | practice_updateCommandRecord | 816 | rest | calls4,rodata3 | 00127120 file_loadDataSync practice_clearInputPlayFlags prac | matched | src/fun_0033cc90.c |
-| 2956 | 0x347aa0 | FUN_00347aa0 | 816 | rest | calls6,rodata3 | 00127120 001272d8 0014e3f0 pad_readButtons menu_moveCursorBy | matched | src/fun_00347aa0.c |
+| 2956 | 0x347aa0 | FUN_00347aa0 | 816 | rest | calls6,rodata3 | 00127120 001272d8 0014e3f0 pad_readButtons menu_moveCursorBy | matched | src/fun_003476e0.c |
 | 2957 | 0x132290 | scene_CharaSelectMoveCursor | 832 | rest | calls2,fpu,rodata1 | menu_isCharaUnavailable rand_unitFloat | matched | src/fun_00132290.c |
 | 2958 | 0x157120 | fx_opWaitConditions | 832 | rest | calls6,rodata1 | actor_isAnimEnd bullet_placeAtOwner pad_setSlotFlags pad_cle | matched | src/fun_00157120.c |
 | 2959 | 0x16abf0 | actor_startPartnerAnim | 832 | rest | calls9 | scene_change actor_getAnimAttrType actor_setAnimSubScript si | matched | src/fun_0016abf0.c |
