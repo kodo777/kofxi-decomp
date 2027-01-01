@@ -12,9 +12,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x12F960-0x12FDF0 | 3 | gfx | gfx_resetDepthCounters .. gfx_nextLayerDepth | - | - |
 | 0x130000-0x130800 | 7 | scene | scene_AttractRanking .. scene_setRankingPages | - | - |
 | 0x130800-0x130B80 | 3 | menu | menu_resetSelectTimers .. menu_buildRandomTeams | - | - |
-| 0x130B80-0x131CD0 | 9 | scene | scene_ModeSetup .. scene_CharaSelectRelease | 0x131170-0x1325D0 all matched | - |
-| 0x131CD0-0x132290 | 3 | menu | menu_hasAnyCharaUnlock .. menu_clearRandomTeamWork | 0x131170-0x1325D0 all matched | - |
-| 0x132290-0x134660 | 5 | scene | scene_CharaSelectMoveCursor .. scene_CharaSelectPickedTeamTask | 0x131170-0x1325D0 all matched | - |
+| 0x130B80-0x134660 | 11 | scene | scene_ModeSetup .. scene_CharaSelectPickedTeamTask | 0x131170-0x1325D0 all matched | - |
 | 0x1354A0-0x137130 | 4 | scene | scene_LeaderSelectDirectorTask .. scene_LeaderSelectRelease | 0x136040-0x1370B0 all matched | - |
 | 0x137260-0x13A500 | 12 | scene | scene_LeaderSelectSideDirectorTask .. scene_OrderSelectPickedCtrlTask | - | - |
 | 0x13B890-0x1419A0 | 92 | com | com_resetState .. com_checkCondOpDone | 0x13C980-0x13DA20 all matched; 0x13E1D0-0x13E6C0 all matched | - |
@@ -236,7 +234,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x357EC0-0x358030 | 4 | unlock | unlock_queueFlag .. unlock_queueByGameCount | - | - |
 | 0x358030-0x3583C0 | 4 | scene | scene_NewChallenger .. scene_NewChallengerNoticeTask | 0x358030-0x3581E0 all matched | - |
 
-228 runs, 2087 units; 6 reviewed (config/merge_review.tsv).
+226 runs, 2081 units; 6 reviewed (config/merge_review.tsv).
 
 ## Boundary questions
 
