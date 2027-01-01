@@ -2372,3 +2372,14 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   broken it through a stale guard: fixed); passthrough_census parses a K&R definition with a comment after ')'. test-batch
   scenario mergekr covers them. Finding: the original has K&R definitions wherever a function's callers disagree with its
   promoted-stable parameter types (MWCC-LEARNINGS "Declarations").
+- 2027-01-01 (evening): wave 1a remainder. Merged: 0x13C980-0x13DA20 (21 units; com_stepJumpResponse's third parameter is the
+  jump operand int, com_getScriptOpIndex has a K&R definition, the COM declarations unified) and 0x176DB0-0x178560 (22 units,
+  matched as is). UiPart (gfx.h) introduced with the challenge select screen's table UiPart g_3d9700[]. filemerge: function-pointer
+  declarations (T (*name[])(...)) were read as their return type (false conflicts). Blocked, for the user:
+  0x3356C0-0x335D40: fun_00335bf0 matches only in a source < 4089 bytes (config/size_small.txt); the merged file is 6231 bytes
+  (it would need ~2.1 KB of comments moved out, as 0x32C930's descs went to config/naming_desc.tsv), and its string s_3d2620
+  inlined adds 16 bytes. 0x352240-0x353890: MATCHes with fun_00352b30's pad 1296 and size 225280 moved to the merged unit
+  fun_00352240 (tested, not committed: gap_pad.tsv / size_large.txt are human-only). 0x18FCC0-0x193970: an s1/s2 swap in
+  fun_00190f30 (pad 1296 alone; no pad 0..2400 fixes the merged file). Open type work: 0x33BA50 (the practice input records
+  g_9e8b10 / g_9e8af0 / g_9cb290, six private views: InputList / InputPlay / InputSeq planned) and 0x331760 (SelEnt views,
+  item task callbacks, g_9cb250 signedness).
