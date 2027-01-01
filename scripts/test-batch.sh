@@ -888,17 +888,18 @@ python3 -I - "src/$KRA.c" "src/$KRB.c" "$KRW" <<'PY3'
 import re, sys
 a, b, w = sys.argv[1], sys.argv[2], sys.argv[3]
 DEF = re.compile(r'^(?!extern|typedef|#|static)([A-Za-z_][\w \*]*?\b)(\w+)\s*\(([^;{()]*)\)\s*\{', re.M)
+# the pragma first (DEF matches only a prototype-style definition), then the K&R rewrite
+t = open(b).read(); m = DEF.search(t)
+blk = re.search(r'(?:^[ \t]*/\*(?:[^*]|\*(?!/))*\*/[ \t]*\n)*\Z', t[:m.start()], re.M)   # the comment block above the function
+k = blk.start() + (t[blk.start():m.start()].find('*/\n') + 3 if blk.start() < m.start() else 0)   # after its first comment
+t = t[:k] + '#pragma push\n#pragma tbkr_noop on\n' + t[k:].rstrip('\n') + '\n#pragma pop\n'
+open(b, 'w').write(t)
 p = a if w == 'a' else b
 t = open(p).read(); m = DEF.search(t)
 ps = [x.strip() for x in m.group(3).split(',')]
 names = [re.search(r'(\w+)\s*$', x).group(1) for x in ps]
 t = t[:m.start()] + '%s%s(%s)   /* tbkr K&R-style */\n%s\n{' % (m.group(1), m.group(2), ', '.join(names), '\n'.join('    %s;' % x for x in ps)) + t[m.end():]
 open(p, 'w').write(t)
-t = open(b).read(); m = DEF.search(t)
-blk = re.search(r'(?:^[ \t]*/\*(?:[^*]|\*(?!/))*\*/[ \t]*\n)*\Z', t[:m.start()], re.M)   # the comment block above the function
-k = blk.start() + (t[blk.start():m.start()].find('*/\n') + 3 if blk.start() < m.start() else 0)   # after its first comment
-t = t[:k] + '#pragma push\n#pragma tbkr_noop on\n' + t[k:].rstrip('\n') + '\n#pragma pop\n'
-open(b, 'w').write(t)
 PY3
 
 KRN=$(grep -o '^[A-Za-z_][^(]*\b\w\+(.*tbkr K&R' "src/$KRA.c" "src/$KRB.c" | head -1 | sed 's/.*[ *]\(\w\+\)(.*/\1/')
