@@ -1,10 +1,10 @@
 /* shared declarations renamed out of the way: this unit keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_0018acd0 FUN_0018acd0_shared_h
+#define actor_canRequestGuardCancel FUN_0018acd0_shared_h
 #define actor_isOpponentBeyondButtonRange actor_isOpponentBeyondButtonRange_shared_h
 #include "symbols.h"
 #include "actor.h"
 #include "settings.h"
-#undef FUN_0018acd0
+#undef actor_canRequestGuardCancel
 #undef actor_isOpponentBeyondButtonRange
 
 /* a command table entry, 24 bytes */
@@ -23,10 +23,10 @@ typedef struct {
 } Spec1684e0;
 void pad_resetSlot(int port, int mode);
 unsigned short pad_getSlotBufferedInput(int port, int which, int back);
-unsigned char FUN_0018a8c0(Actor *o, int n);
+unsigned char side_getCancelShiftTarget(Actor *o, int n);
 unsigned char side_getShiftTarget(Actor *o, int n);
-unsigned char FUN_0018ab50(Actor *o, int n);
-int FUN_0018acd0(Actor *o, int n);
+unsigned char side_getGuardCancelShiftTarget(Actor *o, int n);
+int actor_canRequestGuardCancel(Actor *o, int n);
 unsigned char FUN_0018e400(int n, int pl, unsigned short ch);
 unsigned char actor_isOpponentBeyondButtonRange(Actor *o, unsigned short b);
 unsigned short actor_getUnsealedMoveCancel(Actor *o, unsigned short m);
@@ -110,11 +110,11 @@ int actor_checkCommandList(Actor *o, Spec1684e0 *tbl, int n, int now)
                     p++;
                     continue;
                 }
-                if (p->i14 & 16 && (r19 = FUN_0018a8c0(o, 0)) == 255) {
+                if (p->i14 & 16 && (r19 = side_getCancelShiftTarget(o, 0)) == 255) {
                     p++;
                     continue;
                 }
-                if (p->i14 & 32 && (r19 = FUN_0018a8c0(o, 1)) == 255) {
+                if (p->i14 & 32 && (r19 = side_getCancelShiftTarget(o, 1)) == 255) {
                     p++;
                     continue;
                 }
@@ -126,11 +126,11 @@ int actor_checkCommandList(Actor *o, Spec1684e0 *tbl, int n, int now)
                     p++;
                     continue;
                 }
-                if (p->i14 & 256 && (r19 = FUN_0018ab50(o, 0)) == 255) {
+                if (p->i14 & 256 && (r19 = side_getGuardCancelShiftTarget(o, 0)) == 255) {
                     p++;
                     continue;
                 }
-                if (p->i14 & 512 && (r19 = FUN_0018ab50(o, 1)) == 255) {
+                if (p->i14 & 512 && (r19 = side_getGuardCancelShiftTarget(o, 1)) == 255) {
                     p++;
                     continue;
                 }
@@ -142,15 +142,15 @@ int actor_checkCommandList(Actor *o, Spec1684e0 *tbl, int n, int now)
                     p++;
                     continue;
                 }
-                if (p->i14 & 8192 && !FUN_0018acd0(o, 0)) {
+                if (p->i14 & 8192 && !actor_canRequestGuardCancel(o, 0)) {
                     p++;
                     continue;
                 }
-                if (p->i14 & 16384 && !FUN_0018acd0(o, 0)) {
+                if (p->i14 & 16384 && !actor_canRequestGuardCancel(o, 0)) {
                     p++;
                     continue;
                 }
-                if (p->i14 & 0x8000 && !FUN_0018acd0(o, 0)) {
+                if (p->i14 & 0x8000 && !actor_canRequestGuardCancel(o, 0)) {
                     p++;
                     continue;
                 }

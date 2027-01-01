@@ -1,7 +1,9 @@
 #include "symbols.h"
 
-/* FUN_00183340 0x183340, 560 bytes */
-int FUN_00183340(char *a, char *b)
+/* com_isAttackInRange 0x183340, 560 bytes */
+/* desc: Tests whether the first actor's current attack can reach the second, comparing their X distance with the limit for the
+ * move's range band. */
+int com_isAttackInRange(char *a, char *b)
 {
     unsigned short d;
     unsigned char k;

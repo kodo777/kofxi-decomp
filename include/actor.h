@@ -63,7 +63,7 @@ typedef struct Actor {
     unsigned short pendingAnimId;      /* 0x0F0 was h0f0 (confirmed): Holds the animation id that bullet_startPendingAnim consumes and then resets to 0xFFFF. | 5 fns, 2 seeded */
     unsigned short jumpAnimId;      /* 0x0F2 was h0f2 (likely): actor_requestScriptJump stores a target here that the control task later moves into the pending animation id, with 0xFFFF meaning none. | 8 fns, 2 seeded */
     unsigned short queuedMoveId;      /* 0x0F4 was h0f4 (likely): Move id queued by actor_updatePartner while the side flags 0x2020 are set, returned and reset to 0xFFFF by actor_takeQueuedMoveF4 (and with the other animation requests on state reset). | sign unknown, 2 fns, census-uncertain (only propagated functions) */
-    unsigned char  b0f6;      /* 0x0F6 (guess): = 14 with jumpAnimId = 173 when FUN_001829d0's countdown ends. | 1 fn */
+    unsigned char  b0f6;      /* 0x0F6 (guess): = 14 with jumpAnimId = 173 when actor_updateBranchScriptTask's countdown ends. | 1 fn */
     unsigned char  animScriptSet;      /* 0x0F7 was b0f7 (likely): Selector passed with charId to the anim script, sub-script and attribute-type lookups; a script command sets it. | 6 fns, 1 seeded */
     char           pad0f8[0x100 - 0x0f8];
     unsigned char  unk100[0x100];  /* 0x100..0x1FF unknown: array or sub-object, only indexed accesses (not traced) */
@@ -231,7 +231,7 @@ typedef struct Actor {
     unsigned int   flags494;  /* 0x494 bits 0x200 / 0x08000400 block state changes in actor_checkMove4FlagGuard, actor_isWallJumpBlocked (confirmed u32, meaning unknown) */
     unsigned int   flags498;  /* 0x498 |= 0x10000000 by actor_enterStateFlag10000000 (confirmed u32, meaning unknown) */
     int            restrictFlags;      /* 0x49C was i49c (likely): Bits disable move attribute classes, character shifting, stock gains and gauge changes. | 8 fns, census-uncertain (only propagated functions) */
-    unsigned int   guardCancelFlags;      /* 0x4A0 was w4a0 (likely): Low five bits are guard cancel requests consumed by actor_tryGuardCancelCommands; bit 0x20 is also used elsewhere. | low 5 bits tested by FUN_0018acd0 (confirmed u32, meaning unknown) */
+    unsigned int   guardCancelFlags;      /* 0x4A0 was w4a0 (likely): Low five bits are guard cancel requests consumed by actor_tryGuardCancelCommands; bit 0x20 is also used elsewhere. | low 5 bits tested by actor_canRequestGuardCancel (confirmed u32, meaning unknown) */
     unsigned char  abilityFlags;      /* 0x4A4 was b4a4 (likely): Loaded from a per-character battle table; bit 0x40 permits air jumps and bit 0x80 wall jumps. | bits 0x80 / 0x40 tested by actor_isWallJumpBlocked / actor_isAirJumpBlocked (confirmed u8) */
     char           pad4a5[0x4ba - 0x4a5];
     unsigned short gaugeLockTimer;      /* 0x4BA was h4ba (confirmed): Counted down by actor_tickGaugeLockTimer, which keeps the gauge lock flag set while it runs. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
@@ -287,7 +287,7 @@ typedef struct Actor {
     char           pad55d[0x560 - 0x55d];
     int            branchCondAlt[6];      /* 0x560..0x574 were i560..i574 (confirmed): the second branch condition callback list, indexed by branchCondAltCount (actor_loadBranchEntry). */
     char           pad578[0x57c - 0x578];
-    signed char    c57c;      /* 0x57C (guess): countdown of FUN_001829d0 (branch entry bit 14): blinks while > 0, at 30 flags the first standing team-mate, at 0 starts animation 173. | 1 fn */
+    signed char    c57c;      /* 0x57C (guess): countdown of actor_updateBranchScriptTask (branch entry bit 14): blinks while > 0, at 30 flags the first standing team-mate, at 0 starts animation 173. | 1 fn */
     signed char    hitStopValue;      /* 0x57D was c57d (likely): Receives actor_lookupHitStopValue's result on contact; actor_checkCommandList adds 3 to it to set the 0x39A and 0x39C counters. | 1 fn, 1 seeded */
     char           pad57e[0x582 - 0x57e];
     unsigned short dizzyTimer;          /* 0x582 was timedModeTimer (likely): dizzy duration, set to 300 when dizzy (+0x4F0 bit 0x40) starts, 4 less per button press (mash-out), dizzy cleared when it expires. | sign unknown, 1 fn, census-uncertain (only propagated functions) */

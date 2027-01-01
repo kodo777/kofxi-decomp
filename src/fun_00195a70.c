@@ -5,8 +5,10 @@ extern unsigned char g_9bd078;
 extern char *g_9bd148;
 extern char *g_9bd188;
 
-/* FUN_00195a70 0x195A70, 192 bytes */
-int FUN_00195a70(int a0, unsigned char a1)
+/* actor_boxCheckP4OffAttrBit20F80Off 0x195A70, 192 bytes */
+/* desc: Box check handler passing kinds outside 15-28 when attack parameter bit 4, state bits 0xC00, actor bit 0x2000 and box bit
+ * 0x80 are clear and the anim attribute has bit 0x20. */
+int actor_boxCheckP4OffAttrBit20F80Off(int a0, unsigned char a1)
 {
   if (g_9bd170 & 0xC00)
   {

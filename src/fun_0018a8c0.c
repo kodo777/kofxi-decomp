@@ -1,8 +1,9 @@
 #include "symbols.h"
 #include "scene.h"
 
-/* FUN_0018a8c0 0x18A8C0, 304 bytes */
-int FUN_0018a8c0(char *p, int a1)
+/* side_getCancelShiftTarget 0x18A8C0, 304 bytes */
+/* desc: Returns the member to shift to when cancelling a move in progress with a shift, or 0xFF if that shift is not allowed now. */
+int side_getCancelShiftTarget(char *p, int a1)
 {
     int idx;
     int f;

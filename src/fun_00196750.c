@@ -6,10 +6,12 @@ extern int g_9bd0f0;
 extern char *g_9bd188;
 extern unsigned char g_366078[];
 
-/* FUN_00196750 0x196750, 272 bytes */
+/* actor_clashCompareRanks 0x196750, 272 bytes */
 #pragma push
 #pragma opt_dead_assignments off
-int FUN_00196750(unsigned char *a0, unsigned char *a1)
+/* desc: Clash check for two boxes that returns -1 when the first box has the lower rank or both are the top kind, otherwise 0 if
+ * either actor has state bits 0x600C00. */
+int actor_clashCompareRanks(unsigned char *a0, unsigned char *a1)
 {
   unsigned short t0;
   unsigned short t1;

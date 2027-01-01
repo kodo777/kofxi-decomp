@@ -5,8 +5,9 @@ extern unsigned char g_9bd078;
 extern char *g_9bd148;
 extern char *g_9bd188;
 
-/* FUN_00195b30 0x195B30, 192 bytes */
-int FUN_00195b30(int a0, unsigned char a1)
+/* actor_boxCheckP4OffAttrBit20F80Off_2 0x195B30, 192 bytes */
+/* desc: identical body to actor_boxCheckP4OffAttrBit20F80Off */
+int actor_boxCheckP4OffAttrBit20F80Off_2(int a0, unsigned char a1)
 {
   if (g_9bd170 & 0xC00)
   {

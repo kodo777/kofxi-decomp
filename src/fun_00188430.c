@@ -1,8 +1,10 @@
 #include "symbols.h"
 #include "challenge.h"
 
-/* FUN_00188430 0x188430, 144 bytes */
-short FUN_00188430(char *a0)
+/* actor_checkTauntMove 0x188430, 144 bytes */
+/* desc: State check that returns the taunt move chosen by actor_checkTauntCommand unless restrict flags or a challenge setting
+ * forbid it. */
+short actor_checkTauntMove(char *a0)
 {
     unsigned short r;
     if (g_gameMode == 7) {

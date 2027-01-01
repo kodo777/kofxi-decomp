@@ -28,17 +28,17 @@ typedef struct {
     unsigned char h;
     char unk9;
 } Box197620;
-short FUN_00197620(Actor *a, Actor *b, short d);
+short actor_signPushAmount(Actor *a, Actor *b, short d);
 typedef struct {
     unsigned int left;
     unsigned int right;
 } Atedge197620;
 extern Atedge197620 g_9b4528;
 
-/* FUN_00197620 0x197620, 656 bytes */
-/* desc: Which way actor a is from actor b: their x at box 6 (scaled, mirrored by flipFlags bit 2); d or -d when they differ,
- * otherwise decided by facing and the id side bits against the stage centre; 0 when nothing decides. */
-short FUN_00197620(Actor *a, Actor *b, short d)
+/* actor_signPushAmount 0x197620, 656 bytes */
+/* desc: Gives the push distance its sign from which body box is further left, falling back to facing and stage side when they are
+ * level. */
+short actor_signPushAmount(Actor *a, Actor *b, short d)
 {
     unsigned char fa;
     unsigned char fb;

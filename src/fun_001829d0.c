@@ -1,12 +1,12 @@
 #include "symbols.h"
 
 extern void actor_recordLinkedPair(Actor *p, unsigned short flags);
-extern void FUN_00182d40(Actor *a, unsigned char on);
+extern void actor_stepBranchScript(Actor *a, unsigned char on);
 
-/* FUN_001829d0 0x1829D0, 656 bytes */
-/* desc: Actor task: contact results stop the horizontal motion; a countdown (branch bit 14) blinks the actor and at 30 flags the first
- * team-mate still standing, at 0 starts animation 173; then the contact link, y resets to 672 on request, and the frame update. */
-void FUN_001829d0(Task *t)
+/* actor_updateBranchScriptTask 0x1829D0, 656 bytes */
+/* desc: Actor task function for animations driven by a branch script: steps animation and movement, obeys the current branch
+ * entry's bits (blink countdown, linked pair, ground snap) and advances the branch script. */
+void actor_updateBranchScriptTask(Task *t)
 {
     Actor *p;
     Actor *q;
@@ -86,7 +86,7 @@ void FUN_001829d0(Task *t)
         }
     }
     if (!(p->flags494 & 0x08000000)) {
-        FUN_00182d40(p, 0);
+        actor_stepBranchScript(p, 0);
     }
     actor_finishFrameUpdate((int)p);
 }

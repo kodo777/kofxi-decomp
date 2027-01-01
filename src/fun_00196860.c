@@ -7,7 +7,9 @@ extern int g_9bd178;
 extern unsigned char g_366078[];
 
 #pragma opt_dead_assignments off
-int FUN_00196860(unsigned char *a0, unsigned char *a1)
+/* desc: Clash check that returns 0 when the second box's level reaches the first box's threshold, and sets a challenge flag if the
+ * checked actor is one of the other side's slot objects. */
+int actor_clashCompareThreshold(unsigned char *a0, unsigned char *a1)
 {
   unsigned short t;
   unsigned short u;

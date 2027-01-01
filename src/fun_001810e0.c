@@ -81,7 +81,7 @@ extern int actor_needsTurnAround(O1810 *p);
 extern void actor_applyGuardStunFlags(O1810 *p);
 extern void actor_clearContactRequests(O1810 *p);
 extern void actor_markAttackContact(Actor *p);
-extern void FUN_0018c780(O1810 *p, int a);
+extern void actor_queueContactDamage(O1810 *p, int a);
 extern void actor_applyContactStateOverride(O1810 *p, unsigned char a, unsigned char b);
 extern void actor_recordLinkedPair(O1810 *p, unsigned short a);
 extern int *side_getOpponentPointTask(unsigned int a);
@@ -204,7 +204,7 @@ short actor_checkContactType1(O1810 *o)
                     o->f8c = o->f8c | 0x80;
             }
             actor_applyGuardStunFlags(o);
-            FUN_0018c780(o, 1);
+            actor_queueContactDamage(o, 1);
             o->f57e = 1;
             o->f57d = actor_lookupHitStopValue(o, 0, 2);
             actor_applyContactStateOverride(o, o->f57d, 0);
@@ -218,7 +218,7 @@ short actor_checkContactType1(O1810 *o)
         if (o->f530 & 0x800) {
             o->f8c &= 0x7f;
             actor_applyGuardStunFlags(o);
-            FUN_0018c780(o, 2);
+            actor_queueContactDamage(o, 2);
             o->f57e = 0;
             o->f57d = actor_lookupHitStopValue(o, 0, 0);
             actor_applyContactStateOverride(o, o->f57d, 0);
@@ -240,7 +240,7 @@ short actor_checkContactType1(O1810 *o)
             gfx_setMemberDepthRank(o->fdc, 1);
             o->f28a = 0;
             if (o->f530 & 0x1000) {
-                FUN_0018c780(o, 0);
+                actor_queueContactDamage(o, 0);
                 o->f57d = 0;
                 actor_applyContactStateOverride(o, o->f57d, 0);
                 actor_clearContactRequests(o);
@@ -253,7 +253,7 @@ short actor_checkContactType1(O1810 *o)
                     array_setS16(o->f28c, 1, 0);
                 }
             } else {
-            FUN_0018c780(o, 0);
+            actor_queueContactDamage(o, 0);
             actor_applyContactStateOverride(o, o->f57d, flags);
             actor_clearContactRequests(o);
             k = (s->f27f & 0xf0) >> 4;

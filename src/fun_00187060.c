@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00187e30(int a);
+extern void actor_regenSkillGauge(int a);
 
 extern void actor_refillPracticeHealth(int a);
 extern void actor_applyHealthDelta(int a);
@@ -26,5 +26,5 @@ void actor_updateGauges(int a)
     actor_applyGuardGaugeDamage(a);
     actor_regenGuardGauge(a);
     actor_updateGaugesStub(a);
-    FUN_00187e30(a);
+    actor_regenSkillGauge(a);
 }

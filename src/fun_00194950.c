@@ -14,7 +14,7 @@ extern char *g_9bd188;
 extern short actor_setupCheckAttacker(void);
 extern short actor_setupCheckDefender(void);
 extern short actor_checkDefenderBoxFlag(void);
-extern void FUN_00196410(void *a, void *b);
+extern void actor_resolveBoxPair(void *a, void *b);
 extern unsigned char *actor_getCharHitTable(unsigned short a, unsigned char b);
 extern int (*D_365EA0[])(int, int, int);
 void actor_runQueuedHitChecks(void);
@@ -116,7 +116,7 @@ int actor_checkBoxPair(unsigned short a, unsigned short b)
     if (actor_dispatchDefenseCheck(t2, t0, t1) == -1) {
         return -1;
     }
-    FUN_00196410(p, q);
+    actor_resolveBoxPair(p, q);
     return -1;
 }
 /* actor_dispatchAttackCheck 0x194CF0, 80 bytes */

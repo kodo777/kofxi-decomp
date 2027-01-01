@@ -1,8 +1,10 @@
 #include "symbols.h"
 #include "actor.h"
 
-/* FUN_0018acd0 0x18ACD0, 112 bytes */
-unsigned char FUN_0018acd0(char *a)
+/* actor_canRequestGuardCancel 0x18ACD0, 112 bytes */
+/* desc: Returns 1 if the actor may request a guard cancel: grounded, in no blocking state and with no guard cancel request
+ * pending. */
+unsigned char actor_canRequestGuardCancel(char *a)
 {
     if (g_1d4d918 & 0x10100) {
         return 0;

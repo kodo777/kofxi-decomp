@@ -22,7 +22,7 @@ extern unsigned char actor_isTaskRefStale(int v);
 extern short actor_checkContactType2(KO *o);
 extern short actor_checkContactType1(KO *o);
 extern short actor_checkKoDizzyGuardCrush(KO *o);
-extern void FUN_00182d40(KO *o, int a);
+extern void actor_stepBranchScript(KO *o, int a);
 extern void actor_updateGauges(KO *o);
 
 /* actor_checkInterrupts 0x181AC0, 528 bytes */
@@ -43,7 +43,7 @@ short actor_checkInterrupts(KO *o)
         else o->f8c = o->f8c | 2;
         o->f530 &= ~0x80000;
     }
-    if (!(o->f494 & 0x8000000)) FUN_00182d40(o, 1);
+    if (!(o->f494 & 0x8000000)) actor_stepBranchScript(o, 1);
     t = actor_checkContactType2(o);
     if (t != -1) {
         r = t;

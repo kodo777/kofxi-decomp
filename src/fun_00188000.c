@@ -1,8 +1,10 @@
 #include "symbols.h"
 #include "challenge.h"
 
-/* FUN_00188000 0x188000, 176 bytes */
-short FUN_00188000(char *p)
+/* actor_checkThrowEscapeMove 0x188000, 176 bytes */
+/* desc: State check that returns the move chosen by actor_checkThrowEscape unless restrict flags forbid it, and sets a challenge
+ * mode flag when it succeeds. */
+short actor_checkThrowEscapeMove(char *p)
 {
     unsigned short r;
 

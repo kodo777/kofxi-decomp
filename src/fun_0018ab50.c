@@ -1,8 +1,10 @@
 #include "symbols.h"
 #include "scene.h"
 
-/* FUN_0018ab50 0x18AB50, 304 bytes */
-int FUN_0018ab50(Actor *a0, int a1)
+/* side_getGuardCancelShiftTarget 0x18AB50, 304 bytes */
+/* desc: Returns the member to shift to for a guard cancel shift, or 0xFF if it is not allowed now or a guard cancel is already
+ * requested. */
+int side_getGuardCancelShiftTarget(Actor *a0, int a1)
 {
     int idx;
 
