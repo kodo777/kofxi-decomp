@@ -81,9 +81,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x1738A0-0x173C20 | 6 | actor | actor_resetDrawQueue .. actor_copySpriteLayer | - | - |
 | 0x174C70-0x175E70 | 8 | hud | hud_drawEntryPrompts .. hud_drawCredits | - | - |
 | 0x1762F0-0x176930 | 13 | result | result_resetState .. result_createTask | - | - |
-| 0x1769B0-0x1770D0 | 9 | result | result_freeHeapPtr .. result_isDataLoaded | 0x1769F0-0x176AB0 all matched; 0x176DB0-0x178560 all matched | - |
-| 0x177350-0x1775A0 | 3 | result | result_getNextReadIndex .. result_onUnpackDone | 0x176DB0-0x178560 all matched | - |
-| 0x177750-0x1785D0 | 17 | result | result_loadPackDirectory .. result_setId | 0x176DB0-0x178560 all matched | - |
+| 0x1769B0-0x1785D0 | 10 | result | result_freeHeapPtr .. result_setId | 0x1769F0-0x176AB0 all matched; 0x176DB0-0x178560 all matched | - |
 | 0x1785D0-0x1789E0 | 7 | gfx | gfx_loadImagePalette .. gfx_stepFixedToward | - | no (2026-12-08): mixed topic: palette loading and fixed-point stepping |
 | 0x17A360-0x17A430 | 3 | gfx | gfx_drawFullScreenQuad .. gfx_drawBlackFade | - | - |
 | 0x17A430-0x17B040 | 24 | result | result_cmdReleaseSlot .. result_cmdFadeSound | - | - |
@@ -232,7 +230,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x357EC0-0x358030 | 4 | unlock | unlock_queueFlag .. unlock_queueByGameCount | - | - |
 | 0x358030-0x3583C0 | 4 | scene | scene_NewChallenger .. scene_NewChallengerNoticeTask | 0x358030-0x3581E0 all matched | - |
 
-224 runs, 2055 units; 6 reviewed (config/merge_review.tsv).
+222 runs, 2036 units; 6 reviewed (config/merge_review.tsv).
 
 ## Boundary questions
 
