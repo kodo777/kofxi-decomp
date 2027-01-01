@@ -212,7 +212,9 @@ for u in U: ranges += [(u[4][k], u[4][k + 1]) for k in range(0, len(u[4]), 2)]
 ranges.sort(); mr = []
 for s, e in ranges:
     if mr and s < mr[-1][1]: die('rodata ranges overlap: 0x%X-0x%X and 0x%X-0x%X' % (mr[-1][0], mr[-1][1], s, e))
-    if mr and s == mr[-1][1]: mr[-1] = (mr[-1][0], e)
+    # ranges only zero padding apart (alignment, < 16 bytes) are one section: one object has one .rodata range (0x131170's units'
+    # 0x3DC550-0x3DC58C and 0x3DC590-0x3DC5A8, 2027-01-01)
+    if mr and mr[-1][1] <= s < mr[-1][1] + 16 and not any(elf[mr[-1][1] - 0xFFF00:s - 0xFFF00]): mr[-1] = (mr[-1][0], e)
     else: mr.append((s, e))
 for s in lits: heads = [h for h in heads if not re.match(r'\s*extern\s+(?:const\s+)?char\s+%s\s*\[\s*\]\s*;' % s, h)]
 for s, lit in lits.items(): text = re.sub(r'\b%s\b' % s, lambda m, lit=lit: lit, text)   # lambda: no escape processing of the literal
