@@ -35,3 +35,4 @@
 0x20E820	FUN_0020e820	2027-01-01	failed	native-fight: FAILED
 0x312100	pause_hasCommandListPage	2027-01-01	failed	native-fight: FAILED
 0x328600	director_spriteOpStartChild	2027-01-01	failed	native-fight: FAILED
+0x3417F0	scene_GalleryViewerOpenPicture	2027-01-01	failed	native-fight: FAILED
