@@ -1,4 +1,7 @@
 #include "symbols.h"
+/* K&R-style declarations, as the original file had: the definition takes void * where the callers pass int (no one prototype fits both) */
+extern void FUN_0020e230();
+extern void net_drawRoomRowFrame();
 
 extern char g_3d9090[];
 extern char s_3d93c0[];
@@ -10,9 +13,7 @@ extern unsigned short s_3d9580[];
 extern unsigned short s_3d9590[];
 extern char *g_3d4088;
 extern int g_1de4368;
-extern void FUN_0020e230(char *, int, int, int, int, int, int, int, int);
 extern void FUN_0020db80(int, int, int, int, int, unsigned short *);
-extern void net_drawRoomRowFrame(int, int, int);
 
 /* FUN_0034e2b0 0x34E2B0, 1248 bytes */
 void FUN_0034e2b0(void)

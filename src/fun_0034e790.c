@@ -1,4 +1,7 @@
 #include "symbols.h"
+/* K&R-style declarations, as the original file had: the definition takes void * where the callers pass int (no one prototype fits both) */
+extern void FUN_0020e230();
+extern void net_drawRoomRowFrame();
 
 extern char g_3d9090[];
 extern char g_3d95a0[];
@@ -8,9 +11,7 @@ extern unsigned short s_3d9580[];
 extern unsigned short s_3d9590[];
 extern char *g_3d4088;
 extern int g_1de4368;
-extern void FUN_0020e230(void *, int, int, int, int, int, int, int, int);
 extern void FUN_0020db80(int, int, int, int, int, void *);
-extern void net_drawRoomRowFrame(int, int, int);
 
 /* net_roomListDrawTask 0x34E790, 1312 bytes */
 /* desc: Draws the paged list of up to seven rooms with name, status, number and selection frame. */

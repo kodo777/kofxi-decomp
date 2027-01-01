@@ -1,7 +1,8 @@
 #include "symbols.h"
+/* K&R-style declarations, as the original file had: the definition takes void * where the callers pass int (no one prototype fits both) */
+extern void FUN_0020e230();
 
 extern char g_3d9090[];
-extern void FUN_0020e230(void *, int, int, void *, int, int, void *, int, int);
 
 /* net_drawRoomRowFrame 0x34E1E0, 208 bytes */
 /* desc: Draws the background sprites of one list row, brighter when selected. */
