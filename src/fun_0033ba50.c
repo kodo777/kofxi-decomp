@@ -1,17 +1,10 @@
-/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define practice_inputPaletteOpenExit FUN_0033bb30_shared_h
-#define practice_updateInputPalette FUN_0033d070_shared_h
 #include "symbols.h"
-#undef practice_inputPaletteOpenExit
-#undef practice_updateInputPalette
 
 extern unsigned char g_9e9730;
 extern short g_1dde8a8;
 extern char g_1dde888;
 extern unsigned short g_3d33f0[];
 extern int FUN_0033c3d0(int a);
-extern void practice_inputPaletteOpenExit(int a);
-extern void practice_updateInputPalette(int a);
 extern void pause_setPage(void *a);
 
 
@@ -40,6 +33,6 @@ void practice_inputPaletteOpenTask(int arg)
     g_1dde8a8 = i;
     g_1dde888 = 0;
     pause_setPage((void *)practice_updateInputPalette);
-    scene_change(practice_inputPaletteOpenExit, arg);
+    scene_change((SceneFn)practice_inputPaletteOpenExit, arg);   /* the "scene" argument is the task: scene_change sets its state */
 }
 #pragma pop
