@@ -3,8 +3,10 @@
 typedef struct { short *p; } Inner;
 extern Inner *side_getOpponentPointTask(int);
 
-/* FUN_00143500 0x143500, 288 bytes */
-int FUN_00143500(char *a, char *b)
+/* actor_isOpponentInRangeX 0x143500, 288 bytes */
+/* desc: Tests whether the opponent's point actor lies between the actor's X and a facing-relative, scaled distance taken from the
+ * script arguments. */
+int actor_isOpponentInRangeX(char *a, char *b)
 {
     short x;
     short d = (short)(int)((float)(unsigned int)*(unsigned short *)(b + 2) * *(float *)(a + 0x90));

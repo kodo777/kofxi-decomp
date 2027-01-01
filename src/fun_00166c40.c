@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern int FUN_00171ff0(int a, int b, int c);
+extern int pad_getSlotBufferedInput(int a, int b, int c);
 extern int pad_matchInputMask(int a, unsigned short b, unsigned short c, unsigned short d);
 
 /* actor_checkCmdButtons 0x166C40, 288 bytes */
@@ -15,16 +15,16 @@ int actor_checkCmdButtons(int obj, unsigned short *b)
         return 0;
     switch (b[6]) {
     case 0:
-        v = (unsigned short)((unsigned short)FUN_00171ff0(h, 2, p[0x28]) & 0x3F00);
+        v = (unsigned short)((unsigned short)pad_getSlotBufferedInput(h, 2, p[0x28]) & 0x3F00);
         break;
     case 1:
-        v = (unsigned short)((unsigned short)FUN_00171ff0(h, 3, p[0x28]) & 0x3F00);
+        v = (unsigned short)((unsigned short)pad_getSlotBufferedInput(h, 3, p[0x28]) & 0x3F00);
         break;
     case 2:
-        v = (unsigned short)((unsigned short)FUN_00171ff0(h, 1, p[0x28]) & 0x3F00);
+        v = (unsigned short)((unsigned short)pad_getSlotBufferedInput(h, 1, p[0x28]) & 0x3F00);
         break;
     case 3:
-        v = (unsigned short)(~(unsigned short)FUN_00171ff0(h, 1, p[0x28]) & 0x3F00);
+        v = (unsigned short)(~(unsigned short)pad_getSlotBufferedInput(h, 1, p[0x28]) & 0x3F00);
         break;
     }
     return pad_matchInputMask(v, b[4], b[3], b[7] & 2);

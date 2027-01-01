@@ -140,10 +140,10 @@ typedef struct Actor {
     char           pad370[0x374 - 0x370];
     int            takenContactSource;      /* 0x374 was i374 (likely): Other actor of the received request; the handlers store it as the contact object and credit it the hit bonus. | 1 fn, census-uncertain (only propagated functions) */
     char           pad378[0x37c - 0x378];
-    short          s37c; /* 0x37C (struct pilot 2026-12-25): lh, argument of FUN_0015c870 in actor_checkKoDizzyGuardCrush; meaning unknown */
-    short          s37e; /* 0x37E (struct pilot 2026-12-25): lh, argument of FUN_0015c870 in actor_checkKoDizzyGuardCrush; meaning unknown */
+    short          s37c; /* 0x37C (struct pilot 2026-12-25): lh, argument of fx_runCommand in actor_checkKoDizzyGuardCrush; meaning unknown */
+    short          s37e; /* 0x37E (struct pilot 2026-12-25): lh, argument of fx_runCommand in actor_checkKoDizzyGuardCrush; meaning unknown */
     char           pad380[0x381 - 0x380];
-    unsigned char  b381; /* 0x381 (struct pilot 2026-12-25): lbu, argument of FUN_0015c870 in actor_checkKoDizzyGuardCrush; meaning unknown */
+    unsigned char  b381; /* 0x381 (struct pilot 2026-12-25): lbu, argument of fx_runCommand in actor_checkKoDizzyGuardCrush; meaning unknown */
     char           pad382[0x39a - 0x382];
     short          hitCheckTimer;      /* 0x39A was s39a (likely): Countdown ticked by actor_tickHitCheckTimer and used by the attack box check. | 6 fns, 4 seeded */
     short          catchCheckTimer;      /* 0x39C was s39c (likely): Countdown ticked by actor_tickCatchCheckTimer and used by the catch box check. | 6 fns, 4 seeded */
@@ -192,7 +192,7 @@ typedef struct Actor {
     short          rangeBaseY;      /* 0x436 was s436 (guess): Subtracted from posY before adding to the Y range value; zeroed together with it. | 3 fns, census-uncertain (only propagated functions) */
     unsigned char  scriptCtrlFlags;      /* 0x438 was b438 (likely): Bit byte for script execution: step-advance request (2), jump-to-end request (4), outcode results (8, 0x10), script-ran (0x20). | 6 fns, 1 seeded */
     char           pad439[0x43a - 0x439];
-    unsigned short outcodeBits;      /* 0x43A was h43a (confirmed): Holds the stage/camera outcode bits returned by FUN_00142040, tested against outcodeIgnoreMask. | 2 fns, census-uncertain (only propagated functions) */
+    unsigned short outcodeBits;      /* 0x43A was h43a (confirmed): Holds the stage/camera outcode bits returned by bullet_updateOutcode, tested against outcodeIgnoreMask. | 2 fns, census-uncertain (only propagated functions) */
     unsigned short topEdgeJumpId;      /* 0x43C was h43c (confirmed): Jump target taken when bullet_isPastTopEdge passes for this actor. | 3 fns, census-uncertain (only propagated functions) */
     unsigned short topEdgeUseStage;      /* 0x43E was h43e (confirmed): Argument of bullet_isPastTopEdge selecting stage margins (nonzero) over camera margins. | 3 fns, census-uncertain (only propagated functions) */
     unsigned short topEdgeMargin;      /* 0x440 was h440 (confirmed): Margin distance argument of bullet_isPastTopEdge for this actor. | 3 fns, census-uncertain (only propagated functions) */
@@ -224,7 +224,7 @@ typedef struct Actor {
     int            oppBranchArgs;      /* 0x478 was i478 (likely): Script argument pointer stored by the command at 0x143C60 and read for conditional branch 1 (opponent X position test). | 2 fns, census-uncertain (only propagated functions) */
     int            oppOffsetBranchArgs;      /* 0x47C was i47c (confirmed): Script argument pointer stored by bullet_cmdSetOpponentOffsetBranchX and passed to actor_isPastOpponentOffsetX. | 2 fns, census-uncertain (only propagated functions) */
     char           pad480[0x482 - 0x480];
-    unsigned short subScriptId;      /* 0x482 was h482 (likely): Taken from the anim script entry of the current frame and passed to FUN_00141ca0 to select the sub script. | 1 fn, 1 seeded */
+    unsigned short subScriptId;      /* 0x482 was h482 (likely): Taken from the anim script entry of the current frame and passed to actor_getMoveScript to select the sub script. | 1 fn, 1 seeded */
     char           pad484[0x48c - 0x484];
     unsigned int   state;     /* 0x48C state bit word: each state entry masks it and sets its own bit(s); tested by actor_isTurnMoveBlocked etc. (confirmed u32, meaning likely) */
     unsigned int   flags490;  /* 0x490 bits 3 / 0x2000 block state changes in actor_isWallJumpBlocked, actor_checkMove8 (confirmed u32, meaning unknown) */
@@ -275,7 +275,7 @@ typedef struct Actor {
     int            i528; /* 0x528 (struct pilot 2026-12-25): lw, tested for 0 before actor_initDefaultContact in actor_checkKoDizzyGuardCrush; meaning unknown */
     char           pad52c[0x530 - 0x52c];
     unsigned int   contactResultBits;      /* 0x530 was i530 (likely): Bit word of contact outcomes set by the contact handlers and cleared by actor_resetContactState. | 5 fns, 1 seeded */
-    unsigned short contactEffectBits;      /* 0x534 was h534 (guess): Flag word from the applied hit entry, passed to FUN_0017f860 and cleared on contact reset. | sign unknown, 2 fns, census-uncertain (only propagated functions) */
+    unsigned short contactEffectBits;      /* 0x534 was h534 (guess): Flag word from the applied hit entry, passed to actor_recordLinkedPair and cleared on contact reset. | sign unknown, 2 fns, census-uncertain (only propagated functions) */
     char           pad536[0x538 - 0x536];
     unsigned int   branchEntryBits;      /* 0x538 was i538 (confirmed): The two header words of the current branch script entry, decoded as flag bits by actor_loadBranchEntry. | 3 fns, census-uncertain (only propagated functions) */
     unsigned short branchSpriteAnimId;      /* 0x53C was h53c (confirmed): Sprite animation id read from the branch entry and passed to actor_requestSpriteAnim. | 1 fn, census-uncertain (only propagated functions) */
@@ -288,7 +288,7 @@ typedef struct Actor {
     int            branchCondAlt[6];      /* 0x560..0x574 were i560..i574 (confirmed): the second branch condition callback list, indexed by branchCondAltCount (actor_loadBranchEntry). */
     char           pad578[0x57c - 0x578];
     signed char    c57c;      /* 0x57C (guess): countdown of FUN_001829d0 (branch entry bit 14): blinks while > 0, at 30 flags the first standing team-mate, at 0 starts animation 173. | 1 fn */
-    signed char    hitStopValue;      /* 0x57D was c57d (likely): Receives actor_lookupHitStopValue's result on contact; FUN_001684e0 adds 3 to it to set the 0x39A and 0x39C counters. | 1 fn, 1 seeded */
+    signed char    hitStopValue;      /* 0x57D was c57d (likely): Receives actor_lookupHitStopValue's result on contact; actor_checkCommandList adds 3 to it to set the 0x39A and 0x39C counters. | 1 fn, 1 seeded */
     char           pad57e[0x582 - 0x57e];
     unsigned short dizzyTimer;          /* 0x582 was timedModeTimer (likely): dizzy duration, set to 300 when dizzy (+0x4F0 bit 0x40) starts, 4 less per button press (mash-out), dizzy cleared when it expires. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
     char           pad584[0x59c - 0x584];

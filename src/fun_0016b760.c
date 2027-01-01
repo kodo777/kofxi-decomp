@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00141b90(void *);
+extern void actor_resetScriptState(void *);
 #include "challenge.h"
 #include "actor.h"
 
@@ -25,7 +25,7 @@ void actor_enterStateNeutral(int *arg)
     stage_setSideFlag((o->id & 0xC) >> 2, 0);
     ((Row *)((char *)g_sides + 0x164))[(o->id & 0xC) >> 2].a[((o->id & 0x30) >> 4) * 0x20] = 0;
     ((Row *)((char *)g_sides + 0x165))[(o->id & 0xC) >> 2].a[((o->id & 0x30) >> 4) * 0x20] = 0;
-    FUN_00141b90(o);
+    actor_resetScriptState(o);
     if (g_gameMode == 7) {
         if (((o->id & 0xC) >> 2) == g_9e9720) {
             g_challenge.w0c = 0;

@@ -1,6 +1,6 @@
 #include "symbols.h"
 extern void actor_startPartnerAnim(char *p);
-extern void FUN_0017f860(char *p, int a);
+extern void actor_recordLinkedPair(char *p, int a);
 extern void actor_updateFlagHandlers(char *p);
 
 /* actor_updatePartnerCountdown 0x17FA60, 320 bytes */
@@ -23,7 +23,7 @@ void actor_updatePartnerCountdown(char *obj)
         if (*(unsigned short *)(p + 1332) & 0x40) {
             *(unsigned short *)(p + 1332) &= 0xffbf;
             *(unsigned short *)(p + 1332) |= 0x2000;
-            FUN_0017f860(p, *(unsigned short *)(p + 1332));
+            actor_recordLinkedPair(p, *(unsigned short *)(p + 1332));
         }
         if (*(int *)(p + 1172) & 1) {
             *(int *)(p + 1328) |= 0x80000000;

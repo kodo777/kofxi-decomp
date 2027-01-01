@@ -21,8 +21,10 @@ typedef struct O {
     S *s;
 } O;
 
-/* FUN_0015c7c0 0x15C7C0, 96 bytes */
-void FUN_0015c7c0(short a, O *o, short b, short c)
+/* fx_deferCommand 0x15C7C0, 96 bytes */
+/* desc: Stores an effect command, its task and two arguments in the object's list of up to three, which the handler of command
+ * 0x100 runs later. */
+void fx_deferCommand(short a, O *o, short b, short c)
 {
     S *s;
     E *e;

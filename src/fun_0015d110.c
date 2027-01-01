@@ -146,7 +146,7 @@ void fx_createToolBackTask(Actor *o)
     if (g_9b4074 == 0) {
         t = task_create(fx_toolBackTask, "TOOL_BACK", 0x39, 0x4c, 0);
         if (t != 0) {
-            FUN_0015c870(0x33, side_getMemberTask(o->id), 0, 0);
+            fx_runCommand(0x33, side_getMemberTask(o->id), 0, 0);
             g_9b4070[(o->id & 0xc) >> 2] += 4;
             g_9b4070[4] = 1; /* = g_9b4074; the array alias keeps the store after the indexed one */
             p = t->work;

@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern unsigned short FUN_00169ed0(void *a0);
+extern unsigned short actor_checkBusyCancelCommands(void *a0);
 
 /* FUN_00188110 0x188110, 96 bytes */
 short FUN_00188110(void *arg0)
@@ -9,7 +9,7 @@ short FUN_00188110(void *arg0)
     if (*(unsigned int *)((char *)arg0 + 0x49c) & 0x08000100) {
         return -1;
     }
-    r = FUN_00169ed0(arg0);
+    r = actor_checkBusyCancelCommands(arg0);
     if (r == 0xffff) {
         return -1;
     }

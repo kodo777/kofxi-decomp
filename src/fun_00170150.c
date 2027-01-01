@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00141b90(void *);
+extern void actor_resetScriptState(void *);
 #include "actor.h"
 
 extern void actor_beginStateEntry(Actor *);
@@ -27,5 +27,5 @@ void actor_enterState20000SideRefill(int *arg)
     j = (unsigned char)t;
     g_sides[j].h2e = 1200;
     actor_resetBranchContactState(obj, j);
-    FUN_00141b90(obj);
+    actor_resetScriptState(obj);
 }

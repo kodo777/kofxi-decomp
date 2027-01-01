@@ -2,7 +2,7 @@
    Only functions with a matched C definition: the rest stay declared in their callers. Units do not redeclare these. Sorted by address. */
 #ifndef FUNCS_H
 #define FUNCS_H
-unsigned char FUN_0012e830(unsigned short, unsigned char);                                 /* 0x12E830 */
+unsigned char actor_getPaletteRowFlags(unsigned short, unsigned char);                                 /* 0x12E830 */
 int actor_getColorSlotBase(unsigned int);                                                            /* 0x12E8C0 */
 int gfx_tryLoadCharaPalettes_2(unsigned char *, int);                                                    /* 0x12ED00 */
 int gfx_loadCyclePalettes(void);                                                                    /* 0x12EDD0 */
@@ -13,7 +13,7 @@ int gfx_setKeyedTableEntry(int, int, int);                                      
 void gfx_resetDepthCounters(void);                                                                   /* 0x12F960 */
 float gfx_nextObjDepth(unsigned int, unsigned char);                                           /* 0x12F9C0 */
 float gfx_nextLayerDepth(float, unsigned int, unsigned char);                                    /* 0x12FB50 */
-void FUN_0012fdf0(unsigned int, int);                                                      /* 0x12FDF0 */
+void gfx_setDepthRankRaised(unsigned int, int);                                                      /* 0x12FDF0 */
 void actor_resetDrawQueueCount(void);                                                                   /* 0x12FFF0 */
 void scene_AttractRanking(int);                                                            /* 0x130000 */
 void scene_AttractRankingLoop(int);                                                                    /* 0x1300E0 */
@@ -446,7 +446,7 @@ unsigned short actor_checkCommandsState8(char *);                               
 unsigned short actor_checkCommandsState4(char *);                                                       /* 0x169590 */
 unsigned short actor_checkCommandsState380000(char *);                                                       /* 0x1696E0 */
 unsigned short actor_checkCommandsDefault(char *);                                                       /* 0x169850 */
-unsigned short FUN_00169fa0(int);                                                          /* 0x169FA0 */
+unsigned short actor_checkTauntCommand(int);                                                          /* 0x169FA0 */
 void com_inputCharCommand(int, int, int);                                                          /* 0x16A050 */
 int pad_feedSlotStep(int, int, unsigned short, int);                                           /* 0x16A310 */
 unsigned short com_getCharCmdInputField(int, int, int, int);                                           /* 0x16A650 */
@@ -541,7 +541,7 @@ void actor_enterState20000SideRefill(int *);                                    
 void actor_enterState20000TimedRefill(int *);                                                                  /* 0x170230 */
 void actor_enterState20000Flag1000000(int *);                                                                  /* 0x170350 */
 void actor_enterState20000KeepStateRefill(int *);                                                                  /* 0x170480 */
-void FUN_00170590(void);                                                                   /* 0x170590 */
+void actor_enterStateStub(void);                                                                   /* 0x170590 */
 void actor_enterState10000(int *);                                                                  /* 0x1705A0 */
 void actor_enterState20000GroundRefill(int *);                                                                  /* 0x170650 */
 void actor_enterState40000(int *);                                                                  /* 0x170780 */
@@ -682,7 +682,7 @@ void side_directorResultPose(int);                                              
 void side_directorResultWait(int *);                                                                  /* 0x17E540 */
 void side_directorIdle(void);                                                                   /* 0x17E6D0 */
 void actor_updatePartnerBranches(char *);                                                                 /* 0x17E6E0 */
-void FUN_0017e780(void);                                                                   /* 0x17E780 */
+void actor_updateTaskStub(void);                                                                   /* 0x17E780 */
 void actor_stepAnimAndMove(char *, int);                                                            /* 0x17E790 */
 void actor_queueDraw(Actor *);                                                                /* 0x17E800 */
 void actor_finishFrameUpdate(int);                                                                    /* 0x17E810 */
@@ -690,7 +690,7 @@ void actor_clearLinkedPairs(void);                                              
 void file_freeGamePlayBuffers(void);                                                                   /* 0x17E940 */
 void actor_updateLinkedPairs(void);                                                                   /* 0x17EC90 */
 void actor_updatePartnerCountdown(char *);                                                                 /* 0x17FA60 */
-void FUN_0017fc20(char *);                                                                 /* 0x17FC20 */
+void actor_runMemberKoState(char *);                                                                 /* 0x17FC20 */
 int actor_resolveGuardContact(char *, char *);                                                          /* 0x180190 */
 int actor_branchCondNever(void);                                                                    /* 0x181CD0 */
 short actor_branchCondAnimEnd(char *);                                                                /* 0x181CE0 */

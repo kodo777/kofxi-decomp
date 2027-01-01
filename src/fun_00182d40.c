@@ -87,7 +87,7 @@ void FUN_00182d40(A182D40 *o, int mode)
         actor_loadBranchEntry((Actor *)o, 0);
         if (((o->f538 & 0xF0000) >> 16) - 6 < 2) {
             if (o->h292 == 5)
-                FUN_0015c870(0x31, side_getMemberTask(o->id), 0, 0);
+                fx_runCommand(0x31, side_getMemberTask(o->id), 0, 0);
             array_setS16(o->a28c, 1, 0);
         }
     }

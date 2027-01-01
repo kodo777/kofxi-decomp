@@ -18,7 +18,7 @@ extern Task *fx_createEffectTask(Task *, int, void *, int, int, int);
 extern char g_35ea10[];
 
 /* FUN_0015a8a0 0x15A8A0, 208 bytes */
-/* void in the original: FUN_0015c870 calls it through g_35ea20 and writes through the v0 it leaves, which is
+/* void in the original: fx_runCommand calls it through g_35ea20 and writes through the v0 it leaves, which is
    fx_createEffectTask's result on every path (nothing after the call writes v0); the port returns it */
 PORT_TYPE(Task *) FUN_0015a8a0(unsigned char c, Task *o, short *p)
 {

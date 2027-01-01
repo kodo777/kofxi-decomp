@@ -7,8 +7,10 @@ extern unsigned short stage_outcode(void *p);
 extern unsigned short cam_outcode(void *p);
 extern unsigned short stage_outcodeFar(void *p);
 
-/* FUN_00142040 0x142040, 144 bytes */
-unsigned short FUN_00142040(unsigned char *o)
+/* bullet_updateOutcode 0x142040, 144 bytes */
+/* desc: Combines the stage, camera and far stage outcodes of an object and sets script control bits 8 and 0x10 when an axis is
+ * inside. */
+unsigned short bullet_updateOutcode(unsigned char *o)
 {
     unsigned short code = stage_outcode(o) | cam_outcode(o) | stage_outcodeFar(o);
     if (!(code & 0xf0)) o[0x438] |= 8;

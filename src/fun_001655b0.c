@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern int FUN_00167e00(unsigned short a, unsigned char b, unsigned short c, unsigned short d, unsigned int e);
+extern int actor_getMoveCancelClass(unsigned short a, unsigned char b, unsigned short c, unsigned short d, unsigned int e);
 
 /* actor_checkCmdStateConditions 0x1655B0, 896 bytes */
 /* desc: Command check that tests the entry's condition bits against the actor's contact state, move attribute and play settings. */
@@ -10,7 +10,7 @@ int actor_checkCmdStateConditions(char *a, char *b)
     unsigned short f;
     unsigned int v;
 
-    r = FUN_00167e00(*(unsigned short *)(a + 0xea), *(unsigned char *)(a + 0xf7),
+    r = actor_getMoveCancelClass(*(unsigned short *)(a + 0xea), *(unsigned char *)(a + 0xf7),
                      *(unsigned short *)(a + 0xec), *(unsigned short *)b, *(unsigned int *)(a + 0xf8));
     f = *(unsigned short *)(b + 0x1c);
     if ((f & 1) && !(r & 1)) return 0;

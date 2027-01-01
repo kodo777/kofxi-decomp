@@ -25,8 +25,10 @@ extern int actor_getPadSlot(int);
 extern void FUN_00172740(int);
 extern void FUN_00172a10(int);
 
-/* FUN_001721e0 0x1721E0, 1232 bytes */
-void FUN_001721e0(void)
+/* pad_updateAllSlots 0x1721E0, 1232 bytes */
+/* desc: Updates each input slot's facing flag from the point actors' positions, steps the repeat timers and reads the pads into
+ * the slots. */
+void pad_updateAllSlots(void)
 {
     signed char slot[8];
     unsigned char mask;

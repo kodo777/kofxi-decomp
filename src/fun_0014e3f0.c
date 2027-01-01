@@ -229,9 +229,9 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
             *((unsigned char *)obj + 0x59C) |= 2;
             *(unsigned int *)((char *)obj + 0x5A4) = code & ~0x08000000;
             if (obj->bulletTask) {
-                FUN_0015c870(0x1104, obj->bulletTask, 0, code & 0xFFFF);
+                fx_runCommand(0x1104, obj->bulletTask, 0, code & 0xFFFF);
             } else {
-                FUN_0015c870(0x1104, side_getMemberTask(obj->id), 0, code & 0xFFFF);
+                fx_runCommand(0x1104, side_getMemberTask(obj->id), 0, code & 0xFFFF);
             }
             return -1;
         }
@@ -242,9 +242,9 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
         }
         if (code & 0x02000000) {
             if (obj->bulletTask) {
-                FUN_0015c870(0x1107, obj->bulletTask, 0, code & 0xFFFF);
+                fx_runCommand(0x1107, obj->bulletTask, 0, code & 0xFFFF);
             } else {
-                FUN_0015c870(0x1107, side_getMemberTask(obj->id), 0, code & 0xFFFF);
+                fx_runCommand(0x1107, side_getMemberTask(obj->id), 0, code & 0xFFFF);
             }
             return -1;
         }

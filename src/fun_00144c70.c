@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern int FUN_00142040(char *a);
+extern int bullet_updateOutcode(char *a);
 
 extern int *actor_getOwnerActor(char *a);
 extern void callQueueB_flush(char *a);
@@ -34,7 +34,7 @@ int bullet_stepAndDraw(void *unused, Actor *p, int b)
     actor_updatePosition(((char *)p), ((char *)p) + 0x268, p->flipFlags);
     actor_stepShake(((char *)p) + 0x5f8);
     if (p->id & 0x1e03c00) {
-        p->outcodeBits = FUN_00142040(((char *)p));
+        p->outcodeBits = bullet_updateOutcode(((char *)p));
     } else {
         p->outcodeBits = 0;
     }
@@ -42,7 +42,7 @@ int bullet_stepAndDraw(void *unused, Actor *p, int b)
     if (p->outcodeBits & ~p->outcodeIgnoreMask & 0xffff) {
         return p->jumpAnimId != 0xffff ? 0 : 0x20;
     }
-    FUN_00142040(((char *)p));
+    bullet_updateOutcode(((char *)p));
     callQueueB_flush(((char *)p));
     callQueueA_flush(((char *)p));
     actor_addToDrawQueue(((char *)p));

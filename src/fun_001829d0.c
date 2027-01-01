@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern void FUN_0017f860(Actor *p, unsigned short flags);
+extern void actor_recordLinkedPair(Actor *p, unsigned short flags);
 extern void FUN_00182d40(Actor *a, unsigned char on);
 
 /* FUN_001829d0 0x1829D0, 656 bytes */
@@ -70,9 +70,9 @@ void FUN_001829d0(Task *t)
     }
     if (p->branchEntryBits & 0xC0) {
         w = (p->branchEntryBits >> 6) << 2;
-        FUN_0017f860(p, w & 12);
+        actor_recordLinkedPair(p, w & 12);
     } else {
-        FUN_0017f860(p, 0);
+        actor_recordLinkedPair(p, 0);
     }
     if (p->branchEntryBits & 0x100) {
         p->posY = 672;

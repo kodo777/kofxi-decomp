@@ -1,6 +1,6 @@
 #include "symbols.h"
 extern int FUN_00128ef8(void);
-extern int FUN_00143620(void *o, int a);
+extern int actor_isOpponentWithinDistanceX(void *o, int a);
 #include "scene.h"
 #include "challenge.h"
 
@@ -62,7 +62,7 @@ int challenge_updateDummy(Obj *o)
         }
         return 0;
     case 3:
-        if (FUN_00143620(o, 40)) {
+        if (actor_isOpponentWithinDistanceX(o, 40)) {
             if (g_9bda70 & 0x7f) {
                 if (FUN_00128ef8() % 16 == 0) {
                     o->f23c |= 0x20000;

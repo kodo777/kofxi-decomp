@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00162070(void);
+extern void aft_ctrlTask(void);
 
 typedef struct {
     int   a;
@@ -19,7 +19,7 @@ extern char s_3dd410[];
 /* desc: creates the task named AFT CTRL and initialises its work */
 Task *aft_createCtrlTask(int unused, int val)
 {
-    Task *t = task_create(FUN_00162070, s_3dd410, 53, 912, unused);
+    Task *t = task_create(aft_ctrlTask, s_3dd410, 53, 912, unused);
     TaskData *d = t->work;
     d->a = val;
     d->b = 0;

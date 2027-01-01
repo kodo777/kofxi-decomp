@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "challenge.h"
 extern unsigned char pad_getHorizontalDirIndex(int a);
-extern int FUN_001684e0(char *a, int b, int c, int d);
+extern int actor_checkCommandList(char *a, int b, int c, int d);
 
 extern int g_362cd0[];
 extern int g_362d10[];
@@ -27,10 +27,10 @@ unsigned short actor_checkCommandsDefault(char *a)
     i = pad_getHorizontalDirIndex(f) & 0xFF;
     g = f & 0xFFFF;
     if (g & 1) {
-        return FUN_001684e0(a, g_362cd0[i & 0xFF], g_362d10[i & 0xFF], 0);
+        return actor_checkCommandList(a, g_362cd0[i & 0xFF], g_362d10[i & 0xFF], 0);
     } else if (g & 2) {
-        return FUN_001684e0(a, (int)s_362040, 5, 0);
+        return actor_checkCommandList(a, (int)s_362040, 5, 0);
     } else {
-        return FUN_001684e0(a, (int)s_361f50, 10, 0);
+        return actor_checkCommandList(a, (int)s_361f50, 10, 0);
     }
 }

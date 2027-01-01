@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00141b90(void *);
+extern void actor_resetScriptState(void *);
 #include "actor.h"
 #include "scene.h"
 
@@ -28,5 +28,5 @@ void actor_enterState12000ToolBack(int *arg)
     obj->flipFlags |= 0x3C;
     actor_resetBranchContactState(obj);
     fx_createToolBackTask(obj);
-    FUN_00141b90(obj);
+    actor_resetScriptState(obj);
 }

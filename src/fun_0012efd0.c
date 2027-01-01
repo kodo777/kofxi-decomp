@@ -13,7 +13,7 @@ extern short g_4121f0[];
 extern char g_411d20[];
 extern char g_411df0[];
 extern int side_getMemberActor(int a);
-extern unsigned char FUN_0012e830(unsigned short a, unsigned char b);
+extern unsigned char actor_getPaletteRowFlags(unsigned short a, unsigned char b);
 extern float math_fabsf(float x);
 
 #define U8(o) (*(unsigned char *)(self + (o)))
@@ -21,13 +21,15 @@ extern float math_fabsf(float x);
 #define S32(o) (*(int *)(self + (o)))
 #define TBL(s) (g_sides[((s) & 0xc) >> 2].member[((s) & 0x30) >> 4].m01)
 
-/* FUN_0012efd0 0x12EFD0, 1696 bytes
+/* actor_selectPalette 0x12EFD0, 1696 bytes
  * What decided it: the flag is the unsigned char 3rd parameter reused, tested as `if (a2)` (no andi) and set last in each case
  * (after s0/s6: fewer interferences, so it is coloured late and gets a2); the g_3dc1c0 table is const, so CW may load s3->b9
  * ahead of the store to 666. */
 #pragma push
 #pragma opt_repositioncode off
-char *FUN_0012efd0(char *self, char *out, unsigned char a2, unsigned char kind)
+/* desc: Returns the palette for a sprite layer from the actor's id, palette row and active colour effect, stepping animated
+ * effects and setting the added colour. */
+char *actor_selectPalette(char *self, char *out, unsigned char a2, unsigned char kind)
 {
     unsigned short s6;
     int s7 = 0;
@@ -75,7 +77,7 @@ char *FUN_0012efd0(char *self, char *out, unsigned char a2, unsigned char kind)
         s2 = (s2 & -256) | U8(228);
         s7 = 0xc00;
     }
-    r = FUN_0012e830(v, s1);
+    r = actor_getPaletteRowFlags(v, s1);
     bit = (r >> 7) & 1;
     switch (s2 & -256) {
     case 0x80000:

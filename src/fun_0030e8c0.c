@@ -201,12 +201,12 @@ extern void actor_resetDrawQueue(void);
 extern void gfx_clearSpriteGroupQueue(void);
 extern void actor_clearLinkedPairs(void);
 extern void FUN_0017dba0(void);
-extern void FUN_0012e930(void);
+extern void gfx_initSolidPalettes(void);
 extern void director_resetSlots(void);
 extern void fillFloatRamp(int c, int d, float a, float b);
 extern Task *task_create(void (*fn)(void), char *name, int a, int b, int c);
 extern void gfx_createSlideBoxPair(unsigned char idx, int arg);
-extern void FUN_0012f7f0(void);
+extern void gfx_initDepthRanks(void);
 extern int *aft_createCtrlTask(Task *t, int id);
 extern void side_initDirectorWork(void *a, int b);
 extern void actor_initCommonWork(int a, int b, Obj *p);
@@ -395,7 +395,7 @@ void FUN_0030e8d0(int arg)
     FUN_0017dba0();
     fx_resetScreenDimState_2();
     g_9ba1f8 = 0;
-    FUN_0012e930();
+    gfx_initSolidPalettes();
 
     for (i = 0; i < 4; i++) {
         p = &g_sides[i];
@@ -546,7 +546,7 @@ void FUN_0030e8d0(int arg)
             p->member[j].guardGauge = 112;
         }
     }
-    FUN_0012f7f0();
+    gfx_initDepthRanks();
 
     for (i = 0; i < 2; i++) {
         t = task_create(com_updateMemberControl, s_403628, i + 2, 2, 0);

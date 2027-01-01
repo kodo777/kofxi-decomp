@@ -42,10 +42,10 @@ typedef struct {
 } Padst171ff0;
 extern Padrec171ff0 g_padSlots[8];
 
-/* FUN_00171ff0 0x171FF0, 496 bytes */
-/* desc: Pad state of a port `back` frames ago from its 64-entry history: held, previous, pressed and released bits, presses of
- * the last two frames, or one of the other per-port values by `which`. */
-unsigned short FUN_00171ff0(int port, int which, int back)
+/* pad_getSlotBufferedInput 0x171FF0, 496 bytes */
+/* desc: Returns the requested input kind from a slot's second history ring a given number of entries back, or the number of
+ * buffered entries. */
+unsigned short pad_getSlotBufferedInput(int port, int which, int back)
 {
     Padst171ff0 st;
     unsigned short cur;

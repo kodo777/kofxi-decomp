@@ -17,10 +17,10 @@ extern Link17f860 g_9bb860[32];
 extern Actor *side_getMemberActor(unsigned int id);
 extern int actor_isTaskRefStale(Actor *a);
 
-/* FUN_0017f860 0x17F860, 512 bytes */
-/* desc: Records (or updates) the contact link of actor p with its contact and linked hit actors in the table of 32 at g_9bb860:
- * flags are replaced when bit 13 is set, else ORed in. */
-void FUN_0017f860(Actor *p, unsigned short fl)
+/* actor_recordLinkedPair 0x17F860, 512 bytes */
+/* desc: Adds the actor with its contact and linked hit actors to the linked pair table, or updates the flags of an existing
+ * record. */
+void actor_recordLinkedPair(Actor *p, unsigned short fl)
 {
     int i;
     int unused20;

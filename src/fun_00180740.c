@@ -33,7 +33,7 @@ short actor_checkKoDizzyGuardCrush(Actor *a)
             actor_initDefaultContact(a);
         }
         g_9b4088[actor_getOpponentSide(a->id) & 0xff].v = k;
-        FUN_0015c870(0x106, side_getOpponentPointTask(a->id), 0, k);
+        fx_runCommand(0x106, side_getOpponentPointTask(a->id), 0, k);
         FUN_0014e3f0(0x2ff, a);
         a->flags494 |= 0x10000;
         if (a->flags494 & 0xc00) {
@@ -104,7 +104,7 @@ short actor_checkKoDizzyGuardCrush(Actor *a)
         }
         a->branchMoveId = t;
         a->koDizzyCrushBits &= 0xdf;
-        FUN_0015c870(0x101, side_getMemberTask(a->id), a->s37c, a->s37e, a->b381, 1);
+        fx_runCommand(0x101, side_getMemberTask(a->id), a->s37c, a->s37e, a->b381, 1);
         return t;
     }
     return -1;

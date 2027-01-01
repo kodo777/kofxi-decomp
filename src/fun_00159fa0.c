@@ -6,7 +6,7 @@ extern char g_35e9d0[];
 extern char g_35e9d8[];
 extern Task *fx_createEffectTask(Task *, int, void *, int, int, int);
 extern int side_getOpponentPointTask(unsigned int);
-extern void FUN_0015c870(int, int, int, int);
+extern void fx_runCommand(int, int, int, int);
 
 /* FUN_00159fa0 0x159FA0, 432 bytes */
 Task *FUN_00159fa0(int kind, Task *t, short *arg)
@@ -39,7 +39,7 @@ Task *FUN_00159fa0(int kind, Task *t, short *arg)
                 q->fxScriptPtr = (unsigned char *)g_35e9d0;
                 o = side_getOpponentPointTask(r->id);
                 h = s / 2;
-                FUN_0015c870(0x35, o, h, 0);
+                fx_runCommand(0x35, o, h, 0);
             }
             break;
         case 0x37:

@@ -64,15 +64,16 @@ extern float gfx_nextLayerDepth(int fl, float f, int sel);
 extern float gfx_nextLayerDepth(float f, int fl, int sel);
 #define LAYER(fl, f, sel) gfx_nextLayerDepth(f, fl, sel)
 #endif
-extern int FUN_0012efd0(unsigned char *o, unsigned char *e, int a, int b);
+extern int actor_selectPalette(unsigned char *o, unsigned char *e, int a, int b);
 extern void actor_selectColorEffect(unsigned char *o);
 extern void FUN_0019f2c0(int a);
 extern void gfx_stepAlphaRamp(unsigned char *p);
 extern void FUN_001a0560(void);
 extern void gfx_queueSpriteWithOverlay(float a, float b, float c, short d, short e, int f, int g, int h, int i, int j, int k, char *l, Out *m, int n, int o, int p, int q);
 
-/* FUN_00173c20 0x173C20, 2512 bytes */
-void FUN_00173c20(unsigned char *o)
+/* actor_drawSpriteLayers 0x173C20, 2512 bytes */
+/* desc: Draws an actor's three sprite layers with position offsets, scale, depth, palette and blend mode. */
+void actor_drawSpriteLayers(unsigned char *o)
 {
     float fsel;
     float fx = *(float *)(o + 0x90);
@@ -187,7 +188,7 @@ void FUN_00173c20(unsigned char *o)
                 e->b17 = w >> 24;
                 a240 = (unsigned char)hi;
                 a224 = (unsigned char)(w >> 24);
-                r316 = FUN_0012efd0(o, (unsigned char *)e, o[0x298], *(unsigned short *)(o + 0x292));
+                r316 = actor_selectPalette(o, (unsigned char *)e, o[0x298], *(unsigned short *)(o + 0x292));
                 i288 = *(int *)(s6 + 0x28);
                 if (((unsigned char *)e)[0x1d] != 255)
                     s5 = ((unsigned char *)e)[0x1d];

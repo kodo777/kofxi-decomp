@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0017fdd0 0x17FDD0, 96 bytes */
-unsigned char FUN_0017fdd0(unsigned char *p, unsigned char k)
+/* actor_getGuardResult 0x17FDD0, 96 bytes */
+/* desc: Returns how a guard contact of kind 28 to 30 resolves against the attack's height: 0 hit, 1 standing, 2 crouching, 3 air. */
+unsigned char actor_getGuardResult(unsigned char *p, unsigned char k)
 {
     switch ((unsigned char)(k - 28)) {
     case 0:

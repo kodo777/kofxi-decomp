@@ -1,6 +1,6 @@
 #include "symbols.h"
-extern void FUN_00171810(int a, int b);
-extern int FUN_00171ff0(int a, int b, int c);
+extern void pad_resetSlot(int a, int b);
+extern int pad_getSlotBufferedInput(int a, int b, int c);
 #include "scene.h"
 #include "challenge.h"
 extern int actor_pollCmdSlots(char *a);
@@ -42,7 +42,7 @@ int actor_tryCommandMoves(char *a, int b)
     if ((r & 3) == 2) {
         s3 = 0;
     } else {
-        n = FUN_00171ff0(s7, 5, 0) & 0xFFFF;
+        n = pad_getSlotBufferedInput(s7, 5, 0) & 0xFFFF;
         for (i = 0; i < n; i++) {
             s3 = -1;
             p = actor_getCharCmdList(*(unsigned short *)(a + 0xEA), b);
@@ -89,8 +89,8 @@ int actor_tryCommandMoves(char *a, int b)
         actor_applyCmdStartEffects(a);
         actor_payCmdGaugeCost(a);
         *(unsigned char *)(a + 0x3E8) = *(unsigned char *)(a + 0x3C4);
-        if (*(unsigned int *)(a + 0x3B4) & 1) FUN_00171810(s7, 2);
-        FUN_00171810(s7, 4);
+        if (*(unsigned int *)(a + 0x3B4) & 1) pad_resetSlot(s7, 2);
+        pad_resetSlot(s7, 4);
         actor_clearSlot3B0(a, 0);
         actor_clearSlot3B0(a, 1);
         if (g_gameMode == 7) {

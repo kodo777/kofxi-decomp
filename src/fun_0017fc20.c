@@ -6,8 +6,10 @@ extern void actor_startPartnerAnim(char *p);
 extern char *side_getMemberExtraWork(int a, int b);
 extern void FUN_0014e3f0(int, int);
 
-/* FUN_0017fc20 0x17FC20, 432 bytes */
-void FUN_0017fc20(char *a0)
+/* actor_runMemberKoState 0x17FC20, 432 bytes */
+/* desc: Member state handler after a KO that starts the queued animation and, when the team has members left, the 60-frame blink
+ * countdown. */
+void actor_runMemberKoState(char *a0)
 {
     int s1;
     char *s0;

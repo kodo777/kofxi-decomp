@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00141b90(void *);
+extern void actor_resetScriptState(void *);
 #include "actor.h"
 
 extern int actor_getOpponentSide(int);
@@ -35,5 +35,5 @@ void actor_enterState2000Slot64(int *arg)
     } else {
         ((T4d4 *)o)->h /= 2;
     }
-    FUN_00141b90(o);
+    actor_resetScriptState(o);
 }

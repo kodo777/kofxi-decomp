@@ -119,7 +119,7 @@ extern void actor_resetDrawQueue(void);
 extern void gfx_clearSpriteGroupQueue(void);
 extern void actor_clearLinkedPairs(void);
 extern void FUN_0017dba0(void);
-extern void FUN_0012e930(void);
+extern void gfx_initSolidPalettes(void);
 extern void director_resetSlots(void);
 extern void fillFloatRamp(int c, int d, float a, float b);
 extern void director_setBattleDepthRamp(int c, int d, float a, float b);
@@ -130,7 +130,7 @@ extern void obj_applyWorldShiftAndClear(void), actor_runCollisionPass(void), act
 extern void com_updateMemberControl(void), side_ageH12Flags(void), actor_updatePartner(void), FUN_00141cf0(void);
 extern void gfx_createSlideBoxPair(unsigned char, int);
 extern int  versus_clampedDiff(int a);
-extern void FUN_0012f7f0(void);
+extern void gfx_initDepthRanks(void);
 extern int  aft_createCtrlTask(TaskRec *t, int id);
 extern void side_initDirectorWork(void *p, int side);
 extern void actor_initCommonWork(int id, int c, ActorI *a);
@@ -235,7 +235,7 @@ void scene_GamePlayFightSetup(int arg)
     FUN_0017dba0();
     fx_resetScreenDimState_2();
     g_9ba1f8 = 0;
-    FUN_0012e930();
+    gfx_initSolidPalettes();
 
     for (i = 0; i < 4; i++) {
         s = &g_sides[i];
@@ -351,7 +351,7 @@ void scene_GamePlayFightSetup(int arg)
             s->member[j].guardGauge = 112;
         }
     }
-    FUN_0012f7f0();
+    gfx_initDepthRanks();
 
     for (i = 0; i < 2; i++) {
         t = task_create(com_updateMemberControl, s_403628, i + 2, 2, 0);

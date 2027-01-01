@@ -10,7 +10,7 @@ extern Task *fx_createEffectTask(Task *, int, void *, int, int, int);
 
 /* fx_cmdSpawnIssueCode 0x158800, 176 bytes */
 /* desc: spawns the FUN_001586b0 task with a code built from two parameters */
-/* void in the original: FUN_0015c870 calls it through g_35e940 and writes through the v0 it leaves, which is
+/* void in the original: fx_runCommand calls it through g_35e940 and writes through the v0 it leaves, which is
    fx_createEffectTask's result on every path (nothing after the call writes v0); the port returns it */
 PORT_TYPE(Task *) fx_cmdSpawnIssueCode(int a0, Task *o, A158800 *a)
 {

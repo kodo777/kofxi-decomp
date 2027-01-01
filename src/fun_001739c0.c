@@ -1,6 +1,6 @@
 #include "symbols.h"
 /* 0x1A0560 */
-extern void FUN_00173c20(int *p);
+extern void actor_drawSpriteLayers(int *p);
 
 extern int fptodp(float f);                /* 0x1224C0 */
 extern void gfx_setDarkenLevelStub(int a);            /* 0x19F500 */
@@ -24,7 +24,7 @@ void actor_flushDrawQueue(void)
             gfx_setDarkenLevelStub(fptodp(*(float *)&g_9bd9c0));
             gfx_beginDarkenStub();
         }
-        FUN_00173c20(obj);
+        actor_drawSpriteLayers(obj);
         if (g_9bd9c8 & 2) {
             gfx_endDarkenStub();
         }

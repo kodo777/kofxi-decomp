@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00141b90(void *);
+extern void actor_resetScriptState(void *);
 #include "actor.h"
 
 extern int actor_getOpponentSide(int);
@@ -27,5 +27,5 @@ void actor_enterState2000Slot61(int *arg)
     stage_setSideFlag((o->id & 0xC) >> 2, 0);
     ((Row *)((char *)g_sides + 0x164))[(o->id & 0xC) >> 2].a[((o->id & 0x30) >> 4) * 0x20] = 0;
     ((Row *)((char *)g_sides + 0x165))[(o->id & 0xC) >> 2].a[((o->id & 0x30) >> 4) * 0x20] = 0;
-    FUN_00141b90(o);
+    actor_resetScriptState(o);
 }

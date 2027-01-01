@@ -21,20 +21,20 @@ typedef struct {
     unsigned char b12;
     int i14;
 } Spec1684e0;
-void FUN_00171810(int port, int mode);
-unsigned short FUN_00171ff0(int port, int which, int back);
+void pad_resetSlot(int port, int mode);
+unsigned short pad_getSlotBufferedInput(int port, int which, int back);
 unsigned char FUN_0018a8c0(Actor *o, int n);
 unsigned char side_getShiftTarget(Actor *o, int n);
 unsigned char FUN_0018ab50(Actor *o, int n);
 int FUN_0018acd0(Actor *o, int n);
 unsigned char FUN_0018e400(int n, int pl, unsigned short ch);
 unsigned char actor_isOpponentBeyondButtonRange(Actor *o, unsigned short b);
-unsigned short FUN_00168470(Actor *o, unsigned short m);
+unsigned short actor_getUnsealedMoveCancel(Actor *o, unsigned short m);
 
-/* FUN_001684e0 0x1684E0, 2048 bytes */
-/* desc: Scans the actor's command table (n entries) for the first command whose input, gauge cost and conditions hold at the
- * current frame; charges the gauges, sets the guard-cancel and shift results, and returns the command (or 0xFFFF). */
-int FUN_001684e0(Actor *o, Spec1684e0 *tbl, int n, int now)
+/* actor_checkCommandList 0x1684E0, 2048 bytes */
+/* desc: Scans a command list for the first entry whose input, gauge cost and conditions hold, charges the gauges and returns the
+ * move, or 0xFFFF. */
+int actor_checkCommandList(Actor *o, Spec1684e0 *tbl, int n, int now)
 {
     unsigned short a46;
     unsigned short a44;
@@ -67,17 +67,17 @@ int FUN_001684e0(Actor *o, Spec1684e0 *tbl, int n, int now)
     if (now) {
         cnt = 1;
     } else {
-        cnt = FUN_00171ff0(port, 5, 0);
+        cnt = pad_getSlotBufferedInput(port, 5, 0);
     }
     if (!(o->flags498 & 8192)) {
         o->flags498 &= ~0xC00;
     }
     for (j = 0; j < cnt; j++) {
         p = tbl;
-        a44 = FUN_00171ff0(port, 8, j) & 0x3F00;
-        a42 = FUN_00171ff0(port, 2, j) & 0x3F00;
-        a44 |= (unsigned char)FUN_00171ff0(port, 1, j);
-        a42 |= (unsigned char)FUN_00171ff0(port, 1, j);
+        a44 = pad_getSlotBufferedInput(port, 8, j) & 0x3F00;
+        a42 = pad_getSlotBufferedInput(port, 2, j) & 0x3F00;
+        a44 |= (unsigned char)pad_getSlotBufferedInput(port, 1, j);
+        a42 |= (unsigned char)pad_getSlotBufferedInput(port, 1, j);
         for (i = 0; i < n; i++) {
             if (p->i14 & 0x10000) {
                 a46 = a44;
@@ -161,7 +161,7 @@ int FUN_001684e0(Actor *o, Spec1684e0 *tbl, int n, int now)
                 if (g22 >= p->h0e) {
                     if ((a46 & p->h02) == p->h02) {
                         if (p->h02) {
-                            cur = FUN_00171ff0(port, 1, j) & 0x3F00;
+                            cur = pad_getSlotBufferedInput(port, 1, j) & 0x3F00;
                             mask = p->h04 | p->h02;
                             if (~mask & cur) {
                                 p++;
@@ -171,10 +171,10 @@ int FUN_001684e0(Actor *o, Spec1684e0 *tbl, int n, int now)
                         if (p->i14 & 0x40000) {
                             m = 1;
                         } else {
-                            m = FUN_00168470(o, p->h00);
+                            m = actor_getUnsealedMoveCancel(o, p->h00);
                         }
                         if (m) {
-                            FUN_00171810(port, p->b08);
+                            pad_resetSlot(port, p->b08);
                             o->stockGain0 -= p->h0c;
                             o->stockGain1 -= p->h10;
                             if (p->i14 & 4096) {

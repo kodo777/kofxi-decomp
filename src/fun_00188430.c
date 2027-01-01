@@ -13,7 +13,7 @@ short FUN_00188430(char *a0)
     if (*(int *)(a0 + 0x49c) & 0x08000100) {
         return -1;
     }
-    r = FUN_00169fa0((int)a0);
+    r = actor_checkTauntCommand((int)a0);
     if (r == 0xffff) {
         return -1;
     }

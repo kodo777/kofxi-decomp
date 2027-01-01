@@ -2,7 +2,7 @@
 #include "scene.h"
 
 extern void actor_setColorEffect(void *a, int b, int c);
-extern int FUN_00167e00(unsigned short a, unsigned char b, unsigned short c, unsigned short d, unsigned int e);
+extern int actor_getMoveCancelClass(unsigned short a, unsigned char b, unsigned short c, unsigned short d, unsigned int e);
 
 /* actor_applyCmdStartEffects 0x167F60, 336 bytes */
 /* desc: Applies colour effects and side or actor flags when a stored command starts. */
@@ -16,7 +16,7 @@ void actor_applyCmdStartEffects(char *a)
         if (*(unsigned short *)(a + 0x3be) & 0x180) {
             actor_setColorEffect(a, 1, 8);
         }
-        r = FUN_00167e00(*(unsigned short *)(a + 0xea), *(unsigned char *)(a + 0xf7),
+        r = actor_getMoveCancelClass(*(unsigned short *)(a + 0xea), *(unsigned char *)(a + 0xf7),
                          *(unsigned short *)(a + 0xec), s1, *(unsigned int *)(a + 0xf8)) & 0xff;
         if (r & 1) {
             g_sides[s0].flags0c |= 8;

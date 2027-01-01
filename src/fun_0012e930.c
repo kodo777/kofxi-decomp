@@ -4,9 +4,11 @@ extern int g_411d18;
 extern unsigned short g_411d20[];
 extern unsigned short g_35c258[];
 
-/* FUN_0012e930 0x12E930, 144 bytes: 16 copies of each of the 6 words of g_35c258 into g_411d20, the first with
+/* gfx_initSolidPalettes 0x12E930, 144 bytes: 16 copies of each of the 6 words of g_35c258 into g_411d20, the first with
  * bit 15 clear and the rest with it set */
-int FUN_0012e930(void)
+/* desc: Fills six 16-entry palettes at g_411d20 with one solid colour each (entry 0 without the 0x8000 bit) and clears the palette
+ * cycling pause flags. */
+int gfx_initSolidPalettes(void)
 {
     int i;
     int j;

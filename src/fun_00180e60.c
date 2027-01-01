@@ -4,16 +4,16 @@ extern void actor_clearColorEffect(void *p);
 extern void actor_resetMoveState(void *p);
 extern short actor_applyHitEntry(void *a, int b, unsigned char c, unsigned short *out);
 extern short actor_applyAttackEntry(void *a, int b, int c, unsigned short *out);
-extern void FUN_00180120(void *p);
+extern void actor_type2HitStub(void *p);
 extern void actor_handleChar26Contact(void *p, int f);
 extern void actor_applyContactStateOverride(void *p, int a, int b);
 extern void actor_clearContactRequests(void *p);
-extern void FUN_0017f860(void *p, int a);
+extern void actor_recordLinkedPair(void *p, int a);
 extern void side_recordHitBonus(void *p, int a);
-extern void FUN_0012fe90(unsigned a, int b);
+extern void gfx_setMemberDepthRank(unsigned a, int b);
 extern void side_setContactClass(char *p);
 extern void actor_resetContactState(void *p);
-extern void FUN_001800d0(void *p);
+extern void actor_markType2Contact(void *p);
 
 /* actor_checkContactType2 0x180E60, 640 bytes */
 /* desc: Handles contact requests of type 2 and returns the animation to start, or -1. */
@@ -47,7 +47,7 @@ short actor_checkContactType2(char *p)
             *(unsigned int *)(p + 0x530) |= 0x100000;
         *(short *)(p + 0x50c) = r;
         if (r != -1) {
-            FUN_00180120(p);
+            actor_type2HitStub(p);
             actor_handleChar26Contact(p, c);
         }
         *(unsigned int *)(p + 0x530) |= 1;
@@ -56,9 +56,9 @@ short actor_checkContactType2(char *p)
         actor_applyContactStateOverride(p, *(unsigned char *)(p + 0x57d), 0);
         actor_clearContactRequests(p);
         *(unsigned short *)(p + 0x534) = sp & ~0x40;
-        FUN_0017f860(p, *(unsigned short *)(p + 0x534));
+        actor_recordLinkedPair(p, *(unsigned short *)(p + 0x534));
         side_recordHitBonus(o, 1);
-        FUN_0012fe90(*(unsigned int *)(p + 0xdc), 1);
+        gfx_setMemberDepthRank(*(unsigned int *)(p + 0xdc), 1);
         *(unsigned char *)(p + 0x28a) = 0;
         return r;
     }
@@ -73,11 +73,11 @@ short actor_checkContactType2(char *p)
         actor_resetContactState(p);
         *(char **)(p + 0x518) = o;
         *(char **)(p + 0x51c) = o;
-        FUN_0012fe90(*(unsigned int *)(p + 0xdc), 0);
+        gfx_setMemberDepthRank(*(unsigned int *)(p + 0xdc), 0);
         *(unsigned char *)(p + 0x28a) = 0;
         r = actor_applyAttackEntry(p, 1, *(unsigned char *)(p + 0x368), &sp);
         if (r != -1) {
-            FUN_001800d0(p);
+            actor_markType2Contact(p);
             actor_retargetCmdSlots(p, (unsigned short)r);
         }
         *(unsigned char *)(p + 0x57e) = 0;

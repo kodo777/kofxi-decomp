@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00141b90(void *);
+extern void actor_resetScriptState(void *);
 
 extern void side_getMemberActor(int);
 extern char *side_getPointActor(int a);
@@ -20,7 +20,7 @@ void bullet_startPendingAnim(Actor *p)
     actor_getAnimScript(p->id, p->charId, p->animScriptSet);
     q[0x8b] |= 0x3f;
     p->flags270 &= 0x600;
-    FUN_00141b90(((char *)p));
+    actor_resetScriptState(((char *)p));
     p->prevAnimId = p->animId;
     p->animId = id;
     p->pendingAnimId = 0xffff;

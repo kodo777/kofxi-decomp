@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00141b90(void *);
+extern void actor_resetScriptState(void *);
 #include "actor.h"
 
 extern int actor_getOpponentSide(int);
@@ -20,5 +20,5 @@ void actor_enterState04000000(int *arg)
     i = actor_getOpponentSide(o->id) & 0xff;
     g_sides[i].b07 = 0;
     actor_resetBranchContactState(o, i);
-    FUN_00141b90(o);
+    actor_resetScriptState(o);
 }

@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00141b90(void *);
+extern void actor_resetScriptState(void *);
 #include "challenge.h"
 #include "actor.h"
 
@@ -40,5 +40,5 @@ void actor_enterState4000Slot93(int *arg)
         }
     }
     obj->shiftMemberIndex = 0xff;
-    FUN_00141b90(obj);
+    actor_resetScriptState(obj);
 }

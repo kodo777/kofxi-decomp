@@ -3,7 +3,7 @@
 extern volatile int g_363ca0[];
 extern void actor_requestSpriteAnim(unsigned short a, int *b);
 extern void actor_clearBranchCallbacks(Actor *p);
-extern void FUN_0017f860(void *p, unsigned short v);
+extern void actor_recordLinkedPair(void *p, unsigned short v);
 
 
 /* actor_loadBranchEntry 0x182330, 1296 bytes */
@@ -105,7 +105,7 @@ void actor_loadBranchEntry(Actor *p, int arg)
         if (p->branchEntryBits & 0xC0) {
             p->branchCondCount = n3;
             if (arg)
-                FUN_0017f860(p, (unsigned short)(((unsigned short)((p->branchEntryBits >> 6) << 2)) & 0xC));
+                actor_recordLinkedPair(p, (unsigned short)(((unsigned short)((p->branchEntryBits >> 6) << 2)) & 0xC));
         }
         if (p->branchEntryBits & 0x100)
             p->posY = 0x2A0;

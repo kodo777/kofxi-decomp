@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern int FUN_00168470(char *p, int a);
+extern int actor_getUnsealedMoveCancel(char *p, int a);
 #include "challenge.h"
 extern unsigned short pad_getSlotInput(int a, int b);
 extern signed char actor_isDirectionMoveBlocked(char *p);
@@ -44,6 +44,6 @@ long actor_checkDirectionMove(char *p)
     }
     s1 = (short)tbl[(unsigned short)v](p);
     if ((*(unsigned int *)(p + 0x48c) & 8) && !(a & 2)) s1 = 6;
-    s1 = FUN_00168470(p, (unsigned short)s1) ? s1 : -1;
+    s1 = actor_getUnsealedMoveCancel(p, (unsigned short)s1) ? s1 : -1;
     return s1;
 }
