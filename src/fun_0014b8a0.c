@@ -1,16 +1,12 @@
-/* shared declarations renamed out of the way: this unit keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define g_415d40 g_415d40_shared_h
 #include "symbols.h"
 /* the original's K&R-style declaration (no prototype), evidenced by call sites with 2 and 3 arguments (snd_pollBankLoad 0x14BB50
    passes a third); the definition's file had a prototype (snd_pollAfsRead passes an unsigned short without zero-extending it) */
 extern void snd_startAfsRead();
 extern int snd_pollAfsRead();        /* K&R-style too (an int file id passed as is) */
-#undef g_415d40
 
 extern char s_3dce00[], s_3dce20[], s_3dce38[];
 extern int g_415d08;
 extern unsigned char g_415d20;
-extern unsigned char g_415d40[];
 extern unsigned short g_35e180[];
 
 /* FUN_0014b8a0 0x14B8A0, 464 bytes */

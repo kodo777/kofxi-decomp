@@ -21,7 +21,7 @@ void snd_loadSideCharaBank(unsigned short a, unsigned char b)
     j = a;
     v = g_35e180[j];
     if (v != 0xffff) {
-        p = &g_415d40 + b;
+        p = &g_415d40[b];
         if (*p != j) {
             file_loadAfsSync(v, g_47b2c0[b]);
             debug_printf(s_3dce20, b, j, g_392090[j]);

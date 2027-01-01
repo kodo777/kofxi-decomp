@@ -5,5 +5,5 @@
 void snd_resetSideCharaBanks(void)
 {
     g_415d41 = 0xFF;
-    g_415d40 = 0xFF;
+    g_415d40[0] = 0xFF;
 }

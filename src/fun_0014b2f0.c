@@ -24,7 +24,7 @@ void snd_loadMemberBank(unsigned short a, int b, int c)
         unsigned short s = a;
         if (g_35e180[s] != 0xFFFF) {
             unsigned char k =((unsigned char)b >= 3);
-            unsigned char *p = &g_415d40 + k;
+            unsigned char *p = &g_415d40[k];
             if (*p != s) {
                 file_loadAfsSync(g_35e180[s], g_47b2c0[k]);
                 debug_printf(s_3dce20, cc, s, g_392090[s]);

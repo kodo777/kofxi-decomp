@@ -30,7 +30,7 @@ extern short g_415cca;                /* 0x415CCA */
 extern unsigned short g_415ccc;               /* 0x415CCC */
 extern unsigned short g_415cce;               /* 0x415CCE */
 extern char  g_415cd0;                /* 0x415CD0 */
-extern unsigned char  g_415d40;     /* 0x415D40 */
+extern unsigned char  g_415d40[];   /* 0x415D40: the character loaded in each member sound bank slot (0xFF: none) */
 extern unsigned char  g_415d41;       /* 0x415D41 */
 extern unsigned char  g_9bd9d0;       /* 0x9BD9D0, cleared on every scene change */
 extern char *g_9eb7d8;                /* 0x9EB7D8, base of offset table */

@@ -45,7 +45,7 @@ int FUN_0014b730(unsigned short a, int b, unsigned char fc)
   {
     return 0;
   }
-  (&g_415d40)[slot] = a;
+  g_415d40[slot] = a;
   debug_printf(s_3dce38);
   return 1;
 }

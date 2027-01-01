@@ -585,7 +585,7 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
             return -1;
         }
         for (k = 0; k < 2; k++) {
-            if ((&g_415d40)[k] == chr) {
+            if (g_415d40[k] == chr) {
                 goto fill4;
             }
         }
@@ -594,7 +594,7 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
     case 6:
         slot = obj->id & 0xC;
         for (k = 0; k < 2; k++) {
-            if ((&g_415d40)[k] == chr) {
+            if (g_415d40[k] == chr) {
                 goto fill4;
             }
         }
