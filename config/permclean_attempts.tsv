@@ -27,3 +27,4 @@
 0x145BB0	bullet_cmdSetHomingSpeed	2026-12-31	done	native-fight: ok; score 9 -> 0
 0x1877A0	actor_applyRecoverableHealthDelta	2026-12-31	done	native-fight: ok; score 9 -> 0
 0x20E990	FUN_0020e990	2027-01-01	failed	native-fight: FAILED
+0x161680	FUN_00161680	2027-01-01	failed	native-fight: FAILED
