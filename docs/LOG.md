@@ -2347,3 +2347,13 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   shared declaration is acceptable for snd_startAfsRead.
   Wave 1a with --only on the five pool ranges classified extern-OK without type errors: merged 0x352030-0x352210 (4 units) and
   0x3476E0-0x348250 (10 units); 0x34E1E0, 0x131170, 0x3392E0 fail to compile (types-first next).
+- 2027-01-01: 0x14B090-0x14BE50 (user-approved minimum range) types unified: debug_printf (0x1284A8, was FUN_001284a8, one variadic
+  declaration for 24 units), g_392090 (character names), g_47b2c0 / g_44f2c0 / g_415d48 (bank buffers and the free pointer),
+  g_415d40 (per-slot loaded character, an array), file_loadAfsSync shared; snd_startAfsRead and snd_pollAfsRead K&R-style in the
+  caller file (approved), the definitions' file with prototypes: the original shows both (a shared K&R declaration changes
+  0x14AD7C, a shared prototype 0x14B730). The merge then compiles but differs: snd_loadMemberBank (0x14B2F0) masks its first
+  parameter with 0xffff (an unsigned short parameter: an unsigned char one gives 0xff at 4 places), while its callers
+  snd_loadAllMemberBanks / snd_reloadAllMemberBanks (0x14B190, 0x14B240) only match with an (unsigned char, int, unsigned char)
+  prototype in scope (the definition's prototype reschedules them; K&R: 74% / 70%). One file cannot give both, though the
+  shared string pool puts 0x14B090 and 0x14B2F0 in one file. Open: C for the two callers that matches under the definition's
+  prototype (their current C may only match under the narrower one), or other evidence. Not merged.
