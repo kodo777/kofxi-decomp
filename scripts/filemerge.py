@@ -148,7 +148,12 @@ if '--no-strings' not in sys.argv:
     for s in sorted(set(re.findall(r'\bextern\s+(?:const\s+)?char\s+(s_[0-9a-f]{6})\s*\[\s*\]\s*;', '\n'.join(heads)))):
         x = int(s[2:], 16)
         if not users[x] or not all(START <= f < END for f in users[x]): continue     # used outside the range: stays extern
-        lit, e = cstring(x); lits[s] = lit; strs.append((x, e))
+        lit, e = cstring(x)
+        # CW aligns a literal of <= 4 bytes to 4, 5..16 bytes to 8: an 8-aligned short string with a free (zero) 4-aligned slot just
+        # before it was at least 5 bytes in the original, so it is padded with NULs to 5 (0x33C9C0's ">" at 0x404E68, 2027-01-01)
+        if e - x <= 4 and x % 8 == 0 and all(B(a) == 0 for a in range(x - 4, x)) and all(B(a) == 0 for a in range(e, x + 5)):
+            lit = lit[:-1] + '\\0' * (x + 5 - e) + '"'; e = x + 5
+        lits[s] = lit; strs.append((x, e))
 strs.sort()
 ranges = []
 # string pool check (2026-12-30): the pool must be exactly these strings, only zero padding between them. Non-zero bytes between
