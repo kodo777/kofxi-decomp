@@ -6,7 +6,10 @@ extern char g_3d9090[];
 
 /* net_drawRoomRowFrame 0x34E1E0, 208 bytes */
 /* desc: Draws the background sprites of one list row, brighter when selected. */
-void net_drawRoomRowFrame(void *a, void *b, int c)
+void net_drawRoomRowFrame(a, b, c)   /* K&R-style definition: no prototype for the callers (they pass int) */
+    void *a;
+    void *b;
+    int c;
 {
     if (c != 0) {
         FUN_0020e230(g_3d9090, 0x27, 0x38, b, 0x210, 0, a, 0, 0x80);
