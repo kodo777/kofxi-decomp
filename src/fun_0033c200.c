@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern void gfx_drawUiPart(char *, int, int);
+extern void gfx_drawUiPart(void *, int, int);
 extern char D_3D3158[];
 extern char D_3D3164[];
 extern char D_3D32E4[];

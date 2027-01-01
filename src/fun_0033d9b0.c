@@ -7,8 +7,8 @@ extern unsigned short g_1dde8a0;
 extern unsigned short g_3d33d0[];
 extern int g_1dde8b0;
 extern unsigned char g_1dde888;
-extern int pad_readButtons(int, int, int);
-extern int menu_moveCursorUpDown(int, int, int);
+extern unsigned short pad_readButtons(int, int, int);
+extern signed char menu_moveCursorUpDown(int, int, int);
 extern void FUN_0014e3f0(int, int);
 
 #define tbl ((signed char *)&g_1dde890)

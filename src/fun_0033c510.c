@@ -11,7 +11,7 @@ extern unsigned char g_9e9730;
 extern unsigned char g_1dde880;
 extern int g_3d2800[];
 extern char s_404b90[];
-extern short pad_readButtons(int, int, int);
+extern unsigned short pad_readButtons(int, int, int);   /* its results are tested as short below: that is what the code does */
 extern void FUN_0014e3f0(int, int);
 extern signed char menu_moveCursorUpDown(int, int, int);
 extern void pause_setPage(void *);
@@ -43,7 +43,7 @@ void pause_practiceMenuPage(void)
         g_1dde818 = g_1dde818 + 1;
         break;
     case 1:
-        if (!pad_readButtons(g_9e9730, 1, 0x6000)) {
+        if (!(short)pad_readButtons(g_9e9730, 1, 0x6000)) {
             G_CUR = menu_moveCursorUpDown((signed char)G_CUR, 9, (signed char)(g_9e9730 + 1));
         }
         if (menu_isButtonPressedNoDir(0x4000, (signed char)(g_9e9730 + 1))) {
@@ -93,7 +93,7 @@ void pause_practiceMenuPage(void)
         }
         break;
     case 2:
-        if (pad_readButtons(g_9e9730, 0, 0) & 0xa0) {
+        if ((short)pad_readButtons(g_9e9730, 0, 0) & 0xa0) {
             FUN_0014e3f0(0x125, 0);
             G_SEL = !G_SEL;
         } else if (menu_isButtonPressedNoDir(0x2000, (signed char)(g_9e9730 + 1)) && g_1dde818 == 2) {

@@ -8,8 +8,8 @@ extern char g_3d2f90[];
 extern char g_3d32fc[], g_3d3398[], g_3d3314[], g_3d3308[];
 extern unsigned char g_9e9730;
 extern int g_1dde8e0, g_1dde8b0, g_1dde864, g_1dde860;
-extern void gfx_drawUiPart(char *, int, int);
-extern void gfx_drawUiPartAlpha(char *, int, int, int);
+extern void gfx_drawUiPart(void *, int, int);
+extern void gfx_drawUiPartAlpha(void *, int, int, unsigned char);
 
 /* practice_menuOverlayTask 0x33C9C0, 720 bytes */
 #pragma push

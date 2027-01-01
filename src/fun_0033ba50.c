@@ -2,7 +2,7 @@
 
 extern unsigned char g_9e9730;
 extern short g_1dde8a8;
-extern char g_1dde888;
+extern unsigned char g_1dde888;
 extern unsigned short g_3d33f0[];
 extern int FUN_0033c3d0(int a);
 extern void pause_setPage(void *a);
