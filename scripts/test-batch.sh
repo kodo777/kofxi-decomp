@@ -43,6 +43,8 @@
 #   allempty   overnight.sh with every tier empty and time left on the cap -> permuter only until the cap (stub worker), no Claude call, exit 0
 #   mergecomments  merge tier with the real filemerge on two small units with comments of every kind -> merged, every comment kept above its
 #              function, MATCH; a merge that would drop a comment -> REFUSED, exit 2, units untouched
+#   mergekr    real filemerge with a K&R definition, a unit's #pragma push/pop, a PORT_UNIT_ guard and a known census row ->
+#              MATCH, no forward prototype, pragma stays with its function, guard and row renamed to the merged unit
 #   (every stub item log starts with the routine "sign-in ends between" warning: the usage-limit scenarios must still exit 7)
 # Exit status 0 only if every scenario behaved as listed.
 set -u
@@ -844,6 +846,82 @@ out=$(T python3 -I scripts/filemerge.py "$MCS" "$MCE" 2>&1); rc=$?
 [ -z "$(git status --porcelain)" ] && ok "units untouched after the refusal" || { bad "tree dirty after the rename refusal:"; dirty; }
 make -s split >/dev/null 2>&1
 fi
+fi
+
+# real filemerge on a pair with one definition made K&R-style (int/pointer parameters only: same code), a #pragma push/pop around
+# the second unit's function placed between its name line and the definition, a PORT_UNIT_ guard of the second unit in
+# port/include/port_protos.h and a known census row of it (synthetic, committed first) -> MATCH; the K&R function gets no forward
+# prototype; the pragma lines stay below the first unit's function (not in the merged file's head); the guard and the row name the
+# merged unit.
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; make -s split >/dev/null 2>&1
+KRP=$(python3 -I - <<'PY3'
+import re, os
+Q = {}
+for l in open('docs/QUEUE.md'):
+    c = [x.strip() for x in l.split('|')]
+    if len(c) > 9 and c[1].isdigit(): Q[int(c[2], 16)] = c[8]
+U = sorted((int(r[1], 16), int(r[2], 16), r[0], len(r)) for r in (l.split('\t') for l in open('config/cfiles.tsv').read().split('\n')) if len(r) >= 3 and r[1].startswith('0x'))
+DEF = re.compile(r'^(?!extern|typedef|#|static)([A-Za-z_][\w \*]*?\b)(\w+)\s*\(([^;{()]*)\)\s*\{', re.M)
+def small(s, e, u):
+    p = 'src/%s.c' % u
+    if not os.path.exists(p): return None
+    t = open(p).read()
+    if re.search(r'\bstatic\b|s_[0-9a-f]{6}|INCLUDE_ASM|asm_inc|#pragma|\bstruct\b|typedef|PORT_', t) or len(t) > 1500: return None
+    fs = [x for x in Q if s <= x < e]
+    if not fs or not all(Q[x] == 'matched' for x in fs): return None
+    ds = list(DEF.finditer(t))
+    return ds if len(ds) == 1 else None
+def kr(m):   # every parameter int, unsigned int or a pointer (promotion-stable: a K&R definition compiles the same)
+    ps = [p.strip() for p in m.group(3).split(',')]
+    return bool(ps) and ps != ['void'] and all(re.fullmatch(r'(?:(?:unsigned\s+)?int|(?:const\s+)?[A-Za-z_]\w*(?:\s+\w+)?\s*\*+)\s*\w+|(?:unsigned\s+)?int\s+\w+', p) and not re.search(r'\b(float|double|char|short)\b(?!\s*\*)', p) for p in ps)
+for a, b in zip(U, U[1:]):
+    if a[1] == b[0] and a[3] == 3 and b[3] == 3:
+        da, db = small(*a[:3]), small(*b[:3])
+        if da and db and (kr(da[0]) or kr(db[0])):
+            print('0x%x 0x%x %s %s %s' % (a[0], b[1], a[2], b[2], 'a' if kr(da[0]) else 'b')); break
+PY3
+)
+read -r KRS KRE KRA KRB KRW <<< "$KRP"
+echo "scenario mergekr (real filemerge: $KRA + $KRB, $KRS-$KRE, K&R definition in unit $KRW)"
+if [ -z "$KRW" ]; then bad "mergekr: no pair of small adjacent matched units with an int/pointer-parameter function found"; else
+python3 -I - "src/$KRA.c" "src/$KRB.c" "$KRW" <<'PY3'
+import re, sys
+a, b, w = sys.argv[1], sys.argv[2], sys.argv[3]
+DEF = re.compile(r'^(?!extern|typedef|#|static)([A-Za-z_][\w \*]*?\b)(\w+)\s*\(([^;{()]*)\)\s*\{', re.M)
+p = a if w == 'a' else b
+t = open(p).read(); m = DEF.search(t)
+ps = [x.strip() for x in m.group(3).split(',')]
+names = [re.search(r'(\w+)\s*$', x).group(1) for x in ps]
+t = t[:m.start()] + '%s%s(%s)   /* tbkr K&R-style */\n%s\n{' % (m.group(1), m.group(2), ', '.join(names), '\n'.join('    %s;' % x for x in ps)) + t[m.end():]
+open(p, 'w').write(t)
+t = open(b).read(); m = DEF.search(t)
+blk = re.search(r'(?:^[ \t]*/\*(?:[^*]|\*(?!/))*\*/[ \t]*\n)*\Z', t[:m.start()], re.M)   # the comment block above the function
+k = blk.start() + (t[blk.start():m.start()].find('*/\n') + 3 if blk.start() < m.start() else 0)   # after its first comment
+t = t[:k] + '#pragma push\n#pragma tbkr_noop on\n' + t[k:].rstrip('\n') + '\n#pragma pop\n'
+open(b, 'w').write(t)
+PY3
+
+KRN=$(grep -o '^[A-Za-z_][^(]*\b\w\+(.*tbkr K&R' "src/$KRA.c" "src/$KRB.c" | head -1 | sed 's/.*[ *]\(\w\+\)(.*/\1/')
+printf '#ifndef TBKR_GUARD\n#if defined(PORT_UNIT_%s) || defined(PORT_UNIT_%s)\n#endif\n#endif\n' "$KRA" "$KRB" >> port/include/port_protos.h
+printf 'src/%s.c\ttbkr_fn\tshort-call\ttbkr_callee\ttbkr synthetic row\n' "$KRB" >> config/passthrough_known.tsv
+make -s verify 2>/dev/null | grep -q 'MATCH: image is byte-identical' || bad "mergekr: fixture does not verify before the merge"
+git add "src/$KRA.c" "src/$KRB.c" port/include/port_protos.h config/passthrough_known.tsv; git commit -qm "test: K&R / pragma / guard fixture"
+out=$(T python3 -I scripts/filemerge.py "$KRS" "$KRE" 2>&1); rc=$?
+echo "$out" | sed 's/^/    | /' | cut -c1-200 | head -2
+[ "$rc" = 0 ] && echo "$out" | grep -q '^MATCH:' && ok "filemerge with a K&R definition and a unit's pragma: MATCH" || bad "mergekr: filemerge exit $rc"
+M="src/$KRA.c"
+[ -n "$KRN" ] && ! grep -qE "^[^/]*\b$KRN\s*\([^)]*\)\s*;" "$M" && ok "no forward prototype for the K&R function $KRN" || bad "mergekr: forward prototype of $KRN in $M (or no K&R function found: '$KRN')"
+python3 -I - "$M" <<'PY3' && ok "the pragma lines stay with the second unit's function (below the first)" || bad "mergekr: pragma hoisted into the head"
+import re, sys
+t = open(sys.argv[1]).read()
+end1 = t.find('\n}\n')   # the first function's closing brace (the fixture units have no struct: nothing else in column 0)
+p = t.find('#pragma push')
+sys.exit(0 if 0 < end1 < p and t.count('#pragma push') == 1 else 1)
+PY3
+grep -q "^#if defined(PORT_UNIT_$KRA)\$" port/include/port_protos.h && ! grep -q "PORT_UNIT_$KRB\b" port/include/port_protos.h && ok "port_protos.h guard renamed to the merged unit, deduplicated" || bad "mergekr: guard not renamed: $(grep -n 'PORT_UNIT_'"$KRA"'\|PORT_UNIT_'"$KRB" port/include/port_protos.h | head -2)"
+grep -qP "^src/$KRA\.c\ttbkr_fn\t" config/passthrough_known.tsv && ok "known census row follows the merge" || bad "mergekr: census row not renamed"
+make -s verify 2>/dev/null | grep -q 'MATCH: image is byte-identical' && ok "make verify MATCH after the K&R merge" || bad "make verify not MATCH after the K&R merge"
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; make -s split >/dev/null 2>&1
 fi
 
 fi  # merge
