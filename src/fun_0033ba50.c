@@ -551,6 +551,7 @@ void practice_menuOverlayTask(void *task)
             i++, e++, f++;
         } while (i < 9);
     }
+    /* ">" as 5 bytes: the original string is 8-aligned (docs/MWCC-LEARNINGS.md, string literal alignment) */
     menu_drawText(g_404a00[g_1dde8f0].x - 18, g_404a00[g_1dde8f0].y, ">\0\0\0", 0);
     practice_drawInputSequence(p, 0);
 }
