@@ -4,8 +4,6 @@ extern char s_3dce00[];
 extern char s_3dce20[];
 extern char s_3dce38[];
 extern unsigned short g_35e180[];
-extern char g_47b2c0[][0x46000];
-extern void file_loadAfsSync(unsigned short, void *);
 
 /* snd_loadSideCharaBank 0x14B090, 256 bytes */
 /* desc: Loads a character's per-side sound bank into the side's buffer if it is not already there. */

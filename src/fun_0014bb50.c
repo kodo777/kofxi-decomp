@@ -1,8 +1,9 @@
 #include "symbols.h"
-
+/* the original's K&R-style declaration (no prototype), evidenced by call sites with 2 and 3 arguments (snd_pollBankLoad 0x14BB50
+   passes a third); the definition's file had a prototype (snd_pollAfsRead passes an unsigned short without zero-extending it) */
 extern void snd_startAfsRead();
-extern int snd_pollAfsRead();
-extern void FUN_0044f2c0();
+extern int snd_pollAfsRead();        /* K&R-style too (an int file id passed as is) */
+
 extern char s_3dce38[];
 extern int g_415d08;
 extern int g_415d38;
@@ -33,7 +34,7 @@ int snd_pollBankLoad(unsigned char a, unsigned char b)
             return 1;
         }
         g_415d38 = g_3923d0[idx];
-        snd_startAfsRead(g_35e200[idx], FUN_0044f2c0, g_3923d0[idx]);
+        snd_startAfsRead(g_35e200[idx], g_44f2c0, g_3923d0[idx]);
         return 0;
     } else {
         if (snd_pollAfsRead(0, 0) == 0) {

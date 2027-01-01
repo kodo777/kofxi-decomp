@@ -7,7 +7,7 @@ extern int g_415d08;
 
 /* snd_startAfsRead 0x14ACB0, 112 bytes */
 /* desc: Opens an AFS file by id and starts an asynchronous read of it into the given buffer. */
-void snd_startAfsRead(unsigned short a, int b)
+void snd_startAfsRead(unsigned short a, void *b)
 {
     int s;
 

@@ -28,7 +28,6 @@ extern char g_92e700[];
 extern char g_8fe500[];
 extern char g_87eb00[];
 extern void snd_vsyncCallback(void);
-extern void file_loadAfsSync(int, void *);
 extern void FUN_00119288();
 extern void FUN_001b3fa8(void);
 extern void FUN_001b40f0(void);

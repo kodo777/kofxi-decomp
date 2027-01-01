@@ -8,7 +8,6 @@ extern unsigned char  g_9cb269;
 extern char s_3dceb0[];
 extern char s_3dce38[];
 extern void FUN_005072c0(void);
-extern void file_loadAfsSync(int, void (*)(void));
 
 /* snd_loadBank 0x14BC30, 224 bytes */
 /* desc: loads a sound bank if not current and prints "SOUND : [%02X] %s AcxReadStart" */

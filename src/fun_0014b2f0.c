@@ -2,12 +2,9 @@
 
 extern unsigned char g_415d80[];
 extern unsigned long long g_415d50[];
-extern int g_415d48;
 extern unsigned short g_35e180[];
 extern unsigned short g_35e110[];
-extern char g_47b2c0[];
 extern char s_3dce00[], s_3dce20[], s_3dce38[], s_3dce50[], s_3dce80[];
-extern unsigned long file_loadAfsSync(unsigned short a, int b);
 
 /* snd_loadMemberBank 0x14B2F0, 544 bytes */
 /* desc: Loads one member's character sound bank synchronously, reusing a bank already loaded for the same character. */
@@ -29,7 +26,7 @@ void snd_loadMemberBank(unsigned short a, int b, int c)
             unsigned char k =((unsigned char)b >= 3);
             unsigned char *p = &g_415d40 + k;
             if (*p != s) {
-                file_loadAfsSync(g_35e180[s], (int)(g_47b2c0 + k * 0x46000));
+                file_loadAfsSync(g_35e180[s], g_47b2c0[k]);
                 debug_printf(s_3dce20, cc, s, g_392090[s]);
                 *p = a;
                 debug_printf(s_3dce38);

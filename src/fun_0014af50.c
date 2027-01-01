@@ -1,7 +1,6 @@
 #include "symbols.h"
 
 extern int g_415d08;
-extern int g_415d48;
 extern unsigned long long g_415d50, g_415d58, g_415d60, g_415d68, g_415d70, g_415d78;
 extern unsigned char g_415d80, g_415d81, g_415d82, g_415d83, g_415d84, g_415d85;
 extern void FUN_005072c0();
@@ -17,7 +16,7 @@ void snd_resetMemberBanks(void)
         FUN_001b04a0(g_415d08);
         g_415d08 = 0;
     }
-    g_415d48 = (int)FUN_005072c0;
+    g_415d48 = (char *)FUN_005072c0;
     v = (unsigned int)(int)FUN_005072c0;
     g_415d80 = 0xFF;
     g_415d50 = v;

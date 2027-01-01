@@ -1,7 +1,7 @@
 #include "symbols.h"
 extern int FUN_001b1328();
 extern int FUN_001b12c0();
-extern void snd_startAfsRead(unsigned short, int);
+extern void snd_startAfsRead(unsigned short file, void *buf);
 extern int g_415d08;
 extern int g_415d00;
 extern int FUN_001b0348();
@@ -16,7 +16,7 @@ extern void FUN_001010b8();
 /* snd_pollAfsRead 0x14AD20, 208 bytes */
 /* desc: Polls the pending ADX file read, restarting it on a read error, and returns 1 after recording the result and closing the
  * handle. */
-int snd_pollAfsRead(unsigned short a, int b)
+int snd_pollAfsRead(unsigned short a, void *b)
 {
     int r = FUN_001b1328(g_415d08);
 
@@ -38,7 +38,7 @@ int snd_pollAfsRead(unsigned short a, int b)
 }
 /* file_loadAfsSync 0x14ADF0, 352 bytes */
 /* desc: blocking ADXF read of an AFS file id with retry on "ADXF_ReadNw Read Err"; returns the sector-rounded size */
-unsigned long file_loadAfsSync(unsigned short a, int b)
+unsigned long file_loadAfsSync(unsigned short a, void *b)
 {
     int h;
     int s;

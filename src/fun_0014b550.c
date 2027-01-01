@@ -1,14 +1,15 @@
 #include "symbols.h"
+/* the original's K&R-style declaration (no prototype), evidenced by call sites with 2 and 3 arguments (snd_pollBankLoad 0x14BB50
+   passes a third); the definition's file had a prototype (snd_pollAfsRead passes an unsigned short without zero-extending it) */
+extern void snd_startAfsRead();
+extern int snd_pollAfsRead();        /* K&R-style too (an int file id passed as is) */
 
 extern int g_415d08;
 extern int g_415d00;
-extern int g_415d48;
 extern unsigned long long g_415d50[];
 extern unsigned char g_415d80[];
 extern unsigned short g_35e110[];
 extern char s_3dce00[], s_3dce20[], s_3dce38[], s_3dce50[];
-extern void snd_startAfsRead(unsigned short, int);
-extern int snd_pollAfsRead(unsigned short, int);
 
 /* snd_pollMemberBankLoad 0x14B550, 480 bytes */
 /* desc: Asynchronously loads one member's character sound bank, reusing a loaded one, and returns 1 when finished. */

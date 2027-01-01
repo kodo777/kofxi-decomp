@@ -41,12 +41,10 @@ extern int g_87eac8;
 extern int g_87ead0;
 extern unsigned char g_87ead8;
 extern int g_87eae0;
-extern char g_47b2c0[][0x46000];
 extern char s_3dcfd0[];
 extern char s_3dd000[];
 extern char s_3dd020[];
 extern char s_3dd040[];
-extern void FUN_0044f2c0(void);
 extern void FUN_0081c2c0(void);
 extern void FUN_00886cc0(void);
 
@@ -359,7 +357,7 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
         FUN_001b4a30(g_slots[slot].f4, (unsigned char)g_slots[slot].pad4154);
         FUN_001b9d68(g_slots[slot].f4, 0, g_slots[slot].f4150);
         FUN_001b4a30(g_slots[slot].f4, (unsigned char)g_slots[slot].pad4154);
-        FUN_001bc260(g_slots[slot].f4, FUN_0044f2c0, sid);
+        FUN_001bc260(g_slots[slot].f4, g_44f2c0, sid);
         g_slots[slot].f4140 = (int)obj;
         if (obj != 0) {
             switch (stageFlag) {
@@ -760,7 +758,7 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
         FUN_001b4a30(g_slots[slot].f4, e->b6 & 1);
         FUN_001b9d68(g_slots[slot].f4, 0, e->b7);
         FUN_001b4a30(g_slots[slot].f4, e->b6 & 1);
-        FUN_001bc260(g_slots[slot].f4, FUN_0044f2c0, sid);
+        FUN_001bc260(g_slots[slot].f4, g_44f2c0, sid);
         g_slots[slot].f4140 = (int)obj;
         if (obj != 0) {
             if (code & 0x20000000) {

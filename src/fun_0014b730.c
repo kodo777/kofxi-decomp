@@ -1,11 +1,12 @@
 #include "symbols.h"
+/* the original's K&R-style declaration (no prototype), evidenced by call sites with 2 and 3 arguments (snd_pollBankLoad 0x14BB50
+   passes a third); the definition's file had a prototype (snd_pollAfsRead passes an unsigned short without zero-extending it) */
+extern void snd_startAfsRead();
+extern int snd_pollAfsRead();        /* K&R-style too (an int file id passed as is) */
 
 extern char s_3dce00[], s_3dce20[], s_3dce38[];
 extern unsigned short g_35e180[];
-extern char g_47b2c0[];
 extern int g_415d08;
-extern int snd_startAfsRead(int, char *);
-extern int snd_pollAfsRead(int, char *);
 
 /* FUN_0014b730 0x14B730, 368 bytes */
 /* permclean: removed the new_var[2] aliases (now file and fc itself), the empty statement and the redundant casts of a;
@@ -35,12 +36,12 @@ int FUN_0014b730(unsigned short a, int b, unsigned char fc)
   second = (unsigned char) b >= 3;
   if (g_415d08 == 0)
   {
-    snd_startAfsRead(file, g_47b2c0 + second * 0x46000);
+    snd_startAfsRead(file, g_47b2c0[second]);
     debug_printf(s_3dce20, fc, a, g_392090[a]);
     return 0;
   }
   slot = second; /* the int copy puts the slot in s0 and is masked only once */
-  if (snd_pollAfsRead(file, g_47b2c0 + slot * 0x46000) == 0)
+  if (snd_pollAfsRead(file, g_47b2c0[slot]) == 0)
   {
     return 0;
   }
