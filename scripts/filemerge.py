@@ -130,7 +130,9 @@ for p in srcs:
     m = re.search(r'^(?!extern|typedef|#)(?:PORT_TYPE\(\w+\)\s*\**\s*\w+|[A-Za-z_][\w \*]*\b\w+)\s*\([^;{]*\)(?:\s*(?:/\*(?:[^*]|\*(?!/))*\*/|[A-Za-z_][\w \*,\[\]]*;))*\s*\{', t, re.M)   # PORT_TYPE(t): include/port.h
     if not m: die('no function definition found in ' + p)
     # the comment block directly above the first function (its name line, its desc, over one or several lines) goes with the body
-    blk = re.search(r'(?:^[ \t]*/\*(?:[^*]|\*(?!/))*\*/[ \t]*\n)*\Z', t[:m.start()], re.M)
+    # and so do #pragma lines among those comments or directly above it (a unit's `#pragma push` / setting for its first
+    # function: in the head they would reach every function of the merged file, 2027-01-01)
+    blk = re.search(r'(?:^[ \t]*(?:/\*(?:[^*]|\*(?!/))*\*/|#pragma\b[^\n]*)[ \t]*\n)*\Z', t[:m.start()], re.M)
     head, body = t[:blk.start()], t[blk.start():]
     for l in statements(head):
         for d in split_decl(l):
