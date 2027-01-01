@@ -71,7 +71,7 @@ import fnstat as F
 
 ROOT = F.ROOT
 DEF = re.compile(r'^([A-Za-z_][\w \t\*]*?)\s*\b(\w+)\s*\(([^;{)]*)\)\s*\{', re.M)
-KR = re.compile(r'^([A-Za-z_][\w \t\*]*?)\s*\b(\w+)\s*\(\s*([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*\)\s*\n((?:[^;{}\n]*;\s*\n)+)\{', re.M)
+KR = re.compile(r'^([A-Za-z_][\w \t\*]*?)\s*\b(\w+)\s*\(\s*([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*\)[ \t]*(?:/\*(?:[^*\n]|\*(?!/))*\*/[ \t]*)?\n((?:[^;{}\n]*;\s*\n)+)\{', re.M)   # (a comment may follow the ')')
 
 def defs_in(path):
     """[(name, ret, params, body text)] for the function definitions of a unit (top-level: the body ends at a '}' in column 0)"""
