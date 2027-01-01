@@ -348,7 +348,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 336 | 0x34a090 | net_listSelectRestoreCursor | 32 | leaf | - |  | matched | done before the queue existed |
 | 337 | 0x12e8c0 | actor_getColorSlotBase | 48 | leaf | - |  | matched | src/fun_0012e8c0.c |
 | 338 | 0x12e8f0 | actor_initColorEffectState | 48 | leaf | - |  | matched | src/fun_0012e8f0.c |
-| 339 | 0x13d510 | com_getScriptOpIndex | 48 | leaf | rodata1 |  | matched | src/fun_0013d510.c |
+| 339 | 0x13d510 | com_getScriptOpIndex | 48 | leaf | rodata1 |  | matched | src/fun_0013c980.c |
 | 340 | 0x13e170 | com_getDifficulty | 48 | leaf | - |  | matched | src/fun_0013e170.c |
 | 341 | 0x13e1a0 | com_getSkillStep | 48 | leaf | - |  | matched | src/fun_0013e1a0.c |
 | 342 | 0x13e1d0 | com_getThreatRangeLimit | 48 | leaf | rodata1 |  | matched | src/fun_0013e1d0.c |
@@ -493,7 +493,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 481 | 0x3542b0 | challenge_isFlag8000Set | 64 | leaf | - |  | matched | src/fun_003542b0.c |
 | 482 | 0x357ec0 | unlock_queueFlag | 64 | leaf | - |  | matched | src/fun_00357ec0.c |
 | 483 | 0x12ef50 | actor_setColorEffectByPriority | 80 | leaf | rodata1 |  | matched | src/fun_0012ef50.c |
-| 484 | 0x13d4c0 | com_getScriptOpGroup | 80 | leaf | rodata1 |  | matched | src/fun_0013d4c0.c |
+| 484 | 0x13d4c0 | com_getScriptOpGroup | 80 | leaf | rodata1 |  | matched | src/fun_0013c980.c |
 | 485 | 0x141230 | com_checkTimedOpDone | 80 | leaf | - |  | matched | src/fun_00141230.c |
 | 486 | 0x1476c0 | bullet_cmdSetSpawnArea | 80 | leaf | - |  | matched | src/fun_001476c0.c |
 | 487 | 0x147710 | bullet_cmdSetSpawnArea_2 | 80 | leaf | - |  | matched | src/fun_00147710.c |
@@ -554,7 +554,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 542 | 0x336e50 | practice_findOptionIndex | 80 | leaf | - |  | matched | src/fun_00336e50.c |
 | 543 | 0x12f960 | gfx_resetDepthCounters | 96 | leaf | - |  | matched | src/fun_0012f960.c |
 | 544 | 0x13bc90 | com_resetScriptState | 96 | leaf | - |  | matched | src/fun_0013bc90.c |
-| 545 | 0x13d860 | com_getTimeRank | 96 | leaf | - |  | matched | src/fun_0013d860.c |
+| 545 | 0x13d860 | com_getTimeRank | 96 | leaf | - |  | matched | src/fun_0013c980.c |
 | 546 | 0x14d9e0 | snd_resolveSeGroup2From2A | 96 | leaf | - |  | matched | src/fun_0014d9e0.c |
 | 547 | 0x1527b0 | stage_setEnabled | 96 | leaf | - |  | matched | src/fun_001527b0.c |
 | 548 | 0x1609e0 | actor_vecClearAxis | 96 | leaf | - |  | matched | done before the queue existed |
@@ -1353,7 +1353,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1341 | 0x130130 | scene_AttractRankingExit | 80 | rest | calls4 | scene_AttractRankingRelease scene_resetAttractState scene_re | matched | src/fun_00130130.c |
 | 1342 | 0x139560 | scene_OrderSelectWaitExit | 80 | rest | calls1 | scene_change | matched | src/fun_00139560.c |
 | 1343 | 0x13afc0 | scene_OrderSelectDebugLoop | 80 | rest | calls3 | scene_change pad_getSlotInput scene_debugStageSelect | matched | src/fun_0013afc0.c |
-| 1344 | 0x13cee0 | com_applyInput | 80 | rest | calls2 | pad_feedSlotCommand actor_getPadSlot | matched | src/fun_0013cee0.c |
+| 1344 | 0x13cee0 | com_applyInput | 80 | rest | calls2 | pad_feedSlotCommand actor_getPadSlot | matched | src/fun_0013c980.c |
 | 1345 | 0x13e4f0 | com_getGuardDecisionTime | 80 | rest | calls1 | com_getDecisionTable | matched | src/fun_0013e1d0.c |
 | 1346 | 0x141ca0 | FUN_00141ca0 | 80 | rest | calls1 | actor_getCharMoveTable | matched | src/fun_00141ca0.c |
 | 1347 | 0x142270 | actor_getOwnerActor | 80 | rest | calls2 | side_getExtraTaskByIndex side_getMemberActor | matched | src/fun_00142270.c |
@@ -1498,7 +1498,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1486 | 0x13c470 | com_rollProjectileReaction | 96 | rest | calls2 | com_rollDecision side_getPointActor | matched | src/fun_0013c470.c |
 | 1487 | 0x13c4d0 | com_rollProjectileRetry | 96 | rest | calls2 | com_rollDecision side_getPointActor | matched | src/fun_0013c4d0.c |
 | 1488 | 0x13c6f0 | com_trySpecialStateCommand | 96 | rest | calls3 | com_rollDecision 0016a6b0 side_getPointActor | matched | src/fun_0013c6f0.c |
-| 1489 | 0x13d780 | com_getHealthRank | 96 | rest | calls1 | actor_getHealth | matched | src/fun_0013d780.c |
+| 1489 | 0x13d780 | com_getHealthRank | 96 | rest | calls1 | actor_getHealth | matched | src/fun_0013c980.c |
 | 1490 | 0x13e6f0 | com_getMatchupLevelBonus | 96 | rest | calls1 | com_getCommonParamTable | matched | src/fun_0013e6f0.c |
 | 1491 | 0x13e7f0 | com_canShiftToPartner | 96 | rest | calls2 | side_getShiftTarget 0018ab50 | matched | src/fun_0013e7f0.c |
 | 1492 | 0x13e850 | com_hasShiftPartner | 96 | rest | calls1 | 0018a8c0 | matched | src/fun_0013e850.c |
@@ -1614,8 +1614,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1602 | 0x13c530 | com_chooseGuardCancel | 112 | rest | calls2 | com_rollDecision com_pickWeightedChoice | matched | src/fun_0013c530.c |
 | 1603 | 0x13c790 | com_tryRecoveryRollDir4 | 112 | rest | calls4 | com_rollDecision pad_feedSlotCommand actor_getPadSlot side_g | matched | src/fun_0013c790.c |
 | 1604 | 0x13c800 | com_tryRecoveryRollDir8 | 112 | rest | calls4 | com_rollDecision pad_feedSlotCommand actor_getPadSlot side_g | matched | src/fun_0013c800.c |
-| 1605 | 0x13cd10 | com_checkScriptOpDone | 112 | rest | calls2 | com_getScriptOpGroup com_getScriptOpIndex | matched | src/fun_0013cd10.c |
-| 1606 | 0x13cf30 | com_doGuardCancel | 112 | rest | calls1 | com_startComboOp | matched | src/fun_0013cf30.c |
+| 1605 | 0x13cd10 | com_checkScriptOpDone | 112 | rest | calls2 | com_getScriptOpGroup com_getScriptOpIndex | matched | src/fun_0013c980.c |
+| 1606 | 0x13cf30 | com_doGuardCancel | 112 | rest | calls1 | com_startComboOp | matched | src/fun_0013c980.c |
 | 1607 | 0x1450c0 | bullet_cmdSetOwnerByteF7 | 112 | rest | calls1 | actor_getOwnerActor | matched | src/fun_001450c0.c |
 | 1608 | 0x145330 | bullet_cmdJumpIfVar | 112 | rest | calls2 | actor_requestScriptJump math_compareOp | matched | src/fun_00145330.c |
 | 1609 | 0x145890 | bullet_cmdJumpIfOwnerFlags281 | 112 | rest | calls2 | actor_getOwnerActor actor_requestScriptJump | matched | src/fun_00145890.c |
@@ -1723,8 +1723,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1711 | 0x1370b0 | scene_LeaderSelectRelease | 128 | rest | calls6 | slots_resetGlobals slots_releaseAll task_initPool file_freeL | matched | src/fun_001370b0.c |
 | 1712 | 0x13c3f0 | com_forceGuard | 128 | rest | calls3 | com_updateRangeZone com_applyGuardInput side_getPointActor | matched | src/fun_0013c3f0.c |
 | 1713 | 0x13c670 | com_tryRandomDirection | 128 | rest | calls4,fpu | com_rollDecision pad_feedSlotCommand actor_getPadSlot rand_u | matched | src/fun_0013c670.c |
-| 1714 | 0x13cc90 | com_startScriptOp | 128 | rest | calls2 | com_getScriptOpGroup com_getScriptOpIndex | matched | src/fun_0013cc90.c |
-| 1715 | 0x13d7e0 | com_getHealthCompareRank | 128 | rest | calls2 | side_getPointActor actor_getHealth | matched | src/fun_0013d7e0.c |
+| 1714 | 0x13cc90 | com_startScriptOp | 128 | rest | calls2 | com_getScriptOpGroup com_getScriptOpIndex | matched | src/fun_0013c980.c |
+| 1715 | 0x13d7e0 | com_getHealthCompareRank | 128 | rest | calls2 | side_getPointActor actor_getHealth | matched | src/fun_0013c980.c |
 | 1716 | 0x13e0f0 | com_getScriptOpMoveDirection | 128 | rest | calls2 | com_getScriptOpIndex com_isScriptOpInGroup | matched | src/fun_0013e0f0.c |
 | 1717 | 0x13e200 | com_rollDecision | 128 | rest | calls2,fpu | com_getDecisionTable rand_unitFloat | matched | src/fun_0013e1d0.c |
 | 1718 | 0x13f600 | com_updateScriptWait | 128 | rest | calls1 | com_getScriptWaitFrames | matched | src/fun_0013f600.c |
@@ -1823,8 +1823,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1811 | 0x3519c0 | net_recvWinStreakLoop | 128 | rest | calls3 | 002099d0 002ed2f0 net_tickTimeout | matched | src/fun_003519c0.c |
 | 1812 | 0x3582d0 | scene_NewChallengerAllUnlockedWait | 128 | rest | calls3 | scene_change scene_setNext pool_freeBlockCoalesce | matched | src/fun_003582d0.c |
 | 1813 | 0x12e830 | FUN_0012e830 | 144 | rest | calls1 | actor_getCharBattleTable | matched | src/fun_0012e830.c |
-| 1814 | 0x13d0c0 | com_holdGuard | 144 | rest | calls2 | com_applyGuardInput side_getPointActor | matched | src/fun_0013d0c0.c |
-| 1815 | 0x13d2d0 | com_stepCounterRoll | 144 | rest | calls2 | com_getThreatRangeBand com_startComboOp | matched | src/fun_0013d2d0.c |
+| 1814 | 0x13d0c0 | com_holdGuard | 144 | rest | calls2 | com_applyGuardInput side_getPointActor | matched | src/fun_0013c980.c |
+| 1815 | 0x13d2d0 | com_stepCounterRoll | 144 | rest | calls2 | com_getThreatRangeBand com_startComboOp | matched | src/fun_0013c980.c |
 | 1816 | 0x13dc70 | com_getSituationIndex | 144 | rest | calls2 | com_isMemberAttackInRange side_getPointActor | matched | src/fun_0013dc70.c |
 | 1817 | 0x13fa60 | com_startStanceOp | 144 | rest | calls2 | pad_feedSlotCommand actor_getPadSlot | matched | src/fun_0013fa60.c |
 | 1818 | 0x142040 | FUN_00142040 | 144 | rest | calls3 | stage_outcodeFar stage_outcode cam_outcode | matched | src/fun_00142040.c |
@@ -1897,8 +1897,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1885 | 0x20ed00 | FUN_0020ed00 | 152 | rest | calls2,rodata2 | 00225f58 00225fd8 | gcc-unit | GCC-built library code (network lobby SDK: rodata strings 'gssLobbyInit', 'Server[%d][%d]'), first function of the library region 0x20ED00-0x2FDFA0; sd s-reg saves (1 of 1946 matched CW functions, 62% of lib), lui t5-t7 temps (0% CW, 7% lib); 16-aligned only as the first function of its object (docs/CLASSIFICATION.md) / was parked: parked after batch 20261105-064500 / batch note: best 57.9%: target is not CW output (sd s0/ra saves, sll/sra 24 char extend, args kept in t0/t1, 0x20 frame) - looks like Sony GCC library code (neighbours 0x20ED98/0x20F1F8 are libs); CW emits sq/dsll32. Tried char params, int params+signed char locals, non-variadic 6-arg prototype. |
 | 1886 | 0x12fdf0 | FUN_0012fdf0 | 160 | rest | calls1 | 0012fe90 | matched | src/fun_0012fdf0.c |
 | 1887 | 0x13b1f0 | menu_shuffleBytes | 160 | rest | calls1 | 00128ef8 | matched | src/fun_0013b1f0.c |
-| 1888 | 0x13cd80 | com_setGuardTarget | 160 | rest | calls1,rodata1 | side_getPointActor | matched | src/fun_0013cd80.c |
-| 1889 | 0x13d420 | com_startProjectileResponse | 160 | rest | calls3 | com_pickWeightedChoice com_applyGuardInput com_startComboOp | matched | src/fun_0013d420.c |
+| 1888 | 0x13cd80 | com_setGuardTarget | 160 | rest | calls1,rodata1 | side_getPointActor | matched | src/fun_0013c980.c |
+| 1889 | 0x13d420 | com_startProjectileResponse | 160 | rest | calls3 | com_pickWeightedChoice com_applyGuardInput com_startComboOp | matched | src/fun_0013c980.c |
 | 1890 | 0x13df70 | com_rollGroundScriptClass | 160 | rest | calls2,fpu | com_getCommonParamTable rand_unitFloat | matched | src/fun_0013df70.c |
 | 1891 | 0x13e010 | com_rollAirScriptClass | 160 | rest | calls2,fpu | com_getCommonParamTable rand_unitFloat | matched | src/fun_0013e010.c |
 | 1892 | 0x13e540 | com_getReactionScriptId | 160 | rest | calls2 | com_getOpponentMoveId actor_isAnimEnd | matched | src/fun_0013e1d0.c |
@@ -2084,8 +2084,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2072 | 0x356e10 | challenge_judgeWinActorFlag80 | 176 | rest | calls3 | array_setS16 side_getPointActorByIndex challenge_checkMatchR | matched | src/fun_00356e10.c |
 | 2073 | 0x358350 | scene_NewChallengerNoticeTask | 176 | rest | calls3 | task_destroy gfx_setStillFadeByFrame gfx_queueStillDraw | matched | src/fun_00358350.c |
 | 2074 | 0x13c1e0 | com_checkAttackThreat | 192 | rest | calls1 | com_updateGuardDecision | matched | src/fun_0013c1e0.c |
-| 2075 | 0x13ce20 | com_inputGuardByHeight | 192 | rest | calls2,rodata1 | pad_feedSlotCommand actor_getPadSlot | matched | src/fun_0013ce20.c |
-| 2076 | 0x13d360 | com_stepJumpResponse | 192 | rest | calls2 | com_getThreatRangeBand com_startJumpOp | matched | src/fun_0013d360.c |
+| 2075 | 0x13ce20 | com_inputGuardByHeight | 192 | rest | calls2,rodata1 | pad_feedSlotCommand actor_getPadSlot | matched | src/fun_0013c980.c |
+| 2076 | 0x13d360 | com_stepJumpResponse | 192 | rest | calls2 | com_getThreatRangeBand com_startJumpOp | matched | src/fun_0013c980.c |
 | 2077 | 0x13e280 | com_pickWeightedChoice | 192 | rest | calls2,fpu | com_getDecisionTable rand_unitFloat | matched | src/fun_0013e1d0.c |
 | 2078 | 0x13e5e0 | com_getOpponentMoveId | 192 | rest | calls2 | com_isTargetInHeightRange side_getPointActor | matched | src/fun_0013e1d0.c |
 | 2079 | 0x13edb0 | com_checkMemberValueCond | 192 | rest | calls1 | side_isMemberFieldNonPositive | matched | src/fun_0013edb0.c |
@@ -2417,7 +2417,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2405 | 0x3515d0 | s_3515d0 | 272 | rest | calls3 | 002099d0 net_resetTimeout net_resolveColorClash | matched | src/fun_003515d0.c |
 | 2406 | 0x355c40 | challenge_judgeSideFlag04x5 | 272 | rest | calls1 | side_getPointActorByIndex | matched | src/fun_00355c40.c |
 | 2407 | 0x358030 | scene_NewChallenger | 272 | rest | calls6,rodata2 | 001297c8 task_initPool task_create scene_change file_loadDat | matched | src/fun_00358030.c |
-| 2408 | 0x13cfa0 | com_doShiftChange | 288 | rest | calls2 | com_canShiftToPartner com_startComboOp | matched | src/fun_0013cfa0.c |
+| 2408 | 0x13cfa0 | com_doShiftChange | 288 | rest | calls2 | com_canShiftToPartner com_startComboOp | matched | src/fun_0013c980.c |
 | 2409 | 0x143500 | FUN_00143500 | 288 | rest | calls1,fpu | side_getOpponentPointTask | matched | src/fun_00143500.c |
 | 2410 | 0x143620 | FUN_00143620 | 288 | rest | calls1,fpu | side_getOpponentPointTask | matched | src/fun_00143620.c |
 | 2411 | 0x15b470 | FUN_0015b470 | 288 | rest | calls6 | gfx_nextObjDepth fx_addFollowObject actor_requestSpriteAnim | matched | src/fun_0015b470.c |
@@ -2460,7 +2460,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2448 | 0x352dc0 | scene_ChallengeSelectCursorTask | 288 | rest | calls4,rodata4 | task_destroy gfx_drawUiPart gfx_drawUiPartSizedZAlpha gfx_dr | matched | src/fun_00352dc0.c |
 | 2449 | 0x3579c0 | challenge_judgeWinFoeBoostOwnS15a | 288 | rest | calls3 | obj_dispatchFlagHandlers side_getPointActorByIndex challenge | matched | src/fun_003579c0.c |
 | 2450 | 0x137fc0 | scene_LeaderSelectChoiceCtrlTask | 304 | rest | calls1 | director_createCtrlTask | matched | src/fun_00137fc0.c |
-| 2451 | 0x13cb60 | com_selectScript | 304 | rest | calls5 | com_pickClassScript com_updateRangeZone com_getReactionScrip | matched | src/fun_0013cb60.c |
+| 2451 | 0x13cb60 | com_selectScript | 304 | rest | calls5 | com_pickClassScript com_updateRangeZone com_getReactionScrip | matched | src/fun_0013c980.c |
 | 2452 | 0x13dd00 | com_isTargetInHeightRange | 304 | rest | calls3 | com_getSituationIndex side_getPointActor com_getCharRangeLis | matched | src/fun_0013dd00.c |
 | 2453 | 0x144f10 | bullet_cmdJumpRandom | 304 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_00144f10.c |
 | 2454 | 0x1484d0 | bullet_cmdJumpIfScreenPos | 304 | rest | calls2 | actor_requestScriptJump math_compareOp | matched | src/fun_001484d0.c |
@@ -2564,7 +2564,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2552 | 0x339be0 | pause_practiceSettingsConfirmMainMenu | 336 | rest | calls7,rodata1 | 0014e3f0 task_create task_destroy scene_change pad_readButto | matched | src/fun_003392e0.c |
 | 2553 | 0x345420 | net_netcnfSelectLoop | 336 | rest | calls5 | 0014e3f0 pad_readButtons 002099d0 menu_stepIndexLeftRight ne | matched | src/fun_00345420.c |
 | 2554 | 0x130fa0 | scene_CharaSelectLoop | 352 | rest | calls2 | scene_change side_setReady | matched | src/fun_00130fa0.c |
-| 2555 | 0x13d8c0 | com_pickClassScript | 352 | rest | calls3,fpu,rodata3 | com_rollGroundScriptClass com_rollAirScriptClass rand_unitFl | matched | src/fun_0013d8c0.c |
+| 2555 | 0x13d8c0 | com_pickClassScript | 352 | rest | calls3,fpu,rodata3 | com_rollGroundScriptClass com_rollAirScriptClass rand_unitFl | matched | src/fun_0013c980.c |
 | 2556 | 0x1410d0 | com_checkMoveOpDone | 352 | rest | calls2 | com_isMemberAttackInRange side_getPointActor | matched | src/fun_001410d0.c |
 | 2557 | 0x159030 | fx_cmdSpawnFollowAnimByCmd | 352 | rest | calls5 | 0014e3f0 fx_applyFacingOffset fx_addFollowObject actor_reque | matched | src/fun_00159030.c |
 | 2558 | 0x159c50 | fx_cmdSpawnFollowAnim41to44 | 352 | rest | calls4 | fx_applyFacingOffset fx_addFollowObject actor_requestSpriteA | matched | src/fun_00159c50.c |
@@ -2620,7 +2620,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2608 | 0x351a40 | net_battleStartInit | 368 | rest | calls9,rodata5 | 0010f948 net_loadBbmCharData 002099d0 0020d6c0 0020d850 002e | matched | src/fun_00351a40.c |
 | 2609 | 0x356ec0 | FUN_00356ec0 | 368 | rest | calls3 | array_setS16 side_getPointActorByIndex side_judgeMatchWinner | matched | src/fun_00356ec0.c |
 | 2610 | 0x13b460 | FUN_0013b460 | 384 | rest | calls6,fpu | menu_isCharaUnavailable snd_reloadAllMemberBanks sides_getCp | matched | src/fun_0013b460.c |
-| 2611 | 0x13d150 | com_executeGuardResponse | 384 | rest | calls6,rodata1 | com_stepCounterRoll com_stepJumpResponse com_getThreatRangeB | matched | src/fun_0013d150.c |
+| 2611 | 0x13d150 | com_executeGuardResponse | 384 | rest | calls6,rodata1 | com_stepCounterRoll com_stepJumpResponse com_getThreatRangeB | matched | src/fun_0013c980.c |
 | 2612 | 0x140f50 | com_replayPreviousOp | 384 | rest | calls4,rodata1 | com_startScriptOp com_checkScriptOpDone com_getScriptOpGroup | matched | src/fun_00140f50.c |
 | 2613 | 0x143c60 | FUN_00143c60 | 384 | rest | calls2,fpu | side_getOpponentPointTask 003046e0 | matched | src/fun_00143c60.c |
 | 2614 | 0x149020 | bullet_cmdSetMemberExtraPos | 384 | rest | calls2,fpu | actor_getOwnerActor side_getMemberExtraWork | matched | src/fun_00149020.c |
@@ -2850,7 +2850,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2838 | 0x32f4b0 | gfx_drawSpriteCell | 560 | rest | calls6,fpu,rodata1 | gfx_drawSpriteQuadLinear gfx_drawSpriteQuadLinearBright gfx_ | matched | src/fun_0032f4b0.c |
 | 2839 | 0x3394c0 | practice_drawCenteredText | 560 | rest | calls2 | 0012a0f8 gfx_queueUiQuad | matched | src/fun_003392e0.c |
 | 2840 | 0x34b870 | net_drawInfoPanel | 560 | rest | calls6,rodata8 | 0020a460 0020a660 0020db00 0020dc30 0020df80 0020e310 | matched | src/fun_0034b870.c |
-| 2841 | 0x13d540 | com_calcAiLevel | 576 | rest | calls9 | com_getHealthRank com_getHealthCompareRank com_getTimeRank c | matched | src/fun_0013d540.c |
+| 2841 | 0x13d540 | com_calcAiLevel | 576 | rest | calls9 | com_getHealthRank com_getHealthCompareRank com_getTimeRank c | matched | src/fun_0013c980.c |
 | 2842 | 0x13f120 | com_checkMemberCountCond | 576 | rest | calls2,rodata1 | side_getPointActor side_countRemainingMembers | matched | src/fun_0013f120.c |
 | 2843 | 0x15d550 | fx_toolBackTask | 576 | rest | calls10 | task_destroy gfx_stepQuadSideColor gfx_mirrorQuadVertically | matched | src/fun_0015d110.c |
 | 2844 | 0x164c60 | FUN_00164c60 | 576 | rest | calls3 | actor_getCancelCondition actor_getSlotCancelCondition actor_ | matched | src/fun_00164c60.c |
