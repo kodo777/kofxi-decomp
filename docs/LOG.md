@@ -2363,3 +2363,12 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
 - 2027-01-01: wave 1a 0x34E1E0-0x34ECB0 merged: net_drawRoomRowFrame has a K&R-style definition (void * parameters, int at the
   callers) and FUN_0020e230 / net_drawRoomRowFrame K&R declarations in the range's units; filemerge recognises K&R definitions
   (no forward prototype from them). MWCC-LEARNINGS "Declarations".
+- 2027-01-01: wave 1a done (5 of 5 pool ranges). 0x131170-0x1325D0 (7 units): scene_CharaSelectDirectorLoop takes the scene
+  int; menu_isCharaUnavailable has a K&R definition (unsigned short id, callers pass int); a unit-wide `#pragma opt_unroll_loops
+  off` scoped with push/pop; data ranges 4 zero bytes apart joined. 0x3392E0-0x339F20 (10 units): pause_drawPracticeConfirm has
+  a K&R definition (callers pass only a). Tool fixes found on the way (wip, for the next full run): filemerge recognises K&R
+  definitions, joins zero-padded data ranges, keeps a unit's #pragma lines with its first function, renames PORT_UNIT_ guards in
+  port_protos.h and the rows of passthrough_known.tsv; mergetier keeps a merge only if the port builds (the 0x131170 merge had
+  broken it through a stale guard: fixed); passthrough_census parses a K&R definition with a comment after ')'. test-batch
+  scenario mergekr covers them. Finding: the original has K&R definitions wherever a function's callers disagree with its
+  promoted-stable parameter types (MWCC-LEARNINGS "Declarations").
