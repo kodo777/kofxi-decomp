@@ -2,9 +2,9 @@
 extern void menu_createItemTask(void (*fn)(), int a, signed char b, int c, int d, int e);
 extern void menu_createLastItemTask(void (*fn)(), int a, signed char b, int c, int d, int e);
 extern int menu_stepSelectionVertical(int, int);
-extern int menu_stepSelectionHorizontal();
+extern int menu_stepSelectionHorizontal(int, int);
 extern void FUN_0014e3f0(int, int);
-extern short pad_readButtons(int, int, int);
+extern int pad_readButtons(int, int, int);
 extern char s_404648[];
 
 /* scene_SoundSettings 0x333930, 1072 bytes */
@@ -52,7 +52,7 @@ void scene_SoundSettings(void)
         g_1dde7d0++;
         break;
     case 2:
-        pad = pad_readButtons(2, 0, 0);
+        pad = (short)pad_readButtons(2, 0, 0);
         g_1dde808 = (signed char)menu_stepSelectionVertical(*(signed char *)&g_1dde808, 6);
         switch (g_1dde808) {
         case 0:

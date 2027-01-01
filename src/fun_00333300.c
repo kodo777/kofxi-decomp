@@ -12,7 +12,7 @@ extern void pause_returnToMenuPage(void);
 extern void practice_initSettingsMenu(int arg);
 extern void pause_setPage(void (*)(void));
 extern void pause_createItemTask(void (*)(void), int, int, int, int, int);
-extern signed char menu_moveCursorUpDown(int, int, signed char);
+extern signed char menu_moveCursorUpDown(signed char, signed char, signed char);
 extern void FUN_0014e3f0(int, int);
 extern void pad_resetKeyConfigState(void);
 extern char s_404650[];

@@ -1,9 +1,9 @@
 #include "symbols.h"
 extern void menu_createItemTask(void (*fn)(), int a, signed char b, int c, int d, int e);
 extern void menu_createLastItemTask(void (*fn)(), int a, signed char b, int c, int d, int e);
-extern int menu_stepSelectionVertical(signed char a, int b);
-extern int menu_stepSelectionHorizontal(signed char a, int b);
-extern int pad_readButtons(int a, int b, int c);
+extern int menu_stepSelectionVertical(int, int);
+extern int menu_stepSelectionHorizontal(int, int);
+extern int pad_readButtons(int, int, int);
 extern void FUN_0014e3f0(int a, int b);
 extern void scene_GameSettingsItemTask();
 extern char s_404648[];
@@ -59,7 +59,7 @@ void scene_GameSettings(void)
         break;
     case 2:
         s = pad_readButtons(2, 0, 0);
-        g_1dde808 = (signed char)menu_stepSelectionVertical(g_1dde808, 12);
+        g_1dde808 = (signed char)menu_stepSelectionVertical((signed char)g_1dde808, 12);
         switch (g_1dde808) {
         case 0: GO(arcadeMode) = menu_stepSelectionHorizontal(GO(arcadeMode), 2); break;
         case 1: GO(o1) = menu_stepSelectionHorizontal(GO(o1), 8); break;

@@ -4,7 +4,7 @@ typedef struct { unsigned short a, b, c, d; } Col;
 typedef struct { int pad[4]; struct { int pad[7]; int f1c; } *p; } Obj;
 
 extern void gfx_drawUiPartZ(void *, int, int, int);
-extern void gfx_queueUiQuad(int, int, int, int, int, unsigned short, unsigned short, unsigned short, unsigned short, int, int, int);
+extern void gfx_queueUiQuad(int, int, int, int, int, int, int, int, int, int, int, int);
 extern Col g_3d2058;
 extern Col g_3d20ac;
 extern char g_3d204c[], g_3d2064[], g_3d20a0[], g_3d20b8[];

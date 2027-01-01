@@ -1,8 +1,8 @@
 #include "symbols.h"
 extern int  FUN_002fd160(int a);
-extern void menu_createItemTask(void *a, int b, signed char c, int d, int e, int f);
-extern void menu_createLastItemTask(void *a, int b, signed char c, int d, int e, int f);
-extern int  menu_stepSelectionVertical(int a, int b);
+extern void menu_createItemTask(void (*fn)(), int a, signed char b, int c, int d, int e);
+extern void menu_createLastItemTask(void (*fn)(), int a, signed char b, int c, int d, int e);
+extern int menu_stepSelectionVertical(int, int);
 extern void stage_stopCameraAnim(void);
 extern void save_startAutoSaveFlow();
 extern char scene_MainMenu[];

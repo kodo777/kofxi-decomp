@@ -2,14 +2,14 @@
 
 typedef struct { unsigned short a, b, c, d; } Col;
 
-extern void gfx_drawUiPartZ(unsigned short *, int, int, int);
+extern void gfx_drawUiPartZ(void *, int, int, int);
 extern void gfx_queueUiQuad(int, int, int, int, int, int, int, int, int, int, int, int);
-extern unsigned short g_3d1cc0[];
-extern unsigned short g_3d1cd8[];
+extern UiPart g_3d1cc0[];
+extern UiPart g_3d1cd8[];
 extern Col g_3d1ccc;
-extern unsigned short g_3d1e04[];
+extern UiPart g_3d1e04[];
 extern Col g_3d1e10;
-extern unsigned short g_3d1e1c[];
+extern UiPart g_3d1e1c[];
 
 /* scene_SoundSettingsCursorTask 0x334170, 352 bytes */
 /* desc: Task that draws the selection cursor of the sound settings screen. */

@@ -8,14 +8,14 @@ typedef struct TData {
 
 extern char s_404648[];
 extern void scene_KeyConfigItemTask(void);
-extern void menu_createItemTask(void (*fn)(void), int a, signed char b, int c, int d, int e);
-extern void menu_createLastItemTask(void (*fn)(void), int a, signed char b, int c, int d, int e);
+extern void menu_createItemTask(void (*fn)(), int a, signed char b, int c, int d, int e);
+extern void menu_createLastItemTask(void (*fn)(), int a, signed char b, int c, int d, int e);
 extern void pause_createItemTask(void (*fn)(void), int v, int a, int b, int c, int d);
 extern int g_1dde7f4;
-extern int menu_moveCursorUpDown(signed char a, signed char b, signed char c);
+extern signed char menu_moveCursorUpDown(signed char, signed char, signed char);
 extern void FUN_0014e3f0(int, int);
 extern int g_1dde7f0[];
-extern signed char g_9cb250[];
+extern unsigned char g_9cb250[];
 
 /* scene_KeyConfig 0x332980, 1440 bytes */
 /* desc: Two-player option screen that assigns a function to each of eight buttons per player and toggles vibration. */
@@ -86,12 +86,12 @@ void scene_KeyConfig(void)
                 pad_setDefaultKeyConfig(i);
             } else if (g_1dde7f0[j] < 8) {
                 {
-                    signed char *row = &g_9cb250[j * 9];
+                    signed char *row = (signed char *)&g_9cb250[j * 9];
                     row[*(int *)((char *)g_1dde7f0 + j * 4)] = menu_moveCursorLeftRight(row[g_1dde7f0[j]], 13, n);
                 }
             } else if (g_1dde7f0[j] == 8) {
                 if (m & 0xa0) {
-                    ((unsigned char *)g_9cb250)[j * 9 + 8] = menu_moveCursorLeftRight(g_9cb250[j * 9 + 8], 2, n);
+                    ((unsigned char *)g_9cb250)[j * 9 + 8] = menu_moveCursorLeftRight(((signed char *)g_9cb250)[j * 9 + 8], 2, n);
                     if (((unsigned char *)g_9cb250)[j * 9 + 8])
                         pad_startVibration(i, 20);
                 } else if (m & 0x2000) {

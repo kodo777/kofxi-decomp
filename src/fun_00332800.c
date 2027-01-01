@@ -3,10 +3,10 @@
 typedef struct { unsigned short a, b, c, d; } Col;
 
 extern void gfx_drawUiPartZ(void *, int, int, int);
-extern void gfx_queueUiQuad(int, int, int, int, int, unsigned short, unsigned short, unsigned short, unsigned short, int, int, int);
+extern void gfx_queueUiQuad(int, int, int, int, int, int, int, int, int, int, int, int);
 extern Col g_3d1ccc;
 extern Col g_3d1e10;
-extern char g_3d1cc0[], g_3d1cd8[], g_3d1e04[], g_3d1e1c[];
+extern UiPart g_3d1cc0[], g_3d1cd8[], g_3d1e04[], g_3d1e1c[];
 extern int g_3d1e90[][2];
 
 /* scene_GameSettingsCursorTask 0x332800, 384 bytes */

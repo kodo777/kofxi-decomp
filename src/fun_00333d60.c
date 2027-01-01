@@ -7,7 +7,7 @@ extern void menu_updateItemExit(void *);
 extern void gfx_drawUiPart(void *, int, int);
 extern void gfx_drawUiPartZAlpha(void *, int, int, int, int);
 extern void gfx_queueUiQuad(int, int, int, int, int, int, int, int, int, int, int, int);
-extern char g_3d1b10[];
+extern UiPart g_3d1b10[];
 extern unsigned char g_3d1e58[];
 extern unsigned char g_3d1e68[];
 extern char g_3d1ce4[];
@@ -20,7 +20,7 @@ extern unsigned char g_3d1e68[];
 /* desc: Task that draws one row of the sound settings screen with its current value. */
 void scene_SoundSettingsItemTask(int *obj)
 {
-    char *base = g_3d1b10;
+    char *base = (char *)g_3d1b10;
     SelEnt *e;
     int x, y;
     volatile Col *c;

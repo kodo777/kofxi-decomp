@@ -1,14 +1,13 @@
 #include "symbols.h"
 
-typedef struct { int a, b, c; } V12;
 typedef struct { unsigned short a, b, c, d; } Col;
 typedef struct { signed char type; char pad; short x; short y; } SEnt;
 
-extern void menu_updateItemExit(Task *);
+extern void menu_updateItemExit(void *);
 extern void gfx_drawUiPart(void *, int, int);
 extern void gfx_drawUiPartZAlpha(void *, int, int, int, int);
-extern void gfx_queueUiQuad(int, int, int, int, int, unsigned short, unsigned short, unsigned short, unsigned short, int, int, int);
-extern V12 g_3d1b10[];
+extern void gfx_queueUiQuad(int, int, int, int, int, int, int, int, int, int, int, int);
+extern UiPart g_3d1b10[];
 extern unsigned char g_arcadeModeLabelParts[], g_3d1e48[], g_3d1e40[], g_3d1e80[];
 extern char g_3d1ce4[], g_3d1cfc[];
 extern Col g_3d1cf0;
@@ -19,7 +18,7 @@ extern Col g_3d1cf0;
 /* desc: Item task of the game settings screen that draws each row's label and current g_gameOpts value. */
 void scene_GameSettingsItemTask(Task *o)
 {
-    V12 *b = g_3d1b10;
+    UiPart *b = g_3d1b10;
     int x, y, i;
     menu_updateItemExit(o);
     x = ((SEnt *)o->work)->x;

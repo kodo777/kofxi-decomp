@@ -20,7 +20,7 @@ extern unsigned char g_3d2220[];
 extern unsigned char g_3d2228[];
 extern unsigned char g_3d1e48[];
 extern unsigned char g_3d1e80[];
-extern char g_3d1b10[];
+extern UiPart g_3d1b10[];
 extern char g_3d1b88[];
 
 /* scene_DisplaySettingsItemTask 0x3347c0, 1104 bytes */
@@ -76,12 +76,12 @@ void scene_DisplaySettingsItemTask(S3347c0 *obj)
         gfx_drawUiPart(b + 72, x - 160, y);
         gfx_drawUiPart(b + 168, x, y);
         gfx_drawUiPart(b + 84, x + 32, y);
-        gfx_drawUiPart(g_3d1b10 + g_3d1e48[g_9cb281] * 12, x + 96, y);
+        gfx_drawUiPart(&g_3d1b10[g_3d1e48[g_9cb281]], x + 96, y);
         break;
     case 7:
         gfx_drawUiPart(b + 276, x - 160, y);
         gfx_drawUiPart(b + 168, x, y);
-        gfx_drawUiPart(g_3d1b10 + g_3d1e80[g_9cb285] * 12, x + 32, y);
+        gfx_drawUiPart(&g_3d1b10[g_3d1e80[g_9cb285]], x + 32, y);
         break;
     case 8:
         gfx_drawUiPart(b + 288, x - 160, y);
