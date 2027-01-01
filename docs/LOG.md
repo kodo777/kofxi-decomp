@@ -2383,3 +2383,13 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   fun_00190f30 (pad 1296 alone; no pad 0..2400 fixes the merged file). Open type work: 0x33BA50 (the practice input records
   g_9e8b10 / g_9e8af0 / g_9cb290, six private views: InputList / InputPlay / InputSeq planned) and 0x331760 (SelEnt views,
   item task callbacks, g_9cb250 signedness).
+- 2027-01-02: wave 1a types for the last two ranges, both merged. 0x33BA50-0x33DDA0 (12 units): the practice input recordings as
+  shared types in practice.h (InputSeq g_9cb290[2][49], InputList g_9e8b10[2], InputPlay g_9e8af0[2]) replacing six private views
+  in 13 units (0x33BA50 keeps one byte-offset access: indexing moves the data field's +4 into the base address); one declaration
+  each for g_1dde888, gfx_drawUiPart(Alpha), pad_readButtons (0x33C510 tests the result as short), menu_moveCursorUpDown;
+  FUN_0033c3d0 has a K&R-style definition; g_404e68 is the string ">" (s_404e68). The ">" is 8-aligned in the original, so it was
+  at least 5 bytes: CW aligns <= 4-byte literals to 4 and 5..16 to 8 (MWCC-LEARNINGS); filemerge now pads such strings.
+  0x331760-0x334E00 (15 units): one declaration each for the menu item-task creators, menu_stepSelection*, pad_readButtons,
+  gfx_queueUiQuad and friends; the UI part tables g_3d1b10 / g_3d1cc0 / ... are UiPart; scene_KeyConfigItemTask has a K&R-style
+  definition (passed as a void (*)() item-task callback); one SelEnt. Still waiting for the user: size_large entries for 0x3356C0
+  (fun_003356c0 425984, merged with --no-strings; window ~323584-524032) and 0x18FCC0 (fun_0018fcc0 356352; window 225280-486656).
