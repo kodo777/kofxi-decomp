@@ -305,8 +305,8 @@ case "$act" in
   structok|structbreak|structoutside) ctx=$(printf '%s' "$*" | sed -n 's/.*Read \([^ ]*\) and follow.*/\1/p')
             case $act in structok) python3 -I scripts/tb_tierstub.py struct-convert "$ctx";; structbreak) python3 -I scripts/tb_tierstub.py struct-break "$ctx";;
               structoutside) python3 -I scripts/tb_tierstub.py struct-convert "$ctx"; printf '\n/* test: edited by the struct agent */\n' >> include/padslot.h;; esac;;
-  permok|permoutside) ctx=$(printf '%s' "$*" | sed -n 's/.*Read \([^ ]*\) and follow.*/\1/p')
-            python3 -I scripts/tb_tierstub.py "$([ $act = permok ] && echo permclean-ok || echo permclean-outside)" "$ctx";;
+  permok|permoutside|permcodesame) ctx=$(printf '%s' "$*" | sed -n 's/.*Read \([^ ]*\) and follow.*/\1/p')
+            python3 -I scripts/tb_tierstub.py "$(case $act in permok) echo permclean-ok;; permoutside) echo permclean-outside;; *) echo permclean-codesame;; esac)" "$ctx";;
   authfail) echo "Invalid API key · Please run /login"; exit 1;;
   fail96)   a=$(printf '%s' "$*" | grep -o '/match-function 0x[0-9a-f]*' | cut -d' ' -f2); u=$(printf 'fun_%08x' $((a)))   # a scored failure, committed like an agent's wip
             python3 -I scripts/fn.py start "$a" >/dev/null 2>&1; python3 -I scripts/fn.py fail "$u" "best 96.0%: test" >/dev/null 2>&1
@@ -1443,6 +1443,12 @@ grep -q "^$RID	.*	done	" config/permclean_attempts.tsv && ok "permclean try reco
 # both sides were measured on the edited file and every commit said "0 -> 0")
 git log -1 --format=%b | grep -qE "artifact score [1-9][0-9]* -> [0-9]+" && ok "permclean commit: score before the edit > 0 ($(git log -1 --format=%b | grep -o 'artifact score [0-9]* -> [0-9]*'))" || bad "permclean score: $(git log -1 --format=%b | grep -o 'artifact score.*')"
 [ "$(python3 -I scripts/permcleantier.py peek)" != "$RID" ] && ok "permclean: the next peek moves on" || bad "permclean peek still $RID"
+# an unchanged score (user, 2027-01-01): permok above is a comments-only edit (the score stays, accepted, done); a code change that
+# lowers no score is refused
+git log -1 --format=%b | grep -qE "artifact score ([0-9]+) -> \1\." && ok "permclean: a comments-only edit with the score unchanged accepted" || bad "permclean comments-only: $(git log -1 --format=%b | grep -o 'artifact score.*')"
+run_readtier permclean permcodesame 0
+grep -q "code changed without lowering the artifact score" build/permclean/$RID.result.txt && ok "permclean: a code change that lowers no score refused" || bad "permclean codesame: $(head -2 build/permclean/$RID.result.txt)"
+git diff --quiet HEAD~1 -- "src/$RU.c" && ok "permclean codesame: the unit restored" || bad "permclean codesame: src/$RU.c not restored"
 run_readtier permclean permoutside 0
 grep -q "changed outside" build/permclean/$RID.result.txt && ok "permclean: an edit outside the function rejected" || bad "permclean outside: $(head -2 build/permclean/$RID.result.txt)"
 grep -q "test: outside the function" build/permclean/$RID.rejected.diff 2>/dev/null && ok "permclean: the refused edit kept in build/permclean/$RID.rejected.diff" || bad "permclean: no rejected diff with the outside edit"

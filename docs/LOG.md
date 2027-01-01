@@ -2333,3 +2333,7 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
 - 2026-12-31: batch.sh exports MAKEFLAGS=-j$(nproc) (unless a -j is already set): the tools it runs have serial `make -s verify`
   calls of their own (naming.py apply took 492 s in one in the naming group; also permcleantier, structtier, mergetier, fn.py,
   permport), each a full serial rebuild after a header change. No make call in the tools passes two goals, so order is not at stake.
+- 2027-01-01: permclean gate rule for an unchanged artifact score (user): accepted only if the edit is comments only (the
+  permclean note saying why each remaining artifact is needed; the function is done), a code change that lowers no score is
+  refused before the build. 0x14E3F0 (12-31, "score 10 -> 10") was the second case: real code changes (the bit temporary and
+  the negated || chain removed, lo renamed slot, f += ...) that the score does not count; under the rule it would be refused.

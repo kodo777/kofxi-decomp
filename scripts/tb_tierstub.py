@@ -9,6 +9,8 @@
   tb_tierstub.py struct-break CTX         the same, the field 4 bytes further on: different code (make verify fails)
   tb_tierstub.py permclean-ok CTX         a `/* permclean: ... */` comment above the function of CTX (nothing else)
   tb_tierstub.py permclean-outside CTX    the comment, and a line appended after the function (outside it: the gate rejects)
+  tb_tierstub.py permclean-codesame CTX   the comment, and an empty statement at the top of the body: a code change that leaves the
+                                          artifact score as it was (the gate rejects it before building)
   tb_tierstub.py queue-skip STATUS        every docs/QUEUE.md row with STATUS (todo, retry) becomes `skip` (config/nightly_tiers.tsv)
   tb_tierstub.py permclean-tryall         every open permclean function recorded as tried (`skip`) (config/nightly_tiers.tsv)
 """
@@ -51,12 +53,14 @@ def struct_edit(ctx, shift):
     open(p, 'w').write(s[:k] + decl + s[k:])
 
 
-def permclean(ctx, outside):
+def permclean(ctx, outside, codesame=False):
     import permclean as P
     t = open(ctx).read(); m = re.match(r'# Permuter cleanup (0x[0-9A-Fa-f]+) (\w+) \(src/(\w+)\.c\)', t)
     if not m: sys.exit('tb_tierstub: not a permclean context: %s' % ctx)
     name, unit = m.group(2), m.group(3); p = 'src/%s.c' % unit; s = open(p).read(); b0, b1 = P.body(s, name)
-    s = s[:b0] + '/* permclean: test stub (scripts/tb_tierstub.py); kept: nothing */\n' + s[b0:b1] + ('\n/* test: outside the function */' if outside else '') + s[b1:]
+    body = s[b0:b1]
+    if codesame: k = body.index('{') + 1; body = body[:k] + '\n    ; /* test: a code change that lowers no score */' + body[k:]
+    s = s[:b0] + '/* permclean: test stub (scripts/tb_tierstub.py); kept: nothing */\n' + body + ('\n/* test: outside the function */' if outside else '') + s[b1:]
     open(p, 'w').write(s)
 
 
@@ -80,6 +84,7 @@ if __name__ == '__main__':
     elif len(a) == 2 and a[0] == 'struct-break': struct_edit(a[1], 4)
     elif len(a) == 2 and a[0] == 'permclean-ok': permclean(a[1], False)
     elif len(a) == 2 and a[0] == 'permclean-outside': permclean(a[1], True)
+    elif len(a) == 2 and a[0] == 'permclean-codesame': permclean(a[1], False, True)
     elif len(a) == 2 and a[0] == 'queue-skip': queue_skip(a[1])
     elif a == ['permclean-tryall']: permclean_tryall()
     else: print(__doc__, file=sys.stderr); sys.exit(2)

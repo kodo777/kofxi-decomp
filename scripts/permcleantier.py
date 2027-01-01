@@ -119,6 +119,12 @@ def outside(src, name):
     return s0[:m.start()] + '@@HEADER@@' + '\n'.join(x.rstrip() for x in prag) + '@@FUNCTION@@' + src[bb[1]:]
 
 
+def code_only(src):
+    """the source without comments (string and char literals kept), whitespace collapsed: equal texts differ in comments only"""
+    s = re.sub(r'("(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\')|/\*.*?\*/|//[^\n]*', lambda m: m.group(1) or ' ', src, flags=re.S)
+    return ' '.join(s.split())
+
+
 def gate(a, pre):
     if os.environ.get('KOFXI_TIER_APPLY') != '1': sys.exit('gate is run by batch.sh only (KOFXI_TIER_APPLY=1)')
     old = sh(['git', 'show', '%s:docs/PERM-CLEANUP.md' % pre]).stdout
@@ -148,6 +154,13 @@ def gate(a, pre):
         bb = P.body(now, name)
         if bb is None or not re.search(r'/\*\s*permclean:', now[max(0, bb[0] - 2000):bb[1]]):
             status = 'failed'; log.append('no /* permclean: ... */ comment at %s' % name)
+    if status is None and sb is not None:
+        # an unchanged score (user, 2027-01-01): accepted only if the edit is comments only (the permclean note saying why each remaining
+        # artifact is needed; the function is then done); a code change that does not lower the score is refused (0x14E3F0 went
+        # 10 -> 10 with real code changes on 12-31)
+        sn = score_of(now, name, a)
+        if sn is not None and sn >= sb and code_only(before) != code_only(now):
+            status = 'failed'; log.append('code changed without lowering the artifact score (%d -> %d): with the score unchanged only a comments-only edit (the permclean note) is accepted' % (sb, sn))
     if status is None:
         env = dict(os.environ, BATCH_RUNNING='1')
         steps = [('fn.py check', [sys.executable, '-I', 'scripts/fn.py', 'check', unit], 'MATCH'),
