@@ -5,7 +5,6 @@ extern unsigned long long g_415d50[];
 extern int g_415d48;
 extern unsigned short g_35e180[];
 extern unsigned short g_35e110[];
-extern int g_392090[];
 extern char g_47b2c0[];
 extern char s_3dce00[], s_3dce20[], s_3dce38[], s_3dce50[], s_3dce80[];
 extern unsigned long file_loadAfsSync(unsigned short a, int b);

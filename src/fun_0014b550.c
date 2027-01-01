@@ -6,7 +6,6 @@ extern int g_415d48;
 extern unsigned long long g_415d50[];
 extern unsigned char g_415d80[];
 extern unsigned short g_35e110[];
-extern int g_392090[];
 extern char s_3dce00[], s_3dce20[], s_3dce38[], s_3dce50[];
 extern void FUN_001284a8(char *, ...);
 extern void snd_startAfsRead(unsigned short, int);

@@ -4,7 +4,6 @@ extern char s_3dce00[];
 extern char s_3dce20[];
 extern char s_3dce38[];
 extern unsigned short g_35e180[];
-extern int g_392090[];
 extern char g_47b2c0[][0x46000];
 extern void FUN_001284a8(char *, ...);
 extern void file_loadAfsSync(unsigned short, void *);

@@ -2,7 +2,6 @@
 
 extern char s_3dce00[], s_3dce20[], s_3dce38[];
 extern unsigned short g_35e180[];
-extern unsigned int g_392090[];
 extern char g_47b2c0[];
 extern int g_415d08;
 extern int FUN_001284a8(char *, ...);

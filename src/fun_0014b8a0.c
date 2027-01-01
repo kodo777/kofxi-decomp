@@ -11,7 +11,6 @@ extern int g_415d08;
 extern unsigned char g_415d20;
 extern unsigned char g_415d40[];
 extern unsigned short g_35e180[];
-extern int g_392090[];
 extern unsigned char g_47b2c0[][0x46000];
 
 /* FUN_0014b8a0 0x14B8A0, 464 bytes */
