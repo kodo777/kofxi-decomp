@@ -2357,3 +2357,6 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   prototype in scope (the definition's prototype reschedules them; K&R: 74% / 70%). One file cannot give both, though the
   shared string pool puts 0x14B090 and 0x14B2F0 in one file. Open: C for the two callers that matches under the definition's
   prototype (their current C may only match under the narrower one), or other evidence. Not merged.
+- 2027-01-01: 0x14B090 K&R-definition hypothesis (user): CW rejects a K&R definition after a narrow prototype ("redeclared"), so
+  the callers' and the definition's views cannot share a file that way. Parked (config/merge_attempts.tsv row `parked`); noted in
+  docs/MWCC-LEARNINGS.md "Declarations". The types work on the range stays (all committed, make verify MATCH).

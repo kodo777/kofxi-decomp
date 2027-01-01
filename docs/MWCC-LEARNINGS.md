@@ -122,3 +122,11 @@ Operand order (`addu a,b` vs `b,a`) usually follows the other register differenc
 - Useful: `opt_propagation off` (= `opt_dead_assignments off` where both help), `opt_unroll_loops off`, `opt_common_subs off`,
   `opt_foldconstants off`, `divbyzerocheck on` (target has `bnez d; div; break 7`: `#include "divcheck.h"`).
 - Inline asm is no scheduling barrier in b198.
+
+## Declarations
+- A K&R-style definition after a prototype whose parameters are not the promoted types is an error ("identifier ... redeclared"):
+  `void f(unsigned char, int, unsigned char);` then `void f(a, b, c) unsigned short a; int b; int c; {`. So one translation unit
+  cannot give callers a narrow prototype and the definition an old-style one (tried for snd_loadMemberBank 0x14B2F0, 2027-01-01).
+- A K&R declaration `void f();` before a prototype definition whose parameters are narrow (`unsigned short`) is the same error;
+  callers under a K&R declaration zero-extend narrow arguments (`andi 0xffff`) that a prototype passes as they are
+  (snd_startAfsRead / snd_pollAfsRead: the caller file had K&R declarations, the definitions' file prototypes).
