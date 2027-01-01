@@ -45,4 +45,30 @@ typedef char GameOpts_size_check[sizeof(GameOpts) == 11 ? 1 : -1];
 
 extern GameOpts g_gameOpts;           /* 0x9CB270 (guess) */
 extern PracticeOpts g_practiceSaved;  /* 0x9E8AE0 (guess) */
+
+/* practice input recordings. A side's live list (InputList) is recorded from the pad or edited in the practice menu's input
+   palette, saved per character into g_9cb290 (InputSeq), and played back through the side's InputPlay, which points at either */
+typedef struct InputSeq {      /* one saved recording, 0x4B2 bytes */
+    unsigned short len;         /* 0x0 entries used */
+    unsigned short data[600];   /* 0x2 one pad word per frame */
+} InputSeq;
+typedef struct InputList {     /* a side's live list, 0x4B4 bytes */
+    unsigned char state;        /* 0x0 1 = waiting for the first input, 2 = recording */
+    unsigned char chara;        /* 0x1 the character it belongs to */
+    unsigned short len;         /* 0x2 entries used (the write position while recording) */
+    unsigned short data[600];   /* 0x4 */
+} InputList;
+typedef struct InputPlay {     /* a side's playback state, 12 bytes */
+    unsigned char state;        /* 0x0 3 = playing */
+    unsigned short pos;         /* 0x2 the entry played next */
+    InputSeq *rec;              /* 0x4 a saved recording played back */
+    InputList *live;            /* 0x8 the live list played back */
+} InputPlay;
+typedef char InputSeq_size_check[sizeof(InputSeq) == 0x4B2 ? 1 : -1];
+typedef char InputList_size_check[sizeof(InputList) == 0x4B4 ? 1 : -1];
+typedef char InputPlay_size_check[sizeof(InputPlay) == 12 ? 1 : -1];
+
+extern InputSeq g_9cb290[2][49];      /* saved recordings per side and character */
+extern InputPlay g_9e8af0[2];         /* playback state per side */
+extern InputList g_9e8b10[2];         /* live input list per side */
 #endif

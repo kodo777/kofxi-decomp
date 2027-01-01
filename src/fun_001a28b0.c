@@ -1,27 +1,12 @@
-/* shared declarations renamed out of the way: this unit keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define g_9e8b10 g_9e8b10_shared_h
-#define g_9e8af0 g_9e8af0_shared_h
 #include "symbols.h"
 #include "scene.h"
 #include "practice.h"
-#undef g_9e8b10
-#undef g_9e8af0
 
-typedef struct {
-    unsigned char b00;
-    unsigned char b01;
-    unsigned short h02;
-    int i04;
-    int i08;
-} Gate1a28b0;
 typedef struct {
     int i00;
     signed char pad04[156];
 } Rec1a28b0;
 extern Rec1a28b0 g_9be8c0[];
-extern Gate1a28b0 g_9e8af0[];
-extern signed char g_9cb290[][0xE612];
-extern signed char g_9e8b10[][0x4B4];
 extern unsigned short g_keyFuncButtons[];
 extern unsigned short g_3663f0[];
 extern unsigned char g_9cb250[][9];
@@ -96,15 +81,15 @@ unsigned short pad_mapKeyConfigButtons(unsigned char pl, unsigned short pad)
                 }
                 if ((g_gameMode == 8) && (g_9e95c0 == 9)) {
                     if (pl == g_9e9730) {
-                        g_9e8af0[pl].b00 = 3;
-                        g_9e8af0[pl].h02 = 0;
-                        g_9e8af0[g_9e9730].i08 = (int)g_9e8b10[pl];
+                        g_9e8af0[pl].state = 3;
+                        g_9e8af0[pl].pos = 0;
+                        g_9e8af0[g_9e9730].live = &g_9e8b10[pl];
                     }
                 } else {
                     if (f) {
-                        g_9e8af0[pl].b00 = 3;
-                        g_9e8af0[pl].h02 = 0;
-                        g_9e8af0[pl].i04 = (int)(g_9cb290[pl] + (n * 0x4B2));
+                        g_9e8af0[pl].state = 3;
+                        g_9e8af0[pl].pos = 0;
+                        g_9e8af0[pl].rec = &g_9cb290[pl][n];
                     }
                     pad = 0;
                 }

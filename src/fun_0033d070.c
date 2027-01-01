@@ -16,23 +16,18 @@ extern unsigned short pad_readButtons(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern signed char menu_moveCursorUpDown(int, int, int);
 
-typedef struct ListEnt33d070 {
-    short pad0;
-    unsigned short count;
-    unsigned short v[1];
-} ListEnt33d070;
 
-#define LIST ((ListEnt33d070 *)(&g_9e8b10 + g_9e9730 * 0x4B4))
+#define LIST (&g_9e8b10[g_9e9730])
 
 /* practice_updateInputPalette 0x33D070, 2368 bytes */
 /* desc: Practice input editor page that picks icons from a grid and inserts or overwrites them in the input list. */
 void practice_updateInputPalette(void)
 {
-    ListEnt33d070 *e = LIST;
+    InputList *e = LIST;
     unsigned short n;
     unsigned short pad = pad_readButtons(g_9e9730, 6, 0);
 
-    g_1dde8a0 = e->v[g_1dde8c8];
+    g_1dde8a0 = e->data[g_1dde8c8];
     if (g_sides[g_9e9730].memberPtr[g_sides[g_9e9730].b03] == 0) {
         return;
     }
@@ -50,27 +45,27 @@ void practice_updateInputPalette(void)
         case 8: case 9: case 10: case 11: case 12: case 13: case 14:
             if (g_1dde8b0 == 0) {
                 FUN_0014e3f0(294, 0);
-                if (e->count < 599) {
-                    e->count++;
+                if (e->len < 599) {
+                    e->len++;
                 }
-                n = e->count - g_1dde8c8;
+                n = e->len - g_1dde8c8;
                 if (n) {
-                    FUN_001271d0(&LIST->v[g_1dde8c8 + 1], &LIST->v[g_1dde8c8], n * 2);
+                    FUN_001271d0(&LIST->data[g_1dde8c8 + 1], &LIST->data[g_1dde8c8], n * 2);
                 }
-                e->v[g_1dde8c8] = g_3d3760[g_1dde864][g_1dde860];
+                e->data[g_1dde8c8] = g_3d3760[g_1dde864][g_1dde860];
                 if (g_1dde8c8 < 599) {
                     g_1dde8c8++;
-                    if (g_1dde8c8 < 599 && g_1dde8c8 == e->count) {
-                        e->v[g_1dde8c8] = 0;
+                    if (g_1dde8c8 < 599 && g_1dde8c8 == e->len) {
+                        e->data[g_1dde8c8] = 0;
                     }
                 }
-            } else if (e->count < 600) {
+            } else if (e->len < 600) {
                 FUN_0014e3f0(294, 0);
-                e->v[g_1dde8c8] = g_3d3760[g_1dde864][g_1dde860];
-                if (e->count < 599) {
-                    if (g_1dde8c8 == e->count) {
-                        e->count++;
-                        e->v[e->count] = 0;
+                e->data[g_1dde8c8] = g_3d3760[g_1dde864][g_1dde860];
+                if (e->len < 599) {
+                    if (g_1dde8c8 == e->len) {
+                        e->len++;
+                        e->data[e->len] = 0;
                     }
                     g_1dde8c8++;
                 }
@@ -89,7 +84,7 @@ void practice_updateInputPalette(void)
             }
             break;
         case 19:
-            if (g_1dde8c8 < e->count) {
+            if (g_1dde8c8 < e->len) {
                 g_1dde8c8++;
                 FUN_0014e3f0(293, 0);
             }
@@ -116,34 +111,34 @@ void practice_updateInputPalette(void)
     } else if (pad & 0x2000) {
         switch (g_3d3700[g_1dde864][g_1dde860]) {
         case 16:
-            if (e->count > 0 && g_1dde8c8 > 0) {
+            if (e->len > 0 && g_1dde8c8 > 0) {
                 FUN_0014e3f0(294, 0);
-                if (e->count >= g_1dde8c8) {
-                    n = e->count - g_1dde8c8 + 1;
-                    FUN_001271d0(&LIST->v[g_1dde8c8 - 1], &LIST->v[g_1dde8c8], n * 2);
+                if (e->len >= g_1dde8c8) {
+                    n = e->len - g_1dde8c8 + 1;
+                    FUN_001271d0(&LIST->data[g_1dde8c8 - 1], &LIST->data[g_1dde8c8], n * 2);
                 }
-                e->count--;
+                e->len--;
                 g_1dde8c8--;
             }
             break;
         case 15:
-            if (e->count > 0) {
+            if (e->len > 0) {
                 FUN_0014e3f0(294, 0);
-                e->count--;
-                if (e->count >= g_1dde8c8) {
-                    n = e->count - g_1dde8c8 + 1;
-                    FUN_001271d0(&LIST->v[g_1dde8c8], &LIST->v[g_1dde8c8 + 1], n * 2);
+                e->len--;
+                if (e->len >= g_1dde8c8) {
+                    n = e->len - g_1dde8c8 + 1;
+                    FUN_001271d0(&LIST->data[g_1dde8c8], &LIST->data[g_1dde8c8 + 1], n * 2);
                 }
             } else {
-                e->v[0] = 0;
+                e->data[0] = 0;
             }
-            if (e->count < g_1dde8c8) {
+            if (e->len < g_1dde8c8) {
                 g_1dde8c8--;
             }
             break;
         }
     } else if (pad & 0x200) {
-        if (g_1dde8c8 < e->count) {
+        if (g_1dde8c8 < e->len) {
             g_1dde8c8++;
             FUN_0014e3f0(293, 0);
         }
@@ -153,11 +148,11 @@ void practice_updateInputPalette(void)
             FUN_0014e3f0(293, 0);
         }
     } else if (pad & 0x800) {
-        if (g_1dde8c8 < e->count) {
+        if (g_1dde8c8 < e->len) {
             FUN_0014e3f0(293, 0);
             g_1dde8c8 += 15;
-            if (e->count < g_1dde8c8) {
-                g_1dde8c8 = e->count;
+            if (e->len < g_1dde8c8) {
+                g_1dde8c8 = e->len;
             }
         }
     } else if (pad & 0x400) {
@@ -169,17 +164,17 @@ void practice_updateInputPalette(void)
             }
         }
     } else if (pad & 0x4000) {
-        if (e->count > 0) {
+        if (e->len > 0) {
             FUN_0014e3f0(294, 0);
-            e->count--;
-            if (e->count >= g_1dde8c8) {
-                n = e->count - g_1dde8c8 + 1;
-                FUN_001271d0(&LIST->v[g_1dde8c8], &LIST->v[g_1dde8c8 + 1], n * 2);
+            e->len--;
+            if (e->len >= g_1dde8c8) {
+                n = e->len - g_1dde8c8 + 1;
+                FUN_001271d0(&LIST->data[g_1dde8c8], &LIST->data[g_1dde8c8 + 1], n * 2);
             }
         } else {
-            e->v[0] = 0;
+            e->data[0] = 0;
         }
-        if (e->count < g_1dde8c8) {
+        if (e->len < g_1dde8c8) {
             g_1dde8c8--;
         }
     } else if (menu_isButtonPressedNoDir(0x1000, (signed char)(g_9e9730 + 1))) {

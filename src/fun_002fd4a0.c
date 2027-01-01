@@ -3,7 +3,6 @@
 extern void FUN_00127120(void *dst, void *src, int n);
 extern unsigned char *g_1cb0c50;
 extern unsigned char g_9cb288;
-extern unsigned char g_9cb290[];
 extern unsigned char g_9cb250[];
 extern unsigned char g_9bec40[];
 extern unsigned char D_9BF240[];

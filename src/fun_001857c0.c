@@ -17,7 +17,7 @@ int side_takeShiftRequest(unsigned char *a)
     {
         if (*(unsigned int *)(p + 0x498) & 0x7f8000) {
         {
-            unsigned char *q = (unsigned char *)&g_9e8af0 + *a * 12;
+            unsigned char *q = &g_9e8af0[*a].state;
             if (*q != 0) {
                 *q = 0;
             }

@@ -14,17 +14,12 @@ extern void FUN_0014e3f0(int, int);
 #define tbl ((signed char *)&g_1dde890)
 #define utbl ((unsigned char *)&g_1dde890)
 
-typedef struct List33d9b0 {
-    short pad0;
-    unsigned short count;
-    unsigned short v[1];
-} List33d9b0;
 
 /* practice_updateInputComposer 0x33D9B0, 1008 bytes */
 /* desc: Practice input editor page that composes one direction and button entry and writes it into the input list. */
 void practice_updateInputComposer(void)
 {
-    List33d9b0 *e = (List33d9b0 *)(&g_9e8b10 + g_9e9730 * 0x4B4);
+    InputList *e = &g_9e8b10[g_9e9730];
     unsigned short s0 = pad_readButtons(g_9e9730, 2, 0);
     unsigned short i;
     int n;
@@ -49,25 +44,25 @@ void practice_updateInputComposer(void)
             }
         }
         if (g_1dde8b0 == 0) {
-            if (e->count < 599) {
-                e->count++;
+            if (e->len < 599) {
+                e->len++;
             }
-            if ((n = (unsigned short)(e->count - g_1dde8c8)) != 0) {
-                List33d9b0 *p = (List33d9b0 *)(&g_9e8b10 + g_9e9730 * 0x4B4);
-                FUN_001271d0(&p->v[g_1dde8c8 + 1], &p->v[g_1dde8c8], (unsigned short)n * 2);
+            if ((n = (unsigned short)(e->len - g_1dde8c8)) != 0) {
+                InputList *p = &g_9e8b10[g_9e9730];
+                FUN_001271d0(&p->data[g_1dde8c8 + 1], &p->data[g_1dde8c8], (unsigned short)n * 2);
             }
-            e->v[g_1dde8c8] = g_1dde8a0;
+            e->data[g_1dde8c8] = g_1dde8a0;
             if (g_1dde8c8 < 599) {
                 g_1dde8c8++;
-                if (g_1dde8c8 < 599 && g_1dde8c8 == e->count) {
-                    e->v[g_1dde8c8] = 0;
+                if (g_1dde8c8 < 599 && g_1dde8c8 == e->len) {
+                    e->data[g_1dde8c8] = 0;
                 }
             }
         } else {
-            e->v[g_1dde8c8] = g_1dde8a0;
-            if (e->count < 599 && g_1dde8c8 == e->count) {
-                e->count++;
-                e->v[e->count] = 0;
+            e->data[g_1dde8c8] = g_1dde8a0;
+            if (e->len < 599 && g_1dde8c8 == e->len) {
+                e->len++;
+                e->data[e->len] = 0;
             }
         }
         return;

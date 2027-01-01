@@ -16,7 +16,6 @@ extern void gfx_drawUiPartAlpha(void *, int, int, unsigned char);
 extern void FUN_0033c460(int);
 
 /* practice_drawInputSequence 0x33BB40, 1728 bytes */
-struct L33 { unsigned short a, cnt, e[1]; };
 static inline void drawBtn(unsigned short i)
 {
     int x = D_3D3410[i * 4];
@@ -30,7 +29,7 @@ static inline void drawBtn(unsigned short i)
 }
 /* desc: Draws the practice input list around the cursor: the current entry with its parts and up to 14 earlier and 15 later
  * entries. */
-void practice_drawInputSequence(struct L33 *p, unsigned char flag)
+void practice_drawInputSequence(InputList *p, unsigned char flag)
 {
     int a;
     unsigned char pct;
@@ -40,7 +39,7 @@ void practice_drawInputSequence(struct L33 *p, unsigned char flag)
     pct = (m * 255) / 30;
 
     if (g_1dde888 == 0) {
-        g_1dde8a0 = p->e[g_1dde8c8];
+        g_1dde8a0 = p->data[g_1dde8c8];
     }
     if ((g_1dde8a0 & 0xff) && (g_1dde8a0 & 0x3f00)) {
         gfx_drawUiPart(D_003D3260, 304, 24);
@@ -127,12 +126,12 @@ void practice_drawInputSequence(struct L33 *p, unsigned char flag)
     j = 0;
     if (n > 0) {
         do {
-            practice_drawInputIcon(p->e[g_1dde8c8 - 1 - j], 280 - j * 16, 32, 0);
+            practice_drawInputIcon(p->data[g_1dde8c8 - 1 - j], 280 - j * 16, 32, 0);
             j++;
         } while (j < n);
     }
     {
-        unsigned short t = p->cnt;
+        unsigned short t = p->len;
         if (g_1dde8c8 <= t) {
             n = t - g_1dde8c8;
             if (n > 15) n = 15;
@@ -141,7 +140,7 @@ void practice_drawInputSequence(struct L33 *p, unsigned char flag)
     j = 0;
     if (n > 0) {
         do {
-            practice_drawInputIcon(p->e[g_1dde8c8 + j + 1], j * 16 + 344, 32, 0);
+            practice_drawInputIcon(p->data[g_1dde8c8 + j + 1], j * 16 + 344, 32, 0);
             j++;
         } while (j < n);
     }
@@ -149,7 +148,7 @@ void practice_drawInputSequence(struct L33 *p, unsigned char flag)
     gfx_drawUiPart(D_003D3170, 32, 32);
     gfx_drawUiPart(D_003D317C, 608, 32);
     gfx_drawUiPart(D_003D317C, 592, 32);
-    if (*(unsigned char *)(&g_9e8af0 + g_9e9730 * 12) != 3 && g_1dde888 != 0) {
+    if (g_9e8af0[g_9e9730].state != 3 && g_1dde888 != 0) {
         gfx_drawUiPartAlpha(D_003D32D8, g_1dde8c0 * 16 + 352, 64, pct);
     }
     j = 0;

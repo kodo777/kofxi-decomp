@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void practice_drawInputSequence(char *, int);
+extern void practice_drawInputSequence(InputList *p, unsigned char flag);
 
 typedef struct { unsigned short x, y; char d[40]; } SelEnt;
 extern SelEnt g_404a00[];
@@ -18,10 +18,10 @@ extern void gfx_drawUiPartAlpha(char *, int, int, int);
 void practice_menuOverlayTask(void *task)
 {
     int i;
-    char *p;
+    InputList *p;
     int x, y;
 
-    p =&g_9e8b10 + g_9e9730 * 1204;
+    p = &g_9e8b10[g_9e9730];
 
     if (g_9e9738 == 0 || g_9e95c0 == 0) {
         task_destroy(task);

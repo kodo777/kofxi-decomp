@@ -3,7 +3,6 @@ extern void FUN_00127120(void *dst, int src, int n);
 extern void pool_freeBlockCoalesce(int p);
 extern unsigned char g_9bec40[];
 extern unsigned char g_4049e8[];
-extern unsigned char g_9cb290[];
 
 /* opts_resetAllDefaults 0x336D50, 192 bytes */
 /* desc: Resets every option group and clears the settings buffers, then loads the default data file into g_9cb290. */

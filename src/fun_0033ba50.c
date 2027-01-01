@@ -14,11 +14,6 @@ extern void practice_inputPaletteOpenExit(int a);
 extern void practice_updateInputPalette(int a);
 extern void pause_setPage(void *a);
 
-typedef struct ListEnt33ba50 {
-    short pad0;
-    unsigned short count;
-    unsigned short v[1];
-} ListEnt33ba50;
 
 /* practice_inputPaletteOpenTask 0x33BA50, 224 bytes */
 #pragma push
@@ -31,7 +26,8 @@ void practice_inputPaletteOpenTask(int arg)
     int v;
     unsigned short *p;
 
-    v = ((ListEnt33ba50 *)(&g_9e8b10 + g_9e9730 * 0x4B4))->v[g_1dde8c8];
+    /* the list is reached by byte offset: with g_9e8b10[g_9e9730] the data field's +4 moves into the base address */
+    v = ((InputList *)((char *)g_9e8b10 + g_9e9730 * 0x4B4))->data[g_1dde8c8];
     i = 0;
     g_1dde8a8 = i;
     if (v != 0 && FUN_0033c3d0(v) == 0) {

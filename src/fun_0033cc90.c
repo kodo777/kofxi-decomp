@@ -1,35 +1,9 @@
 /* shared declarations renamed out of the way: this unit keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define g_9e8af0 g_9e8af0_shared_h
-#define g_9e8b10 g_9e8b10_shared_h
 #define file_loadDataSync file_loadDataSync_shared_h
 #include "symbols.h"
 #include "scene.h"
-#undef g_9e8af0
-#undef g_9e8b10
 #undef file_loadDataSync
 
-/* a saved input recording: length and 600 input words, 0x4B2 bytes (49 per side at 0x9CB290) */
-typedef struct {
-    unsigned short len;
-    unsigned short data[600];
-} Rec33cc90;
-/* the recording being made per side (0x9E8B10, 0x4B4 bytes) */
-typedef struct {
-    unsigned char state;        /* 0x0 */
-    unsigned char chara;        /* 0x1 */
-    unsigned short len;         /* 0x2 */
-    unsigned short data[600];   /* 0x4 */
-} Live33cc90;
-/* the recorded-input playback state per side, 12 bytes */
-typedef struct {
-    unsigned char state;        /* 0x0 */
-    unsigned short pos;         /* 0x2 */
-    Rec33cc90 *rec;             /* 0x4 the recording played back */
-    Rec33cc90 *rec2;            /* 0x8 */
-} Play33cc90;
-extern Live33cc90 g_9e8b10[];
-extern Play33cc90 g_9e8af0[];
-extern Rec33cc90 g_9cb290[][49];
 extern int g_1dde8b0;
 extern signed char s_404e70[];
 extern signed char s_404e80[];
@@ -43,10 +17,10 @@ extern void file_loadDataSync(void *name, void *buf);
  * recordings and plays one, 7 saves the recording into the character's slot, 10 plays the saved one back. */
 void practice_updateCommandRecord(int k)
 {
-    Live33cc90 *r = &g_9e8b10[g_9e9730];
+    InputList *r = &g_9e8b10[g_9e9730];
     int n = g_9e9730 != 0;
     int c;
-    Live33cc90 *q;
+    InputList *q;
     c = g_9e8b10[n].chara = g_sides[n].member[g_sides[n].b03].m01;
     switch (k) {
     case 4:
@@ -78,7 +52,7 @@ void practice_updateCommandRecord(int k)
                 p += 0xE612;
             }
             p += c * 0x4B2;
-            FUN_00127120((Rec33cc90 *)((unsigned char *)g_9cb290 + n * 0xE612) + c, p, 0x4B2);
+            FUN_00127120((InputSeq *)((unsigned char *)g_9cb290 + n * 0xE612) + c, p, 0x4B2);
         }
         file_loadDataSync(s_404e80, g_1d509c0);
         goto load;

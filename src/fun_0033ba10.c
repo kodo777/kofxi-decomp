@@ -5,8 +5,8 @@
  * stopping input playback. */
 void practice_clearInputPlayFlags(void)
 {
-    g_9e8b10 = 0;
-    g_9e8fc4 = 0;
-    g_9e8af0 = 0;
-    g_9e8afc = 0;
+    g_9e8b10[0].state = 0;
+    g_9e8b10[1].state = 0;
+    g_9e8af0[0].state = 0;
+    g_9e8af0[1].state = 0;
 }
