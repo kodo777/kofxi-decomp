@@ -203,8 +203,6 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x3369A0-0x336C10 | 3 | menu | menu_isButtonPressed .. menu_checkButtonWithSound | - | - |
 | 0x336CA0-0x336E10 | 3 | opts | opts_resetDisplay .. opts_resetAllDefaults | - | - |
 | 0x336FE0-0x337E70 | 3 | practice | practice_updateDummy .. practice_updateDummyJump | - | - |
-| 0x338B80-0x3396F0 | 3 | practice | practice_settingsItemTask .. practice_drawCenteredText | 0x3392E0-0x339F20 all matched | - |
-| 0x339A90-0x339E90 | 3 | pause | pause_practiceSettingsConfirmCharaSelect .. pause_drawPracticeConfirm | 0x3392E0-0x339F20 all matched | - |
 | 0x339FF0-0x33A5F0 | 5 | practice | practice_clampOpts .. practice_quitToModeSetup | - | - |
 | 0x33A6F0-0x33AE30 | 11 | practice | practice_reloadFight .. practice_pickRandomStage | - | - |
 | 0x33B1A0-0x33C3D0 | 9 | practice | practice_handleSelectButton .. practice_drawInputIcon | 0x33BA50-0x33DDA0 all matched | - |
@@ -234,7 +232,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x357EC0-0x358030 | 4 | unlock | unlock_queueFlag .. unlock_queueByGameCount | - | - |
 | 0x358030-0x3583C0 | 4 | scene | scene_NewChallenger .. scene_NewChallengerNoticeTask | 0x358030-0x3581E0 all matched | - |
 
-226 runs, 2081 units; 6 reviewed (config/merge_review.tsv).
+224 runs, 2075 units; 6 reviewed (config/merge_review.tsv).
 
 ## Boundary questions
 
