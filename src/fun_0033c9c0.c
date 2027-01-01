@@ -3,7 +3,7 @@ extern void practice_drawInputSequence(InputList *p, unsigned char flag);
 
 typedef struct { unsigned short x, y; char d[40]; } SelEnt;
 extern SelEnt g_404a00[];
-extern char g_404e68[];
+extern char s_404e68[];
 extern char g_3d2f90[];
 extern char g_3d32fc[], g_3d3398[], g_3d3314[], g_3d3308[];
 extern unsigned char g_9e9730;
@@ -68,7 +68,7 @@ void practice_menuOverlayTask(void *task)
             i++, e++, f++;
         } while (i < 9);
     }
-    menu_drawText(g_404a00[g_1dde8f0].x - 18, g_404a00[g_1dde8f0].y, g_404e68, 0);
+    menu_drawText(g_404a00[g_1dde8f0].x - 18, g_404a00[g_1dde8f0].y, s_404e68, 0);
     practice_drawInputSequence(p, 0);
 }
 #pragma pop

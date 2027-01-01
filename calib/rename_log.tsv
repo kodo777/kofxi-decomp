@@ -2984,3 +2984,4 @@
 1798705150	sym	FUN_0031ff90	cam_updateScrollTask	fn.py rename 0x31ff90
 1798776536	sym	FUN_001284a8	debug_printf	fn.py rename 0x1284a8
 1798776668	sym	FUN_0044f2c0	g_44f2c0	fn.py rename 0x44f2c0
+1798806592	sym	g_404e68	s_404e68	fn.py rename 0x404e68
