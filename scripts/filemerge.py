@@ -126,7 +126,8 @@ for p in srcs:
         elif norm(dstrip_kept[dm.group(1)]) != norm(dm.group(0)): die('%s: %s differs from the one in an earlier unit' % (p, dm.group(1)))
     for d in ds: dstrip_kept[DSTRIP.match(d).group(1)] = d
     if 'dstrip_' in CM.sub('', t): die(p + ': a dstrip_ name outside a dead-stripped stand-in block (#ifdef __MWERKS__ ... #endif)')
-    m = re.search(r'^(?!extern|typedef|#)(?:PORT_TYPE\(\w+\)\s*\**\s*\w+|[A-Za-z_][\w \*]*\b\w+)\s*\([^;{]*\)\s*\{', t, re.M)   # PORT_TYPE(t): include/port.h
+    # a K&R-style definition (`f(a, b) void *a; int b; {`, 2027-01-01) has its parameter declarations between `)` and `{`
+    m = re.search(r'^(?!extern|typedef|#)(?:PORT_TYPE\(\w+\)\s*\**\s*\w+|[A-Za-z_][\w \*]*\b\w+)\s*\([^;{]*\)(?:\s*(?:/\*(?:[^*]|\*(?!/))*\*/|[A-Za-z_][\w \*,\[\]]*;))*\s*\{', t, re.M)   # PORT_TYPE(t): include/port.h
     if not m: die('no function definition found in ' + p)
     # the comment block directly above the first function (its name line, its desc, over one or several lines) goes with the body
     blk = re.search(r'(?:^[ \t]*/\*(?:[^*]|\*(?!/))*\*/[ \t]*\n)*\Z', t[:m.start()], re.M)
@@ -217,7 +218,8 @@ for s in lits: heads = [h for h in heads if not re.match(r'\s*extern\s+(?:const\
 for s, lit in lits.items(): text = re.sub(r'\b%s\b' % s, lambda m, lit=lit: lit, text)   # lambda: no escape processing of the literal
 # the same identifier declared differently by two units: a function declared `f()` in one and with a prototype in another
 # keeps the prototype; any other difference is a real conflict (types disagree between the units) and is refused
-# functions defined in the merged file: their own signature replaces every unit's extern for them (an extern may disagree
+# functions defined in the merged file (a K&R-style definition does not match below: it gives no prototype, so the units' own
+# declarations of it stay, as in the original file): their own signature replaces every unit's extern for them (an extern may disagree
 # with the definition in another unit, e.g. `unsigned char f(void *)` vs `int f(char *a)`); verify decides if the calls still match
 defs = {}
 for m in re.finditer(r'^((?:static\s+)?(?:inline\s+)?(?:PORT_TYPE\(\w+\)\s*\**\s*|[A-Za-z_][\w \*]*?\b)(\w+)\s*\((?:[^;{()]|\([^;{()]*\))*\))\s*\{', text, re.M):   # (one nesting: PORT_REGW(long) a)
