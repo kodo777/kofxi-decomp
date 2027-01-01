@@ -130,3 +130,8 @@ Operand order (`addu a,b` vs `b,a`) usually follows the other register differenc
 - A K&R declaration `void f();` before a prototype definition whose parameters are narrow (`unsigned short`) is the same error;
   callers under a K&R declaration zero-extend narrow arguments (`andi 0xffff`) that a prototype passes as they are
   (snd_startAfsRead / snd_pollAfsRead: the caller file had K&R declarations, the definitions' file prototypes).
+- Original files have K&R-style definitions: net_drawRoomRowFrame (0x34E1E0) matches with `void *` parameters, its callers in
+  the same file pass `int` (with `int` parameters the definition is rescheduled; with casts both sides change). A K&R definition
+  `f(a, b, c) void *a; void *b; int c; {` gives no prototype, so the later callers' int arguments are legal and pass unchanged;
+  merged, all three units match (2027-01-01). When a callee's definition and its callers disagree on promotion-stable types
+  (int / pointer / unsigned int), try a K&R definition plus K&R declarations before suspecting the file boundary.

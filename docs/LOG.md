@@ -2360,3 +2360,6 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
 - 2027-01-01: 0x14B090 K&R-definition hypothesis (user): CW rejects a K&R definition after a narrow prototype ("redeclared"), so
   the callers' and the definition's views cannot share a file that way. Parked (config/merge_attempts.tsv row `parked`); noted in
   docs/MWCC-LEARNINGS.md "Declarations". The types work on the range stays (all committed, make verify MATCH).
+- 2027-01-01: wave 1a 0x34E1E0-0x34ECB0 merged: net_drawRoomRowFrame has a K&R-style definition (void * parameters, int at the
+  callers) and FUN_0020e230 / net_drawRoomRowFrame K&R declarations in the range's units; filemerge recognises K&R definitions
+  (no forward prototype from them). MWCC-LEARNINGS "Declarations".
