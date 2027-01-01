@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern int com_getScriptOpIndex(int a, int i);
+extern int com_getScriptOpIndex();   /* K&R-style, as its definition (0x13D510) */
 extern void (*g_comOpStart[])(int, void *);
 
 /* com_startScriptOp 0x13CC90, 128 bytes */
