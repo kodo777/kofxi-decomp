@@ -2932,9 +2932,6 @@ segments:
       - [0x2520D0, c, fun_00351fd0]   # game
       - [0x252100, c, fun_00352000]   # game
       - [0x252130, c, fun_00352030]   # game
-      - [0x2521F0, c, fun_003520f0]   # game
-      - [0x252220, c, fun_00352120]   # game
-      - [0x252250, c, fun_00352150]   # game
       - [0x252310, c, fun_00352210]   # game
       - [0x252340, c, fun_00352240]   # game
       - [0x252C30, c, fun_00352b30]   # game

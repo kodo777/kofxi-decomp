@@ -1218,8 +1218,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1206 | 0x351940 | net_startFightSync | 48 | rest | calls2 | 002099d0 net_resetTimeout | matched | src/fun_00351940.c |
 | 1207 | 0x351fd0 | net_bootNtguiInit | 48 | rest | calls2 | 002099d0 net_setBootDelay | matched | src/fun_00351fd0.c |
 | 1208 | 0x352000 | net_bootNtguiDelayLoop | 48 | rest | calls2 | 002099d0 net_tickBootDelay | matched | src/fun_00352000.c |
-| 1209 | 0x3520f0 | net_bootNf25Init | 48 | rest | calls2 | 002099d0 net_setBootDelay | matched | src/fun_003520f0.c |
-| 1210 | 0x352120 | net_bootNf25DelayLoop | 48 | rest | calls2 | 002099d0 net_tickBootDelay | matched | src/fun_00352120.c |
+| 1209 | 0x3520f0 | net_bootNf25Init | 48 | rest | calls2 | 002099d0 net_setBootDelay | matched | src/fun_00352030.c |
+| 1210 | 0x352120 | net_bootNf25DelayLoop | 48 | rest | calls2 | 002099d0 net_tickBootDelay | matched | src/fun_00352030.c |
 | 1211 | 0x1a58d0 | debug_printHeapFree | 56 | rest | calls2,rodata1 | 001284a8 heap_getFreeStats | matched | src/fun_001a58d0.c |
 | 1212 | 0x12edd0 | gfx_loadCyclePalettes | 64 | rest | calls2 | gfx_copyPaletteColors file_getPackEntry | matched | src/fun_0012edd0.c |
 | 1213 | 0x130e30 | scene_ModeSetupLoop | 64 | rest | calls2 | scene_change side_setReady | matched | src/fun_00130e30.c |
@@ -2155,7 +2155,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2143 | 0x34d4d0 | FUN_0034d4d0 | 192 | rest | calls11,rodata1 | 0010f948 slots_resetGlobals slots_releaseAll 00154700 task_i | matched | src/fun_0034d4d0.c |
 | 2144 | 0x3506e0 | net_beginCloseSession | 192 | rest | calls6,rodata1 | 0010f948 001272d8 scene_setCurrentAndNext 002099d0 0020fe58 | matched | src/fun_003506e0.c |
 | 2145 | 0x352030 | net_bootNtguiExit | 192 | rest | calls5,rodata5 | 0010fec8 00114a18 00117510 0011cd60 snd_shutdown | matched | src/fun_00352030.c |
-| 2146 | 0x352150 | net_bootNf25Exit | 192 | rest | calls5,rodata5 | 0010fec8 00114a18 00117510 0011cd60 snd_shutdown | matched | src/fun_00352150.c |
+| 2146 | 0x352150 | net_bootNf25Exit | 192 | rest | calls5,rodata5 | 0010fec8 00114a18 00117510 0011cd60 snd_shutdown | matched | src/fun_00352030.c |
 | 2147 | 0x356800 | challenge_judgeWinHp0 | 192 | rest | calls1 | side_judgeMatchWinner | matched | src/fun_00356800.c |
 | 2148 | 0x3575d0 | challenge_judgeWinUnlock0200 | 192 | rest | calls1 | side_judgeMatchWinner | matched | src/fun_003575d0.c |
 | 2149 | 0x12ec30 | gfx_tryLoadCharaPalettes | 208 | rest | calls2,rodata1 | gfx_loadCharaPalettePair file_getPackEntry | matched | src/fun_0012ec30.c |
