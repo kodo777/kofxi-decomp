@@ -236,4 +236,4 @@ Layout candidates not merged because their string pool is interleaved with data 
 
 | Range | Units | Finding | Reviewed |
 |---|---|---|---|
-(none)
+| 0x136040-0x1370B0 | 2 | string pool 0x3DC640-0x3DC683: 0x3DC64B-0x3DC658 outside (used by 0x139620) | - |
