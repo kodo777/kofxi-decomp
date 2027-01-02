@@ -45,7 +45,8 @@
 #              function, MATCH; a merge that would drop a comment -> REFUSED, exit 2, units untouched
 #   mergekr    real filemerge with a K&R definition, a unit's #pragma push/pop, a PORT_UNIT_ guard and a known census row ->
 #              MATCH, no forward prototype, pragma stays with its function, guard and row renamed to the merged unit
-#   mergezeropad real filemerge on an adjacent pair whose data ranges are only zero padding apart (picked at runtime) -> MATCH,
+#   mergezeropad the join rule on synthetic bytes (scripts/rangejoin.py), and real filemerge on an adjacent pair whose data ranges are only
+#              zero padding apart (picked at runtime; pairs whose merge does not compile are skipped) -> MATCH,
 #              one joined data range in the merged cfiles row
 #   (every stub item log starts with the routine "sign-in ends between" warning: the usage-limit scenarios must still exit 7)
 # Exit status 0 only if every scenario behaved as listed.
@@ -928,8 +929,24 @@ git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; make -s s
 fi
 
 # real filemerge on two adjacent matched units whose data ranges are only zero padding apart (< 16 bytes, picked here: the smallest
-# pairs whose units have no per-unit settings in gap_pad.tsv / size_*.txt / dstrip_units.txt; up to 3 tried) -> MATCH, the merged
+# pairs whose units have no per-unit settings in gap_pad.tsv / size_*.txt / dstrip_units.txt; up to 8 tried) -> MATCH, the merged
 # unit's cfiles row has ONE data range from the first unit's start to the second's end (one object has one .rodata section).
+# A pair whose trial merge does not compile or is refused (the units' types conflict: unrelated to the join) is skipped; one that
+# compiles and differs fails. The join rule itself is also checked on synthetic bytes (scripts/rangejoin.py), so the scenario
+# still tests it when no real pair qualifies (user 2027-01-02).
+out=$(python3 -I - <<'PY3'
+import sys; sys.path.insert(0, 'scripts'); import rangejoin as J
+B = bytearray(0x100); B[0x48] = 1; f = lambda lo, hi: B[lo:hi]
+cases = [([(0x10, 0x1c), (0x20, 0x30)], [(0x10, 0x30)], 'zero padding of 4 bytes: joined'),
+         ([(0x40, 0x48), (0x4c, 0x50)], [(0x40, 0x48), (0x4c, 0x50)], 'a non-zero byte between: apart'),
+         ([(0x60, 0x64), (0x74, 0x80)], [(0x60, 0x64), (0x74, 0x80)], '16 bytes apart: apart'),
+         ([(0x20, 0x28), (0x10, 0x20)], [(0x10, 0x28)], 'adjacent, given out of order: joined')]
+for r, want, lab in cases:
+    got, ov = J.join(r, f); print('%s %s' % ('ok' if got == want and ov is None else 'bad', lab))
+got, ov = J.join([(0x10, 0x24), (0x20, 0x28)], f); print('%s overlap reported' % ('ok' if got is None and ov == ((0x10, 0x24), (0x20, 0x28)) else 'bad'))
+PY3
+)
+while read -r r lab; do [ "$r" = ok ] && ok "rangejoin (synthetic): $lab" || bad "rangejoin (synthetic): $lab"; done <<< "$out"
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; make -s split >/dev/null 2>&1
 ZPS=$(python3 -I - <<'PY3'
 import os
@@ -951,16 +968,21 @@ for a, b in zip(U, U[1:]):
     fs = [x for x in Q if a[0] <= x < b[1]]
     if not fs or not all(Q[x] == 'matched' for x in fs): continue
     C.append((os.path.getsize('src/%s.c' % a[2]) + os.path.getsize('src/%s.c' % b[2]), a, b))
-for _, a, b in sorted(C)[:3]:
+for _, a, b in sorted(C)[:8]:
     print('0x%x 0x%x %s 0x%x 0x%x' % (a[0], b[1], a[2], a[3][0][0], b[3][0][1]))
 PY3
 )
 echo "scenario mergezeropad ($(echo "$ZPS" | grep -c .) candidate pair(s))"
-if [ -z "$ZPS" ]; then bad "mergezeropad: no adjacent matched pair with data ranges only zero padding apart (and no per-unit settings)"; else
-zpok=
+if [ -z "$ZPS" ]; then echo "  note: mergezeropad: no adjacent matched pair with data ranges only zero padding apart (and no per-unit settings); the join rule is covered by the synthetic cases"; else
+zpok=; zpskip=0
 while read -r ZS ZE ZU ZRS ZRE; do
   out=$(T python3 -I scripts/filemerge.py "$ZS" "$ZE" </dev/null 2>&1); rc=$?
   echo "$out" | grep -E '^(MATCH|DIFFERENT|REFUSED)' | sed 's/^/    | /' | cut -c1-160
+  if [ "$rc" = 2 ] || { [ "$rc" = 1 ] && echo "$out" | grep -q 'Error compiling'; }; then   # type conflicts between the units: not this test's subject
+    zpskip=$((zpskip + 1)); echo "    | skipped $ZS-$ZE: the trial merge does not compile or is refused"
+    git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; make -s split >/dev/null 2>&1; continue
+  fi
+  if [ "$rc" != 0 ]; then bad "mergezeropad: $ZS-$ZE compiles but the image differs"; break; fi
   if [ "$rc" = 0 ]; then zpok=1
     row=$(grep -P "^$ZU\t" config/cfiles.tsv)
     [ "$(echo "$row" | cut -f4-)" = "$(printf '%s\t%s' "$ZRS" "$ZRE")" ] && ok "zero-padded data ranges joined into one ($ZRS-$ZRE) for $ZU" || bad "mergezeropad: cfiles row not one joined range: $row"
@@ -969,7 +991,7 @@ while read -r ZS ZE ZU ZRS ZRE; do
   fi
   git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; make -s split >/dev/null 2>&1
 done <<< "$ZPS"
-[ -n "$zpok" ] || bad "mergezeropad: none of the candidate pairs merged (see the lines above)"
+[ -n "$zpok" ] || echo "  note: mergezeropad: no real pair qualified ($zpskip skipped: their merges do not compile); the join rule is covered by the synthetic cases"
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; make -s split >/dev/null 2>&1
 fi
 
@@ -1448,10 +1470,11 @@ run_naming() {   # run_naming NAME N "actions" EXPECTED_EXIT
     python3 -I - "$NBA" <<'PY3' >> config/native_fightpath.txt
 import re, sys
 S = {int(m.group(2), 16): m.group(1) for m in (re.match(r'(\w+) = 0x([0-9A-Fa-f]+);', l) for l in open('config/symbol_addrs.txt')) if m}
-for a in sys.argv[1].split(','):
-    if a.startswith('0x'): print(S.get(int(a, 16), 'FUN_%08x' % int(a, 16)))
+for a in sys.argv[1].split(','):   # tb_pick.py gives bare hex (1300e0,13a500,...): no 0x prefix
+    if a.strip(): print(S.get(int(a, 16), 'FUN_%08x' % int(a, 16)))
 PY3
-    git add config/native_fightpath.txt; git commit -qm "test: naming fixture functions on the native-fight list" >/dev/null
+    git add config/native_fightpath.txt; git commit -qm "test: naming fixture functions on the native-fight list" >/dev/null \
+      || bad "naming fixture: nothing added to config/native_fightpath.txt (bundle addresses: $NBA)"
   fi
   LAST_OUT=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 KOFXI_NIGHTLY= T scripts/batch.sh --tier naming "$n" 2>&1); rc=$?
   echo "$LAST_OUT" | sed 's/^/    | /' | grep -E 'naming|stopped|dirty' | cut -c1-200 | head -8

@@ -20,7 +20,7 @@ MAP = {
     'scripts/overnight.sh': ['overnight'],
     'scripts/permute_only.sh': ['permute', 'overnight'], 'scripts/permute_all.sh': ['permute'], 'scripts/parked_perm.py': ['permute'],
     'scripts/nightly.sh': ['permute'],
-    'scripts/mergetier.py': ['merge'], 'scripts/filemerge.py': ['merge'],
+    'scripts/mergetier.py': ['merge'], 'scripts/filemerge.py': ['merge'], 'scripts/rangejoin.py': ['merge'],
     'scripts/authcheck.py': ['auth', 'overnight'],
     'scripts/structguard.py': ['alias'],
     'scripts/naming.py': ['naming', 'overnight'], 'scripts/membername.py': ['members', 'overnight'], 'scripts/structtier.py': ['readtier', 'overnight'], 'scripts/permcleantier.py': ['readtier', 'overnight'], 'scripts/tb_tierstub.py': ['readtier', 'overnight'],

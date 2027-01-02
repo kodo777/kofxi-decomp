@@ -220,13 +220,10 @@ if strs:
 if '--classify' in sys.argv: print('POOL OK: %s' % ('%d string literal(s) from one pool' % len(lits) if lits else 'strings kept extern or none')); sys.exit(0)
 if any(x >= 0x405700 for u in U for x in u[4]): die('a unit owns a .bss range (scripts/bssplace.py): merging such units is not supported yet')
 for u in U: ranges += [(u[4][k], u[4][k + 1]) for k in range(0, len(u[4]), 2)]
-ranges.sort(); mr = []
-for s, e in ranges:
-    if mr and s < mr[-1][1]: die('rodata ranges overlap: 0x%X-0x%X and 0x%X-0x%X' % (mr[-1][0], mr[-1][1], s, e))
-    # ranges only zero padding apart (alignment, < 16 bytes) are one section: one object has one .rodata range (0x131170's units'
-    # 0x3DC550-0x3DC58C and 0x3DC590-0x3DC5A8, 2027-01-01)
-    if mr and mr[-1][1] <= s < mr[-1][1] + 16 and not any(elf[mr[-1][1] - 0xFFF00:s - 0xFFF00]): mr[-1] = (mr[-1][0], e)
-    else: mr.append((s, e))
+# ranges only zero padding apart (alignment, < 16 bytes) are one section (scripts/rangejoin.py)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import rangejoin
+mr, ov = rangejoin.join(ranges, lambda lo, hi: elf[lo - 0xFFF00:hi - 0xFFF00])
+if ov: die('rodata ranges overlap: 0x%X-0x%X and 0x%X-0x%X' % (ov[0][0], ov[0][1], ov[1][0], ov[1][1]))
 for s in lits: heads = [h for h in heads if not re.match(r'\s*extern\s+(?:const\s+)?char\s+%s\s*\[\s*\]\s*;' % s, h)]
 for s, lit in lits.items(): text = re.sub(r'\b%s\b' % s, lambda m, lit=lit: lit, text)   # lambda: no escape processing of the literal
 # the same identifier declared differently by two units: a function declared `f()` in one and with a prototype in another
