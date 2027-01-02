@@ -588,6 +588,11 @@ keep the count). A tier at its cap counts as empty for the permuter-only fallbac
 night can be reverted per tier (`git log --since=... --grep '^struct: '`). Tested by test-batch scenario group `readtier` (struct: a
 code-identical conversion committed, a breaking one and an edit outside the item restored; permclean: a comment-only rewrite committed,
 an edit outside the function restored) and `naming` (evidence rules).
+A native-fight probe-build failure in either gate (scripts/native_fight.sh exit 4; 2 is a route failure, 1 a difference) is a
+tooling error, not the item's (user, 2027-01-02, after stale config/native_fightpath.txt names failed all ten permclean items of
+2027-01-01): the gate restores the item (its edit kept as build/<tier>/<id>.tooling.diff), records and commits nothing, exits 4,
+and batch.sh stops with code 6, which overnight.sh does not restart. fn.py rename rewrites config/native_fightpath.txt (naming.py
+commits it). Tested in `readtier` (a stub native-fight exiting 4, both tiers) and `naming` (the list follows a rename).
 
 ## .gitignore guard (scripts/ignoreguard.sh; 2026-12-09)
 The ignore rules are what keeps the ELF, ISO, game data dumps (build/scripts/), extracted assets, asm/, PCSX2 .pnach files and the
