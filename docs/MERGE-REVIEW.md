@@ -27,7 +27,6 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x149290-0x149DF0 | 19 | bullet | bullet_cmdClearHoming .. bullet_cmdSetFlag8cBit10 | - | - |
 | 0x14AC40-0x14B730 | 15 | snd | snd_vsyncCallback .. snd_pollMemberBankLoad | 0x14AD20-0x14AF50 all matched; 0x14B090-0x14BA70 all matched | - |
 | 0x14BA70-0x14C760 | 11 | snd | snd_pollStageBankStub .. snd_updateFrame | 0x14BA80-0x14BD10 all matched | - |
-| 0x14CAF0-0x14CC60 | 3 | snd | snd_playBgmByListIndex .. snd_playBgm | 0x14CAF0-0x14CC60 all matched | - |
 | 0x14CCB0-0x14CF30 | 3 | snd | snd_getStageTeamBgmId .. snd_checkSeSlotFree | - | - |
 | 0x14D080-0x14D2A0 | 4 | slots | slots_releaseIndex .. slots_releaseAll | - | - |
 | 0x14D2A0-0x14D700 | 4 | snd | snd_getCharaSeOffset .. snd_calcStagePan | - | - |
@@ -227,7 +226,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x357EC0-0x358030 | 4 | unlock | unlock_queueFlag .. unlock_queueByGameCount | - | - |
 | 0x358030-0x3583C0 | 4 | scene | scene_NewChallenger .. scene_NewChallengerNoticeTask | 0x358030-0x3581E0 all matched | - |
 
-219 runs, 2007 units; 6 reviewed (config/merge_review.tsv).
+218 runs, 2004 units; 6 reviewed (config/merge_review.tsv).
 
 ## Boundary questions
 
