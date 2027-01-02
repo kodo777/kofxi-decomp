@@ -1017,11 +1017,11 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1005 | 0x189f20 | side_getMemberTask | 64 | scene-d2 | - |  | matched | src/fun_00189f20.c |
 | 1006 | 0x19f230 | rand_gameUnitFloat | 64 | scene-d2 | calls2 | rand_unitFloat rand_nextTableFloat | matched | src/fun_0019f120.c |
 | 1007 | 0x14cef0 | snd_checkSeSlotFree | 64 | scene-d2 | - |  | matched | src/fun_0014cef0.c |
-| 1008 | 0x14cb20 | snd_playBgmFromMemory | 96 | scene-d2 | calls4 | snd_setBgmTrackVolume 001b4a30 001bb010 001bc0e0 | matched | src/fun_0014cb20.c |
+| 1008 | 0x14cb20 | snd_playBgmFromMemory | 96 | scene-d2 | calls4 | snd_setBgmTrackVolume 001b4a30 001bb010 001bc0e0 | matched | src/fun_0014caf0.c |
 | 1009 | 0x14aaf0 | FUN_0014aaf0 | 144 | scene-d2 | fpu |  | matched | src/fun_0014aaf0.c |
 | 1010 | 0x14ab80 | FUN_0014ab80 | 192 | scene-d2 | fpu |  | matched | src/fun_0014ab80.c |
 | 1011 | 0x14ce20 | snd_findSeSlot | 208 | scene-d2 | - |  | matched | src/fun_0014ce20.c |
-| 1012 | 0x14cb80 | snd_playBgm | 224 | scene-d2 | calls4 | snd_setBgmTrackVolume 001b4a30 001bb010 001bbe20 | matched | src/fun_0014cb80.c |
+| 1012 | 0x14cb80 | snd_playBgm | 224 | scene-d2 | calls4 | snd_setBgmTrackVolume 001b4a30 001bb010 001bbe20 | matched | src/fun_0014caf0.c |
 | 1013 | 0x14aa00 | FUN_0014aa00 | 240 | scene-d2 | fpu |  | matched | src/fun_0014aa00.c |
 | 1014 | 0x14cf30 | FUN_0014cf30 | 336 | scene-d2 | - |  | matched | src/fun_0014cf30.c |
 | 1015 | 0x15c870 | FUN_0015c870 | 464 | scene-d2 | calls1 | 0015c7c0 | matched | src/fun_0015c870.c |
