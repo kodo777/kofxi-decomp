@@ -1444,6 +1444,15 @@ run_naming() {   # run_naming NAME N "actions" EXPECTED_EXIT
   git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray; : > "$BASE/actions"; for a in $acts; do echo "$a" >> "$BASE/actions"; done
   make -s split >/dev/null 2>&1   # a previous naming scenario re-split build/ with its rename; the reset does not touch build/
   naming_fixture; echo "scenario $name (naming tier, N=$n, bundle $NB, actions: $acts)"
+  if [ "$name" = naming ]; then   # the bundle's functions on the native-fight list: a rename must rewrite it (2027-01-01: stale names failed native-fight)
+    python3 -I - "$NBA" <<'PY3' >> config/native_fightpath.txt
+import re, sys
+S = {int(m.group(2), 16): m.group(1) for m in (re.match(r'(\w+) = 0x([0-9A-Fa-f]+);', l) for l in open('config/symbol_addrs.txt')) if m}
+for a in sys.argv[1].split(','):
+    if a.startswith('0x'): print(S.get(int(a, 16), 'FUN_%08x' % int(a, 16)))
+PY3
+    git add config/native_fightpath.txt; git commit -qm "test: naming fixture functions on the native-fight list" >/dev/null
+  fi
   LAST_OUT=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 KOFXI_NIGHTLY= T scripts/batch.sh --tier naming "$n" 2>&1); rc=$?
   echo "$LAST_OUT" | sed 's/^/    | /' | grep -E 'naming|stopped|dirty' | cut -c1-200 | head -8
   [ "$rc" = "$want" ] && ok "exit $rc" || bad "exit $rc, expected $want"
@@ -1457,6 +1466,9 @@ grep -q 'renamed .* test_namedByAgent (likely; string:stub evidence)' build/nami
 grep -q 'test_namedAlt: Alt name' build/naming/$NB.result.txt && ok "Alt name rejected" || bad "Alt name not rejected: $(grep namedAlt build/naming/$NB.result.txt)"
 grep -B1 -h '^[a-z].*\btest_namedByAgent *(' src/*.c | grep -q '^/\* desc: stub description \*/' && ok "desc comment above the renamed function" || bad "no desc comment above test_namedByAgent"
 grep -q '^test_namedByAgent = ' config/symbol_addrs.txt && ok "rename applied (symbol_addrs)" || bad "test_namedByAgent not in config/symbol_addrs.txt"
+grep -qx 'test_namedByAgent' config/native_fightpath.txt && ok "rename applied (config/native_fightpath.txt)" || bad "test_namedByAgent not in config/native_fightpath.txt"
+FPSTALE=$(grep -v '^#' config/native_fightpath.txt | grep . | while read -r n; do grep -qE "^[A-Za-z].*\b$n *\(" src/*.c || echo "$n"; done)
+[ -z "$FPSTALE" ] && ok "every native-fight list name is defined in src/" || bad "native-fight list names not defined in src/: $FPSTALE"
 awk -F'\t' -v b="$NB" '$1 == b && $3 == "done" && $4 == "1"' config/naming_bundles.tsv | grep -q . && ok "bundle $NB done, 1 rename" || bad "bundle $NB status: $(awk -F'\t' -v b="$NB" '$1 == b' config/naming_bundles.tsv | cut -f1-4)"
 [ "$(python3 -I scripts/naming.py peek)" != "$NB" ] && ok "next peek moves on" || bad "peek still $NB"
 [ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty"; dirty; }

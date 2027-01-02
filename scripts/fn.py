@@ -351,7 +351,7 @@ elif cmd == 'fail':
     setrow(addr, 'failed', why); print('unit dropped; best attempt kept in nonmatching/%s.c' % u)
 elif cmd == 'rename':
     # rename ADDR NEWNAME CONFIDENCE : calib/symbols.tsv (addr, name, confidence), every reference in src/, nonmatching/, calib/, port/, docs/QUEUE.md,
-    # config/funcs_exclude.txt
+    # config/funcs_exclude.txt, config/native_fightpath.txt
     # batch.sh's own naming step (scripts/naming.py apply, KOFXI_NAMING_APPLY=1 on its command line; agents cannot set it) may rename
     if batch_running() and os.environ.get('KOFXI_NAMING_APPLY') != '1': sys.exit('a batch is running (build/batch.lock); rename rewrites src/, calib/ and re-splits, refusing')
     nosplit = '--no-split' in sys.argv; sys.argv = [x for x in sys.argv if x != '--no-split']   # the caller runs make split once (naming.py apply)
@@ -374,6 +374,11 @@ elif cmd == 'rename':
     if os.path.exists('config/funcs_exclude.txt'):
         x = open('config/funcs_exclude.txt').read(); y = re.sub(r'(?m)^%s\b' % re.escape(old), new, x)
         if y != x: open('config/funcs_exclude.txt', 'w').write(y)
+    # config/native_fightpath.txt names the functions native-fight probes (scripts/probegen.py): a stale name fails the probe build,
+    # and with it every native-fight gate (permclean, struct; all ten permclean items of 2027-01-01 after three naming renames)
+    if os.path.exists('config/native_fightpath.txt'):
+        x = open('config/native_fightpath.txt').read(); y = re.sub(r'(?m)^%s$' % re.escape(old), new, x)
+        if y != x: open('config/native_fightpath.txt', 'w').write(y)
     # rename history for text written against old names (permuter results: scripts/permport.py); calib/ is committed with the rename
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import renamelog; renamelog.append('sym', old, new, 'fn.py rename 0x%x' % addr)
     print('renamed %s -> %s (%s)' % (old, new, conf))
