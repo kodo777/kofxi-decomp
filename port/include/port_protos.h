@@ -35,7 +35,7 @@ void obj_dispatchFlagHandlers();   /* defined in src/fun_001847b0.c (int *obj, u
 #if defined(PORT_UNIT_fun_002fdba0)
 unsigned short pad_readButtons();   /* defined in nonmatching/fun_001a3420.c (int a, int b, int c) */
 #endif
-#if defined(PORT_UNIT_fun_00153870) || defined(PORT_UNIT_fun_0019c130) || defined(PORT_UNIT_fun_00312930)
+#if defined(PORT_UNIT_fun_00153870) || defined(PORT_UNIT_fun_0019b790) || defined(PORT_UNIT_fun_00312930)
 void pool_freeBlockCoalesce();   /* defined in src/fun_001a4db0.c (int key) */
 #endif
 #if defined(PORT_UNIT_fun_002fd4a0)
