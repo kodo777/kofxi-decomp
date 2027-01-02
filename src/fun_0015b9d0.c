@@ -22,7 +22,7 @@ typedef struct S15B9D0 {
 } S15B9D0;
 
 
-extern Task *fx_createEffectTask(Task *, int, void *, short, short, S15B9D0 *);
+extern Task *fx_createEffectTask(Task *, int, void *, short, short, void *);
 extern void actor_requestSpriteAnim(int, void *);
 extern char g_35ebf8[];
 

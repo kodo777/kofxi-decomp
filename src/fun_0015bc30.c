@@ -17,9 +17,9 @@ typedef struct S15BC30 {
     void *f5e8;             /* 0x5E8 */
 } S15BC30;
 
-extern Task *fx_createEffectTask(Task *, int, void *, short, short, S15BC30 *);
+extern Task *fx_createEffectTask(Task *, int, void *, short, short, void *);
 extern void actor_requestSpriteAnim(int, void *);
-extern void fx_addFollowObject(Task *, short, short);
+extern void fx_addFollowObject(char *, short, short);
 extern char g_35ec08[];
 
 /* FUN_0015bc30 0x15BC30, 224 bytes */
@@ -46,7 +46,7 @@ Task *FUN_0015bc30(int a0, Task *o, short *q)
         t->f5e0 = 0;
         t->b8 = 9;
         t->f4 = gfx_nextObjDepth(t->dc, t->b8);
-        fx_addFollowObject(r, x, y);
+        fx_addFollowObject((char *)r, x, y);
         return r;
     }
     return 0;

@@ -1,8 +1,8 @@
 #include "symbols.h"
 
 extern int g_9bd9c0;
-extern unsigned char g_9b4070, g_9b4071, g_9b4072, g_9b4073, g_9b4074, g_9b4078, g_9b4080;
-extern int g_9b407c;
+extern unsigned char g_9b4070[], g_9b4071, g_9b4072, g_9b4073, g_9b4074, g_9b4078[], g_9b4080;
+extern int g_9b407c[];
 extern int g_9b40f8, g_9b40fc, g_9b4100, g_9b4104;
 
 /* desc: Zeroes the effect list, the per-side screen dim counters and the side work records. */
@@ -16,9 +16,9 @@ void fx_resetScreenDimState(void) {
         ((int *)g_9b3fe0)[i] = 0;
     }
     g_9b4074 = 0;
-    g_9b4070 = 0;
-    g_9b4078 = 0;
-    g_9b407c = 0;
+    g_9b4070[0] = 0;
+    g_9b4078[0] = 0;
+    g_9b407c[0] = 0;
     g_9b4080 = 0;
     g_sideWork[0].i00 = 0;
     g_sideWork[0].i04 = 0;

@@ -7,9 +7,9 @@
 extern unsigned char g_9b4078[];
 extern int g_9b407c[];
 extern char g_35ec38[];
-extern void stage_setEnabled(int, int, int, void *);
-extern void FUN_0019f2a0(int);
-extern Task *fx_createEffectTask(Task *, int, void *, int, int, int);
+extern void stage_setEnabled();   /* K&R-style: 0x15C030 passes it four arguments */
+extern void FUN_0019f2a0();   /* K&R-style: 0x15C030 passes it one argument */
+extern Task *fx_createEffectTask(Task *, int, void *, short, short, void *);
 
 /* FUN_0015c030 0x15C030, 320 bytes */
 Task *FUN_0015c030(int unused, Task *t, short *arg)

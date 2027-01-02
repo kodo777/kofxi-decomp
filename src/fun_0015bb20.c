@@ -1,8 +1,11 @@
+#define stage_setEnabled stage_setEnabled_h
 #include "symbols.h"
+#undef stage_setEnabled
 #include "actor.h"
 #include "sidework.h"
-extern char g_9b4070[];
-extern char g_9b4078[];
+extern unsigned char g_9b4070[];
+extern unsigned char g_9b4078[];
+extern void stage_setEnabled();   /* K&R-style: 0x15C030 passes it four arguments */
 extern int g_9b407c[];
 
 /* FUN_0015bb20 0x15BB20, 272 bytes */

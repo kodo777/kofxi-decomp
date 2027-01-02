@@ -20,7 +20,7 @@ typedef struct S15C170 {
     void *f5e8;             /* 0x5E8 */
 } S15C170;
 
-extern Task *fx_createEffectTask(Task *, int, void *, int, int, void *);
+extern Task *fx_createEffectTask(Task *, int, void *, short, short, void *);
 extern void actor_requestSpriteAnim(int, void *);
 extern void actor_runParamLoader(int, int, int, int, void *);
 extern char g_35ec10[];

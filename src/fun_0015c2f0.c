@@ -1,13 +1,13 @@
 #include "symbols.h"
 
 extern unsigned char g_9b4074;
-extern unsigned char g_9b4070;
-extern unsigned char g_9b4078;
+extern unsigned char g_9b4070[];
+extern unsigned char g_9b4078[];
 extern unsigned char g_9b4080;
 extern unsigned char g_9b4071;
 extern unsigned char g_9b4072;
 extern unsigned char g_9b4073;
-extern int g_9b407c;
+extern int g_9b407c[];
 extern int g_9b40f8;
 extern int g_9b40fc;
 extern int g_9b4100;
@@ -27,9 +27,9 @@ void fx_resetScreenDimState_2(void)
     for (i = 0; i < 32; i++)
         g_9b3fe0[i] = 0;
     g_9b4074 = 0;
-    g_9b4070 = 0;
-    g_9b4078 = 0;
-    g_9b407c = 0;
+    g_9b4070[0] = 0;
+    g_9b4078[0] = 0;
+    g_9b407c[0] = 0;
     g_9b4080 = 0;
     g_sideWork[0].i00 = 0;
     g_sideWork[0].i04 = 0;

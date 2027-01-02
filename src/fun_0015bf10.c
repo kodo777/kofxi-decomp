@@ -1,9 +1,12 @@
+#define FUN_0019f2a0 FUN_0019f2a0_h
 #include "symbols.h"
+#undef FUN_0019f2a0
 
 extern unsigned char g_9b4078[];
 extern int g_9b407c[];
 extern char g_35ec30[];
-extern Task *fx_createEffectTask(Task *, int, void *, int, int, int);
+extern void FUN_0019f2a0();   /* K&R-style: 0x15C030 passes it one argument */
+extern Task *fx_createEffectTask(Task *, int, void *, short, short, void *);
 
 /* FUN_0015bf10 0x15BF10, 288 bytes */
 Task *FUN_0015bf10(int unused, Task *t)
