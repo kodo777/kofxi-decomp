@@ -1559,6 +1559,7 @@ run_readtier() {   # run_readtier TIER ACTION EXPECTED_EXIT
     RU=$(python3 -I scripts/fn.py unitof "$RID")
   fi
   echo "scenario $tier/$act (item $RID, src/$RU.c)"
+  RTPRE=$(git rev-parse HEAD)
   LAST_OUT=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" TIER_NATIVE=${RT_NATIVE:-0} NATIVE_FIGHT=${RT_NF:-scripts/native_fight.sh} TIER_PORT=0 KOFXI_NIGHTLY= T scripts/batch.sh --tier "$tier" 1 2>&1); rc=$?
   echo "$LAST_OUT" | sed 's/^/    | /' | grep -E 'item|stopped|dirty' | cut -c1-200 | head -6
   [ "$rc" = "$want" ] && ok "$tier/$act: exit $rc" || bad "$tier/$act: exit $rc (want $want)"
@@ -1610,11 +1611,11 @@ git diff --quiet HEAD~1 -- "src/$RU.c" && ok "permclean: the unit restored" || b
 printf '#!/bin/sh\necho "native_fight: probe build failed"\nexit 4\n' > "$BASE/nf_probefail.sh"; chmod +x "$BASE/nf_probefail.sh"
 RT_NATIVE=1 RT_NF="$BASE/nf_probefail.sh" run_readtier permclean permok 6
 echo "$LAST_OUT" | grep -q "probe build failed (a tooling error" && ok "permclean probe failure: stopped as a tooling error" || bad "permclean probe failure: no tooling stop line"
-[ "$(git rev-parse HEAD)" = "$(git rev-parse "$WTHEAD")" ] && ok "permclean probe failure: nothing committed" || bad "permclean probe failure: committed $(git log -1 --format=%s)"
+[ "$(git rev-parse HEAD)" = "$RTPRE" ] && ok "permclean probe failure: nothing committed" || bad "permclean probe failure: committed $(git log -1 --format=%s)"
 [ "$(python3 -I scripts/permcleantier.py peek)" = "$RID" ] && ok "permclean probe failure: the item stays todo" || bad "permclean probe failure: peek moved on from $RID"
 [ -s "build/permclean/$RID.tooling.diff" ] && git diff --quiet HEAD -- "src/$RU.c" && ok "permclean probe failure: edit restored, kept as .tooling.diff" || bad "permclean probe failure: edit not restored or no .tooling.diff"
 RT_NATIVE=1 RT_NF="$BASE/nf_probefail.sh" run_readtier struct structok 6
-git log -1 --format=%s | grep -q '^test: struct fixture item first$' && ok "struct probe failure: nothing committed" || bad "struct probe failure: committed $(git log -1 --format=%s)"
+[ "$(git rev-parse HEAD)" = "$RTPRE" ] && ok "struct probe failure: nothing committed" || bad "struct probe failure: committed $(git log -1 --format=%s)"
 awk -F'\t' -v i="$RID" '$1 == i && $4 == "todo"' config/struct_items.tsv | grep -q . && ok "struct probe failure: the item stays todo" || bad "struct probe failure: item $RID: $(awk -F'\t' -v i="$RID" '$1 == i' config/struct_items.tsv)"
 [ -s "build/structtier/$RID.tooling.diff" ] && git diff --quiet HEAD -- "src/$RU.c" && ok "struct probe failure: edit restored, kept as .tooling.diff" || bad "struct probe failure: edit not restored or no .tooling.diff"
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; make -s split >/dev/null 2>&1
