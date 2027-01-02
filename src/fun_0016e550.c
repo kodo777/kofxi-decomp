@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00141b90(void *);
+extern void actor_resetScriptState(void *);
 #include "actor.h"
 #include "scene.h"
 
@@ -44,5 +44,5 @@ void actor_enterState4000Slot55(int *arg)
     (*(unsigned short *)&((Row *)((char *)g_sides + 0x1a))[k])++;
     ((short *)&((Row *)((char *)g_sides + 0x30))[(obj->id & 0xC) >> 2])[(obj->id & 0x30) >> 4] = 1200;
     obj->s4d4 = 0;
-    FUN_00141b90(obj);
+    actor_resetScriptState(obj);
 }

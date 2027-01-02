@@ -74,7 +74,7 @@ extern RankRow g_92edf0[];      /* 0x92EDF0 */
 extern RankRow g_92ee90[];      /* 0x92EE90 */
 extern unsigned char  g_9cb286;      /* 0x9CB286 */
 extern unsigned char  g_9e9720;       /* 0x9E9720 */
-int  FUN_00169cd0();            /* 0x169CD0 */
+int  actor_checkThrowEscape();            /* 0x169CD0 */
 extern unsigned char  g_4158a0[];     /* 0x4158A0 */
 extern unsigned char  g_9bdad8;      /* 0x9BDAD8 */
 extern unsigned char  g_9bdae0;       /* 0x9BDAE0, flag byte */
@@ -688,7 +688,7 @@ extern int g_1c0a080;  /* 0x1C0A080 */
 extern unsigned short g_39a880[][6];  /* 0x39A880 */
 void FUN_0020d130(int x, int y, int a2, int a3, int a4, int a5, int a6);
 void FUN_001b04a0();
-void FUN_0015c870();  /* 0x15C870 */
+void fx_runCommand();  /* 0x15C870 */
 extern int g_4155e0[2];
 extern char s_35c428[];
 extern int *g_1ddea58;   /* 0x1DDEA58 */

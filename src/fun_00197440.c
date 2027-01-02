@@ -40,12 +40,11 @@ extern float g_9bd158;
 extern float g_9bd0d0;
 extern float g_9bd0d8;
 extern short g_9bd190;
-extern short FUN_00197620(Push197440 *a, Push197440 *b, short d);
+extern short actor_signPushAmount(Push197440 *a, Push197440 *b, short d);
 
-/* FUN_00197440 0x197440, 480 bytes */
-/* desc: Push between actors a and b: when neither already pushes the other and their push boxes overlap, each gets half of the push
- * distance (opposite signs), also recorded in the side/member table g_9bcf50. */
-void FUN_00197440(Push197440 *a, Push197440 *b, int i, int k)
+/* actor_checkPushPair 0x197440, 480 bytes */
+/* desc: Tests the body boxes of two members for overlap and stores half of the push distance for each, with opposite signs. */
+void actor_checkPushPair(Push197440 *a, Push197440 *b, int i, int k)
 {
     short r;
     Box197440 *ba;
@@ -80,7 +79,7 @@ void FUN_00197440(Push197440 *a, Push197440 *b, int i, int k)
     if (r == -1) {
         return;
     }
-    push = FUN_00197620(a, b, math_fabsf(g_9bd190));
+    push = actor_signPushAmount(a, b, math_fabsf(g_9bd190));
     a->push[s2][m2] = push / 2;
     b->push[s1][m1] = -(push / 2);
     x = s1 * 4 + m1;

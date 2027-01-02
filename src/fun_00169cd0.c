@@ -1,19 +1,19 @@
 #include "symbols.h"
-extern void FUN_00171810(int a, int b);
-extern int FUN_00171ff0(int a, int b, int c);
+extern void pad_resetSlot(int a, int b);
+extern int pad_getSlotBufferedInput(int a, int b, int c);
 extern void actor_resetMoveState(char *p);
 extern void actor_startPartnerAnim(char *p);
 extern int actor_checkCmdButtons(char *o, short *b);
 
-/* FUN_00169cd0 0x169CD0, 464 bytes */
-int FUN_00169cd0(o)
+/* actor_checkThrowEscape 0x169CD0, 464 bytes */
+int actor_checkThrowEscape(o)
 char *o;
 {
     int h = actor_getPadSlot(*(int *)(o + 0xdc));
     char *t = *(char **)(o + 0x51c);
     if ((*(int *)(o + 0x494) & 1) && t && !(*(unsigned short *)(o + 0x3a4) & 0x100) && (*(int *)(t + 0x498) & 0x4000)) {
         if (*(unsigned char *)(o + 0x287) & 4) {
-            FUN_00171810(h, 4);
+            pad_resetSlot(h, 4);
             *(short *)(o + 0x50c) = 0x120;
             *(short *)(t + 0x50c) = 0x122;
             *(short *)(t + 0xf0) = 0x122;
@@ -23,7 +23,7 @@ char *o;
             return 0x120;
         }
         if (!(*(int *)(o + 0x49c) & 0x40000000)) {
-            int n = (unsigned short)FUN_00171ff0(h, 5, 0);
+            int n = (unsigned short)pad_getSlotBufferedInput(h, 5, 0);
             int i;
             short buf[22];
             for (i = 0; i < n; i++) {
@@ -38,7 +38,7 @@ char *o;
                     buf[6] = 0;
                     if (*(unsigned short *)(p + 0x3ba) == *(unsigned short *)(t + 0xec)) {
                         if (actor_checkCmdButtons(o, buf)) {
-                            FUN_00171810(h, 4);
+                            pad_resetSlot(h, 4);
                             *(short *)(o + 0x50c) = 0x120;
                             *(short *)(t + 0x50c) = 0x122;
                             *(short *)(t + 0xf0) = 0x122;

@@ -3,8 +3,10 @@
 extern void FUN_003046e0(int col, int z, float *v, int n, float a, float b);
 extern int *side_getOpponentPointTask(int);
 
-/* FUN_00143c60 0x143c60, 384 bytes */
-int FUN_00143c60(unsigned short *p, char *obj)
+/* bullet_cmdSetOpponentRangeBranchX 0x143c60, 384 bytes */
+/* desc: Script command that arms the opponent X-range branch with its arguments and draws the range rectangle when the debug flag
+ * is on. */
+int bullet_cmdSetOpponentRangeBranchX(unsigned short *p, char *obj)
 {
     short d;
     short e;

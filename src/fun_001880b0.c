@@ -1,15 +1,16 @@
 #include "symbols.h"
 
-extern unsigned short FUN_00169f60(void *);
+extern unsigned short actor_checkHitStunCommands(void *);
 
-/* FUN_001880b0 0x1880B0, 96 bytes */
-short FUN_001880b0(void *arg0)
+/* actor_checkHitStunMove 0x1880B0, 96 bytes */
+/* desc: State check that returns the recovery or shift move chosen by actor_checkHitStunCommands unless restrict flags forbid it. */
+short actor_checkHitStunMove(void *arg0)
 {
     unsigned short r;
     if (*(unsigned int *)((char *)arg0 + 0x49c) & 0x08000100) {
         return -1;
     }
-    r = FUN_00169f60(arg0);
+    r = actor_checkHitStunCommands(arg0);
     if (r == 0xffff) {
         return -1;
     }

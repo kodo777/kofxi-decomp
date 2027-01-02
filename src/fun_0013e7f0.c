@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern unsigned char FUN_0018ab50(int a, int b);
+extern unsigned char side_getGuardCancelShiftTarget(int a, int b);
 
 extern unsigned char side_getShiftTarget(int a, int b);
 
@@ -10,7 +10,7 @@ int com_canShiftToPartner(int a, int b)
     if (side_getShiftTarget(a, b) != 0xFF) {
         return 1;
     }
-    if (FUN_0018ab50(a, b) == 0xFF) {
+    if (side_getGuardCancelShiftTarget(a, b) == 0xFF) {
         return 0;
     }
     return 1;

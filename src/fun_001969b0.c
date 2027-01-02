@@ -99,7 +99,7 @@ typedef struct {
     Obj97m *obj;
 } Mem97m;
 extern int actor_getAttackParam(unsigned short, unsigned char, int);
-extern void FUN_00197440(void *a, void *b, int c, int d);
+extern void actor_checkPushPair(void *a, void *b, int c, int d);
 void actor_recordBoxContact(A *a, A *b);
 int actor_testBoxOverlap(short *a, short *b, short c);
 void actor_recordHitPoint(void);
@@ -347,7 +347,7 @@ void actor_runPushChecks(void)
                                     g_9bd0e8 = p->b8c;
                                     g_9bd0d8 = p->f90;
                                     g_9bd0d0 = p->f94;
-                                    FUN_00197440(o, p, i, k);
+                                    actor_checkPushPair(o, p, i, k);
                                 }
                             }
                         }

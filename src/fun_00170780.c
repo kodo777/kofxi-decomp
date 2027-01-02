@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00141b90(void *);
+extern void actor_resetScriptState(void *);
 #include "actor.h"
 
 extern void actor_beginStateEntry(Actor *);
@@ -27,5 +27,5 @@ void actor_enterState40000(int *arg)
     g_sides[i].b07 = 0;
     obj->flipFlags |= 0x3c;
     actor_resetBranchContactState(obj, i);
-    FUN_00141b90(obj);
+    actor_resetScriptState(obj);
 }

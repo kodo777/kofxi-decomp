@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00141b90(void *);
+extern void actor_resetScriptState(void *);
 #include "actor.h"
 #include "scene.h"
 
@@ -25,5 +25,5 @@ void actor_enterState2000Slot65(int *arg)
     obj->hitCheckTimer = 4;
     obj->catchCheckTimer = 4;
     actor_resetBranchContactState(obj, i * 0x248, i);
-    FUN_00141b90(obj);
+    actor_resetScriptState(obj);
 }

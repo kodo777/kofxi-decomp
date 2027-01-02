@@ -28,10 +28,12 @@ extern Slot g_padSlots[];
 extern void pad_slotAccessStub(int);
 extern void side_clearStatSlot(int);
 
-/* FUN_00171810 0x171810, 672 bytes */
+/* pad_resetSlot 0x171810, 672 bytes */
 #pragma push
 #pragma opt_addtogetherconstantpartsoftreeexpressions off
-void FUN_00171810(int a, int mode)
+/* desc: Clears an input slot completely, or only the part chosen by mode: current input, either history ring or the buffered
+ * count. */
+void pad_resetSlot(int a, int mode)
 {
   Slot *s = &g_padSlots[a];
   SlotPair *p3;

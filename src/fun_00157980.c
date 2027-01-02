@@ -1,11 +1,11 @@
-/* symbols.h's declarations of these two are renamed out of the way: this unit needs its own. FUN_0015c870 must have its
+/* symbols.h's declarations of these two are renamed out of the way: this unit needs its own. fx_runCommand must have its
  * real variadic prototype here (unsigned short first parameter): it decides the argument load order in the ent loop. */
 #define fx_scriptTask FUN_0015c600_shared_h
-#define FUN_0015c870 FUN_0015c870_shared_h
+#define fx_runCommand FUN_0015c870_shared_h
 #include "symbols.h"
 #undef fx_scriptTask
-#undef FUN_0015c870
-extern int FUN_0015c870(unsigned short, void *, ...);
+#undef fx_runCommand
+extern int fx_runCommand(unsigned short, void *, ...);
 #include "scene.h"
 
 typedef struct E157980 { unsigned short a; short pad; int b; short c; short d; } E157980;
@@ -62,9 +62,9 @@ R157980 *FUN_00157980(int a0, R157980 *obj, long long *a2)
         s1->w5a0 = -1;
         if (s1->b59c & 1) {
             for (i = 0; i < s1->b5a8; i++)
-                FUN_0015c870(s1->ent[i].a, (void *)s1->ent[i].b, s1->ent[i].c, s1->ent[i].d);
+                fx_runCommand(s1->ent[i].a, (void *)s1->ent[i].b, s1->ent[i].c, s1->ent[i].d);
         }
-        FUN_0015c870(0x105, (void *)side_getMemberTask(s1->dc), 0);
+        fx_runCommand(0x105, (void *)side_getMemberTask(s1->dc), 0);
     }
     r = fx_createEffectTask(obj, 0, fx_scriptTask, 0, 0, 0);
     if (!r) goto end;
@@ -100,12 +100,12 @@ R157980 *FUN_00157980(int a0, R157980 *obj, long long *a2)
         else
             actor_requestSpriteAnim(v, s0->w268);
         g_9b4088[(s1->dc & 0xc) >> 2].v = 0x112;
-        FUN_0015c870(0x106, obj, 0, 0x10d);
+        fx_runCommand(0x106, obj, 0, 0x10d);
         break;
     case 4:
         actor_requestSpriteAnim(8, s0->w268);
         g_9b4088[(s1->dc & 0xc) >> 2].v = 0x10f;
-        FUN_0015c870(0x106, obj, 0, 0x10e);
+        fx_runCommand(0x106, obj, 0, 0x10e);
         break;
     default:
         switch (t2) {
@@ -115,7 +115,7 @@ R157980 *FUN_00157980(int a0, R157980 *obj, long long *a2)
                 actor_requestSpriteAnim(6, s0->w268);
             else
                 actor_requestSpriteAnim(v + 4, s0->w268);
-            FUN_0015c870(0x103, obj, x, y, c);
+            fx_runCommand(0x103, obj, x, y, c);
             switch (c % 4) {
             case 0: ev = 0x10a; break;
             case 1: ev = 0x10b; break;
@@ -123,7 +123,7 @@ R157980 *FUN_00157980(int a0, R157980 *obj, long long *a2)
             case 3: ev = 0x10b; break;
             }
             g_9b4088[(s1->dc & 0xc) >> 2].v = 0x10f;
-            FUN_0015c870(0x106, obj, 0, (unsigned short)ev);
+            fx_runCommand(0x106, obj, 0, (unsigned short)ev);
             break;
         case 3:
             v = c & 3;
@@ -138,7 +138,7 @@ R157980 *FUN_00157980(int a0, R157980 *obj, long long *a2)
             case 3: ev = 0x12d; break;
             }
             g_9b4088[(s1->dc & 0xc) >> 2].v = 0x10f;
-            FUN_0015c870(0x106, obj, 0, (unsigned short)ev);
+            fx_runCommand(0x106, obj, 0, (unsigned short)ev);
             break;
         case 0:
         case 2:
@@ -160,7 +160,7 @@ R157980 *FUN_00157980(int a0, R157980 *obj, long long *a2)
             default: ev = 0x101; break;
             }
             g_9b4088[(s1->dc & 0xc) >> 2].v = 0x10f;
-            FUN_0015c870(0x106, obj, 0, (unsigned short)ev);
+            fx_runCommand(0x106, obj, 0, (unsigned short)ev);
             break;
         }
         break;

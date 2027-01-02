@@ -24,7 +24,7 @@ typedef struct Act {
 } Act;
 extern unsigned char pad_getSlotInput(int a, int b);
 extern int actor_isAnimEnd(void *p);
-extern void FUN_0017f860(Act *a, int b);
+extern void actor_recordLinkedPair(Act *a, int b);
 extern void actor_startPartnerAnim(Act *a);
 extern unsigned short side_getH12(int a);
 extern int actor_getIncomingGuardClass(Act *a, int side);
@@ -99,7 +99,7 @@ void actor_updateGuardInputs(void)
                     }
                 } else if (mode == 2) {
                     s3->h534 = 0;
-                    FUN_0017f860(s3, s3->h534);
+                    actor_recordLinkedPair(s3, s3->h534);
                     s3->b4f4--;
                     if (s3->b4f4 < 0) {
                         s3->flags494 &= 0xffff7fff;

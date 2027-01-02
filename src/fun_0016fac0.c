@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00141b90(void *);
+extern void actor_resetScriptState(void *);
 #include "actor.h"
 #include "scene.h"
 
@@ -23,5 +23,5 @@ void actor_enterState12000GroundRefillClear8c(int *arg)
     g_sides[(obj->id & 0xC) >> 2].h30[(obj->id & 0x30) >> 4] = 1200;
     obj->s4d4 = 0;
     actor_resetBranchContactState(obj);
-    FUN_00141b90(obj);
+    actor_resetScriptState(obj);
 }

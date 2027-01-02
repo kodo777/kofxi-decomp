@@ -71,7 +71,7 @@ extern void actor_clearColorEffect(O1810 *p);
 extern void mem_copy(void *d, void *s, int n);
 extern void actor_resetMoveState(O1810 *p);
 extern char *side_getPointActor(unsigned int id);
-extern unsigned char FUN_0017fdd0(O1810 *p, unsigned char k);
+extern unsigned char actor_getGuardResult(O1810 *p, unsigned char k);
 extern short actor_applyHitEntry(O1810 *a, unsigned char b, unsigned char c, unsigned short *out);
 extern short actor_applyAttackEntry(O1810 *a, int b, unsigned char c, unsigned short *out);
 extern signed char actor_lookupHitStopValue(O1810 *p, int a, int b);
@@ -81,13 +81,13 @@ extern int actor_needsTurnAround(O1810 *p);
 extern void actor_applyGuardStunFlags(O1810 *p);
 extern void actor_clearContactRequests(O1810 *p);
 extern void actor_markAttackContact(Actor *p);
-extern void FUN_0018c780(O1810 *p, int a);
+extern void actor_queueContactDamage(O1810 *p, int a);
 extern void actor_applyContactStateOverride(O1810 *p, unsigned char a, unsigned char b);
-extern void FUN_0017f860(O1810 *p, unsigned short a);
+extern void actor_recordLinkedPair(O1810 *p, unsigned short a);
 extern int *side_getOpponentPointTask(unsigned int a);
 extern void actor_handleChar26Contact(O1810 *p, unsigned char flag);
 extern void side_recordHitBonus(O1810 *p, int flag);
-extern void FUN_0012fe90(unsigned int x, int a);
+extern void gfx_setMemberDepthRank(unsigned int x, int a);
 extern void array_setS16(short *arr, int idx, int val);
 extern void actor_startShake(short *p, int mode);
 extern int actor_guardHolds(O1810 *a, O1810 *p, unsigned char c);
@@ -164,7 +164,7 @@ short actor_checkContactType1(O1810 *o)
         }
         if (o->f36d >= 0x70) {
             o->f51c = s;
-            switch (FUN_0017fdd0((O1810 *)s, o->f378)) {
+            switch (actor_getGuardResult((O1810 *)s, o->f378)) {
             case 0:
                 r = actor_applyHitEntry(o->f51c, 0, o->f36d - 0x70, &flags);
                 if (!(flags & 0x200)) {
@@ -204,21 +204,21 @@ short actor_checkContactType1(O1810 *o)
                     o->f8c = o->f8c | 0x80;
             }
             actor_applyGuardStunFlags(o);
-            FUN_0018c780(o, 1);
+            actor_queueContactDamage(o, 1);
             o->f57e = 1;
             o->f57d = actor_lookupHitStopValue(o, 0, 2);
             actor_applyContactStateOverride(o, o->f57d, 0);
             actor_clearContactRequests(o);
             o->f534 = 0;
-            FUN_0017f860(o, o->f534);
+            actor_recordLinkedPair(o, o->f534);
             if (!(o->f36e & 0x10))
-                FUN_0015c870(0x101, side_getMemberTask(o->fdc), o->f37c, o->f37e, o->f381, 0);
+                fx_runCommand(0x101, side_getMemberTask(o->fdc), o->f37c, o->f37e, o->f381, 0);
             return r;
         }
         if (o->f530 & 0x800) {
             o->f8c &= 0x7f;
             actor_applyGuardStunFlags(o);
-            FUN_0018c780(o, 2);
+            actor_queueContactDamage(o, 2);
             o->f57e = 0;
             o->f57d = actor_lookupHitStopValue(o, 0, 0);
             actor_applyContactStateOverride(o, o->f57d, 0);
@@ -228,7 +228,7 @@ short actor_checkContactType1(O1810 *o)
                     v = s->f5dc;
                 else
                     v = side_getOpponentPointTask(o->fdc);
-                FUN_0015c870(0x101, v, o->f37c, o->f37e, o->f381, 0);
+                fx_runCommand(0x101, v, o->f37c, o->f37e, o->f381, 0);
             }
         } else {
             if (r != -1) {
@@ -237,10 +237,10 @@ short actor_checkContactType1(O1810 *o)
                 g_sides[(s->fdc & 0xc) >> 2].b07++;
             }
             side_recordHitBonus(s, 0);
-            FUN_0012fe90(o->fdc, 1);
+            gfx_setMemberDepthRank(o->fdc, 1);
             o->f28a = 0;
             if (o->f530 & 0x1000) {
-                FUN_0018c780(o, 0);
+                actor_queueContactDamage(o, 0);
                 o->f57d = 0;
                 actor_applyContactStateOverride(o, o->f57d, 0);
                 actor_clearContactRequests(o);
@@ -248,12 +248,12 @@ short actor_checkContactType1(O1810 *o)
                 n = k;
                 if (n) {
                     array_setS16(o->f28c, 1, ((s->f27f & 0xf0) >> 4) + 1);
-                    FUN_0015c870(0x102, side_getMemberTask(o->fdc), n);
+                    fx_runCommand(0x102, side_getMemberTask(o->fdc), n);
                 } else {
                     array_setS16(o->f28c, 1, 0);
                 }
             } else {
-            FUN_0018c780(o, 0);
+            actor_queueContactDamage(o, 0);
             actor_applyContactStateOverride(o, o->f57d, flags);
             actor_clearContactRequests(o);
             k = (s->f27f & 0xf0) >> 4;
@@ -261,18 +261,18 @@ short actor_checkContactType1(O1810 *o)
                 o->f534 = flags;
             else
                 o->f534 = flags & ~0x40;
-            FUN_0017f860(o, o->f534);
+            actor_recordLinkedPair(o, o->f534);
             if (!(o->f36e & 8)) {
                 if (s->f5dc)
                     v = s->f5dc;
                 else
                     v = side_getOpponentPointTask(o->fdc);
-                FUN_0015c870(0x100, v, o->f37c, o->f37e, o->f381, (s->f27e & 0x70) >> 4, k);
+                fx_runCommand(0x100, v, o->f37c, o->f37e, o->f381, (s->f27e & 0x70) >> 4, k);
             }
             n = k;
             if (n) {
                 array_setS16(o->f28c, 1, ((s->f27f & 0xf0) >> 4) + 1);
-                FUN_0015c870(0x102, side_getMemberTask(o->fdc), n);
+                fx_runCommand(0x102, side_getMemberTask(o->fdc), n);
             } else {
                 array_setS16(o->f28c, 1, 0);
             }
@@ -294,14 +294,14 @@ short actor_checkContactType1(O1810 *o)
         o->f49c |= 0x10000000;
     o->f270 &= ~0x600;
     o->f518 = s;
-    FUN_0012fe90(o->fdc, 0);
+    gfx_setMemberDepthRank(o->fdc, 0);
     o->f28a = 0;
     o->f57e = 0;
     o->f368 &= 0x7f;
     if (o->f368 != 0x6f) {
         if (o->f368 >= 0x70) {
             o->f51c = o->f364;
-            switch (FUN_0017fdd0(o, o->f35d)) {
+            switch (actor_getGuardResult(o, o->f35d)) {
             case 0:
                 r = actor_applyAttackEntry(o, 0, o->f368 - 0x70, &flags);
                 break;

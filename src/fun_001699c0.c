@@ -2,7 +2,7 @@
 #include "actor.h"
 #include "challenge.h"
 
-extern int FUN_001684e0(Actor *a, char *s, int n, int z);
+extern int actor_checkCommandList(Actor *a, char *s, int n, int z);
 extern void actor_clearGuardCancelRequests(Actor *a);
 extern void actor_setColorEffect(Actor *a, int b, int c);
 extern char s_362a30[];
@@ -18,11 +18,11 @@ unsigned short actor_tryGuardCancelCommands(Actor *a)
     if (a->flags494 & 0x200) {
         if (a->flags494 & 0x400) {
             if (a->guardCancelTimer1 >= 0) {
-                s0 = FUN_001684e0(a, s_362a30, 8, 0);
+                s0 = actor_checkCommandList(a, s_362a30, 8, 0);
             } else if (a->guardCancelTimer2 >= 0) {
-                s0 = FUN_001684e0(a, s_362970, 8, 0);
+                s0 = actor_checkCommandList(a, s_362970, 8, 0);
             } else if (a->guardCancelTimer3 >= 0) {
-                s0 = FUN_001684e0(a, s_3628c0, 7, 0);
+                s0 = actor_checkCommandList(a, s_3628c0, 7, 0);
             }
             if (!(a->flags494 & 0x8000000)) {
                 unsigned int w = a->guardCancelFlags;

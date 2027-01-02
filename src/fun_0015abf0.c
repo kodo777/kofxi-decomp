@@ -19,7 +19,7 @@ int FUN_0015abf0(int a0, int *a1, char *a2)
     c /= 2;
     g_9bdb4e = c & 3;
     g_sides[(a->id & 0xC) >> 2].member[(a->id & 0x30) >> 4].m18 = 5;
-    FUN_0015c870(51, a1, 60, 0);
+    fx_runCommand(51, a1, 60, 0);
     return 0;
 }
 

@@ -63,11 +63,13 @@ extern void FUN_00162b30(void);
 extern void aft_ghostFadeTask(void);
 extern void aft_ghostTrailTask(void);
 
-/* FUN_00162070 0x162070, 2256 bytes
+/* aft_ctrlTask 0x162070, 2256 bytes
  * e = (HEnt *)((char *)s->e + s->idx * (int)sizeof(HEnt)) gives target addu a1,a1,s1.
  * gfx_copySpriteWorkChecked's second parameter is int (not unsigned short): the widening of the ushort
  * argument puts lhu a1 before lw a0 (99.6% -> 100%). */
-void FUN_00162070(char *a0)
+/* desc: Afterimage control task that records the actor's position, sprite and facing history and creates the ghost tasks for the
+ * selected mode. */
+void aft_ctrlTask(char *a0)
 {
     HSt *s = *(HSt **)(a0 + 16);
     unsigned char *p;

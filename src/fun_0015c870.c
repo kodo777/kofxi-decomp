@@ -1,9 +1,9 @@
-/* symbols.h's declaration of FUN_0015c870 is renamed out of the way: this unit needs its own (long first parameter, varargs).
- * FUN_0015c7c0 must stay unprototyped here: with a prototype a1's sign extension is scheduled before the a0 move. */
-#define FUN_0015c870 FUN_0015c870_symbols_h
+/* symbols.h's declaration of fx_runCommand is renamed out of the way: this unit needs its own (long first parameter, varargs).
+ * fx_deferCommand must stay unprototyped here: with a prototype a1's sign extension is scheduled before the a0 move. */
+#define fx_runCommand FUN_0015c870_symbols_h
 #include "symbols.h"
 #include "port.h"
-#undef FUN_0015c870
+#undef fx_runCommand
 
 typedef struct Obj2 { char pad[0xea]; unsigned short f_ea; char pad2[0x59c-0xec]; unsigned char f59c; char pad3[0x60a-0x59d]; unsigned short f60a; } Obj2;
 typedef struct Ret { char pad[0x10]; Obj2 *p; } Ret;
@@ -12,11 +12,13 @@ typedef Ret *(*HandlerFn)(int, Ret *, char *);
 extern HandlerFn g_35e940[];
 extern HandlerFn g_35ea20[];
 extern HandlerFn *g_360c50[];
-extern void FUN_0015c7c0();   /* K&R-style, as its definition (0x15C7C0) */
+extern void fx_deferCommand();   /* K&R-style, as its definition (0x15C7C0) */
 
-/* FUN_0015c870 0x15C870, 464 bytes */
+/* fx_runCommand 0x15C870, 464 bytes */
 /* port: callers pass a 32-bit event code through `int f();` */
-Ret *FUN_0015c870(PORT_REGW(long) a0, Ret *a1, ...)
+/* desc: Runs an effect command by calling its handler from the shared, side or character table, or defers it when bit 0x1000 is
+ * set. */
+Ret *fx_runCommand(PORT_REGW(long) a0, Ret *a1, ...)
 {
     Ret *r = 0;
     unsigned short op = (unsigned short)((unsigned short)a0 & 0xff00);
@@ -26,7 +28,7 @@ Ret *FUN_0015c870(PORT_REGW(long) a0, Ret *a1, ...)
 
     if (o2 & 0x1000) {
         a0 = (unsigned short)(a0 & 0xefff);
-        FUN_0015c7c0(a0, a1, *(short *)ap, *(short *)(ap + 8));
+        fx_deferCommand(a0, a1, *(short *)ap, *(short *)(ap + 8));
     } else switch (o2 & 0x100) {
     case 0x100:
         r = g_35e940[id]((unsigned char)id, a1, ap);

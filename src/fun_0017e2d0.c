@@ -3,7 +3,7 @@
 extern void side_directorRequestNextPhase(int a);
 extern void side_getPointActor(int a);
 extern int FUN_0018e400(int a, int b, int c);
-extern void FUN_0012fe90(int a, int b);
+extern void gfx_setMemberDepthRank(int a, int b);
 extern short g_9bda30;
 
 /* side_directorResultPose 0x17E2D0, 624 bytes */
@@ -44,7 +44,7 @@ void side_directorResultPose(int a)
                     u[0x586] = 2;
                     *(unsigned short *)(u + 0xf2) = 0x106;
                     *(unsigned short *)(u + 0xf2) += (unsigned char)FUN_0018e400(2, *(volatile int *)(u + 0xdc), *(unsigned short *)(u + 0xea));
-                    FUN_0012fe90(*(int *)(u + 0xdc), 0);
+                    gfx_setMemberDepthRank(*(int *)(u + 0xdc), 0);
                 } else {
                     u[0x586] = 3;
                     *(unsigned short *)(u + 0xf2) = 0x10a;

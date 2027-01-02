@@ -3,7 +3,7 @@
 # and puts a trampoline in front (scripts/probegen.py); keep the list to what the routes reach, every name costs a capture.
 # collision pass (0x1940F0) and the queued hit checks
 actor_runCollisionPass
-FUN_00194560
+actor_runCatchChecks
 actor_runQueuedHitChecks
 actor_setupCheckAttacker
 actor_setupCheckDefender
@@ -17,7 +17,7 @@ actor_attackCheckSetParam
 actor_attackCheckRemapKind
 actor_boxCheckRemapKind
 func_00194D30
-FUN_00196410
+actor_resolveBoxPair
 actor_recordBoxContact
 actor_queueCollision
 actor_runPushChecks
@@ -25,7 +25,7 @@ actor_runPushChecks
 actor_tryRecordCatch
 # damage
 actor_calcAttackDamage
-FUN_0018c600
+actor_calcStunDamage
 actor_calcAttackParam9Loss
 actor_checkContactType1
 # the constructed-roll test (scripts/rolltest.py, PORT_ROLLTEST): called by the probe build at frame 200, not by a route

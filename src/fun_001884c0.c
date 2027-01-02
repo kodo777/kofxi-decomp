@@ -3,7 +3,7 @@
 
 extern unsigned short actor_checkRunStopCommands(void *a0);
 extern unsigned short pad_getSlotInput(int a, int b);
-extern int FUN_00164c60(void *a, int b, int c);
+extern int actor_getMoveCancelCondition(void *a, int b, int c);
 
 /* actor_checkRunStop 0x1884c0, 448 bytes */
 /* desc: State check that tries a command list, then returns move 31 once the held run direction is released. */
@@ -39,11 +39,11 @@ short actor_checkRunStop(void *arg0)
                 s0 = 2;
             }
             if ((*(unsigned char *)(p + 0x8c) ^ s0) & 2) {
-                if (!(s1 & 4) && FUN_00164c60(arg0, 31, 0)) {
+                if (!(s1 & 4) && actor_getMoveCancelCondition(arg0, 31, 0)) {
                     return 31;
                 }
             } else {
-                if (!(s1 & 8) && FUN_00164c60(arg0, 31, 0)) {
+                if (!(s1 & 8) && actor_getMoveCancelCondition(arg0, 31, 0)) {
                     return 31;
                 }
             }

@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00141b90(void *);
+extern void actor_resetScriptState(void *);
 #include "actor.h"
 
 extern void actor_beginStateEntry(Actor *);
@@ -22,5 +22,5 @@ void actor_enterState08Slot38(int *arg)
     obj->flags270 |= 0x4000;
     g_sides[(obj->id & 0xc) >> 2].member[(obj->id & 0x30) >> 4].m18 = 0;
     g_sides[(obj->id & 0xc) >> 2].member[(obj->id & 0x30) >> 4].m19 = 0;
-    FUN_00141b90(obj);
+    actor_resetScriptState(obj);
 }

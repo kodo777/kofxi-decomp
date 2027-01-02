@@ -1,7 +1,7 @@
 #include "symbols.h"
 extern unsigned short *actor_getCharBattleTableEntry(unsigned short a, unsigned char b, unsigned char c);
 extern unsigned short g_361d00[];
-extern void FUN_0015c5b0(char *p);
+extern void actor_resetFrameFxState(char *p);
 extern unsigned short g_361cf8[];
 typedef int (*Fn15f6d0)(unsigned char *, void *, int);
 extern Fn15f6d0 g_vecFnTable[16];
@@ -84,9 +84,9 @@ int actor_tickAnimScript(Actor *p, int a1)
         }
         if ((*(unsigned char *)(s1 + 0x22) ^ *(unsigned char *)(s1 + 0x1b)) & 0x20) {
             if (*(unsigned char *)(s1 + 0x1b) & 0x20) {
-                FUN_0012fdf0(p->id, 1);
+                gfx_setDepthRankRaised(p->id, 1);
             } else {
-                FUN_0012fdf0(p->id, 0);
+                gfx_setDepthRankRaised(p->id, 0);
             }
         }
         *(unsigned char *)(s1 + 0x22) = *(unsigned char *)(s1 + 0x1b);
@@ -264,7 +264,7 @@ int actor_decodeAnimFrame(char *a, int b, char *c, Actor *d, char *e, int f, Act
             more = (hi & 0x8000) != 0;
         } while (more);
     }
-    FUN_0015c5b0((char *)g);
+    actor_resetFrameFxState((char *)g);
     t = actor_getCharBattleTableEntry(g->charId, 0, *(unsigned char *)(a + 0x16) & 7);
     if (t == 0) t = g_361cf8;
     w = t[0];

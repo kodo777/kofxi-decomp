@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00141b90(void *);
+extern void actor_resetScriptState(void *);
 #include "actor.h"
 #include "scene.h"
 
@@ -31,5 +31,5 @@ void actor_enterState44000ClearMember(int *arg)
     *(short *)((char *)&g_sides[0].h30 + o + ((obj->id & 0x30) >> 4) * 2) = 0;
     obj->s4d4 = 1200;
     fx_clearSideScreenDim(obj);
-    FUN_00141b90(obj);
+    actor_resetScriptState(obj);
 }

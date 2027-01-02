@@ -1,10 +1,11 @@
 #include "symbols.h"
 
 extern char s_362b40[];
-extern int FUN_001684e0(int, char *, int, int);
+extern int actor_checkCommandList(int, char *, int, int);
 
-/* FUN_00169fa0 0x169FA0, 48 bytes */
-unsigned short FUN_00169fa0(int a0)
+/* actor_checkTauntCommand 0x169FA0, 48 bytes */
+/* desc: Checks the single-entry command list for the taunt button. */
+unsigned short actor_checkTauntCommand(int a0)
 {
-    return FUN_001684e0(a0, s_362b40, 1, 1);
+    return actor_checkCommandList(a0, s_362b40, 1, 1);
 }

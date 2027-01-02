@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-/* FUN_00181e10 0x181E10, 96 bytes */
+/* actor_branchCondLinkLanded 0x181E10, 96 bytes */
 typedef struct Sub181 {
     char pad0[0x1C];
     int f1C;
@@ -15,7 +15,8 @@ typedef struct Obj181 {
     unsigned int flags;
 } Obj181;
 
-int FUN_00181e10(Obj181 *o)
+/* desc: Marks the link flag and succeeds when the linked actor is falling and no longer airborne, or does not exist. */
+int actor_branchCondLinkLanded(Obj181 *o)
 {
     Sub181 *s;
     unsigned short a = 0;

@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00141b90(void *);
+extern void actor_resetScriptState(void *);
 #include "actor.h"
 #include "scene.h"
 
@@ -28,5 +28,5 @@ void actor_enterState44000EmptyMember(int *arg)
     k = (obj->id & 0xC) >> 2;
     g_sides[k & 0xff].h30[(obj->id & 0x30) >> 4] = 0;
     obj->s4d4 = 1200;
-    FUN_00141b90(obj);
+    actor_resetScriptState(obj);
 }

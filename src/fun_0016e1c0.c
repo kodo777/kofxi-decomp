@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00141b90(void *);
+extern void actor_resetScriptState(void *);
 #include "actor.h"
 
 extern void actor_beginStateEntry(Actor *);
@@ -34,6 +34,6 @@ void actor_enterState2000Slot52(int *arg)
     } else {
         obj->s4d4 /= 2;
     }
-    FUN_00141b90(obj);
+    actor_resetScriptState(obj);
     g_sides[(obj->id & 0xc) >> 2].flags0c |= 0x20;
 }

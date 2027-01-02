@@ -5,8 +5,9 @@ extern unsigned char g_415510[6][22];
 extern unsigned char g_4155a0[4][3];
 extern unsigned char g_4155b0[4][3];
 
-/* FUN_0012f7f0 0x12F7F0, 368 bytes */
-void FUN_0012f7f0(void)
+/* gfx_initDepthRanks 0x12F7F0, 368 bytes */
+/* desc: Gives every side member a starting draw depth rank (and a saved copy) from the member order and clears the depth counters. */
+void gfx_initDepthRanks(void)
 {
     unsigned char *pb, *pa;
     int i, j;

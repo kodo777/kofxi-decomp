@@ -14,7 +14,7 @@ typedef struct CallQueueA {
     CallRecA rec[5];           /* 0x04 stride 8 (confirmed); 5 = room up to 0x9B44D0 (guess) */
 } CallQueueA;
 
-/* 0x9B44D0: pushed by callQueueB_push(a, b, c, d), flushed by callQueueB_flush: FUN_0015c870((u16)rec.b, rec.a, rec.c, rec.d) */
+/* 0x9B44D0: pushed by callQueueB_push(a, b, c, d), flushed by callQueueB_flush: fx_runCommand((u16)rec.b, rec.a, rec.c, rec.d) */
 typedef struct CallRecB { int a; int b; short c; short d; } CallRecB;
 typedef struct CallQueueB {
     unsigned char n;           /* 0x00 record count (confirmed u8) */

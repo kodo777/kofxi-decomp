@@ -21,8 +21,10 @@ typedef struct O {
     S *s;
 } O;
 
-/* FUN_0015c7c0 0x15C7C0, 96 bytes */
-void FUN_0015c7c0(a, o, b, c)   /* K&R-style definition: its caller (0x15C870) calls it unprototyped */
+/* fx_deferCommand 0x15C7C0, 96 bytes */
+/* desc: Stores an effect command, its task and two arguments in the object's list of up to three, which the handler of command
+ * 0x100 runs later. */
+void fx_deferCommand(a, o, b, c)   /* K&R-style definition: its caller (0x15C870) calls it unprototyped */
     short a;
     O *o;
     short b;

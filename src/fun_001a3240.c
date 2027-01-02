@@ -22,10 +22,10 @@ typedef struct {
 extern Vib1a3240 g_9be8c0[];
 extern VibOpt1a3240 g_9cb258[];
 
-/* FUN_001a3240 0x1A3240, 480 bytes */
-/* desc: Requests a vibration of strength lv (/4, at most 4) on side p's pad, unless the scene, mode, practice or network role rules it
- * out or the port's vibration is off; only raises the current level. */
-void FUN_001a3240(short lv, signed char p)
+/* pad_startDamageVibration 0x1A3240, 480 bytes */
+/* desc: Starts a pad vibration on a side's port with strength, time and decay picked by damage / 4 (at most 4), unless the scene,
+ * mode, practice setting, side or vibration option rules it out, and only if stronger than the current one. */
+void pad_startDamageVibration(short lv, signed char p)
 {
     Vib1a3240 *r;
 

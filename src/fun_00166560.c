@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern int FUN_00164c60();
+extern int actor_getMoveCancelCondition();
 extern int side_getH12();
 
 /* actor_isCmdSlotWaiting 0x166560, 272 bytes */
@@ -11,7 +11,7 @@ int actor_isCmdSlotWaiting(char *arg0, int arg1)
     int v;
     r |= actor_isMoveSealed((Actor *)(arg0), p[0], p[2], *(unsigned char *)((char *)p + 8));
     r |= actor_isInHitStop(arg0);
-    if (FUN_00164c60(arg0, p[0], 1) == 0) {
+    if (actor_getMoveCancelCondition(arg0, p[0], 1) == 0) {
         r |= 1;
     }
     if (*(short *)(arg0 + 0x4fe) != 0) {

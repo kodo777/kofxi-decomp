@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00141b90(void *);
+extern void actor_resetScriptState(void *);
 #include "actor.h"
 
 extern int actor_getOpponentSide(int);
@@ -31,5 +31,5 @@ void actor_enterState4000Slot62(int *arg)
     }
     *((unsigned char *)o + 0x507) = 0xff;
     array_setS16((short *)((char *)o + 0x28c), 1, 0);
-    FUN_00141b90(o);
+    actor_resetScriptState(o);
 }

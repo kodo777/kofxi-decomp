@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "actor.h"
 
-extern int FUN_00164c60();
+extern int actor_getMoveCancelCondition();
 
 /* actor_checkMove4FlagGuard 0x189480, 112 bytes */
 /* desc: Returns move 4 after also rejecting flags494 bit 0x200. */
@@ -16,7 +16,7 @@ int actor_checkMove4FlagGuard(void *arg0)
     if (((Actor *)arg0)->timer != 0) {
         return -1;
     }
-    if (FUN_00164c60(arg0, 4, 0) != 0) {
+    if (actor_getMoveCancelCondition(arg0, 4, 0) != 0) {
         return 4;
     } else {
         return -1;

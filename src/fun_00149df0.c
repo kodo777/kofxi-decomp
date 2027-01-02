@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern int FUN_00143500(char *, unsigned short *);
+extern int actor_isOpponentInRangeX(char *, unsigned short *);
 
 extern char *actor_getOwnerActor(char *);
 extern int actor_isPastOpponentOffsetX(char *, unsigned short *);
@@ -115,7 +115,7 @@ short actor_checkFlagBranches(char *o)
 
     if (W(o, 0x470) & 1) {
         q = *(unsigned short **)(o + 0x478);
-        if (FUN_00143500(o, q)) {
+        if (actor_isOpponentInRangeX(o, q)) {
             n = *q;
             if (n == 0xffff) W(o, 0x474) = W(o, 0x474) | 1;
             else W(o, 0x474) = W(o, 0x474) & ~1;

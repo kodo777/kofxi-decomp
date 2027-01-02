@@ -23,8 +23,10 @@ static inline unsigned short kind(unsigned char *p)
 }
 
 #pragma opt_dead_assignments off
-/* FUN_00196410 0x196410, 624 bytes */
-int FUN_00196410(unsigned char *a, unsigned char *b)
+/* actor_resolveBoxPair 0x196410, 624 bytes */
+/* desc: Tests two boxes for overlap, runs the clash check when both are kinds 15-27, and records the contact, hit point and attack
+ * parameters. */
+int actor_resolveBoxPair(unsigned char *a, unsigned char *b)
 {
     register unsigned short t;
     unsigned short s0;

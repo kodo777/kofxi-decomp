@@ -124,10 +124,10 @@ void scene_GamePlayFightStartLoop(Task *t)
         gw->state = 0;
         gw->powerState = 1;
         gw->skillState = 0;
-        tk = task_create(FUN_00190d20, s_4036c8, 66, 4, 0);
+        tk = task_create(hud_powerSkillGaugeBarsTask, s_4036c8, 66, 4, 0);
         pw = tk->work;
         *pw = 0;
-        tk = task_create(FUN_00190d20, s_4036c8, 66, 4, 0);
+        tk = task_create(hud_powerSkillGaugeBarsTask, s_4036c8, 66, 4, 0);
         pw = tk->work;
         *pw = 1;
         tk = task_create(scene_GamePlayStartCtrlTask, s_4036d0, 57, 3, 0);

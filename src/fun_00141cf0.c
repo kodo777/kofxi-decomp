@@ -17,7 +17,7 @@ extern void actor_updateAnimFreeze(char *, char *);
 extern void bullet_stepAndDraw(int, char *, char *);
 extern void bullet_applyFlagBranches(char *);
 extern unsigned short *actor_getAnimScript(int, int, int);
-extern unsigned short *FUN_00141ca0(int, int, int);
+extern unsigned short *actor_getMoveScript(int, int, int);
 extern void FUN_001a0560(void);
 extern void bullet_deleteObjectTask(char *, int);
 extern void fx_deleteTask(char *, int);
@@ -32,7 +32,7 @@ static inline unsigned short entry_b(unsigned short *e, unsigned int k)
 
 static inline unsigned short *getScript141(int a, int b, int c)
 {
-    return FUN_00141ca0(a, b, c);
+    return actor_getMoveScript(a, b, c);
 }
 
 /* FUN_00141cf0 0x141CF0, 848 bytes */
@@ -87,7 +87,7 @@ void FUN_00141cf0(char *a)
         }
         {
             int c = *(volatile unsigned short *)(p + 0x482);
-            t = FUN_00141ca0(*(unsigned short *)(p + 0xea), *(volatile int *)(p + 0xdc), c);
+            t = actor_getMoveScript(*(unsigned short *)(p + 0xea), *(volatile int *)(p + 0xdc), c);
         }
         *(unsigned short **)(p + 0x3f8) = t;
         *(unsigned short **)(p + 0x3fc) = t;

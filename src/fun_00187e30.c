@@ -7,8 +7,10 @@
 
 extern int versus_clampedDiff(int a);
 
-/* FUN_00187e30 0x187E30, 336 bytes */
-void FUN_00187e30(Actor *a)
+/* actor_regenSkillGauge 0x187E30, 336 bytes */
+/* desc: On a timer, refills the side's skill gauge up to two stocks (0xE0) while the actor is its active member, at half the step
+ * once one stock is full. */
+void actor_regenSkillGauge(Actor *a)
 {
   short *p;
   Side *s;

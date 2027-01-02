@@ -1,6 +1,7 @@
 #include "symbols.h"
 
-/* FUN_0019f2c0 0x19F2C0, 16 bytes */
-void FUN_0019f2c0(void)
+/* gfx_beginSpriteLayersStub 0x19F2C0, 16 bytes */
+/* desc: Empty stub called with 0x18000 once per actor, before its three sprite layers are drawn. */
+void gfx_beginSpriteLayersStub(void)
 {
 }

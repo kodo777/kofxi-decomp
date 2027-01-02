@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00141b90 0x141B90, 224 bytes */
-void FUN_00141b90(Actor *p)
+/* actor_resetScriptState 0x141B90, 224 bytes */
+/* desc: Resets the actor's command script pointers, control flags, range bases and branch targets when a state is entered. */
+void actor_resetScriptState(Actor *p)
 {
     int i;
     unsigned short c = 0xFFFF;

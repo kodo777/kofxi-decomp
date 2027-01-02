@@ -3,10 +3,11 @@
 extern unsigned char g_4155b0[4][3];
 extern unsigned char g_415510[6][22];
 
-/* FUN_0012fe90 0x12FE90, 352 bytes */
+/* gfx_setMemberDepthRank 0x12FE90, 352 bytes */
 /* permclean: removed the new_var alias, the read through uninitialised p, the empty if and the reuse of p in the second loop (now row and
-   pair, as in FUN_0012f7f0); kept: the do/while with j++ between the two stores (with j++ last the loop is unrolled, 77.7%) */
-void FUN_0012fe90(unsigned int a, int b)
+   pair, as in gfx_initDepthRanks); kept: the do/while with j++ between the two stores (with j++ last the loop is unrolled, 77.7%) */
+/* desc: Moves a side member to the given draw depth rank, shifts the ranks in between by one and clears the depth counters. */
+void gfx_setMemberDepthRank(unsigned int a, int b)
 {
   int i;
   int j;

@@ -37,7 +37,7 @@ void actor_resetMoveState(char *p)
         *a = 0;
         g_9b4078[((*(unsigned *)(p + 0xdc) & 0xc) >> 2) * 0x24] = 0;
         *(int *)((char *)g_9b407c + ((*(unsigned *)(p + 0xdc) & 0xc) >> 2) * 0x24) = 0;
-        FUN_0015c870(0x34, side_getMemberTask(*(unsigned *)(p + 0xdc)), 0, 0);
+        fx_runCommand(0x34, side_getMemberTask(*(unsigned *)(p + 0xdc)), 0, 0);
     }
     v = (unsigned char *)side_getSlot1Actor((*(unsigned *)(p + 0xdc) & 0xc) >> 2);
     if (v != 0) {

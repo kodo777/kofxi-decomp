@@ -6,9 +6,9 @@ extern void actor_clearContactRequests(char *p);
 extern void actor_markAttackContact(Actor *p);
 extern int actor_guardHolds(unsigned a, char *p, unsigned char c);
 extern short actor_applyAttackEntry(char *obj, int unused, int idx, unsigned short *out);
-extern int FUN_0017fdd0(char *p, int c);
+extern int actor_getGuardResult(char *p, int c);
 extern void side_setContactClass(char *p);
-extern void FUN_0012fe90(unsigned x, int a);
+extern void gfx_setMemberDepthRank(unsigned x, int a);
 extern void actor_startPartnerAnim(char *p);
 extern void bullet_startPendingAttackAnim(char *p);
 extern void FUN_0014e3f0(int, char *);
@@ -41,13 +41,13 @@ void bullet_handleContact(Actor *p)
     if (p->dealtContactRequest == 1) {
         actor_resetContactState((char *)p);
         p->contactActor = p->dealtContactTarget;
-        FUN_0012fe90(p->id, 0);
+        gfx_setMemberDepthRank(p->id, 0);
         p->prevFrameFlags = 0;
         v = p->dealtContactKind & 0x7f;
         s0 = *(char **)((char *)p + 0x518);
         if (p->dealtContactAttackId >= 0x70) {
             p->linkedHitActor = p->dealtContactTarget;
-            switch (FUN_0017fdd0((char *)p, p->dealtContactKind)) {
+            switch (actor_getGuardResult((char *)p, p->dealtContactKind)) {
             case 0:
                 r = actor_applyAttackEntry((char *)p, 0, p->dealtContactAttackId - 0x70, &sp);
                 if (r != -1) {

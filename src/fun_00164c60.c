@@ -9,8 +9,9 @@ extern unsigned short *actor_getCharAnimAttrTable(unsigned short);
 extern int actor_getCancelCondition(void *, unsigned short);
 extern int actor_getSlotCancelCondition(void *, unsigned short);
 
-/* FUN_00164c60 0x164C60, 576 bytes */
-unsigned short FUN_00164c60(unsigned char *a, unsigned short b, int c)
+/* actor_getMoveCancelCondition 0x164C60, 576 bytes */
+/* desc: Searches the current move's cancel lists for the requested move and returns the cancel condition that holds, or 0. */
+unsigned short actor_getMoveCancelCondition(unsigned char *a, unsigned short b, int c)
 {
     int j = *(unsigned short *)(a + 0xec) + 0x50;
     int k = b + 0x50;

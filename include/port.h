@@ -18,7 +18,7 @@
                      kind uninit-stack). The comment says where the values come from.
      PORT_VA_PTR(last)  the EE varargs pointer of a variadic function: under CodeWarrior the save-area expression the matched
                      code was written with; natively a pointer to the variable arguments copied into 8-byte slots like the EE's
-                     save area (callees read it that way: FUN_0012e610's format walker, the FUN_0015c870 handler tables). The
+                     save area (callees read it that way: FUN_0012e610's format walker, the fx_runCommand handler tables). The
                      native copy reads 16 int-sized arguments; a double passed through `...` is not supported (none found yet).
      PORT_DUAL_DECL(why)  marks a declaration given twice, `#ifdef __MWERKS__` (what the attempt was matched with) / `#else`
                      (what the port needs), with a call macro mapping one to the other: for an attempt whose score depends on a

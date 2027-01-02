@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "actor.h"
 
-extern int FUN_00164c60();
+extern int actor_getMoveCancelCondition();
 
 /* actor_checkMove9 0x189650, 128 bytes */
 /* desc: Returns move 9 when the state, flags and timers allow it and the move is available. */
@@ -19,7 +19,7 @@ int actor_checkMove9(char *arg0)
     if (((Actor *)arg0)->timer) {
         return -1;
     }
-    if (FUN_00164c60(arg0, 9, 0) != 0) {
+    if (actor_getMoveCancelCondition(arg0, 9, 0) != 0) {
         return 9;
     }
     return -1;

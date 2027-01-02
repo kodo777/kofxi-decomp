@@ -3,7 +3,7 @@
 extern char *side_getMemberActor(int a);
 extern char *side_getPointActor(int a);
 extern void actor_getAnimScript(int a, int b, int c);
-extern void FUN_00141b90(void *);
+extern void actor_resetScriptState(void *);
 extern unsigned char actor_getAnimFrameAttr(int f, int id, int idx, int off, int t);
 extern short actor_getAttackParam(unsigned short a, int b, unsigned char c);
 extern void side_addI44(int a, int b);
@@ -29,7 +29,7 @@ void bullet_startPendingAttackAnim(char *p)
     actor_getAnimScript(*(volatile int *)(p + 0xdc), *(unsigned short *)(p + 0xea), *(unsigned char *)(p + 0xf7));
     q->b |= 0x3f;
     *(unsigned int *)(p + 0x270) &= 0x600;
-    FUN_00141b90(p);
+    actor_resetScriptState(p);
     *(unsigned short *)(p + 0xee) = *(unsigned short *)(p + 0xec);
     *(unsigned short *)(p + 0xec) = sv;
     *(unsigned short *)(p + 0xf0) = 0xffff;

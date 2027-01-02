@@ -42,7 +42,7 @@ extern void fx_addFollowObject(Par *, short, short);
 
 /* fx_cmdSpawnFollowAnimByKind 0x1588E0, 1360 bytes */
 /* desc: Spawns a script effect at a facing-adjusted offset with an animation chosen from the kind parameter and the owner state
- * bits (0x27E), sets owner slot 0x10F with FUN_0015c870 calls for kinds 3-5/9-11, and registers it as a follow object. */
+ * bits (0x27E), sets owner slot 0x10F with fx_runCommand calls for kinds 3-5/9-11, and registers it as a follow object. */
 Par *fx_cmdSpawnFollowAnimByKind(int k, Par *par, short *p)
 {
     short s8;
@@ -105,25 +105,25 @@ Par *fx_cmdSpawnFollowAnimByKind(int k, Par *par, short *p)
             switch ((unsigned char)k) {
             case 3: case 9:
                 switch (st) {
-                case 0: case 2: case 3: SLOT(s2) = 0x10f; FUN_0015c870(0x106, par, 0, 0x101); break;
-                case 1: SLOT(s2) = 0x10f; FUN_0015c870(0x106, par, 0, 0x10a); break;
+                case 0: case 2: case 3: SLOT(s2) = 0x10f; fx_runCommand(0x106, par, 0, 0x101); break;
+                case 1: SLOT(s2) = 0x10f; fx_runCommand(0x106, par, 0, 0x10a); break;
                 }
                 break;
             case 4: case 10:
                 switch (st) {
-                case 0: case 2: case 3: SLOT(s2) = 0x10f; FUN_0015c870(0x106, par, 0, 0x103); break;
-                case 1: SLOT(s2) = 0x10f; FUN_0015c870(0x106, par, 0, 0x10b); break;
+                case 0: case 2: case 3: SLOT(s2) = 0x10f; fx_runCommand(0x106, par, 0, 0x103); break;
+                case 1: SLOT(s2) = 0x10f; fx_runCommand(0x106, par, 0, 0x10b); break;
                 }
                 break;
             case 5: case 11:
                 switch (st) {
-                case 0: case 2: case 3: SLOT(s2) = 0x10f; FUN_0015c870(0x106, par, 0, 0x109); break;
-                case 1: SLOT(s2) = 0x10f; FUN_0015c870(0x106, par, 0, 0x10b); break;
+                case 0: case 2: case 3: SLOT(s2) = 0x10f; fx_runCommand(0x106, par, 0, 0x109); break;
+                case 1: SLOT(s2) = 0x10f; fx_runCommand(0x106, par, 0, 0x10b); break;
                 }
                 break;
             }
         }
-        if ((unsigned char)k > 5) FUN_0015c870(50, par, 0, 0);
+        if ((unsigned char)k > 5) fx_runCommand(50, par, 0, 0);
     }
     fx_addFollowObject(s5, s8, a0v);
     return s5;

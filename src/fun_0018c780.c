@@ -2,14 +2,14 @@
 #define mem_setBytes mem_setBytes_shared_h
 #define side_addI44 side_addI44_shared_h
 #define actor_calcAttackDamage actor_calcAttackDamage_shared_h
-#define FUN_0018c600 FUN_0018c600_shared_h
+#define actor_calcStunDamage FUN_0018c600_shared_h
 #define actor_calcAttackParam9Loss actor_calcAttackParam9Loss_shared_h
 #define side_getMemberActor side_getMemberActor_shared_h
 #include "symbols.h"
 #undef mem_setBytes
 #undef side_addI44
 #undef actor_calcAttackDamage
-#undef FUN_0018c600
+#undef actor_calcStunDamage
 #undef actor_calcAttackParam9Loss
 #undef side_getMemberActor
 
@@ -64,12 +64,14 @@ void training_guarded(int side);
 
 /* callers pass a ninth argument on the stack (an output record) that the definitions do not read */
 short actor_calcAttackDamage(unsigned int, unsigned short, unsigned int, unsigned int, unsigned short, unsigned int, unsigned short, int, void *);
-short FUN_0018c600(unsigned int, unsigned short, unsigned int, unsigned int, unsigned short, unsigned int, unsigned short, int, void *);
+short actor_calcStunDamage(unsigned int, unsigned short, unsigned int, unsigned int, unsigned short, unsigned int, unsigned short, int, void *);
 short actor_calcAttackParam9Loss(unsigned int, unsigned short, unsigned int, unsigned int, unsigned short, unsigned int, unsigned short, int, void *);
 struct Ftr18c780 *side_getMemberActor(unsigned int);
 
-/* FUN_0018c780 0x18C780, 1184 bytes */
-void FUN_0018c780(Ftr18c780 *p, unsigned char kind)
+/* actor_queueContactDamage 0x18C780, 1184 bytes */
+/* desc: Works out the health, stun and guard gauge changes and stock gains of a contact, adds them to the pending values of the
+ * actors and logs a damage record. */
+void actor_queueContactDamage(Ftr18c780 *p, unsigned char kind)
 {
     Ftr18c780 *att;
     Ftr18c780 *q;
@@ -111,11 +113,11 @@ void FUN_0018c780(Ftr18c780 *p, unsigned char kind)
             }
             dmg = actor_calcAttackDamage(actor_getDamageSourceId(p), p->hea, p->if8, actor_getDamageSourceId(att), att->hea, q->if8, p->b36f,
                                 l24, &hit);
-            stun = FUN_0018c600(actor_getDamageSourceId(p), p->hea, p->if8, actor_getDamageSourceId(att), att->hea, q->if8, p->b36f,
+            stun = actor_calcStunDamage(actor_getDamageSourceId(p), p->hea, p->if8, actor_getDamageSourceId(att), att->hea, q->if8, p->b36f,
                                  l24, &hit);
             l32 = actor_getAttackParam(att->hea, r, 15) * 100;
             l16 = actor_getDamageLevel(dmg);
-            p->h.h4ec = p->h.h4ec - FUN_00190dd0(att->idc, l16);
+            p->h.h4ec = p->h.h4ec - hud_getTimerTiltAmount(att->idc, l16);
             p->h.h4ee = maxS16(p->h.h4ee, l16);
             break;
         case 1:

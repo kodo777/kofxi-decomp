@@ -47,8 +47,10 @@ typedef struct A182D40 {
     short h582;
 } A182D40;
 
-/* FUN_00182d40 0x182D40, 1536 bytes */
-void FUN_00182d40(A182D40 *o, int mode)
+/* actor_stepBranchScript 0x182D40, 1536 bytes */
+/* desc: Advances the actor's branch script when one of its branch callbacks succeeds, and on the end entry queues the follow-up
+ * move (recovery, KO and dizzy cases included). */
+void actor_stepBranchScript(A182D40 *o, int mode)
 {
     unsigned int t;
     unsigned int w = o->f538;
@@ -87,7 +89,7 @@ void FUN_00182d40(A182D40 *o, int mode)
         actor_loadBranchEntry((Actor *)o, 0);
         if (((o->f538 & 0xF0000) >> 16) - 6 < 2) {
             if (o->h292 == 5)
-                FUN_0015c870(0x31, side_getMemberTask(o->id), 0, 0);
+                fx_runCommand(0x31, side_getMemberTask(o->id), 0, 0);
             array_setS16(o->a28c, 1, 0);
         }
     }

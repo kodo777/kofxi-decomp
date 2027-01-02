@@ -70,8 +70,10 @@ extern int actor_testBoxOverlap(void *a, void *b, int c);
 
 #pragma push
 #pragma no_branch_likely on
-/* FUN_00194560 0x194560, 1008 bytes */
-void FUN_00194560(void)
+/* actor_runCatchChecks 0x194560, 1008 bytes */
+/* desc: Tests the catch boxes of every queued actor pair of opposing sides, resolves mutual catches and writes the contact records
+ * of both members. */
+void actor_runCatchChecks(void)
 {
     Rec rec[2][3];
     int i, j, k;

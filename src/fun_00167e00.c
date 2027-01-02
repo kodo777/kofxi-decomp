@@ -5,8 +5,9 @@
 
 extern unsigned char actor_getAnimAttrType();
 
-/* FUN_00167e00 0x167E00, 352 bytes */
-unsigned char FUN_00167e00(unsigned short a, int b, int c, int d, unsigned int e)
+/* actor_getMoveCancelClass 0x167E00, 352 bytes */
+/* desc: Compares the attribute types of the current and next move and returns the kind of cancel between them as 1, 2, 4 or 0. */
+unsigned char actor_getMoveCancelClass(unsigned short a, int b, int c, int d, unsigned int e)
 {
     unsigned char r = 0;
     unsigned short t1, t2;
