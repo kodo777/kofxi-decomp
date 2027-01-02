@@ -1,10 +1,6 @@
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define gfx_loadImagePalette FUN_001785d0_shared_h
-#define gfx_pollTextureLoadStub FUN_0019f550_shared_h
 #define sys_getFrameElapsedMs FUN_001a04b0_shared_h
 #include "symbols.h"
-#undef gfx_loadImagePalette
-#undef gfx_pollTextureLoadStub
 #undef sys_getFrameElapsedMs
 
 typedef struct {
@@ -19,11 +15,9 @@ typedef struct {
 } Img;
 typedef struct { int *p; unsigned int n; } Out;
 
-extern void gfx_loadImagePalette(Img *a, int b, int c);
-extern void gfx_bindTextureStub(Out *a);
+extern void gfx_bindTextureStub(void *p);
 extern void gfx_setTextureInfoStub(int a, int b, int c, int d, int e);
 extern void gfx_loadTextureStub(int a, int b, int c, int d);
-extern int gfx_pollTextureLoadStub(Out *a);
 extern double sys_getFrameElapsedMs(void);
 
 /* FUN_0019c130 0x19C130, 720 bytes */
@@ -43,7 +37,7 @@ int FUN_0019c130(Img *a, Out *b, int c, int d, int e)
             g_9bd4e8 = heap_allocFirstFit64(a->cnt2 * (a->cnt * 36));
         }
         if (g_9bd4f0 != 0) {
-        gfx_loadImagePalette(a, c, 0);
+        gfx_loadImagePalette((char *)a, c, 0);
         b->p = (int *)g_9bd4f0;
         b->n = a->cnt * a->cnt2;
         if (a->w == a->h) {

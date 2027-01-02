@@ -1,9 +1,4 @@
-/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define file_stepLoadMesFile FUN_0019bf50_shared_h
-#define gfx_stepUploadMesImage FUN_0019c060_shared_h
 #include "symbols.h"
-#undef file_stepLoadMesFile
-#undef gfx_stepUploadMesImage
 
 extern char s_3deef8[], s_3def00[], s_3def28[], s_3def38[];
 extern signed char g_9bd570, g_9bd568;
@@ -12,9 +7,7 @@ typedef struct { int f0; int i4; char b8; char pad9[3]; int iC; } G500;
 extern int g_9bd4d8, g_9bd4e0, g_9bd4e8, g_9bd4f0, g_9bd520;
 extern unsigned char g_9bd578;
 extern signed char g_9bd4f8;
-extern signed char file_stepLoadMesFile(char *s, int n);
-extern signed char gfx_stepUploadMesImage(char *p, int a, int b, int c);
-extern void gfx_bindTextureStub(char *p);
+extern void gfx_bindTextureStub(void *p);
 extern void gfx_setPaletteBankStub(int a, int b);
 extern void pool_freeBlockCoalesce(int p);
 
@@ -49,7 +42,7 @@ void file_loadMesFontTask(void *arg)
         g_9bd4e0 = 0;
         st[1] = 0x21;
     case 0x21:
-        r = file_stepLoadMesFile(s_3def28, 0);
+        r = file_stepLoadMesFile((int)s_3def28, 0);
         g_9bd570 = r;
         if (r == 1) st[1] = 0x22;
         break;
@@ -61,7 +54,7 @@ void file_loadMesFontTask(void *arg)
         g_9bd578 = 0;
         st[1] = 0x23;
     case 0x23:
-        r = gfx_stepUploadMesImage(P530, 6, 16, 0);
+        r = gfx_stepUploadMesImage((int)P530, 6, 16, 0);
         g_9bd568 = r;
         if (r == 1) {
             g_9bd520 = g_9bd4e0;
@@ -78,7 +71,7 @@ void file_loadMesFontTask(void *arg)
         g_9bd4e0 = 0;
         st[1] = 0x31;
     case 0x31:
-        r = file_stepLoadMesFile(s_3def38, 0);
+        r = file_stepLoadMesFile((int)s_3def38, 0);
         g_9bd570 = r;
         if (r == 1) st[1] = 0x32;
         break;
@@ -90,7 +83,7 @@ void file_loadMesFontTask(void *arg)
         g_9bd578 = 0;
         st[1] = 0x33;
     case 0x33:
-        r = gfx_stepUploadMesImage(P530, 6, 16, 0);
+        r = gfx_stepUploadMesImage((int)P530, 6, 16, 0);
         g_9bd568 = r;
         if (r == 1) {
             g_9bd520 = g_9bd4e0;
@@ -109,7 +102,7 @@ void file_loadMesFontTask(void *arg)
         g_9bd4e0 = 0;
         st[1] = 0x41;
     case 0x41:
-        r = file_stepLoadMesFile(s_3def00, 1);
+        r = file_stepLoadMesFile((int)s_3def00, 1);
         g_9bd570 = r;
         if (r == 1) {
             BODY41
@@ -122,7 +115,7 @@ void file_loadMesFontTask(void *arg)
         g_9bd4e0 = 0;
         st[1] = 0x51;
     case 0x51:
-        r = file_stepLoadMesFile(s_3deef8, 1);
+        r = file_stepLoadMesFile((int)s_3deef8, 1);
         g_9bd570 = r;
         if (r == 1) {
             BODY41
