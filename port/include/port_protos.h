@@ -17,7 +17,7 @@ int callQueueA_clear();   /* defined in src/fun_0015eee0.c (void) */
 #if defined(PORT_UNIT_fun_00327240)
 char * director_getCtrlSlot();   /* defined in src/fun_00321f70.c (int a, int b) */
 #endif
-#if defined(PORT_UNIT_fun_00190f30) || defined(PORT_UNIT_fun_001902f0)
+#if defined(PORT_UNIT_fun_0018fcc0)
 int director_isCtrlDone();   /* defined in src/fun_00323b40.c (int a, int b) */
 #endif
 #if defined(PORT_UNIT_fun_0032c3e0)

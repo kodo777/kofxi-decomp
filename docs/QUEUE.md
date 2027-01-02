@@ -456,7 +456,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 444 | 0x18dd60 | actor_getCharParamTableBase | 64 | leaf | - |  | matched | src/fun_0018db40.c |
 | 445 | 0x18ddf0 | actor_getCharBattleTableBase | 64 | leaf | - |  | matched | src/fun_0018db40.c |
 | 446 | 0x18f3e0 | file_resetGamePlayBufferPtrs | 64 | leaf | - |  | matched | src/fun_0018f3e0.c |
-| 447 | 0x192d60 | hud_isVersusMode | 64 | leaf | - |  | matched | src/fun_00192d60.c |
+| 447 | 0x192d60 | hud_isVersusMode | 64 | leaf | - |  | matched | src/fun_0018fcc0.c |
 | 448 | 0x193f30 | actor_tickHitCheckTimer | 64 | leaf | - |  | matched | src/fun_00193f30.c |
 | 449 | 0x193f70 | actor_tickCatchCheckTimer | 64 | leaf | - |  | matched | src/fun_00193f70.c |
 | 450 | 0x194120 | actor_catchCondPosture01 | 64 | leaf | - |  | matched | src/fun_00194120.c |
@@ -573,7 +573,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 561 | 0x181e10 | FUN_00181e10 | 96 | leaf | - |  | matched | src/fun_00181e10.c |
 | 562 | 0x185eb0 | side_swapMemberOrder | 96 | leaf | - |  | matched | src/fun_00185eb0.c |
 | 563 | 0x18bc20 | cam_getEdgeSide | 96 | leaf | - |  | matched | src/fun_0018bc20.c |
-| 564 | 0x190d70 | actor_getDamageLevel | 96 | leaf | - |  | matched | src/fun_00190d70.c |
+| 564 | 0x190d70 | actor_getDamageLevel | 96 | leaf | - |  | matched | src/fun_0018fcc0.c |
 | 565 | 0x195ee0 | actor_boxCheckParam4Off | 96 | leaf | - |  | matched | src/fun_00195ee0.c |
 | 566 | 0x1963b0 | actor_boxCheckParam4On | 96 | leaf | - |  | matched | src/fun_001963b0.c |
 | 567 | 0x197230 | actor_clearPushTable | 96 | leaf | - |  | matched | src/fun_001969b0.c |
@@ -856,7 +856,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 844 | 0x15c2f0 | fx_resetScreenDimState_2 | 352 | leaf | - |  | matched | src/fun_0015c2f0.c |
 | 845 | 0x15c450 | fx_resetScreenDimState | 352 | leaf | - |  | matched | src/fun_0015c450.c |
 | 846 | 0x15ca80 | gfx_selectQuadSide | 352 | leaf | fpu |  | matched | src/fun_0015ca80.c |
-| 847 | 0x190dd0 | FUN_00190dd0 | 352 | leaf | - |  | matched | src/fun_00190dd0.c |
+| 847 | 0x190dd0 | FUN_00190dd0 | 352 | leaf | - |  | matched | src/fun_0018fcc0.c |
 | 848 | 0x196f10 | actor_recordHitPoint | 352 | leaf | - |  | matched | src/fun_001969b0.c |
 | 849 | 0x1a5390 | heap_arenaFree | 352 | leaf | - |  | matched | src/fun_001a5390.c |
 | 850 | 0x31df90 | fx_queueParticleLayers | 352 | leaf | fpu |  | matched | src/fun_0031df90.c |
@@ -1067,7 +1067,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1055 | 0x1859e0 | side_startShiftShortHanded | 16 | rest | calls1 | 001859f0 | matched | src/fun_001859e0.c |
 | 1056 | 0x185fb0 | actor_updateFlagHandlers | 16 | rest | calls1 | actor_tickFlagHandlers | matched | src/fun_00185fb0.c |
 | 1057 | 0x189e50 | actor_getOpponentSide | 16 | rest | calls1 | side_getOpponentIndex | matched | src/fun_00189e50.c |
-| 1058 | 0x191ca0 | hud_showSideMsgFlag1 | 16 | rest | calls1 | director_createCtrlTask | matched | src/fun_00191ca0.c |
+| 1058 | 0x191ca0 | hud_showSideMsgFlag1 | 16 | rest | calls1 | director_createCtrlTask | matched | src/fun_0018fcc0.c |
 | 1059 | 0x196680 | actor_clashCheckRanked | 16 | rest | calls1 | actor_clashCompareRanks | matched | src/fun_00196680.c |
 | 1060 | 0x196690 | actor_clashCheckRanked_2 | 16 | rest | calls1 | actor_clashCompareRanks | matched | src/fun_00196690.c |
 | 1061 | 0x1966a0 | actor_clashCheckRanked_3 | 16 | rest | calls1 | actor_clashCompareRanks | matched | src/fun_001966a0.c |
@@ -1177,8 +1177,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1165 | 0x18c060 | actor_getAttackParam9 | 48 | rest | calls1 | actor_getAttackParam | matched | src/fun_0018c060.c |
 | 1166 | 0x18d6c0 | scene_GamePlayBindPackEntry5 | 48 | rest | calls1 | file_getPackEntry | matched | src/fun_0018d6c0.c |
 | 1167 | 0x18e2e0 | actor_getCharBattleTable11Value | 48 | rest | calls1 | actor_getCharBattleTable | matched | src/fun_0018db40.c |
-| 1168 | 0x191c40 | hud_showSideMsgFlag8 | 48 | rest | calls2 | director_createCtrlTask director_killCtrlTask | matched | src/fun_00191c40.c |
-| 1169 | 0x191c70 | hud_showSideMsgFlag10 | 48 | rest | calls2 | director_createCtrlTask director_killCtrlTask | matched | src/fun_00191c70.c |
+| 1168 | 0x191c40 | hud_showSideMsgFlag8 | 48 | rest | calls2 | director_createCtrlTask director_killCtrlTask | matched | src/fun_0018fcc0.c |
+| 1169 | 0x191c70 | hud_showSideMsgFlag10 | 48 | rest | calls2 | director_createCtrlTask director_killCtrlTask | matched | src/fun_0018fcc0.c |
 | 1170 | 0x1940f0 | actor_runCollisionPass | 48 | rest | calls3 | actor_runCatchChecks actor_runQueuedHitChecks actor_runPushC | matched | src/fun_001940f0.c |
 | 1171 | 0x194160 | actor_catchCondPosture0 | 48 | rest | calls1 | actor_catchCondPosture01 | matched | src/fun_00194160.c |
 | 1172 | 0x194190 | actor_catchCondPosture1 | 48 | rest | calls1 | actor_catchCondPosture01 | matched | src/fun_00194190.c |
@@ -1271,8 +1271,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1259 | 0x18dc80 | com_getCharRangeList | 64 | rest | calls1 | com_getCharRangeData | matched | src/fun_0018db40.c |
 | 1260 | 0x18dd20 | com_getCommonParamTable | 64 | rest | calls1 | com_getCommonParamData | matched | src/fun_0018db40.c |
 | 1261 | 0x18f420 | heap_freeAndClear | 64 | rest | calls1 | pool_freeBlockCoalesce | matched | src/fun_0018f420.c |
-| 1262 | 0x191c00 | hud_showSideMsgFlag4 | 64 | rest | calls1 | director_createCtrlTask | matched | src/fun_00191c00.c |
-| 1263 | 0x191cb0 | hud_showSideMsgFlag2 | 64 | rest | calls1 | director_createCtrlTask | matched | src/fun_00191cb0.c |
+| 1262 | 0x191c00 | hud_showSideMsgFlag4 | 64 | rest | calls1 | director_createCtrlTask | matched | src/fun_0018fcc0.c |
+| 1263 | 0x191cb0 | hud_showSideMsgFlag2 | 64 | rest | calls1 | director_createCtrlTask | matched | src/fun_0018fcc0.c |
 | 1264 | 0x193a80 | scene_Id30AExit | 64 | rest | calls3 | scene_resetSystems scene_gotoNext scene_Id30ARelease | matched | src/fun_00193a80.c |
 | 1265 | 0x19adb0 | file_freeMesBuffer | 64 | rest | calls1 | pool_freeBlockCoalesce | matched | src/fun_0019adb0.c |
 | 1266 | 0x19c790 | actor_clearFlag49cBit80000Set28CTo31 | 64 | rest | calls1 | array_setS16 | matched | src/fun_0019c790.c |
@@ -1402,10 +1402,10 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1390 | 0x18e750 | file_loadDataToNewBlock | 80 | rest | calls3 | file_loadDataSync file_getDiscFileSize heap_allocFirstFit64 | matched | src/fun_0018e750.c |
 | 1391 | 0x18f5a0 | file_freeLoadSlots | 80 | rest | calls1 | heap_freeAndClear | matched | src/fun_0018f5a0.c |
 | 1392 | 0x18f880 | file_resetExtraBlocks | 80 | rest | calls2 | debug_nameStub file_freeExtraBlocks | matched | src/fun_0018f880.c |
-| 1393 | 0x190d20 | FUN_00190d20 | 80 | rest | calls2 | hud_drawPowerGaugeBar hud_drawSkillGaugeBar | matched | src/fun_00190d20.c |
-| 1394 | 0x191b10 | hud_showSideMsgFlag20 | 80 | rest | calls1 | director_createCtrlTask | matched | src/fun_00191b10.c |
-| 1395 | 0x191b60 | hud_showSideMsgFlag80 | 80 | rest | calls1 | director_createCtrlTask | matched | src/fun_00191b60.c |
-| 1396 | 0x191bb0 | hud_showSideMsgFlag100 | 80 | rest | calls1 | director_createCtrlTask | matched | src/fun_00191bb0.c |
+| 1393 | 0x190d20 | FUN_00190d20 | 80 | rest | calls2 | hud_drawPowerGaugeBar hud_drawSkillGaugeBar | matched | src/fun_0018fcc0.c |
+| 1394 | 0x191b10 | hud_showSideMsgFlag20 | 80 | rest | calls1 | director_createCtrlTask | matched | src/fun_0018fcc0.c |
+| 1395 | 0x191b60 | hud_showSideMsgFlag80 | 80 | rest | calls1 | director_createCtrlTask | matched | src/fun_0018fcc0.c |
+| 1396 | 0x191bb0 | hud_showSideMsgFlag100 | 80 | rest | calls1 | director_createCtrlTask | matched | src/fun_0018fcc0.c |
 | 1397 | 0x193a30 | scene_Id30ALoop | 80 | rest | calls2 | scene_change side_setReady | matched | src/fun_00193a30.c |
 | 1398 | 0x193d10 | scene_Id30ARelease | 80 | rest | calls5 | task_initPool heap_freeAndClear file_freeLoadSlots debug_nam | matched | src/fun_00193d10.c |
 | 1399 | 0x19c720 | actor_clearSelStopAfterimage | 80 | rest | calls1 | aft_requestStop | matched | src/fun_0019c720.c |
@@ -1765,7 +1765,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1753 | 0x1896d0 | actor_checkMove10 | 128 | rest | calls1 | actor_getMoveCancelCondition | matched | src/fun_001896d0.c |
 | 1754 | 0x18b4f0 | actor_updateTurnFlag | 128 | rest | calls1 | side_getPointActor | matched | src/fun_0018b4f0.c |
 | 1755 | 0x18d640 | scene_GamePlayBindPackEntries | 128 | rest | calls1 | file_getPackEntry | matched | src/fun_0018d640.c |
-| 1756 | 0x190c00 | hud_killStockCtrls | 128 | rest | calls1 | director_killCtrlTask | matched | src/fun_00190c00.c |
+| 1756 | 0x190c00 | hud_killStockCtrls | 128 | rest | calls1 | director_killCtrlTask | matched | src/fun_0018fcc0.c |
 | 1757 | 0x1a04b0 | sys_getFrameElapsedMs | 128 | rest | calls4,fpu | fptodp time_ticksToMs sys_getTimeDiff sys_getTimeMicros | matched | src/fun_001a04b0.c |
 | 1758 | 0x1a1bf0 | sys_softReset | 128 | rest | calls10 | slots_resetGlobals slots_releaseAll sys_softResetStub sys_re | matched | src/fun_001a1bf0.c |
 | 1759 | 0x1a4370 | file_getDiscFileSize | 128 | rest | calls2,rodata1 | 001297c8 00129e28 | matched | src/fun_001a3db0.c |
@@ -1941,7 +1941,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1929 | 0x189000 | actor_checkTurnMove | 160 | rest | calls3 | actor_getMoveCancelCondition actor_isTurnMoveBlocked actor_n | matched | src/fun_00189000.c |
 | 1930 | 0x18ad40 | actor_getOpponentDistanceX | 160 | rest | calls3,fpu | math_fabsf side_getMemberTask side_getOpponentPointTask | matched | src/fun_0018ad40.c |
 | 1931 | 0x18e360 | actor_getCharBattleTableEntry | 160 | rest | calls1 | actor_getCharBattleTable | matched | src/fun_0018db40.c |
-| 1932 | 0x190c80 | hud_sideGaugeBarsTask | 160 | rest | calls2 | hud_drawMemberHealthBar hud_drawStunGaugeBar | matched | src/fun_00190c80.c |
+| 1932 | 0x190c80 | hud_sideGaugeBarsTask | 160 | rest | calls2 | hud_drawMemberHealthBar hud_drawStunGaugeBar | matched | src/fun_0018fcc0.c |
 | 1933 | 0x193de0 | actor_queueCollision | 160 | rest | calls1 | side_getMemberActor | matched | src/fun_00193de0.c |
 | 1934 | 0x1956d0 | FUN_001956d0 | 160 | rest | calls1 | actor_getAnimAttrType | matched | src/fun_001956d0.c |
 | 1935 | 0x1978b0 | actor_applyAllPushes | 160 | rest | calls1 | actor_applyPush | matched | src/fun_001978b0.c |
@@ -2243,7 +2243,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2231 | 0x184cc0 | com_updateMemberControl | 224 | rest | calls5,rodata1 | com_update actor_getPadSlot pad_updateSlotUnlessLocked side_ | matched | src/fun_00184cc0.c |
 | 2232 | 0x1869b0 | actor_runMemberState12 | 224 | rest | calls6 | actor_isAnimEnd actor_startPartnerAnim actor_updateFlagHandl | matched | src/fun_001869b0.c |
 | 2233 | 0x18c1f0 | actor_getHealthDamageScale | 224 | rest | calls1,fpu | actor_getHealth | matched | src/fun_0018c1f0.c |
-| 2234 | 0x191cf0 | hud_showSideMsgFlag40 | 224 | rest | calls4,rodata1 | task_create task_destroy director_createCtrlTask director_is | matched | src/fun_00191cf0.c |
+| 2234 | 0x191cf0 | hud_showSideMsgFlag40 | 224 | rest | calls4,rodata1 | task_create task_destroy director_createCtrlTask director_is | matched | src/fun_0018fcc0.c |
 | 2235 | 0x195950 | actor_boxCheckNoBit2000OrAttr3To6 | 224 | rest | calls1 | actor_getAnimAttrType | matched | src/fun_00195950.c |
 | 2236 | 0x1985d0 | file_createUnpackLzTask | 224 | rest | calls3,rodata1 | task_create mem_setBlocks32 heap_arenaAlloc | matched | src/fun_001985d0.c |
 | 2237 | 0x19be70 | file_loadMesDataTask | 224 | rest | calls4 | task_destroy file_resetLoadStatus file_stepLoadMesFile file_ | matched | src/fun_0019b790.c |
@@ -2339,7 +2339,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2327 | 0x1739c0 | actor_flushDrawQueue | 256 | rest | calls7 | fptodp actor_resetDrawQueueCount actor_drawSpriteLayers gfx_ | matched | src/fun_001739c0.c |
 | 2328 | 0x1754e0 | hud_stepEntryCountdown | 256 | rest | calls2,fpu | gfx_drawString side_clearEntryState | matched | src/fun_001754e0.c |
 | 2329 | 0x17a260 | result_drawObjCircle | 256 | rest | calls4,fpu | fptodp dpmul dptofp gfx_queueCircle | matched | src/fun_0017a260.c |
-| 2330 | 0x1917c0 | scene_GamePlayStartCtrlTask | 256 | rest | calls6 | task_destroy hud_createAttractDemoCtrl pause_open scene_Game | matched | src/fun_001917c0.c |
+| 2330 | 0x1917c0 | scene_GamePlayStartCtrlTask | 256 | rest | calls6 | task_destroy hud_createAttractDemoCtrl pause_open scene_Game | matched | src/fun_0018fcc0.c |
 | 2331 | 0x19acb0 | file_releaseMesData | 256 | rest | calls4 | slots32_release debug_nameStub gfx_stopTextureLoadStub pool_ | matched | src/fun_0019acb0.c |
 | 2332 | 0x205650 | FUN_00205650 | 256 | rest | calls5 | 00203960 00203ba0 00205250 menu_stepValueLeftRightSe menu_st | matched | src/fun_00205650.c |
 | 2333 | 0x205860 | FUN_00205860 | 256 | rest | calls1 | 002076f0 | matched | src/fun_00205860.c |
@@ -2815,7 +2815,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2803 | 0x170cb0 | scene_ContinueDirectorTask | 528 | rest | calls11 | scene_change file_loadDataToNewBlock heap_freeAndClear file_ | matched | src/fun_00170cb0.c |
 | 2804 | 0x17d2e0 | scene_NameEntryUpdateRepeatKeys | 528 | rest | calls1 | pad_getSlotInput | matched | src/fun_0017d2e0.c |
 | 2805 | 0x181ac0 | actor_checkInterrupts | 528 | rest | calls6 | actor_isTaskRefStale actor_checkKoDizzyGuardCrush actor_chec | matched | src/fun_00181ac0.c |
-| 2806 | 0x18feb0 | hud_drawSkillGaugeBar | 528 | rest | calls1,fpu | gfx_drawWorldPolygon | matched | src/fun_0018feb0.c |
+| 2806 | 0x18feb0 | hud_drawSkillGaugeBar | 528 | rest | calls1,fpu | gfx_drawWorldPolygon | matched | src/fun_0018fcc0.c |
 | 2807 | 0x3013a0 | menu_drawMessageImage | 528 | rest | calls9 | 00101150 001014c8 001017f0 0010cee0 0020c0f0 0020c110 menu_g | matched | src/fun_003013a0.c |
 | 2808 | 0x30ab40 | stage_calcNodeTransforms | 528 | rest | calls11,fpu | 00103418 001038a8 00103a48 00103ac8 00103b18 00103cc0 00103d | matched | src/fun_0030ab40.c |
 | 2809 | 0x32dee0 | gfx_uploadSpriteTiles | 528 | rest | calls4 | 00101150 001014c8 001017f0 0010cee0 | matched | src/fun_0032dee0.c |
@@ -2841,7 +2841,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2829 | 0x186220 | FUN_00186220 | 560 | rest | calls6 | actor_startPartnerAnim actor_updateFlagHandlers actor_runPre | matched | src/fun_00186220.c |
 | 2830 | 0x18cc50 | actor_loadJumpVelocity | 560 | rest | calls2,fpu | actor_runParamLoader actor_getCharBattleTable | matched | src/fun_0018cc50.c |
 | 2831 | 0x18efc0 | file_loadCharResTextures | 560 | rest | calls2 | gfx_setTextureInfoStub gfx_loadTextureStub | matched | src/fun_0018efc0.c |
-| 2832 | 0x1900c0 | hud_drawStunGaugeBar | 560 | rest | calls1,fpu | gfx_drawWorldPolygon | matched | src/fun_001900c0.c |
+| 2832 | 0x1900c0 | hud_drawStunGaugeBar | 560 | rest | calls1,fpu | gfx_drawWorldPolygon | matched | src/fun_0018fcc0.c |
 | 2833 | 0x204d20 | FUN_00204d20 | 560 | rest | calls1 | 00204480 | matched | src/fun_00204d20.c |
 | 2834 | 0x2ffb30 | save_autoCheckCard | 560 | rest | calls7,rodata1 | 0011ed18 0011ee38 0011f028 002099d0 menu_showMessageConfirm | matched | src/fun_002ffb30.c |
 | 2835 | 0x3101b0 | scene_GamePlayFinishPoseLoop | 560 | rest | calls6 | gfx_resetDepthCounters scene_change side_applyPendingTaskSta | matched | src/fun_003101b0.c |
@@ -2854,7 +2854,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2842 | 0x13f120 | com_checkMemberCountCond | 576 | rest | calls2,rodata1 | side_getPointActor side_countRemainingMembers | matched | src/fun_0013f120.c |
 | 2843 | 0x15d550 | fx_toolBackTask | 576 | rest | calls10 | task_destroy gfx_stepQuadSideColor gfx_mirrorQuadVertically | matched | src/fun_0015d110.c |
 | 2844 | 0x164c60 | FUN_00164c60 | 576 | rest | calls3 | actor_getCancelCondition actor_getSlotCancelCondition actor_ | matched | src/fun_00164c60.c |
-| 2845 | 0x1924d0 | hud_syncComboTaskPause | 576 | rest | calls2 | director_setCtrlHidden director_isCtrlActive | matched | src/fun_001924d0.c |
+| 2845 | 0x1924d0 | hud_syncComboTaskPause | 576 | rest | calls2 | director_setCtrlHidden director_isCtrlActive | matched | src/fun_0018fcc0.c |
 | 2846 | 0x2ff700 | save_autoDetectCard | 576 | rest | calls7,rodata1 | 0011ed18 0011ee38 0011f028 002099d0 save_buildFile menu_show | matched | src/fun_002ff700.c |
 | 2847 | 0x303b20 | gfx_drawPrimTileGrid | 576 | rest | calls2,fpu | gfx_setTextureNumStub gfx_drawWorldVerts | matched | src/fun_00303b20.c |
 | 2848 | 0x30d830 | scene_GamePlayLoadWaitLoop | 576 | rest | calls8,rodata1 | scene_change gfx_setStringColor gfx_drawStringf scene_GamePl | matched | src/fun_0030d830.c |
@@ -2863,7 +2863,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2851 | 0x174cf0 | hud_drawStartPrompt | 592 | rest | calls1,fpu | gfx_drawString | matched | src/fun_00174cf0.c |
 | 2852 | 0x185050 | side_directorCheckNextPhase | 592 | rest | calls1 | side_directorRequestNextPhase | matched | src/fun_00185050.c |
 | 2853 | 0x18e810 | file_loadCharResStep | 592 | rest | calls11 | file_findFreeCharResSlot file_parseCharResSections file_rese | matched | src/fun_0018e810.c |
-| 2854 | 0x1918c0 | hud_sideMessageTask | 592 | rest | calls9 | hud_showSideMsgFlag20 hud_showSideMsgFlag80 hud_showSideMsgF | matched | src/fun_001918c0.c |
+| 2854 | 0x1918c0 | hud_sideMessageTask | 592 | rest | calls9 | hud_showSideMsgFlag20 hud_showSideMsgFlag80 hud_showSideMsgF | matched | src/fun_0018fcc0.c |
 | 2855 | 0x336fe0 | practice_updateDummy | 592 | rest | calls5,rodata2 | com_forceGuard com_canShiftToPartner com_startComboOp side_g | matched | src/fun_00336fe0.c |
 | 2856 | 0x34ecb0 | net_roomListReply | 592 | rest | calls7 | 00129f70 002099d0 task_setOrCreate 0020d6c0 clearBuf_1de4380 | matched | src/fun_0034ecb0.c |
 | 2857 | 0x351c90 | net_resultPrepare | 592 | rest | calls5,rodata3 | 0010f948 pad_getSlotInput sides_getB06Mask 002099d0 002eccb0 | matched | src/fun_00351c90.c |
@@ -2917,7 +2917,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2905 | 0x324e30 | FUN_00324e30 | 688 | rest | calls7,fpu | fptodp math_fabsf f32_roundAwayFromZero gfx_queuePrim direct | matched | src/fun_00324e30.c |
 | 2906 | 0x33e790 | scene_GalleryItemTask | 688 | rest | calls5 | task_destroy gfx_drawUiPart gfx_drawUiPartAlpha gfx_drawUiPa | matched | src/fun_0033e790.c |
 | 2907 | 0x346c60 | net_abortSession | 688 | rest | calls18,rodata1 | 0010f948 slots_resetGlobals slots_releaseAll 00154700 task_i | matched | src/fun_00346c60.c |
-| 2908 | 0x1902f0 | hud_hpBarCtrlTask | 704 | rest | calls2 | director_createCtrlTask director_isCtrlDone | matched | src/fun_001902f0.c |
+| 2908 | 0x1902f0 | hud_hpBarCtrlTask | 704 | rest | calls2 | director_createCtrlTask director_isCtrlDone | matched | src/fun_0018fcc0.c |
 | 2909 | 0x206b30 | FUN_00206b30 | 704 | rest | calls6,rodata1 | gfx_drawSpriteQuadLinear gfx_drawSpriteQuadLinearBright gfx_ | matched | src/fun_00206b30.c |
 | 2910 | 0x2083a0 | FUN_002083a0 | 704 | rest | calls7 | 001272d8 0014e3f0 scene_setCurrent 00205960 00208220 menu_st | matched | src/fun_002083a0.c |
 | 2911 | 0x2fd4a0 | save_buildFile | 704 | rest | calls3 | 00127120 001272d8 save_computeChecksums | matched | src/fun_002fd4a0.c |
@@ -2969,7 +2969,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2957 | 0x132290 | scene_CharaSelectMoveCursor | 832 | rest | calls2,fpu,rodata1 | menu_isCharaUnavailable rand_unitFloat | matched | src/fun_00131170.c |
 | 2958 | 0x157120 | fx_opWaitConditions | 832 | rest | calls6,rodata1 | actor_isAnimEnd bullet_placeAtOwner pad_setSlotFlags pad_cle | matched | src/fun_00157120.c |
 | 2959 | 0x16abf0 | actor_startPartnerAnim | 832 | rest | calls9 | scene_change actor_getAnimAttrType actor_setAnimSubScript si | matched | src/fun_0016abf0.c |
-| 2960 | 0x192190 | hud_roundWinnerTask | 832 | rest | calls4 | task_destroy side_sumMemberHealth director_createCtrlTask di | matched | src/fun_00192190.c |
+| 2960 | 0x192190 | hud_roundWinnerTask | 832 | rest | calls4 | task_destroy side_sumMemberHealth director_createCtrlTask di | matched | src/fun_0018fcc0.c |
 | 2961 | 0x1a2570 | FUN_001a2570 | 832 | rest | calls1 | 0011d378 | matched | src/fun_001a2570.c |
 | 2962 | 0x33b1a0 | practice_handleSelectButton | 832 | rest | calls5,rodata1 | 00127120 001272d8 task_create pause_open practice_clearInput | matched | src/fun_0033b1a0.c |
 | 2963 | 0x141cf0 | FUN_00141cf0 | 848 | rest | calls13 | actor_getMoveScript actor_getOwnerActor bullet_stepAndDraw a | matched | src/fun_00141cf0.c |
@@ -2998,7 +2998,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2986 | 0x1a21d0 | pad_pollAll | 928 | rest | calls9 | 0011d3f0 0011d558 0011d5e8 0011d818 0011d950 0011dad0 001a25 | matched | src/fun_001a21d0.c |
 | 2987 | 0x323c60 | FUN_00323c60 | 928 | rest | calls2,fpu | stage_getParallaxScroll math_rotatePointAroundPivot | matched | src/fun_00323c60.c |
 | 2988 | 0x1667f0 | actor_isMoveSealed | 944 | rest | calls1 | actor_getAnimAttrType | matched | src/fun_001667f0.c |
-| 2989 | 0x191dd0 | hud_koMessageTask | 960 | rest | calls5,rodata1 | slots_resetGlobals task_create task_destroy director_createC | matched | src/fun_00191dd0.c |
+| 2989 | 0x191dd0 | hud_koMessageTask | 960 | rest | calls5,rodata1 | slots_resetGlobals task_create task_destroy director_createC | matched | src/fun_0018fcc0.c |
 | 2990 | 0x18d010 | side_clampStockGauge | 976 | rest | calls2 | side_countRemainingMembers versus_clampedDiff | matched | src/fun_0018d010.c |
 | 2991 | 0x330970 | menu_headerTask | 976 | rest | calls3,rodata1 | task_destroy gfx_drawUiPartZ scene_ChallengeSelectDrawHeader | matched | src/fun_00330970.c |
 | 2992 | 0x18bc80 | actor_getAttackBaseDamage | 992 | rest | calls1,fpu | actor_getAttackParam | matched | src/fun_0018bc80.c |
@@ -3089,8 +3089,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 3077 | 0x333300 | pause_keyConfigPage | 1584 | rest | calls14,rodata2 | 0014e3f0 task_create pad_setDefaultKeyConfig pad_startVibrat | matched | src/fun_00331760.c |
 | 3078 | 0x17ec90 | actor_updateLinkedPairs | 1600 | rest | calls4,rodata1 | actor_isAnimNewFrame actor_clearLinkedPairs actor_resetConta | matched | src/fun_0017ec90.c |
 | 3079 | 0x146500 | FUN_00146500 | 1616 | rest | calls4,fpu | math_fabsf actor_getOwnerActor actor_requestScriptJump 00304 | matched | src/fun_00146500.c |
-| 3080 | 0x1905b0 | hud_stockCtrlTask | 1616 | rest | calls4 | side_clampStockGauge hud_killStockCtrls director_createCtrlT | matched | src/fun_001905b0.c |
-| 3081 | 0x192710 | hud_hitComboTask | 1616 | rest | calls5 | side_addI44 hud_syncComboTaskPause side_clearBonusCounters d | matched | src/fun_00192710.c |
+| 3080 | 0x1905b0 | hud_stockCtrlTask | 1616 | rest | calls4 | side_clampStockGauge hud_killStockCtrls director_createCtrlT | matched | src/fun_0018fcc0.c |
+| 3081 | 0x192710 | hud_hitComboTask | 1616 | rest | calls5 | side_addI44 hud_syncComboTaskPause side_clearBonusCounters d | matched | src/fun_0018fcc0.c |
 | 3082 | 0x134000 | scene_CharaSelectPickedTeamTask | 1632 | rest | calls2,fpu | gfx_addSpriteEntry gfx_drawSpriteList | matched | src/fun_00134000.c |
 | 3083 | 0x343980 | FUN_00343980 | 1648 | rest | calls24,rodata1 | 001010b8 0010f948 001272d8 00129f70 slots_resetGlobals slots | matched | src/fun_00343980.c |
 | 3084 | 0x33f2c0 | scene_GalleryDemoSelect | 1664 | rest | calls9,rodata2 | task_create scene_setCurrent gfx_loadTextureSlot gfx_queueUi | matched | src/fun_0033f2c0.c |
@@ -3120,7 +3120,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 3108 | 0x13faf0 | com_applyGuardInput | 2144 | rest | calls10 | com_setGuardTarget com_inputGuardByHeight com_getThreatRange | matched | src/fun_0013faf0.c |
 | 3109 | 0x32d410 | scene_LeaderSelectCharaLoadTask | 2160 | rest | calls8 | file_resetLoadStatus file_getLoadStatus file_createLoadFileT | matched | src/fun_0032d410.c |
 | 3110 | 0x33ea40 | scene_GallerySelect | 2176 | rest | calls8,rodata4 | task_create scene_setCurrent gfx_queueUiQuad stage_stopCamer | matched | src/fun_0033ea40.c |
-| 3111 | 0x190f30 | hud_timerTask | 2192 | rest | calls5,fpu | gfx_addSpriteEntryEx side_getMemberField10 gfx_drawSpriteLis | matched | src/fun_00190f30.c |
+| 3111 | 0x190f30 | hud_timerTask | 2192 | rest | calls5,fpu | gfx_addSpriteEntryEx side_getMemberField10 gfx_drawSpriteLis | matched | src/fun_0018fcc0.c |
 | 3112 | 0x183c40 | actor_updateGuardInputs | 2208 | rest | calls9 | actor_isAnimEnd actor_startPartnerAnim actor_getPadSlot pad_ | matched | src/fun_00183c40.c |
 | 3113 | 0x314e40 | gfx_drawSpriteEntryCallback | 2240 | rest | calls6,fpu | 00101150 001014c8 001017f0 00102810 0010cee0 gfx_texSizeLog2 | matched | src/fun_00314e40.c |
 | 3114 | 0x162070 | FUN_00162070 | 2256 | rest | calls11,rodata5 | array_setS16 gfx_nextObjDepth task_create actor_initAnimWork | matched | src/fun_00162070.c |
@@ -3143,7 +3143,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 3131 | 0x1380f0 | scene_LeaderSelectMemberTask | 2912 | rest | calls2,fpu,rodata2 | gfx_addSpriteEntry gfx_drawSpriteList | matched | src/fun_001380f0.c |
 | 3132 | 0x3177c0 | gfx_drawSpriteEntryWideCallback | 2960 | rest | calls5,fpu,rodata2 | 00101150 001014c8 001017f0 00102810 0010cee0 | matched | src/fun_003177c0.c |
 | 3133 | 0x1354a0 | scene_LeaderSelectDirectorTask | 2976 | rest | calls19,fpu,rodata2 | menu_isCharaUnavailable side_resetTeamWithChara 0013b010 men | matched | src/fun_001354a0.c |
-| 3134 | 0x192da0 | hud_sideInfoTask | 3024 | rest | calls5,fpu,rodata8 | 001297c8 gfx_drawString hud_isVersusMode 0020a3e0 challenge_ | matched | src/fun_00192da0.c |
+| 3134 | 0x192da0 | hud_sideInfoTask | 3024 | rest | calls5,fpu,rodata8 | 001297c8 gfx_drawString hud_isVersusMode 0020a3e0 challenge_ | matched | src/fun_0018fcc0.c |
 | 3135 | 0x324260 | director_drawShape | 3024 | rest | calls5,fpu,rodata1 | math_fabsf gfx_queuePolygon gfx_queueCircle director_getCtrl | matched | src/fun_00324260.c |
 | 3136 | 0x313590 | gfx_drawImageTilesRotatedCallback | 3056 | rest | calls11,fpu | 00101150 001014c8 001017f0 00102810 0010cee0 fptodp dpadd dp | matched | src/fun_00313590.c |
 | 3137 | 0x316bb0 | gfx_drawSpriteEntryPagedCallback | 3088 | rest | calls5,fpu | 00101150 001014c8 001017f0 00102810 0010cee0 | matched | src/fun_00316bb0.c |

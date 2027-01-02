@@ -12,3 +12,6 @@ fun_0018c780 225280
 # swaps registers in the merged file at every size up to 262144 and matches from ~323584 to 524032 (sampled; this is inside);
 # approved by the user 2027-01-02.
 fun_003356c0 425984
+# fun_0018fcc0 (merged 0x18FCC0-0x193970, 2027-01-02): fun_00190f30 has an s1/s2 swap in the merged file at sizes up to 224544 and
+# from 487424 (no pad helps); matches from 225280 to 486656 at every pad tried; this is mid-window. Approved by the user 2027-01-02.
+fun_0018fcc0 356352
