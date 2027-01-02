@@ -22,7 +22,11 @@ typedef struct O {
 } O;
 
 /* FUN_0015c7c0 0x15C7C0, 96 bytes */
-void FUN_0015c7c0(short a, O *o, short b, short c)
+void FUN_0015c7c0(a, o, b, c)   /* K&R-style definition: its caller (0x15C870) calls it unprototyped */
+    short a;
+    O *o;
+    short b;
+    short c;
 {
     S *s;
     E *e;

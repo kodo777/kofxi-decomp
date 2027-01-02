@@ -12,7 +12,7 @@ typedef Ret *(*HandlerFn)(int, Ret *, char *);
 extern HandlerFn g_35e940[];
 extern HandlerFn g_35ea20[];
 extern HandlerFn *g_360c50[];
-extern Ret *FUN_0015c7c0();
+extern void FUN_0015c7c0();   /* K&R-style, as its definition (0x15C7C0) */
 
 /* FUN_0015c870 0x15C870, 464 bytes */
 /* port: callers pass a 32-bit event code through `int f();` */
