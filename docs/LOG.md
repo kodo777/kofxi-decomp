@@ -2416,3 +2416,5 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   empty string, the only link to 0x139620 is a second shared string ("LR", s_3dc688, used by 0x136040, 0x1369A0 and 0x139620);
   no strong layout edge, calls only between neighbours (0x1395B0 -> 0x1370B0). Kept to 0x136040-0x1370B0 with the strings extern;
   the boundary question stays open (smallest range the pool would need: 0x136040-0x139D50, 12 functions).
+
+- 2027-01-02: consolidate merged into master (fast-forward, 57 commits) after a full test-batch pass on 095a7b504 (423 PASS; mergezeropad now skips pairs whose merge does not compile and checks the join on synthetic bytes via scripts/rangejoin.py; the naming fixture reads tb_pick's bare hex). Regenerated files unchanged; make verify MATCH.
