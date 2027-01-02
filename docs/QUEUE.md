@@ -44,7 +44,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 32 | 0x15db00 | scene_WinQuote_B | 160 | scene | calls6,rodata1 | sys_resetForScene task_create scene_change scene_setNext set | matched | src/scene_leaderselectb.c |
 | 33 | 0x17bf20 | scene_NameEntry | 128 | scene | calls8 | slots_releaseAll task_initPool scene_change scene_setNext sc | matched | src/scene_id30c.c |
 | 34 | 0x12e920 | actor_resetColorEffectIndex | 16 | leaf | - |  | matched | src/fun_0012e920.c |
-| 35 | 0x12efa0 | array_setS16 | 16 | leaf | - |  | matched | src/fun_0012efa0.c |
+| 35 | 0x12efa0 | array_setS16 | 16 | leaf | - |  | matched | src/fun_0012ef50.c |
 | 36 | 0x12fff0 | actor_resetDrawQueueCount | 16 | leaf | - |  | matched | src/fun_0012fff0.c |
 | 37 | 0x140f40 | com_startNopOp | 16 | leaf | - |  | matched | src/fun_00140f40.c |
 | 38 | 0x143970 | bullet_cmdJump | 16 | leaf | - |  | matched | done before the queue existed |
@@ -224,7 +224,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 212 | 0x350d80 | net_resetTimeout | 16 | leaf | - |  | matched | src/fun_00350d80.c |
 | 213 | 0x351c80 | net_getResultButtons | 16 | leaf | - |  | matched | src/fun_00351c80.c |
 | 214 | 0x351f90 | net_setBootDelay | 16 | leaf | - |  | matched | src/fun_00351f90.c |
-| 215 | 0x12efb0 | math_fabsf | 32 | leaf | fpu |  | matched | src/fun_0012efb0.c |
+| 215 | 0x12efb0 | math_fabsf | 32 | leaf | fpu |  | matched | src/fun_0012ef50.c |
 | 216 | 0x13e6a0 | com_getMoveRangeLimit | 32 | leaf | rodata1 |  | matched | src/fun_0013e1d0.c |
 | 217 | 0x143b80 | bullet_cmdSetBranch01 | 32 | leaf | - |  | matched | src/fun_00143b80.c |
 | 218 | 0x143ba0 | bullet_cmdSetBranch02 | 32 | leaf | - |  | matched | src/fun_00143ba0.c |
@@ -3094,7 +3094,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 3082 | 0x134000 | scene_CharaSelectPickedTeamTask | 1632 | rest | calls2,fpu | gfx_addSpriteEntry gfx_drawSpriteList | matched | src/fun_00134000.c |
 | 3083 | 0x343980 | FUN_00343980 | 1648 | rest | calls24,rodata1 | 001010b8 0010f948 001272d8 00129f70 slots_resetGlobals slots | matched | src/fun_00343980.c |
 | 3084 | 0x33f2c0 | scene_GalleryDemoSelect | 1664 | rest | calls9,rodata2 | task_create scene_setCurrent gfx_loadTextureSlot gfx_queueUi | matched | src/fun_0033f2c0.c |
-| 3085 | 0x12efd0 | FUN_0012efd0 | 1696 | rest | calls4,fpu,rodata2 | 0012e830 math_fabsf side_getMemberActor math_sinDeg | matched | src/fun_0012efd0.c |
+| 3085 | 0x12efd0 | FUN_0012efd0 | 1696 | rest | calls4,fpu,rodata2 | 0012e830 math_fabsf side_getMemberActor math_sinDeg | matched | src/fun_0012ef50.c |
 | 3086 | 0x31d8f0 | gfx_drawScaledSpriteCallback | 1696 | rest | calls2,fpu | 00102810 0010cee0 | matched | src/fun_0031d8f0.c |
 | 3087 | 0x33bb40 | practice_drawInputSequence | 1728 | rest | calls5 | gfx_drawUiPart gfx_drawUiPartAlpha menu_drawText practice_dr | matched | src/fun_0033ba50.c |
 | 3088 | 0x30b260 | stage_buildViewMatrices | 1760 | rest | calls10,fpu | 00103418 001039e0 00103a48 00103cc0 00103d90 00103e80 00103f | matched | src/fun_0030b260.c |
