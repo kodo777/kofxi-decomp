@@ -26,13 +26,3 @@
 0x1449B0	bullet_cmdJumpIfOffsetInRange	2026-12-31	done	native-fight: ok; score 9 -> 0
 0x145BB0	bullet_cmdSetHomingSpeed	2026-12-31	done	native-fight: ok; score 9 -> 0
 0x1877A0	actor_applyRecoverableHealthDelta	2026-12-31	done	native-fight: ok; score 9 -> 0
-0x20E990	FUN_0020e990	2027-01-01	failed	native-fight: FAILED
-0x161680	FUN_00161680	2027-01-01	failed	native-fight: FAILED
-0x1878B0	actor_regenRecoverableHealth	2027-01-01	failed	native-fight: FAILED
-0x18BA10	result_matchClearTeam	2027-01-01	failed	native-fight: FAILED
-0x18E400	FUN_0018e400	2027-01-01	failed	native-fight: FAILED
-0x195CA0	actor_boxCheckP4OffNo2000OrAttr70F80Off	2027-01-01	failed	native-fight: FAILED
-0x20E820	FUN_0020e820	2027-01-01	failed	native-fight: FAILED
-0x312100	pause_hasCommandListPage	2027-01-01	failed	native-fight: FAILED
-0x328600	director_spriteOpStartChild	2027-01-01	failed	native-fight: FAILED
-0x3417F0	scene_GalleryViewerOpenPicture	2027-01-01	failed	native-fight: FAILED
