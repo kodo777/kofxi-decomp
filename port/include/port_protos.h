@@ -47,7 +47,7 @@ int save_verifyChecksums();   /* defined in src/fun_002fd3a0.c (unsigned char *p
 #if defined(PORT_UNIT_fun_0015dbf0)
 void scene_gotoNext();   /* defined in src/fun_00155dc0.c (int *p) */
 #endif
-#if defined(PORT_UNIT_fun_00131170) || defined(PORT_UNIT_fun_001369a0)
+#if defined(PORT_UNIT_fun_00131170) || defined(PORT_UNIT_fun_00136040)
 void side_resetByMode();   /* defined in src/fun_001a0c00.c (void) */
 #endif
 #endif
