@@ -2403,3 +2403,16 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   0x15C030 passes another argument count, FUN_0015c7c0 K&R-style definition, the per-slot arrays g_9b4070/78/7c) and the merged
   file MATCHes, but filesplit no longer lists it as a candidate on the current build/dataref.tsv (it did on 2026-12-24), so the
   merge tier refuses it: left for the layout evidence to be checked. 0x14BA80 is inside the parked 0x14B090 minimum range.
+- 2027-01-02 (user decisions): size_large fun_003356c0 425984 (fun_00335bf0 out of size_small) and fun_0018fcc0 356352 (fun_00190f30's
+  pad row gone with the unit): 0x3356C0-0x335D40 (3 units, strings extern) and 0x18FCC0-0x193970 (28 units) merged. Nightly found
+  broken: the naming tier's fn.py rename left three stale names in config/native_fightpath.txt, the probe build failed and all ten
+  permclean items of 2027-01-01 were marked failed; fn.py rename now rewrites that list, naming.py commits it, the ten rows are
+  reopened. A probe-build failure (native_fight.sh exit 4, was 2 like a route failure) in the permclean/struct gates is now a
+  tooling error: item restored (edit kept as build/<tier>/<id>.tooling.diff), nothing recorded, batch.sh stops with code 6.
+  0x15B9D0 dropped from the waves: filesplit's 2026-12-25 soundness rule (inverted edges weak when data used far away lies between)
+  is why it is gone, not a regression: all its edges run through fx_runCommand's handler table g_35e940 (0x35E940, 8 entries),
+  and 0x35E960.. is an array of 8-byte records each used by an fx script function in 0x157xxx-0x15Axxx, so the inversions cross
+  that code's data (the layout hints at a larger file from ~0x157900, not proven). Its type commits stay. 0x136040: besides the
+  empty string, the only link to 0x139620 is a second shared string ("LR", s_3dc688, used by 0x136040, 0x1369A0 and 0x139620);
+  no strong layout edge, calls only between neighbours (0x1395B0 -> 0x1370B0). Kept to 0x136040-0x1370B0 with the strings extern;
+  the boundary question stays open (smallest range the pool would need: 0x136040-0x139D50, 12 functions).

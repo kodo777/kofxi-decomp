@@ -91,5 +91,11 @@ definitions (0x176DB0, item 8), so consolidation is for fully matched files only
 - String pools: classified before falling back to extern strings (docs/TOOLS.md 'Merge tier'): data used inside the range or by
   nothing -> extern; used by code outside -> a boundary question in docs/MERGE-REVIEW.md, not merged. First classification: 0x14B090
   shares its pool with 0x14BA80-0x14BD10 (the next candidate, whose merge failed too): possibly one file.
+- Open boundary question: 0x136040-0x1370B0 (merged with its strings extern, 2027-01-02). Its string pool 0x3DC640-0x3DC68B holds ""
+  (0x3DC650) and "LR" (0x3DC688), which 0x139620 uses too. Rule (user, 2027-01-02): extend to the smallest range the pool needs
+  (0x136040-0x139D50) only if other evidence (layout, calls, data) also links it to 0x139620; a shared empty string alone is not enough.
+  Found so far: no strong layout edge, calls only between neighbours.
+- Dropped: 0x15B9D0-0x15CA40 (types unified, merged file MATCHes) has no filesplit evidence since the 2026-12-25 rule (its inverted
+  edges cross data of the fx script functions 0x157xxx-0x15Axxx, 0x35E960..); the layout hints at a larger file from ~0x157900.
 - 0x3177C0 (two dead-strip stand-ins): the exact config/dstrip_units.txt change (collapse to one stand-in) goes to the user first.
 
