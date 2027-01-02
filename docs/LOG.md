@@ -2393,3 +2393,13 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   gfx_queueUiQuad and friends; the UI part tables g_3d1b10 / g_3d1cc0 / ... are UiPart; scene_KeyConfigItemTask has a K&R-style
   definition (passed as a void (*)() item-task callback); one SelEnt. Still waiting for the user: size_large entries for 0x3356C0
   (fun_003356c0 425984, merged with --no-strings; window ~323584-524032) and 0x18FCC0 (fun_0018fcc0 356352; window 225280-486656).
+- 2027-01-02: wave 1b. Merged: 0x14CAF0-0x14CC60 (3 units; snd_playBgm has a K&R-style definition, 0x14CAF0 passes a track id
+  | 0x400 unmasked), 0x12EF50-0x12F670 (4; the color effect table g_3dc1c0 read as TblEnt3ec by both users), 0x19B790-0x19C4D0
+  (13; the units use the funcs.h prototypes of the mes file / image upload steps, four rename-outs gone; FUN_0019c130 has a
+  K&R-style definition). Boundary question (docs/MERGE-REVIEW.md): 0x136040-0x1370B0, its string pool holds an empty string ""
+  (0x3DC650) that 0x139620 uses too, so the file probably runs on past 0x1370B0; filemerge's pool check now classifies a zero-byte
+  gap with a referenced item in it like non-zero data (before, it inlined the pool and the link lost s_3dc650). Not merged:
+  0x15B9D0-0x15CA40: types unified (fx_createEffectTask, fx_addFollowObject, stage_setEnabled / FUN_0019f2a0 K&R-style where
+  0x15C030 passes another argument count, FUN_0015c7c0 K&R-style definition, the per-slot arrays g_9b4070/78/7c) and the merged
+  file MATCHes, but filesplit no longer lists it as a candidate on the current build/dataref.tsv (it did on 2026-12-24), so the
+  merge tier refuses it: left for the layout evidence to be checked. 0x14BA80 is inside the parked 0x14B090 minimum range.
