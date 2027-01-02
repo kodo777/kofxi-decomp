@@ -9,14 +9,14 @@
 #   rolltest  a constructed roll (scripts/rolltest.py): a recorded console roll exception at bullet_cmdSetVarRandom, frame 200
 # Each route also reports the float table's misses (PORT_EEFLOAT_MISS: at-risk float operations the table does not hold),
 # gameplay sites first (the headline), then rendering/other (scripts/eefloat_misses.py).
-# Exit 0 every compared capture the same, 1 a difference (nativediff's 'first difference' names the function), 2 a build or
-# route failure, 3 skipped (no port/local.cfg). scripts/test-batch.sh --full runs it.
+# Exit 0 every compared capture the same, 1 a difference (nativediff's 'first difference' names the function), 2 a route failure,
+# 3 skipped (no port/local.cfg), 4 the probe build failed (a tooling error: the permclean/struct gates stop the batch on it). scripts/test-batch.sh --full runs it.
 R=$(cd "$(dirname "$0")/.." && pwd)
 cd "$R" || exit 2
 KEEP=; [ "$1" = --keep ] && KEEP=1
 [ -f port/local.cfg ] || { echo "# native fight: skipped (no port/local.cfg: the port cannot read the disc image here)"; exit 3; }
 P=$(grep -v '^#' config/native_fightpath.txt | grep . | paste -sd,)
-make -C port probe PROBE="$P" -j"$(nproc)" > build/nativediff-build.log 2>&1 || { tail -20 build/nativediff-build.log; echo "native_fight: probe build failed"; exit 2; }
+make -C port probe PROBE="$P" -j"$(nproc)" > build/nativediff-build.log 2>&1 || { tail -20 build/nativediff-build.log; echo "native_fight: probe build failed"; exit 4; }
 rc=0
 run() {   # route from to frames pads...
     local name=$1 from=$2 to=$3 frames=$4; shift 4

@@ -168,16 +168,19 @@ def gate(a, pre):
                  ('census', [sys.executable, '-I', 'scripts/passthrough_census.py', '--check'], None),
                  ('port build', ['make', '-s', '-C', 'port', '-j%d' % os.cpu_count()], None)]
         if os.environ.get('TIER_PORT', '1') == '0': steps = [x for x in steps if x[0] != 'port build']   # test-batch.sh only
-        if os.environ.get('TIER_NATIVE', '1') != '0': steps.append(('native-fight', ['scripts/native_fight.sh'], None))
+        if os.environ.get('TIER_NATIVE', '1') != '0': steps.append(('native-fight', [os.environ.get('NATIVE_FIGHT', 'scripts/native_fight.sh')], None))   # NATIVE_FIGHT: test-batch.sh only
         for nm, cmd, ok in steps:
             x = sh(cmd, env=env); good = x.returncode == 0 and (ok is None or ok in x.stdout)
+            if nm == 'native-fight' and x.returncode == 4:   # the probe build failed: a tooling error, not the item's (user, 2027-01-02)
+                status = 'tooling'; log.append('native-fight: probe build failed (tooling error, not the item; build/nativediff-build.log)\n' + (x.stdout + x.stderr)[-1500:]); break
             log.append('%s: %s' % (nm, 'ok' if good else 'FAILED\n' + (x.stdout + x.stderr)[-1500:]))
             if not good: status = 'failed'; break
         else: status = 'done'
-    if status == 'failed' and files:
+    if status in ('failed', 'tooling') and files:
         # the refused edit, kept for the morning review (build/, never committed): what the agent changed, before it is restored
+        # (a tooling stop keeps it as .tooling.diff: not refused, the item is tried again)
         os.makedirs('build/permclean', exist_ok=True)
-        open('build/permclean/0x%X.rejected.diff' % a, 'w').write(sh(['git', 'diff', pre, '--'] + [f for f in files if os.path.exists(f) or
+        open('build/permclean/0x%X.%s.diff' % (a, 'rejected' if status == 'failed' else 'tooling'), 'w').write(sh(['git', 'diff', pre, '--'] + [f for f in files if os.path.exists(f) or
              sh(['git', 'cat-file', '-e', '%s:%s' % (pre, f)]).returncode == 0]).stdout)
         for f in files:
             if sh(['git', 'cat-file', '-e', '%s:%s' % (pre, f)]).returncode == 0: sh(['git', 'checkout', pre, '--', f])
@@ -185,6 +188,10 @@ def gate(a, pre):
         sh(['git', 'reset', '-q']); sh(['make', '-s', 'split'])
         if sh(['git', 'status', '--porcelain', '--untracked-files=no']).stdout.strip():
             print('permcleantier 0x%X: could not restore %s' % (a, ' '.join(files))); return 3
+    if status == 'tooling':   # nothing recorded or committed: the item stays todo; batch.sh stops on exit 4
+        os.makedirs('build/permclean', exist_ok=True)
+        open('build/permclean/0x%X.result.txt' % a, 'w').write('0x%X %s (src/%s.c): tooling\n%s\n' % (a, name, unit, '\n'.join(log)))
+        print('permcleantier 0x%X %s: tooling (native-fight probe build failed; the item stays todo)' % (a, name)); return 4
     after = find(a); s1 = after[1] if after else s0
     note = log[-1].split('\n')[0] if log else ''
     record(a, name, status, note + ('; score %d -> %d' % (-s0, -s1) if status == 'done' else ''))

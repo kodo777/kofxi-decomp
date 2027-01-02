@@ -393,6 +393,7 @@ run_readtier() {
   fi
   res=$(KOFXI_TIER_APPLY=1 python3 -I $RTOOL gate "$id" "$pre" 2>&1); rc=$?; say "    $(echo "$res" | tail -1)"
   read_items=$((read_items + 1)); [ $rc -eq 0 ] && echo "$res" | tail -1 | grep -q ': done' && read_done=$((read_done + 1))
+  if [ $rc -eq 4 ]; then reason="$TIER item $id: native-fight's probe build failed (a tooling error, not the item: build/nativediff-build.log); the item stays todo, stopped"; code=6; return 1; fi
   if [ $rc -eq 3 ]; then reason="$TIER item $id: the gate could not restore the tree (git status below)"; code=4; git status --short | tee -a "$SUMMARY"; return 1; fi
   if [ -n "$(git status --porcelain --untracked-files=no)" ]; then reason="dirty tree after $TIER item $id, stopped"; code=4; git status --short | tee -a "$SUMMARY"; return 1; fi
   if ! make -s $VJ verify > "$log.verify" 2>&1; then reason="make verify FAILED after $TIER item $id, stopped (see $log.verify)"; code=5; return 1; fi

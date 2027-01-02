@@ -212,6 +212,8 @@ def restore(pre, files, untracked):
 def step(name, cmd, env=None, ok=None):
     r = sh(cmd, env=env)
     good = r.returncode == 0 and (ok is None or ok in r.stdout)
+    if name == 'native-fight' and r.returncode == 4:   # the probe build failed: a tooling error, not the item's (user, 2027-01-02)
+        return None, 'native-fight: probe build failed (tooling error, not the item; build/nativediff-build.log)\n' + (r.stdout + r.stderr)[-1500:]
     return good, '%s: %s' % (name, 'ok' if good else 'FAILED\n' + (r.stdout + r.stderr)[-1500:])
 
 
@@ -242,11 +244,20 @@ def gate(iid, pre):
                  ('census', [sys.executable, '-I', 'scripts/passthrough_census.py', '--check'], None),
                  ('port build', ['make', '-s', '-C', 'port', '-j%d' % os.cpu_count()], None)]
         if os.environ.get('TIER_PORT', '1') == '0': steps = [x for x in steps if x[0] != 'port build']   # test-batch.sh only
-        if os.environ.get('TIER_NATIVE', '1') != '0': steps.append(('native-fight', ['scripts/native_fight.sh'], None))
+        if os.environ.get('TIER_NATIVE', '1') != '0': steps.append(('native-fight', [os.environ.get('NATIVE_FIGHT', 'scripts/native_fight.sh')], None))   # NATIVE_FIGHT: test-batch.sh only
         for name, cmd, ok in steps:
             g, msg = step(name, cmd, env, ok); log.append(msg)
+            if g is None: status = 'tooling'; break
             if not g: status = 'failed'; break
         else: status = 'done'
+    if status == 'tooling':   # nothing recorded or committed: the item stays todo (its edit kept as .tooling.diff); batch.sh stops on exit 4
+        os.makedirs('build/structtier', exist_ok=True)
+        open('build/structtier/%s.tooling.diff' % iid, 'w').write(sh(['git', 'diff', pre, '--'] + [f for f in files if f not in untracked]).stdout)
+        if files and not restore(pre, files, untracked):
+            print('structtier %s: could not restore %s' % (iid, ' '.join(files))); return 3
+        sh(['make', '-s', 'split'])
+        open('build/structtier/%s.result.txt' % iid, 'w').write('item %s src/%s.c: tooling\n%s\n' % (iid, u, '\n'.join(log)))
+        print('structtier %s src/%s.c: tooling (native-fight probe build failed; the item stays todo)' % (iid, u)); return 4
     it['converted'] = str(before - after) if status == 'done' else '0'
     it['status'] = status; it['note'] = log[-1].split('\n')[0][:120] if log else ''
     if status != 'done' and files and not restore(pre, files, untracked):

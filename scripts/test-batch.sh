@@ -1559,7 +1559,7 @@ run_readtier() {   # run_readtier TIER ACTION EXPECTED_EXIT
     RU=$(python3 -I scripts/fn.py unitof "$RID")
   fi
   echo "scenario $tier/$act (item $RID, src/$RU.c)"
-  LAST_OUT=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" TIER_NATIVE=0 TIER_PORT=0 KOFXI_NIGHTLY= T scripts/batch.sh --tier "$tier" 1 2>&1); rc=$?
+  LAST_OUT=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" TIER_NATIVE=${RT_NATIVE:-0} NATIVE_FIGHT=${RT_NF:-scripts/native_fight.sh} TIER_PORT=0 KOFXI_NIGHTLY= T scripts/batch.sh --tier "$tier" 1 2>&1); rc=$?
   echo "$LAST_OUT" | sed 's/^/    | /' | grep -E 'item|stopped|dirty' | cut -c1-200 | head -6
   [ "$rc" = "$want" ] && ok "$tier/$act: exit $rc" || bad "$tier/$act: exit $rc (want $want)"
   [ -z "$(git status --porcelain --untracked-files=no)" ] && ok "$tier/$act: tree clean" || { bad "$tier/$act: tree dirty:"; dirty; }
@@ -1605,6 +1605,18 @@ o = T.outside(b, 'f')
 sys.exit(0 if all(T.outside(x, 'f') == o for x in ok) and all(T.outside(x, 'f') != o for x in no) else 1)
 PYEOF
 git diff --quiet HEAD~1 -- "src/$RU.c" && ok "permclean: the unit restored" || bad "permclean outside: src/$RU.c not restored"
+# native-fight's probe build failing (exit 4; user, 2027-01-02: a tooling error, not the item's): the batch stops (exit 6), the edit is
+# restored (kept as .tooling.diff), nothing is recorded or committed and the item stays todo. A stub stands in for native_fight.sh.
+printf '#!/bin/sh\necho "native_fight: probe build failed"\nexit 4\n' > "$BASE/nf_probefail.sh"; chmod +x "$BASE/nf_probefail.sh"
+RT_NATIVE=1 RT_NF="$BASE/nf_probefail.sh" run_readtier permclean permok 6
+echo "$LAST_OUT" | grep -q "probe build failed (a tooling error" && ok "permclean probe failure: stopped as a tooling error" || bad "permclean probe failure: no tooling stop line"
+[ "$(git rev-parse HEAD)" = "$(git rev-parse "$WTHEAD")" ] && ok "permclean probe failure: nothing committed" || bad "permclean probe failure: committed $(git log -1 --format=%s)"
+[ "$(python3 -I scripts/permcleantier.py peek)" = "$RID" ] && ok "permclean probe failure: the item stays todo" || bad "permclean probe failure: peek moved on from $RID"
+[ -s "build/permclean/$RID.tooling.diff" ] && git diff --quiet HEAD -- "src/$RU.c" && ok "permclean probe failure: edit restored, kept as .tooling.diff" || bad "permclean probe failure: edit not restored or no .tooling.diff"
+RT_NATIVE=1 RT_NF="$BASE/nf_probefail.sh" run_readtier struct structok 6
+git log -1 --format=%s | grep -q '^test: struct fixture item first$' && ok "struct probe failure: nothing committed" || bad "struct probe failure: committed $(git log -1 --format=%s)"
+awk -F'\t' -v i="$RID" '$1 == i && $4 == "todo"' config/struct_items.tsv | grep -q . && ok "struct probe failure: the item stays todo" || bad "struct probe failure: item $RID: $(awk -F'\t' -v i="$RID" '$1 == i' config/struct_items.tsv)"
+[ -s "build/structtier/$RID.tooling.diff" ] && git diff --quiet HEAD -- "src/$RU.c" && ok "struct probe failure: edit restored, kept as .tooling.diff" || bad "struct probe failure: edit not restored or no .tooling.diff"
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; make -s split >/dev/null 2>&1
 fi  # readtier
 if tb_group doccommit; then
