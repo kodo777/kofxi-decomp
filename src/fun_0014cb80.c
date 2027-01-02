@@ -13,7 +13,8 @@ void snd_setBgmTrackVolume(unsigned char id);
 
 /* snd_playBgm 0x14CB80, 224 bytes */
 /* desc: Starts the BGM track given by id from a track table when none is already flagged as active. */
-void snd_playBgm(unsigned char id)
+void snd_playBgm(id)   /* K&R-style definition: its callers pass an int (0x14CAF0 passes a track id | 0x400) */
+    unsigned char id;
 {
     unsigned short v;
     unsigned int i;
