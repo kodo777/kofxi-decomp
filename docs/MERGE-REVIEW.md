@@ -123,8 +123,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x196680-0x196750 | 13 | actor | actor_clashCheckRanked .. actor_clashCheckThreshold_4 | - | - |
 | 0x1978B0-0x197F80 | 6 | actor | actor_applyAllPushes .. actor_swapLinkRoles | - | - |
 | 0x197FF0-0x199510 | 10 | file | file_resetLoadStatus .. file_unpackLzTask | 0x198140-0x1982C0 all matched; 0x1983B0-0x19ACB0 all matched | - |
-| 0x19ADF0-0x19B970 | 6 | gfx | gfx_mesTextTask .. gfx_drawStringf | 0x19B790-0x19C4D0 all matched | - |
-| 0x19B970-0x19C060 | 5 | file | file_createMesFontLoadTask .. file_stepLoadMesFile | 0x19B790-0x19C4D0 all matched | - |
+| 0x19ADF0-0x19C4D0 | 3 | gfx | gfx_mesTextTask .. gfx_loadFixFont | 0x19B790-0x19C4D0 all matched | - |
 | 0x19C530-0x19C850 | 14 | actor | actor_setEntry100Type243Visible .. actor_setFlagFCBit0 | - | - |
 | 0x19C960-0x19CCE0 | 14 | actor | actor_setEntry100Type203Dur300_3 .. actor_clearBytes2D4And2FC | - | - |
 | 0x19CD40-0x19CE00 | 4 | actor | actor_setEntry100Type2C0 .. actor_tickEntry100Count | - | - |
@@ -226,7 +225,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x357EC0-0x358030 | 4 | unlock | unlock_queueFlag .. unlock_queueByGameCount | - | - |
 | 0x358030-0x3583C0 | 4 | scene | scene_NewChallenger .. scene_NewChallengerNoticeTask | 0x358030-0x3581E0 all matched | - |
 
-218 runs, 2004 units; 6 reviewed (config/merge_review.tsv).
+217 runs, 1996 units; 6 reviewed (config/merge_review.tsv).
 
 ## Boundary questions
 
