@@ -21,7 +21,12 @@ extern void gfx_loadTextureStub(int a, int b, int c, int d);
 extern double sys_getFrameElapsedMs(void);
 
 /* FUN_0019c130 0x19C130, 720 bytes */
-int FUN_0019c130(Img *a, Out *b, int c, int d, int e)
+int FUN_0019c130(a, b, c, d, e)   /* K&R-style definition: its caller (0x19C060) passes the image and the texture list as ints */
+    Img *a;
+    Out *b;
+    int c;
+    int d;
+    int e;
 {
     int r;
     if (g_9bd578 == 0) {
