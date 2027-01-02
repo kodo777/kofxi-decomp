@@ -8,3 +8,7 @@ fun_00352240 225280
 fun_001859f0 258048
 fun_00330970 225280
 fun_0018c780 225280
+# fun_003356c0 (merged 0x3356C0-0x335D40, strings extern, 2027-01-02): scene_RecordsDrawScore (0x335BF0, size_small before the merge)
+# swaps registers in the merged file at every size up to 262144 and matches from ~323584 to 524032 (sampled; this is inside);
+# approved by the user 2027-01-02.
+fun_003356c0 425984

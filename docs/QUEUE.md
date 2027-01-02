@@ -2206,7 +2206,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2194 | 0x32c110 | obj_scriptOpSetParentVarRandom | 208 | rest | calls2,fpu | task_getParentWork rand_gameUnitFloat | matched | src/fun_0032c110.c |
 | 2195 | 0x32d0a0 | scene_GamePlayLoadPackSlot5Step | 208 | rest | calls4 | file_resetLoadStatus file_getLoadStatus file_createLoadBcccF | matched | src/fun_0032d0a0.c |
 | 2196 | 0x330220 | menu_updateItemExit | 208 | rest | calls3 | task_destroy menu_slideItemIn menu_slideItemOut | matched | src/fun_00330220.c |
-| 2197 | 0x335b20 | scene_RecordsDrawInitials | 208 | rest | calls1 | gfx_queueUiQuad | matched | src/fun_00335b20.c |
+| 2197 | 0x335b20 | scene_RecordsDrawInitials | 208 | rest | calls1 | gfx_queueUiQuad | matched | src/fun_003356c0.c |
 | 2198 | 0x33e330 | scene_createGalleryItemTask | 208 | rest | calls1,rodata1 | task_create | matched | src/fun_0033e330.c |
 | 2199 | 0x340fb0 | scene_GalleryViewerInit | 208 | rest | calls3 | 001014c8 scene_GalleryViewerResetPacket scene_GalleryViewerR | matched | src/fun_00340fb0.c |
 | 2200 | 0x341720 | scene_GalleryViewerLoadPicture | 208 | rest | calls2,rodata5 | 001297c8 file_loadDataFile | matched | src/fun_00341720.c |
@@ -2559,7 +2559,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2547 | 0x31f0a0 | gfx_drawBlackOverlay | 336 | rest | calls2,fpu | 00102810 0010cee0 | matched | src/fun_0031f0a0.c |
 | 2548 | 0x31f4c0 | cam_updateView | 336 | rest | calls2,fpu | cam_setEyePosition cam_setViewAngle | matched | src/fun_0031f4c0.c |
 | 2549 | 0x31f9f0 | cam_getMembersScrollStepY | 336 | rest | calls1 | side_getMemberField10 | matched | src/fun_0031f9f0.c |
-| 2550 | 0x335bf0 | scene_RecordsDrawScore | 336 | rest | calls2 | gfx_drawUiPartSized gfx_queueUiQuad | matched | src/fun_00335bf0.c |
+| 2550 | 0x335bf0 | scene_RecordsDrawScore | 336 | rest | calls2 | gfx_drawUiPartSized gfx_queueUiQuad | matched | src/fun_003356c0.c |
 | 2551 | 0x339a90 | pause_practiceSettingsConfirmCharaSelect | 336 | rest | calls8,rodata1 | slots_resetGlobals 0014e3f0 task_create task_destroy scene_c | matched | src/fun_003392e0.c |
 | 2552 | 0x339be0 | pause_practiceSettingsConfirmMainMenu | 336 | rest | calls7,rodata1 | 0014e3f0 task_create task_destroy scene_change pad_readButto | matched | src/fun_003392e0.c |
 | 2553 | 0x345420 | net_netcnfSelectLoop | 336 | rest | calls5 | 0014e3f0 pad_readButtons 002099d0 menu_stepIndexLeftRight ne | matched | src/fun_00345420.c |

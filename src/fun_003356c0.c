@@ -1,6 +1,5 @@
 #include "symbols.h"
 #include "task.h"
-
 /* a UI part: a rectangle of the UI texture (12 bytes) */
 typedef struct {
     unsigned short x;
@@ -28,11 +27,17 @@ extern UiPart3356c0 g_3d22e4;
 extern UiPart3356c0 g_3d22f0;
 extern UiPart3356c0 g_3d22fc;
 extern unsigned char g_3d2630[];
+#pragma divbyzerocheck on
+#include "divcheck.h"
+extern char s_3d2620[];
 void gfx_drawUiPart(UiPart3356c0 *, int, int);
 void gfx_drawUiPartZ(UiPart3356c0 *, int, int, int);
-void gfx_drawUiPartSized(UiPart3356c0 *, int, int, unsigned int, int);
 void gfx_queueUiQuad(int, int, int, int, int, int, int, int, int, int, int, int);
 void menu_updateItemExit(void *);
+extern void gfx_drawUiPartSized(void *, int, int, int, int);
+void scene_RecordsItemTask(Task *t);
+void scene_RecordsDrawInitials(int x, int y, char *s);
+void scene_RecordsDrawScore(int x, int y, int value);
 
 /* scene_RecordsItemTask 0x3356C0, 1120 bytes */
 /* desc: Task that draws one item of a ranking table screen: the title, an entry with character icons, initials and score, or the
@@ -133,5 +138,54 @@ void scene_RecordsItemTask(Task *t)
                       ((UiPart3356c0 *)(int)&g_3d22f0)->h, 0xFF, 0, 3);
         gfx_drawUiPartZ(&g_3d22fc, x + 0x60, y, -0x57D7);
         break;
+    }
+}
+static inline int glyphU(int c)
+{
+    c -= 32;
+    return (c % 16) * 16;
+}
+
+static inline int glyphV(int c)
+{
+    c -= 32;
+    return (c / 16) * 16 + 320;
+}
+
+/* scene_RecordsDrawInitials 0x335B20, 208 bytes */
+/* desc: Draws three glyphs of a ranking entry's name string. */
+void scene_RecordsDrawInitials(int x, int y, char *s)
+{
+    int i;
+    int yy = y - 16;
+    for (i = 0; i < 3; i++) {
+        gfx_queueUiQuad(x, yy, -22477, 16, 16, glyphU(*s), glyphV(*s), 16, 16, 255, 0, 3);
+        s++;
+        x += 16;
+    }
+}
+/* scene_RecordsDrawScore 0x335BF0, 336 bytes */
+/* desc: Draws a ranking entry's number as up to eight digits without leading zeros. */
+void scene_RecordsDrawScore(int x, int y, int value)
+{
+    int d;
+    int i;
+    int div;
+    int started;
+    int ty;
+
+    gfx_drawUiPartSized(s_3d2620, x, y, 128, 16);
+    ty = y - 14;
+    started = 0;
+    div = 10000000;
+    for (i = 0; i < 8; i++) {
+        d = value / div;
+        value = value % div;
+        div = div / 10;
+        if (d != 0 || (d == 0 && started != 0)) {
+            gfx_queueUiQuad(x, ty, -22477, 16, 16, (d % 16) * 16, (d / 16) * 16 + 336, 16, 16, 255, 0, 3);
+            started = 1;
+        }
+        x += 16;
     }
 }
