@@ -166,6 +166,7 @@ ranges = []
 #             table whose first byte is 0, 2026-12-30). No evidence about the boundary: treated like inside (strings extern), named.
 # Bytes reached only through a pointer in data (a `char *tbl[]` of strings) have no code reference: a data word pointing into the
 # gap counts as a reference by the users of the item that holds the word (the nearest referenced address at or below it, 4 KB at most).
+# A gap of zero bytes is classified the same way when code references an address in it (an empty string "" of another file).
 # Strings far apart (a gap over POOL_GAP bytes) are separate pools, not interleaving: their strings stay extern, the merge goes on.
 POOL_GAP = 0x100
 DK = sorted(users)
@@ -191,7 +192,8 @@ if strs:
     pos, gaps, far = strs[0][0], [], []
     for x, e in strs:
         if x - pos > POOL_GAP: far.append((pos, x))
-        elif any(B(y) for y in range(pos, x)): gaps.append((pos, x))
+        elif any(B(y) for y in range(pos, x)) or any(users[d] for d in DK[bisect.bisect_left(DK, pos):bisect.bisect_left(DK, x)]):
+            gaps.append((pos, x))     # non-zero bytes, or a referenced item of zero bytes (an empty string: 0x3DC650, 2027-01-02)
         pos = e
     if far and not gaps:
         print('note: strings in %d separate pools (gaps %s): strings kept extern' % (len(far) + 1, ' '.join('0x%X-0x%X' % g for g in far)))
